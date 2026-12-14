@@ -1,0 +1,100 @@
+{
+  "version": 165,
+  "baseCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "status": "selection_complete",
+  "selected": [
+    {
+      "id": "prop_evolution_chest__three_quarter_closed",
+      "attemptId": "v165-prop_evolution_chest__three_quarter_closed",
+      "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c",
+      "path": "assets/props/individual_v165/prop_evolution_chest__three_quarter_closed.png"
+    },
+    {
+      "id": "prop_evolution_chest__three_quarter_open",
+      "attemptId": "v165-prop_evolution_chest__three_quarter_open",
+      "sha256": "5aef74f2c02c8cea41a37c4768bd9d9f3a6235616040da723498045cf5df111b",
+      "path": "assets/props/individual_v165/prop_evolution_chest__three_quarter_open.png"
+    },
+    {
+      "id": "fr_lethe_cultist__three_quarter",
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_east",
+      "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+      "path": "assets/characters/individual_v165/fr_lethe_cultist__three_quarter.png"
+    },
+    {
+      "id": "fr_wy_pmc__three_quarter",
+      "attemptId": "v165-fr_wy_pmc__three_quarter_east",
+      "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+      "path": "assets/characters/individual_v165/fr_wy_pmc__three_quarter.png"
+    },
+    {
+      "id": "prop_field_case__three_quarter_closed",
+      "attemptId": "v165-prop_field_case__three_quarter_closed_alpha_correction",
+      "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75",
+      "path": "assets/props/individual_v165/prop_field_case__three_quarter_closed.png"
+    },
+    {
+      "id": "prop_field_case__three_quarter_open",
+      "attemptId": "v165-prop_field_case__three_quarter_open",
+      "sha256": "f7a1e0faa8618f557d3016ed7d4e4c30a9ca0dca267767d1f7dad560b277d6cb",
+      "path": "assets/props/individual_v165/prop_field_case__three_quarter_open.png"
+    },
+    {
+      "id": "fr_lethe_cultist__topdown_revised",
+      "attemptId": "v165-fr_lethe_cultist__topdown_revised",
+      "sha256": "5aae7c0219eda5b72eb769c96f7e249efa16fdd018d59961de30b8654e25bfd9",
+      "path": "assets/characters/individual_v165/fr_lethe_cultist__topdown_revised.png"
+    },
+    {
+      "id": "fr_wy_pmc__topdown_revised",
+      "attemptId": "v165-fr_wy_pmc__topdown_revised",
+      "sha256": "e774b022364769ba58cb721b2273cd3f9d7ec3082217ed95d0d30333b1c3889a",
+      "path": "assets/characters/individual_v165/fr_wy_pmc__topdown_revised.png"
+    },
+    {
+      "id": "fr_lethe_cultist__three_quarter_west",
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_grip_correction",
+      "sha256": "0bf94e48109ffe9478407d0f59a0c6b645071946291a654f18a882bb9f700227",
+      "path": "assets/characters/individual_v165/fr_lethe_cultist__three_quarter_west.png"
+    },
+    {
+      "id": "fr_wy_pmc__three_quarter_west",
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west_grip_correction",
+      "sha256": "b2751028f5b9c6e92fc70d7c35efe2120148c30752b2a71c25839daa5500cd9e",
+      "path": "assets/characters/individual_v165/fr_wy_pmc__three_quarter_west.png"
+    }
+  ],
+  "notSelected": [
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_closed",
+      "targetId": "prop_field_case__three_quarter_closed",
+      "originalFile": "exec-26ef4572-0408-43c5-aaa8-1fc636096ed8.png",
+      "sha256": "dfe813dd86a520a6e18f8302cd8340db6573cedaafd16737de9c25775dda04a7",
+      "reason": "Superseded by the received transparency correction. The initial RGB appearance alone did not establish an opaque halo; this is a QA selection decision, not a technical failure or service refusal."
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west",
+      "targetId": "fr_lethe_cultist__three_quarter_west",
+      "originalFile": "exec-1a0185bd-9444-475e-b3d4-f268a394949b.png",
+      "sha256": "3c59272a8693bd1193660642d8f4e56c4ef0101d11494adccf0619e19d7a3cf1",
+      "reason": "Rejected after independent anatomical comparison: the waist pouch, thigh band, chest marking and hand roles moved as in a mirrored east drawing. A genuinely authored west correction was requested."
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west",
+      "targetId": "fr_wy_pmc__three_quarter_west",
+      "originalFile": "exec-ad8002da-118a-41b3-8bd2-a386517ae950.png",
+      "sha256": "acee809ea858323bcbacd578ed21a600b872a17c6ce26b218db280cfa00e3cbc",
+      "reason": "Replaced after anatomical grip review: accessory placement improved, but trigger/support or tool-hand roles were reversed. The final targeted grip correction preserves the real left/right anatomy; this was QA, not a refusal or technical failure."
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+      "targetId": "fr_lethe_cultist__three_quarter_west",
+      "originalFile": "exec-f0bb9ec2-6534-423b-907d-0fc1dd77ec99.png",
+      "sha256": "d85130a0f1e4df3a0b368a250cd984e0ef6056c7d77235abb8a3cff59b21eeff",
+      "reason": "Replaced after anatomical grip review: accessory placement improved, but trigger/support or tool-hand roles were reversed. The final targeted grip correction preserves the real left/right anatomy; this was QA, not a refusal or technical failure."
+    }
+  ],
+  "artisticallyApproved": false,
+  "completeAnimationCyclesAdded": 0,
+  "measurementStatus": "independent_placements_approved"
+}

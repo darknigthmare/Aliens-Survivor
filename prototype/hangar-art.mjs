@@ -1,5 +1,6 @@
 import {doorCenter, TILE} from "./core.mjs";
 import {interactivePropArtwork,drawInteractivePropArtwork} from "./interactive-prop-art-v164.mjs";
+import {equipmentPropArtwork,drawEquipmentProp} from "./interactive-prop-art-v165.mjs";
 
 export function loadHangarSprites() {
   const sprites = {};
@@ -102,7 +103,16 @@ export function drawArchive(ctx, cache, sprites, paintActor) {
   }
 }
 
-export function drawEvolutionChest(ctx, chest, sprites) {
+export function drawEvolutionChest(ctx, chest, sprites, paintActor, state="closed") {
+  const art=equipmentPropArtwork(ctx,"prop_evolution_chest",state);
+  if(art){
+    const draw=()=>drawEquipmentProp(ctx,art,chest.x,chest.y);
+    if(paintActor)paintActor(chest.y,draw);else draw();
+    return art;
+  }
+  // Pending choices had no world body before this supplement. An unavailable
+  // open view must not manufacture a closed or persistent claimed chest.
+  if(state!=="closed")return;
   if (!drawReady(ctx, sprites.evolution_chest, chest.x-22, chest.y-28, 44, 44)) {
     ctx.fillStyle = "#d5ac4d";
     ctx.fillRect(chest.x-8, chest.y-6, 16, 12);

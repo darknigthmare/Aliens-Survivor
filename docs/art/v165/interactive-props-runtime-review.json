@@ -1,0 +1,2146 @@
+{
+  "schemaVersion": 1,
+  "version": "V165",
+  "renderer": "@napi-rs/canvas, actual view.mjs mission pass",
+  "baselineCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "sourceHashes": {
+    "prototype/view.mjs": "a26fc55c6222a16d77ce0b24701422ceb3da038db9c84a0cb6c96cf2b6e0f192",
+    "prototype/hangar-art.mjs": "c869fbb27f5697fcad1fd0091657dd5d1f083b3d26c59f6a00f0bb72fbac6ec8",
+    "prototype/field-case.mjs": "01870a2a1a00abc7ed217b199977942572a24b41a17c603300a77156739e47fb",
+    "prototype/interactive-prop-art-v165.mjs": "4d573203c94674970b8ddca8c52a12bd271c5e72476525f967b525c03f559bc0",
+    "prototype/index.html": "cf76fba5b426ab318fd64ba20b395ef4eaf06531d73e694067a39ff6e77dbbff",
+    "prototype/combat-console.css": "3f17917a19ebb0ccfe0f7d9a8e843de2ec79f9f611741c7574dd774442699a5d"
+  },
+  "sourcePngs": [
+    {
+      "id": "prop_evolution_chest__three_quarter_closed",
+      "path": "assets/props/individual_v165/prop_evolution_chest__three_quarter_closed.png",
+      "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c"
+    },
+    {
+      "id": "prop_evolution_chest__three_quarter_open",
+      "path": "assets/props/individual_v165/prop_evolution_chest__three_quarter_open.png",
+      "sha256": "5aef74f2c02c8cea41a37c4768bd9d9f3a6235616040da723498045cf5df111b"
+    },
+    {
+      "id": "prop_field_case__three_quarter_closed",
+      "path": "assets/props/individual_v165/prop_field_case__three_quarter_closed.png",
+      "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75"
+    },
+    {
+      "id": "prop_field_case__three_quarter_open",
+      "path": "assets/props/individual_v165/prop_field_case__three_quarter_open.png",
+      "sha256": "f7a1e0faa8618f557d3016ed7d4e4c30a9ca0dca267767d1f7dad560b277d6cb"
+    }
+  ],
+  "checks": [
+    {
+      "name": "mission_extract-chest-closed",
+      "mission": "mission_extract",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "closed",
+      "sourceId": "prop_evolution_chest__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_evolution_chest__three_quarter_closed",
+        "destination": [
+          -21.073170731707314,
+          -28.87024390243902,
+          44.04292682926829,
+          44.04292682926829
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        },
+        "pivot": {
+          "x": 340,
+          "y": 194.1556396484375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 349.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 340,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "BOSS label"
+      ],
+      "label": {
+        "op": "fillText",
+        "args": [
+          "BOSS",
+          0,
+          -32.28390243902439
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        }
+      },
+      "labelGap": 8,
+      "treatmentGauge": [],
+      "medicalReach": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_extract-chest-closed",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-extract.png"
+    },
+    {
+      "name": "mission_extract-chest-open",
+      "mission": "mission_extract",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "open",
+      "sourceId": "prop_evolution_chest__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_evolution_chest__three_quarter_open",
+        "destination": [
+          -21.905006418485236,
+          -36.3182101595452,
+          47.02327526132404,
+          47.02327526132404
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        },
+        "pivot": {
+          "x": 340,
+          "y": 194.1556396484375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 349.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 340,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "BOSS label"
+      ],
+      "label": {
+        "op": "fillText",
+        "args": [
+          "BOSS",
+          0,
+          -44.993295433706216
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        }
+      },
+      "labelGap": 8,
+      "treatmentGauge": [],
+      "medicalReach": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_extract-chest-open",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-extract.png"
+    },
+    {
+      "name": "mission_extract-case-closed",
+      "mission": "mission_extract",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "closed",
+      "sourceId": "prop_field_case__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_field_case__three_quarter_closed",
+        "destination": [
+          -17.639603232916976,
+          -15.178545187362236,
+          37.24320352681852,
+          24.828802351212346
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 240,
+          "f": 233.15882873535156
+        },
+        "pivot": {
+          "x": 240,
+          "y": 233.15882873535156
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 281.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 240,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "treatment gauge"
+      ],
+      "label": null,
+      "labelGap": null,
+      "treatmentGauge": [
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.843497428361498,
+            26,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#112527"
+        },
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.843497428361498,
+            0.43333333333333335,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#99efda"
+        }
+      ],
+      "medicalReach": {
+        "op": "medical-reach",
+        "args": [
+          240,
+          688,
+          48,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": 0,
+          "f": -161.46177673339844
+        }
+      },
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_extract-case-closed",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-extract.png"
+    },
+    {
+      "name": "mission_extract-case-open",
+      "mission": "mission_extract",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "open",
+      "sourceId": "prop_field_case__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_field_case__three_quarter_open",
+        "destination": [
+          -19.807559320568792,
+          -21.74374378700783,
+          43.81553356096297,
+          29.210355707308647
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 240,
+          "f": 233.15882873535156
+        },
+        "pivot": {
+          "x": 240,
+          "y": 233.15882873535156
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 281.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 240,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "treatment gauge"
+      ],
+      "label": null,
+      "labelGap": null,
+      "treatmentGauge": [
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.270130094653585,
+            26,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#112527"
+        },
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.270130094653585,
+            8.233333333333333,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#99efda"
+        }
+      ],
+      "medicalReach": {
+        "op": "medical-reach",
+        "args": [
+          240,
+          688,
+          48,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": 0,
+          "f": -161.46177673339844
+        }
+      },
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_extract-case-open",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-extract.png"
+    },
+    {
+      "name": "mission_salvage-chest-closed",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "closed",
+      "sourceId": "prop_evolution_chest__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_evolution_chest__three_quarter_closed",
+        "destination": [
+          -21.073170731707314,
+          -28.87024390243902,
+          44.04292682926829,
+          44.04292682926829
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        },
+        "pivot": {
+          "x": 340,
+          "y": 194.1556396484375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 349.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 340,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "BOSS label"
+      ],
+      "label": {
+        "op": "fillText",
+        "args": [
+          "BOSS",
+          0,
+          -32.28390243902439
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        }
+      },
+      "labelGap": 8,
+      "treatmentGauge": [],
+      "medicalReach": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_salvage-chest-closed",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-salvage.png"
+    },
+    {
+      "name": "mission_salvage-chest-open",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "open",
+      "sourceId": "prop_evolution_chest__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_evolution_chest__three_quarter_open",
+        "destination": [
+          -21.905006418485236,
+          -36.3182101595452,
+          47.02327526132404,
+          47.02327526132404
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        },
+        "pivot": {
+          "x": 340,
+          "y": 194.1556396484375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 349.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 340,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "BOSS label"
+      ],
+      "label": {
+        "op": "fillText",
+        "args": [
+          "BOSS",
+          0,
+          -44.993295433706216
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        }
+      },
+      "labelGap": 8,
+      "treatmentGauge": [],
+      "medicalReach": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_salvage-chest-open",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-salvage.png"
+    },
+    {
+      "name": "mission_salvage-case-closed",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "closed",
+      "sourceId": "prop_field_case__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_field_case__three_quarter_closed",
+        "destination": [
+          -17.639603232916976,
+          -15.178545187362236,
+          37.24320352681852,
+          24.828802351212346
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 240,
+          "f": 233.15882873535156
+        },
+        "pivot": {
+          "x": 240,
+          "y": 233.15882873535156
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 281.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 240,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "treatment gauge"
+      ],
+      "label": null,
+      "labelGap": null,
+      "treatmentGauge": [
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.843497428361498,
+            26,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#112527"
+        },
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.843497428361498,
+            0.43333333333333335,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#99efda"
+        }
+      ],
+      "medicalReach": {
+        "op": "medical-reach",
+        "args": [
+          240,
+          688,
+          48,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": 0,
+          "f": -161.46177673339844
+        }
+      },
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_salvage-case-closed",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-salvage.png"
+    },
+    {
+      "name": "mission_salvage-case-open",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "open",
+      "sourceId": "prop_field_case__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_field_case__three_quarter_open",
+        "destination": [
+          -19.807559320568792,
+          -21.74374378700783,
+          43.81553356096297,
+          29.210355707308647
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 240,
+          "f": 233.15882873535156
+        },
+        "pivot": {
+          "x": 240,
+          "y": 233.15882873535156
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 281.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 240,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "treatment gauge"
+      ],
+      "label": null,
+      "labelGap": null,
+      "treatmentGauge": [
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.270130094653585,
+            26,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#112527"
+        },
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.270130094653585,
+            8.233333333333333,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#99efda"
+        }
+      ],
+      "medicalReach": {
+        "op": "medical-reach",
+        "args": [
+          240,
+          688,
+          48,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": 0,
+          "f": -161.46177673339844
+        }
+      },
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_salvage-case-open",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-salvage.png"
+    },
+    {
+      "name": "mission_survival-chest-closed",
+      "mission": "mission_survival",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "closed",
+      "sourceId": "prop_evolution_chest__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_evolution_chest__three_quarter_closed",
+        "destination": [
+          -21.073170731707314,
+          -28.87024390243902,
+          44.04292682926829,
+          44.04292682926829
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        },
+        "pivot": {
+          "x": 340,
+          "y": 194.1556396484375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 349.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 340,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "BOSS label"
+      ],
+      "label": {
+        "op": "fillText",
+        "args": [
+          "BOSS",
+          0,
+          -32.28390243902439
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        }
+      },
+      "labelGap": 8,
+      "treatmentGauge": [],
+      "medicalReach": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_survival-chest-closed",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-survival.png"
+    },
+    {
+      "name": "mission_survival-chest-open",
+      "mission": "mission_survival",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "open",
+      "sourceId": "prop_evolution_chest__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_evolution_chest__three_quarter_open",
+        "destination": [
+          -21.905006418485236,
+          -36.3182101595452,
+          47.02327526132404,
+          47.02327526132404
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        },
+        "pivot": {
+          "x": 340,
+          "y": 194.1556396484375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 349.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 340,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "BOSS label"
+      ],
+      "label": {
+        "op": "fillText",
+        "args": [
+          "BOSS",
+          0,
+          -44.993295433706216
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 340,
+          "f": 194.1556396484375
+        }
+      },
+      "labelGap": 8,
+      "treatmentGauge": [],
+      "medicalReach": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_survival-chest-open",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-survival.png"
+    },
+    {
+      "name": "mission_survival-case-closed",
+      "mission": "mission_survival",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "closed",
+      "sourceId": "prop_field_case__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_field_case__three_quarter_closed",
+        "destination": [
+          -17.639603232916976,
+          -15.178545187362236,
+          37.24320352681852,
+          24.828802351212346
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 240,
+          "f": 233.15882873535156
+        },
+        "pivot": {
+          "x": 240,
+          "y": 233.15882873535156
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 281.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 240,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "treatment gauge"
+      ],
+      "label": null,
+      "labelGap": null,
+      "treatmentGauge": [
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.843497428361498,
+            26,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#112527"
+        },
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.843497428361498,
+            0.43333333333333335,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#99efda"
+        }
+      ],
+      "medicalReach": {
+        "op": "medical-reach",
+        "args": [
+          240,
+          688,
+          48,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": 0,
+          "f": -161.46177673339844
+        }
+      },
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_survival-case-closed",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-survival.png"
+    },
+    {
+      "name": "mission_survival-case-open",
+      "mission": "mission_survival",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "open",
+      "sourceId": "prop_field_case__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_field_case__three_quarter_open",
+        "destination": [
+          -19.807559320568792,
+          -21.74374378700783,
+          43.81553356096297,
+          29.210355707308647
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 240,
+          "f": 233.15882873535156
+        },
+        "pivot": {
+          "x": 240,
+          "y": 233.15882873535156
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 281.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 240,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "treatment gauge"
+      ],
+      "label": null,
+      "labelGap": null,
+      "treatmentGauge": [
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.270130094653585,
+            26,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#112527"
+        },
+        {
+          "op": "treatment-gauge",
+          "args": [
+            -13,
+            12.270130094653585,
+            8.233333333333333,
+            3
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 233.15882873535156
+          },
+          "color": "#99efda"
+        }
+      ],
+      "medicalReach": {
+        "op": "medical-reach",
+        "args": [
+          240,
+          688,
+          48,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": 0,
+          "f": -161.46177673339844
+        }
+      },
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_survival-case-open",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-survival.png"
+    }
+  ],
+  "interactions": [
+    {
+      "mission": "mission_extract",
+      "action": "existing addEnemy elite fixture, real step weapon hit and kill/drop",
+      "fixtureHp": 1,
+      "fixtureSpeed": 0,
+      "elapsedTicks": 11,
+      "chest": {
+        "x": 340,
+        "y": 688,
+        "kind": "boss"
+      }
+    },
+    {
+      "mission": "mission_extract",
+      "action": "openSurvivalChest",
+      "state": "upgrade",
+      "pendingChest": {
+        "x": 340,
+        "y": 688,
+        "kind": "boss",
+        "type": "complete",
+        "page": 0
+      },
+      "looseChests": 0
+    },
+    {
+      "mission": "mission_extract",
+      "action": "cancel, reopen and choose actual reward",
+      "looseChests": 0,
+      "pendingChest": null,
+      "state": "run"
+    },
+    {
+      "mission": "mission_extract",
+      "action": "step medical; age18; one full treatment; staged last dose; retrieval",
+      "treatmentHealed": 4,
+      "reserveAfterTreatment": 20,
+      "exhaustedReserve": 0,
+      "retrievedSite": null
+    },
+    {
+      "mission": "mission_salvage",
+      "action": "existing addEnemy elite fixture, real step weapon hit and kill/drop",
+      "fixtureHp": 1,
+      "fixtureSpeed": 0,
+      "elapsedTicks": 11,
+      "chest": {
+        "x": 340,
+        "y": 688,
+        "kind": "boss"
+      }
+    },
+    {
+      "mission": "mission_salvage",
+      "action": "openSurvivalChest",
+      "state": "upgrade",
+      "pendingChest": {
+        "x": 340,
+        "y": 688,
+        "kind": "boss",
+        "type": "complete",
+        "page": 0
+      },
+      "looseChests": 0
+    },
+    {
+      "mission": "mission_salvage",
+      "action": "cancel, reopen and choose actual reward",
+      "looseChests": 0,
+      "pendingChest": null,
+      "state": "run"
+    },
+    {
+      "mission": "mission_salvage",
+      "action": "step medical; age18; one full treatment; staged last dose; retrieval",
+      "treatmentHealed": 4,
+      "reserveAfterTreatment": 20,
+      "exhaustedReserve": 0,
+      "retrievedSite": null
+    },
+    {
+      "mission": "mission_survival",
+      "action": "existing addEnemy elite fixture, real step weapon hit and kill/drop",
+      "fixtureHp": 1,
+      "fixtureSpeed": 0,
+      "elapsedTicks": 11,
+      "chest": {
+        "x": 340,
+        "y": 688,
+        "kind": "boss"
+      }
+    },
+    {
+      "mission": "mission_survival",
+      "action": "openSurvivalChest",
+      "state": "upgrade",
+      "pendingChest": {
+        "x": 340,
+        "y": 688,
+        "kind": "boss",
+        "type": "complete",
+        "page": 0
+      },
+      "looseChests": 0
+    },
+    {
+      "mission": "mission_survival",
+      "action": "cancel, reopen and choose actual reward",
+      "looseChests": 0,
+      "pendingChest": null,
+      "state": "run"
+    },
+    {
+      "mission": "mission_survival",
+      "action": "step medical; age18; one full treatment; staged last dose; retrieval",
+      "treatmentHealed": 4,
+      "reserveAfterTreatment": 20,
+      "exhaustedReserve": 0,
+      "retrievedSite": null
+    }
+  ],
+  "placement": [
+    {
+      "subjectId": "prop_evolution_chest",
+      "mission": "mission_extract",
+      "contacts": [
+        [
+          {
+            "x": 331.219512195122,
+            "y": 201.28539574599847
+          },
+          {
+            "x": 356.1560975609756,
+            "y": 198.68637135575457
+          }
+        ],
+        [
+          {
+            "x": 331.219512195122,
+            "y": 201.148340913796
+          },
+          {
+            "x": 356.1560975609756,
+            "y": 198.823426187957
+          }
+        ]
+      ],
+      "deltas": [
+        {
+          "x": 0,
+          "y": -0.13705483220246606
+        },
+        {
+          "x": 0,
+          "y": 0.13705483220243764
+        }
+      ],
+      "toleranceGamePx": 0.2,
+      "uniformScalingOnly": true,
+      "pixelIdenticalBodiesClaimed": false
+    },
+    {
+      "subjectId": "prop_field_case",
+      "mission": "mission_extract",
+      "contacts": [
+        [
+          {
+            "x": 230.604335047759,
+            "y": 238.95383240912085
+          },
+          {
+            "x": 254.8512123438648,
+            "y": 235.8502321152193
+          }
+        ],
+        [
+          {
+            "x": 230.604335047759,
+            "y": 237.97254702207846
+          },
+          {
+            "x": 254.8512123438648,
+            "y": 236.8315175022617
+          }
+        ]
+      ],
+      "deltas": [
+        {
+          "x": 0,
+          "y": -0.9812853870423908
+        },
+        {
+          "x": 0,
+          "y": 0.9812853870423908
+        }
+      ],
+      "toleranceGamePx": 1.1,
+      "uniformScalingOnly": true,
+      "pixelIdenticalBodiesClaimed": false
+    },
+    {
+      "subjectId": "prop_evolution_chest",
+      "mission": "mission_salvage",
+      "contacts": [
+        [
+          {
+            "x": 331.219512195122,
+            "y": 201.28539574599847
+          },
+          {
+            "x": 356.1560975609756,
+            "y": 198.68637135575457
+          }
+        ],
+        [
+          {
+            "x": 331.219512195122,
+            "y": 201.148340913796
+          },
+          {
+            "x": 356.1560975609756,
+            "y": 198.823426187957
+          }
+        ]
+      ],
+      "deltas": [
+        {
+          "x": 0,
+          "y": -0.13705483220246606
+        },
+        {
+          "x": 0,
+          "y": 0.13705483220243764
+        }
+      ],
+      "toleranceGamePx": 0.2,
+      "uniformScalingOnly": true,
+      "pixelIdenticalBodiesClaimed": false
+    },
+    {
+      "subjectId": "prop_field_case",
+      "mission": "mission_salvage",
+      "contacts": [
+        [
+          {
+            "x": 230.604335047759,
+            "y": 238.95383240912085
+          },
+          {
+            "x": 254.8512123438648,
+            "y": 235.8502321152193
+          }
+        ],
+        [
+          {
+            "x": 230.604335047759,
+            "y": 237.97254702207846
+          },
+          {
+            "x": 254.8512123438648,
+            "y": 236.8315175022617
+          }
+        ]
+      ],
+      "deltas": [
+        {
+          "x": 0,
+          "y": -0.9812853870423908
+        },
+        {
+          "x": 0,
+          "y": 0.9812853870423908
+        }
+      ],
+      "toleranceGamePx": 1.1,
+      "uniformScalingOnly": true,
+      "pixelIdenticalBodiesClaimed": false
+    },
+    {
+      "subjectId": "prop_evolution_chest",
+      "mission": "mission_survival",
+      "contacts": [
+        [
+          {
+            "x": 331.219512195122,
+            "y": 201.28539574599847
+          },
+          {
+            "x": 356.1560975609756,
+            "y": 198.68637135575457
+          }
+        ],
+        [
+          {
+            "x": 331.219512195122,
+            "y": 201.148340913796
+          },
+          {
+            "x": 356.1560975609756,
+            "y": 198.823426187957
+          }
+        ]
+      ],
+      "deltas": [
+        {
+          "x": 0,
+          "y": -0.13705483220246606
+        },
+        {
+          "x": 0,
+          "y": 0.13705483220243764
+        }
+      ],
+      "toleranceGamePx": 0.2,
+      "uniformScalingOnly": true,
+      "pixelIdenticalBodiesClaimed": false
+    },
+    {
+      "subjectId": "prop_field_case",
+      "mission": "mission_survival",
+      "contacts": [
+        [
+          {
+            "x": 230.604335047759,
+            "y": 238.95383240912085
+          },
+          {
+            "x": 254.8512123438648,
+            "y": 235.8502321152193
+          }
+        ],
+        [
+          {
+            "x": 230.604335047759,
+            "y": 237.97254702207846
+          },
+          {
+            "x": 254.8512123438648,
+            "y": 236.8315175022617
+          }
+        ]
+      ],
+      "deltas": [
+        {
+          "x": 0,
+          "y": -0.9812853870423908
+        },
+        {
+          "x": 0,
+          "y": 0.9812853870423908
+        }
+      ],
+      "toleranceGamePx": 1.1,
+      "uniformScalingOnly": true,
+      "pixelIdenticalBodiesClaimed": false
+    }
+  ],
+  "previewChecks": [
+    {
+      "condition": "real pending, resource pending",
+      "hidden": true
+    },
+    {
+      "condition": "same pending after resource becomes ready",
+      "hidden": false,
+      "sourceId": "prop_evolution_chest__three_quarter_open",
+      "stateUnchanged": true
+    },
+    {
+      "condition": "resource failed",
+      "hidden": true
+    },
+    {
+      "condition": "cancelled choice",
+      "hidden": true
+    },
+    {
+      "condition": "upgrade without pending chest",
+      "hidden": true
+    }
+  ],
+  "alphaMetrics": [
+    {
+      "theme": "Damier",
+      "zoom": 1,
+      "drawWidth": 37.24320352681852,
+      "drawHeight": 24.828802351212346,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 91340,
+        "changedPixels": 2,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol clair",
+      "zoom": 1,
+      "drawWidth": 37.24320352681852,
+      "drawHeight": 24.828802351212346,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 91340,
+        "changedPixels": 2,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol sombre",
+      "zoom": 1,
+      "drawWidth": 37.24320352681852,
+      "drawHeight": 24.828802351212346,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 91340,
+        "changedPixels": 0,
+        "maxRGBChannelDelta": 0
+      }
+    },
+    {
+      "theme": "Damier",
+      "zoom": 8,
+      "drawWidth": 297.94562821454815,
+      "drawHeight": 198.63041880969877,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53859,
+        "changedPixels": 68,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol clair",
+      "zoom": 8,
+      "drawWidth": 297.94562821454815,
+      "drawHeight": 198.63041880969877,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53859,
+        "changedPixels": 68,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol sombre",
+      "zoom": 8,
+      "drawWidth": 297.94562821454815,
+      "drawHeight": 198.63041880969877,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53859,
+        "changedPixels": 0,
+        "maxRGBChannelDelta": 0
+      }
+    }
+  ],
+  "historicalParity": [
+    {
+      "name": "mission_extract-chest-closed",
+      "mission": "mission_extract",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "14e3fac35f9ff7cc37854acfb0066ab3b490f0543e1542bf13c179932310687e"
+    },
+    {
+      "name": "mission_extract-chest-closed",
+      "mission": "mission_extract",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "14e3fac35f9ff7cc37854acfb0066ab3b490f0543e1542bf13c179932310687e"
+    },
+    {
+      "name": "mission_extract-chest-closed",
+      "mission": "mission_extract",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "14e3fac35f9ff7cc37854acfb0066ab3b490f0543e1542bf13c179932310687e"
+    },
+    {
+      "name": "mission_extract-chest-closed",
+      "mission": "mission_extract",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "578623fb7baf30b1c957a16272edc3f8d2e87e31cd6907b8139959bdc0127bf0"
+    },
+    {
+      "name": "mission_extract-chest-open",
+      "mission": "mission_extract",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "40523c4a9b28785043d4b54887ec8206fcfb26735705d9289b0517c9446077a8"
+    },
+    {
+      "name": "mission_extract-chest-open",
+      "mission": "mission_extract",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "40523c4a9b28785043d4b54887ec8206fcfb26735705d9289b0517c9446077a8"
+    },
+    {
+      "name": "mission_extract-chest-open",
+      "mission": "mission_extract",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "40523c4a9b28785043d4b54887ec8206fcfb26735705d9289b0517c9446077a8"
+    },
+    {
+      "name": "mission_extract-chest-open",
+      "mission": "mission_extract",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "45c0622f25cdb111e0371e54301a86e1877feaeba9a5490b9ad95f9149c270ec"
+    },
+    {
+      "name": "mission_extract-case-closed",
+      "mission": "mission_extract",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8ce9949b7be5b89edcaad90f54538c5abfa5c00388d01423aa70807714c70925"
+    },
+    {
+      "name": "mission_extract-case-closed",
+      "mission": "mission_extract",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8ce9949b7be5b89edcaad90f54538c5abfa5c00388d01423aa70807714c70925"
+    },
+    {
+      "name": "mission_extract-case-closed",
+      "mission": "mission_extract",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8ce9949b7be5b89edcaad90f54538c5abfa5c00388d01423aa70807714c70925"
+    },
+    {
+      "name": "mission_extract-case-closed",
+      "mission": "mission_extract",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "25a6490882ba75cabd4055608f57b558d70063959d8c26612544ed99fb4c01d1"
+    },
+    {
+      "name": "mission_extract-case-open",
+      "mission": "mission_extract",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "be6c7c4c083b695669b209d2fc21443478665649d518868ea318b41e3dea2160"
+    },
+    {
+      "name": "mission_extract-case-open",
+      "mission": "mission_extract",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "be6c7c4c083b695669b209d2fc21443478665649d518868ea318b41e3dea2160"
+    },
+    {
+      "name": "mission_extract-case-open",
+      "mission": "mission_extract",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "be6c7c4c083b695669b209d2fc21443478665649d518868ea318b41e3dea2160"
+    },
+    {
+      "name": "mission_extract-case-open",
+      "mission": "mission_extract",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "3db94a541a5592e2f4db5d41427b4774ba00a8a2e4d93a1f9c011e8a9694509a"
+    },
+    {
+      "name": "mission_salvage-chest-closed",
+      "mission": "mission_salvage",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "c239fc30817b707e539bee9e45713b10742accfbcc06d9d895b452f47e4a0c3e"
+    },
+    {
+      "name": "mission_salvage-chest-closed",
+      "mission": "mission_salvage",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "c239fc30817b707e539bee9e45713b10742accfbcc06d9d895b452f47e4a0c3e"
+    },
+    {
+      "name": "mission_salvage-chest-closed",
+      "mission": "mission_salvage",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "c239fc30817b707e539bee9e45713b10742accfbcc06d9d895b452f47e4a0c3e"
+    },
+    {
+      "name": "mission_salvage-chest-closed",
+      "mission": "mission_salvage",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "ed55f97e3209fe2dd158f71fc3bc5ada67fc7ea8bc6391f3ed83a1054b46ecbe"
+    },
+    {
+      "name": "mission_salvage-chest-open",
+      "mission": "mission_salvage",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "17a4656aa582805da902ff0ab39c4e699ec782cdd465f02deb0a9a76b177acff"
+    },
+    {
+      "name": "mission_salvage-chest-open",
+      "mission": "mission_salvage",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "17a4656aa582805da902ff0ab39c4e699ec782cdd465f02deb0a9a76b177acff"
+    },
+    {
+      "name": "mission_salvage-chest-open",
+      "mission": "mission_salvage",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "17a4656aa582805da902ff0ab39c4e699ec782cdd465f02deb0a9a76b177acff"
+    },
+    {
+      "name": "mission_salvage-chest-open",
+      "mission": "mission_salvage",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "5dddd42914f80c4fa84fdfcf3497bad38cdf4892046aa5f39286cb61d8a6f1bc"
+    },
+    {
+      "name": "mission_salvage-case-closed",
+      "mission": "mission_salvage",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "7a8fe6af5b6beeee1c325f90692b8b3b24f82b3ad9fb751b33004a6e17d254e7"
+    },
+    {
+      "name": "mission_salvage-case-closed",
+      "mission": "mission_salvage",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "7a8fe6af5b6beeee1c325f90692b8b3b24f82b3ad9fb751b33004a6e17d254e7"
+    },
+    {
+      "name": "mission_salvage-case-closed",
+      "mission": "mission_salvage",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "7a8fe6af5b6beeee1c325f90692b8b3b24f82b3ad9fb751b33004a6e17d254e7"
+    },
+    {
+      "name": "mission_salvage-case-closed",
+      "mission": "mission_salvage",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "26be4a281b570a865802fa34ef7bc06bccb9df594c14dced4020b4eace3dcbb7"
+    },
+    {
+      "name": "mission_salvage-case-open",
+      "mission": "mission_salvage",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "435aeed704f7167b2d23671e6d698e0ce3bda33f85d97c753a491351625d1019"
+    },
+    {
+      "name": "mission_salvage-case-open",
+      "mission": "mission_salvage",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "435aeed704f7167b2d23671e6d698e0ce3bda33f85d97c753a491351625d1019"
+    },
+    {
+      "name": "mission_salvage-case-open",
+      "mission": "mission_salvage",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "435aeed704f7167b2d23671e6d698e0ce3bda33f85d97c753a491351625d1019"
+    },
+    {
+      "name": "mission_salvage-case-open",
+      "mission": "mission_salvage",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "8137b5b90e084aae7880b1ebf34c4900aa72fe35101b5683b7705c39465a6d0e"
+    },
+    {
+      "name": "mission_survival-chest-closed",
+      "mission": "mission_survival",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "e62611957d6fe2e9983e2f4e3287ac4e8c96b4b435f894f226062a5af37e6f6f"
+    },
+    {
+      "name": "mission_survival-chest-closed",
+      "mission": "mission_survival",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "e62611957d6fe2e9983e2f4e3287ac4e8c96b4b435f894f226062a5af37e6f6f"
+    },
+    {
+      "name": "mission_survival-chest-closed",
+      "mission": "mission_survival",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "e62611957d6fe2e9983e2f4e3287ac4e8c96b4b435f894f226062a5af37e6f6f"
+    },
+    {
+      "name": "mission_survival-chest-closed",
+      "mission": "mission_survival",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "0c9f1843e375ff90513c1644b905568ce715d3e0d66b5bb6e00c5dec84f56b25"
+    },
+    {
+      "name": "mission_survival-chest-open",
+      "mission": "mission_survival",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "0ce837cf747b7255c50a86217bcd764bdaf0d42ac82fd1551c3825f89c6a7500"
+    },
+    {
+      "name": "mission_survival-chest-open",
+      "mission": "mission_survival",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "0ce837cf747b7255c50a86217bcd764bdaf0d42ac82fd1551c3825f89c6a7500"
+    },
+    {
+      "name": "mission_survival-chest-open",
+      "mission": "mission_survival",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "0ce837cf747b7255c50a86217bcd764bdaf0d42ac82fd1551c3825f89c6a7500"
+    },
+    {
+      "name": "mission_survival-chest-open",
+      "mission": "mission_survival",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "c63d8ea82958d324fdef90fcc7f923e918264f2c977c00226c8897e82466f286"
+    },
+    {
+      "name": "mission_survival-case-closed",
+      "mission": "mission_survival",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8839df648faf9527bb7884cee65f7dd6c12ba6415ace1ce17575602a292b46f1"
+    },
+    {
+      "name": "mission_survival-case-closed",
+      "mission": "mission_survival",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8839df648faf9527bb7884cee65f7dd6c12ba6415ace1ce17575602a292b46f1"
+    },
+    {
+      "name": "mission_survival-case-closed",
+      "mission": "mission_survival",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8839df648faf9527bb7884cee65f7dd6c12ba6415ace1ce17575602a292b46f1"
+    },
+    {
+      "name": "mission_survival-case-closed",
+      "mission": "mission_survival",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "615819cb956a46d746d3bad0ec79f70e460f13a1838d03f7aab4f83a979261ee"
+    },
+    {
+      "name": "mission_survival-case-open",
+      "mission": "mission_survival",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "6f2a6cec4cedc4162b760975ca23c3feb0ecb54ad084783e543ec02851b47a39"
+    },
+    {
+      "name": "mission_survival-case-open",
+      "mission": "mission_survival",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "6f2a6cec4cedc4162b760975ca23c3feb0ecb54ad084783e543ec02851b47a39"
+    },
+    {
+      "name": "mission_survival-case-open",
+      "mission": "mission_survival",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "6f2a6cec4cedc4162b760975ca23c3feb0ecb54ad084783e543ec02851b47a39"
+    },
+    {
+      "name": "mission_survival-case-open",
+      "mission": "mission_survival",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "630b30452c2cac0343640c293212293eafe231253ee9ea580fffeb89067e046a"
+    }
+  ],
+  "totals": {
+    "scenes": 12,
+    "interactions": 12,
+    "pixelParityComparisons": 48,
+    "previewConditions": 5,
+    "alphaCompositions": 6
+  },
+  "files": [
+    {
+      "path": "interactive-props-extract.png",
+      "sha256": "13c29889f9b7df71bcc68d1c550304177d6f2f5202c7360616c2a35db4ac8931"
+    },
+    {
+      "path": "interactive-props-salvage.png",
+      "sha256": "183c191d0d4baed7ffb4bfb8fec6d4c33e4a91eee83e013d1741b80f5529c5f1"
+    },
+    {
+      "path": "interactive-props-survival.png",
+      "sha256": "2f6ba27e005c21c8a30baf2eeafe9c716a999fd5884fa80de7b206a3a15db24e"
+    },
+    {
+      "path": "interactive-props-choice-preview.png",
+      "sha256": "7de388a1d05228d3581103a32f6909886742a865f84cf118bbe955000239a1cb"
+    },
+    {
+      "path": "placement-pairs.png",
+      "sha256": "679f59d5358fa6413df503b4dc68344e8592313a73266338549ac2081176c14f"
+    },
+    {
+      "path": "medical-alpha-native-probe.png",
+      "sha256": "811505e3301a819ebb2d9ff66e6c14a25e301812d8ef10592509672a48176cf6"
+    }
+  ],
+  "limitations": [
+    "Scenes use genuine mission plans and interaction functions, with player/actor positions staged for inspection.",
+    "A one-HP stationary elite fixture exercises the existing weapon-hit/kill/drop path. It is not a normal difficulty playthrough.",
+    "Hostiles are replaced after state transitions by two stable Bishop-copy fixtures solely for depth inspection.",
+    "Medical last-dose exhaustion uses a staged reserve/progress fixture; normal complete treatment is also exercised.",
+    "The modal preview uses the actual canvas helper at its CSS sizes; no browser DOM layout, touch input or phone test is claimed.",
+    "The ORI images are static state illustrations, not a frame-perfect hinge animation or measured 3D geometry.",
+    "The medical open pose is slightly more frontal; measured contact drift remains within the root-approved 1.1-game-pixel tolerance."
+  ]
+}

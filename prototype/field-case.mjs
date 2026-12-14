@@ -1,4 +1,5 @@
 import {FILM_MISSIONS} from "./franchise-roster.mjs";
+import {equipmentPropArtwork,drawEquipmentProp,drawEquipmentPropGauge} from "./interactive-prop-art-v165.mjs";
 export const dressingRadius = 48;
 const dressingTicks = 60;
 const treatment = 4;
@@ -76,10 +77,11 @@ export function loadFieldCaseArt() {
   return art;
 }
 
-export function drawFieldCase(ctx,kit,tick,art) {
+export function drawFieldCase(ctx,kit,tick,art,paintActor,paintOverlay) {
   if (!kit.site) return;
   const {x,y,openedAt,progress} = kit.site;
-  const img = kit.reserve && tick-openedAt >= 18 ? art.open : art.closed;
+  const state=kit.reserve && tick-openedAt >= 18 ? "open" : "closed",img=art[state];
+  const authored=equipmentPropArtwork(ctx,"prop_field_case",state);
   ctx.save();
   if (kit.reserve) {
     ctx.strokeStyle = "#a9dfd768";
@@ -87,10 +89,19 @@ export function drawFieldCase(ctx,kit,tick,art) {
     ctx.beginPath(); ctx.arc(x,y,dressingRadius,0,2*Math.PI); ctx.stroke();
     ctx.setLineDash([]);
   }
-  if (img.naturalWidth) ctx.drawImage(img,x-18,y-24,36,29);
+  if(authored){
+    const draw=()=>drawEquipmentProp(ctx,authored,x,y);
+    if(paintActor)paintActor(y,draw);else draw();
+  }else if (img.naturalWidth) ctx.drawImage(img,x-18,y-24,36,29);
   if (progress) {
-    ctx.fillStyle = "#112527"; ctx.fillRect(x-13,y+9,26,3);
-    ctx.fillStyle = "#99efda"; ctx.fillRect(x-13,y+9,26*progress/dressingTicks,3);
+    if(authored){
+      const draw=()=>drawEquipmentPropGauge(ctx,authored,x,y,progress/dressingTicks);
+      if(paintOverlay)paintOverlay(draw);else draw();
+    }else{
+      ctx.fillStyle = "#112527"; ctx.fillRect(x-13,y+9,26,3);
+      ctx.fillStyle = "#99efda"; ctx.fillRect(x-13,y+9,26*progress/dressingTicks,3);
+    }
   }
   ctx.restore();
+  return authored??undefined;
 }

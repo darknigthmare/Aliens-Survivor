@@ -54,9 +54,10 @@ function paint() {
   const architectureFace=entries.some(([,candidate])=>(candidate.subjectId??candidate.id)===(e.subjectId??id)&&candidate.runtimeUse==="authored_architecture_face");
   if(architectureFace)$("view-coverage").textContent="Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.";
   if(e.runtimeUse==="authored_architecture_face")$("projection").textContent="Trois quarts · parement sud en coupe basse";
-  const propStateLabel=({standby:"veille",online:"actif",sealed:"scellée",open:"ouverte"})[e.propState];
+  const propStateLabel=e.subjectId==="prop_evolution_chest"?({closed:"fermé",open:"ouvert"})[e.propState]:({standby:"veille",online:"actif",sealed:"scellée",closed:"fermée",open:"ouverte"})[e.propState];
   if(e.runtimeUse==="authored_interactive_prop_state"){
-    $("view-coverage").textContent="Trois quarts : état "+propStateLabel+" dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.";
+    const stateUse=e.subjectId==="prop_evolution_chest"?"Le coffre ouvert apparaît seulement pendant un choix de récompense en attente ; une récompense immédiate retire le coffre.":e.subjectId==="prop_field_case"?"La mallette posée s’ouvre après son déploiement tant qu’il reste des soins ; portée, elle n’est plus dessinée au sol.":"L’état change après interaction.";
+    $("view-coverage").textContent="Trois quarts : état "+propStateLabel+" dessiné pour la scène fixe, sans miroir. Zénithale : les images "+(e.subjectId==="prop_field_case"?"V120":"V113")+" restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. "+stateUse;
     $("projection").textContent="Trois quarts · scène fixe face sud";
   }
   $("source-work").textContent=e.sourceWork??e.work??e.source??e.origin??"voir la fiche de production";

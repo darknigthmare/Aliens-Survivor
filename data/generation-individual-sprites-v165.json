@@ -1,0 +1,1413 @@
+{
+  "version": 165,
+  "baseCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "baseTree": "06ddf63e4aa9d494b781b69dead4deeae670a237",
+  "batchState": "complete",
+  "scope": "Four explicit states of existing ORI chest and medical-case props, and distinct authored E/W plus revised dorsal views for the contact Lethe cultist and light W-Y PMC. Historical definitions and gameplay roles remain intact.",
+  "summary": {
+    "toolCalls": 14,
+    "generatedOutputs": 14,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 10,
+    "newRuntimePngs": 10,
+    "notSelectedAfterQa": 4,
+    "pendingReviewOutputs": 0
+  },
+  "references": [
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/environment/colony_hangar/v113/evolution_chest.png",
+      "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+      "sha256": "45b496945744c5be5f8c6bc342f6c9bd45eb6427b8eec66ac3008bf0bf7924f1",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design and state identity."
+    },
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/equipment/field_case/closed.png",
+      "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+      "sha256": "8257c71c7a97a91efb39edea9d3d17378161f5bb73e4e8e29f9e5735cb2178c8",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design and state identity."
+    },
+    {
+      "kind": "historical_original_game_master",
+      "path": "masters/v120/field-case/states.webp",
+      "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+      "sha256": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original prop construction and state reference."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v165-prop_evolution_chest__three_quarter_closed",
+      "sourceOutputFile": "exec-37871b23-e350-4426-98d7-2256a8f33f4a.png",
+      "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c",
+      "sourceWork": "ORI",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+    },
+    {
+      "kind": "historical_original_game_master",
+      "path": "masters/hangar_v113/archive_case.png",
+      "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+      "sha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Construction of hinges and empty fitted interior only; keep the evolution chest ochre identity, not the archive blue bands.",
+      "constructionOnly": true
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v165-cultist",
+      "filename": "cultist.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2023/07/cultist.jpg",
+      "sourcePage": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+      "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5",
+      "bytes": 108012,
+      "sourceWork": "G23",
+      "subjectId": "fr_lethe_cultist",
+      "sourceClass": "game_visual_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "main_final_costume: Corps entier de face légèrement de trois quarts : calot brun, lunettes rondes sombres, T-shirt olive, petit marquage poitrine, pantalon olive, deux ceintures, poche hanche droite anatomique, bande claire cuisse gauche anatomique, bottes noires et pioche portée à l’épaule droite.",
+      "attribution": "AvPGalaxy, guide des ennemis de Aliens: Dark Descent ; origine exacte du fichier/capture non retracée.",
+      "limitations": "Un seul côté complet et pas de dos ; image de modèle du jeu présentée par un guide secondaire, sans timecode ni auteur de capture certifié.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v165-raymond-sebastien-darwin-era-fanatics02",
+      "filename": "raymond-sebastien-darwin-era-fanatics02.jpg",
+      "url": "https://cdna.artstation.com/p/assets/images/images/064/738/238/4k/raymond-sebastien-darwin-era-fanatics02.jpg?1688633816",
+      "sourcePage": "https://sebray.artstation.com/projects/JvgEP0",
+      "sha256": "6eb5ae0ee56149814bbc02aba1173196465581b0d2eec6de590d2d8230543041",
+      "bytes": 1044525,
+      "sourceWork": "G23",
+      "subjectId": "fr_lethe_cultist",
+      "sourceClass": "primary_production_artist",
+      "inspectedBeforeGeneration": true,
+      "role": "body_shape_and_workwear: Planche de concepts humains ordinaires : mineurs en vêtements de travail, ceintures/poches, bottes, outils improvisés. Plusieurs faces et trois quarts.",
+      "attribution": "Raymond Sebastien; portfolio personnel ArtStation, créateur de concepts personnages pour Tindalos.",
+      "limitations": "Concepts monochromes, variantes non garanties finales ; ne pas transférer automatiquement une arme à feu au costume à pioche.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v165-raymond-sebastien-cultist-attitude01",
+      "filename": "raymond-sebastien-cultist-attitude01.jpg",
+      "url": "https://cdna.artstation.com/p/assets/images/images/064/738/232/4k/raymond-sebastien-cultist-attitude01.jpg?1688633810",
+      "sourcePage": "https://sebray.artstation.com/projects/JvgEP0",
+      "sha256": "c5c9b9daab0492a0055c1aa5cd4163645b34f87b8a23d832e2e7abd50ce21e00",
+      "bytes": 268486,
+      "sourceWork": "G23",
+      "subjectId": "fr_lethe_cultist",
+      "sourceClass": "primary_production_artist",
+      "inspectedBeforeGeneration": true,
+      "role": "face_family_only: Deux études de têtes humaines, face et trois quarts, cheveux courts et traits creusés.",
+      "attribution": "Raymond Sebastien; même portfolio primaire.",
+      "limitations": "Têtes seulement ; aucune preuve supplémentaire pour dos, pieds ou couleurs du costume final.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v165-PMCM39ACMSI",
+      "filename": "PMCM39ACMSI.png",
+      "url": "https://static.wikia.nocookie.net/avp/images/e/e2/PMCM39ACMSI.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "5675f245451776d764ccab2843564ede7112effa46107180b882b1945de8b1fd",
+      "bytes": 34372,
+      "sourceWork": "G13",
+      "subjectId": "fr_wy_pmc",
+      "sourceClass": "released_game_visual_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "main_final_costume_front: Face et haut du corps : casquette claire W-Y, cagoule noire, armure grise segmentée, sangles sombres, manches retroussées et avant-bras nus, gants, arme compacte, voyant rouge d’épaule.",
+      "attribution": "Xenopedia/Fandom ; visuel du PMC de Aliens: Colonial Marines, auteur de capture non tracé.",
+      "limitations": "Pieds hors cadre ; suffixe SI du fichier ne prouve pas à lui seul un chapitre ou un timecode.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v165-SidePMCM39ACMSI",
+      "filename": "SidePMCM39ACMSI.png",
+      "url": "https://static.wikia.nocookie.net/avp/images/7/7f/SidePMCM39ACMSI.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "c175f33db55227bc8bf56043544cdecac54a78ede6b71bcfd5dab5a4281013a6",
+      "bytes": 55516,
+      "sourceWork": "G13",
+      "subjectId": "fr_wy_pmc",
+      "sourceClass": "released_game_visual_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "main_final_costume_side: Profil/trois quarts : casquette claire, cagoule, écharpe orange, gilet et épaules gris clair, poches et gants ; arme compacte tenue à deux mains ; figure secondaire partiellement de dos.",
+      "attribution": "Xenopedia/Fandom ; même page PMC.",
+      "limitations": "Bas des jambes coupé ; dos complet absent.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v165-PMCsM39sSI",
+      "filename": "PMCsM39sSI.png",
+      "url": "https://static.wikia.nocookie.net/avp/images/f/fa/PMCsM39sSI.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "187ceb3061b54760098522bbbd7f54c1c1b19edc5ac49c97828f936acf434bbd",
+      "bytes": 42150,
+      "sourceWork": "G13",
+      "subjectId": "fr_wy_pmc",
+      "sourceClass": "released_game_visual_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "final_body_scale_and_legs: Deux PMC en déplacement ; casquette claire, armure, pantalons, genouillères et bottes visibles jusqu’au sol. Offre une confirmation en jeu de la silhouette entière.",
+      "attribution": "Xenopedia/Fandom ; légende « PMCs entering the Sulaco’s hypersleep chamber ».",
+      "limitations": "Image sombre et modeste en résolution ; détails fins des semelles non lisibles, pas de vue arrière entière.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v165-ACMPMC4",
+      "filename": "ACMPMC4.jpg",
+      "url": "https://static.wikia.nocookie.net/avp/images/a/a6/ACMPMC4.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "8da143bb1cb2cbdbab5e8a59e2fce6858f4871e621988959c5a46c18bb9c5dd5",
+      "bytes": 132282,
+      "sourceWork": "G13",
+      "subjectId": "fr_wy_pmc",
+      "sourceClass": "production_concept_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "secondary_body_back_and_boots: Corps entier, variantes de sangles/armes, dos du gilet et retournements de tête ; pantalon clair, genouillères noires, protections tibiales et bottes noires.",
+      "attribution": "Feuille WY GRUNT CHARACTER SHEET avec logos SEGA / 20th Century Fox / Gearbox / TimeGate. Galerie PMC attribuant sa première planche à Manuel Gomez ; cette image n’a pas de crédit individuel visible, attribution de série à confirmer.",
+      "limitations": "Concept réhébergé, pas image finale du jeu ; casquette noire du concept à remplacer par la casquette claire attestée dans les captures. Ne pas importer toutes les variantes de sangles ou armes.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v165-prop_field_case__three_quarter_closed",
+      "sourceOutputFile": "exec-26ef4572-0408-43c5-aaa8-1fc636096ed8.png",
+      "sha256": "dfe813dd86a520a6e18f8302cd8340db6573cedaafd16737de9c25775dda04a7",
+      "sourceWork": "ORI",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v165-prop_field_case__three_quarter_closed_alpha_correction",
+      "sourceOutputFile": "exec-96bf89b1-2086-4d2a-9d9a-abd0830d99f0.png",
+      "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75",
+      "sourceWork": "ORI",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+    },
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/equipment/field_case/open.png",
+      "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+      "sha256": "356124b8508985dd198b925662d26a7110acf5d5b9a4e114cf2cc400fd80778e",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design and state identity."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v165-fr_lethe_cultist__three_quarter_east",
+      "sourceOutputFile": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+      "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+      "sourceWork": "G23",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+    },
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/characters/individual_v145/fr_dd_cultist.png",
+      "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+      "sha256": "ae33d3d6ad6b4c1ba9b6d1481d18fa603e0f4d9b29526c9ab276ab92a1105c07",
+      "sourceWork": "G23",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design and state identity."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v165-fr_wy_pmc__three_quarter_east",
+      "sourceOutputFile": "exec-2cb02617-1e5f-4ec1-ba20-c02c345d1cb4.png",
+      "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+      "sourceWork": "G13",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v165-fr_lethe_cultist__three_quarter_west",
+      "sourceOutputFile": "exec-1a0185bd-9444-475e-b3d4-f268a394949b.png",
+      "sha256": "3c59272a8693bd1193660642d8f4e56c4ef0101d11494adccf0619e19d7a3cf1",
+      "sourceWork": "G23",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+    },
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/characters/individual_v145/fr_wy_pmc.png",
+      "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+      "sha256": "f59c612279a9d1a509bf88c0c52d3a12223f591478ce938a9bb3cd24735317c9",
+      "sourceWork": "G13",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design and state identity."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v165-fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+      "sourceOutputFile": "exec-f0bb9ec2-6534-423b-907d-0fc1dd77ec99.png",
+      "sha256": "d85130a0f1e4df3a0b368a250cd984e0ef6056c7d77235abb8a3cff59b21eeff",
+      "sourceWork": "G23",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v165-fr_wy_pmc__three_quarter_west",
+      "sourceOutputFile": "exec-ad8002da-118a-41b3-8bd2-a386517ae950.png",
+      "sha256": "acee809ea858323bcbacd578ed21a600b872a17c6ce26b218db280cfa00e3cbc",
+      "sourceWork": "G13",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v165-HicksvsMercs",
+      "filename": "HicksvsMercs.jpg",
+      "url": "https://static.wikia.nocookie.net/avp/images/e/e6/HicksvsMercs.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "744d08bdc0e9b17371281e409d7a5d37bdaa4d0e5f43042d9e02fa51f2aec2e6",
+      "bytes": 32842,
+      "sourceWork": "G13",
+      "subjectId": "fr_wy_pmc",
+      "sourceClass": "released_game_visual_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "final_upper_back_and_side: Haut du corps en trois quarts latéral : cagoule, casquette claire avec logo, étoffe orangée au cou, voyant rouge en haut du dos/épaule, plaque épaule avec petit insigne.",
+      "attribution": "Xenopedia/Fandom ; légende « A PMC battling inside the Sulaco ».",
+      "limitations": "Cadrage à la hanche ; action et éclairage coloré ne donnent pas une teinte neutre absolue.",
+      "imagePublishedInRepository": false
+    }
+  ],
+  "attempts": [
+    {
+      "attemptId": "v165-prop_evolution_chest__three_quarter_closed",
+      "subjectId": "prop_evolution_chest",
+      "targetId": "prop_evolution_chest__three_quarter_closed",
+      "requestId": "prop_evolution_chest__three_quarter_closed",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create one independent finished game sprite of the CLOSED EVOLUTION CHEST in the reference image. This is an original prop already established in our game; faithfully preserve its identity. Use the reference for the squarish rugged dark olive metal case, two parallel ochre yellow stripes crossing the lid and continuing on the case, exactly two long raised structural ribs on the lid, four large rounded brushed steel corner protectors with visible bolts, and two silver latches on the front. No medical cross, no blue stripes, no new symbols or text. Redraw it as a carefully proportioned 2D game asset with realistic hand-painted industrial materials, readable silhouette and restrained wear. Camera: fixed orthographic three-quarter game view, looking down about 35 degrees from the horizon, with the front latches facing south and slightly toward the viewer's right so the top, front, and left side have coherent perspective. Maintain the relatively shallow robust case depth and the near-square footprint from the reference; this is a portable case, not a tall cargo trunk. Entire object including all corners and latches visible, lid firmly shut. One case only, no alternate views, no sheet, no scenery, no floor, no shadow plane, no glow, no UI. True transparent background. Center the complete silhouette with at least 8 percent clear margin on every edge. High resolution crisp edges and realistic restrained highlights, consistent neutral overhead-left lighting.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/environment/colony_hangar/v113/evolution_chest.png",
+          "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+          "sha256": "45b496945744c5be5f8c6bc342f6c9bd45eb6427b8eec66ac3008bf0bf7924f1",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing original game design and state identity."
+        }
+      ],
+      "startedAt": "2026-12-14T11:58:00.478Z",
+      "finishedAt": "2026-12-14T11:59:14.212Z",
+      "receiptFile": "generation-receipts-initial.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-37871b23-e350-4426-98d7-2256a8f33f4a.png",
+        "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c",
+        "bytes": 1363282,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          120,
+          216,
+          1145,
+          1027
+        ],
+        "alphaCounts": {
+          "zero": 915158,
+          "low1to31": 10260,
+          "atLeast32": 647098
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v165/prop_evolution_chest__three_quarter_closed.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_closed",
+      "subjectId": "prop_field_case",
+      "targetId": "prop_field_case__three_quarter_closed",
+      "requestId": "prop_field_case__three_quarter_closed",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create one independent finished game sprite of the CLOSED FIELD MEDICAL CASE shown in the attached reference images. Image 1 is the established closed sprite; image 2 shows the same original game prop in both states only to clarify its materials and construction. Output exactly ONE closed case. Preserve the broad rectangular low-profile worn olive hard shell, two raised lid ribs, blue horizontal band with a centered off-white medical plus cross, two metal front latches, black ribbed folding handle centered on the front, clipped reinforced corners, side vent-like ridges, and realistic restrained scuffs. Keep the cross as a simple plain medical plus symbol, no red color and no lettering. Do not mix in chest corner plates or ochre stripes. Redraw as a proportionate detailed 2D game asset, realistic hand-painted industrial materials with a readable silhouette. Camera: orthographic three-quarter game view looking down about 35 degrees from the horizon; front handle faces south and slightly to the viewer's right, showing the top, front and left side in coherent perspective. The lid is firmly shut; preserve its wide, shallow portable-case proportions. Whole body, handle and both latches fully visible. One object only, no sheet, no alternate state, no scenery, no floor, no ground shadow, no glow, no UI. True transparent background. Center full silhouette with at least 8 percent clear margin around every edge. Neutral overhead-left light; crisp clean alpha edges.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/equipment/field_case/closed.png",
+          "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+          "sha256": "8257c71c7a97a91efb39edea9d3d17378161f5bb73e4e8e29f9e5735cb2178c8",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing original game design and state identity."
+        },
+        {
+          "kind": "historical_original_game_master",
+          "path": "masters/v120/field-case/states.webp",
+          "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+          "sha256": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing original prop construction and state reference."
+        }
+      ],
+      "startedAt": "2026-12-14T11:58:00.478Z",
+      "finishedAt": "2026-12-14T11:58:32.722Z",
+      "receiptFile": "generation-receipts-initial.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-26ef4572-0408-43c5-aaa8-1fc636096ed8.png",
+        "sha256": "dfe813dd86a520a6e18f8302cd8340db6573cedaafd16737de9c25775dda04a7",
+        "bytes": 2249040,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          93,
+          139,
+          1453,
+          867
+        ],
+        "alphaCounts": {
+          "zero": 790018,
+          "low1to31": 16234,
+          "atLeast32": 766612
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Superseded by the received transparency correction. The initial RGB appearance alone did not establish an opaque halo; this is a QA selection decision, not a technical failure or service refusal."
+      }
+    },
+    {
+      "attemptId": "v165-prop_evolution_chest__three_quarter_open",
+      "subjectId": "prop_evolution_chest",
+      "targetId": "prop_evolution_chest__three_quarter_open",
+      "requestId": "prop_evolution_chest__three_quarter_open",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create the OPEN state of the exact evolution chest in image 1, as one independent 2D game sprite. Image 1 is the design and camera authority: same near-square shallow dark olive body, two ochre yellow stripes, reinforced steel corners, two front silver latches, same realistic industrial wear. Image 2 is ONLY the shared construction reference for the two rear hinges and black fitted foam interior with two empty rectangular recesses; do not copy its blue stripes or its two-view sheet. Raise the lid naturally on the rear hinges to approximately 100 degrees, revealing the empty fitted foam insert. Retain the same body dimensions and orthographic three-quarter camera, about 35 degrees down from the horizon, front toward south and slightly to viewer's right. Keep the entire raised lid and entire base visible. Preserve the same color and lighting as image 1; the inside lid is olive and its edges may reveal the ochre bands. Empty case: no rewards, weapons, devices, floating particles or glow. Exactly one open chest, no alternate views, no floor, no shadow plane, no UI. True transparent background, clean cutout with no halo. Center the complete silhouette with at least 8 percent clear margin on all sides. Crisp restrained realistic game artwork.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-prop_evolution_chest__three_quarter_closed",
+          "sourceOutputFile": "exec-37871b23-e350-4426-98d7-2256a8f33f4a.png",
+          "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "historical_original_game_master",
+          "path": "masters/hangar_v113/archive_case.png",
+          "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+          "sha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Construction of hinges and empty fitted interior only; keep the evolution chest ochre identity, not the archive blue bands.",
+          "constructionOnly": true
+        }
+      ],
+      "startedAt": "2026-12-14T12:01:18.486Z",
+      "finishedAt": "2026-12-14T12:03:45.346Z",
+      "receiptFile": "generation-receipts-batch2.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-d88d6546-8c24-4057-8f1b-8f7b5b260f81.png",
+        "sha256": "5aef74f2c02c8cea41a37c4768bd9d9f3a6235616040da723498045cf5df111b",
+        "bytes": 1794089,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          151,
+          62,
+          1100,
+          1156
+        ],
+        "alphaCounts": {
+          "zero": 735563,
+          "low1to31": 13490,
+          "atLeast32": 823463
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v165/prop_evolution_chest__three_quarter_open.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_east",
+      "subjectId": "fr_lethe_cultist",
+      "targetId": "fr_lethe_cultist__three_quarter",
+      "requestId": "fr_lethe_cultist__three_quarter_east",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create one independent full-body 2D game enemy sprite of the ordinary Darwin Era miner cultist from Aliens: Dark Descent shown in reference 1. Faithfully reconstruct THAT final-game outfit and natural slim adult proportions. The later concept sheets support the costume and gaunt face only; do not blend different variants. Brown folded cloth side cap, round dark-lens goggles with slim light metal rims, worn olive short-sleeve crewneck shirt with small ochre chest marking, exposed ordinary human forearms and hands, olive/dark brown work trousers, one broad straight belt and one lower diagonal belt, a small dark rectangular pouch on his ANATOMICAL RIGHT hip, a pale horizontal cloth band around his ANATOMICAL LEFT thigh just above the knee, dark tall lace-up work boots. Carry his actual black-and-yellow-handled metal mining pickaxe, matching reference 1, in both hands in a credible ready stance; not an axe, sword, gun or ceremonial pole. Use the screenshot for actual accessory placement and palette. View: orthographic three-quarter survival-game camera looking down about 35 degrees, the character is standing and facing EAST toward the right side of the image, with head, torso, feet and pickaxe consistently aligned to that direction. Full body and entire tool in frame. A single articulated painted sprite with realistic textures and clear silhouette, no giant head or bodybuilder muscles, no added armor or mask, no gore. Neutral overhead-left light; no warm scene lighting. Transparent background, no scenery, floor, ground shadow, smoke, halo, lettering or UI. At least 8 percent transparent margin around every part. One figure, one pose, no sheet.",
+      "referencedImages": [
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-cultist",
+          "filename": "cultist.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2023/07/cultist.jpg",
+          "sourcePage": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+          "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5",
+          "bytes": 108012,
+          "sourceWork": "G23",
+          "subjectId": "fr_lethe_cultist",
+          "sourceClass": "game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume: Corps entier de face légèrement de trois quarts : calot brun, lunettes rondes sombres, T-shirt olive, petit marquage poitrine, pantalon olive, deux ceintures, poche hanche droite anatomique, bande claire cuisse gauche anatomique, bottes noires et pioche portée à l’épaule droite.",
+          "attribution": "AvPGalaxy, guide des ennemis de Aliens: Dark Descent ; origine exacte du fichier/capture non retracée.",
+          "limitations": "Un seul côté complet et pas de dos ; image de modèle du jeu présentée par un guide secondaire, sans timecode ni auteur de capture certifié.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-raymond-sebastien-darwin-era-fanatics02",
+          "filename": "raymond-sebastien-darwin-era-fanatics02.jpg",
+          "url": "https://cdna.artstation.com/p/assets/images/images/064/738/238/4k/raymond-sebastien-darwin-era-fanatics02.jpg?1688633816",
+          "sourcePage": "https://sebray.artstation.com/projects/JvgEP0",
+          "sha256": "6eb5ae0ee56149814bbc02aba1173196465581b0d2eec6de590d2d8230543041",
+          "bytes": 1044525,
+          "sourceWork": "G23",
+          "subjectId": "fr_lethe_cultist",
+          "sourceClass": "primary_production_artist",
+          "inspectedBeforeGeneration": true,
+          "role": "body_shape_and_workwear: Planche de concepts humains ordinaires : mineurs en vêtements de travail, ceintures/poches, bottes, outils improvisés. Plusieurs faces et trois quarts.",
+          "attribution": "Raymond Sebastien; portfolio personnel ArtStation, créateur de concepts personnages pour Tindalos.",
+          "limitations": "Concepts monochromes, variantes non garanties finales ; ne pas transférer automatiquement une arme à feu au costume à pioche.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-raymond-sebastien-cultist-attitude01",
+          "filename": "raymond-sebastien-cultist-attitude01.jpg",
+          "url": "https://cdna.artstation.com/p/assets/images/images/064/738/232/4k/raymond-sebastien-cultist-attitude01.jpg?1688633810",
+          "sourcePage": "https://sebray.artstation.com/projects/JvgEP0",
+          "sha256": "c5c9b9daab0492a0055c1aa5cd4163645b34f87b8a23d832e2e7abd50ce21e00",
+          "bytes": 268486,
+          "sourceWork": "G23",
+          "subjectId": "fr_lethe_cultist",
+          "sourceClass": "primary_production_artist",
+          "inspectedBeforeGeneration": true,
+          "role": "face_family_only: Deux études de têtes humaines, face et trois quarts, cheveux courts et traits creusés.",
+          "attribution": "Raymond Sebastien; même portfolio primaire.",
+          "limitations": "Têtes seulement ; aucune preuve supplémentaire pour dos, pieds ou couleurs du costume final.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "startedAt": "2026-12-14T12:01:18.487Z",
+      "finishedAt": "2026-12-14T12:02:28.484Z",
+      "receiptFile": "generation-receipts-batch2.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+        "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+        "bytes": 950036,
+        "dimensions": [
+          1045,
+          1505
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          169,
+          42,
+          962,
+          1492
+        ],
+        "alphaCounts": {
+          "zero": 1135627,
+          "low1to31": 32297,
+          "atLeast32": 404801
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v165/fr_lethe_cultist__three_quarter.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_east",
+      "subjectId": "fr_wy_pmc",
+      "targetId": "fr_wy_pmc__three_quarter",
+      "requestId": "fr_wy_pmc__three_quarter_east",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create one independent full-body 2D enemy sprite of the light Weyland-Yutani PMC from the RELEASED Aliens: Colonial Marines game shown in reference images 1–3. Follow those gameplay captures for the final appearance; image 4 is the production WY GRUNT concept sheet only to clarify trouser, leg armor and harness construction. Preserve a light grey baseball cap with a small dark Weyland-Yutani mark, black balaclava covering head and lower face with exposed eyes, rust-orange neck scarf, off-white/light grey segmented chest armor over a pale rolled-sleeve work shirt, black harness straps and utility pouches, black gloves and elbow pads, grey trousers, black kneepads, pale shin guards, black boots. The red illuminated rectangular identification lamp belongs on the soldier's ANATOMICAL LEFT shoulder; the right hip has the strapped holster. Pale cap is mandatory as seen in the gameplay, not the black cap from the concept and not a helmet. Hold the compact M39 gun as seen in the two close gameplay images in a realistic two-handed ready aim toward screen RIGHT. Right hand on trigger grip, left hand supporting fore-end. Preserve weapon silhouette from the screenshots; no long generic assault rifle, no oversized magazine. Orthographic three-quarter survival-game camera looking down about 35 degrees. Character standing, whole body facing EAST/right, head, torso and feet aligned, natural adult proportions and body depth, full body and whole gun visible with at least 8 percent transparent margin. Crisp realistic hand-painted industrial game sprite, neutral overhead-left light. One figure only, no alternate views or sheet, no scenery, floor, ground shadow, broad glow halo, text or UI; true transparent background.",
+      "referencedImages": [
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-PMCM39ACMSI",
+          "filename": "PMCM39ACMSI.png",
+          "url": "https://static.wikia.nocookie.net/avp/images/e/e2/PMCM39ACMSI.png",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "5675f245451776d764ccab2843564ede7112effa46107180b882b1945de8b1fd",
+          "bytes": 34372,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "released_game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume_front: Face et haut du corps : casquette claire W-Y, cagoule noire, armure grise segmentée, sangles sombres, manches retroussées et avant-bras nus, gants, arme compacte, voyant rouge d’épaule.",
+          "attribution": "Xenopedia/Fandom ; visuel du PMC de Aliens: Colonial Marines, auteur de capture non tracé.",
+          "limitations": "Pieds hors cadre ; suffixe SI du fichier ne prouve pas à lui seul un chapitre ou un timecode.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-SidePMCM39ACMSI",
+          "filename": "SidePMCM39ACMSI.png",
+          "url": "https://static.wikia.nocookie.net/avp/images/7/7f/SidePMCM39ACMSI.png",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "c175f33db55227bc8bf56043544cdecac54a78ede6b71bcfd5dab5a4281013a6",
+          "bytes": 55516,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "released_game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume_side: Profil/trois quarts : casquette claire, cagoule, écharpe orange, gilet et épaules gris clair, poches et gants ; arme compacte tenue à deux mains ; figure secondaire partiellement de dos.",
+          "attribution": "Xenopedia/Fandom ; même page PMC.",
+          "limitations": "Bas des jambes coupé ; dos complet absent.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-PMCsM39sSI",
+          "filename": "PMCsM39sSI.png",
+          "url": "https://static.wikia.nocookie.net/avp/images/f/fa/PMCsM39sSI.png",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "187ceb3061b54760098522bbbd7f54c1c1b19edc5ac49c97828f936acf434bbd",
+          "bytes": 42150,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "released_game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "final_body_scale_and_legs: Deux PMC en déplacement ; casquette claire, armure, pantalons, genouillères et bottes visibles jusqu’au sol. Offre une confirmation en jeu de la silhouette entière.",
+          "attribution": "Xenopedia/Fandom ; légende « PMCs entering the Sulaco’s hypersleep chamber ».",
+          "limitations": "Image sombre et modeste en résolution ; détails fins des semelles non lisibles, pas de vue arrière entière.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-ACMPMC4",
+          "filename": "ACMPMC4.jpg",
+          "url": "https://static.wikia.nocookie.net/avp/images/a/a6/ACMPMC4.jpg",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "8da143bb1cb2cbdbab5e8a59e2fce6858f4871e621988959c5a46c18bb9c5dd5",
+          "bytes": 132282,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "production_concept_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "secondary_body_back_and_boots: Corps entier, variantes de sangles/armes, dos du gilet et retournements de tête ; pantalon clair, genouillères noires, protections tibiales et bottes noires.",
+          "attribution": "Feuille WY GRUNT CHARACTER SHEET avec logos SEGA / 20th Century Fox / Gearbox / TimeGate. Galerie PMC attribuant sa première planche à Manuel Gomez ; cette image n’a pas de crédit individuel visible, attribution de série à confirmer.",
+          "limitations": "Concept réhébergé, pas image finale du jeu ; casquette noire du concept à remplacer par la casquette claire attestée dans les captures. Ne pas importer toutes les variantes de sangles ou armes.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "startedAt": "2026-12-14T12:01:18.487Z",
+      "finishedAt": "2026-12-14T12:03:02.190Z",
+      "receiptFile": "generation-receipts-batch2.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-2cb02617-1e5f-4ec1-ba20-c02c345d1cb4.png",
+        "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+        "bytes": 1728070,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          174,
+          52,
+          851,
+          1501
+        ],
+        "alphaCounts": {
+          "zero": 1053941,
+          "low1to31": 19928,
+          "atLeast32": 498995
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v165/fr_wy_pmc__three_quarter.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_closed_alpha_correction",
+      "subjectId": "prop_field_case",
+      "targetId": "prop_field_case__three_quarter_closed",
+      "requestId": "prop_field_case__three_quarter_closed_alpha_correction",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Edit this one closed field medical case sprite. Preserve its exact silhouette, framing, orthographic camera, proportions, olive shell, two lid ribs, blue band, off-white plus cross, two metal latches, black front handle, materials, scratches and lighting on the solid case. Correct only the surrounding transparency: remove the entire soft brown/olive halo, haze and background glow outside the physical case. Everything outside the precise hard object silhouette must be fully transparent, including the space below the handle and around the corners. The physical case must remain solid and opaque with clean antialiased cutout edges, with no background, floor, outline, drop shadow or ambient fog. One case only, leave comfortable clear transparent margins.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-prop_field_case__three_quarter_closed",
+          "sourceOutputFile": "exec-26ef4572-0408-43c5-aaa8-1fc636096ed8.png",
+          "sha256": "dfe813dd86a520a6e18f8302cd8340db6573cedaafd16737de9c25775dda04a7",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        }
+      ],
+      "startedAt": "2026-12-14T12:01:18.487Z",
+      "finishedAt": "2026-12-14T12:01:49.178Z",
+      "receiptFile": "generation-receipts-batch2.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-96bf89b1-2086-4d2a-9d9a-abd0830d99f0.png",
+        "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75",
+        "bytes": 2193638,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          92,
+          139,
+          1453,
+          867
+        ],
+        "alphaCounts": {
+          "zero": 791710,
+          "low1to31": 14996,
+          "atLeast32": 766158
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v165/prop_field_case__three_quarter_closed.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_open",
+      "subjectId": "prop_field_case",
+      "targetId": "prop_field_case__three_quarter_open",
+      "requestId": "prop_field_case__three_quarter_open",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create the OPEN state of the exact field medical case in image 1, as ONE independent 2D game sprite. Image 1 controls the broad shallow olive hard-shell body, construction, two front metal latches, black ribbed folding handle, weathering, size and orthographic three-quarter camera about 35 degrees above the horizon, front toward south and slightly to viewer's right. Images 2 and 3 show the actual existing interior and are authoritative for content: three neatly stacked rows of paired small cream gauze rolls at the left, three flat sealed silver packets stacked in the central compartment, two larger cream gauze rolls end to end on the right, and a short horizontal enclosed cyan light tube fixed in the inside lid with a short dark cable at its right. Open the lid on its two rear hinges to approximately 100 degrees, preserving the same base shape and body proportions. Inside lid olive with structural molded recesses; retain the blue stripe/medical cross only on the outside surface if naturally visible, do not add a symbol inside. Every supply stays inside its compartment. The entire lid, base, front handle and latches must be visible. One open case only, no closed companion or sheet, no new supplies, no floating particles or broad glow, no UI. Clean opaque physical object on true transparent background, no background haze, floor or ground shadow. Center full silhouette with at least 8 percent clear margin on every edge. Same restrained realistic painted industrial game art and neutral lighting as the closed state.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-prop_field_case__three_quarter_closed_alpha_correction",
+          "sourceOutputFile": "exec-96bf89b1-2086-4d2a-9d9a-abd0830d99f0.png",
+          "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/equipment/field_case/open.png",
+          "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+          "sha256": "356124b8508985dd198b925662d26a7110acf5d5b9a4e114cf2cc400fd80778e",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing original game design and state identity."
+        },
+        {
+          "kind": "historical_original_game_master",
+          "path": "masters/v120/field-case/states.webp",
+          "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+          "sha256": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing original prop construction and state reference."
+        }
+      ],
+      "startedAt": "2026-12-14T12:06:26.032Z",
+      "finishedAt": "2026-12-14T12:07:02.440Z",
+      "receiptFile": "generation-receipts-batch3.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-19348e6b-5df5-467b-bdbb-3070c442a7f2.png",
+        "sha256": "f7a1e0faa8618f557d3016ed7d4e4c30a9ca0dca267767d1f7dad560b277d6cb",
+        "bytes": 2390690,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          220,
+          31,
+          1321,
+          947
+        ],
+        "alphaCounts": {
+          "zero": 696571,
+          "low1to31": 12892,
+          "atLeast32": 863401
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v165/prop_field_case__three_quarter_open.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west",
+      "subjectId": "fr_lethe_cultist",
+      "targetId": "fr_lethe_cultist__three_quarter_west",
+      "requestId": "fr_lethe_cultist__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Draw the opposite authored three-quarter view of this exact ordinary Lethe miner cultist, as one independent 2D game sprite. Image 1 is the accepted east-facing drawing; image 2 is the final-game costume reference. Now he stands facing WEST, toward the LEFT of the image, seen in the same orthographic camera about 35 degrees above the horizon. Rotate the actual character in space, do not horizontally flip the picture. His small pouch remains on his ANATOMICAL RIGHT hip, now mostly on the far side; his pale cloth band stays around his ANATOMICAL LEFT thigh, now the near side and clearly visible. Same brown folded cloth cap, round dark goggles, olive short-sleeve shirt and chest mark, straight upper belt and diagonal lower belt, work trousers, tall lace-up boots, slim adult anatomy and face. Keep the same mining pickaxe and two-handed ready pose oriented toward the left; preserve natural hand anatomy and grip rather than reversing hand roles. Same body scale, coherent foot plane and restrained realistic painted material style as image 1. Whole body, both boots and entire pickaxe included, comfortably centered, at least 8 percent margin. Exactly one figure; no sheet, scenery, floor, cast shadow, fog, halo, lettering or UI. Crisp opaque silhouette on true transparent background.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-fr_lethe_cultist__three_quarter_east",
+          "sourceOutputFile": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+          "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+          "sourceWork": "G23",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-cultist",
+          "filename": "cultist.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2023/07/cultist.jpg",
+          "sourcePage": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+          "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5",
+          "bytes": 108012,
+          "sourceWork": "G23",
+          "subjectId": "fr_lethe_cultist",
+          "sourceClass": "game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume: Corps entier de face légèrement de trois quarts : calot brun, lunettes rondes sombres, T-shirt olive, petit marquage poitrine, pantalon olive, deux ceintures, poche hanche droite anatomique, bande claire cuisse gauche anatomique, bottes noires et pioche portée à l’épaule droite.",
+          "attribution": "AvPGalaxy, guide des ennemis de Aliens: Dark Descent ; origine exacte du fichier/capture non retracée.",
+          "limitations": "Un seul côté complet et pas de dos ; image de modèle du jeu présentée par un guide secondaire, sans timecode ni auteur de capture certifié.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "startedAt": "2026-12-14T12:06:26.033Z",
+      "finishedAt": "2026-12-14T12:08:16.073Z",
+      "receiptFile": "generation-receipts-batch3.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-1a0185bd-9444-475e-b3d4-f268a394949b.png",
+        "sha256": "3c59272a8693bd1193660642d8f4e56c4ef0101d11494adccf0619e19d7a3cf1",
+        "bytes": 1019638,
+        "dimensions": [
+          1045,
+          1505
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          79,
+          37,
+          902,
+          1488
+        ],
+        "alphaCounts": {
+          "zero": 1128281,
+          "low1to31": 30471,
+          "atLeast32": 413973
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Rejected after independent anatomical comparison: the waist pouch, thigh band, chest marking and hand roles moved as in a mirrored east drawing. A genuinely authored west correction was requested."
+      }
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__topdown_revised",
+      "subjectId": "fr_lethe_cultist",
+      "targetId": "fr_lethe_cultist__topdown_revised",
+      "requestId": "fr_lethe_cultist__topdown_revised",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create one corrected TOP-DOWN sprite of this ordinary Lethe miner cultist for our overhead survival game. Images 1 and 2 control the faithful final costume: brown folded side cap, round dark goggles, worn olive short-sleeve shirt, two belts, small dark pouch fixed to his ANATOMICAL RIGHT hip, pale cloth band fixed to his ANATOMICAL LEFT thigh, dark work trousers and tall lace-up boots, slim ordinary adult proportions. He holds the same black/yellow-handled metal mining pickaxe in a credible two-handed ready stance. Image 3 is ONLY a camera/footprint example from our older sprite: use a genuinely vertical 90-degree overhead orthographic camera, seeing the crown of the cap, shoulders and back, strongly foreshortened torso, arms and boots; his head, torso, feet and tool face EAST toward the RIGHT edge. Do not output an upright full-height portrait or a rear view at eye level. Correct the accessory placement to images 1 and 2; unseen back areas should remain plain matching workwear, no invented back armor or emblem. A compact complete top-down figure with both hands, both boots and the whole pickaxe visible; exact one figure, no sheet. Neutral overhead light and realistic hand-painted game materials matching image 1. Clean opaque physical silhouette on true transparent background, no halo, shadow plane, scenery, UI or text, at least 8 percent clear margin.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-fr_lethe_cultist__three_quarter_east",
+          "sourceOutputFile": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+          "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+          "sourceWork": "G23",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-cultist",
+          "filename": "cultist.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2023/07/cultist.jpg",
+          "sourcePage": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+          "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5",
+          "bytes": 108012,
+          "sourceWork": "G23",
+          "subjectId": "fr_lethe_cultist",
+          "sourceClass": "game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume: Corps entier de face légèrement de trois quarts : calot brun, lunettes rondes sombres, T-shirt olive, petit marquage poitrine, pantalon olive, deux ceintures, poche hanche droite anatomique, bande claire cuisse gauche anatomique, bottes noires et pioche portée à l’épaule droite.",
+          "attribution": "AvPGalaxy, guide des ennemis de Aliens: Dark Descent ; origine exacte du fichier/capture non retracée.",
+          "limitations": "Un seul côté complet et pas de dos ; image de modèle du jeu présentée par un guide secondaire, sans timecode ni auteur de capture certifié.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/characters/individual_v145/fr_dd_cultist.png",
+          "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+          "sha256": "ae33d3d6ad6b4c1ba9b6d1481d18fa603e0f4d9b29526c9ab276ab92a1105c07",
+          "sourceWork": "G23",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing original game design and state identity."
+        }
+      ],
+      "startedAt": "2026-12-14T12:06:26.033Z",
+      "finishedAt": "2026-12-14T12:07:38.924Z",
+      "receiptFile": "generation-receipts-batch3.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-3a497a84-c810-4b00-b994-7cee74cdd7fb.png",
+        "sha256": "5aae7c0219eda5b72eb769c96f7e249efa16fdd018d59961de30b8654e25bfd9",
+        "bytes": 1760367,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          196,
+          106,
+          1347,
+          877
+        ],
+        "alphaCounts": {
+          "zero": 1139091,
+          "low1to31": 24324,
+          "atLeast32": 409449
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v165/fr_lethe_cultist__topdown_revised.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west",
+      "subjectId": "fr_wy_pmc",
+      "targetId": "fr_wy_pmc__three_quarter_west",
+      "requestId": "fr_wy_pmc__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Author the WEST-facing three-quarter game sprite of the exact Weyland-Yutani light PMC in image 1, using images 2–3 as final-game costume/weapon references and image 4 only for construction. He faces LEFT across the image, in the same orthographic camera looking down about 35 degrees. This must be a physical turn to the opposite flank, NOT a horizontal mirror. Preserve the character's anatomical sides: the illuminated red lamp is on his ANATOMICAL LEFT shoulder, which is the NEAR shoulder in this west-facing view and lies toward the RIGHT side of the image. His strapped holster remains on the ANATOMICAL RIGHT thigh, on the FAR leg toward the LEFT side of the image, partly occluded if necessary. The gun points LEFT; right hand remains on the trigger/rear grip, left hand supports the fore-end, with natural elbows and fingers. Do not swap hands or mirror the chest/cap markings. Same pale grey W-Y baseball cap, black balaclava, orange scarf, pale segmented armor and rolled-sleeve shirt, black harness/pouches/gloves/elbow pads, grey trousers, black kneepads, pale shin guards, black boots. Same compact M39 gun silhouette from the screenshots, natural adult proportions and readable complete silhouette. Show the whole standing character and entire weapon, with both boots on a coherent plane; at least 8 percent clear margin on all edges. One independently drawn pose, realistic painted industrial game materials and neutral overhead-left illumination, no scene, floor, shadow, broad glow halo or UI. True transparent background.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-fr_wy_pmc__three_quarter_east",
+          "sourceOutputFile": "exec-2cb02617-1e5f-4ec1-ba20-c02c345d1cb4.png",
+          "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+          "sourceWork": "G13",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-PMCM39ACMSI",
+          "filename": "PMCM39ACMSI.png",
+          "url": "https://static.wikia.nocookie.net/avp/images/e/e2/PMCM39ACMSI.png",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "5675f245451776d764ccab2843564ede7112effa46107180b882b1945de8b1fd",
+          "bytes": 34372,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "released_game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume_front: Face et haut du corps : casquette claire W-Y, cagoule noire, armure grise segmentée, sangles sombres, manches retroussées et avant-bras nus, gants, arme compacte, voyant rouge d’épaule.",
+          "attribution": "Xenopedia/Fandom ; visuel du PMC de Aliens: Colonial Marines, auteur de capture non tracé.",
+          "limitations": "Pieds hors cadre ; suffixe SI du fichier ne prouve pas à lui seul un chapitre ou un timecode.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-SidePMCM39ACMSI",
+          "filename": "SidePMCM39ACMSI.png",
+          "url": "https://static.wikia.nocookie.net/avp/images/7/7f/SidePMCM39ACMSI.png",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "c175f33db55227bc8bf56043544cdecac54a78ede6b71bcfd5dab5a4281013a6",
+          "bytes": 55516,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "released_game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume_side: Profil/trois quarts : casquette claire, cagoule, écharpe orange, gilet et épaules gris clair, poches et gants ; arme compacte tenue à deux mains ; figure secondaire partiellement de dos.",
+          "attribution": "Xenopedia/Fandom ; même page PMC.",
+          "limitations": "Bas des jambes coupé ; dos complet absent.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-ACMPMC4",
+          "filename": "ACMPMC4.jpg",
+          "url": "https://static.wikia.nocookie.net/avp/images/a/a6/ACMPMC4.jpg",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "8da143bb1cb2cbdbab5e8a59e2fce6858f4871e621988959c5a46c18bb9c5dd5",
+          "bytes": 132282,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "production_concept_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "secondary_body_back_and_boots: Corps entier, variantes de sangles/armes, dos du gilet et retournements de tête ; pantalon clair, genouillères noires, protections tibiales et bottes noires.",
+          "attribution": "Feuille WY GRUNT CHARACTER SHEET avec logos SEGA / 20th Century Fox / Gearbox / TimeGate. Galerie PMC attribuant sa première planche à Manuel Gomez ; cette image n’a pas de crédit individuel visible, attribution de série à confirmer.",
+          "limitations": "Concept réhébergé, pas image finale du jeu ; casquette noire du concept à remplacer par la casquette claire attestée dans les captures. Ne pas importer toutes les variantes de sangles ou armes.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "startedAt": "2026-12-14T12:10:04.890Z",
+      "finishedAt": "2026-12-14T12:11:18.512Z",
+      "receiptFile": "generation-receipts-batch4.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-ad8002da-118a-41b3-8bd2-a386517ae950.png",
+        "sha256": "acee809ea858323bcbacd578ed21a600b872a17c6ce26b218db280cfa00e3cbc",
+        "bytes": 1838539,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          100,
+          40,
+          799,
+          1510
+        ],
+        "alphaCounts": {
+          "zero": 1058888,
+          "low1to31": 19986,
+          "atLeast32": 493990
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Replaced after anatomical grip review: accessory placement improved, but trigger/support or tool-hand roles were reversed. The final targeted grip correction preserves the real left/right anatomy; this was QA, not a refusal or technical failure."
+      }
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+      "subjectId": "fr_lethe_cultist",
+      "targetId": "fr_lethe_cultist__three_quarter_west",
+      "requestId": "fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Correct the WEST-facing sprite in image 1. Keep his body and head facing LEFT, the same full-body framing, camera elevation, brown cap, goggles, olive miner clothes and boots. Image 1 has accidentally reversed several ASYMMETRIC details; images 2 and 3 establish the correct anatomical sides. Make these specific corrections in image 1: (1) REMOVE the pouch from the near hip on the RIGHT of the image. Put the single pouch on his anatomical RIGHT hip, the FAR hip on the LEFT of the image, partially occluded behind his torso if physically necessary. (2) REMOVE the pale band from the far thigh on the LEFT of the image. Put the pale band on his anatomical LEFT thigh, the NEAR thigh on the RIGHT of the image, above the knee. (3) Move the small ochre shirt emblem to his anatomical LEFT chest, the NEAR chest on the RIGHT of the image, not the far left chest. (4) Redraw the arms/hand grip so his anatomical RIGHT hand, on the far arm, holds the lower/butt portion of the pickaxe handle, and his anatomical LEFT hand, on the near arm, holds the forward portion toward the pickaxe head. He may hold the tool slightly more forward to make this natural; the pickaxe head remains toward screen LEFT and both hands remain anatomically correct. This is the same right/left identity as images 2–3, turned to the west, not a mirrored body. No other design change. One complete figure and whole pickaxe, clean true transparent background, no scenery, floor, haze, shadow or UI, ample margin. Realistic game sprite.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-fr_lethe_cultist__three_quarter_west",
+          "sourceOutputFile": "exec-1a0185bd-9444-475e-b3d4-f268a394949b.png",
+          "sha256": "3c59272a8693bd1193660642d8f4e56c4ef0101d11494adccf0619e19d7a3cf1",
+          "sourceWork": "G23",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-fr_lethe_cultist__three_quarter_east",
+          "sourceOutputFile": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+          "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+          "sourceWork": "G23",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-cultist",
+          "filename": "cultist.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2023/07/cultist.jpg",
+          "sourcePage": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+          "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5",
+          "bytes": 108012,
+          "sourceWork": "G23",
+          "subjectId": "fr_lethe_cultist",
+          "sourceClass": "game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume: Corps entier de face légèrement de trois quarts : calot brun, lunettes rondes sombres, T-shirt olive, petit marquage poitrine, pantalon olive, deux ceintures, poche hanche droite anatomique, bande claire cuisse gauche anatomique, bottes noires et pioche portée à l’épaule droite.",
+          "attribution": "AvPGalaxy, guide des ennemis de Aliens: Dark Descent ; origine exacte du fichier/capture non retracée.",
+          "limitations": "Un seul côté complet et pas de dos ; image de modèle du jeu présentée par un guide secondaire, sans timecode ni auteur de capture certifié.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "startedAt": "2026-12-14T12:10:04.891Z",
+      "finishedAt": "2026-12-14T12:10:39.603Z",
+      "receiptFile": "generation-receipts-batch4.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-f0bb9ec2-6534-423b-907d-0fc1dd77ec99.png",
+        "sha256": "d85130a0f1e4df3a0b368a250cd984e0ef6056c7d77235abb8a3cff59b21eeff",
+        "bytes": 1036969,
+        "dimensions": [
+          1045,
+          1505
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          63,
+          35,
+          899,
+          1488
+        ],
+        "alphaCounts": {
+          "zero": 1134987,
+          "low1to31": 20265,
+          "atLeast32": 417473
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Replaced after anatomical grip review: accessory placement improved, but trigger/support or tool-hand roles were reversed. The final targeted grip correction preserves the real left/right anatomy; this was QA, not a refusal or technical failure."
+      }
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__topdown_revised",
+      "subjectId": "fr_wy_pmc",
+      "targetId": "fr_wy_pmc__topdown_revised",
+      "requestId": "fr_wy_pmc__topdown_revised",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create one corrected TOP-DOWN overhead sprite of this Weyland-Yutani light PMC from Aliens: Colonial Marines. Images 1 and 2 control the final costume: PALE GREY BASEBALL CAP over black balaclava, orange neck scarf, off-white/light grey segmented armor over rolled sleeves and exposed forearms, black harness/pouches/gloves and elbow pads, grey trousers, black kneepads, pale shin guards and black boots. Image 3 clarifies the backplate and straps only; preserve the pale final-game cap instead of its black concept cap. Image 4 is ONLY the old camera and footprint reference, whose helmet and overlarge back logo are WRONG and must not be copied. Use a genuinely vertical 90-degree overhead orthographic camera seeing the crown/cap bill, shoulder tops and back armor, foreshortened arms, torso and boots. Character and compact M39 gun face EAST toward the RIGHT edge, not an upright portrait or eye-level rear view. Preserve anatomical sides in this overhead pose: red identification lamp on ANATOMICAL LEFT shoulder (upper/north side in the image), holster on ANATOMICAL RIGHT thigh (lower/south side). Right hand on trigger grip, left hand on the fore-end. Backplate simple light segmented panels matching concept, with no huge invented W-Y emblem. Include the whole compact figure, both boots, hands and gun. One figure, one pose, no sheet. Restrained realistic painted material style matching image1, neutral light, clean transparent background with no scenery, floor, shadow plane, haze, broad glow or UI. At least 8 percent clear margin on all sides.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-fr_wy_pmc__three_quarter_east",
+          "sourceOutputFile": "exec-2cb02617-1e5f-4ec1-ba20-c02c345d1cb4.png",
+          "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+          "sourceWork": "G13",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-SidePMCM39ACMSI",
+          "filename": "SidePMCM39ACMSI.png",
+          "url": "https://static.wikia.nocookie.net/avp/images/7/7f/SidePMCM39ACMSI.png",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "c175f33db55227bc8bf56043544cdecac54a78ede6b71bcfd5dab5a4281013a6",
+          "bytes": 55516,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "released_game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "main_final_costume_side: Profil/trois quarts : casquette claire, cagoule, écharpe orange, gilet et épaules gris clair, poches et gants ; arme compacte tenue à deux mains ; figure secondaire partiellement de dos.",
+          "attribution": "Xenopedia/Fandom ; même page PMC.",
+          "limitations": "Bas des jambes coupé ; dos complet absent.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-ACMPMC4",
+          "filename": "ACMPMC4.jpg",
+          "url": "https://static.wikia.nocookie.net/avp/images/a/a6/ACMPMC4.jpg",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "8da143bb1cb2cbdbab5e8a59e2fce6858f4871e621988959c5a46c18bb9c5dd5",
+          "bytes": 132282,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "production_concept_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "secondary_body_back_and_boots: Corps entier, variantes de sangles/armes, dos du gilet et retournements de tête ; pantalon clair, genouillères noires, protections tibiales et bottes noires.",
+          "attribution": "Feuille WY GRUNT CHARACTER SHEET avec logos SEGA / 20th Century Fox / Gearbox / TimeGate. Galerie PMC attribuant sa première planche à Manuel Gomez ; cette image n’a pas de crédit individuel visible, attribution de série à confirmer.",
+          "limitations": "Concept réhébergé, pas image finale du jeu ; casquette noire du concept à remplacer par la casquette claire attestée dans les captures. Ne pas importer toutes les variantes de sangles ou armes.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/characters/individual_v145/fr_wy_pmc.png",
+          "sourceCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+          "sha256": "f59c612279a9d1a509bf88c0c52d3a12223f591478ce938a9bb3cd24735317c9",
+          "sourceWork": "G13",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing original game design and state identity."
+        }
+      ],
+      "startedAt": "2026-12-14T12:10:04.891Z",
+      "finishedAt": "2026-12-14T12:11:54.608Z",
+      "receiptFile": "generation-receipts-batch4.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-9112c42e-1464-4c5d-a703-0a09a2f05543.png",
+        "sha256": "e774b022364769ba58cb721b2273cd3f9d7ec3082217ed95d0d30333b1c3889a",
+        "bytes": 1523343,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          228,
+          200,
+          1296,
+          809
+        ],
+        "alphaCounts": {
+          "zero": 1214670,
+          "low1to31": 17709,
+          "atLeast32": 340485
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v165/fr_wy_pmc__topdown_revised.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_grip_correction",
+      "subjectId": "fr_lethe_cultist",
+      "targetId": "fr_lethe_cultist__three_quarter_west",
+      "requestId": "fr_lethe_cultist__three_quarter_west_grip_correction",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Correct only the arms and two-handed pickaxe grip of this full-body west-facing character. He still faces LEFT, and his costume, face, camera, tool, pouch, thigh band, chest emblem and legs must stay exactly as they are. At present his near LEFT arm (the shoulder on the RIGHT of the image) incorrectly holds the lower end of the handle. Redraw it so that this near left forearm reaches diagonally across and forward toward the LEFT side of the image, its LEFT hand grasping the shaft closer to the metal pickaxe head. His far RIGHT arm (shoulder on the LEFT of the image) should bend inward with its RIGHT hand around the lower/butt part of the handle, closer to his abdomen. The forearms may overlap naturally in depth; the near left forearm is in front. You may move the tool slightly forward for a credible stance, but the pickaxe head still points left and both hands must grasp the shaft with natural fingers. Do not mirror the figure, do not move the pouch, band or shirt emblem. One complete isolated game sprite, same scale, no crop, on true transparent background with no floor, fog, halo or shadow.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+          "sourceOutputFile": "exec-f0bb9ec2-6534-423b-907d-0fc1dd77ec99.png",
+          "sha256": "d85130a0f1e4df3a0b368a250cd984e0ef6056c7d77235abb8a3cff59b21eeff",
+          "sourceWork": "G23",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        }
+      ],
+      "startedAt": "2026-12-14T12:14:10.532Z",
+      "finishedAt": "2026-12-14T12:14:39.086Z",
+      "receiptFile": "generation-receipts-batch5.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-ac7461b5-fc43-48ff-a13c-0e6463ba97fa.png",
+        "sha256": "0bf94e48109ffe9478407d0f59a0c6b645071946291a654f18a882bb9f700227",
+        "bytes": 1016757,
+        "dimensions": [
+          1045,
+          1505
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          19,
+          33,
+          901,
+          1490
+        ],
+        "alphaCounts": {
+          "zero": 1134613,
+          "low1to31": 26487,
+          "atLeast32": 411625
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v165/fr_lethe_cultist__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west_grip_correction",
+      "subjectId": "fr_wy_pmc",
+      "targetId": "fr_wy_pmc__three_quarter_west",
+      "requestId": "fr_wy_pmc__three_quarter_west_grip_correction",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Correct only the ARMS and firing grip of the full-body PMC sprite in image 1. Image 2 shows the same character facing left in the released game and provides the correct right-handed arm arrangement; ignore its other person and background. Keep image1's cap, balaclava, orange scarf, armor, LEFT-shoulder lamp, RIGHT-thigh holster, trousers, legs, boots, camera and complete full-body framing. The weapon still points LEFT. Crucially, the near LEFT shoulder is on the RIGHT of image1, under the red lamp: its forearm must reach diagonally forward across the torso toward the LEFT, with the LEFT hand underneath the FORWARD part of the gun near the muzzle, as in image2. The far RIGHT arm, emerging from the LEFT shoulder in the picture, bends inward behind the gun; its RIGHT hand alone holds the rear pistol/trigger grip nearer the center of the image. Right index finger at trigger, left hand supporting fore-end. The two forearms overlap naturally in depth; near left forearm is in front. Adjust the gun's position a little to allow this correct right-handed grip if needed. DO NOT leave the near left hand on the trigger. Keep the same compact M39 silhouette, not a different rifle. All body accessories already have correct anatomical sides and must remain there. One complete game sprite on a truly transparent background, no background, floor, haze, shadow or UI, no cropping.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v165-fr_wy_pmc__three_quarter_west",
+          "sourceOutputFile": "exec-ad8002da-118a-41b3-8bd2-a386517ae950.png",
+          "sha256": "acee809ea858323bcbacd578ed21a600b872a17c6ce26b218db280cfa00e3cbc",
+          "sourceWork": "G13",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier actual drawing of this same subject, used for state, anatomy and material continuity; selection may differ."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v165-HicksvsMercs",
+          "filename": "HicksvsMercs.jpg",
+          "url": "https://static.wikia.nocookie.net/avp/images/e/e6/HicksvsMercs.jpg",
+          "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+          "sha256": "744d08bdc0e9b17371281e409d7a5d37bdaa4d0e5f43042d9e02fa51f2aec2e6",
+          "bytes": 32842,
+          "sourceWork": "G13",
+          "subjectId": "fr_wy_pmc",
+          "sourceClass": "released_game_visual_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "final_upper_back_and_side: Haut du corps en trois quarts latéral : cagoule, casquette claire avec logo, étoffe orangée au cou, voyant rouge en haut du dos/épaule, plaque épaule avec petit insigne.",
+          "attribution": "Xenopedia/Fandom ; légende « A PMC battling inside the Sulaco ».",
+          "limitations": "Cadrage à la hanche ; action et éclairage coloré ne donnent pas une teinte neutre absolue.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "startedAt": "2026-12-14T12:14:10.533Z",
+      "finishedAt": "2026-12-14T12:15:11.842Z",
+      "receiptFile": "generation-receipts-batch5.json",
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-d0ad7699-9c09-4ea5-b065-3c1dfdb85543.png",
+        "sha256": "b2751028f5b9c6e92fc70d7c35efe2120148c30752b2a71c25839daa5500cd9e",
+        "bytes": 1900022,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          102,
+          38,
+          799,
+          1513
+        ],
+        "alphaCounts": {
+          "zero": 1063338,
+          "low1to31": 19259,
+          "atLeast32": 490267
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v165/fr_wy_pmc__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v165/selection-review.json",
+        "review": "Actual output retained for integration; independent placement and native evidence are recorded separately."
+      }
+    }
+  ],
+  "sourceCaveats": [
+    "Only actual tool receipts are counted. Prepared requests marked superseded_before_any_call are not attempts.",
+    "RGB previews do not establish an opaque halo. Selection reasons follow alpha probes and native compositing where available.",
+    "Original generator PNG bytes are preserved; generated views remain pending artistic approval.",
+    "The contact Lethe cultist is distinct from fr_dd_cultist, whose historical shared PNG and ranged gameplay remain unchanged.",
+    "No final-game full turnaround is available for either enemy. Secondary game visuals and production concepts have distinct evidential roles."
+  ]
+}

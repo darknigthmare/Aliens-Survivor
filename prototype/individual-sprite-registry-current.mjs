@@ -20,6 +20,7 @@ import {INDIVIDUAL_SPRITES as V161} from "./individual-sprite-registry-v161.mjs"
 import {INDIVIDUAL_SPRITES as V162} from "./individual-sprite-registry-v162.mjs";
 import {INDIVIDUAL_SPRITES as V163} from "./individual-sprite-registry-v163.mjs";
 import {INDIVIDUAL_SPRITES as V164} from "./individual-sprite-registry-v164.mjs";
+import {INDIVIDUAL_SPRITES as V165} from "./individual-sprite-registry-v165.mjs";
 
 for (const id of Object.keys(V146)) {
   if (Object.hasOwn(V145, id)) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
@@ -96,5 +97,9 @@ for (const id of Object.keys(V164)) {
   if ([V145,V146,V147,V148,V149,V150,V151,V152,V153,V154,V155,V156,V157,V158,V159,V160,V161,V162,V163].some(batch=>Object.hasOwn(batch,id))) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
 }
 
-export const INDIVIDUAL_SPRITES = Object.freeze({...V145, ...V146, ...V147, ...V148, ...V149, ...V150, ...V151, ...V152, ...V153, ...V154, ...V155, ...V156, ...V157, ...V158, ...V159, ...V160, ...V161, ...V162, ...V163, ...V164});
-export const INDIVIDUAL_SPRITE_BATCHES = Object.freeze({145: V145, 146: V146, 147: V147, 148: V148, 149: V149, 150: V150, 151: V151, 152: V152, 153: V153, 154: V154, 155: V155, 156: V156, 157: V157, 158: V158, 159: V159, 160: V160, 161: V161, 162: V162, 163: V163, 164: V164});
+for (const id of Object.keys(V165)) {
+  if ([V145,V146,V147,V148,V149,V150,V151,V152,V153,V154,V155,V156,V157,V158,V159,V160,V161,V162,V163,V164].some(batch=>Object.hasOwn(batch,id))) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
+}
+
+export const INDIVIDUAL_SPRITES = Object.freeze({...V145, ...V146, ...V147, ...V148, ...V149, ...V150, ...V151, ...V152, ...V153, ...V154, ...V155, ...V156, ...V157, ...V158, ...V159, ...V160, ...V161, ...V162, ...V163, ...V164, ...V165});
+export const INDIVIDUAL_SPRITE_BATCHES = Object.freeze({145: V145, 146: V146, 147: V147, 148: V148, 149: V149, 150: V150, 151: V151, 152: V152, 153: V153, 154: V154, 155: V155, 156: V156, 157: V157, 158: V158, 159: V159, 160: V160, 161: V161, 162: V162, 163: V163, 164: V164, 165: V165});

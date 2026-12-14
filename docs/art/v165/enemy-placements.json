@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "approvedByRoot": true,
+  "status": "SIX_SELECTED_VIEWS_NATIVE_VERIFIED",
+  "review": "Independent review finds final W hands and anatomical accessory sides consistent with E and dorsals. Initial W variants rejected for mirrored asymmetries/handedness are not delivered. All six placements use the root-approved scale methods; no final artistic certification.",
+  "entries": [
+    {
+      "id": "fr_lethe_cultist__three_quarter",
+      "sourcePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+      "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+      "dimensions": [
+        1045,
+        1505
+      ],
+      "alphaBounds32": [
+        169,
+        42,
+        962,
+        1492
+      ],
+      "anchor": [
+        0.41746411483253587,
+        0.9538205980066445
+      ],
+      "drawWidth": 45.35172413793104,
+      "widthFactor": 5.0390804597701155,
+      "approvedByRoot": true,
+      "supportEvidence": {
+        "method": "Visual lower-shoe regions; midpoint of alpha>=32 horizontal envelope; bottom alpha>=32 contour at that x. Anchor is the mean of both contacts. Estimated supports, not physical reconstruction.",
+        "contactsPx": [
+          [
+            230.5,
+            1489
+          ],
+          [
+            642.0,
+            1382
+          ]
+        ],
+        "anchorPx": [
+          436.25,
+          1435.5
+        ],
+        "regions": [
+          {
+            "roi": [
+              150,
+              1400,
+              320,
+              1505
+            ],
+            "alphaEnvelope": [
+              173,
+              1400,
+              289,
+              1492
+            ]
+          },
+          {
+            "roi": [
+              520,
+              1340,
+              750,
+              1420
+            ],
+            "alphaEnvelope": [
+              555,
+              1340,
+              730,
+              1393
+            ]
+          }
+        ],
+        "visualEstimateTolerancePx": 15,
+        "targetAlphaHeight": 62.92822966507178,
+        "formula": "drawWidth = targetAlphaHeight * imageWidth / (alphaBounds32[3] - alphaBounds32[1]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 9,
+        "reference": "fr_colonial_agent__three_quarter_east (V160)"
+      },
+      "approvalScope": "Technical anchor and scale accepted by root, including delegated measurement of final flanks. Native scene and alpha composition proof passed; artistic source fidelity remains review pending."
+    },
+    {
+      "id": "fr_wy_pmc__three_quarter",
+      "sourcePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-2cb02617-1e5f-4ec1-ba20-c02c345d1cb4.png",
+      "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaBounds32": [
+        174,
+        52,
+        851,
+        1501
+      ],
+      "anchor": [
+        0.445068359375,
+        0.9449869791666666
+      ],
+      "drawWidth": 44.47101944584783,
+      "widthFactor": 4.447101944584783,
+      "approvedByRoot": true,
+      "supportEvidence": {
+        "method": "Visual lower-shoe regions; midpoint of alpha>=32 horizontal envelope; bottom alpha>=32 contour at that x. Anchor is the mean of both contacts. Estimated supports, not physical reconstruction.",
+        "contactsPx": [
+          [
+            235.5,
+            1500
+          ],
+          [
+            676.0,
+            1403
+          ]
+        ],
+        "anchorPx": [
+          455.75,
+          1451.5
+        ],
+        "regions": [
+          {
+            "roi": [
+              165,
+              1420,
+              320,
+              1536
+            ],
+            "alphaEnvelope": [
+              178,
+              1420,
+              294,
+              1501
+            ]
+          },
+          {
+            "roi": [
+              550,
+              1350,
+              810,
+              1440
+            ],
+            "alphaEnvelope": [
+              567,
+              1350,
+              786,
+              1414
+            ]
+          }
+        ],
+        "visualEstimateTolerancePx": 15,
+        "targetAlphaHeight": 62.92822966507178,
+        "formula": "drawWidth = targetAlphaHeight * imageWidth / (alphaBounds32[3] - alphaBounds32[1]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 10,
+        "reference": "fr_colonial_agent__three_quarter_east (V160)"
+      },
+      "approvalScope": "Technical anchor and scale accepted by root, including delegated measurement of final flanks. Native scene and alpha composition proof passed; artistic source fidelity remains review pending."
+    },
+    {
+      "id": "fr_lethe_cultist__topdown_revised",
+      "sourcePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-3a497a84-c810-4b00-b994-7cee74cdd7fb.png",
+      "sha256": "5aae7c0219eda5b72eb769c96f7e249efa16fdd018d59961de30b8654e25bfd9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaBounds32": [
+        196,
+        106,
+        1347,
+        877
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 40.57110313893889,
+      "widthFactor": 4.507900348770987,
+      "approvedByRoot": true,
+      "supportEvidence": {
+        "method": "Topdown dorsal camera; preserve center anchor [0.5,0.5], not sole anchor. Match the old PNG alpha>=32 horizontal useful span at actual gameplay radius.",
+        "targetAlphaWidth": 30.401913875598087,
+        "formula": "drawWidth = oldRuntimeAlphaWidth * imageWidth / (alphaBounds32[2] - alphaBounds32[0]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 9,
+        "reference": "fr_lethe_cultist V145 shared PNG assets/characters/individual_v145/fr_dd_cultist.png; preserved unchanged",
+        "oldRuntimeCanvasWidth": 54,
+        "oldDimensions": [
+          1254,
+          1254
+        ],
+        "oldAlphaBounds32": [
+          274,
+          396,
+          980,
+          878
+        ],
+        "newAlphaHeight": 20.364792005287686,
+        "anchorInterpretation": "Canvas center near central upper body; topdown reconstruction, not ground contact measurement."
+      },
+      "approvalScope": "Technical anchor and scale accepted by root, including delegated measurement of final flanks. Native scene and alpha composition proof passed; artistic source fidelity remains review pending."
+    },
+    {
+      "id": "fr_wy_pmc__topdown_revised",
+      "sourcePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-9112c42e-1464-4c5d-a703-0a09a2f05543.png",
+      "sha256": "e774b022364769ba58cb721b2273cd3f9d7ec3082217ed95d0d30333b1c3889a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaBounds32": [
+        228,
+        200,
+        1296,
+        809
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 50.78436643191226,
+      "widthFactor": 5.0784366431912265,
+      "approvedByRoot": true,
+      "supportEvidence": {
+        "method": "Topdown dorsal camera; preserve center anchor [0.5,0.5], not sole anchor. Match the old PNG alpha>=32 horizontal useful span at actual gameplay radius.",
+        "targetAlphaWidth": 35.311004784689,
+        "formula": "drawWidth = oldRuntimeAlphaWidth * imageWidth / (alphaBounds32[2] - alphaBounds32[0]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 10,
+        "reference": "fr_wy_pmc V145 PNG assets/characters/individual_v145/fr_wy_pmc.png; preserved unchanged",
+        "oldRuntimeCanvasWidth": 60,
+        "oldDimensions": [
+          1254,
+          1254
+        ],
+        "oldAlphaBounds32": [
+          303,
+          388,
+          1041,
+          876
+        ],
+        "newAlphaHeight": 20.13520778452771,
+        "anchorInterpretation": "Canvas center near central upper body; topdown reconstruction, not ground contact measurement."
+      },
+      "approvalScope": "Technical anchor and scale accepted by root, including delegated measurement of final flanks. Native scene and alpha composition proof passed; artistic source fidelity remains review pending."
+    },
+    {
+      "id": "fr_lethe_cultist__three_quarter_west",
+      "sourcePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-ac7461b5-fc43-48ff-a13c-0e6463ba97fa.png",
+      "sha256": "0bf94e48109ffe9478407d0f59a0c6b645071946291a654f18a882bb9f700227",
+      "dimensions": [
+        1045,
+        1505
+      ],
+      "alphaBounds32": [
+        19,
+        33,
+        901,
+        1490
+      ],
+      "anchor": [
+        0.5811004784688996,
+        0.9528239202657808
+      ],
+      "drawWidth": 45.133836650652036,
+      "widthFactor": 5.014870738961338,
+      "approvedByRoot": true,
+      "approvalScope": "Technical anchor and scale accepted by root, including delegated measurement of final flanks. Native scene and alpha composition proof passed; artistic source fidelity remains review pending.",
+      "supportEvidence": {
+        "method": "Visual lower-shoe regions; midpoint of alpha>=32 horizontal envelope; bottom alpha>=32 contour at that x. Anchor is the mean of both contacts. Estimated supports, not physical reconstruction.",
+        "contactsPx": [
+          [
+            381.0,
+            1381
+          ],
+          [
+            833.5,
+            1487
+          ]
+        ],
+        "anchorPx": [
+          607.25,
+          1434.0
+        ],
+        "regions": [
+          {
+            "roi": [
+              255,
+              1330,
+              500,
+              1420
+            ],
+            "alphaEnvelope": [
+              279,
+              1330,
+              484,
+              1393
+            ]
+          },
+          {
+            "roi": [
+              745,
+              1410,
+              930,
+              1505
+            ],
+            "alphaEnvelope": [
+              770,
+              1410,
+              898,
+              1490
+            ]
+          }
+        ],
+        "visualEstimateTolerancePx": 15,
+        "targetAlphaHeight": 62.92822966507178,
+        "formula": "drawWidth = targetAlphaHeight * imageWidth / (alphaBounds32[3] - alphaBounds32[1]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 9,
+        "reference": "fr_colonial_agent__three_quarter_east (V160)"
+      }
+    },
+    {
+      "id": "fr_wy_pmc__three_quarter_west",
+      "sourcePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-d0ad7699-9c09-4ea5-b065-3c1dfdb85543.png",
+      "sha256": "b2751028f5b9c6e92fc70d7c35efe2120148c30752b2a71c25839daa5500cd9e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaBounds32": [
+        102,
+        38,
+        799,
+        1513
+      ],
+      "anchor": [
+        0.51806640625,
+        0.9638671875
+      ],
+      "drawWidth": 43.68712350985322,
+      "widthFactor": 4.368712350985322,
+      "approvedByRoot": true,
+      "approvalScope": "Technical anchor and scale accepted by root, including delegated measurement of final flanks. Native scene and alpha composition proof passed; artistic source fidelity remains review pending.",
+      "supportEvidence": {
+        "method": "Visual lower-shoe regions; midpoint of alpha>=32 horizontal envelope; bottom alpha>=32 contour at that x. Anchor is the mean of both contacts. Estimated supports, not physical reconstruction.",
+        "contactsPx": [
+          [
+            327.5,
+            1449
+          ],
+          [
+            733.5,
+            1512
+          ]
+        ],
+        "anchorPx": [
+          530.5,
+          1480.5
+        ],
+        "regions": [
+          {
+            "roi": [
+              205,
+              1390,
+              450,
+              1480
+            ],
+            "alphaEnvelope": [
+              225,
+              1390,
+              431,
+              1460
+            ]
+          },
+          {
+            "roi": [
+              655,
+              1440,
+              820,
+              1536
+            ],
+            "alphaEnvelope": [
+              675,
+              1440,
+              793,
+              1513
+            ]
+          }
+        ],
+        "visualEstimateTolerancePx": 15,
+        "targetAlphaHeight": 62.92822966507178,
+        "formula": "drawWidth = targetAlphaHeight * imageWidth / (alphaBounds32[3] - alphaBounds32[1]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 10,
+        "reference": "fr_colonial_agent__three_quarter_east (V160)"
+      }
+    }
+  ],
+  "nativeProof": {
+    "script": "scripts/render_enemy_v165.mjs",
+    "report": "docs/art/v165/enemy-runtime-review.json",
+    "scenes": 2,
+    "pixelComparisons": 22,
+    "allHistoricalComparisonsIdentical": true,
+    "humanGameplayPerformed": false
+  }
+}

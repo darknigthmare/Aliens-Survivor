@@ -1,0 +1,85 @@
+{
+  "input": "assets/props/individual_v165/prop_field_case__three_quarter_closed.png",
+  "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75",
+  "sourceBytesUnchanged": true,
+  "renderer": "@napi-rs/canvas native source-over composition",
+  "usefulWidthGamePx": 33,
+  "alphaMax": 254,
+  "alphaBounds32": [
+    92,
+    139,
+    1453,
+    867
+  ],
+  "metrics": [
+    {
+      "theme": "Damier",
+      "zoom": 1,
+      "drawWidth": 37.24320352681852,
+      "drawHeight": 24.828802351212346,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 91340,
+        "changedPixels": 2,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol clair",
+      "zoom": 1,
+      "drawWidth": 37.24320352681852,
+      "drawHeight": 24.828802351212346,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 91340,
+        "changedPixels": 2,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol sombre",
+      "zoom": 1,
+      "drawWidth": 37.24320352681852,
+      "drawHeight": 24.828802351212346,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 91340,
+        "changedPixels": 0,
+        "maxRGBChannelDelta": 0
+      }
+    },
+    {
+      "theme": "Damier",
+      "zoom": 8,
+      "drawWidth": 297.94562821454815,
+      "drawHeight": 198.63041880969877,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53859,
+        "changedPixels": 68,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol clair",
+      "zoom": 8,
+      "drawWidth": 297.94562821454815,
+      "drawHeight": 198.63041880969877,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53859,
+        "changedPixels": 68,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol sombre",
+      "zoom": 8,
+      "drawWidth": 297.94562821454815,
+      "drawHeight": 198.63041880969877,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53859,
+        "changedPixels": 0,
+        "maxRGBChannelDelta": 0
+      }
+    }
+  ],
+  "scope": "Background composition probe only; full mission evidence is in interactive-props-runtime-review.json",
+  "imageEditingPerformed": false,
+  "reproduce": "node scripts/render_interactive_props_v165.mjs [output-directory]"
+}

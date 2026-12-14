@@ -89,6 +89,7 @@ prepareOfflineNavigation(()=>{
 import {loadOutpostFixtures, drawOutpostFixtures, drawFloorZones} from "./outpost-fixtures.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 import {drawInteractivePropLabel} from "./interactive-prop-art-v164.mjs";
+import {drawEquipmentPropLabel,updateEvolutionChestPreview} from "./interactive-prop-art-v165.mjs";
 
 prepareFieldAudio();
 initM577Viewer();
@@ -96,6 +97,7 @@ attachIndividualBriefingArt();
 const refreshButton=document.getElementById("refresh-offers");
 refreshButton.onclick=()=>refreshRequisitions(s);
 const chestNext=document.getElementById("chest-next"),chestCancel=document.getElementById("chest-cancel");
+const chestPreview=document.getElementById("chest-preview");
 chestNext.onclick=()=>{nextChestPage(s);previous="";};chestCancel.onclick=()=>{cancelChestChoice(s);previous="";};
 // v1.23 (BL-COH-25): « Passer » gives 10 % of the level as samples; « Écarter » removes a card for the run.
 const skipButton=document.getElementById("skip-level"),banishButton=document.getElementById("banish-mode");
@@ -1038,6 +1040,7 @@ function render(){
   }
   if (s.chamber) drawChamber(s.chamber);
   ctx.font="13px monospace";
+  const terrainActors=[],terrainOverlays=[];
   if (containment) drawContainmentSite(ctx,s,containmentSprites);
   if (s.fieldCase) {
     const {site,reserve,rank}=s.fieldCase;
@@ -1050,7 +1053,7 @@ function render(){
       medicalButton.textContent=(site?"Reprendre":"Mallette")+" · "+reserve;
     }
     medicalButton.disabled=s.state!=="run" || s.paused || !reachable || (!site && !reserve);
-    drawFieldCase(ctx,s.fieldCase,s.tick,medicalSprites);
+    drawFieldCase(ctx,s.fieldCase,s.tick,medicalSprites,(y,draw)=>terrainActors.push({y,draw}),draw=>terrainOverlays.push(draw));
   }
   if (s.noisemaker) {
     const {device,charges}=s.noisemaker;
@@ -1062,7 +1065,6 @@ function render(){
   if (!station) drawShoulderLamp(ctx,s);
   if (!station) circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
   if (s.missionId===SURVIVAL_APC_MISSION) drawConvoyApc(s.exit,canExtract(s));
-  const terrainActors=[],terrainOverlays=[];
   const relayArtwork=(!drill||patrol)&&!s.betty&&!s.closed
     ?drawRelay(ctx,s.terminal,hangarSprites,(y,draw)=>terrainActors.push({y,draw})):null;
   if (patrol) {
@@ -1073,8 +1075,15 @@ function render(){
     }
   }
   for (const chest of s.chests){
-    drawEvolutionChest(ctx,chest,hangarSprites);
-    if(chest.kind==="boss"){ctx.save();ctx.strokeStyle="#e4c487";ctx.lineWidth=2;ctx.strokeRect(chest.x-22,chest.y-20,44,40);ctx.fillStyle="#e4c487";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("BOSS",chest.x,chest.y-26);ctx.restore();}
+    const art=drawEvolutionChest(ctx,chest,hangarSprites,(y,draw)=>terrainActors.push({y,draw}));
+    if(chest.kind==="boss"){
+      if(art)terrainOverlays.push(()=>drawEquipmentPropLabel(ctx,art,chest.x,chest.y,"BOSS"));
+      else {ctx.save();ctx.strokeStyle="#e4c487";ctx.lineWidth=2;ctx.strokeRect(chest.x-22,chest.y-20,44,40);ctx.fillStyle="#e4c487";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("BOSS",chest.x,chest.y-26);ctx.restore();}
+    }
+  }
+  if(s.state==="upgrade"&&s.pendingChest){
+    const chest=s.pendingChest,art=drawEvolutionChest(ctx,chest,hangarSprites,(y,draw)=>terrainActors.push({y,draw}),"open");
+    if(art&&chest.kind==="boss")terrainOverlays.push(()=>drawEquipmentPropLabel(ctx,art,chest.x,chest.y,"BOSS"));
   }
   const hold=extractionStatus(s);
   if(hold.active){ctx.save();ctx.strokeStyle="#e4c487";ctx.lineWidth=4;ctx.beginPath();ctx.arc(s.exit.x,s.exit.y,44,-Math.PI/2,-Math.PI/2+Math.PI*2*hold.progress);ctx.stroke();ctx.restore();}
@@ -1281,6 +1290,7 @@ function render(){
   }
   status.classList.toggle("quiet",s.tick-Number(status.dataset.updated)>TICK*6 && !canExtract(s) && !drill);
   syncScreens();
+  updateEvolutionChestPreview(chestPreview,s);
   const sig=s.state+":"+s.offers.join(",")+":"+s.p.level+":"+banishMode+":"+(s.levelTools?.banish??"")+":"+refreshesLeft(s);
   if ((s.state==="won"||s.state==="dead") && settledRun!==s) settle();
   if(sig!==previous) {
