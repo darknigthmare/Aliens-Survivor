@@ -1163,16 +1163,18 @@ function render(){
     ])if(e.type===kind&&windup>0)circle(e.x,e.y,e.r+7,null,color);
     if(e.type==="elite"){ctx.fillStyle="#c57c78";ctx.fillRect(e.x-20,e.y-25,40*Math.min(1,Math.max(0,e.hp/(e.enrageAt?e.enrageAt/.4:e.finalElite===false?185:220))),3);}
     ctx.globalAlpha=beforeAlpha;};
+  const npcOverlays=[],paintNpcOverlay=draw=>npcOverlays.push(draw);
   const actors=[...terrainActors,...s.enemies.map(e=>({y:e.y,draw:()=>drawContact(e)}))];
   if(brood)actors.push({y:s.enemies.find(e=>e.type==="queen")?.y??p.y,draw:()=>drawBroodQueen(ctx,s,broodSprites)});
   if(station)actors.push({y:p.y,draw:()=>drawStationPeopleAndProps(ctx,s,stationSprites)});
   else {
-    actors.push({y:s.pnj?.y??p.y,draw:()=>drawLot3Pnj(ctx,s)});
-    actors.push({y:s.poste?.y??p.y,draw:()=>drawLot4Poste(ctx,s)});
+    actors.push({y:s.pnj?.y??p.y,draw:()=>drawLot3Pnj(ctx,s,paintNpcOverlay)});
+    actors.push({y:s.poste?.y??p.y,draw:()=>drawLot4Poste(ctx,s,paintNpcOverlay)});
     actors.push({y:p.y,draw:()=>{drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s)||drawLot2Arme(ctx,s)||drawLot3Arme(ctx,s)||drawLot4Arme(ctx,s)||drawIndividualWeapon(ctx,s);}});
   }
   for(const actor of sy===1?actors:depthSorted(actors))actor.draw();
   for(const draw of terrainOverlays)draw();
+  for(const draw of npcOverlays)draw();
   drawAcidShield(ctx,s,reducedOrdnance);
   drawHuggerGrab(ctx,s,facehuggerSprites);
   if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));

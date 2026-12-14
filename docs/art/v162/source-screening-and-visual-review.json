@@ -1,0 +1,378 @@
+{
+  "version": 162,
+  "checkedAtUtc": "2026-12-14T08:48:37.475717+00:00",
+  "reviewAgent": "/root/review_v160",
+  "baseCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+  "scope": [
+    "fr_wy_combat_synth",
+    "pnj_technicien_poste",
+    "pnj_medecin_colonie"
+  ],
+  "sourceFiles": [
+    {
+      "path": "data/sprite-production-gaps.v122.json",
+      "sha256": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e"
+    },
+    {
+      "path": "data/individual-sprite-coverage-v145.json",
+      "sha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c"
+    },
+    {
+      "path": "data/big-chap-art.v128.json",
+      "sha256": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a"
+    },
+    {
+      "path": "data/runner-art.v128.json",
+      "sha256": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89"
+    },
+    {
+      "path": "data/protomorph-art.v128.json",
+      "sha256": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca"
+    },
+    {
+      "path": "data/stompy-art.v128.json",
+      "sha256": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339"
+    },
+    {
+      "path": "data/generation-individual-sprites-v146.json",
+      "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222"
+    },
+    {
+      "path": "data/generation-individual-sprites-v147.json",
+      "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d"
+    },
+    {
+      "path": "data/generation-individual-sprites-v148.json",
+      "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793"
+    },
+    {
+      "path": "data/generation-individual-sprites-v149.json",
+      "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d"
+    },
+    {
+      "path": "data/generation-individual-sprites-v150.json",
+      "sha256": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8"
+    },
+    {
+      "path": "data/generation-individual-sprites-v151.json",
+      "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b"
+    },
+    {
+      "path": "data/generation-individual-sprites-v152.json",
+      "sha256": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a"
+    },
+    {
+      "path": "data/generation-individual-sprites-v153.json",
+      "sha256": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e"
+    },
+    {
+      "path": "data/generation-individual-sprites-v154.json",
+      "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc"
+    },
+    {
+      "path": "data/generation-individual-sprites-v155.json",
+      "sha256": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251"
+    },
+    {
+      "path": "data/generation-individual-sprites-v156.json",
+      "sha256": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127"
+    },
+    {
+      "path": "data/generation-individual-sprites-v157.json",
+      "sha256": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa"
+    },
+    {
+      "path": "data/generation-individual-sprites-v158.json",
+      "sha256": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf"
+    },
+    {
+      "path": "data/generation-individual-sprites-v159.json",
+      "sha256": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873"
+    },
+    {
+      "path": "data/generation-individual-sprites-v160.json",
+      "sha256": "06dacfca2d2c54a0a227c56841b3c26af92ddde3d4961aff786a6a0416038acd"
+    },
+    {
+      "path": "data/generation-individual-sprites-v161.json",
+      "sha256": "2e03e7434b91749f6d5316e8967a3a2d1e09453d0dcacff4b981ad1356c1b1ea"
+    },
+    {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a"
+    }
+  ],
+  "localBlockedCount": 59,
+  "localBlockedSubjects": [
+    "fr_acm_facehugger",
+    "fr_acm_soldier",
+    "fr_big_chap",
+    "fr_boiler",
+    "fr_burster",
+    "fr_c17_chestburster",
+    "fr_c17_facehugger",
+    "fr_cloned_queen",
+    "fr_crusher",
+    "fr_dd_charger",
+    "fr_dd_chestburster",
+    "fr_dd_crusher",
+    "fr_dd_drone",
+    "fr_dd_facehugger",
+    "fr_dd_praetorian",
+    "fr_dd_queen",
+    "fr_dd_runner",
+    "fr_dd_titan",
+    "fr_dd_warrior",
+    "fr_deacon",
+    "fr_engineer",
+    "fr_f24_chestburster",
+    "fr_f79_chestburster",
+    "fr_f92_young_runner",
+    "fr_fte_drone",
+    "fr_fte_runner",
+    "fr_fte_spitter",
+    "fr_fte_warrior",
+    "fr_hammerpede",
+    "fr_isolation_drone",
+    "fr_lurker",
+    "fr_newborn",
+    "fr_panther_neca_2022",
+    "fr_praetorian",
+    "fr_protomorph",
+    "fr_prowler",
+    "fr_raven",
+    "fr_red_warrior",
+    "fr_resurrection_warrior",
+    "fr_romulus_warrior",
+    "fr_runner",
+    "weapon_88mod4",
+    "weapon_auriga_flamethrower",
+    "weapon_auriga_rifle",
+    "weapon_combat_knife",
+    "weapon_covenant_rifle",
+    "weapon_johner_gun",
+    "weapon_m240",
+    "weapon_m37a2",
+    "weapon_m42a",
+    "weapon_m42a3",
+    "weapon_m4ra",
+    "weapon_mk221",
+    "weapon_molotov",
+    "weapon_nostromo_incinerator",
+    "weapon_pipe_bomb",
+    "weapon_pistol",
+    "weapon_prometheus_flamethrower",
+    "weapon_sevastopol_shotgun"
+  ],
+  "centralPinned": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "version": "v10",
+    "asOf": "2026-12-05",
+    "count": 15,
+    "liveRefreshPerformed": false
+  },
+  "identities": [
+    {
+      "subjectId": "fr_wy_combat_synth",
+      "aliasesReviewed": [
+        "Synthétique de combat Weyland-Yutani",
+        "WY combat synthetic",
+        "Original ORI WY synthetic"
+      ],
+      "sourceWork": "ORI",
+      "exactLocalMatch": false,
+      "aliasLocalMatch": false,
+      "centralMatches": [],
+      "reason": "Three original project identities; none corresponds to the 15 pinned central entries, which describe specific xenomorph or weapon subjects."
+    },
+    {
+      "subjectId": "pnj_technicien_poste",
+      "aliasesReviewed": [
+        "Technicien de maintenance à son poste",
+        "pnj_technicien_colonie",
+        "Original ORI maintenance technician"
+      ],
+      "sourceWork": "ORI",
+      "exactLocalMatch": false,
+      "aliasLocalMatch": false,
+      "centralMatches": [],
+      "reason": "Three original project identities; none corresponds to the 15 pinned central entries, which describe specific xenomorph or weapon subjects."
+    },
+    {
+      "subjectId": "pnj_medecin_colonie",
+      "aliasesReviewed": [
+        "Médecin de colonie",
+        "colony medic",
+        "Original ORI colony doctor"
+      ],
+      "sourceWork": "ORI",
+      "exactLocalMatch": false,
+      "aliasLocalMatch": false,
+      "centralMatches": [],
+      "reason": "Three original project identities; none corresponds to the 15 pinned central entries, which describe specific xenomorph or weapon subjects."
+    }
+  ],
+  "references": [
+    {
+      "subjectId": "fr_wy_combat_synth",
+      "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+      "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "sha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+      "bytes": 533639,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        288,
+        398,
+        1061,
+        876
+      ],
+      "usefulDimensions32": [
+        773,
+        478
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "sourceStatus": "GENERATED_REVIEW_PENDING",
+      "observations": {
+        "silhouette": "Adult humanoid with a broad padded torso, normal-length limbs, planted boots and a forward two-handed hold. The overhead artwork does not establish a standing height in metres.",
+        "mustPreserve": [
+          "Pale bald scalp with subtle surface marks; no hair or helmet.",
+          "Dark charcoal utility/combat outfit with rolled sleeves and exposed pale forearms.",
+          "One yellow stripe on each visible shoulder/sleeve region.",
+          "Back harness with dark straps, rectangular metal buckles, central worn armor plate and yellow Weyland-Yutani emblem.",
+          "Dark belt and utilitarian pouches; dark lace-up boots.",
+          "Two black gloved hands supporting the existing compact dark firearm in a coherent hold; top rail, vented barrel section and single muzzle retained as original visual continuity."
+        ],
+        "uncertain": [
+          "Face, chest/front closures and hidden armor surfaces are absent from this dorsal.",
+          "The firearm has no identified licensed weapon model in the source record. No M41A, FTE Synth Guard or film model equivalence is established.",
+          "Bald humanoid presentation should not be substituted by a Working Joe or an actor identity."
+        ],
+        "sourceDefinition": "data/franchise-roster.v125.json",
+        "identityBoundary": "The source roster explicitly identifies this synthetic as ORI; it is not the licensed G21 Synth Guard."
+      }
+    },
+    {
+      "subjectId": "pnj_technicien_poste",
+      "path": "assets/characters/individual_v145/pnj_technicien_poste.png",
+      "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "sha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+      "bytes": 529900,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        302,
+        392,
+        992,
+        877
+      ],
+      "usefulDimensions32": [
+        690,
+        485
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "sourceStatus": "GENERATED_REVIEW_PENDING",
+      "observations": {
+        "silhouette": "Adult maintenance worker with natural human proportions, relaxed wide working stance and two bent forearms holding a small diagnostic instrument.",
+        "mustPreserve": [
+          "Short thick copper/auburn hair.",
+          "Worn blue-gray coveralls with rolled sleeves, visible seams and exposed dirty bare forearms/hands.",
+          "Mustard/yellow strap with metal buckle and matching utilitarian belt.",
+          "Brown/mustard tool pouch containing a red-handled tool and an open-ended spanner; rounded yellow tape-measure-like object on the belt.",
+          "Compact yellow handheld instrument with a green display/waveform, dark rotary dial and small colored buttons.",
+          "Brown/dark lace-up work boots; no helmet, gun or armored shoulder pads.",
+          "Station is a separate prop and must not be baked into the character."
+        ],
+        "uncertain": [
+          "Front face, chest fastening and any hidden tool arrangement are original reconstruction.",
+          "The exact diagnostic device brand/model and button count are not established.",
+          "Exact left/right attachment of partly occluded gear needs visual consistency rather than an invented new asymmetry."
+        ],
+        "sourceDefinition": "data/content-lot4.v143.json",
+        "identityBoundary": "Civilian original maintenance role, with the historical realised-role alias pnj_technicien_colonie."
+      }
+    },
+    {
+      "subjectId": "pnj_medecin_colonie",
+      "path": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+      "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "sha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+      "bytes": 536198,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        303,
+        396,
+        985,
+        872
+      ],
+      "usefulDimensions32": [
+        682,
+        476
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "sourceStatus": "GENERATED_REVIEW_PENDING",
+      "observations": {
+        "silhouette": "Adult medical worker with a dark hair bun, normal human proportions, a shoulder satchel and two forearms raised around a small light medical item.",
+        "mustPreserve": [
+          "Dark brown hair tied in a bun.",
+          "Worn off-white/ivory utility jacket, rolled sleeves and blue-green/teal collar visible at the neck.",
+          "Gray-green trousers and dark/brown lace-up boots.",
+          "Light gray medical gloves on both hands.",
+          "Olive/gray-green shoulder bag with a white cross and matching diagonal strap.",
+          "White cross on a muted green sleeve patch; preserve the visible patch side when the view makes it visible.",
+          "Small metal implements clipped near the chest/shoulder area where visible.",
+          "Small light packet or dressing-like held item with a muted green-gray stripe; the source does not reveal a readable screen."
+        ],
+        "uncertain": [
+          "Face, front jacket details and hidden clothing folds are reconstructed original design.",
+          "The handheld item is visually ambiguous; calling it an established scanner/tablet would exceed the reference.",
+          "The source establishes medical role and an original costume, not a canonical film character or actor likeness."
+        ],
+        "sourceDefinition": "data/content-lot3.v142.json",
+        "identityBoundary": "Original colony medical role. The historical implementation describes a healing companion, not an already completed fixed medical station."
+      }
+    }
+  ],
+  "callsByThisAgent": 0,
+  "generatedImagesByThisAgent": 0,
+  "repositoryMutations": false,
+  "verdict": "No prior refusal match found in the inspected local journals through V161 or the pinned central snapshot; ready for comparison with the complementary views. This is not a claim about a new live central revision.",
+  "nextComparison": [
+    "Preserve identity, clothing palette, visible attachments and hand/accessory relationships.",
+    "Check front-face reconstruction is documented as original rather than film reference.",
+    "Compare feet anchoring and displayed adult height at gameplay scale, not raw canvas dimensions.",
+    "Do not mirror asymmetric accessories to manufacture an opposite direction.",
+    "Record clipping, low-alpha residue, stance and any extra/missing limb before retaining a generated result."
+  ]
+}

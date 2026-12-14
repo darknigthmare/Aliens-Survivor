@@ -1,0 +1,252 @@
+{
+  "version": 162,
+  "reviewedAtUtc": "2026-12-14T09:13:54.879106+00:00",
+  "reviewer": "/root/review_v160",
+  "reviewStage": "west_final_two_corrections",
+  "scope": "Targeted read-only review of the corrected technician and medic west candidates, including side continuity, hands, camera, costume, alpha and newly measured two-dimensional sole references.",
+  "baseCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+  "overallVerdict": "Both corrected west candidates are acceptable for artistic retention. The certain near-side transfer errors are removed; far-side equipment and patch occlusion are plausible. No remaining blocking visual defect was found. Runtime scale, anchoring and occlusion still require integration validation.",
+  "anatomicalConvention": "In the reviewed west-facing front three-quarter views, the near visible side is anatomical left. Right-side equipment may be hidden.",
+  "coordinates": {
+    "origin": "top-left",
+    "units": "original PNG pixels",
+    "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]",
+    "supportOrder": "left then right in the displayed image, not anatomical side",
+    "method": "Fresh visual estimates in the low visible sole region, checked against opaque pixels. Midpoint is the arithmetic mean.",
+    "estimatedUncertaintyPx": 15,
+    "normalization": "[midpoint_x / width, midpoint_y / height]",
+    "calibrated3D": false,
+    "runtimeCalibrationPerformed": false
+  },
+  "subjects": [
+    {
+      "subjectId": "pnj_technicien_poste",
+      "label": "Technicien ORI ouest corrigé",
+      "supportPointsPx": [
+        [
+          465,
+          1136
+        ],
+        [
+          747,
+          1281
+        ]
+      ],
+      "resolvedFindingId": "TECHNICIAN_WEST_TOOL_POUCH_SWAPPED",
+      "correctionObserved": "La hanche gauche proche et sa ceinture sont désormais dégagées : ni poche à outil rouge/clé plate, ni objet jaune arrondi ne sont dupliqués sur ce côté. La sangle reste du côté de l’épaule droite éloignée.",
+      "occlusionQualification": "L’équipement de la hanche droite éloignée n’est pas directement visible. Son occultation par le tronc et le bras est plausible ; l’image ne prouve pas sa géométrie cachée ni son maintien matériel. Le design de référence conserve cet équipement à droite.",
+      "preserved": [
+        "Cheveux cuivrés, combinaison bleu-gris, manches retroussées, sangle et ceinture moutarde.",
+        "Instrument jaune avec écran vert, molette et boutons ; deux mains et deux poignets cohérents.",
+        "Deux bottes complètes, direction ouest et famille de caméra élevée trois quarts.",
+        "Aucun poste de travail incorporé ni élément du costume Auriga ajouté."
+      ],
+      "remainingNonBlockingLimits": [
+        "La main proche gauche agit sur la molette ; cette prise est anatomiquement possible et aucune dominance obligatoire n’est établie pour ce PNJ.",
+        "Le bord utile inférieur est à y = 1301 exclusif, soit 11 px de marge au bas du canevas ; la semelle reste complète.",
+        "La hauteur utile a changé pendant la correction : les anciennes ancres et l’ancienne échelle ouest ne doivent pas être réutilisées sans recalcul."
+      ],
+      "candidatePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-138db1cf-d589-4a90-b8f8-ebd293c52791.png",
+      "metrics": {
+        "bytes": 901182,
+        "sha256": "597160cfb7a0e02a06c418b07203595006fb028315259edbbea00ca795a3ca1c",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "mode": "RGBA",
+        "alphaBounds32": [
+          341,
+          32,
+          842,
+          1301
+        ],
+        "usefulDimensions32": [
+          501,
+          1269
+        ],
+        "alphaBoundsNonzero": [
+          23,
+          29,
+          1181,
+          1312
+        ],
+        "alphaZeroPixels": 1199955,
+        "alpha1To31Pixels": 11767,
+        "alpha32To255Pixels": 361366,
+        "canvasEdgeNonzeroPixels": 38,
+        "canvasEdgeAlpha32Pixels": 0,
+        "canvasEdgeMaxAlpha": 1,
+        "usefulCanvasMarginsPx": {
+          "left": 341,
+          "top": 32,
+          "right": 357,
+          "bottom": 11
+        }
+      },
+      "references": {
+        "eastPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-45b30277-1787-4a2b-8e9c-851e26be3d35.png",
+        "eastSha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+        "dorsalPath": "assets/characters/individual_v145/pnj_technicien_poste.png",
+        "dorsalSha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+        "rejectedWestInitialPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-588e93e9-bef7-4947-86b9-8d773781842a.png",
+        "rejectedWestInitialSha256": "09392fb87bd0fabb0d0fae85d0880cacbb12ffa1498d1383bb334b4fb833abbb"
+      },
+      "supportMidpointPx": [
+        606.0,
+        1208.5
+      ],
+      "proposedAnchorUv": [
+        0.5054211843202668,
+        0.9211128048780488
+      ],
+      "supportPointRgba": [
+        [
+          67,
+          56,
+          49,
+          252
+        ],
+        [
+          69,
+          59,
+          50,
+          252
+        ]
+      ],
+      "heightVsV160Ratio": 1.0258690379951496,
+      "blockingFindings": [],
+      "requiredImageCorrections": [],
+      "status": "ACCEPTABLE_AS_ORIGINAL_COMPLEMENTARY_STATIC_VIEW_PENDING_RUNTIME_REVIEW",
+      "eligibleForRetainedWestManifest": true
+    },
+    {
+      "subjectId": "pnj_medecin_colonie",
+      "label": "Médecin ORI ouest corrigé",
+      "supportPointsPx": [
+        [
+          433,
+          1175
+        ],
+        [
+          736,
+          1261
+        ]
+      ],
+      "resolvedFindingId": "MEDIC_WEST_ARM_PATCH_SWAPPED",
+      "correctionObserved": "Le patch à croix a été retiré du bras gauche proche. Le tissu de manche est continu, sans patch dupliqué. Le trajet de sangle part toujours de l’épaule gauche proche vers le côté droit éloigné.",
+      "occlusionQualification": "Le patch du bras droit éloigné est occulté ; son invisibilité est cohérente avec l’angle, mais ses détails cachés ne sont pas prouvés par ce PNG. La sacoche reste presque entièrement derrière le tronc ; la mince portion olive ne démontre pas à elle seule une inversion d’attache.",
+      "preserved": [
+        "Chignon, veste ivoire, col bleu-vert, pantalon gris-vert, gants et bottes.",
+        "Petits instruments sur le côté droit de la poitrine, désormais éloigné.",
+        "Paquet clair à bande gris-vert tenu par deux mains cohérentes ; aucun écran ajouté.",
+        "Sangle, direction ouest et famille de caméra conservées ; aucun costume Auriga transféré."
+      ],
+      "remainingNonBlockingLimits": [
+        "Le design doit continuer à documenter le patch sur le bras droit et la sacoche sur la hanche droite ; aucun second patch ou sac ne doit être ajouté pour les rendre visibles.",
+        "La partie cachée de la sacoche et du patch relève de la continuité ORI documentée, pas d’une preuve de géométrie 3D.",
+        "Les contours et les appuis ont changé légèrement ; les valeurs finales ci-dessous remplacent celles de west-initial-review."
+      ],
+      "candidatePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-263b129d-214d-4a9b-873f-597c7d96aaf1.png",
+      "metrics": {
+        "bytes": 875905,
+        "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "mode": "RGBA",
+        "alphaBounds32": [
+          335,
+          42,
+          821,
+          1277
+        ],
+        "usefulDimensions32": [
+          486,
+          1235
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          21,
+          1171,
+          1312
+        ],
+        "alphaZeroPixels": 1225899,
+        "alpha1To31Pixels": 18027,
+        "alpha32To255Pixels": 329162,
+        "canvasEdgeNonzeroPixels": 30,
+        "canvasEdgeAlpha32Pixels": 0,
+        "canvasEdgeMaxAlpha": 1,
+        "usefulCanvasMarginsPx": {
+          "left": 335,
+          "top": 42,
+          "right": 378,
+          "bottom": 35
+        }
+      },
+      "references": {
+        "eastPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-e801afb5-9d5e-42eb-86d8-a0591502cea3.png",
+        "eastSha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+        "dorsalPath": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+        "dorsalSha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+        "rejectedWestInitialPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-cbe15e33-931b-4bbb-9763-6693ea1158c5.png",
+        "rejectedWestInitialSha256": "f7c083e245407826989fd2da5b17ca63043a5184c6b12e96827921ff3c44f81c"
+      },
+      "supportMidpointPx": [
+        584.5,
+        1218.0
+      ],
+      "proposedAnchorUv": [
+        0.48748957464553794,
+        0.9283536585365854
+      ],
+      "supportPointRgba": [
+        [
+          50,
+          46,
+          42,
+          255
+        ],
+        [
+          71,
+          65,
+          59,
+          252
+        ]
+      ],
+      "heightVsV160Ratio": 0.9983831851253031,
+      "blockingFindings": [],
+      "requiredImageCorrections": [],
+      "status": "ACCEPTABLE_AS_ORIGINAL_COMPLEMENTARY_STATIC_VIEW_PENDING_RUNTIME_REVIEW",
+      "eligibleForRetainedWestManifest": true
+    }
+  ],
+  "commonScaleContext": {
+    "targetUsefulHeightAtReferenceScalePx": 62.9282296651,
+    "source": "Parent integration target measured from V160, not a canonical stature in metres.",
+    "appliedByReviewer": false
+  },
+  "excludedSyntheticWest": {
+    "subjectId": "fr_wy_combat_synth",
+    "sourceOfRefusalInformation": "Parent agent report",
+    "westInitial": "Artistic QA rejected for left-handed trigger/stock reversal; no retained west PNG.",
+    "westCorrection": "Image generation refused under violence safety screening.",
+    "requestId": "4550b77d-8e4f-40d3-a05a-9d008afa886b",
+    "decision": "Stop new attempts definitively; preserve existing accepted east view only.",
+    "generationCallsByThisReviewer": 0
+  },
+  "reviewedFinalWestCount": 2,
+  "blockingFindingsCount": 0,
+  "callsByThisAgent": 0,
+  "generatedImagesByThisAgent": 0,
+  "imageMutations": false,
+  "repositoryMutations": false,
+  "publicationPerformed": false,
+  "previousReportsPreserved": [
+    "complementary-views-independent-review.json",
+    "complementary-views-independent-review.md",
+    "west-initial-review.json",
+    "west-initial-review.md"
+  ]
+}

@@ -1,0 +1,813 @@
+{
+  "version": 162,
+  "baseCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+  "scope": "5 authored east/west three-quarter views for three existing original characters; measured display scale, explicit NPC directions and readable annotations; no new roster identity.",
+  "referenceCatalog": [
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "historical_generated_view",
+      "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+      "sha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+      "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+      "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+    },
+    {
+      "kind": "historical_generated_view",
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+      "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "role": "Camera, lighting and paint style only; no costume, identity or equipment transfer"
+    },
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "historical_generated_view",
+      "path": "assets/characters/individual_v145/pnj_technicien_poste.png",
+      "sha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+      "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+      "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+    },
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "historical_generated_view",
+      "path": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+      "sha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+      "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+      "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+    },
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "earlier_generated_view",
+      "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+      "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091",
+      "sourceAttemptId": "v162-fr_wy_combat_synth-east-01",
+      "sourceOutputFile": "exec-9d39a745-bb81-410b-8763-efcba364d8e6.png",
+      "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+    },
+    {
+      "sourceWork": "F97",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "historical_generated_view",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+      "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+      "cameraOnly": true,
+      "role": "West camera, lighting and paint style only; no Auriga identity, costume or weapon transfer"
+    },
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "earlier_generated_view",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+      "sourceAttemptId": "v162-pnj_technicien_poste-east-01",
+      "sourceOutputFile": "exec-45b30277-1787-4a2b-8e9c-851e26be3d35.png",
+      "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+    },
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "earlier_generated_view",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+      "sourceAttemptId": "v162-pnj_medecin_colonie-east-01",
+      "sourceOutputFile": "exec-e801afb5-9d5e-42eb-86d8-a0591502cea3.png",
+      "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+    },
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "earlier_generated_output",
+      "sourceAttemptId": "v162-fr_wy_combat_synth-west-01",
+      "sourceOutputFile": "exec-714892da-2210-4a7e-8728-24f289b90b42.png",
+      "sha256": "8ce267e79e2b68442e7f28b3f93d76f60cbe95625acd2d84121dfd723d3fd2a2",
+      "role": "Initial west output inspected and rejected for laterality; local correction target"
+    },
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "earlier_generated_output",
+      "sourceAttemptId": "v162-pnj_technicien_poste-west-01",
+      "sourceOutputFile": "exec-588e93e9-bef7-4947-86b9-8d773781842a.png",
+      "sha256": "09392fb87bd0fabb0d0fae85d0880cacbb12ffa1498d1383bb334b4fb833abbb",
+      "role": "Initial west output inspected and rejected for laterality; local correction target"
+    },
+    {
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "inspectedBeforeGeneration": true,
+      "kind": "earlier_generated_output",
+      "sourceAttemptId": "v162-pnj_medecin_colonie-west-01",
+      "sourceOutputFile": "exec-cbe15e33-931b-4bbb-9763-6693ea1158c5.png",
+      "sha256": "f7c083e245407826989fd2da5b17ca63043a5184c6b12e96827921ff3c44f81c",
+      "role": "Initial west output inspected and rejected for laterality; local correction target"
+    }
+  ],
+  "attempts": [
+    {
+      "attemptId": "v162-fr_wy_combat_synth-east-01",
+      "subjectId": "fr_wy_combat_synth",
+      "targetId": "fr_wy_combat_synth__three_quarter_east",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual full-body HD painted 2D game character sprite, one pose only, genuine transparent alpha. Image 1 is the ORIGINAL CHARACTER DESIGN reference; preserve its costume, palette, materials, accessories and equipment. Image 2 is ONLY the established game CAMERA / LIGHTING / PAINTING reference; do not copy its face, hair, costume, pistol or accessories. Create the missing complementary view: orthographic three-quarter game camera, looking down around 35 degrees as in Image 2, character facing screen-right/east, with readable face side and torso volume. Full body and both feet entirely visible, consistent human proportions, relaxed but stable stance, 8 percent clear margin on every side. The unseen front and face are restrained reconstructions for this original fictional character, not a named film person. Match the reference's fine worn textile/metal detail and subdued utilitarian lighting, no dramatic rim light, no cast shadow plane. Keep all clothing and attached objects correctly layered in depth; do not mirror the reference design. No scene, no floor, no pedestal, no caption, no border, no UI, no checkerboard drawn into pixels. True transparent background with clean edges. Subject: the same original Weyland-Yutani combat synthetic shown in Image 1. Pale waxy bald human-like head; subtle artificial seams at the neck; dark charcoal rolled-sleeve work uniform and compact practical tactical plating; narrow worn dull-yellow identification strips on both shoulders; the same black harness, small pouches and segmented compact backplate. Preserve the backplate on the back, showing only physically visible parts from this angle; do not move its emblem onto a new chest plate. Pale exposed forearms, black gloves, charcoal cargo trousers, worn dark boots. The same compact dark rifle held naturally in both hands toward screen-right, right hand on the rear grip and left supporting the fore-end, finger safely along the housing, no muzzle flash. No helmet, cap, bright white armor, skeletal robot body, skull motifs or glowing eyes. Keep the rifle proportions and silhouette from Image 1; do not replace it with a named Marine weapon.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "sha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Original character costume/equipment design; hidden front and face remain reconstruction"
+        },
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Camera, lighting and paint style only; no costume, identity or equipment transfer"
+        }
+      ],
+      "outcome": "generated",
+      "batchStartedUtc": "2026-12-14 08:49:08 UTC",
+      "outputFileModifiedUtc": "2026-12-14T08:51:15.122945+00:00",
+      "timeEvidence": "Batch start measured before dispatch of three independent tool calls; output modification time recorded separately.",
+      "output": {
+        "originalFile": "exec-9d39a745-bb81-410b-8763-efcba364d8e6.png",
+        "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091",
+        "bytes": 990437,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          202,
+          48,
+          1088,
+          1281
+        ],
+        "alphaCounts": {
+          "zero": 1148490,
+          "low1to31": 17301,
+          "atLeast32": 407297
+        },
+        "selectedPath": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+        "disposition": "selected_review_pending"
+      },
+      "qa": {
+        "review": "Root inspected the output against its dorsal design and V160 camera; no blocking correction identified. Independent review recorded separately.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v162/character-art-review.json"
+      }
+    },
+    {
+      "attemptId": "v162-pnj_technicien_poste-east-01",
+      "subjectId": "pnj_technicien_poste",
+      "targetId": "pnj_technicien_poste__three_quarter_east",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual full-body HD painted 2D game character sprite, one pose only, genuine transparent alpha. Image 1 is the ORIGINAL CHARACTER DESIGN reference; preserve its costume, palette, materials, accessories and equipment. Image 2 is ONLY the established game CAMERA / LIGHTING / PAINTING reference; do not copy its face, hair, costume, pistol or accessories. Create the missing complementary view: orthographic three-quarter game camera, looking down around 35 degrees as in Image 2, character facing screen-right/east, with readable face side and torso volume. Full body and both feet entirely visible, consistent human proportions, relaxed but stable stance, 8 percent clear margin on every side. The unseen front and face are restrained reconstructions for this original fictional character, not a named film person. Match the reference's fine worn textile/metal detail and subdued utilitarian lighting, no dramatic rim light, no cast shadow plane. Keep all clothing and attached objects correctly layered in depth; do not mirror the reference design. No scene, no floor, no pedestal, no caption, no border, no UI, no checkerboard drawn into pixels. True transparent background with clean edges. Subject: the same original civilian maintenance technician from Image 1. Adult man with short auburn hair, worn slate-blue/blue-gray coverall, sleeves rolled to expose forearms, brown heavy work shoes. Preserve the mustard-yellow utility strap and belt, side tool pouches, small screwdriver and spanner, and yellow tape-measure casing from the character reference. Keep the exact existing diagnostic meter as the sole object in his two hands at lower chest/waist height: yellow worn protective case, dark green screen with a small green waveform, red and gray controls and a round rotary dial. His gaze is directed slightly down toward the meter; calm working idle, not aiming a weapon. Preserve the strap route and side equipment as the same outfit when seen from the new camera. Entire character isolated; the workstation is separate scenery and must not appear. No gun, military body armor, helmet, bench, console, chair or external cables.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/pnj_technicien_poste.png",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "sha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Original character costume/equipment design; hidden front and face remain reconstruction"
+        },
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Camera, lighting and paint style only; no costume, identity or equipment transfer"
+        }
+      ],
+      "outcome": "generated",
+      "batchStartedUtc": "2026-12-14 08:49:08 UTC",
+      "outputFileModifiedUtc": "2026-12-14T08:50:31.418474+00:00",
+      "timeEvidence": "Batch start measured before dispatch of three independent tool calls; output modification time recorded separately.",
+      "output": {
+        "originalFile": "exec-45b30277-1787-4a2b-8e9c-851e26be3d35.png",
+        "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+        "bytes": 940508,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          310,
+          38,
+          848,
+          1278
+        ],
+        "alphaCounts": {
+          "zero": 1196198,
+          "low1to31": 14201,
+          "atLeast32": 362689
+        },
+        "selectedPath": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+        "disposition": "selected_review_pending"
+      },
+      "qa": {
+        "review": "Root inspected the output against its dorsal design and V160 camera; no blocking correction identified. Independent review recorded separately.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v162/character-art-review.json"
+      }
+    },
+    {
+      "attemptId": "v162-pnj_medecin_colonie-east-01",
+      "subjectId": "pnj_medecin_colonie",
+      "targetId": "pnj_medecin_colonie__three_quarter_east",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual full-body HD painted 2D game character sprite, one pose only, genuine transparent alpha. Image 1 is the ORIGINAL CHARACTER DESIGN reference; preserve its costume, palette, materials, accessories and equipment. Image 2 is ONLY the established game CAMERA / LIGHTING / PAINTING reference; do not copy its face, hair, costume, pistol or accessories. Create the missing complementary view: orthographic three-quarter game camera, looking down around 35 degrees as in Image 2, character facing screen-right/east, with readable face side and torso volume. Full body and both feet entirely visible, consistent human proportions, relaxed but stable stance, 8 percent clear margin on every side. The unseen front and face are restrained reconstructions for this original fictional character, not a named film person. Match the reference's fine worn textile/metal detail and subdued utilitarian lighting, no dramatic rim light, no cast shadow plane. Keep all clothing and attached objects correctly layered in depth; do not mirror the reference design. No scene, no floor, no pedestal, no caption, no border, no UI, no checkerboard drawn into pixels. True transparent background with clean edges. Subject: the same original adult female colony medic from Image 1. Brown hair secured in a short compact bun; worn off-white/stone-gray short medical field jacket with the existing subdued dark-green sleeve patch and white medical cross; muted teal collar/scrub layer, gray-green cargo trousers and practical gray soft work shoes. Preserve the olive medical satchel, its white cross on a dark-green panel, strap path and attached small pouches from Image 1. Pale examination gloves on both hands. She gently holds the SAME small folded light medical packet / wrapped compress with a muted gray-green stripe at waist level, looking toward screen-right. This packet has no electronic screen, no buttons and is not a scanner. Civilian medical stance; no gun, body armor, helmet, long lab coat, blood or dramatic action. Keep the exact costume colors and satchel scale of Image 1, with believable cloth folds and separate hands.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "sha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Original character costume/equipment design; hidden front and face remain reconstruction"
+        },
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Camera, lighting and paint style only; no costume, identity or equipment transfer"
+        }
+      ],
+      "outcome": "generated",
+      "batchStartedUtc": "2026-12-14 08:49:08 UTC",
+      "outputFileModifiedUtc": "2026-12-14T08:49:47.349756+00:00",
+      "timeEvidence": "Batch start measured before dispatch of three independent tool calls; output modification time recorded separately.",
+      "output": {
+        "originalFile": "exec-e801afb5-9d5e-42eb-86d8-a0591502cea3.png",
+        "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+        "bytes": 919387,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          335,
+          27,
+          837,
+          1275
+        ],
+        "alphaCounts": {
+          "zero": 1220482,
+          "low1to31": 14551,
+          "atLeast32": 338055
+        },
+        "selectedPath": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+        "disposition": "selected_review_pending"
+      },
+      "qa": {
+        "review": "Root inspected the output against its dorsal design and V160 camera; no blocking correction identified. Independent review recorded separately.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v162/character-art-review.json"
+      }
+    },
+    {
+      "attemptId": "v162-fr_wy_combat_synth-west-01",
+      "subjectId": "fr_wy_combat_synth",
+      "targetId": "fr_wy_combat_synth__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Create ONE new individual full-body HD painted 2D game character sprite on genuine transparent alpha. Image 1 is the selected EAST view of this exact original character: preserve the same person, proportions, face, costume, palette, materials and equipment. Image 2 is the older DORSAL design of the same original character: use it only to resolve back construction and the physical sides of straps and accessories. Image 3 is ONLY the WEST-facing game CAMERA / LIGHTING / PAINT style template. Do not copy Image 3's person, cap, gray-green uniform, red zippers, gloves, rifle or any costume detail. Draw a separately authored WEST-facing pose, facing screen-left, from an orthographic three-quarter game camera looking down about 35 degrees, matching Image 3. This is a true opposite-facing view of the same character, NOT a horizontal flip. Keep every accessory on its same ANATOMICAL side; a far-side satchel or pouch may be partly hidden. Do not duplicate a bag to make it visible. Keep believable occlusion and independent hand anatomy. Full body and both feet entirely visible, original human proportions and stature, about 8 percent clear margin on all sides. Stable standing pose, subdued utilitarian lighting and fine worn cloth/metal textures consistent with Image 1. No scenery, floor, cast-shadow plane, pedestal, caption, frame, UI, checkerboard or extra object. Preserve true transparency with clean edges. The subject is the same pale bald adult male-like original WY combat synthetic in Image 1. Preserve his exact head/face and subtle artificial neck seams, charcoal rolled-sleeve work uniform and practical compact tactical plating, narrow dull-yellow shoulder identification strips, black harness and belt pouches, pale forearms, black gloves, dark cargo trousers and worn black boots. The segmented WY backplate stays on his BACK, with only physically visible parts showing from this west angle. Preserve the same compact dark rifle silhouette and parts, aimed screen-left in a restrained ready pose: RIGHT hand on the rear trigger grip, LEFT hand supporting the fore-end; these hand assignments must not swap when he changes direction. Rifle scale stays the same. No cap, helmet, bright white armor, glowing eyes or transferred Auriga weapon.",
+      "referencedImages": [
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_view",
+          "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+          "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091",
+          "sourceAttemptId": "v162-fr_wy_combat_synth-east-01",
+          "sourceOutputFile": "exec-9d39a745-bb81-410b-8763-efcba364d8e6.png",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+          "sha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "F97",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+          "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "cameraOnly": true,
+          "role": "West camera, lighting and paint style only; no Auriga identity, costume or weapon transfer"
+        }
+      ],
+      "outcome": "generated",
+      "batchStartedUtc": "2026-12-14 09:04:41 UTC",
+      "outputFileModifiedUtc": "2026-12-14T09:06:05.137814+00:00",
+      "timeEvidence": "Batch start measured before dispatch of three independent tool calls; output modification time recorded separately.",
+      "output": {
+        "originalFile": "exec-714892da-2210-4a7e-8728-24f289b90b42.png",
+        "sha256": "8ce267e79e2b68442e7f28b3f93d76f60cbe95625acd2d84121dfd723d3fd2a2",
+        "bytes": 987370,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          138,
+          47,
+          985,
+          1282
+        ],
+        "alphaCounts": {
+          "zero": 1139102,
+          "low1to31": 16526,
+          "atLeast32": 417460
+        },
+        "disposition": "qa_rejected"
+      },
+      "qa": {
+        "review": "The near anatomical left arm held the rear trigger grip, with the stock at the near shoulder; right-handed rifle grip was reversed.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v162/west-initial-review.json"
+      }
+    },
+    {
+      "attemptId": "v162-pnj_technicien_poste-west-01",
+      "subjectId": "pnj_technicien_poste",
+      "targetId": "pnj_technicien_poste__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Create ONE new individual full-body HD painted 2D game character sprite on genuine transparent alpha. Image 1 is the selected EAST view of this exact original character: preserve the same person, proportions, face, costume, palette, materials and equipment. Image 2 is the older DORSAL design of the same original character: use it only to resolve back construction and the physical sides of straps and accessories. Image 3 is ONLY the WEST-facing game CAMERA / LIGHTING / PAINT style template. Do not copy Image 3's person, cap, gray-green uniform, red zippers, gloves, rifle or any costume detail. Draw a separately authored WEST-facing pose, facing screen-left, from an orthographic three-quarter game camera looking down about 35 degrees, matching Image 3. This is a true opposite-facing view of the same character, NOT a horizontal flip. Keep every accessory on its same ANATOMICAL side; a far-side satchel or pouch may be partly hidden. Do not duplicate a bag to make it visible. Keep believable occlusion and independent hand anatomy. Full body and both feet entirely visible, original human proportions and stature, about 8 percent clear margin on all sides. Stable standing pose, subdued utilitarian lighting and fine worn cloth/metal textures consistent with Image 1. No scenery, floor, cast-shadow plane, pedestal, caption, frame, UI, checkerboard or extra object. Preserve true transparency with clean edges. The subject is the same auburn-haired adult male civilian maintenance technician in Image 1. Preserve the exact head, worn slate-blue/blue-gray rolled-sleeve coverall, mustard-yellow utility shoulder strap and belt, brown work boots, right-side tool pouch with red-handled screwdriver and spanner and the small yellow tape-measure casing. In Image 1 these right-side accessories are near the camera; in this west-facing view the anatomical RIGHT side is farther away, so retain their correct attachment and accept partial occlusion instead of copying them onto his left hip. Keep the same worn yellow diagnostic meter held naturally in BOTH hands at waist/lower-chest height, with its small green waveform screen, red/gray controls and round rotary dial. His gaze is slightly down at the meter. No gun, armor, helmet, workstation, bench, chair or external cable.",
+      "referencedImages": [
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_view",
+          "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+          "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+          "sourceAttemptId": "v162-pnj_technicien_poste-east-01",
+          "sourceOutputFile": "exec-45b30277-1787-4a2b-8e9c-851e26be3d35.png",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/pnj_technicien_poste.png",
+          "sha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "F97",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+          "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "cameraOnly": true,
+          "role": "West camera, lighting and paint style only; no Auriga identity, costume or weapon transfer"
+        }
+      ],
+      "outcome": "generated",
+      "batchStartedUtc": "2026-12-14 09:04:41 UTC",
+      "outputFileModifiedUtc": "2026-12-14T09:05:23.757003+00:00",
+      "timeEvidence": "Batch start measured before dispatch of three independent tool calls; output modification time recorded separately.",
+      "output": {
+        "originalFile": "exec-588e93e9-bef7-4947-86b9-8d773781842a.png",
+        "sha256": "09392fb87bd0fabb0d0fae85d0880cacbb12ffa1498d1383bb334b4fb833abbb",
+        "bytes": 914076,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          341,
+          36,
+          831,
+          1285
+        ],
+        "alphaCounts": {
+          "zero": 1196071,
+          "low1to31": 25515,
+          "atLeast32": 351502
+        },
+        "disposition": "qa_rejected"
+      },
+      "qa": {
+        "review": "The right-side tool pouch and yellow tape-measure casing appeared on the near anatomical left hip.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v162/west-initial-review.json"
+      }
+    },
+    {
+      "attemptId": "v162-pnj_medecin_colonie-west-01",
+      "subjectId": "pnj_medecin_colonie",
+      "targetId": "pnj_medecin_colonie__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Create ONE new individual full-body HD painted 2D game character sprite on genuine transparent alpha. Image 1 is the selected EAST view of this exact original character: preserve the same person, proportions, face, costume, palette, materials and equipment. Image 2 is the older DORSAL design of the same original character: use it only to resolve back construction and the physical sides of straps and accessories. Image 3 is ONLY the WEST-facing game CAMERA / LIGHTING / PAINT style template. Do not copy Image 3's person, cap, gray-green uniform, red zippers, gloves, rifle or any costume detail. Draw a separately authored WEST-facing pose, facing screen-left, from an orthographic three-quarter game camera looking down about 35 degrees, matching Image 3. This is a true opposite-facing view of the same character, NOT a horizontal flip. Keep every accessory on its same ANATOMICAL side; a far-side satchel or pouch may be partly hidden. Do not duplicate a bag to make it visible. Keep believable occlusion and independent hand anatomy. Full body and both feet entirely visible, original human proportions and stature, about 8 percent clear margin on all sides. Stable standing pose, subdued utilitarian lighting and fine worn cloth/metal textures consistent with Image 1. No scenery, floor, cast-shadow plane, pedestal, caption, frame, UI, checkerboard or extra object. Preserve true transparency with clean edges. The subject is the exact same adult female civilian medic in Image 1, same face, brown compact bun and practical proportions. Preserve the worn off-white/stone short field jacket, muted teal collar, gray-green cargo trousers, pale examination gloves and gray work shoes. Keep the sleeve cross patch on the same anatomical arm as Image 1. The olive satchel with white-cross panel remains on her anatomical RIGHT hip and its strap crosses from her anatomical LEFT shoulder; the satchel is on the far side in this west-facing view and may be partly or largely occluded. Do not put an extra bag or patch on the near side just to display it. Preserve the small medical tools where physically visible. She gently holds the exact same small folded light medical packet / wrapped compress with a muted gray-green stripe in both hands at waist level. This cloth packet has no screen, electronics or buttons. No scanner, gun, armor, helmet, long lab coat, blood or dramatic action.",
+      "referencedImages": [
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_view",
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+          "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+          "sourceAttemptId": "v162-pnj_medecin_colonie-east-01",
+          "sourceOutputFile": "exec-e801afb5-9d5e-42eb-86d8-a0591502cea3.png",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+          "sha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "F97",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+          "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "cameraOnly": true,
+          "role": "West camera, lighting and paint style only; no Auriga identity, costume or weapon transfer"
+        }
+      ],
+      "outcome": "generated",
+      "batchStartedUtc": "2026-12-14 09:04:41 UTC",
+      "outputFileModifiedUtc": "2026-12-14T09:06:45.970538+00:00",
+      "timeEvidence": "Batch start measured before dispatch of three independent tool calls; output modification time recorded separately.",
+      "output": {
+        "originalFile": "exec-cbe15e33-931b-4bbb-9763-6693ea1158c5.png",
+        "sha256": "f7c083e245407826989fd2da5b17ca63043a5184c6b12e96827921ff3c44f81c",
+        "bytes": 849960,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          342,
+          43,
+          817,
+          1260
+        ],
+        "alphaCounts": {
+          "zero": 1244770,
+          "low1to31": 13586,
+          "atLeast32": 314732
+        },
+        "disposition": "qa_rejected"
+      },
+      "qa": {
+        "review": "The right-arm medical cross patch appeared on the near anatomical left sleeve; the bag edge was ambiguous.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v162/west-initial-review.json"
+      }
+    },
+    {
+      "attemptId": "v162-fr_wy_combat_synth-west-02",
+      "subjectId": "fr_wy_combat_synth",
+      "targetId": "fr_wy_combat_synth__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise local edit, identity-preserve. Image 1 is a newly drawn WEST-facing character sprite with a specific left/right anatomy mistake. Correct ONLY the details described below. Keep its exact west-facing head and face, full body pose and proportions, orthographic three-quarter camera, lighting, texture style, palette, feet, framing and genuine transparent alpha. Image 2 is the accepted EAST view of the same original character and is the identity/equipment reference. Image 3 is the older DORSAL design, used only to confirm attachment sides. Do not horizontally flip either image. Do not change the character to any named movie person or add scenery, shadow plane, words, borders or a backdrop. Both feet and the full silhouette must stay inside the frame. The correction concerns ANATOMICAL left/right, not screen left/right. Fix his right-handed rifle grip. In this screen-left-facing view, the arm closest to the camera (shoulder on the RIGHT side of the image) is his anatomical LEFT arm. That near LEFT arm must extend forward toward screen-left and its LEFT gloved hand must support the rifle FORE-END near the barrel. His anatomical RIGHT arm is on the far side of the torso: bend that far arm so the RIGHT gloved hand holds the REAR trigger grip. The rifle stock belongs at the far anatomical RIGHT shoulder, not the near left shoulder. Keep exactly two natural arms and two hands, with appropriate occlusion; preserve the same rifle design and west-pointing muzzle. Do not leave the near hand at the trigger. Keep the rest of the sprite unchanged.",
+      "referencedImages": [
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_output",
+          "sourceAttemptId": "v162-fr_wy_combat_synth-west-01",
+          "sourceOutputFile": "exec-714892da-2210-4a7e-8728-24f289b90b42.png",
+          "sha256": "8ce267e79e2b68442e7f28b3f93d76f60cbe95625acd2d84121dfd723d3fd2a2",
+          "role": "Initial west output inspected and rejected for laterality; local correction target"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_view",
+          "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+          "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091",
+          "sourceAttemptId": "v162-fr_wy_combat_synth-east-01",
+          "sourceOutputFile": "exec-9d39a745-bb81-410b-8763-efcba364d8e6.png",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+          "sha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        }
+      ],
+      "outcome": "blocked",
+      "batchStartedUtc": "2026-12-14 09:09:13 UTC",
+      "correctsAttemptId": "v162-fr_wy_combat_synth-west-01",
+      "error": {
+        "httpStatus": 400,
+        "code": "moderation_blocked",
+        "category": "violence",
+        "stage": "input",
+        "requestId": "4550b77d-8e4f-40d3-a05a-9d008afa886b",
+        "message": "Your request was rejected by the safety system."
+      },
+      "qa": {
+        "review": "The tool refused this correction. No later attempt was made for this subject. Its earlier east output is retained; the incorrect west output remains rejected."
+      }
+    },
+    {
+      "attemptId": "v162-pnj_technicien_poste-west-02",
+      "subjectId": "pnj_technicien_poste",
+      "targetId": "pnj_technicien_poste__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise local edit, identity-preserve. Image 1 is a newly drawn WEST-facing character sprite with a specific left/right anatomy mistake. Correct ONLY the details described below. Keep its exact west-facing head and face, full body pose and proportions, orthographic three-quarter camera, lighting, texture style, palette, feet, framing and genuine transparent alpha. Image 2 is the accepted EAST view of the same original character and is the identity/equipment reference. Image 3 is the older DORSAL design, used only to confirm attachment sides. Do not horizontally flip either image. Do not change the character to any named movie person or add scenery, shadow plane, words, borders or a backdrop. Both feet and the full silhouette must stay inside the frame. The correction concerns ANATOMICAL left/right, not screen left/right. The tool pouch with red-handled screwdriver and spanner, and the yellow tape-measure casing, are incorrectly drawn on the near LEFT hip at the RIGHT edge of Image 1. Remove those two accessories from that near hip, leaving the same plain worn blue-gray coverall and mustard belt visible there. They belong on his far anatomical RIGHT hip and are naturally hidden by his torso at this camera angle; do not make replacement copies on the near side or at the rear. Preserve the existing far-right shoulder strap and all visible belt construction, face, meter, two hands and boots exactly. Keep the yellow diagnostic meter and its green screen unchanged.",
+      "referencedImages": [
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_output",
+          "sourceAttemptId": "v162-pnj_technicien_poste-west-01",
+          "sourceOutputFile": "exec-588e93e9-bef7-4947-86b9-8d773781842a.png",
+          "sha256": "09392fb87bd0fabb0d0fae85d0880cacbb12ffa1498d1383bb334b4fb833abbb",
+          "role": "Initial west output inspected and rejected for laterality; local correction target"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_view",
+          "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+          "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+          "sourceAttemptId": "v162-pnj_technicien_poste-east-01",
+          "sourceOutputFile": "exec-45b30277-1787-4a2b-8e9c-851e26be3d35.png",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/pnj_technicien_poste.png",
+          "sha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        }
+      ],
+      "outcome": "generated",
+      "batchStartedUtc": "2026-12-14 09:09:13 UTC",
+      "outputFileModifiedUtc": "2026-12-14T09:10:33.110325+00:00",
+      "timeEvidence": "Batch start measured before dispatch of three independent tool calls; output modification time recorded separately.",
+      "output": {
+        "originalFile": "exec-138db1cf-d589-4a90-b8f8-ebd293c52791.png",
+        "sha256": "597160cfb7a0e02a06c418b07203595006fb028315259edbbea00ca795a3ca1c",
+        "bytes": 901182,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          341,
+          32,
+          842,
+          1301
+        ],
+        "alphaCounts": {
+          "zero": 1199955,
+          "low1to31": 11767,
+          "atLeast32": 361366
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_west.png"
+      },
+      "qa": {
+        "review": "Corrected west view: the right-side tool pouch and tape-measure casing no longer appear on the near left hip; far-side occlusion is plausible. Costume, diagnostic meter, two hands and camera remain consistent. No blocking defect found for integration review.",
+        "retouchPerformed": true,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v162/west-final-review.json"
+      },
+      "correctsAttemptId": "v162-pnj_technicien_poste-west-01"
+    },
+    {
+      "attemptId": "v162-pnj_medecin_colonie-west-02",
+      "subjectId": "pnj_medecin_colonie",
+      "targetId": "pnj_medecin_colonie__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise local edit, identity-preserve. Image 1 is a newly drawn WEST-facing character sprite with a specific left/right anatomy mistake. Correct ONLY the details described below. Keep its exact west-facing head and face, full body pose and proportions, orthographic three-quarter camera, lighting, texture style, palette, feet, framing and genuine transparent alpha. Image 2 is the accepted EAST view of the same original character and is the identity/equipment reference. Image 3 is the older DORSAL design, used only to confirm attachment sides. Do not horizontally flip either image. Do not change the character to any named movie person or add scenery, shadow plane, words, borders or a backdrop. Both feet and the full silhouette must stay inside the frame. The correction concerns ANATOMICAL left/right, not screen left/right. Remove the white medical cross patch from the near anatomical LEFT upper sleeve (on the RIGHT side of Image 1). That near left sleeve must be plain worn off-white cloth with the existing seams, matching the rest of the jacket. The single cross sleeve patch belongs on the far anatomical RIGHT upper arm and is occluded from this view, so do not add another visible patch. Keep the shoulder strap running correctly from the near anatomical LEFT shoulder diagonally toward the far anatomical RIGHT hip. Keep the satchel attached at that far right hip; do not add a visible bag on the near left hip. Preserve the packet/cloth compress, both pale gloves, face, brown bun, collar, tools, trousers, boots and all other details.",
+      "referencedImages": [
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_output",
+          "sourceAttemptId": "v162-pnj_medecin_colonie-west-01",
+          "sourceOutputFile": "exec-cbe15e33-931b-4bbb-9763-6693ea1158c5.png",
+          "sha256": "f7c083e245407826989fd2da5b17ca63043a5184c6b12e96827921ff3c44f81c",
+          "role": "Initial west output inspected and rejected for laterality; local correction target"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "earlier_generated_view",
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+          "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+          "sourceAttemptId": "v162-pnj_medecin_colonie-east-01",
+          "sourceOutputFile": "exec-e801afb5-9d5e-42eb-86d8-a0591502cea3.png",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        },
+        {
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "inspectedBeforeGeneration": true,
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+          "sha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+          "sourceCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+          "role": "Same original character: identity, costume, palette, equipment and anatomical attachment sides"
+        }
+      ],
+      "outcome": "generated",
+      "batchStartedUtc": "2026-12-14 09:09:13 UTC",
+      "outputFileModifiedUtc": "2026-12-14T09:09:56.337718+00:00",
+      "timeEvidence": "Batch start measured before dispatch of three independent tool calls; output modification time recorded separately.",
+      "output": {
+        "originalFile": "exec-263b129d-214d-4a9b-873f-597c7d96aaf1.png",
+        "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a",
+        "bytes": 875905,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          335,
+          42,
+          821,
+          1277
+        ],
+        "alphaCounts": {
+          "zero": 1225899,
+          "low1to31": 18027,
+          "atLeast32": 329162
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png"
+      },
+      "qa": {
+        "review": "Corrected west view: the misplaced near-left sleeve cross is removed. Strap direction and medical packet remain coherent. The far-side satchel is largely occluded and its precise attachment cannot be certified from this view. No blocking defect found for integration review.",
+        "retouchPerformed": true,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v162/west-final-review.json"
+      },
+      "correctsAttemptId": "v162-pnj_medecin_colonie-west-01"
+    }
+  ],
+  "summary": {
+    "toolCalls": 9,
+    "generatedOutputs": 8,
+    "blockedOutputs": 1,
+    "technicalFailures": 0,
+    "newSelectedPngs": 5,
+    "newRuntimePngs": 5,
+    "notSelectedAfterQa": 3
+  },
+  "subjectRestrictions": [
+    "No retry of any subject with a prior tool refusal.",
+    "All three subjects are pre-existing ORI identities and were screened against documented local refusal history.",
+    "No transfer of the camera template identity, costume or pistol; hidden faces/fronts are original reconstruction."
+  ],
+  "refusalScreening": "docs/art/v162/source-screening-and-visual-review.json"
+}

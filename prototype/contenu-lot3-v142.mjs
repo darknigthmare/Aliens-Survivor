@@ -1,4 +1,6 @@
 import {drawIndividualWeapon,drawIndividualSprite,individualSpriteDefinition} from "./individual-sprites-v145.mjs";
+import {contextProjection} from "./mission-projection.mjs";
+import {npcObliqueArtwork,drawNpcObliqueBody,drawNpcReadout} from "./npc-art-v162.mjs";
 // Troisième lot de contenu v1.42 (BL-LORE-22 et 23, bible 178 §7 point 4) : castes et armes encore
 // absentes, et premier registre de PNJ non hostiles. Registre : data/content-lot3.v142.json (comparé par
 // contenu-lot3-v142.test.mjs et contrôlé par scripts/validate_content_lot3_v142.py).
@@ -330,7 +332,7 @@ export function jaugePnj(hp, max) {
   const J = LOT3_PNJ_JAUGE, ratio = max > 0 && Number.isFinite(hp) ? Math.max(0, Math.min(1, hp / max)) : 0;
   return {largeur: J.largeur, hauteur: J.hauteur, ratio, couleur: ratio < J.seuilBas ? J.couleurs.bas : ratio < J.seuilMoyen ? J.couleurs.moyen : J.couleurs.haut};
 }
-export function drawLot3Pnj(ctx, s) {
+export function drawLot3Pnj(ctx, s, paintOverlay) {
   const k = s?.pnj, def = LOT3_PNJ_BY_ID[k?.type];
   if (!def || (k.state !== "attente" && k.state !== "suit" && k.state !== "mort")) return false;
   const r = LOT3_PNJ_RULES.radius, L = def.look;
@@ -350,7 +352,20 @@ export function drawLot3Pnj(ctx, s) {
     if (foe) { aimTarget = foe; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(foe.x - k.x, foe.y - k.y); ctx.strokeStyle = L.accent; ctx.lineWidth = 1; ctx.stroke(); }
   }
   const heading = Math.atan2(aimTarget.y-k.y,aimTarget.x-k.x);
-  if (!drawIndividualSprite(ctx,k.type,{x:0,y:0,heading,width:individualSpriteDefinition(k.type)?.drawWidth ?? 48})) {
+  const art=npcObliqueArtwork(ctx,k.type,heading);
+  if(art){
+    if(k.state==="attente"){
+      ctx.beginPath();ctx.arc(0,0,LOT3_PNJ_RULES.reach,0,Math.PI*2);ctx.strokeStyle=L.accent;ctx.lineWidth=2;ctx.stroke();
+    }
+    drawNpcObliqueBody(ctx,art);
+    const label=k.state==="attente"?"À SECOURIR":def.behavior==="combat"?"ALLIÉ":"PNJ";
+    const gauge=k.state==="suit"&&Number.isFinite(k.hp)?jaugePnj(k.hp,lot3PnjMaxHp(def)):null;
+    ctx.restore();
+    const readout=()=>drawNpcReadout(ctx,art,k.x,k.y,label,gauge);
+    if(paintOverlay)paintOverlay(readout);else readout();
+    return true;
+  }
+  if (contextProjection(ctx)==="three-quarter"||!drawIndividualSprite(ctx,k.type,{x:0,y:0,heading,width:individualSpriteDefinition(k.type)?.drawWidth ?? 48})) {
   ctx.beginPath();
   if (L.shape === "cercle") ctx.arc(0, 0, r, 0, Math.PI * 2);
   else if (L.shape === "losange") { ctx.moveTo(0, -r * 1.2); ctx.lineTo(r, 0); ctx.lineTo(0, r * 1.2); ctx.lineTo(-r, 0); ctx.closePath(); }

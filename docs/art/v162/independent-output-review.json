@@ -1,0 +1,305 @@
+{
+  "version": 162,
+  "reviewedAtUtc": "2026-12-14T08:57:51.736352+00:00",
+  "reviewer": "/root/review_v160",
+  "baseCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+  "reviewType": "Independent read-only review of three V162 candidate images, their V145 dorsal references and the V160 camera reference.",
+  "scope": "Visual continuity, apparent camera, anatomy and holds, two-dimensional support estimates, alpha and canvas edges. No runtime, animation, canonical 1:1 or 3D camera certification.",
+  "sourceScreeningReport": "source-screening-and-visual-review.json",
+  "generationResults": "Parent reports three successful generations with no refusals; this reviewer made zero generation calls.",
+  "cameraReference": {
+    "bytes": 987329,
+    "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+    "mode": "RGBA",
+    "dimensions": [
+      1199,
+      1312
+    ],
+    "alphaBoundsNonzero": [
+      0,
+      35,
+      1167,
+      1312
+    ],
+    "alphaBounds32": [
+      218,
+      37,
+      1020,
+      1274
+    ],
+    "usefulDimensions32": [
+      802,
+      1237
+    ],
+    "alphaZeroPixels": 1154364,
+    "alpha1To31Pixels": 15338,
+    "alpha32To255Pixels": 403386,
+    "canvasEdgeNonzeroPixels": 28,
+    "canvasEdgeAlpha32Pixels": 0,
+    "canvasEdgeMaxAlpha": 1,
+    "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+    "visuallyInspected": true,
+    "calibrated3D": false
+  },
+  "coordinates": {
+    "origin": "top-left",
+    "units": "original PNG pixels",
+    "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]",
+    "supportOrder": "left then right in the displayed image, not anatomical left/right",
+    "supportMethod": "Visual estimates in the low visible sole region, checked against opaque image pixels. Midpoint is the arithmetic mean. They are not silhouette extrema or a recovered 3D ground plane.",
+    "estimatedUncertaintyPx": 15,
+    "normalization": "[midpoint_x / width, midpoint_y / height]",
+    "runtimeCalibrationPerformed": false
+  },
+  "subjects": [
+    {
+      "subjectId": "fr_wy_combat_synth",
+      "label": "Synthétique de combat WY original",
+      "candidatePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-9d39a745-bb81-410b-8763-efcba364d8e6.png",
+      "sourcePath": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+      "supportPointsPx": [
+        [
+          290,
+          1261
+        ],
+        [
+          745,
+          1156
+        ]
+      ],
+      "preserved": [
+        "Crâne pâle chauve et détails mécaniques discrets du cou.",
+        "Tenue charbon usée, manches retroussées, avant-bras découverts, gants noirs et bottes sombres.",
+        "Bandes jaunes, harnais à boucles, plaque dorsale et emblème WY visibles sur le côté proche, ceinture et poches.",
+        "Arme sombre compacte, rail supérieur, optique rectangulaire, garde-main ajouré et bouche unique ; deux mains reliées à deux avant-bras."
+      ],
+      "camera": "Même famille de vue élevée trois quarts vers la droite que V160 : dessus du crâne, épaules et bottes visibles. Pose de tir plus ramassée, sans incohérence de perspective flagrante.",
+      "handsAndFeet": "Main proche à la poignée et main éloignée sous le garde-main ; pas de main surnuméraire ni de rupture de poignet observée. Deux jambes et deux semelles séparées, stance large cohérente avec le dorsal.",
+      "limits": [
+        "La face et les surfaces de poitrine découvertes par cette vue restent une reconstruction ORI.",
+        "La continuité de la silhouette de l’arme est convaincante ; aucun modèle canonique précis ni géométrie interne 1:1 ne sont prouvés.",
+        "Le marquage latéral et les accessoires asymétriques ne justifient pas un miroir automatique."
+      ],
+      "metrics": {
+        "bytes": 990437,
+        "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091",
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaBoundsNonzero": [
+          33,
+          23,
+          1169,
+          1312
+        ],
+        "alphaBounds32": [
+          202,
+          48,
+          1088,
+          1281
+        ],
+        "usefulDimensions32": [
+          886,
+          1233
+        ],
+        "alphaZeroPixels": 1148490,
+        "alpha1To31Pixels": 17301,
+        "alpha32To255Pixels": 407297,
+        "canvasEdgeNonzeroPixels": 54,
+        "canvasEdgeAlpha32Pixels": 0,
+        "canvasEdgeMaxAlpha": 1
+      },
+      "sourceSha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+      "sourceUnchangedAgainstBase": true,
+      "sourceAndCandidateVisuallyInspected": true,
+      "heightVsV160Ratio": 0.9967663702506063,
+      "supportMidpointPx": [
+        517.5,
+        1208.5
+      ],
+      "proposedAnchorUv": [
+        0.4316096747289408,
+        0.9211128048780488
+      ],
+      "supportPointAlpha": [
+        252,
+        251
+      ],
+      "blockingFindings": [],
+      "requiredImageCorrections": [],
+      "verdict": "ACCEPTABLE_AS_ORIGINAL_COMPLEMENTARY_STATIC_VIEW_PENDING_RUNTIME_REVIEW"
+    },
+    {
+      "subjectId": "pnj_technicien_poste",
+      "label": "Technicien de maintenance original",
+      "candidatePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-45b30277-1787-4a2b-8e9c-851e26be3d35.png",
+      "sourcePath": "assets/characters/individual_v145/pnj_technicien_poste.png",
+      "supportPointsPx": [
+        [
+          396,
+          1260
+        ],
+        [
+          708,
+          1118
+        ]
+      ],
+      "preserved": [
+        "Cheveux courts cuivrés, combinaison bleu-gris usée, manches retroussées, mains et avant-bras nus.",
+        "Sangle et ceinture moutarde, boucle métallique, sacoche avec outil rouge et clé plate, petit objet jaune de ceinture.",
+        "Instrument jaune avec écran vert à tracé, molette sombre et boutons colorés ; posture de manipulation à deux mains.",
+        "Bottes de travail lacées ; aucun poste de travail ajouté dans le PNG."
+      ],
+      "camera": "Vue élevée trois quarts vers la droite compatible avec V160. Les pieds sont plus rapprochés que dans la pose de tir ; cela explique la silhouette plus étroite sans signaler un changement de caméra.",
+      "handsAndFeet": "Deux mains cohérentes autour de l’instrument : pouce proche sur la zone de commande et autre main soutenant l’extrémité. Deux bottes distinctes, aucun membre supplémentaire observé.",
+      "limits": [
+        "Visage, fermeture frontale et détails cachés sont reconstruits à partir d’un dorsal ORI.",
+        "Le tracé d’écran, la marque et le nombre exact de boutons ne constituent pas une référence canonique vérifiée.",
+        "Cette revue ne valide pas le service de réparation ni son déclenchement dans le jeu."
+      ],
+      "metrics": {
+        "bytes": 940508,
+        "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaBoundsNonzero": [
+          50,
+          33,
+          1163,
+          1312
+        ],
+        "alphaBounds32": [
+          310,
+          38,
+          848,
+          1278
+        ],
+        "usefulDimensions32": [
+          538,
+          1240
+        ],
+        "alphaZeroPixels": 1196198,
+        "alpha1To31Pixels": 14201,
+        "alpha32To255Pixels": 362689,
+        "canvasEdgeNonzeroPixels": 26,
+        "canvasEdgeAlpha32Pixels": 0,
+        "canvasEdgeMaxAlpha": 1
+      },
+      "sourceSha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+      "sourceUnchangedAgainstBase": true,
+      "sourceAndCandidateVisuallyInspected": true,
+      "heightVsV160Ratio": 1.0024252223120453,
+      "supportMidpointPx": [
+        552.0,
+        1189.0
+      ],
+      "proposedAnchorUv": [
+        0.4603836530442035,
+        0.90625
+      ],
+      "supportPointAlpha": [
+        253,
+        223
+      ],
+      "blockingFindings": [],
+      "requiredImageCorrections": [],
+      "verdict": "ACCEPTABLE_AS_ORIGINAL_COMPLEMENTARY_STATIC_VIEW_PENDING_RUNTIME_REVIEW"
+    },
+    {
+      "subjectId": "pnj_medecin_colonie",
+      "label": "Médecin de colonie original",
+      "candidatePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-e801afb5-9d5e-42eb-86d8-a0591502cea3.png",
+      "sourcePath": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+      "supportPointsPx": [
+        [
+          414,
+          1260
+        ],
+        [
+          742,
+          1170
+        ]
+      ],
+      "preserved": [
+        "Cheveux bruns en chignon, veste ivoire usée, col bleu-vert, pantalon gris-vert et bottes sombres.",
+        "Gants clairs aux deux mains, sacoche olive avec croix blanche et sangle diagonale, patch de manche à croix et petits instruments métalliques.",
+        "Petit paquet clair à bande gris-vert conservé comme paquet/pansement ; aucun écran inventé."
+      ],
+      "camera": "Vue élevée trois quarts vers la droite compatible avec V160. Le port de tête est plus relevé que celui du tireur ; le dessus de la tête, les épaules et les chaussures restent cohérents avec la famille de caméra.",
+      "handsAndFeet": "Deux mains gantées tiennent le paquet avec des poignets continus ; doigts partiellement masqués par la prise. Deux jambes et deux semelles lisibles, sans appui coupé.",
+      "limits": [
+        "Face, détails de poche et plis frontaux sont une reconstruction ORI.",
+        "Le contenu du paquet n’est pas identifiable ; il ne faut pas le documenter comme scanner établi.",
+        "Aucune conclusion sur une animation de soin ou une station médicale fixe n’est tirée de cette image."
+      ],
+      "metrics": {
+        "bytes": 919387,
+        "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          19,
+          1178,
+          1286
+        ],
+        "alphaBounds32": [
+          335,
+          27,
+          837,
+          1275
+        ],
+        "usefulDimensions32": [
+          502,
+          1248
+        ],
+        "alphaZeroPixels": 1220482,
+        "alpha1To31Pixels": 14551,
+        "alpha32To255Pixels": 338055,
+        "canvasEdgeNonzeroPixels": 5,
+        "canvasEdgeAlpha32Pixels": 0,
+        "canvasEdgeMaxAlpha": 1
+      },
+      "sourceSha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+      "sourceUnchangedAgainstBase": true,
+      "sourceAndCandidateVisuallyInspected": true,
+      "heightVsV160Ratio": 1.0088924818108327,
+      "supportMidpointPx": [
+        578.0,
+        1215.0
+      ],
+      "proposedAnchorUv": [
+        0.48206839032527105,
+        0.9260670731707317
+      ],
+      "supportPointAlpha": [
+        253,
+        251
+      ],
+      "blockingFindings": [],
+      "requiredImageCorrections": [],
+      "verdict": "ACCEPTABLE_AS_ORIGINAL_COMPLEMENTARY_STATIC_VIEW_PENDING_RUNTIME_REVIEW"
+    }
+  ],
+  "overallVerdict": "No blocking artistic defect or required image retouch found. All three are coherent original complementary static views with V160-like apparent camera; runtime scale, depth, occlusion and anchor behavior still require the parent integration review.",
+  "integrationNotes": [
+    "Use useful alpha >= 32 bounds for silhouette measurements; alpha > 0 includes faint distant residues and gives misleading fit dimensions.",
+    "Do not retain a centered [0.5, 0.5] dorsal anchor for upright views. The supplied support midpoints are proposed 2D reference positions, to be checked in native runtime captures.",
+    "Normalize displayed adult height using useful silhouette height, not gun/device-dependent width.",
+    "Keep source ORI classification and do not claim film 1:1 or an identified canonical firearm/scanner.",
+    "Retain the historical dorsal PNGs and treat asymmetric badges, pouches and held objects as not automatically mirror-safe."
+  ],
+  "callsByThisAgent": 0,
+  "generatedImagesByThisAgent": 0,
+  "repositoryMutations": false,
+  "imageMutations": false,
+  "publicationPerformed": false
+}

@@ -50,9 +50,9 @@ export function createProjectionIndex(registry) {
 export function createHeadingIndex(registry, resolveProjection = createProjectionIndex(registry)) {
   const westCharacters = new Map();
   for (const [id, entry] of Object.entries(registry)) {
-    // Alternate enemy flanks opt in explicitly. Vehicle state/direction poses,
-    // inspection-only images and other categories retain their own renderers.
-    if (entry.category === "enemy" && entry.subjectId && !entry.displayOnly &&
+    // Alternate enemy/NPC flanks opt in explicitly. Vehicle state/direction
+    // poses, inspection-only images and other categories keep their renderers.
+    if ((entry.category === "enemy" || entry.category === "npc") && entry.subjectId && !entry.displayOnly &&
         entry.projectionDefault === false && entry.runtimeUse === "authored_character_direction" &&
         entry.projection === "three-quarter" && entry.facing === "west" && entry.mirrorSafe === false &&
         Array.isArray(entry.directionCoverage) && entry.directionCoverage.includes("west_authored")) {
@@ -67,8 +67,9 @@ export function createHeadingIndex(registry, resolveProjection = createProjectio
         Math.cos(finite(heading, 0) - (FACING[entry.facing] ?? 0)) < -1e-8) {
       // North/south ties retain the existing east pose. An unsupported west
       // heading must use the tactical fallback, never a mirror of that pose.
-      return entry.category === "enemy" && entry.facing === "east"
-        ? westCharacters.get(entry.subjectId ?? subject) ?? null : null;
+      const westId = westCharacters.get(entry.subjectId ?? subject);
+      return (entry.category === "enemy" || entry.category === "npc") && entry.facing === "east" &&
+        registry[westId]?.category === entry.category ? westId ?? null : null;
     }
     return selected;
   };

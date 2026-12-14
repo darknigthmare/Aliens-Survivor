@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.62 — 14 décembre 2026
+
+Le [lot V162](199_V162_PNJ_ET_SYNTHETIQUE.md) apporte cinq vues pour trois personnages ORI existants : synthétique de combat W-Y est, technicien et médecin est/ouest. Les flancs des PNJ sont sélectionnés explicitement, leurs appuis et leur hauteur utile sont mesurés et leurs indications restent au-dessus des silhouettes dans la file de profondeur. Neuf appels ont produit huit images et un refus ; trois premières vues ouest ont été écartées pour défauts de latéralité, deux corrections sont retenues. Le synthétique ouest demeure absent après refus de correction. Le catalogue atteint **222 entrées, 209 PNG distincts et 170 sujets**, dont **36/94** identités d’ennemis avec une vue individuelle trois quarts. Cycles, directions intermédiaires, approbation artistique et essais sur appareils restent ouverts.
+
 ## Suivi V1.61 — 14 décembre 2026
 
 Le [lot V161](198_V161_GENERATEURS_ET_PROFONDEUR.md) ajoute les deux états trois quarts du générateur original de la base, également utilisé dans les quartiers. Le voyant rejoint le verre, les étiquettes restent au-dessus du carter et les corps utilisent la profondeur des acteurs existants. Trois appels ont produit trois images ; une première caméra trop haute a été écartée et deux PNG sont intégrés. Les dorsaux V145 restent intacts. Le catalogue atteint **217 entrées, 204 PNG distincts et 170 sujets** ; les ennemis restent à **35/94** dans le catalogue trois quarts. Transitions, tri des accessoires de secours et essais sur appareils restent ouverts.

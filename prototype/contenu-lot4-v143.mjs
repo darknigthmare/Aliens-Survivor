@@ -1,4 +1,6 @@
 import {drawIndividualWeapon,drawIndividualSprite,individualSpriteDefinition} from "./individual-sprites-v145.mjs";
+import {contextProjection} from "./mission-projection.mjs";
+import {npcObliqueArtwork,drawNpcObliqueBody,drawNpcReadout} from "./npc-art-v162.mjs";
 // Quatrième lot de contenu, v1.43 (BL-LORE-22 et 23, suite de la bible 178 §10) : castes et armes encore
 // absentes, et trois PNJ à poste fixe. Registre : data/content-lot4.v143.json (comparé par
 // contenu-lot4-v143.test.mjs et contrôlé par scripts/validate_content_lot4_v143.py).
@@ -239,14 +241,27 @@ export function lot4PosteValid(k, missionId, etat) {
 
 // Tracé BLOCKOUT : forme pleine simple, anneau de service (ou de guet pour le pillard), étiquette de rôle.
 // Un pillard devenu hostile n'est plus tracé ici : l'ennemi qui le remplace a son propre tracé.
-export function drawLot4Poste(ctx, s) {
+export function drawLot4Poste(ctx, s, paintOverlay) {
   const k = s?.poste, def = LOT4_PNJ_BY_ID[k?.type];
   if (!def || k.state === "hostile" || k.state === "absent") return false;
   const R = LOT4_PNJ_RULES, r = R.radius, L = def.look;
   ctx.save();
   ctx.translate(k.x, k.y);
   const heading = Math.atan2(s.p.y-k.y,s.p.x-k.x);
-  if (!drawIndividualSprite(ctx,k.type,{x:0,y:0,heading,width:individualSpriteDefinition(k.type)?.drawWidth ?? 48})) {
+  const art=npcObliqueArtwork(ctx,k.type,heading);
+  if(art){
+    if(k.state==="attente"||k.state==="service"){
+      ctx.beginPath();ctx.arc(0,0,def.behavior==="ambigu"?R.watch:R.reach,0,Math.PI*2);ctx.strokeStyle=L.accent;ctx.lineWidth=2;ctx.stroke();
+    }
+    drawNpcObliqueBody(ctx,art);
+    const label=def.behavior==="repare"?"ATELIER"+(k.uses?" ×"+k.uses:" FERMÉ"):
+      def.behavior==="ravitaille"?"ARMURIER"+(k.uses?" ×"+k.uses:" FERMÉ"):k.state==="neutre"?"NEUTRE":"SUR SES GARDES";
+    ctx.restore();
+    const readout=()=>drawNpcReadout(ctx,art,k.x,k.y,label);
+    if(paintOverlay)paintOverlay(readout);else readout();
+    return true;
+  }
+  if (contextProjection(ctx)==="three-quarter"||!drawIndividualSprite(ctx,k.type,{x:0,y:0,heading,width:individualSpriteDefinition(k.type)?.drawWidth ?? 48})) {
   ctx.beginPath();
   if (L.shape === "cercle") ctx.arc(0, 0, r, 0, Math.PI * 2);
   else if (L.shape === "croix") { ctx.rect(-r, -r / 3, r * 2, r * 2 / 3); ctx.rect(-r / 3, -r, r * 2 / 3, r * 2); }

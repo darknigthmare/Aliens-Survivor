@@ -1,0 +1,33 @@
+{
+  "version": "1.62",
+  "baseCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+  "scope": "5 authored east/west three-quarter views for three existing original characters; measured display scale, explicit NPC directions and readable annotations; no new roster identity.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v161.json",
+    "sha256": "4aa930e3a12d51dd6109eaa8fde2488bb6b333e3368bf510f37d68dc1a8cc142",
+    "totalPngCount": 782
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v162.json",
+    "sha256": "9609d2e60314aa5aac45a7c58ab3e47415df7421653234ebd41cf2611679ca8b",
+    "entryCount": 5,
+    "uniquePathCount": 5
+  },
+  "newPngCount": 5,
+  "newRuntimePngCount": 5,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 787,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 5,
+  "aliasReuseCount": 0,
+  "authoredEastExportCount": 3,
+  "authoredWestExportCount": 2,
+  "subjectsInBatch": [
+    "fr_wy_combat_synth",
+    "pnj_medecin_colonie",
+    "pnj_technicien_poste"
+  ],
+  "supersededDefaultViews": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}
