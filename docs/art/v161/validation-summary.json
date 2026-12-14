@@ -68,6 +68,10 @@
     {
       "path": "docs/art/v161/terrain-hook-negative-controls.json",
       "sha256": "1ff91f2e8f3ccbd2e238e22a4d2401881332bf646afc95a3d25fb668fd79613b"
+    },
+    {
+      "path": "docs/art/v161/ci-dependency-validation.json",
+      "sha256": "69f7c78096c6cf4b3f1ab7b9800f061d776262967585084161de9da3867609fe"
     }
   ],
   "limits": [
@@ -85,6 +89,18 @@
     "runtimeAndPngsChanged": false,
     "targetedValidatorsPassed": 6,
     "invalidHookFixturesRejected": 3,
+    "futureCiResult": "Not asserted in this local report; see the PR checks for the final commit."
+  },
+  "ciDependencyFollowup": {
+    "secondRun": "https://github.com/darknigthmare/Aliens-Survivor/actions/runs/49243258637",
+    "secondRunConclusion": "failure",
+    "secondRunCommit": "90532fde6923f6b16e8a7a76dfc9ac0c6eb71463",
+    "failure": "PIL.Image was not installed on the GitHub runner.",
+    "correction": "Prepare Python 3.12 with actions/setup-python@v7 and install Pillow==13.0.0 from the explicit requirements file; execute V161 checks before the historical chain.",
+    "localDependencyVersionConfirmed": "13.0.0",
+    "localV161ValidatorAndAuditPassed": true,
+    "workflowOrderVerified": true,
+    "runtimeAndPngsChanged": false,
     "futureCiResult": "Not asserted in this local report; see the PR checks for the final commit."
   }
 }
