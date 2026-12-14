@@ -596,6 +596,31 @@ for entry in latest_views["entries"]:
     check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
 paths |= v166_paths
 assert len(paths) == latest_record["totalPngCount"] == 809 + len(v166_paths)
+
+# V167 adds two independently authored flanks for each of two existing ORI NPCs.
+latest_record = load_json("data/art-runtime-reconciliation.v167.json")
+assert latest_record["version"] == "1.67"
+previous_latest = latest_record["previousReconciliation"]
+assert previous_latest["path"] == "data/art-runtime-reconciliation.v166.json"
+assert sha256((ROOT / previous_latest["path"]).read_bytes()).hexdigest() == previous_latest["sha256"]
+assert previous_latest["totalPngCount"] == len(paths) == 812
+latest_views = pinned_manifest(latest_record["individualManifest"], "data/individual-sprites-v167.json")
+v167_paths = {row["path"] for row in latest_views["entries"]}
+assert len(latest_views["entries"]) == len(v167_paths) == latest_record["newPngCount"] == latest_record["newRuntimePngCount"] == 4
+assert latest_record["newInspectionPngCount"] == latest_record["aliasReuseCount"] == latest_record["newGameplayIdentities"] == 0
+assert latest_record["newCatalogueSubjects"] == []
+assert not paths & v167_paths
+assert {(entry["subjectId"], entry["facing"]) for entry in latest_views["entries"]} == {
+    (subject, side) for subject in ("pnj_personnel_compagnie", "pnj_armurier_comptoir") for side in ("east", "west")}
+for entry in latest_views["entries"]:
+    assert entry["id"] == entry["subjectId"] + "__three_quarter_" + entry["facing"]
+    assert entry["path"] == "assets/characters/individual_v167/" + entry["id"] + ".png"
+    assert entry["category"] == "npc" and entry["sourceWork"] == "ORI" and entry["projection"] == "three-quarter"
+    assert not entry.get("reuseOf") and not entry.get("displayOnly")
+    assert entry["mirrorSafe"] is False and entry["directionCoverage"] == [entry["facing"] + "_authored"]
+    check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
+paths |= v167_paths
+assert len(paths) == latest_record["totalPngCount"] == 812 + len(v167_paths) == 816
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 + {len(v160_paths)} v160 + {len(v161_paths)} v161 + {len(v162_paths)} v162 + {len(v163_paths)} v163 + {len(v164_paths)} v164 + {len(v165_paths)} v165 + {len(v166_paths)} v166 PNGs verified ({len(paths)} total), including inspection-only art, retained historical images and explicit shared-file reuse.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 + {len(v160_paths)} v160 + {len(v161_paths)} v161 + {len(v162_paths)} v162 + {len(v163_paths)} v163 + {len(v164_paths)} v164 + {len(v165_paths)} v165 + {len(v166_paths)} v166 + {len(v167_paths)} v167 PNGs verified ({len(paths)} total), including inspection-only art, retained historical images and explicit shared-file reuse.")

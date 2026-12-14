@@ -22,10 +22,12 @@ jobs:
       - name: Install PNG validation dependency
         run: |
           python3 -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/requirements-art-validation.txt
-      - name: Validate V166 floor shutter and freight depth
+      - name: Validate V167 original NPC flanks
         run: |
-          python3 scripts/validate_individual_sprites_v166.py
-          node scripts/audit_individual_runtime_v166.mjs
+          python3 scripts/validate_individual_sprites_v167.py
+          node scripts/audit_individual_runtime_v167.mjs
+      - name: Preserve V166 floor shutter and freight validation
+        run: python3 scripts/validate_individual_sprites_v166.py
       - name: Preserve V165 equipment and character validation
         run: python3 scripts/validate_individual_sprites_v165.py
       - name: Preserve V164 interactive prop and character validation

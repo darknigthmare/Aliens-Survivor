@@ -44,7 +44,7 @@ function paint() {
   const resource=loadIndividualSprite(id), ready=individualSpriteReady(resource), heading=Number(direction.value)*Math.PI/180;
   $("specimen-name").textContent=name(id,e); $("zoom-label").textContent="×"+$("zoom").value; $("heading-label").textContent=oblique?(Number(direction.value)===180?"Miroir horizontal autorisé":"Pose dessinée · "+({east:"est",south:"sud",west:"ouest",north:"nord"}[e.facing]??"fixe")):direction.value+"°";
   $("catalog-count").textContent=entries.length+" entrées · "+new Set(entries.map(([,e])=>String(e.src))).size+" fichiers · "+new Set(entries.map(([id,e])=>e.subjectId??id)).size+" sujets";
-  $("projection").textContent=oblique?"Trois quarts · "+(Number.isFinite(e.cameraElevation)?e.cameraElevation+"° au-dessus du sol":"angle non mesuré"):e.projection==="topdown"?"Zénithale":e.projection??"à confirmer";
+  $("projection").textContent=oblique?"Trois quarts · "+(Number.isFinite(e.cameraElevation)?"cible : "+e.cameraElevation+"° au-dessus du sol · angle non mesuré":"angle non mesuré"):e.projection==="topdown"?"Zénithale":e.projection??"à confirmer";
   const coverage=individualViewCoverage(e.subjectId??id);
   $("projection").dataset.projection=e.projection??"unknown";
   $("view-coverage").textContent="Zénithale : "+(coverage.topdown?"fichier disponible":"absente · secours tactique")+". Trois quarts : "+(coverage.threeQuarter?"fichier disponible":"absente · secours tactique")+". "+(oblique?"Une pose latérale dessinée, sans direction nord/sud ni marche complète.":"Les orientations affichées proviennent d’une seule image.");

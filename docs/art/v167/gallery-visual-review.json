@@ -1,0 +1,38 @@
+{
+  "version": 167,
+  "reviewer": "v167_registry visual inspection of the actual gallery native boards",
+  "status": "NO_BLOCKING_CROP_OR_LABEL_OVERLAP_FOUND",
+  "artisticApproval": false,
+  "browserValidated": false,
+  "boards": [
+    {
+      "path": "docs/art/v167/gallery-oblique.png",
+      "sha256": "5d94d9243a92b72d119164273d58f2da367b7129dc9510e468051095308f9fce",
+      "dimensions": [
+        1280,
+        1034
+      ],
+      "inspected": true
+    },
+    {
+      "path": "docs/art/v167/gallery-oblique-narrow.png",
+      "sha256": "fac2184a5198aa99a3f90c2e1ddce8402c6386cbab42f98807cb1de6e1c6593a",
+      "dimensions": [
+        740,
+        1034
+      ],
+      "inspected": true
+    }
+  ],
+  "findings": [
+    "All four complete bodies, soles, tablet and maintenance brush remain visible in both board widths.",
+    "Titles remain above their respective viewports without overlap at620 and350px.",
+    "East and west are independently authored; no horizontal mirror is used. Right-hip employee pouch is mostly occluded in west; left-hand armorer brush moves to the near side in west.",
+    "The west armorer arm bends more than east. Tablet details and newly reconstructed original faces retain their declared review limits.",
+    "The UI fit clamp keeps the full silhouette in each viewport despite narrow raw top/bottom margins."
+  ],
+  "limits": [
+    "Actual gallery module and decoded PNGs in native Canvas with a declared DOM fixture; CSS, browser, phone and human gameplay were not inspected by this check.",
+    "No canonical1:1 approval, eight-direction set or complete animation cycle is claimed."
+  ]
+}

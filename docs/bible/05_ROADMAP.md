@@ -1,5 +1,13 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.67 — 14 décembre 2026
+
+Le [lot V167](204_V167_PERSONNEL_ET_ARMURIER.md) livre quatre vues statiques pour deux PNJ ORI existants : personnel de la Compagnie et armurier. Six appels réels ont donné quatre sélections et deux non-sélections de QA liées aux accessoires inversés dans les premières vues ouest, sans refus ni panne de service. Les PNG restent inchangés ; les appuis et les silhouettes sont harmonisés à environ 63 px utiles.
+
+Le catalogue atteint **251 entrées, 238 fichiers distincts et 176 sujets**, pour **816 PNG**. La couverture PNJ individuelle trois quarts passe de **2/16 à 4/16** ; la couverture ennemie reste **40/94**. Aucun comportement, contrat, collision ou état de sauvegarde n’est ajouté. Les deux parties natives (graines 7 et 9) donnent **8 scènes, 36 parités ciblées V166 et 4 transitions de disponibilité**. La galerie valide **8 cas** aux deux largeurs ; les neuf tests ciblés passent. La suite locale valide **1 960 tests**, avant une retouche du seul libellé d’angle contrôlée séparément. Les sources finales donnent **un build web, six autonomes et 306 destinations empaquetées**, avec leurs empreintes et limites conservées.
+
+La vue conserve le poste de l’armurier dans une cellule du sas ouvert, conformément à sa position existante : ce raccord de décor reste à corriger. Les marges étroites, les faibles résidus alpha, les surfaces originales reconstruites et les microdétails d’accessoires restent déclarés. Approbation artistique globale, huit directions, animations complètes et essai humain sur appareil ne sont pas acquis. Burke, Ferro, Spunkmeyer et le colon restent différés sans nouvel appel ; leurs recherches sont conservées sans photographies tierces publiées.
+
 ## Suivi V1.66 — 14 décembre 2026
 
 Le [lot V166](203_V166_CLAPET_FRET_ET_PROFONDEUR.md) retient trois PNG parmi six sorties réussies : clapet de confinement ORI ouvert/fermé, puis pile de fret ORI. Les trois sorties de fret non retenues restent tracées comme corrections de caméra, sans refus ni panne de service. Le clapet est affleurant sous les acteurs ; les deux piles de fret suivent leur profondeur depuis le bord sud de leurs emprises existantes. Un guide de projection numérique et les écarts mesurés sont conservés, sans prétendre une calibration 3D ou une reproduction de film 1:1.

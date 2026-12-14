@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "v167_candidates independent read-only review",
+  "reviewedOn": "2026-12-14",
+  "scope": "Four final ORI static three-quarter PNG views, compared with V145 appearance masters and V162 doctor used as camera guide. Review excludes runtime verification and complete animation.",
+  "decision": "NO_BLOCKING_VISUAL_DEFECT_FOUND_FOR_REVIEW_PENDING_INTEGRATION",
+  "artisticallyApproved": false,
+  "oneToOneFilmCertified": false,
+  "completeAnimationCycle": false,
+  "files": [
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_east",
+      "facing": "east",
+      "generatedOriginal": "/workspace/scratch/2169bfb9f440/generated_images/exec-f501f30e-e7e0-4b62-a56f-40b54cae6849.png",
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "bboxAlpha128": [
+        375,
+        22,
+        834,
+        1290
+      ],
+      "marginsPctAlpha128": [
+        31.276,
+        1.677,
+        30.442,
+        1.677
+      ],
+      "alphaZero": 1246582,
+      "alpha1To7": 12175,
+      "alpha250To255": 299115,
+      "fullBodyAndSolesVisuallyPresent": true,
+      "visualFootLandmarks": [
+        {
+          "point": [
+            475,
+            1272
+          ],
+          "alphaAtPoint": 253,
+          "localBottomMedian": 1286,
+          "localBottomRange": [
+            1284,
+            1287
+          ],
+          "pointToMedianDy": 14,
+          "within15pxOfLocalMedian": true
+        },
+        {
+          "point": [
+            694,
+            1150
+          ],
+          "alphaAtPoint": 251,
+          "localBottomMedian": 1156,
+          "localBottomRange": [
+            1154,
+            1159
+          ],
+          "pointToMedianDy": 6,
+          "within15pxOfLocalMedian": true
+        }
+      ],
+      "visualFootMidpointPx": [
+        584.5,
+        1211.0
+      ],
+      "suggestedNormalizedVisualFootMidpoint": [
+        0.4874895746,
+        0.9230182927
+      ],
+      "footLandmarkMeaning": "Approximate visible shoe sole contact points, visually reviewed with +/-15px tolerance; not true 3D foot sockets or a calibrated floor model."
+    },
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_west",
+      "facing": "west",
+      "generatedOriginal": "/workspace/scratch/2169bfb9f440/generated_images/exec-91fbf004-d317-416f-8edc-fa41bff7bd4a.png",
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "bboxAlpha128": [
+        335,
+        24,
+        770,
+        1291
+      ],
+      "marginsPctAlpha128": [
+        27.94,
+        1.829,
+        35.78,
+        1.601
+      ],
+      "alphaZero": 1255524,
+      "alpha1To7": 11205,
+      "alpha250To255": 292851,
+      "fullBodyAndSolesVisuallyPresent": true,
+      "visualFootLandmarks": [
+        {
+          "point": [
+            658,
+            1270
+          ],
+          "alphaAtPoint": 253,
+          "localBottomMedian": 1285,
+          "localBottomRange": [
+            1283,
+            1287
+          ],
+          "pointToMedianDy": 15,
+          "within15pxOfLocalMedian": true
+        },
+        {
+          "point": [
+            490,
+            1150
+          ],
+          "alphaAtPoint": 253,
+          "localBottomMedian": 1158,
+          "localBottomRange": [
+            1155,
+            1160
+          ],
+          "pointToMedianDy": 8,
+          "within15pxOfLocalMedian": true
+        }
+      ],
+      "visualFootMidpointPx": [
+        574.0,
+        1210.0
+      ],
+      "suggestedNormalizedVisualFootMidpoint": [
+        0.4787322769,
+        0.9222560976
+      ],
+      "footLandmarkMeaning": "Approximate visible shoe sole contact points, visually reviewed with +/-15px tolerance; not true 3D foot sockets or a calibrated floor model."
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_east",
+      "facing": "east",
+      "generatedOriginal": "/workspace/scratch/2169bfb9f440/generated_images/exec-589b20d5-aa1b-484f-88b0-e99adf451e82.png",
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "bboxAlpha128": [
+        356,
+        59,
+        887,
+        1270
+      ],
+      "marginsPctAlpha128": [
+        29.691,
+        4.497,
+        26.022,
+        3.201
+      ],
+      "alphaZero": 1226864,
+      "alpha1To7": 14880,
+      "alpha250To255": 315542,
+      "fullBodyAndSolesVisuallyPresent": true,
+      "visualFootLandmarks": [
+        {
+          "point": [
+            445,
+            1255
+          ],
+          "alphaAtPoint": 253,
+          "localBottomMedian": 1265,
+          "localBottomRange": [
+            1263,
+            1266
+          ],
+          "pointToMedianDy": 10,
+          "within15pxOfLocalMedian": true
+        },
+        {
+          "point": [
+            687,
+            1153
+          ],
+          "alphaAtPoint": 251,
+          "localBottomMedian": 1158,
+          "localBottomRange": [
+            1155,
+            1159
+          ],
+          "pointToMedianDy": 5,
+          "within15pxOfLocalMedian": true
+        }
+      ],
+      "visualFootMidpointPx": [
+        566.0,
+        1204.0
+      ],
+      "suggestedNormalizedVisualFootMidpoint": [
+        0.47206005,
+        0.9176829268
+      ],
+      "footLandmarkMeaning": "Approximate visible shoe sole contact points, visually reviewed with +/-15px tolerance; not true 3D foot sockets or a calibrated floor model."
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_west",
+      "facing": "west",
+      "generatedOriginal": "/workspace/scratch/2169bfb9f440/generated_images/exec-56438adc-8d57-4a8f-be2e-de822fa5bc95.png",
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA",
+      "bboxAlpha128": [
+        364,
+        56,
+        811,
+        1284
+      ],
+      "marginsPctAlpha128": [
+        30.359,
+        4.268,
+        32.36,
+        2.134
+      ],
+      "alphaZero": 1209253,
+      "alpha1To7": 10866,
+      "alpha250To255": 339551,
+      "fullBodyAndSolesVisuallyPresent": true,
+      "visualFootLandmarks": [
+        {
+          "point": [
+            712,
+            1265
+          ],
+          "alphaAtPoint": 252,
+          "localBottomMedian": 1277,
+          "localBottomRange": [
+            1275,
+            1278
+          ],
+          "pointToMedianDy": 12,
+          "within15pxOfLocalMedian": true
+        },
+        {
+          "point": [
+            489,
+            1162
+          ],
+          "alphaAtPoint": 252,
+          "localBottomMedian": 1171,
+          "localBottomRange": [
+            1169,
+            1173
+          ],
+          "pointToMedianDy": 9,
+          "within15pxOfLocalMedian": true
+        }
+      ],
+      "visualFootMidpointPx": [
+        600.5,
+        1213.5
+      ],
+      "suggestedNormalizedVisualFootMidpoint": [
+        0.5008340284,
+        0.9249237805
+      ],
+      "footLandmarkMeaning": "Approximate visible shoe sole contact points, visually reviewed with +/-15px tolerance; not true 3D foot sockets or a calibrated floor model."
+    }
+  ],
+  "identityAndLaterality": {
+    "pnj_personnel_compagnie": [
+      "Right-hip pouch remains near side in east and mostly hidden far side in corrected west. Badge visible east and occluded west.",
+      "Tablet grille/metal module remain on device side associated with wearer right hand: near in east, far in corrected west02.",
+      "Brown low bun, taupe jacket, pale blue/grey collar/cuffs, dark trousers, brown shoes and tablet are continuous with historical body palette.",
+      "Two hands and feet anatomically plausible in inspected views."
+    ],
+    "pnj_armurier_comptoir": [
+      "Brush in left hand in both selected images: far arm east, near arm corrected west02.",
+      "Right hand empty in both selected views.",
+      "Utility pouch/canister cluster on right hip: near east, far corrected west02.",
+      "Short dark hair, rolled-sleeve dark shirt, brown leather apron/straps, tool belt, dark trousers and boots remain coherent.",
+      "No obvious duplicate/missing limb or extra finger after enlarged hand inspection."
+    ]
+  },
+  "correctionHistory": [
+    {
+      "file": "exec-0db229c4-b655-4cb9-84d0-009255909bf5.png",
+      "subject": "pnj_personnel_compagnie",
+      "status": "VISUALLY_REJECTED_FOR_DIRECTIONAL_CONTINUITY",
+      "reason": "Tablet grille stayed with near hand in both views, swapping anatomical relationship. Corrected by west02. This is a visual review rejection, not a service refusal."
+    },
+    {
+      "file": "exec-b04fa260-a306-40db-b44c-bdec399ee9a1.png",
+      "subject": "pnj_armurier_comptoir",
+      "status": "VISUALLY_REJECTED_FOR_DIRECTIONAL_CONTINUITY",
+      "reason": "Brush remained on far arm and tools on near hip, reversing their anatomical sides. Corrected by west02. This is a visual review rejection, not a service refusal."
+    }
+  ],
+  "limitations": [
+    "New faces and previously hidden front surfaces are original ORI interpretations. They are not sourced film characters or certified 1:1 reconstructions.",
+    "Company employee face is very similar to the V162 doctor camera guide; do not claim a separately evidenced identity.",
+    "Camera is visually consistent oblique/high three-quarter, without measured 3D angle, physical size or calibrated perspective.",
+    "All images have faint low-alpha residue/fringe. Alpha>0 bounding boxes include nearly invisible pixels; useful silhouette measurements use alpha>=128. No opaque rectangular background found.",
+    "Requested8% safe margin is not met vertically. Full head/body/brush/soles remain visible; narrow margins are a retained production limitation.",
+    "One canister is clearly visible at armorer west far hip. Whether the second is correctly occluded or omitted is not certifiable from this drawing; exact tool-count continuity unverified.",
+    "Armorer west pose raises/flexes left elbow more than east. Static pair continuity is plausible, but animation phase/transition continuity is not certified.",
+    "Tablet grid, module microgeometry, apron wear and seam details remain generated interpretations, not exact multiview geometry.",
+    "Foot landmarks are approximate raster evidence. They require separate runtime scale/anchor verification on the actual rendering path.",
+    "One static frame per direction; no motion cycle, interactions, separate body rigs or gameplay verification certified by this review."
+  ],
+  "recommendedRuntimeChecks": [
+    "Use selected west02 hashes, never west01 visual rejects.",
+    "Require authored west routing and disable horizontal mirror substitution.",
+    "Check per-image anchor against the reviewed two sole points and scene floor at actual game zoom.",
+    "Preserve GENERATED_REVIEW_PENDING; do not promote to APPROVED or VERIFIED_IN_GAME based on this image review alone."
+  ],
+  "repoModified": false,
+  "originalImagesEdited": false
+}

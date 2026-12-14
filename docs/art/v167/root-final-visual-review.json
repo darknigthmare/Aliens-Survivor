@@ -1,0 +1,35 @@
+{
+  "version": 167,
+  "technicalReviewPassed": true,
+  "artisticallyApproved": false,
+  "reviewer": "root",
+  "boards": [
+    {
+      "path": "docs/art/v167/npc-company-states.png",
+      "sha256": "6974cc482cc7597e6f09544c945698560f4569589e98212f3b8f6e609976dce3"
+    },
+    {
+      "path": "docs/art/v167/npc-armorer-states.png",
+      "sha256": "804fedb2a74e23e53a8665b36cdebccc64424216e49b48aea08d6c26674a5763"
+    },
+    {
+      "path": "docs/art/v167/gallery-oblique.png",
+      "sha256": "5d94d9243a92b72d119164273d58f2da367b7129dc9510e468051095308f9fce"
+    },
+    {
+      "path": "docs/art/v167/gallery-oblique-narrow.png",
+      "sha256": "fac2184a5198aa99a3f90c2e1ddce8402c6386cbab42f98807cb1de6e1c6593a"
+    }
+  ],
+  "observed": [
+    "Four complete static silhouettes, matching useful display height, two independently drawn flanks per NPC.",
+    "Brush on anatomical left hand; employee right-hip pouch occluded on west view; tablet asymmetry corrected.",
+    "Labels and escort health gauges clear measured silhouettes; ground rings and actor ordering readable in staged native scenes.",
+    "Native seed9 armorer remains within the existing open hangar_bulkhead footprint; placement improvement is still open."
+  ],
+  "limits": [
+    "No browser/device playtest, FPS benchmark or global 1:1 approval.",
+    "New ORI faces/front surfaces, visual camera/anchor estimates, narrow margins and low-alpha fringes retained.",
+    "Two static flanks do not provide locomotion, interaction or eight directions."
+  ]
+}

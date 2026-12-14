@@ -1,0 +1,370 @@
+{
+  "version": 167,
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "status": "SELECTED_FOR_INTEGRATION_REVIEW_PENDING",
+  "approvedByRoot": true,
+  "rootSelectionFile": "selection.json",
+  "rootSelectionSha256": "05de73a3c23cbe13e777221ede8ec2a695b1c19618c8234c12f826d8dc00e505",
+  "selectedCount": 4,
+  "notSelectedCount": 2,
+  "artisticallyApproved": false,
+  "scope": "Root-selected actual output images and visual sole-contact landmarks. Runtime and independent artistic review are separate evidence.",
+  "entries": [
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_east",
+      "subjectId": "pnj_personnel_compagnie",
+      "name": "Employée de la Compagnie — trois quarts est",
+      "category": "npc",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/ba055312c23150ede1ed27e1684b66adecb3b63f/assets/characters/individual_v145/pnj_personnel_compagnie.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/ba055312c23150ede1ed27e1684b66adecb3b63f/data/content-lot3.v142.json"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and V162 medic visual camera reference only; not calibrated from a 3D model",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "document_tablet_idle",
+      "anchor": [
+        0.48748957464553794,
+        0.9230182926829268
+      ],
+      "drawWidth": 59.41019477828431,
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+      "bytes": 806444,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        375,
+        21,
+        835,
+        1291
+      ],
+      "alphaCounts": {
+        "zero": 1246582,
+        "low1to31": 13848,
+        "atLeast32": 312658
+      },
+      "alphaBounds128": [
+        375,
+        22,
+        834,
+        1290
+      ],
+      "selectedAttemptId": "v167-company-east-01",
+      "limitations": [
+        "Original game character, not a canonical film identity or actor likeness.",
+        "Previously unseen face and front clothing surfaces are original reconstruction.",
+        "Two authored static flanks are not eight directions or a complete animation cycle.",
+        "Camera elevation and foot anchors are visual approximations.",
+        "Requested eight percent margins are not achieved; useful silhouette remains complete.",
+        "Low alpha fringes are preserved in raw original PNGs; useful bounds use alpha >= 32.",
+        "Employee face is visually close to the camera-only medic guide; it is not established by the original dorsal master.",
+        "Tablet hardware detail and occluded right-hip badge remain subject to artistic review."
+      ],
+      "runtimeUse": "original_character_view",
+      "footContactPoints": [
+        [
+          475,
+          1272
+        ],
+        [
+          694,
+          1150
+        ]
+      ],
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162 NPCs: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height",
+        "notCanonicalMetres": true
+      }
+    },
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_west",
+      "subjectId": "pnj_personnel_compagnie",
+      "name": "Employée de la Compagnie — trois quarts ouest",
+      "category": "npc",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/ba055312c23150ede1ed27e1684b66adecb3b63f/assets/characters/individual_v145/pnj_personnel_compagnie.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/ba055312c23150ede1ed27e1684b66adecb3b63f/data/content-lot3.v142.json"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and V162 medic visual camera reference only; not calibrated from a 3D model",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "document_tablet_idle",
+      "anchor": [
+        0.4787322768974145,
+        0.9222560975609756
+      ],
+      "drawWidth": 59.45701132263284,
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07",
+      "bytes": 727420,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        334,
+        23,
+        771,
+        1292
+      ],
+      "alphaCounts": {
+        "zero": 1255524,
+        "low1to31": 12589,
+        "atLeast32": 304975
+      },
+      "alphaBounds128": [
+        335,
+        24,
+        770,
+        1291
+      ],
+      "selectedAttemptId": "v167-company-west-02",
+      "limitations": [
+        "Original game character, not a canonical film identity or actor likeness.",
+        "Previously unseen face and front clothing surfaces are original reconstruction.",
+        "Two authored static flanks are not eight directions or a complete animation cycle.",
+        "Camera elevation and foot anchors are visual approximations.",
+        "Requested eight percent margins are not achieved; useful silhouette remains complete.",
+        "Low alpha fringes are preserved in raw original PNGs; useful bounds use alpha >= 32.",
+        "Employee face is visually close to the camera-only medic guide; it is not established by the original dorsal master.",
+        "Tablet hardware detail and occluded right-hip badge remain subject to artistic review."
+      ],
+      "runtimeUse": "authored_character_direction",
+      "footContactPoints": [
+        [
+          658,
+          1270
+        ],
+        [
+          490,
+          1150
+        ]
+      ],
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162 NPCs: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height",
+        "notCanonicalMetres": true
+      },
+      "projectionDefault": false
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_east",
+      "subjectId": "pnj_armurier_comptoir",
+      "name": "Armurier à son comptoir — trois quarts est",
+      "category": "npc",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/ba055312c23150ede1ed27e1684b66adecb3b63f/assets/characters/individual_v145/pnj_armurier_comptoir.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/ba055312c23150ede1ed27e1684b66adecb3b63f/data/content-lot4.v143.json"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and V162 medic visual camera reference only; not calibrated from a 3D model",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "maintenance_brush_idle",
+      "anchor": [
+        0.47206005004170143,
+        0.9176829268292683
+      ],
+      "drawWidth": 62.20193517594482,
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+      "bytes": 881914,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        355,
+        58,
+        888,
+        1271
+      ],
+      "alphaCounts": {
+        "zero": 1226864,
+        "low1to31": 16671,
+        "atLeast32": 329553
+      },
+      "alphaBounds128": [
+        356,
+        59,
+        887,
+        1270
+      ],
+      "selectedAttemptId": "v167-armorer-east-01",
+      "limitations": [
+        "Original game character, not a canonical film identity or actor likeness.",
+        "Previously unseen face and front clothing surfaces are original reconstruction.",
+        "Two authored static flanks are not eight directions or a complete animation cycle.",
+        "Camera elevation and foot anchors are visual approximations.",
+        "Requested eight percent margins are not achieved; useful silhouette remains complete.",
+        "Low alpha fringes are preserved in raw original PNGs; useful bounds use alpha >= 32.",
+        "West idle brush arm is more bent than the east pose.",
+        "One metal canister is clearly visible in west view; exact occlusion of the second is not certified."
+      ],
+      "runtimeUse": "original_character_view",
+      "footContactPoints": [
+        [
+          445,
+          1255
+        ],
+        [
+          687,
+          1153
+        ]
+      ],
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162 NPCs: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height",
+        "notCanonicalMetres": true
+      }
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_west",
+      "subjectId": "pnj_armurier_comptoir",
+      "name": "Armurier à son comptoir — trois quarts ouest",
+      "category": "npc",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/ba055312c23150ede1ed27e1684b66adecb3b63f/assets/characters/individual_v145/pnj_armurier_comptoir.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/ba055312c23150ede1ed27e1684b66adecb3b63f/data/content-lot4.v143.json"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and V162 medic visual camera reference only; not calibrated from a 3D model",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "maintenance_brush_idle",
+      "anchor": [
+        0.5008340283569641,
+        0.9249237804878049
+      ],
+      "drawWidth": 61.34223363286266,
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0",
+      "bytes": 904377,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        363,
+        55,
+        812,
+        1285
+      ],
+      "alphaCounts": {
+        "zero": 1209253,
+        "low1to31": 12231,
+        "atLeast32": 351604
+      },
+      "alphaBounds128": [
+        364,
+        56,
+        811,
+        1284
+      ],
+      "selectedAttemptId": "v167-armorer-west-02",
+      "limitations": [
+        "Original game character, not a canonical film identity or actor likeness.",
+        "Previously unseen face and front clothing surfaces are original reconstruction.",
+        "Two authored static flanks are not eight directions or a complete animation cycle.",
+        "Camera elevation and foot anchors are visual approximations.",
+        "Requested eight percent margins are not achieved; useful silhouette remains complete.",
+        "Low alpha fringes are preserved in raw original PNGs; useful bounds use alpha >= 32.",
+        "West idle brush arm is more bent than the east pose.",
+        "One metal canister is clearly visible in west view; exact occlusion of the second is not certified."
+      ],
+      "runtimeUse": "authored_character_direction",
+      "footContactPoints": [
+        [
+          712,
+          1265
+        ],
+        [
+          489,
+          1162
+        ]
+      ],
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162 NPCs: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height",
+        "notCanonicalMetres": true
+      },
+      "projectionDefault": false
+    }
+  ],
+  "nonSelections": [
+    {
+      "attemptId": "v167-company-west-01",
+      "reason": "Tablet vent grille and metal module appeared mirrored on near edge; corrected in west-02."
+    },
+    {
+      "attemptId": "v167-armorer-west-01",
+      "reason": "Brush hand and belt accessories changed anatomical sides; corrected in west-02."
+    }
+  ]
+}

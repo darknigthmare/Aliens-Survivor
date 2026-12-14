@@ -1,0 +1,15 @@
+{
+  "version": 167,
+  "passed": true,
+  "scope": "Relative Markdown targets in changed V167 documents, preserving historical links; remote URLs are outside this check.",
+  "fileCount": 5,
+  "linkCount": 564,
+  "sourceSha256": {
+    "README.md": "0717f14b1015cb8733df41f29107a607061d807236ce0173f91e8934a71a04dd",
+    "docs/bible/README.md": "f1e41c2fca102feb81d7fe7c114aa978f502777a62ff8b7c5360a8bab8961003",
+    "docs/bible/05_ROADMAP.md": "b97db7a2a99635d27388f00279b05ef12d2fec8e50906761190f5dc234db4307",
+    "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md": "fab181dbacfdc889a403ce9443bd3c6e148ce1566fe5c8a4107059d3a29d5ae4",
+    "docs/art/v167/character-reference-review.md": "225c47910c55d3283b16c5c532f03bb552767781852184583d52ba7fc1d9a3c3"
+  },
+  "failures": []
+}

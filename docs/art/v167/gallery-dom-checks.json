@@ -1,0 +1,343 @@
+{
+  "version": 167,
+  "passed": true,
+  "method": "Actual galerie-individuels.mjs, declared DOM fixture, native Canvas and original local PNG decoding",
+  "scope": "Every selected V167 entry at620/350px, ready source, headings and controls, paired original NPC projections, preserved Auriga west selection and actual mission links",
+  "selectedIds": [
+    "pnj_personnel_compagnie__three_quarter_east",
+    "pnj_personnel_compagnie__three_quarter_west",
+    "pnj_armurier_comptoir__three_quarter_east",
+    "pnj_armurier_comptoir__three_quarter_west"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 4,
+    "newUniquePngs": 4,
+    "aliasEntries": 0,
+    "runtimeEntries": 4,
+    "inspectionOnlyEntries": 0,
+    "newPaths": [
+      "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png"
+    ]
+  },
+  "catalog": "251 entrées · 238 fichiers · 176 sujets",
+  "results": [
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.4",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.4",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.18",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.21",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.42",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.41",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.22",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.28",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "167",
+      "projection": "topdown",
+      "selectedIds": []
+    },
+    {
+      "batch": "167",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "pnj_armurier_comptoir__three_quarter_east",
+        "pnj_armurier_comptoir__three_quarter_west",
+        "pnj_personnel_compagnie__three_quarter_east",
+        "pnj_personnel_compagnie__three_quarter_west"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "enemy",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": [
+    {
+      "subjectId": "pnj_personnel_compagnie",
+      "from": "pnj_personnel_compagnie",
+      "to": "pnj_personnel_compagnie__three_quarter_east",
+      "backTo": "pnj_personnel_compagnie"
+    },
+    {
+      "subjectId": "pnj_armurier_comptoir",
+      "from": "pnj_armurier_comptoir",
+      "to": "pnj_armurier_comptoir__three_quarter_east",
+      "backTo": "pnj_armurier_comptoir"
+    }
+  ],
+  "inspectionCases": [],
+  "inheritedAurigaWestPreserved": true,
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture. No real profile accessed.",
+  "browserStatus": "NOT_RUN: these fixtures do not certify browser layout, CSS, HTTP, phone performance or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        1034
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        1034
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this report."
+}

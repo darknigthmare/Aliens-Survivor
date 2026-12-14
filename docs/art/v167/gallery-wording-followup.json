@@ -1,0 +1,35 @@
+{
+  "version": 167,
+  "passed": true,
+  "reason": "The gallery numerical elevation described a requested drawing target as though measured. The final label explicitly states target and unmeasured angle.",
+  "localFullSuite": {
+    "report": "docs/art/v167/node-validation.json",
+    "sha256": "a02af9f1193ff241ae1afea52a8ef7c0a2e04b91209d8a6c2b38498c9e1cab87",
+    "tests": 1960,
+    "pass": 1960,
+    "scope": "Before the sole final gallery wording change",
+    "prototypeSha256": "589bebfd0c5c7671d493d616f02a559f250a78b462a853fd5b9c2b53b4c2009c"
+  },
+  "changedPrototypeFiles": [
+    {
+      "path": "prototype/galerie-individuels.mjs",
+      "beforeSha256": "132df599f9e396908c4d105de26baa82b0ca44a0d5b6c57e7bdabb3b203945b1",
+      "afterSha256": "809359bc795b6645f899fd55fde6e5071a9b7ac53304cb9ffac4dc33ac141337"
+    }
+  ],
+  "unchangedPrototypeFiles": 481,
+  "exactSingleReplacementVerified": true,
+  "replacement": {
+    "before": "e.cameraElevation+\"° au-dessus du sol\"",
+    "after": "\"cible : \"+e.cameraElevation+\"° au-dessus du sol · angle non mesuré\""
+  },
+  "finalTargetedGallery": {
+    "report": "docs/art/v167/gallery-dom-checks.json",
+    "sha256": "9bdbc015fe544051ff1b0294182abc9738a0ab62f1126234448fa8a034be0ede",
+    "passed": true,
+    "cases": 8
+  },
+  "finalPrototypeSha256": "42115bf6ced54d70e5d96a9bd1d9864430b1f3220ce0814c72b9a662e44c0af5",
+  "finalBuildsUseThisFingerprint": true,
+  "hostedFullSuite": "To be checked separately on the published commit; no remote result claimed by this local receipt."
+}

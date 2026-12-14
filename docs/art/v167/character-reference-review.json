@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-14",
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "scope": "Read-only audit of the four deferred film-derived candidates only. This candidate review made no image-generation calls and does not describe the separately authorized ORI NPC production.",
+  "skillsApplied": [
+    "aliens-survivor-visual-fidelity",
+    "aliens-survivor-content-audit"
+  ],
+  "currentRegistryEntries": 247,
+  "screeningEvidence": [
+    "docs/art/v167/source-screening.json",
+    "docs/art/v167/central-refresh-check.json",
+    "data/alien-base-blocked-subjects.v155.json"
+  ],
+  "liveCentralCheck": "Performed by v167_registry agent: main b7aad70211333c4d71859cd3adf5756eae706e8f, unchanged V10/15 subjects; this child did not refresh remotely.",
+  "selectedForProduction": [],
+  "reason": "Parent selected original pnj_personnel_compagnie and pnj_armurier_comptoir pairs for V167. Hero candidates require new weapon-camera integration; colony technician references remain incomplete.",
+  "candidates": [
+    {
+      "id": "carter_burke",
+      "priority": 1,
+      "decision": "DEFERRED_RUNTIME_WEAPON_STRATEGY",
+      "missing": "No three-quarter body for this hero in current registry; only V145 topdown east.",
+      "bodyEvidence": {
+        "path": "assets/characters/individual_v145/carter_burke.png",
+        "sha256": "56e7a6757458d8e6355248a567f083be2f08f99a710deaa986e2c090633dbac2",
+        "projection": "topdown",
+        "facing": "east",
+        "additionalThreeQuarterEntries": 0,
+        "visuallyInspected": true,
+        "visibleWeapon": false
+      },
+      "refusalScreen": "No direct character/alias refusal found. Starter weapon_pistol has historic refusal; its separate layer must not be regenerated. Existing V145 body is already empty-handed.",
+      "sourceType": "Film frames hosted by secondary site AvP Central; official NECA licensed figure photographs (secondary interpretation of film appearance).",
+      "referenceGroups": [
+        "burke_neca",
+        "burke_film"
+      ],
+      "costumeObserved": "Tan sleeveless field vest, blue/white short-sleeve checked shirt, dark blue trousers, dark shoes, left-wrist watch; actual face closeups from film.",
+      "qualityLimits": [
+        "Full lower-body and footwear views chiefly from licensed toy rather than an inspected full-body film still.",
+        "NECA gallery contains other subjects; do not treat paired Alien figure as a new candidate or use whole-group composition for generation.",
+        "Back vest construction not fully established from current inspected views.",
+        "Live hero three-quarter body/weapon routes currently return false; heading index opposite-facing selection currently allows only enemy/npc."
+      ],
+      "recommendedFutureMinimum": "Pair of independently authored east/west body views only after a coherent legal existing-weapon oblique strategy; explicit reconstructed camera and no 1:1 approval."
+    },
+    {
+      "id": "cpl_ferro",
+      "priority": 2,
+      "decision": "DEFERRED_RUNTIME_WEAPON_STRATEGY_AND_COSTUME_VARIANT",
+      "missing": "Only V145 topdown east.",
+      "bodyEvidence": {
+        "path": "assets/characters/individual_v145/cpl_ferro.png",
+        "sha256": "d85e33cb8e89814a791eb09277364133a0527245930e08ed66f19bf076de5b4a",
+        "projection": "topdown",
+        "facing": "east",
+        "additionalThreeQuarterEntries": 0,
+        "visuallyInspected": true,
+        "visibleWeapon": false
+      },
+      "refusalScreen": "No direct character/alias refusal found. weapon_pistol is separately refused; no new generation of that equipment.",
+      "sourceType": "Propstore photographs of retained production jumpsuit and screen-matched helmet; supplementary film stills displayed in the lots.",
+      "referenceGroups": [
+        "ferro_suit",
+        "ferro_helmet"
+      ],
+      "costumeObserved": "Olive green zip-front flight suit; name on wearer right chest, Victory by Wings on left chest, USCM right upper arm, US flag and two chevrons left upper arm. Helmet with front lettering, side headset and left boom; film cockpit view also has dark aviator glasses.",
+      "qualityLimits": [
+        "No footwear in costume lot.",
+        "Jumpsuit standing briefing variant is shown without helmet; cockpit helmet variant also has torso flight protection. Do not combine parts into an asserted fully film-verified outfit.",
+        "Separate body/weapon runtime problem as Burke."
+      ],
+      "recommendedFutureMinimum": "Resolve exact full-body variant first. Then independently authored east/west, never mirror asymmetrical patches or microphone."
+    },
+    {
+      "id": "spunkmeyer",
+      "priority": 3,
+      "decision": "DEFERRED_RUNTIME_WEAPON_STRATEGY",
+      "missing": "Only V145 topdown east.",
+      "bodyEvidence": {
+        "path": "assets/characters/individual_v145/spunkmeyer.png",
+        "sha256": "bced202dcbbf717d0d16b87400cf1e79fafaff76a17a1a53d997319c6b3b9eac",
+        "projection": "topdown",
+        "facing": "east",
+        "additionalThreeQuarterEntries": 0,
+        "visuallyInspected": true,
+        "visibleWeapon": false
+      },
+      "refusalScreen": "No direct character/alias refusal found. weapon_pistol is separately refused; no new equipment generation.",
+      "sourceType": "Propstore photographs of photo-matched production helmet and retained flightsuit; production portrait supports identity and helmet.",
+      "referenceGroups": [
+        "spunkmeyer"
+      ],
+      "costumeObserved": "Olive flight suit, pale blue undershirt visible at neck, rounded shoulder/chest patches, US flag left arm. Helmet distinct from Ferro: raised frontal camera unit and top ribs/track; boom and cabling asymmetric.",
+      "qualityLimits": [
+        "No verified shoes in lot.",
+        "Face is supported by production portrait but three-quarter standing body posture is reconstructed.",
+        "Separate body/weapon runtime problem as Burke."
+      ],
+      "recommendedFutureMinimum": "East/west independently authored after body/weapon integration design; preserve helmet details and side-specific patches."
+    },
+    {
+      "id": "pnj_colon_survivant",
+      "priority": 4,
+      "decision": "DEFERRED_INCOMPLETE_COSTUME_AND_INCORRECT_HISTORIC_PATCH",
+      "missing": "Only V145 topdown east; no three-quarter.",
+      "bodyEvidence": {
+        "path": "assets/characters/individual_v145/pnj_colon_survivant.png",
+        "sha256": "cb85a4cec1b3fa2c380af481b9f3ea1be572e1a7a2c633ec0f6c01bd2ae0dea3",
+        "projection": "topdown",
+        "facing": "east",
+        "additionalThreeQuarterEntries": 0,
+        "visuallyInspected": true,
+        "visibleWeapon": false
+      },
+      "refusalScreen": "No direct character refusal; existing unarmed original civilian.",
+      "sourceType": "Two public auction descriptions of production technician clothes; public photos of retained acrylic Acheron badge and accompanying film Special Edition stills.",
+      "referenceGroups": [
+        "colon_badge"
+      ],
+      "costumeObserved": "Auction descriptions support blue synthetic technician shirt and trousers. The inspected badge is rigid rectangular black/yellow acrylic with metal pin and ACHERON COLONY legend, worn on wearer right chest in supplied SE frame.",
+      "qualityLimits": [
+        "Current V145 uses a square beige WY/Hadley patch on upper arm, unsupported by these sources and materially different from real chest badge.",
+        "The two costume galleries returned HTTP 403 to direct retrieval. Descriptions readable via web tool; no front/back/footwear image of those actual garments inspected. No bypass or substitute claim.",
+        "Original grey-haired identity is not a named film character; keep ORI label.",
+        "Do not perpetuate incorrect shoulder patch merely for V145 continuity."
+      ],
+      "recommendedFutureMinimum": "Obtain complete costume views by normal authorized access and decide evidence-based correction of patch/wardrobe before any new east/west views."
+    }
+  ],
+  "existingAliasCaution": "Bishop, Annalee Call and Walter have existing three-quarter bodies under hostile-copy aliases, so they are not wholly missing costume views.",
+  "references": [
+    {
+      "group": "ferro_suit",
+      "index": 0,
+      "url": "https://images.propstore.com/b21282a6561aa2c148f667ef673cfcb6.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_00.jpg",
+      "sha256": "5a28eea03c9a15eab383208eb2c15f37a66e59bb6f8e0ad8185b1ba9a1eae3d7",
+      "bytes": 3325274,
+      "dimensions": [
+        1920,
+        3573
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 1,
+      "url": "https://images.propstore.com/d94b40596eca4a742857045e0fe8ed12.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_01.jpg",
+      "sha256": "16b54cf9a9782f4e9fa14ea9e91cce2fa0055000372a24c714eddb25389732e0",
+      "bytes": 3481737,
+      "dimensions": [
+        1920,
+        1275
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 2,
+      "url": "https://images.propstore.com/de36bab9aba5a2fb15de7ad313218616.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_02.jpg",
+      "sha256": "0dc9e6545f26321da1a40de0c7877d69816f5514e10e2272d6298883a9a60269",
+      "bytes": 3385127,
+      "dimensions": [
+        1920,
+        1569
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 3,
+      "url": "https://images.propstore.com/cfa67ca23b81d522e361cbe016921d55.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_03.jpg",
+      "sha256": "9bf2953787bda447ab0042c9fb4ef3def1f4043a4a42a482d72d3e7e9db5f30e",
+      "bytes": 3248074,
+      "dimensions": [
+        1920,
+        3691
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 4,
+      "url": "https://images.propstore.com/0ddf5955d8aa89f6d93597d03fa18eb4.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_04.jpg",
+      "sha256": "f039f0771b70d6a4af176afd209feb8d096137ff5236eefa3fa5ee372e0941b4",
+      "bytes": 6127580,
+      "dimensions": [
+        1920,
+        2981
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 5,
+      "url": "https://images.propstore.com/bab7db1cdd4a9f9aee9aa3071ff76df0.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_05.jpg",
+      "sha256": "b559f2c7650703a69f2496f764dc15ea7a75ca9dc33cc24d812854b7ad49e635",
+      "bytes": 3207020,
+      "dimensions": [
+        1920,
+        3856
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 6,
+      "url": "https://images.propstore.com/f8b32262a2d4a1600a0b876b94ba6d9c.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_06.jpg",
+      "sha256": "8308da9f841440f8e5acad86dd20363a1f89068ca5555b8cc419a463b0a60724",
+      "bytes": 5054763,
+      "dimensions": [
+        1920,
+        2872
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 7,
+      "url": "https://images.propstore.com/6aa908bebb21563065e26ced7dbf00dd.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_07.jpg",
+      "sha256": "e2315e14a906065761e823d7a8ac9b003133727444b577fed70e75b358175da7",
+      "bytes": 3045041,
+      "dimensions": [
+        1920,
+        3466
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 8,
+      "url": "https://images.propstore.com/806f8d6342c9c44365b869640eff67fd.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_08.jpg",
+      "sha256": "6a6f717895d5fd81dfcd640468cc355b098f35e0aa3f43bb13707cc9795378c1",
+      "bytes": 1494854,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 9,
+      "url": "https://images.propstore.com/ce872d5e21efbf7cb9c4904a9f302847.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_09.jpg",
+      "sha256": "fe095ed78780fe2a2125c4e9a15510a3355d485c9b21787470a49706a4c80235",
+      "bytes": 1418295,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 10,
+      "url": "https://images.propstore.com/dcdbedbbd1e342e27331a5dad7001953.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_10.jpg",
+      "sha256": "ef369cdef94fc34bf58daa011d62a64a01b18376aa8bc932756b5caef0465d0b",
+      "bytes": 1537598,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "ferro_suit",
+      "index": 11,
+      "url": "https://images.propstore.com/c1866b22a479ec453f2aa6bdd9ddcdc0.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_suit_11.jpg",
+      "sha256": "71b219af19b7afe1b1448db01349f6a8e505dbdd37b77c5ee57e008ad83bff18",
+      "bytes": 1494128,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 0,
+      "url": "https://images.propstore.com/2d3588cda8b055c11831b5ea00a9645d.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_00.jpg",
+      "sha256": "3fef8e8274c770617559998663244b93dd1e4f8d36b6dfd9b8b1f131272e830e",
+      "bytes": 1489406,
+      "dimensions": [
+        1920,
+        1754
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 1,
+      "url": "https://images.propstore.com/6cd957c487a5146d7bd0ac3e6aba6d6b.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_01.jpg",
+      "sha256": "7de703bfb39e2d5678e10dbe12f5a530ba90370b0d63d54bb784fcf0df50d905",
+      "bytes": 1742385,
+      "dimensions": [
+        1920,
+        1928
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 2,
+      "url": "https://images.propstore.com/7d58abd57e5f4b64e084c69fb9dbe8ae.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_02.jpg",
+      "sha256": "226b42d56c38c3461e6c20290b9a3899a04e0453e00949223e8d1378aa5df5ea",
+      "bytes": 1693475,
+      "dimensions": [
+        1920,
+        1956
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 3,
+      "url": "https://images.propstore.com/c7cda95e59a6e43c37461d60467c9c5b.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_03.jpg",
+      "sha256": "7596ab357926980a6266b2c2c23ee3d637c78b937a31004283a8b0678fc2f6c6",
+      "bytes": 1071852,
+      "dimensions": [
+        1920,
+        828
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 4,
+      "url": "https://images.propstore.com/5d20683ce063ceaf584ff849aa109556.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_04.jpg",
+      "sha256": "96b3f38aa59a2519a201801c9da2cfda34fbd0c17eeeb3ca869da5a02640eed6",
+      "bytes": 2199991,
+      "dimensions": [
+        1920,
+        2693
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 5,
+      "url": "https://images.propstore.com/6c1a73fc37b9508ca71fba58b96e15c6.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_05.jpg",
+      "sha256": "28dce5ea85e12e17bd532469c071995ec3e691c2ca39e4681d3c67b6a73d15c3",
+      "bytes": 1455696,
+      "dimensions": [
+        1920,
+        2274
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 6,
+      "url": "https://images.propstore.com/aef7c1aaffbf15e9e7efbce709f22f42.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_06.jpg",
+      "sha256": "d28a3c808c90f5c987a3423bf65dbc221f23fb51fa9e7feb7208e27695d8c22e",
+      "bytes": 1733286,
+      "dimensions": [
+        1920,
+        1953
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 7,
+      "url": "https://images.propstore.com/6263f6823e45a87c1939e4a8f1edbe47.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_07.jpg",
+      "sha256": "ece606a22605ae30476dec4863633d11ceda303936522a95cf39e0ec7714683c",
+      "bytes": 1231399,
+      "dimensions": [
+        1920,
+        1944
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 8,
+      "url": "https://images.propstore.com/6fb721b0f5a5e9cb93e0bdfcea381472.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_08.jpg",
+      "sha256": "544c869b32ee93a7754f912bc6581b9ed78fa1b8330832e578c7be957f75f7d9",
+      "bytes": 1846259,
+      "dimensions": [
+        1920,
+        1981
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 9,
+      "url": "https://images.propstore.com/c7f65c67d5c88f845ab9ffbc7f6f2b8a.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_09.jpg",
+      "sha256": "acb77d4094f8ceea58d17b52148a08daa5c2d3000f9c0abf3b9a291036b5fdb5",
+      "bytes": 1296275,
+      "dimensions": [
+        1920,
+        1109
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 10,
+      "url": "https://images.propstore.com/8d46891f7d731d05110fc260d192ae6c.png",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_10.png",
+      "sha256": "0e4f967e0b26ced72632f2824804cb9b831158c5e8daadc8d496cfed86680247",
+      "bytes": 3208449,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 11,
+      "url": "https://images.propstore.com/a38d62596f283d25fc41e643a6ae7d64.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_11.jpg",
+      "sha256": "c88fde7350e5ea35d365d2ff46774aff47a5c32adc35857d9cddb9f705bb17e2",
+      "bytes": 397298,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 12,
+      "url": "https://images.propstore.com/62577ffc41ddbb8ff8c4277e5357d722.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_12.jpg",
+      "sha256": "91459a716d3d6604a78aeab8c5c77d3c6587643d731c8a35f06486da1eb54baf",
+      "bytes": 363001,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 13,
+      "url": "https://images.propstore.com/0fcc79875d002da076c46c5749b21fa8.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_13.jpg",
+      "sha256": "ce5c508633f8df7677c25e6bccd0ec5e76bcb934c2de6f6daa5a70d51276c8df",
+      "bytes": 2863770,
+      "dimensions": [
+        1920,
+        1276
+      ]
+    },
+    {
+      "group": "ferro_helmet",
+      "index": 14,
+      "url": "https://images.propstore.com/bcbf359ce6446b5e48ca0c66ea442f7a.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/ferro_helmet_14.jpg",
+      "sha256": "91cdcfe7cf0128553fbf85d50de9d64389ad0a7372adc73de01dd777d406f1ab",
+      "bytes": 455566,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 0,
+      "url": "https://images.propstore.com/9870ef0a4a956c3a5ae31f2471c75b5e.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_00.jpg",
+      "sha256": "6f7a0706c6265925158b7ecaa126e09c058316bf4b933e82a2c82a5690302f6d",
+      "bytes": 4714683,
+      "dimensions": [
+        1920,
+        4952
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 1,
+      "url": "https://images.propstore.com/9373f0e741f15083327b6f8f75f95fbe.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_01.jpg",
+      "sha256": "b07eabd51ef18b688c363ff0c600ffb28e30208072ff44082c6d38ab05eb79ba",
+      "bytes": 1492538,
+      "dimensions": [
+        1920,
+        2433
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 2,
+      "url": "https://images.propstore.com/b41361bbd31fab3efc27895db9c35745.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_02.jpg",
+      "sha256": "75adba755d47abd97ab48430d4969662a139595b148a6fdaebfdeefd4a8b0e04",
+      "bytes": 2037754,
+      "dimensions": [
+        1920,
+        2261
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 3,
+      "url": "https://images.propstore.com/409ec190f7f3853f7d0e44dd6b2b804d.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_03.jpg",
+      "sha256": "31dd546ba6101714bb7d1275df5aa6b118cf15537f18407a2bb95f6c677ef41c",
+      "bytes": 2061144,
+      "dimensions": [
+        1920,
+        2303
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 4,
+      "url": "https://images.propstore.com/9aa0ebb8b3bbbe3a36d90b142f24f060.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_04.jpg",
+      "sha256": "4bb1c7bccbaf0661b4b9944b37f24e6509b75c3e2464f7ebc02f818bc0b19814",
+      "bytes": 1725545,
+      "dimensions": [
+        1920,
+        2183
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 5,
+      "url": "https://images.propstore.com/84b034c50c6e7d37fc91581fe69c6ea9.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_05.jpg",
+      "sha256": "3a9aa398e33254b3d583047a658fc50c28f40aa80ee543ac62c9943bd26c3015",
+      "bytes": 1176329,
+      "dimensions": [
+        1920,
+        1656
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 6,
+      "url": "https://images.propstore.com/9ec3b94b2e14c5562270832aecb86246.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_06.jpg",
+      "sha256": "bf5c7cd869cbbf59ad4638490d929759b4a6d6d384f43d21215c3d7caca1f8ee",
+      "bytes": 3791233,
+      "dimensions": [
+        1920,
+        5044
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 7,
+      "url": "https://images.propstore.com/047e5c2c6c8d8ab38258371be2e070f8.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_07.jpg",
+      "sha256": "43ca9d9c011619c0e617b4af66ead2948c8c59ac30dced5a0c7c65e21410df05",
+      "bytes": 3054270,
+      "dimensions": [
+        1920,
+        4154
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 8,
+      "url": "https://images.propstore.com/cb35e7f10395d5ebb9065c9ff3b122b3.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_08.jpg",
+      "sha256": "d679a84e1d16571eda415c349f766751eaeee1f54af57ec568ee70f4b9804237",
+      "bytes": 2979340,
+      "dimensions": [
+        1920,
+        3820
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 9,
+      "url": "https://images.propstore.com/9d498d1cc0f8e4952e29ef2586d9596d.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_09.jpg",
+      "sha256": "d0f9181f302c1b0062750659548232963dfbf3065d88dc315ae2429753a2e5ff",
+      "bytes": 1931891,
+      "dimensions": [
+        1920,
+        2873
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 10,
+      "url": "https://images.propstore.com/5e91793a9fad98b7da4bbaabed923565.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_10.jpg",
+      "sha256": "357829a589898b6eba0d8987857806814a37deefb1b4d14b7f0ed05d72aae9f5",
+      "bytes": 3849524,
+      "dimensions": [
+        1792,
+        1824
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 11,
+      "url": "https://images.propstore.com/e0c413ee6d14faf17333c52847d38b92.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_11.jpg",
+      "sha256": "ee7229a09beeee4d6f1e9e33eeb2a485e45440ae04514186c2736975f83f3f39",
+      "bytes": 1033071,
+      "dimensions": [
+        1920,
+        1104
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 12,
+      "url": "https://images.propstore.com/2dcdca743be2fa6aaffc75235b86ce72.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_12.jpg",
+      "sha256": "60440ee945fdaeed392a24900bb7f3b7b4febe1782c9fbc5929011d004507f43",
+      "bytes": 49734,
+      "dimensions": [
+        600,
+        600
+      ]
+    },
+    {
+      "group": "spunkmeyer",
+      "index": 13,
+      "url": "https://images.propstore.com/5c9b6818a09de66567093cb2492dc832.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/spunkmeyer_13.jpg",
+      "sha256": "91cdcfe7cf0128553fbf85d50de9d64389ad0a7372adc73de01dd777d406f1ab",
+      "bytes": 455566,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 0,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_00.jpg",
+      "alt": "51671-hadleys-hope",
+      "sha256": "2458a185d913f14777f7d05e8824d3123382a6450768ef6e0d2425a1217114d2",
+      "bytes": 481334,
+      "dimensions": [
+        1300,
+        1040
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 1,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope2.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_01.jpg",
+      "alt": "51671-hadleys-hope2",
+      "sha256": "ef0142df667c08c88668a3a2d14fc155d424b23d5225fd3f535628787af95c01",
+      "bytes": 480708,
+      "dimensions": [
+        1300,
+        1040
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 2,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope-00.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_02.jpg",
+      "alt": "51671-hadleys-hope-00",
+      "sha256": "17393c50af13e6789c4210408aa4bf00b8fdd190b8f74fcadd80a65c704f0474",
+      "bytes": 338438,
+      "dimensions": [
+        1300,
+        867
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 3,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope1.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_03.jpg",
+      "alt": "51671-hadleys-hope1",
+      "sha256": "5a3f4b362494527f2f34a24a4b7c55e6efeedb84f936cdca74bc039fb92e6505",
+      "bytes": 261884,
+      "dimensions": [
+        1300,
+        867
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 4,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope2-1.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_04.jpg",
+      "alt": "51671-hadleys-hope2",
+      "sha256": "0a52c71472b4596f3f8b757ff82823dae696265a9249de35f2806ce8a240c2b4",
+      "bytes": 282737,
+      "dimensions": [
+        1300,
+        867
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 5,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope3.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_05.jpg",
+      "alt": "51671-hadleys-hope3",
+      "sha256": "7448e6cc7ae8791df16b11899193a1c0ac37e2401276f6e1eb620e0f1879828b",
+      "bytes": 422192,
+      "dimensions": [
+        1300,
+        927
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 6,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope4.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_06.jpg",
+      "alt": "51671-hadleys-hope4",
+      "sha256": "54d980fb4446bef42fd69217be13c7427d3ac8643b0ee91c47b2cc17c9646fea",
+      "bytes": 479495,
+      "dimensions": [
+        916,
+        1300
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 7,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope5.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_07.jpg",
+      "alt": "51671-hadleys-hope5",
+      "sha256": "288a7f48120ebba245c2f645debe67508ed2c9b918e505ae2653a7d3a4a284c5",
+      "bytes": 373554,
+      "dimensions": [
+        1300,
+        867
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 8,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope6.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_08.jpg",
+      "alt": "51671-hadleys-hope6",
+      "sha256": "5d9435c7afab35a267e78f54023991cc747826cd2f30971988799aacd0628396",
+      "bytes": 397484,
+      "dimensions": [
+        867,
+        1300
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 9,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope7.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_09.jpg",
+      "alt": "51671-hadleys-hope7",
+      "sha256": "aca9696c031da8266d2e9fc23647eb49e764044962fb3f5af9d02b13be281a38",
+      "bytes": 222246,
+      "dimensions": [
+        867,
+        1300
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 10,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope9.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_10.jpg",
+      "alt": "51671-hadleys-hope9",
+      "sha256": "646f24805e35fc12e8fd62a0698d72959df012039d2ebd927cdf8cdd9d8a4ff5",
+      "bytes": 250036,
+      "dimensions": [
+        867,
+        1300
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 11,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope10.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_11.jpg",
+      "alt": "51671-hadleys-hope10",
+      "sha256": "08c50a642d363d064ea18de6c2216153a641dd1f3660fee5eaa893c56067a589",
+      "bytes": 237495,
+      "dimensions": [
+        867,
+        1300
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 12,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope11.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_12.jpg",
+      "alt": "51671-hadleys-hope11",
+      "sha256": "b630182fbc8ed4af7140ac1232cff587ac5abcc85e54c36b218f54fbaa47e35d",
+      "bytes": 309019,
+      "dimensions": [
+        1300,
+        867
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 13,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope13.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_13.jpg",
+      "alt": "51671-hadleys-hope13",
+      "sha256": "42f3c46c1ce6d5da7b62956230d2a94aa30c722ac5270f0210f2b14851d165d1",
+      "bytes": 256561,
+      "dimensions": [
+        867,
+        1300
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 14,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope12.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_14.jpg",
+      "alt": "51671-hadleys-hope12",
+      "sha256": "96f8e3731ab136ddf2e5b83b4185c6a043e105f42690053678d87b0819683392",
+      "bytes": 326728,
+      "dimensions": [
+        1300,
+        867
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 15,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope-pkg1.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_15.jpg",
+      "alt": "51671-hadleys-hope-pkg1",
+      "sha256": "efda2467b2949f271c5606e761eda825388edf88823535ed0754e0fbfaf0b684",
+      "bytes": 257129,
+      "dimensions": [
+        1040,
+        1300
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 16,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope-pkg2.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_16.jpg",
+      "alt": "51671-hadleys-hope-pkg2",
+      "sha256": "f99b96b30639fa76c48b77db754681c5dce0e6608532149e7af32b5c600330df",
+      "bytes": 315500,
+      "dimensions": [
+        1040,
+        1300
+      ]
+    },
+    {
+      "group": "burke_neca",
+      "index": 17,
+      "url": "https://necaonline.com/wp-content/uploads/2017/06/51671-Hadleys-Hope-pkg3.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_neca_17.jpg",
+      "alt": "51671-hadleys-hope-pkg3",
+      "sha256": "145d6aaaac5214e2477997bbf977b22b6fbe3b42059e1e87eac412a149f5f2e5",
+      "bytes": 233393,
+      "dimensions": [
+        1040,
+        1300
+      ]
+    },
+    {
+      "group": "burke_film",
+      "index": 18,
+      "url": "https://www.avpcentral.com/images/carter-burke/burke-mess-hall-hicks.webp",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_film_18.webp",
+      "alt": "burke-mess-hall-hicks",
+      "sha256": "da49e7c7f851a8adff529b031221a78d8e02e0b936c4ea64df59b359e9214aaa",
+      "bytes": 52452,
+      "dimensions": [
+        1350,
+        900
+      ]
+    },
+    {
+      "group": "burke_film",
+      "index": 19,
+      "url": "https://www.avpcentral.com/images/carter-burke/burke-apc-with-ripley.webp",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_film_19.webp",
+      "alt": "burke-apc-with-ripley",
+      "sha256": "aeb6617c8c9a05cf4d685dc70bdc9a95cb453cfdd04faa58497c9f5c2d106614",
+      "bytes": 48338,
+      "dimensions": [
+        1350,
+        900
+      ]
+    },
+    {
+      "group": "burke_film",
+      "index": 20,
+      "url": "https://www.avpcentral.com/images/carter-burke/burke-covers-mouth.webp",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_film_20.webp",
+      "alt": "burke-covers-mouth",
+      "sha256": "1d338d4022d4af7b2b352286542fd1cc8c28d97b6e8fda2df620068719fed26f",
+      "bytes": 37296,
+      "dimensions": [
+        1350,
+        900
+      ]
+    },
+    {
+      "group": "burke_film",
+      "index": 21,
+      "url": "https://www.avpcentral.com/images/carter-burke/burke-behind-the-rocks.webp",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_film_21.webp",
+      "alt": "burke-behind-the-rocks",
+      "sha256": "006c2c1c0a9444ed770f3ad04ca70c75a95739cbc8d96143663a74b3c002e6aa",
+      "bytes": 62556,
+      "dimensions": [
+        1350,
+        900
+      ]
+    },
+    {
+      "group": "burke_film",
+      "index": 22,
+      "url": "https://www.avpcentral.com/images/carter-burke/burke-scheming.webp",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_film_22.webp",
+      "alt": "burke-scheming",
+      "sha256": "ab2e3cc0466691e97339da4091ed308e6fa4a53e72b1a764a43625a7640be896",
+      "bytes": 60202,
+      "dimensions": [
+        1350,
+        900
+      ]
+    },
+    {
+      "group": "burke_film",
+      "index": 23,
+      "url": "https://www.avpcentral.com/images/carter-burke/burke-face-to-face-ripley.webp",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_film_23.webp",
+      "alt": "burke-face-to-face-ripley",
+      "sha256": "8e000ec2ff12f5c4b6d0b1ffa0e8b5528949ae16cb982ac9d957a886c3e3d78e",
+      "bytes": 45386,
+      "dimensions": [
+        1350,
+        900
+      ]
+    },
+    {
+      "group": "burke_film",
+      "index": 24,
+      "url": "https://www.avpcentral.com/images/carter-burke/burke-sweating.webp",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_film_24.webp",
+      "alt": "burke-sweating",
+      "sha256": "d6135a31db0cc95122a9e1939a68952240594c36a9b015675c3cd2635f103409",
+      "bytes": 86752,
+      "dimensions": [
+        1350,
+        900
+      ]
+    },
+    {
+      "group": "burke_film",
+      "index": 25,
+      "url": "https://www.avpcentral.com/images/carter-burke/burke-medlab-doorway.webp",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/burke_film_25.webp",
+      "alt": "burke-medlab-doorway",
+      "sha256": "c7eebc59036754567df47a77464abfe7bbcbc6c5d0b12db7a72949cf611c105d",
+      "bytes": 68958,
+      "dimensions": [
+        1350,
+        900
+      ]
+    },
+    {
+      "group": "colon_badge",
+      "index": 0,
+      "url": "https://images.propstore.com/bc573e24c21beaf3a7d346f76b783125.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/colon_badge_00.jpg",
+      "sha256": "b28829fecf7348a95e4b9ca48a560d94943b958e9267e3183dd118f85a0617dd",
+      "bytes": 865955,
+      "dimensions": [
+        1920,
+        943
+      ]
+    },
+    {
+      "group": "colon_badge",
+      "index": 1,
+      "url": "https://images.propstore.com/736503664917015b74f1afb006b05df5.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/colon_badge_01.jpg",
+      "sha256": "c6ed87383dd70b0ba9723e28dd11bfb7ade39de445d9e4679391c9d3953b1379",
+      "bytes": 621699,
+      "dimensions": [
+        1920,
+        967
+      ]
+    },
+    {
+      "group": "colon_badge",
+      "index": 2,
+      "url": "https://images.propstore.com/c823b2deaa63c44e343bfe854fa28a34.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/colon_badge_02.jpg",
+      "sha256": "a54b44ec621c9ae964bcdf34e6c150d32e279757c517cf0018b10a028f7d3611",
+      "bytes": 1096888,
+      "dimensions": [
+        1920,
+        898
+      ]
+    },
+    {
+      "group": "colon_badge",
+      "index": 3,
+      "url": "https://images.propstore.com/33a1423534b0c0552a0c53da1943b6b1.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/colon_badge_03.jpg",
+      "sha256": "6dfe8c2278bfc3da55c5aaf963d24c76f472d0ecff57af2b9d2e1d20515cfdef",
+      "bytes": 1417639,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "group": "colon_badge",
+      "index": 4,
+      "url": "https://images.propstore.com/34621ffe4e2405cd663d44976522dcbd.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v167/candidates/refs/colon_badge_04.jpg",
+      "sha256": "7e375fbd582fdc21823e537e4c9f7f65f12f18f8d3f9a656264905feea0ae4c7",
+      "bytes": 1236156,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "accessFailures": [
+    {
+      "url": "https://www.toyark.com/2017/09/21/neca-aliens-hadleys-hope-carter-burke-concept-alien-warrior-2-pack-toyark-photo-shoot-271044",
+      "status": 403,
+      "handling": "No bypass; not used for image inspection."
+    },
+    {
+      "url": "https://propstoreauction.com/lot-details/index/catalog/386/lot/127202",
+      "status": 403,
+      "handling": "Text description retrieved via web, local gallery not downloaded or inspected."
+    },
+    {
+      "url": "https://ukm.propstoreauction.com/lot-details/index/catalog/232/lot/56650/Lot-121-Alien-Aliens-Collection-Auction-Technician-Shirt-and-Trousers",
+      "status": 403,
+      "handling": "Text description retrieved via web, local gallery not downloaded or inspected."
+    }
+  ],
+  "storage": "All third-party photos, HTML and contact sheets remain outside repository. Only URLs, hashes and notes are candidates for repo provenance.",
+  "sourceAuditFile": "candidate-review.json from the v167_candidates review, 2026-12-14",
+  "productionScope": "pnj_personnel_compagnie and pnj_armurier_comptoir are separately screened original NPCs; their actual calls and output decisions are recorded in the V167 generation journal.",
+  "protectedReferenceImagesPublished": false
+}

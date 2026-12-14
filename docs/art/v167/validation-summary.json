@@ -1,0 +1,202 @@
+{
+  "version": 167,
+  "passed": true,
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "prototypeSha256": "42115bf6ced54d70e5d96a9bd1d9864430b1f3220ce0814c72b9a662e44c0af5",
+  "results": {
+    "localNodeTests": 1960,
+    "localNodeFiles": 226,
+    "localNodeFailures": 0,
+    "localNodeScope": "Complete suite before one documented final gallery wording change; eight targeted final gallery cases passed afterward. Hosted full suite is checked separately on the published commit.",
+    "localNodeLogSha256": "2ac2c5bfa8c542b7a0a038ac26efe4e80d1ab01e2c752a62a403e6ee158fed91",
+    "pythonValidations": 27,
+    "pythonFailures": 0,
+    "initialPythonPassed": 26,
+    "initialPythonFailed": 1,
+    "webBuilds": 1,
+    "standalonePages": 6,
+    "standaloneBytes": 1831118577,
+    "newAssetHashChecks": 16,
+    "nativeScenes": 8,
+    "nativeHistoricalParityCases": 36,
+    "nativeLoadingTransitions": 4,
+    "galleryCases": 8,
+    "bundledDestinationChecks": 306,
+    "historicalDestinationsPreserved": 302,
+    "historicalFileHashChecks": 179,
+    "exactPromptAndOutputChecks": 6,
+    "orderedReferenceChecks": 14,
+    "localDocumentLinks": 564
+  },
+  "generation": {
+    "toolCalls": 6,
+    "generatedOutputs": 6,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 4,
+    "newRuntimePngs": 4,
+    "notSelectedAfterQa": 2,
+    "pendingReviewOutputs": 0
+  },
+  "accounting": {
+    "entries": 251,
+    "distinctSubjects": 176,
+    "uniquePaths": 238,
+    "runtimeEligibleEntries": 243,
+    "inspectionOnlyEntries": 7,
+    "briefingEntries": 1,
+    "routedEntries": 250,
+    "unroutedEntries": 1,
+    "assetPngs": 816,
+    "newPngs": 4,
+    "newGameplayIdentities": 0,
+    "npcSubjectsWithIndividualThreeQuarter": 4,
+    "npcCatalogueSubjects": 16,
+    "enemiesWithIndividualThreeQuarter": 40,
+    "enemyRoster": 94
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v167/assembly-independent-review.json",
+      "sha256": "d5f820b8ad4a85027fced9fc2cc719d2208c72af81d9e036e49db80c105bb355"
+    },
+    {
+      "path": "docs/art/v167/build-validation.json",
+      "sha256": "a56f2ec43663426b657e788d82b8cf6708c694ceeae98949713d978ace8f95a7"
+    },
+    {
+      "path": "docs/art/v167/central-refresh-check.json",
+      "sha256": "123264d3288a56590c247acfa4ac97f820d500e97dd561df986b322edc13aba8"
+    },
+    {
+      "path": "docs/art/v167/character-reference-review.json",
+      "sha256": "e3c070029e1f34ec7af1ccd38c5522662bbf4f6f028e46b7964be285b8e7f638"
+    },
+    {
+      "path": "docs/art/v167/character-reference-review.md",
+      "sha256": "225c47910c55d3283b16c5c532f03bb552767781852184583d52ba7fc1d9a3c3"
+    },
+    {
+      "path": "docs/art/v167/documentation-final-gates.json",
+      "sha256": "8008bd4468e9bd88ad57997e537b2cdebc9b3c0fa92bcd9232c8dc71133ad02e"
+    },
+    {
+      "path": "docs/art/v167/documentation-link-check.json",
+      "sha256": "97800e9e0c738dd1c8400e89c1a24368660ba04fce7a782bdb6711ac3df59eda"
+    },
+    {
+      "path": "docs/art/v167/gallery-dom-checks.json",
+      "sha256": "9bdbc015fe544051ff1b0294182abc9738a0ab62f1126234448fa8a034be0ede"
+    },
+    {
+      "path": "docs/art/v167/gallery-oblique-narrow.png",
+      "sha256": "fac2184a5198aa99a3f90c2e1ddce8402c6386cbab42f98807cb1de6e1c6593a"
+    },
+    {
+      "path": "docs/art/v167/gallery-oblique.png",
+      "sha256": "5d94d9243a92b72d119164273d58f2da367b7129dc9510e468051095308f9fce"
+    },
+    {
+      "path": "docs/art/v167/gallery-visual-review.json",
+      "sha256": "55e9cd7ecef578f8915036a8253c9d57cd0b40c87d485b6cf70e58b032ce99aa"
+    },
+    {
+      "path": "docs/art/v167/gallery-wording-followup.json",
+      "sha256": "c90a4fcee8765e442856774686623ed485c9385a3f69cf657af05a9962c791c8"
+    },
+    {
+      "path": "docs/art/v167/historical-pins.json",
+      "sha256": "da8acf0102911c8e235314efec7d7f10b84d59b97bf43ee21fee0baa2a5ab8ca"
+    },
+    {
+      "path": "docs/art/v167/independent-visual-review.json",
+      "sha256": "9f4e070d0612f64a87bb94548d5c0afb6464663c40d24a2b46c7a21d8a844f1c"
+    },
+    {
+      "path": "docs/art/v167/navigation-bundled.json",
+      "sha256": "c07da6b0aa510422015900e1b066dfc0ce7cd3bce313e2df28f385b95c65fd35"
+    },
+    {
+      "path": "docs/art/v167/node-validation.json",
+      "sha256": "a02af9f1193ff241ae1afea52a8ef7c0a2e04b91209d8a6c2b38498c9e1cab87"
+    },
+    {
+      "path": "docs/art/v167/npc-armorer-states.png",
+      "sha256": "804fedb2a74e23e53a8665b36cdebccc64424216e49b48aea08d6c26674a5763"
+    },
+    {
+      "path": "docs/art/v167/npc-company-states.png",
+      "sha256": "6974cc482cc7597e6f09544c945698560f4569589e98212f3b8f6e609976dce3"
+    },
+    {
+      "path": "docs/art/v167/npc-placements.json",
+      "sha256": "eb0ff213c9d097b1f3e3f8a08cf042e6994dbe6731d80f4f66c63351c3a659b5"
+    },
+    {
+      "path": "docs/art/v167/npc-runtime-review.json",
+      "sha256": "69664032a18faec354eb29a398a33df29d9d1bdccc3bfe78464c708c4faf7805"
+    },
+    {
+      "path": "docs/art/v167/npc-runtime-visual-review.json",
+      "sha256": "430d3337964b0aa3b579b9ab655600bafb33e4fbe304040b566b68ef11063424"
+    },
+    {
+      "path": "docs/art/v167/python-validation-initial.json",
+      "sha256": "6d04f6bd9c42e7b2e65e2d796fc6d8262471fd4bdcfa19282257352ab7461333"
+    },
+    {
+      "path": "docs/art/v167/python-validation.json",
+      "sha256": "a16eec50b8f8bb0e1183d78f823aa29537e1ac9fc95ca63549fb33e687aa338e"
+    },
+    {
+      "path": "docs/art/v167/reference-provenance.json",
+      "sha256": "f69d91e6f6f9540b773505c129668d2c3152c310ab4da681dbaf029d2f3fa602"
+    },
+    {
+      "path": "docs/art/v167/root-final-visual-review.json",
+      "sha256": "ad2af0f6c5f8b1d485f7e48115f571cdd93ceaf5c344f6a5d136dc9ec05bc8bf"
+    },
+    {
+      "path": "docs/art/v167/runtime-audit-current.json",
+      "sha256": "1aef445d2b319c52aca6a8856b6aa5930cb4bc7773d5f2612f725abeb4fab4b7"
+    },
+    {
+      "path": "docs/art/v167/selection-review.json",
+      "sha256": "ad9ee99f29207385d0af50325db600b81d2dec3fc92141fa8dfc4230da56872b"
+    },
+    {
+      "path": "docs/art/v167/source-output-verification.json",
+      "sha256": "4d6c25576762d71bc6c2ce6992b30153ce7fd209e88369843386a8c413e45cd1"
+    },
+    {
+      "path": "docs/art/v167/source-screening.json",
+      "sha256": "38d9e4c74c632021914b306344414d52b4e1dbf1f7f7eed052b658f5faa42a33"
+    },
+    {
+      "path": "docs/art/v167/temporary-build-cleanup.json",
+      "sha256": "72c48bd7032222856cb951a4cdae8c1657f5626bcaecafc7ec076916bc593826"
+    },
+    {
+      "path": "data/individual-sprites-v167.json",
+      "sha256": "0a8120dad989bdd4c8b59f8a3b5a78d161fe53a6a92e2c3f765747ec85b432b3"
+    },
+    {
+      "path": "data/generation-individual-sprites-v167.json",
+      "sha256": "7cc2977cbb42c3b5011246e46c1f371db52bfb63406282d9cff19aec197a9fab"
+    },
+    {
+      "path": "data/art-runtime-reconciliation.v167.json",
+      "sha256": "8d039955860e9275deea71112e8a7230690d140c4a885ebc47673988090b4376"
+    }
+  ],
+  "limits": [
+    "Four static flanks of two existing ORI NPCs; no eight-direction motion, interaction/death animation, canonical film character or 1:1 approval is claimed.",
+    "The complete local Node run passed before the sole final projection-label wording correction. A byte-exact receipt proves 481 unchanged prototype modules and one string replacement. The final gallery and all final builds were validated after it; hosted CI is recorded separately.",
+    "The first Python pass found that the exhaustive PNG inventory stopped at V166. A strict V167 block was added, preserving all prior assertions and verifying the four hashes/paths/identities against the full 816-file inventory. The initial 26/27 report is retained; the final 27 checks pass.",
+    "Native Canvas and declared DOM fixtures were inspected. No browser/device playthrough, CSS review, FPS benchmark or human artistic approval is attested.",
+    "Seed9 keeps the preexisting armorer position inside the first walkable cell of the open hangar_bulkhead. The interaction with the old planar door artwork remains an open placement issue.",
+    "New ORI faces and hidden clothing surfaces, estimated camera/feet anchors, narrow transparent margins and weak alpha fringes remain documented. The western armorer pose bends the brush arm more, and the second metal container is not conclusively visible.",
+    "Reference investigations for Burke, Ferro, Spunkmeyer and the colony survivor are metadata only; no third-party photographs, regenerated refused equipment or new gameplay identities were published.",
+    "Temporary build copies were deleted only after complete hash and navigation verification; sources and receipts remain. Publication, hosted CI and preview readiness are not asserted by this local summary."
+  ]
+}
