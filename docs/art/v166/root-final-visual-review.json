@@ -1,0 +1,35 @@
+{
+  "version": 166,
+  "reviewer": "root",
+  "technicalReviewPassed": true,
+  "artisticallyApproved": false,
+  "boards": [
+    {
+      "path": "docs/art/v166/environment-props-containment.png",
+      "sha256": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930"
+    },
+    {
+      "path": "docs/art/v166/environment-props-freight.png",
+      "sha256": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b"
+    },
+    {
+      "path": "docs/art/v166/environment-props-quartiers.png",
+      "sha256": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125"
+    },
+    {
+      "path": "docs/art/v166/gallery-oblique-narrow.png",
+      "sha256": "b2aeec4ba179c72bd8ba1667c962d865b71e54fbd92c262b20757c3a7afb78fa"
+    }
+  ],
+  "observations": [
+    "Closed/open hatch stays on the floor, matches the mission phase and remains under the captured actor; labels are upright in the authored path.",
+    "Two existing cargo footprints show the retained five-case pallet with prepared actors behind and in front; the south support line stays at the ground edge.",
+    "The quarters control scene contains neither of the new outpost prop types.",
+    "The narrow gallery keeps all three complete silhouettes and their explicit state/source labels readable."
+  ],
+  "limits": [
+    "Prepared native Canvas mission scenes and gallery fixtures, not a human browser/device playthrough.",
+    "The PNGs retain approximate camera/geometry: shutter about1.68gamepx shallower than legacy; freight estimated ground-depth residual about1–2px and small northeast reinforcement/highlight differences.",
+    "No complete animation, canonical3D measurements or global1:1 approval is inferred."
+  ]
+}

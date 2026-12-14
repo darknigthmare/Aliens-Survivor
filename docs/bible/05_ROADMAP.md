@@ -1,5 +1,11 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.66 — 14 décembre 2026
+
+Le [lot V166](203_V166_CLAPET_FRET_ET_PROFONDEUR.md) retient trois PNG parmi six sorties réussies : clapet de confinement ORI ouvert/fermé, puis pile de fret ORI. Les trois sorties de fret non retenues restent tracées comme corrections de caméra, sans refus ni panne de service. Le clapet est affleurant sous les acteurs ; les deux piles de fret suivent leur profondeur depuis le bord sud de leurs emprises existantes. Un guide de projection numérique et les écarts mesurés sont conservés, sans prétendre une calibration 3D ou une reproduction de film 1:1.
+
+Le catalogue atteint **247 entrées, 234 fichiers distincts et 176 sujets**, pour **812 PNG d’assets**. Les **40/94 identités ennemies couvertes et 54 restant sans vue individuelle trois quarts** sont inchangées. Les trois candidats personnages ont été reportés avant tout appel : recoupement d’équipements refusés ou références insuffisantes. Les contrôles ciblés, l’audit des états et les six cas de galerie passent. Les validations globales comptent **1 951 cas Node**, **25 commandes Python**, un build web, six autonomes et **302 destinations empaquetées**. Les interruptions initiales par SIGKILL et leurs reprises réussies sont conservées dans les reçus ; la passe native finale réussie compte **8 scènes, 5 checkpoints, 29 parités de pixels et 7 transitions de disponibilité**. Les six planches de mission, de placement et d’alpha ont été inspectées. Animation, approbation artistique, essai humain et cadence sur appareils restent ouverts.
+
 ## Suivi V1.65 — 14 décembre 2026
 
 Le [lot V165](202_V165_COFFRES_SOINS_ET_ESCOUADES.md) retient dix PNG issus de quatorze appels réussis, avec quatre non-sélections de QA et aucun refus. Le coffre d’évolution et la mallette de terrain possèdent deux états ORI, raccordés au vrai choix de récompense, au délai de déploiement et à la réserve de soins. Leurs corps suivent la profondeur des acteurs ; le coffre en attente dispose aussi d’un aperçu de choix. Le cultiste de Léthé au contact et le PMC léger conservent leurs escouades des Archives après 45 secondes et gagnent chacun deux flancs dessinés et un dorsal corrigé. Le rôle distinct de cultiste à distance demeure inchangé.

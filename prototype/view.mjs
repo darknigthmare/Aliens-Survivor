@@ -86,7 +86,8 @@ prepareOfflineNavigation(()=>{
   const saved=localStorage.getItem(SAVE_KEY);
   return {queen:savedContractState(saved,QUEEN_MISSION) || "new",seegson:savedContractState(saved,SEEGSON_MISSION) || "new"};
 });
-import {loadOutpostFixtures, drawOutpostFixtures, drawFloorZones} from "./outpost-fixtures.mjs";
+import {loadOutpostFixtures, drawOutpostFixtures, drawOutpostFreight, drawFloorZones} from "./outpost-fixtures.mjs";
+import {environmentPropArtwork} from "./environment-prop-art-v166.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 import {drawInteractivePropLabel} from "./interactive-prop-art-v164.mjs";
 import {drawEquipmentPropLabel,updateEvolutionChestPreview} from "./interactive-prop-art-v165.mjs";
@@ -999,6 +1000,8 @@ function render(){
   setContextProjection(ctx,s.viewProjection);
   // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
   const filmDef=ancienPlan&&s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId,s.sector):null;
+  const freightArtwork=!station&&!brood&&!s.betty&&!s.closed&&!s.quartiers&&!filmDef?.site
+    ?environmentPropArtwork(ctx,"prop_freight_stack","fixed"):null;
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.scale(1,sy);ctx.translate(-ox,-oy);
   const paintTiles=(target,bounds)=>{
     for(let y=bounds.y0;y<bounds.y1;y++)for(let x=bounds.x0;x<bounds.x1;x++){
@@ -1011,7 +1014,7 @@ function render(){
     }
     if(!station && !brood && !s.betty && !s.closed && !s.quartiers){
       if(filmDef?.site)drawFilmFixtures(target,filmDef.site,outpostFixtures,serviceStructures);
-      else {drawFloorZones(target,outpostFixtures);drawOutpostFixtures(target,outpostFixtures,containment);drawServiceStructures(target,serviceStructures);}
+      else {drawFloorZones(target,outpostFixtures);drawOutpostFixtures(target,outpostFixtures,containment,!!freightArtwork);drawServiceStructures(target,serviceStructures);}
       for(const def of sceneOf(s).doors)drawBulkhead(target,def,s.doors[def.id],hangarSprites);
       target.font="13px monospace";target.fillStyle=filmDef?filmDef.palette.label:"#93aaa6";
       sceneOf(s).rooms.forEach(([x,y],i)=>target.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
@@ -1023,6 +1026,9 @@ function render(){
     brood?[broodSprites.grating,broodSprites.deck,broodSprites.resin,broodSprites.nest,broodSprites.modules?.resin_floor]:
     filmDef?[]:[hangarSprites.deck_plate,hangarSprites.deck_grate,hangarSprites.modular?.deck_plate,hangarSprites.modular?.deck_grate];
   terrainAssets.push(...individualTerrainImages(s));
+  // Readiness and validation are captured once for both passes. A change of
+  // selected image also changes the terrain key at a stationary camera.
+  terrainAssets.push(freightArtwork?.resource.image??null);
   if(!station && !brood && !s.betty && !s.closed)terrainAssets.push(...Object.values(outpostFixtures),...['tunnel','scaffold','rail','hatch'].map(k=>serviceStructures[k]),
     hangarSprites.bulkhead_closed,hangarSprites.bulkhead_open,hangarSprites.modular?.door_frame,hangarSprites.modular?.door_leaf);
   ctx.save();
@@ -1041,7 +1047,8 @@ function render(){
   if (s.chamber) drawChamber(s.chamber);
   ctx.font="13px monospace";
   const terrainActors=[],terrainOverlays=[];
-  if (containment) drawContainmentSite(ctx,s,containmentSprites);
+  if(freightArtwork)drawOutpostFreight(ctx,freightArtwork,(y,draw)=>terrainActors.push({y,draw}));
+  if (containment) drawContainmentSite(ctx,s,containmentSprites,draw=>terrainOverlays.push(draw));
   if (s.fieldCase) {
     const {site,reserve,rank}=s.fieldCase;
     const reachable=!site || withinCaseReach(s.p,site,(a,b)=>clearLine(s.grid,a,b));

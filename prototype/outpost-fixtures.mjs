@@ -1,4 +1,5 @@
 import {CONTAINMENT, COOLANT_BANKS, FLOODED_ZONES, FREIGHT_STACKS, HEAT_ZONES, TILE, VENT_NODES} from "./core.mjs";
+import {drawEnvironmentProp} from "./environment-prop-art-v166.mjs";
 
 export function loadOutpostFixtures() {
   const sprites = {};
@@ -22,8 +23,8 @@ function drawFixture(ctx, image, x, y, width, height, fill, stroke) {
   ctx.strokeRect(x, y, width, height);
 }
 
-export function drawOutpostFixtures(ctx, sprites, containment) {
-  for (const stack of FREIGHT_STACKS) {
+export function drawOutpostFixtures(ctx, sprites, containment, freightReady=false) {
+  for (const stack of freightReady?[]:FREIGHT_STACKS) {
     drawFixture(ctx, sprites.freight_stack, stack.x*TILE, stack.y*TILE,
       stack.w*TILE, stack.h*TILE, "#48545f", "#be9d73");
   }
@@ -31,6 +32,17 @@ export function drawOutpostFixtures(ctx, sprites, containment) {
     // drawContainmentSite places the objective's open/closed shutter at this anchor.
     if (containment && vent === CONTAINMENT.vent) continue;
     drawFixture(ctx, sprites.vent_grille, vent.x-12, vent.y-7, 24, 14, "#718177", "#b9c9b9");
+  }
+}
+
+// Only the two existing original outpost footprints use this received view.
+// The front pallet edge, not its raised top, owns the depth coordinate.
+export function drawOutpostFreight(ctx, art, paintActor) {
+  if(!art)return;
+  for(const stack of FREIGHT_STACKS){
+    const x=(stack.x+stack.w/2)*TILE,y=(stack.y+stack.h)*TILE;
+    const draw=()=>drawEnvironmentProp(ctx,art,x,y);
+    if(paintActor)paintActor(y,draw);else draw();
   }
 }
 

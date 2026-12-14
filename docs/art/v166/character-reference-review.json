@@ -1,0 +1,1184 @@
+{
+  "version": 166,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "reviewedOn": "2026-12-14",
+  "scope": "Read-only candidate and reference research; only this report is deposited in the repository. No third-party image is copied into repository assets or docs.",
+  "decision": "NO_ENEMY_IMAGES_SELECTED_FOR_V166",
+  "productionScope": "Three original props and their runtime; enemy candidates remain deferred.",
+  "counts": {
+    "roster": 94,
+    "individualThreeQuarterCovered": 40,
+    "missing": 54,
+    "missingWithExactLocalBlockedIds": 34,
+    "outsideExactLocalBlockedIds": 20,
+    "initialCandidates": 2,
+    "otherDefinitionsReviewed": 18,
+    "alternativeInvestigated": 1,
+    "newGenerationCalls": 0,
+    "newRefusals": 0,
+    "newEnemyAssets": 0
+  },
+  "characters": [
+    {
+      "subjectId": "fr_seegson_security",
+      "label": "Agent de sécurité de Seegson",
+      "decision": "DEFERRED_EQUIPMENT_OVERLAP",
+      "selectedForGeneration": false,
+      "generationCalls": 0,
+      "sourceWork": "G14",
+      "radius": 10,
+      "archetype": "ranged",
+      "currentThreeQuarter": null,
+      "currentTopdown": {
+        "id": "fr_seegson_security",
+        "path": "assets/characters/individual_v145/fr_seegson_security.png",
+        "sha256": "69b16a096e69bfeee55ea6b9b536803d47a0461a747dec53bc2fe6a5bb8a95fb",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "inspected": true
+      },
+      "references": [
+        "Security_Guard_1.png",
+        "MattFiler-SeegsonSecurity.jpg",
+        "Huddled_guard.png",
+        "Dead_Security.png"
+      ],
+      "runtimeRoutes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "renderer": "prototype/franchise-art.mjs: drawFranchiseEnemy -> drawIndividualSprite; prototype/individual-sprites-v145.mjs: orientation-aware selection and tactical fallback",
+      "visualGap": "Current V145 cap/brown jacket/orange patch differs materially from the observed final riot helmet, blue shirt and pale armor.",
+      "tentativeViewsNotCreated": [
+        "fr_seegson_security__three_quarter",
+        "fr_seegson_security__three_quarter_west",
+        "fr_seegson_security__topdown_revised"
+      ],
+      "projectionContractIfLaterApproved": {
+        "east": {
+          "projection": "three-quarter",
+          "facing": "east",
+          "projectionDefault": true,
+          "mirrorSafe": false,
+          "runtimeUse": "original_character_view"
+        },
+        "west": {
+          "projection": "three-quarter",
+          "facing": "west",
+          "projectionDefault": false,
+          "mirrorSafe": false,
+          "runtimeUse": "authored_character_direction"
+        },
+        "topdownRevision": "Additive only if a sourced correction is approved; no such entry was created."
+      }
+    },
+    {
+      "subjectId": "fr_wy_heavy_pmc",
+      "label": "Mercenaire lourd Weyland-Yutani",
+      "decision": "DEFERRED_FINAL_MODEL_AND_EQUIPMENT",
+      "selectedForGeneration": false,
+      "generationCalls": 0,
+      "sourceWork": "G13",
+      "radius": 11,
+      "archetype": "ranged",
+      "currentThreeQuarter": null,
+      "currentTopdown": {
+        "id": "fr_wy_heavy_pmc",
+        "path": "assets/characters/individual_v145/fr_wy_heavy_pmc.png",
+        "sha256": "e51629070ad21526e166551ba3167384b71525df4218ea22ab4334a8480939d0",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "inspected": true
+      },
+      "references": [
+        "ACMPMC.jpg",
+        "CON_WYPMC.jpg"
+      ],
+      "runtimeRoutes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "renderer": "prototype/franchise-art.mjs: drawFranchiseEnemy -> drawIndividualSprite; prototype/individual-sprites-v145.mjs: orientation-aware selection and tactical fallback",
+      "visualGap": "Current V145 black helmet, circular upper armor, bare forearms, back W and generic machine gun differ from the inspected WY Brute concept. The final game design was not verified.",
+      "tentativeViewsNotCreated": [
+        "fr_wy_heavy_pmc__three_quarter",
+        "fr_wy_heavy_pmc__three_quarter_west",
+        "fr_wy_heavy_pmc__topdown_revised"
+      ],
+      "projectionContractIfLaterApproved": {
+        "east": {
+          "projection": "three-quarter",
+          "facing": "east",
+          "projectionDefault": true,
+          "mirrorSafe": false,
+          "runtimeUse": "original_character_view"
+        },
+        "west": {
+          "projection": "three-quarter",
+          "facing": "west",
+          "projectionDefault": false,
+          "mirrorSafe": false,
+          "runtimeUse": "authored_character_direction"
+        },
+        "topdownRevision": "Additive only if a sourced correction is approved; no such entry was created."
+      }
+    },
+    {
+      "subjectId": "fr_sevastopol_survivor",
+      "label": "Survivant hostile de Sévastopol",
+      "decision": "DEFERRED_INSUFFICIENT_FINAL_VIEWS",
+      "selectedForGeneration": false,
+      "generationCalls": 0,
+      "sourceWork": "G14",
+      "radius": 9,
+      "archetype": "chaser",
+      "currentThreeQuarter": null,
+      "currentTopdown": {
+        "id": "fr_sevastopol_survivor",
+        "path": "assets/characters/individual_v145/fr_sevastopol_survivor.png",
+        "sha256": "ee150120f85053de2def37bdfdb3181577c6332d2e00bfea9c612ef6316d8e49",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "inspected": true
+      },
+      "references": [
+        "survivor-contact.jpg",
+        "survivor-group.jpg"
+      ],
+      "runtimeRoutes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "renderer": "prototype/franchise-art.mjs: drawFranchiseEnemy -> drawIndividualSprite; prototype/individual-sprites-v145.mjs: orientation-aware selection and tactical fallback",
+      "visualGap": "Current V145 non-armed brown-jacket civilian cannot be certified from the blue-shirt rear capture; front, side and accessory references remain missing.",
+      "tentativeViewsNotCreated": [
+        "fr_sevastopol_survivor__three_quarter",
+        "fr_sevastopol_survivor__three_quarter_west",
+        "fr_sevastopol_survivor__topdown_revised"
+      ],
+      "projectionContractIfLaterApproved": {
+        "east": {
+          "projection": "three-quarter",
+          "facing": "east",
+          "projectionDefault": true,
+          "mirrorSafe": false,
+          "runtimeUse": "original_character_view"
+        },
+        "west": {
+          "projection": "three-quarter",
+          "facing": "west",
+          "projectionDefault": false,
+          "mirrorSafe": false,
+          "runtimeUse": "authored_character_direction"
+        },
+        "topdownRevision": "Additive only if a sourced correction is approved; no such entry was created."
+      }
+    }
+  ],
+  "equipmentRefusalReview": {
+    "path": "docs/art/v166/equipment-refusal-review.json",
+    "sha256": "d62e2cb34f14d77536ee6b9b800072866f6f21136dec33e795f1ff835509631a",
+    "decision": "BOTH_CHARACTER_CANDIDATES_DEFERRED_BEFORE_ANY_CALL",
+    "cases": [
+      {
+        "candidate": "fr_seegson_security",
+        "equipment": "weapon_sevastopol_shotgun",
+        "equipmentIdentity": "Model 37-12 Sevastopol shotgun, Alien: Isolation (G14)",
+        "sourcePath": "data/individual-sprite-coverage-v145.json",
+        "recordedRequestId": "26bf8bb9-2920-4f3b-8d4d-4dca3f0d40db",
+        "moderationStage": "output",
+        "moderationCategory": "illicit",
+        "overlap": "The inspected candidate references use the same named Model 37-12. Proposed whole-character generation therefore includes the refused equipment."
+      },
+      {
+        "candidate": "fr_wy_heavy_pmc",
+        "equipment": "m56-smartgun",
+        "equipmentIdentity": "M56 Smartgun, restored filming prop F86",
+        "sourcePath": "data/research/aliens-survivor/2026-12-05/generation-journal.v10.json",
+        "recordedRequestId": "8bf44b3e-dd6d-424b-928e-4407898ee684",
+        "moderationStage": "output",
+        "moderationCategory": "illicit",
+        "overlap": "The inspected WY Brute concept carries an M56. The final game weapon had not yet been independently confirmed when root chose deferral. No generic equipment or hidden weapon is proposed to bypass the record."
+      }
+    ],
+    "interpretation": "The two human identities were not themselves refused. Their V166 compositions were deferred by the project after equipment overlap/references review. This adds no new human ID to a historical blocked list. No weapon, pose, crop, identity or wording substitution is proposed."
+  },
+  "screening": {
+    "localSourceCount": 27,
+    "localHistoricalBlockedCount": 60,
+    "centralSubjectCount": 15,
+    "subjectReport": {
+      "path": "docs/art/v166/source-screening.json",
+      "sha256": "fe11009eabadad98f9bbf9bd0dd2c805ddd2781062e807366e548196dc75824b"
+    },
+    "centralRefresh": {
+      "path": "docs/art/v166/central-refresh-check.json",
+      "sha256": "06bcefeab9208533c6e2f7fa0b6732bf7d5461d8dcb6f31719ba2f017471785d"
+    },
+    "centralCommit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "scopeLimit": "Default-branch snapshot checked by registry; unmerged branches and unrecorded outcomes are not asserted."
+  },
+  "remainingDefinitions": [
+    {
+      "subjectId": "fr_david",
+      "decision": "NOT_SELECTED",
+      "reason": "Existing Covenant cape costume still lacks sufficient views. No new primary reference resolves that previously documented gap.",
+      "sourceDefinition": {
+        "id": "fr_david",
+        "name": "David",
+        "family": "synthetic",
+        "source": "C17",
+        "canon": "canon_film",
+        "sourceStatus": "film_seen",
+        "archetype": "spawner",
+        "hp": 80,
+        "r": 10,
+        "speed": 60,
+        "damage": 8,
+        "xp": 8,
+        "minion": "bloodburster",
+        "look": {
+          "shape": "humanoid",
+          "body": "#5c4636",
+          "accent": "#efe7da",
+          "synth": true
+        },
+        "prototype_status": "prototype_tested",
+        "visual": "procedural_canvas_prototype",
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_rook",
+      "decision": "NOT_SELECTED",
+      "reason": "Film references show the damaged partial body; the current mobile ranged role is not a verified standing-film silhouette. Do not invent a complete standing costume for this pass.",
+      "sourceDefinition": {
+        "id": "fr_rook",
+        "name": "Rook",
+        "family": "synthetic",
+        "source": "F24",
+        "canon": "canon_film",
+        "sourceStatus": "film_seen",
+        "archetype": "ranged",
+        "shot": "kinetic",
+        "shotDamage": 8,
+        "hp": 60,
+        "r": 10,
+        "speed": 40,
+        "damage": 6,
+        "xp": 6,
+        "look": {
+          "shape": "humanoid",
+          "body": "#cfd3d6",
+          "accent": "#f2f4f5",
+          "synth": true,
+          "half": true
+        },
+        "prototype_status": "prototype_tested",
+        "visual": "procedural_canvas_prototype",
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_upp_soldier",
+      "decision": "NOT_SELECTED",
+      "reason": "Extended-universe role remains to_verify; no precise edition, final costume and equipment set has been established in this bounded pass.",
+      "sourceDefinition": {
+        "id": "fr_upp_soldier",
+        "name": "Soldat de l'UPP",
+        "family": "human",
+        "source": "EXT",
+        "canon": "extended",
+        "sourceStatus": "to_verify",
+        "archetype": "ranged",
+        "shot": "kinetic",
+        "shotDamage": 7,
+        "hp": 42,
+        "r": 10,
+        "speed": 64,
+        "damage": 6,
+        "xp": 4,
+        "look": {
+          "shape": "humanoid",
+          "body": "#4a4f2c",
+          "accent": "#b5353a"
+        },
+        "prototype_status": "prototype_tested",
+        "visual": "procedural_canvas_prototype",
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_sevastopol_survivor",
+      "decision": "NOT_SELECTED",
+      "reason": "Best unarmed alternative: existing chaser and weapon-free dorsal. One final rear capture confirms contact behavior, but the inspected references do not establish a complete front/back costume. Deferred for reference sufficiency only.",
+      "sourceDefinition": {
+        "id": "fr_sevastopol_survivor",
+        "name": "Survivant hostile de Sévastopol",
+        "family": "human",
+        "source": "G14",
+        "canon": "licensed_game",
+        "sourceStatus": "game_seen",
+        "archetype": "chaser",
+        "hp": 28,
+        "r": 9,
+        "speed": 70,
+        "damage": 6,
+        "xp": 2,
+        "look": {
+          "shape": "humanoid",
+          "body": "#5b4c3e",
+          "accent": "#a89580"
+        },
+        "prototype_status": "prototype_tested",
+        "visual": "procedural_canvas_prototype",
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_failed_clone",
+      "decision": "NOT_SELECTED",
+      "reason": "Catalogue label combines series 1 through 7; distinct film subjects must not be collapsed into a newly invented mobile anatomy. Current hostility is explicitly a simulation adaptation.",
+      "sourceDefinition": {
+        "id": "fr_failed_clone",
+        "name": "Clone raté (série 1 à 7)",
+        "family": "clone",
+        "source": "F97",
+        "work": "Alien Resurrection",
+        "era": "2381",
+        "edition": "sortie cinéma",
+        "canon": "canon_film",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "chaser",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Hostilité inventée pour la simulation : de mémoire, ces sujets ne sont pas des adversaires dans le film."
+        },
+        "stats": {
+          "hp": 30,
+          "r": 9,
+          "speed": 52,
+          "damage": 5,
+          "xp": 2
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_square",
+          "body": "#7d6a70",
+          "accent": "#d8bcc4",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_dd_cultist",
+      "decision": "NOT_SELECTED",
+      "reason": "Ranged Darwin Era role remains separate from the recently delivered pickaxe cultist. No verified ranged costume/equipment view was identified; do not share the melee pose.",
+      "sourceDefinition": {
+        "id": "fr_dd_cultist",
+        "name": "Adepte de Darwin Era",
+        "family": "human",
+        "source": "G23",
+        "work": "Aliens: Dark Descent",
+        "era": "2198",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "ranged",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise le tir d'escouade humaine existant.",
+          "shot": "kinetic",
+          "shotDamage": 6
+        },
+        "stats": {
+          "hp": 34,
+          "r": 9,
+          "speed": 62,
+          "damage": 5,
+          "xp": 3
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_square",
+          "body": "#5a3a2c",
+          "accent": "#e0a070",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_upp_officer",
+      "decision": "NOT_SELECTED",
+      "reason": "Generic extended-universe squad-leader role; precise final visual identity and equipment remain unverified.",
+      "sourceDefinition": {
+        "id": "fr_upp_officer",
+        "name": "Officier de l'UPP",
+        "faction": "upp",
+        "source": "EXT",
+        "classification": "étendu",
+        "canon": "extended",
+        "sourceStatus": "to_verify",
+        "era": 2179,
+        "role": "chef d'escouade",
+        "stance": "hostile_simulation",
+        "behaviour": "escouade humaine (human-squad.mjs)",
+        "stats": {
+          "archetype": "ranged",
+          "hp": 52,
+          "r": 10,
+          "speed": 62,
+          "damage": 6,
+          "xp": 6,
+          "shot": "kinetic",
+          "shotDamage": 8
+        },
+        "look": {
+          "shape": "humanoid",
+          "body": "#3f4426",
+          "accent": "#d9463f"
+        },
+        "rulesStatus": "tested",
+        "visualStatus": "BLOCKOUT",
+        "visual": "forme « humanoid » originale de franchise-art.mjs",
+        "verification": "à vérifier sur l'œuvre"
+      }
+    },
+    {
+      "subjectId": "fr_upp_gunner",
+      "decision": "NOT_SELECTED",
+      "reason": "Generic extended-universe suppression role; precise final visual identity and equipment remain unverified.",
+      "sourceDefinition": {
+        "id": "fr_upp_gunner",
+        "name": "Mitrailleur de l'UPP",
+        "faction": "upp",
+        "source": "EXT",
+        "classification": "étendu",
+        "canon": "extended",
+        "sourceStatus": "to_verify",
+        "era": 2179,
+        "role": "tir de suppression",
+        "stance": "hostile_simulation",
+        "behaviour": "escouade humaine (human-squad.mjs)",
+        "stats": {
+          "archetype": "ranged",
+          "hp": 60,
+          "r": 11,
+          "speed": 54,
+          "damage": 6,
+          "xp": 5,
+          "shot": "kinetic",
+          "shotDamage": 5,
+          "burst": 3
+        },
+        "look": {
+          "shape": "humanoid",
+          "body": "#555a30",
+          "accent": "#8f2b2f"
+        },
+        "rulesStatus": "tested",
+        "visualStatus": "BLOCKOUT",
+        "visual": "forme « humanoid » originale de franchise-art.mjs",
+        "verification": "à vérifier sur l'œuvre"
+      }
+    },
+    {
+      "subjectId": "fr_wy_pmc_officer",
+      "decision": "NOT_SELECTED",
+      "reason": "Squad-leader role remains to_verify; no final role-specific outfit was established independently of the already delivered light PMC.",
+      "sourceDefinition": {
+        "id": "fr_wy_pmc_officer",
+        "name": "Officier de la force privée Weyland-Yutani",
+        "faction": "wy_pmc",
+        "source": "G13",
+        "classification": "jeu sous licence",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "era": 2179,
+        "role": "chef d'escouade",
+        "stance": "hostile_simulation",
+        "behaviour": "escouade humaine (human-squad.mjs)",
+        "stats": {
+          "archetype": "ranged",
+          "hp": 56,
+          "r": 10,
+          "speed": 64,
+          "damage": 6,
+          "xp": 6,
+          "shot": "kinetic",
+          "shotDamage": 8
+        },
+        "look": {
+          "shape": "humanoid",
+          "body": "#1c1c1c",
+          "accent": "#f0c04a"
+        },
+        "rulesStatus": "tested",
+        "visualStatus": "BLOCKOUT",
+        "visual": "forme « humanoid » originale de franchise-art.mjs",
+        "verification": "à vérifier sur l'œuvre"
+      }
+    },
+    {
+      "subjectId": "fr_merc_gunner",
+      "decision": "NOT_SELECTED",
+      "reason": "Generic Alien Resurrection mercenary shooter role; no single named costume and exact equipment has been selected and screened. Do not silently substitute a film protagonist.",
+      "sourceDefinition": {
+        "id": "fr_merc_gunner",
+        "name": "Mercenaire indépendant (tireur)",
+        "faction": "mercenaires",
+        "source": "F97",
+        "classification": "film",
+        "canon": "canon_film",
+        "sourceStatus": "to_verify",
+        "era": 2381,
+        "role": "tireur",
+        "stance": "hostile_simulation",
+        "behaviour": "escouade humaine (human-squad.mjs)",
+        "stats": {
+          "archetype": "ranged",
+          "hp": 46,
+          "r": 10,
+          "speed": 68,
+          "damage": 6,
+          "xp": 5,
+          "shot": "kinetic",
+          "shotDamage": 6,
+          "burst": 2
+        },
+        "look": {
+          "shape": "humanoid",
+          "body": "#5a4632",
+          "accent": "#b9783a"
+        },
+        "rulesStatus": "tested",
+        "visualStatus": "BLOCKOUT",
+        "visual": "forme « humanoid » originale de franchise-art.mjs",
+        "verification": "à vérifier sur l'œuvre"
+      }
+    },
+    {
+      "subjectId": "fr_merc_smuggler",
+      "decision": "NOT_SELECTED",
+      "reason": "Generic Alien Resurrection scout/smuggler role; no single named costume and exact equipment has been selected and screened. Do not silently substitute a film protagonist.",
+      "sourceDefinition": {
+        "id": "fr_merc_smuggler",
+        "name": "Mercenaire indépendant (contrebandier)",
+        "faction": "mercenaires",
+        "source": "F97",
+        "classification": "film",
+        "canon": "canon_film",
+        "sourceStatus": "to_verify",
+        "era": 2381,
+        "role": "éclaireur",
+        "stance": "hostile_simulation",
+        "behaviour": "escouade humaine (human-squad.mjs)",
+        "stats": {
+          "archetype": "ranged",
+          "hp": 36,
+          "r": 9,
+          "speed": 76,
+          "damage": 5,
+          "xp": 4,
+          "shot": "kinetic",
+          "shotDamage": 8
+        },
+        "look": {
+          "shape": "humanoid",
+          "body": "#4a3b46",
+          "accent": "#d6b48a"
+        },
+        "rulesStatus": "tested",
+        "visualStatus": "BLOCKOUT",
+        "visual": "forme « humanoid » originale de franchise-art.mjs",
+        "verification": "à vérifier sur l'œuvre"
+      }
+    },
+    {
+      "subjectId": "fr_lethe_cult_gunner",
+      "decision": "NOT_SELECTED",
+      "reason": "Ranged cultist role must be verified separately from the V165 melee pickaxe costume; that model is not a valid automatic replacement.",
+      "sourceDefinition": {
+        "id": "fr_lethe_cult_gunner",
+        "name": "Adepte armé de la secte de Lethe",
+        "faction": "secte_lethe",
+        "source": "G23",
+        "classification": "jeu sous licence",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "era": 2198,
+        "role": "tireur",
+        "stance": "hostile_simulation",
+        "behaviour": "escouade humaine (human-squad.mjs)",
+        "stats": {
+          "archetype": "ranged",
+          "hp": 38,
+          "r": 10,
+          "speed": 62,
+          "damage": 6,
+          "xp": 4,
+          "shot": "kinetic",
+          "shotDamage": 6
+        },
+        "look": {
+          "shape": "humanoid",
+          "body": "#3a2f3f",
+          "accent": "#9fb86a"
+        },
+        "rulesStatus": "tested",
+        "visualStatus": "BLOCKOUT",
+        "visual": "forme « humanoid » originale de franchise-art.mjs",
+        "verification": "à vérifier sur l'œuvre"
+      }
+    },
+    {
+      "subjectId": "fr_wy_pmc_shotgunner",
+      "decision": "NOT_SELECTED",
+      "reason": "Final role name and role-specific model are explicitly to_verify. Exact weapon screening and sufficient final references were not resolved in this bounded pass.",
+      "sourceDefinition": {
+        "id": "fr_wy_pmc_shotgunner",
+        "name": "Mercenaire Weyland-Yutani au fusil à pompe",
+        "family": "human",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines",
+        "era": "2179",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "ranged",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise le tir d'escouade humaine existant (une balle par tir). Nom de rôle exact à relever dans le jeu.",
+          "shot": "kinetic",
+          "shotDamage": 8
+        },
+        "stats": {
+          "hp": 50,
+          "r": 10,
+          "speed": 70,
+          "damage": 7,
+          "xp": 5
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_square",
+          "body": "#2c2c30",
+          "accent": "#c79a36",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_sevastopol_looter",
+      "decision": "NOT_SELECTED",
+      "reason": "Ranged looter is distinct from the existing unarmed survivor. No exact costume/weapon pair was established; it is not an unarmed alternative.",
+      "sourceDefinition": {
+        "id": "fr_sevastopol_looter",
+        "name": "Pillard armé de Sévastopol",
+        "family": "human",
+        "source": "G14",
+        "work": "Alien: Isolation",
+        "era": "2137",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "ranged",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise le tir d'escouade humaine existant. Complète le survivant hostile au contact du registre v1.25.",
+          "shot": "kinetic",
+          "shotDamage": 7
+        },
+        "stats": {
+          "hp": 32,
+          "r": 9,
+          "speed": 62,
+          "damage": 5,
+          "xp": 3
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_square",
+          "body": "#5a5046",
+          "accent": "#c8b69a",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_fte_synth_sniper",
+      "decision": "NOT_SELECTED",
+      "reason": "Final sniper-specific model and weapon remain unresolved in the existing research. Do not borrow the Warden/Heavy body or reclassify another synthetic.",
+      "sourceDefinition": {
+        "id": "fr_fte_synth_sniper",
+        "name": "Synthétique de combat tireur d'élite",
+        "family": "synthetic",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "ranged",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise le tir à distance existant ; la portée longue du jeu n'est PAS codée.",
+          "shot": "kinetic",
+          "shotDamage": 12
+        },
+        "stats": {
+          "hp": 36,
+          "r": 9,
+          "speed": 52,
+          "damage": 5,
+          "xp": 5
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_diamond",
+          "body": "#46505a",
+          "accent": "#f2d06a",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_iso_facehugger",
+      "decision": "NOT_SELECTED",
+      "reason": "Outside the exact local ID list, but broad historical Facehugger aliases require separate semantic review. Not selected or attempted in this pass.",
+      "sourceDefinition": {
+        "id": "fr_iso_facehugger",
+        "name": "Facehugger de Sévastopol",
+        "family": "xeno",
+        "source": "G14",
+        "work": "Alien: Isolation",
+        "era": "2137",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "swarm",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Nuée au contact (archétype existant) ; la prise au visage du jeu n'est PAS codée pour cette entrée."
+        },
+        "stats": {
+          "hp": 8,
+          "r": 6,
+          "speed": 110,
+          "damage": 4,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_cluster",
+          "body": "#c9b99a",
+          "accent": "#6a5a44",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_fte_crusher",
+      "decision": "NOT_SELECTED",
+      "reason": "Game-specific identity remains to_verify and was not established from final references; must not inherit another Crusher design or refusal status merely by name.",
+      "sourceDefinition": {
+        "id": "fr_fte_crusher",
+        "name": "Crusher (Fireteam Elite)",
+        "family": "xeno",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "charger",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise la charge et la garde frontale existantes.",
+          "guard": true
+        },
+        "stats": {
+          "hp": 135,
+          "r": 15,
+          "speed": 54,
+          "damage": 16,
+          "xp": 9
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_hex",
+          "body": "#262a34",
+          "accent": "#c4cce0",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    },
+    {
+      "subjectId": "fr_fte_synth_incinerator",
+      "decision": "NOT_SELECTED",
+      "reason": "Final Incinerator-specific model/equipment not established. Existing role is contact brute; the flamethrower jet is explicitly not implemented. Not a ready unarmed substitute.",
+      "sourceDefinition": {
+        "id": "fr_fte_synth_incinerator",
+        "name": "Synthétique de combat Incinerator",
+        "family": "synthetic",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "brute",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise la masse au contact existante ; le jet de flammes du jeu n'est PAS codé."
+        },
+        "stats": {
+          "hp": 96,
+          "r": 13,
+          "speed": 50,
+          "damage": 13,
+          "xp": 7
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_hex",
+          "body": "#5a4a3c",
+          "accent": "#f0a040",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/Security_Guard_1.png",
+      "url": "https://static.wikia.nocookie.net/avp/images/f/fd/Security_Guard_1.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Seegson_Security",
+      "sha256": "57efea09d5eec9903893e7ed06943a7fc689087d45d3567a410e712b6949d958",
+      "bytes": 22806,
+      "role": "game_capture_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        261,
+        594
+      ],
+      "selection": "retained_reference_only",
+      "observations": "Full-body frontal capture: blue clothing, pale torso armor, SECURITY helmet, dark vertical face shield and Model 37-12 held across the body.",
+      "angles": "front, full body",
+      "limitations": [
+        "Low resolution; no independent back or sole view."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/MattFiler-SeegsonSecurity.jpg",
+      "url": "https://static.wikia.nocookie.net/avp/images/1/1b/MattFiler-SeegsonSecurity.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Seegson_Security",
+      "sha256": "a1e57b8aa47eb0245b5ee4bd0fd6824ea5aef651b1dd8078947c51931984b906",
+      "bytes": 45650,
+      "role": "game_capture_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        1300,
+        1300
+      ],
+      "selection": "retained_reference_only",
+      "observations": "Front torso close-up: helmet lettering, face shield, shoulder straps, circular chest/upper-arm emblems and the same Model 37-12.",
+      "angles": "front, torso",
+      "limitations": [
+        "Secondary-hosted screenshot; filename is not independent proof of authorship or an unmodified capture."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/Huddled_guard.png",
+      "url": "https://static.wikia.nocookie.net/avp/images/b/ba/Huddled_guard.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Seegson_Security",
+      "sha256": "c2d27910d33c29c362a747f7d79465fd2f9aca64463659ed16ccdb0f5d98c486",
+      "bytes": 88128,
+      "role": "game_capture_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        1280,
+        1024
+      ],
+      "selection": "retained_reference_only",
+      "observations": "Seated upper three-quarter guard, blue shirt, armor, helmet crown, black trousers and boots; useful for clothing and helmet volume.",
+      "angles": "upper three-quarter, seated",
+      "limitations": [
+        "Seated pose does not establish a standing ground anchor."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/Dead_Security.png",
+      "url": "https://static.wikia.nocookie.net/avp/images/7/76/Dead_Security.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Seegson_Security",
+      "sha256": "062f6438f501074e11c61d93c37903ccd9246edd509fb7242b6396bb37a86375",
+      "bytes": 108468,
+      "role": "game_capture_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        1250,
+        955
+      ],
+      "selection": "retained_reference_only",
+      "observations": "Back/side view of guard armor and helmet; Model 37-12 lies nearby. No new equipment interpretation is needed to identify the held weapon.",
+      "angles": "upper back/side, prone",
+      "limitations": [
+        "No standing silhouette; scene lighting limits exact material colors."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/01chara05.jpg",
+      "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara05.jpg",
+      "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+      "sha256": "1e905613d62b7e1daacc84a41a6e9341bd5a99768526fc77b038079b84ace82c",
+      "bytes": 56462,
+      "role": "publisher_primary_concept",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        600,
+        242
+      ],
+      "selection": "excluded_wrong_reference",
+      "observations": "Official SEGA early civilian costume lineup. It is not the final riot-armored Seegson guard.",
+      "angles": "front costume linework",
+      "limitations": [
+        "Primary publisher source, but unsuitable for validating the selected guard or a final generic survivor model."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/Ai_character_concept_05.jpg",
+      "url": "https://static.wikia.nocookie.net/avp/images/3/36/Ai_character_concept_05.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Seegson_Security",
+      "sha256": "1b727630f0a223f3031a8d808626b74461f9d897d2a92bb59af1625d43f55013",
+      "bytes": 174380,
+      "role": "production_concept_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "selection": "excluded_cut_design",
+      "observations": "Four early Seegson Private Guard designs with respirators and heavier armor. These differ from the final-game guard captures.",
+      "angles": "front concepts",
+      "limitations": [
+        "Cut/pre-production design; must not be mixed into final-game security clothing."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/ACMPMC.jpg",
+      "url": "https://static.wikia.nocookie.net/avp/images/1/19/ACMPMC.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "d9a8cabd850f2e82759e582f0b88d0328340f527d3f4bcbaac1a8e5e71a0677a",
+      "bytes": 153622,
+      "role": "production_concept_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        1600,
+        1035
+      ],
+      "selection": "retained_reference_only",
+      "observations": "Production sheet explicitly labeled WY BRUTE: pale segmented armor, enclosed helmet, black mask, Smartgun and a rectangular rear unit.",
+      "angles": "front three-quarter, helmet front/side/back, rear torso",
+      "limitations": [
+        "Xenopedia attributes the concept to Manuel Gomez. A production concept does not establish the final game model."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/CON_WYPMC.jpg",
+      "url": "https://static.wikia.nocookie.net/avp/images/1/1c/CON_WYPMC.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "0a8edd44f6ebf18027202d6e7cdccd7dbe265f15868942b1b4ff484f3d399321",
+      "bytes": 132278,
+      "role": "production_concept_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        1600,
+        915
+      ],
+      "selection": "retained_reference_only",
+      "observations": "PMC lineup includes the same Brute design at the right alongside other roles.",
+      "angles": "front three-quarter lineup",
+      "limitations": [
+        "Corroborates the concept role but repeats the same design; not an independent final-model view."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/survivor-contact.jpg",
+      "url": "https://www.gamepressure.com/alien/gfx/word/376685255.jpg",
+      "sourcePage": "https://www.gamepressure.com/alien/find-a-way-to-distract-the-looters/zf6a17",
+      "sha256": "132921e9bd543280887a7a3b1a5a2fd9446ebd6d718eaf2d8dfad8c6d79e6304",
+      "bytes": 49077,
+      "role": "game_capture_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        640,
+        360
+      ],
+      "selection": "insufficient_final_reference",
+      "observations": "Final-game encounter shows an unarmed human grappling Axel, viewed from the back in a light-blue shirt and dark trousers.",
+      "angles": "rear full body, contact action",
+      "limitations": [
+        "640x360 scene; no clean front or side view. Does not support the current brown jacket/satchel costume."
+      ]
+    },
+    {
+      "path": "/workspace/scratch/2169bfb9f440/v166/references/survivor-group.jpg",
+      "url": "https://www.gamepressure.com/alien/gfx/word/376685193.jpg",
+      "sourcePage": "https://www.gamepressure.com/alien/find-a-way-to-distract-the-looters/zf6a17",
+      "sha256": "2b7e469e3b9cbd0b5e34642464c0593375e88f070b8be5c736e2f56735c1201d",
+      "bytes": 53374,
+      "role": "game_capture_secondary_host",
+      "inspected": true,
+      "inspectionMethod": "Direct inspection of the unchanged local image",
+      "dimensions": [
+        640,
+        360
+      ],
+      "selection": "insufficient_final_reference",
+      "observations": "Distant, very dark view of the survivor group; costume details cannot be established reliably.",
+      "angles": "distant scene",
+      "limitations": [
+        "Not usable for identity, anatomy, accessories or measured clothing reconstruction."
+      ]
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "docs/art/v165/runtime-audit-current.json",
+      "sha256": "8693d3a6e656650b82ecc391b7bf570128390a4dc43c1d42c19bae91bd5b09b3"
+    },
+    {
+      "path": "docs/art/v165/source-screening.json",
+      "sha256": "e533eb3f51fc219830a5ba805b22edf11f72e064b889625642aab20da470ed7f"
+    },
+    {
+      "path": "data/individual-sprite-coverage-v145.json",
+      "sha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c"
+    },
+    {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a"
+    },
+    {
+      "path": "data/generation-individual-sprites-v165.json",
+      "sha256": "b468f72c717bb190cc1751d0c73d0418991eef89d1f0cbdb5b0638558e0e9cab"
+    },
+    {
+      "path": "data/content-castes.v142.json",
+      "sha256": "73372b132ca37c66da2cba72f33a1f085e006147b9acec5b5f60aa87ea1df346"
+    },
+    {
+      "path": "data/content-lot2.v142.json",
+      "sha256": "bbe3af92f8a85e86b7e7087bce62fd78cf6c17207efdc6e2bf142ffa696d790d"
+    },
+    {
+      "path": "data/content-lot3.v142.json",
+      "sha256": "10e361e60cbfafaf79b1003d3b53804ac6e4617d4d598fa0c515fd39ba8e4871"
+    },
+    {
+      "path": "data/content-lot4.v143.json",
+      "sha256": "c32be0f8b1d153b5d4f94acf2332d0d88e4ad5ac97c9d6f982e1ffa050b5762f"
+    },
+    {
+      "path": "data/content-archetypes.v142.json",
+      "sha256": "8edc98bf362cc18ef93f32dc4c940f67cfa9e2adcca26a4a538a1a3500cb71e2"
+    },
+    {
+      "path": "data/franchise-roster.v125.json",
+      "sha256": "42b2533af1e7bc7fea6e457b8f2f6b667b11980022f95326ad33bbec7a42cb9e"
+    },
+    {
+      "path": "prototype/franchise-roster.mjs",
+      "sha256": "5b1c464051c91b1b3574d821cbb30d8d80a1dc797a8e484afbc4493cb7f6fe41"
+    },
+    {
+      "path": "prototype/franchise-art.mjs",
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1"
+    },
+    {
+      "path": "prototype/individual-sprite-missions-v151.mjs",
+      "sha256": "68fc1a77cc994f54c82ca54cd467017837843095a65988a902f2718ff6c06c70"
+    }
+  ],
+  "runtimeEvidence": {
+    "path": "/workspace/scratch/2169bfb9f440/v166/references/runtime-routes.json",
+    "sha256": "29c138c51e5e58e286b392fd3c5233571b8424b6fe9fb5056b863401c5cceba2",
+    "method": "Direct module import and evaluation of existing spriteMissionPresence, individualSpriteForView and ROSTER_BY_ID for the three studied identities; no gameplay mutation."
+  },
+  "limitations": [
+    "Research was deliberately bounded after root authorized a three-prop V166. No claim is made that every remaining identity lacks usable references anywhere.",
+    "No model, texture, animation, gameplay or save was modified in this work.",
+    "No native rendering or human gameplay was performed for an enemy asset because no enemy generation was selected.",
+    "Image and downloaded-page files remain in explicitly requested scratch research storage. Source URLs and SHA256 hashes are preserved here.",
+    "Reference observations are not an artistic approval, verified 1:1 certification or permission to reproduce protected reference images."
+  ]
+}

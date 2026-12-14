@@ -1,0 +1,140 @@
+{
+  "version": 166,
+  "passed": true,
+  "actualToolReceipts": 6,
+  "outputsChecked": 6,
+  "selectedOutputsChecked": 3,
+  "unselectedOutputsChecked": 3,
+  "orderedReferenceChecks": 9,
+  "manifestSha256": "2e00ced1b15b19eaebae9c9051970f278e69f466ac6cf1e206ec70aa855df36c",
+  "generationJournalSha256": "948ccf664082b817cfd13ff561d390b293a6438d4725264873a3957f2cd0637a",
+  "receiptHashes": {
+    "generation-receipts-initial.json": "0a24ec8ec12769a0ca157fb3b18feb1373f984dcf639ac6ee8c6b12988d86d4b",
+    "generation-receipts-batch2.json": "fde34dbf12d1405b1fdc3ed877aff1fbb842993c7018ce30235a8557414ef275",
+    "generation-receipts-batch3.json": "48da0586253e61f7d5cb61b3aabbfce3b057e6cefacc75a09367fd423b100e04",
+    "generation-receipts-batch4.json": "9345fc47ed8a3a57084379f7845248c72ee19a3a0ce9c7bd1c2adab8f1a1a596"
+  },
+  "outputs": [
+    {
+      "attemptId": "v166-prop_containment_vent__three_quarter_closed",
+      "originalFile": "exec-a049cfd2-b76d-4b2d-b765-077732a2b45a.png",
+      "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south",
+      "originalFile": "exec-1a1bd0de-be6b-447c-aa76-87a703b3b290.png",
+      "sha256": "cdf9cc57802aeeda6b5e66f532277125962f705267780bf126cd3d16e31047b3",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": null,
+      "disposition": "not_selected_after_qa"
+    },
+    {
+      "attemptId": "v166-prop_containment_vent__three_quarter_open",
+      "originalFile": "exec-29181360-0a32-4f79-8afb-93608e86d822.png",
+      "sha256": "778ee1e14164b5485cfbdc28d9e4ddb70f238ea3ac269a0ac18a2681dc704f9c",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_correction",
+      "originalFile": "exec-d7c65498-9aff-4477-9adb-9a987784b61b.png",
+      "sha256": "206be71dce437a1507d11c8df32005bc26bb33d1487b912f23d4287666fe570c",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": null,
+      "disposition": "not_selected_after_qa"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_refinement",
+      "originalFile": "exec-d9e3ac1f-3eee-45aa-afda-b272f093ef1d.png",
+      "sha256": "4c515212c5deb61ffc6c5545ca9d9cd86545a756a594e3a5bcfa23dbcf5c9471",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": null,
+      "disposition": "not_selected_after_qa"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__guided_projection",
+      "originalFile": "exec-0241fd37-d22b-4853-b20a-2120a8bd6971.png",
+      "sha256": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+      "disposition": "selected_review_pending"
+    }
+  ],
+  "references": [
+    {
+      "attemptId": "v166-prop_containment_vent__three_quarter_closed",
+      "referenceKind": "historical_original_game_master",
+      "sourceName": "outpost_containment_vent_closed.png",
+      "sha256": "3a2e70735e3c79cdd1fc9c14df78878d0f4c9308f396231b927605193eb85987"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south",
+      "referenceKind": "historical_original_game_master",
+      "sourceName": "freight_stack.png",
+      "sha256": "73e9bf57bae808e3a0005ab0e658cb339e90374f2cedc23310eb4855966a4722"
+    },
+    {
+      "attemptId": "v166-prop_containment_vent__three_quarter_open",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-a049cfd2-b76d-4b2d-b765-077732a2b45a.png",
+      "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2"
+    },
+    {
+      "attemptId": "v166-prop_containment_vent__three_quarter_open",
+      "referenceKind": "historical_original_game_master",
+      "sourceName": "outpost_containment_vent_open.png",
+      "sha256": "ddbbdad43265f0523b3ecd2c4d14d58b96b7c35dc085d97f78d4a284220b7fb9"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_correction",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-1a1bd0de-be6b-447c-aa76-87a703b3b290.png",
+      "sha256": "cdf9cc57802aeeda6b5e66f532277125962f705267780bf126cd3d16e31047b3"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_refinement",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-d7c65498-9aff-4477-9adb-9a987784b61b.png",
+      "sha256": "206be71dce437a1507d11c8df32005bc26bb33d1487b912f23d4287666fe570c"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_refinement",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-1a1bd0de-be6b-447c-aa76-87a703b3b290.png",
+      "sha256": "cdf9cc57802aeeda6b5e66f532277125962f705267780bf126cd3d16e31047b3"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__guided_projection",
+      "referenceKind": "constructed_projection_guide",
+      "sourceName": "freight-projection-guide.png",
+      "sha256": "8103413bda23cbe5e8dcd9a8a650c871e30e5d894075141b36d1ef6caf2242c3"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__guided_projection",
+      "referenceKind": "historical_original_game_master",
+      "sourceName": "freight_stack.png",
+      "sha256": "73e9bf57bae808e3a0005ab0e658cb339e90374f2cedc23310eb4855966a4722"
+    }
+  ],
+  "limits": [
+    "Verifies exact tool requests, ordered references and received PNG bytes; not an artistic1:1 certification.",
+    "The numerical guide is an original constructed camera reference, not a received game sprite or a source image edit.",
+    "Deferred character research generated no image and no new service refusal; no character attempt is added to this journal."
+  ]
+}

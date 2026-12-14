@@ -1,0 +1,38 @@
+{
+  "version": "1.66",
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "scope": "Three authored south-facing views for the existing ORI floor containment shutter and static freight pile; explicit states and unchanged gameplay footprints. No character export.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v165.json",
+    "sha256": "ab2808793a061af2e59e5ce3345b48924148312ab90c35504a7b2e1bbff0f390",
+    "totalPngCount": 809
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v166.json",
+    "sha256": "2e00ced1b15b19eaebae9c9051970f278e69f466ac6cf1e206ec70aa855df36c",
+    "entryCount": 3,
+    "uniquePathCount": 3
+  },
+  "newPngCount": 3,
+  "newRuntimePngCount": 3,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 812,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 3,
+  "aliasReuseCount": 0,
+  "floorPropStateCount": 2,
+  "staticObstacleViewCount": 1,
+  "characterViewCount": 0,
+  "newCatalogueSubjects": [
+    "prop_containment_vent",
+    "prop_freight_stack"
+  ],
+  "newGameplayIdentities": 0,
+  "subjectsInBatch": [
+    "prop_containment_vent",
+    "prop_freight_stack"
+  ],
+  "supersededDefaultViews": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

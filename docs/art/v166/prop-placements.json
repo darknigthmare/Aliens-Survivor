@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "version": 166,
+  "scope": "Three received ORI props: two flush shutter states and one static freight pallet. Final measured placements approved by root.",
+  "approvedByRoot": true,
+  "entries": [
+    {
+      "id": "prop_containment_vent__three_quarter_closed",
+      "subjectId": "prop_containment_vent",
+      "propState": "closed",
+      "inputPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-a049cfd2-b76d-4b2d-b765-077732a2b45a.png",
+      "exportPath": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png",
+      "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2",
+      "dimensions": [
+        1647,
+        955
+      ],
+      "alphaBounds32": [
+        112,
+        114,
+        1548,
+        862
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "anchorPx": [
+        830,
+        488
+      ],
+      "anchor": [
+        0.50394656952034,
+        0.5109947643979058
+      ],
+      "drawWidth": 53.58789334522981,
+      "usefulWidthPx": 46.72265625,
+      "usefulHeightPx": 24.33742818593315,
+      "groundRole": "flush_floor_fixture",
+      "runtimeUse": "authored_floor_prop_state",
+      "frameReferencePointsPx": {
+        "northWestScrew": [
+          250,
+          190
+        ],
+        "northEastScrew": [
+          1391,
+          190
+        ],
+        "southWestScrew": [
+          207,
+          759
+        ],
+        "southEastScrew": [
+          1456,
+          759
+        ],
+        "amberLamp": [
+          369,
+          156
+        ]
+      },
+      "referenceUncertaintySourcePx": 8,
+      "anchorMethod": "Shared centre of the retained fixed frame alpha32 envelope, estimated in 2D; the same anchor and uniform scale preserve all four screw landmarks and the frame edges.",
+      "cameraLimit": "Slight front widening and about1.68px less opaque projected depth than the zenithal legacy at equal opaque width; no exact orthographic35-degree calibration claimed.",
+      "imageEditingPerformed": false,
+      "placementApprovedByRoot": true
+    },
+    {
+      "id": "prop_containment_vent__three_quarter_open",
+      "subjectId": "prop_containment_vent",
+      "propState": "open",
+      "inputPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-29181360-0a32-4f79-8afb-93608e86d822.png",
+      "exportPath": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png",
+      "sha256": "778ee1e14164b5485cfbdc28d9e4ddb70f238ea3ac269a0ac18a2681dc704f9c",
+      "dimensions": [
+        1647,
+        955
+      ],
+      "alphaBounds32": [
+        111,
+        111,
+        1549,
+        862
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "anchorPx": [
+        830,
+        488
+      ],
+      "anchor": [
+        0.50394656952034,
+        0.5109947643979058
+      ],
+      "drawWidth": 53.58789334522981,
+      "usefulWidthPx": 46.787729587395546,
+      "usefulHeightPx": 24.435038192026465,
+      "groundRole": "flush_floor_fixture",
+      "runtimeUse": "authored_floor_prop_state",
+      "frameReferencePointsPx": {
+        "northWestScrew": [
+          250,
+          190
+        ],
+        "northEastScrew": [
+          1391,
+          190
+        ],
+        "southWestScrew": [
+          207,
+          758
+        ],
+        "southEastScrew": [
+          1456,
+          758
+        ],
+        "amberLamp": [
+          369,
+          155
+        ]
+      },
+      "referenceUncertaintySourcePx": 8,
+      "anchorMethod": "Shared centre of the retained fixed frame alpha32 envelope, estimated in 2D; the same anchor and uniform scale preserve all four screw landmarks and the frame edges.",
+      "cameraLimit": "Slight front widening and about1.68px less opaque projected depth than the zenithal legacy at equal opaque width; no exact orthographic35-degree calibration claimed.",
+      "imageEditingPerformed": false,
+      "placementApprovedByRoot": true
+    },
+    {
+      "id": "prop_freight_stack__three_quarter_south",
+      "subjectId": "prop_freight_stack",
+      "propState": "fixed",
+      "inputPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-0241fd37-d22b-4853-b20a-2120a8bd6971.png",
+      "exportPath": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+      "sha256": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "alphaBounds32": [
+        173,
+        83,
+        1279,
+        1054
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "anchorPx": [
+        726,
+        1052
+      ],
+      "anchor": [
+        0.5013812154696132,
+        0.9686924493554327
+      ],
+      "drawWidth": 125.91304347826087,
+      "usefulWidthPx": 96.17391304347827,
+      "usefulHeightPx": 84.43478260869566,
+      "groundRole": "static_cargo_obstacle",
+      "runtimeUse": "authored_static_obstacle",
+      "palletFootprintSpanPx": [
+        174,
+        1278
+      ],
+      "palletFootprintSpanMeaning": "Outer pallet envelope; not the inset foot-contact extrema. Uniformly mapped to the existing 96-world-unit width.",
+      "frontSupportSegmentsPx": [
+        [
+          [
+            204,
+            1052
+          ],
+          [
+            266,
+            1052
+          ]
+        ],
+        [
+          [
+            691,
+            1052
+          ],
+          [
+            756,
+            1052
+          ]
+        ],
+        [
+          [
+            1182,
+            1052
+          ],
+          [
+            1246,
+            1052
+          ]
+        ]
+      ],
+      "footprintWorld": [
+        96,
+        96
+      ],
+      "frontAnchorsWorld": [
+        [
+          176,
+          576
+        ],
+        [
+          432,
+          544
+        ]
+      ],
+      "anchorMethod": "Estimated midpoint of the south pallet envelope, at the measured lower support baseline. Draw depth uses the existing southern grid edge, not the height of the crate lids.",
+      "referenceUncertaintySourcePx": 8,
+      "topPlaneReferencePx": {
+        "backY": [
+          139,
+          145
+        ],
+        "frontY": [
+          789,
+          800
+        ],
+        "envelopeWidth": 1104,
+        "ratioRange": [
+          0.5833333333333334,
+          0.5987318840579711
+        ],
+        "inferredProjectedDepthGamePx": [
+          56.0,
+          57.47826086956522
+        ],
+        "targetGroundDepthGamePx": 55.06333788970042,
+        "status": "visual 2D estimate; no exact orthographic or 3D calibration"
+      },
+      "cameraLimit": "Approximate top/footprint ratio0.58–0.60 and around1–2gamepx excess inferred ground depth accepted after native composition. Northeast reinforced rim and bright hardware differ slightly from the old ORI master; five distinct case bodies retained.",
+      "imageEditingPerformed": false,
+      "placementApprovedByRoot": true
+    }
+  ],
+  "pairs": [
+    {
+      "subjectId": "prop_containment_vent",
+      "sameAnchor": true,
+      "sameDrawWidth": true,
+      "alpha32SilhouetteIoU": 0.9957388431880426,
+      "frameReferenceDeltasGamePx": {
+        "northWestScrew": [
+          0.0,
+          0.0
+        ],
+        "northEastScrew": [
+          0.0,
+          0.0
+        ],
+        "southWestScrew": [
+          0.0,
+          -0.03253666869777159
+        ],
+        "southEastScrew": [
+          0.0,
+          -0.03253666869777159
+        ],
+        "amberLamp": [
+          0.0,
+          -0.03253666869777159
+        ]
+      },
+      "maximumAllowedReferenceDriftGamePx": 0.3,
+      "pixelIdenticalFramesClaimed": false,
+      "exactCameraCalibrationClaimed": false
+    }
+  ],
+  "pending": [],
+  "rootApproval": "Root inspected shutter-placement-pair.png and approved shared shutter anchor[830,488], width53.58789334522981, and approximately1.68gamepx less opaque projected depth. Root then inspected freight-guided-footprint.png and freight-guided-alpha.png and approved freight anchor[726,1052], width125.91304347826086 and span1104→96, with the documented approximate camera,1–2gamepx inferred ground-depth difference and northeast reinforcement/highlight detail. All three PNG bytes remain untouched."
+}

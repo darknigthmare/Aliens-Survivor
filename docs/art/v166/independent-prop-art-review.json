@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "version": 166,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "status": "technical_review_complete",
+  "reviewer": "review_v160",
+  "scope": "Independent inspection of root-generated ORI prop outputs, historical references, 2D placement measurements and native compositions. The reviewer also implemented the prop runtime; runtime-independent-review.json is the separately assigned code review.",
+  "technicalAcceptance": true,
+  "placementApprovedByRoot": true,
+  "artisticallyApproved": false,
+  "filmPropOneToOneClaimed": false,
+  "exactCameraCalibrationClaimed": false,
+  "completeAnimationCyclesAdded": 0,
+  "sourcePixelsEdited": false,
+  "blockingFindings": [],
+  "generationSummary": {
+    "toolCalls": 6,
+    "generatedOutputs": 6,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 3,
+    "newRuntimePngs": 3,
+    "notSelectedAfterQa": 3,
+    "pendingReviewOutputs": 0
+  },
+  "referencesInspected": [
+    {
+      "path": "assets/props/outpost_containment_vent/closed/fixed_000.png",
+      "sha256": "ba9286b3c78fa9456d950576ec3420a07e5a10418d8d91f7e1268cf64f389c0d",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alphaBounds32": [
+        35,
+        44,
+        478,
+        474
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sourceWork": "ORI",
+      "referenceClass": "existing_original_game_design",
+      "filmPhotograph": false
+    },
+    {
+      "path": "assets/props/outpost_containment_vent/open/fixed_000.png",
+      "sha256": "e34379730d668fc4b0cff29dd51b3c23a0c6a7a18a17d050ffd483daeae37631",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alphaBounds32": [
+        35,
+        44,
+        478,
+        474
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sourceWork": "ORI",
+      "referenceClass": "existing_original_game_design",
+      "filmPhotograph": false
+    },
+    {
+      "path": "masters/outpost_containment_vent_closed.png",
+      "sha256": "3a2e70735e3c79cdd1fc9c14df78878d0f4c9308f396231b927605193eb85987",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        85,
+        107,
+        1169,
+        1160
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sourceWork": "ORI",
+      "referenceClass": "existing_original_game_design",
+      "filmPhotograph": false
+    },
+    {
+      "path": "masters/outpost_containment_vent_open.png",
+      "sha256": "ddbbdad43265f0523b3ecd2c4d14d58b96b7c35dc085d97f78d4a284220b7fb9",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        85,
+        107,
+        1169,
+        1160
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sourceWork": "ORI",
+      "referenceClass": "existing_original_game_design",
+      "filmPhotograph": false
+    },
+    {
+      "path": "assets/environment/colony_hangar/v114/freight_stack.png",
+      "sha256": "eb7f4a1456109276c0bfe73008576f8ee79374dc68a73b1593e4e3aca6618fb9",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alphaBounds32": [
+        1,
+        1,
+        510,
+        512
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sourceWork": "ORI",
+      "referenceClass": "existing_original_game_design",
+      "filmPhotograph": false
+    },
+    {
+      "path": "masters/outpost_fixtures_v114/freight_stack.png",
+      "sha256": "73e9bf57bae808e3a0005ab0e658cb339e90374f2cedc23310eb4855966a4722",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        54,
+        55,
+        1201,
+        1207
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sourceWork": "ORI",
+      "referenceClass": "existing_original_game_design",
+      "filmPhotograph": false
+    }
+  ],
+  "additionalReference": {
+    "path": "docs/art/v166/freight-projection-guide.png",
+    "class": "original_constructed_geometry_guide",
+    "purpose": "Camera guidance for the final freight attempt, not a received sprite or a canonical film reference.",
+    "sourcePixelsEdited": false
+  },
+  "screening": {
+    "localHistoryFilesRead": 27,
+    "subjectIds": [
+      "prop_containment_vent",
+      "prop_freight_stack"
+    ],
+    "matchingRefusals": [],
+    "evidence": [
+      "docs/art/v166/source-screening.json",
+      "docs/art/v166/central-refresh-check.json"
+    ],
+    "scope": "Existing original inanimate props only. No new character generation or resubmission of a blocked subject."
+  },
+  "entries": [
+    {
+      "id": "prop_containment_vent__three_quarter_closed",
+      "subjectId": "prop_containment_vent",
+      "propState": "closed",
+      "exportPath": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png",
+      "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2",
+      "dimensions": [
+        1647,
+        955
+      ],
+      "alphaBounds32": [
+        112,
+        114,
+        1548,
+        862
+      ],
+      "anchorPx": [
+        830,
+        488
+      ],
+      "anchor": [
+        0.50394656952034,
+        0.5109947643979058
+      ],
+      "drawWidth": 53.58789334522981,
+      "usefulWidthPx": 46.72265625,
+      "usefulHeightPx": 24.33742818593315,
+      "runtimeUse": "authored_floor_prop_state",
+      "sourceMatchesExport": true,
+      "placementApprovedByRoot": true,
+      "sourcePixelsEdited": false,
+      "identityPreserved": [
+        "Low grey metal frame and four corner screws",
+        "Amber indicator at the northwest edge",
+        "Same frame, view direction and useful width in both states"
+      ],
+      "stateReading": "Two metal panels meet at the central seam; five ribs per panel."
+    },
+    {
+      "id": "prop_containment_vent__three_quarter_open",
+      "subjectId": "prop_containment_vent",
+      "propState": "open",
+      "exportPath": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png",
+      "sha256": "778ee1e14164b5485cfbdc28d9e4ddb70f238ea3ac269a0ac18a2681dc704f9c",
+      "dimensions": [
+        1647,
+        955
+      ],
+      "alphaBounds32": [
+        111,
+        111,
+        1549,
+        862
+      ],
+      "anchorPx": [
+        830,
+        488
+      ],
+      "anchor": [
+        0.50394656952034,
+        0.5109947643979058
+      ],
+      "drawWidth": 53.58789334522981,
+      "usefulWidthPx": 46.787729587395546,
+      "usefulHeightPx": 24.435038192026465,
+      "runtimeUse": "authored_floor_prop_state",
+      "sourceMatchesExport": true,
+      "placementApprovedByRoot": true,
+      "sourcePixelsEdited": false,
+      "identityPreserved": [
+        "Low grey metal frame and four corner screws",
+        "Amber indicator at the northwest edge",
+        "Same frame, view direction and useful width in both states"
+      ],
+      "stateReading": "Dark recessed opening; panels withdrawn laterally inside the unchanged frame."
+    },
+    {
+      "id": "prop_freight_stack__three_quarter_south",
+      "subjectId": "prop_freight_stack",
+      "propState": "fixed",
+      "exportPath": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+      "sha256": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "alphaBounds32": [
+        173,
+        83,
+        1279,
+        1054
+      ],
+      "anchorPx": [
+        726,
+        1052
+      ],
+      "anchor": [
+        0.5013812154696132,
+        0.9686924493554327
+      ],
+      "drawWidth": 125.91304347826087,
+      "usefulWidthPx": 96.17391304347827,
+      "usefulHeightPx": 84.43478260869566,
+      "runtimeUse": "authored_static_obstacle",
+      "sourceMatchesExport": true,
+      "placementApprovedByRoot": true,
+      "sourcePixelsEdited": false,
+      "identityPreserved": [
+        "Two blue-grey large cases and two olive large cases",
+        "Different rib directions",
+        "Two ochre north-south straps and front buckles",
+        "One small northeast case",
+        "Low pallet and three front support groups"
+      ],
+      "palletFootprintSpanPx": [
+        174,
+        1278
+      ],
+      "frontSupportSegmentsPx": [
+        [
+          [
+            204,
+            1052
+          ],
+          [
+            266,
+            1052
+          ]
+        ],
+        [
+          [
+            691,
+            1052
+          ],
+          [
+            756,
+            1052
+          ]
+        ],
+        [
+          [
+            1182,
+            1052
+          ],
+          [
+            1246,
+            1052
+          ]
+        ]
+      ],
+      "frontAnchorsWorld": [
+        [
+          176,
+          576
+        ],
+        [
+          432,
+          544
+        ]
+      ],
+      "topPlaneReferencePx": {
+        "backY": [
+          139,
+          145
+        ],
+        "frontY": [
+          789,
+          800
+        ],
+        "envelopeWidth": 1104,
+        "ratioRange": [
+          0.5833333333333334,
+          0.5987318840579711
+        ],
+        "inferredProjectedDepthGamePx": [
+          56.0,
+          57.47826086956522
+        ],
+        "targetGroundDepthGamePx": 55.06333788970042,
+        "status": "visual 2D estimate; no exact orthographic or 3D calibration"
+      }
+    }
+  ],
+  "shutterPair": {
+    "subjectId": "prop_containment_vent",
+    "sameAnchor": true,
+    "sameDrawWidth": true,
+    "alpha32SilhouetteIoU": 0.9957388431880426,
+    "frameReferenceDeltasGamePx": {
+      "northWestScrew": [
+        0.0,
+        0.0
+      ],
+      "northEastScrew": [
+        0.0,
+        0.0
+      ],
+      "southWestScrew": [
+        0.0,
+        -0.03253666869777159
+      ],
+      "southEastScrew": [
+        0.0,
+        -0.03253666869777159
+      ],
+      "amberLamp": [
+        0.0,
+        -0.03253666869777159
+      ]
+    },
+    "maximumAllowedReferenceDriftGamePx": 0.3,
+    "pixelIdenticalFramesClaimed": false,
+    "exactCameraCalibrationClaimed": false,
+    "physicalReading": "One flush fixed frame; two closed sliding panels or one dark recess with panels retracted. No standing door, hinge rotation or new reopening mechanic."
+  },
+  "retainedFreight": {
+    "distinctCaseBodies": 5,
+    "arrangement": "Four large cases in a 2 by 2 arrangement, plus one small case on the northeast case, on one low grated pallet.",
+    "preservedMarkers": [
+      "Two blue-grey large cases and two olive large cases",
+      "Different rib directions",
+      "Two ochre north-south straps and front buckles",
+      "One small northeast case",
+      "Low pallet and three front support groups"
+    ],
+    "acceptedDifferences": [
+      "The northeast reinforced rim and bright hardware differ slightly from the old ORI master. They are not a sixth closed case body.",
+      "Top-plane landmarks imply about 56.0 to 57.48 screen pixels of depth for a 55.06-pixel target; these are approximate 2D marks with 8-source-pixel uncertainty."
+    ],
+    "nativeAlphaFinding": "The unchanged RGBA source composes cleanly on checker, light and dark backgrounds at game scale and x3. Exterior residual changes are at most one RGB level after one destination pixel of padding around the alpha>=4 bounds. RGB-only preview haze is not an opaque background.",
+    "nativeEvidence": [
+      "docs/art/v166/freight-placement-review.png",
+      "docs/art/v166/freight-alpha-native-probe.png",
+      "docs/art/v166/freight-alpha-native-probe.json",
+      "docs/art/v166/environment-props-freight.png"
+    ]
+  },
+  "discardedCandidates": [
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "sha256": "cdf9cc57802aeeda6b5e66f532277125962f705267780bf126cd3d16e31047b3",
+      "reason": "Not selected: view too close to top-down; the four main case tops were too deep relative to their width.",
+      "reviewScope": "Independently inspected image; no final placement calibration"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_correction",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "sha256": "206be71dce437a1507d11c8df32005bc26bb33d1487b912f23d4287666fe570c",
+      "reason": "Not selected: the camera correction became too low; native composition confirmed the alpha background itself was not a reason to reject.",
+      "reviewScope": "Independently inspected image and native footprint/alpha composition"
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_refinement",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "sha256": "4c515212c5deb61ffc6c5545ca9d9cd86545a756a594e3a5bcfa23dbcf5c9471",
+      "reason": "Not selected: camera refinement returned to a view too close to top-down; replaced by a separately generated geometry-guided candidate.",
+      "reviewScope": "Root rejection recorded; this reviewer did not independently inspect the intermediate PNG"
+    }
+  ],
+  "measurementsFile": "docs/art/v166/prop-placements.json",
+  "runtimeEvidence": "docs/art/v166/environment-props-runtime-review.json",
+  "finalProofRegeneration": {
+    "status": "completed",
+    "command": "node scripts/render_environment_props_v166.mjs",
+    "exitCode": 0,
+    "script": {
+      "path": "scripts/render_environment_props_v166.mjs",
+      "sha256": "7ea863b1f7893f448563464adbaa3cf850ae356ae9ea277033187961a342254d"
+    },
+    "report": "docs/art/v166/environment-props-runtime-review.json",
+    "reportSha256": "3293a829d1900478e14f241a97ff01e69973e44d735c5bd17bff4afce70365f9",
+    "totals": {
+      "scenes": 8,
+      "interactionCheckpoints": 5,
+      "pixelParityComparisons": 29,
+      "stationaryCacheTransitions": 7
+    },
+    "allSixBoardsVisuallyInspected": true
+  },
+  "limits": [
+    "The exports remain static authored states, not animated panel motion.",
+    "The floor shutter has slight front widening and about 1.68 game pixels less opaque projected depth than the historical floor image at equal useful width; accepted after native inspection.",
+    "Freight camera and support marks are visual 2D estimates; no exact orthographic or 3D calibration is claimed.",
+    "The global project artistic certification remains false even though this measured technical placement is accepted.",
+    "Native staged mission scenes do not replace browser, touch or phone playtesting."
+  ],
+  "nativeProofExecution": {
+    "initialCompletePass": {
+      "exitCode": 0,
+      "scope": "Original complete mission proof, before final proof-board additions and freight detail recrop.",
+      "totals": {
+        "scenes": 8,
+        "interactionCheckpoints": 5,
+        "pixelParityComparisons": 29,
+        "stationaryCacheTransitions": 7
+      }
+    },
+    "intermediateAttempt": {
+      "exitCode": 137,
+      "assertionFailureReported": false,
+      "parallelNodeAndBuildActive": true,
+      "likelyCause": "Concurrent memory pressure; not confirmed by an operating-system OOM diagnostic.",
+      "interpretation": "Technical process termination, not a gameplay assertion or an image-generation refusal."
+    },
+    "finalSequentialPass": {
+      "exitCode": 0,
+      "sourceOrTestChangesSinceFreeze": false,
+      "scriptSha256": "7ea863b1f7893f448563464adbaa3cf850ae356ae9ea277033187961a342254d"
+    }
+  },
+  "proofHashes": {
+    "environment-props-containment.png": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930",
+    "environment-props-freight.png": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b",
+    "environment-props-quartiers.png": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125",
+    "shutter-placement-pair.png": "24b1048e586942dda4c5c8acbc56506414c612155d7396ac86f6cbc01ed5f00d",
+    "freight-alpha-native-probe.png": "4e26d7114f9c8c2717ac867ca80523072fa8b32c4756d14a3fd67a1feb7ded59",
+    "freight-placement-review.png": "ee1e92c29f600695aec1c84d23a7594e4c2248e5dc5381c29ddf987b71fdd109",
+    "environment-props-runtime-review.json": "3293a829d1900478e14f241a97ff01e69973e44d735c5bd17bff4afce70365f9",
+    "freight-alpha-native-probe.json": "2ca13128d42cfaa5fa0d5a5a6f44730d56d31e51368202bec9d2b8d2decaa415",
+    "freight-camera-rejection.json": "c42c833b00edfc215e890431bac6c2d5230c5cb3db7d181aac980ffb36daad59",
+    "freight-camera-rejection.png": "16f1069df093dd6923f51ed274b67c1a793a84a3b5e6282e27d129df11b408f0",
+    "prop-placements.json": "72a1e6a5bdd7f4f6d914c47af7e319d74a964453fb7f252a8b2840f253cd1956",
+    "independent-prop-art-review.md": "efd7d8eb56380197b76707d2c5eb74573f913399cfde2d7181af99a1107dd608",
+    "environment-props-runtime-review.md": "aaba4e1300aa2a20aa9709e26280cc94afce16cd4a4dff02e8528c5b38d8ddb9"
+  }
+}

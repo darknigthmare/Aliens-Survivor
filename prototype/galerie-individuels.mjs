@@ -54,15 +54,23 @@ function paint() {
   const architectureFace=entries.some(([,candidate])=>(candidate.subjectId??candidate.id)===(e.subjectId??id)&&candidate.runtimeUse==="authored_architecture_face");
   if(architectureFace)$("view-coverage").textContent="Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.";
   if(e.runtimeUse==="authored_architecture_face")$("projection").textContent="Trois quarts · parement sud en coupe basse";
-  const propStateLabel=e.subjectId==="prop_evolution_chest"?({closed:"fermé",open:"ouvert"})[e.propState]:({standby:"veille",online:"actif",sealed:"scellée",closed:"fermée",open:"ouverte"})[e.propState];
+  const propStateLabel=["prop_evolution_chest","prop_containment_vent"].includes(e.subjectId)?({closed:"fermé",open:"ouvert"})[e.propState]:({standby:"veille",online:"actif",sealed:"scellée",closed:"fermée",open:"ouverte",fixed:"fixe"})[e.propState];
   if(e.runtimeUse==="authored_interactive_prop_state"){
     const stateUse=e.subjectId==="prop_evolution_chest"?"Le coffre ouvert apparaît seulement pendant un choix de récompense en attente ; une récompense immédiate retire le coffre.":e.subjectId==="prop_field_case"?"La mallette posée s’ouvre après son déploiement tant qu’il reste des soins ; portée, elle n’est plus dessinée au sol.":"L’état change après interaction.";
     $("view-coverage").textContent="Trois quarts : état "+propStateLabel+" dessiné pour la scène fixe, sans miroir. Zénithale : les images "+(e.subjectId==="prop_field_case"?"V120":"V113")+" restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. "+stateUse;
     $("projection").textContent="Trois quarts · scène fixe face sud";
   }
+  if(e.runtimeUse==="authored_floor_prop_state"){
+    $("view-coverage").textContent="Trois quarts : clapet "+propStateLabel+" dessiné depuis le sud, affleurant au sol sous les acteurs, sans miroir. L’interaction de confinement choisit son état. Zénithale : les dessins V109 restent utilisés en mission, sans nouvel export dorsal.";
+    $("projection").textContent="Trois quarts · clapet horizontal au sol";
+  }
+  if(e.runtimeUse==="authored_static_obstacle"){
+    $("view-coverage").textContent="Trois quarts : pile fixe dessinée depuis le sud, sans miroir. La palette couvre son emprise existante de trois cases sur trois ; les acteurs passent devant ou derrière son volume. Zénithale : le dessin V114 reste utilisé en mission, sans nouvel export dorsal.";
+    $("projection").textContent="Trois quarts · volume fixe face sud";
+  }
   $("source-work").textContent=e.sourceWork??e.work??e.source??e.origin??"voir la fiche de production";
-  $("pose-caption").textContent=e.displayOnly?"Modèle d’inspection":e.runtimeUse==="authored_interactive_prop_state"?"État "+propStateLabel:e.runtimeUse==="authored_architecture_face"?"Module architectural · face sud":"Pose initiale";
-  const uses={authored_interactive_prop_state:"Objet interactif raccordé · état "+propStateLabel,authored_architecture_face:"Parement sud raccordé · profondeur du terrain",authored_vehicle_renderer:"Véhicule raccordé · vue "+vehicleDirection+" "+vehicleState,authored_environment_renderer:"Structure de refroidissement raccordée · trois quarts",briefing:"Illustration du briefing du Derelict",authored_film_renderer:"Cycles de créature dédiés dans le jeu",existing_animated_weapon:"Galerie · couches d’arme animées existantes en jeu",gallery_existing_mount:"Galerie · engin monté existant en jeu",gallery_existing_effect:"Galerie · effet au sol existant en jeu"};
+  $("pose-caption").textContent=e.displayOnly?"Modèle d’inspection":["authored_interactive_prop_state","authored_floor_prop_state"].includes(e.runtimeUse)?"État "+propStateLabel:e.runtimeUse==="authored_static_obstacle"?"Pile de fret · fixe":e.runtimeUse==="authored_architecture_face"?"Module architectural · face sud":"Pose initiale";
+  const uses={authored_floor_prop_state:"Clapet raccordé · au sol · état "+propStateLabel,authored_static_obstacle:"Fret raccordé · profondeur des acteurs",authored_interactive_prop_state:"Objet interactif raccordé · état "+propStateLabel,authored_architecture_face:"Parement sud raccordé · profondeur du terrain",authored_vehicle_renderer:"Véhicule raccordé · vue "+vehicleDirection+" "+vehicleState,authored_environment_renderer:"Structure de refroidissement raccordée · trois quarts",briefing:"Illustration du briefing du Derelict",authored_film_renderer:"Cycles de créature dédiés dans le jeu",existing_animated_weapon:"Galerie · couches d’arme animées existantes en jeu",gallery_existing_mount:"Galerie · engin monté existant en jeu",gallery_existing_effect:"Galerie · effet au sol existant en jeu"};
   $("runtime-use").textContent=uses[e.runtimeUse]??(e.displayOnly?"Galerie d’inspection":e.category==="prop"?"Décor ou objet raccordé":"Rendu raccordé · animations à compléter");
   if(individualSpriteForView(e.subjectId??id,e.projection??"topdown")?.supersedesView===id)$("runtime-use").textContent="Vue historique conservée ; la mission utilise la tenue actuelle.";
   $("source-link").href=e.src;$("file-size").textContent=ready?resource.image.naturalWidth+" × "+resource.image.naturalHeight+" px":"—";
