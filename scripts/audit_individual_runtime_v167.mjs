@@ -4,14 +4,19 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {INDIVIDUAL_SPRITES,INDIVIDUAL_SPRITE_BATCHES} from '../prototype/individual-sprite-registry-current.mjs';
-import {individualSpriteForView,individualSpriteForHeading,createProjectionIndex} from '../prototype/individual-sprites-v145.mjs';
+import {INDIVIDUAL_SPRITE_BATCHES} from '../prototype/individual-sprite-registry-current.mjs';
+import {createProjectionIndex,createHeadingIndex} from '../prototype/individual-sprites-v145.mjs';
 import {spriteMissionPresence,spriteDestinationHref} from '../prototype/individual-sprite-missions-v151.mjs';
 import {ROSTER_BY_ID} from '../prototype/franchise-roster.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=path=>JSON.parse(readFileSync(root+path,'utf8'));
 const hash=path=>createHash('sha256').update(readFileSync(root+path)).digest('hex');
+// Keep this historical audit reproducible after later additive batches.
+const INDIVIDUAL_SPRITES=Object.assign({},...Object.entries(INDIVIDUAL_SPRITE_BATCHES).filter(([v])=>Number(v)<=167).map(([,batch])=>batch));
+const resolveView=createProjectionIndex(INDIVIDUAL_SPRITES),resolveHeading=createHeadingIndex(INDIVIDUAL_SPRITES,resolveView);
+const individualSpriteForView=(subject,projection)=>INDIVIDUAL_SPRITES[resolveView(subject,projection)]??null;
+const individualSpriteForHeading=(subject,projection,heading)=>INDIVIDUAL_SPRITES[resolveHeading(subject,projection,heading)]??null;
 const manifest=read('data/individual-sprites-v167.json');
 const previous=read('docs/art/v166/runtime-audit-current.json');
 assert.equal(manifest.baseCommit,'ba055312c23150ede1ed27e1684b66adecb3b63f');
@@ -79,7 +84,8 @@ const added=manifest.entries.length;
 assert.deepEqual(totals,{...previous.totals,entries:previous.totals.entries+added,uniquePaths:previous.totals.uniquePaths+added,
   runtimeEligibleEntries:previous.totals.runtimeEligibleEntries+added,routedEntries:previous.totals.routedEntries+added});
 const pngCount=folder=>readdirSync(folder,{withFileTypes:true}).reduce((sum,item)=>sum+(item.isDirectory()?pngCount(folder+'/'+item.name):item.name.endsWith('.png')?1:0),0);
-const totalAssetPngCount=pngCount(root+'assets');assert.equal(totalAssetPngCount,previous.totalAssetPngCount+added);
+const laterPaths=new Set(Object.entries(INDIVIDUAL_SPRITE_BATCHES).filter(([v])=>Number(v)>167).flatMap(([,batch])=>Object.values(batch).map(entry=>entry.path)));
+const totalAssetPngCount=pngCount(root+'assets')-laterPaths.size;assert.equal(totalAssetPngCount,previous.totalAssetPngCount+added);
 assert.equal(read('data/art-runtime-reconciliation.v167.json').totalPngCount,totalAssetPngCount);
 const roster=Object.keys(ROSTER_BY_ID),usable=roster.filter(id=>{const view=individualSpriteForView(id,'three-quarter');return view&&!view.displayOnly;});
 const missing=roster.filter(id=>!usable.includes(id));

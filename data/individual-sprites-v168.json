@@ -1,0 +1,1069 @@
+{
+  "version": 168,
+  "baseCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+  "baseTree": "194af3b7d099538b20f6505e5cd4c289f3528b04",
+  "batchState": "complete",
+  "scope": "Authored static views for existing Marine loadouts and the original unarmed maintenance synthetic, plus missing west flanks of the existing Snake 2019 and Rhino 2020 collector identities. IDs, compatible equipment, mission routes and simulation rules remain unchanged.",
+  "generationJournal": "data/generation-individual-sprites-v168.json",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json",
+    "data/individual-sprites-v152.json",
+    "data/individual-sprites-v153.json",
+    "data/individual-sprites-v154.json",
+    "data/individual-sprites-v155.json",
+    "data/individual-sprites-v156.json",
+    "data/individual-sprites-v157.json",
+    "data/individual-sprites-v158.json",
+    "data/individual-sprites-v159.json",
+    "data/individual-sprites-v160.json",
+    "data/individual-sprites-v161.json",
+    "data/individual-sprites-v162.json",
+    "data/individual-sprites-v163.json",
+    "data/individual-sprites-v164.json",
+    "data/individual-sprites-v165.json",
+    "data/individual-sprites-v166.json",
+    "data/individual-sprites-v167.json"
+  ],
+  "historicalSha256": {
+    "assets/characters/individual_v145/fr_dd_cultist.png": "ae33d3d6ad6b4c1ba9b6d1481d18fa603e0f4d9b29526c9ab276ab92a1105c07",
+    "assets/characters/individual_v145/fr_joe_hazard.png": "99bedc9e2e00d63a247bb059c8954e4f8ea811b52285f81e09d248525398ae5c",
+    "assets/characters/individual_v145/fr_seegson_marshal.png": "8a2cbe3074e1f02330b4276e2e204a5abffcbcfeb7b361f0d973fabf69b81ada",
+    "assets/characters/individual_v145/fr_wy_combat_synth.png": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+    "assets/characters/individual_v145/fr_wy_pmc.png": "f59c612279a9d1a509bf88c0c52d3a12223f591478ce938a9bb3cd24735317c9",
+    "assets/characters/individual_v145/pnj_armurier_comptoir.png": "489ff68eb33248fef972207b21bce4db252f6b87c6825a32ebd1eb7171a32553",
+    "assets/characters/individual_v145/pnj_medecin_colonie.png": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+    "assets/characters/individual_v145/pnj_personnel_compagnie.png": "0171ae0b2a310001cb38df5f1002fa686c46d12a81e3a88d60332fe16c2a80cf",
+    "assets/characters/individual_v145/pnj_technicien_poste.png": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+    "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+    "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a",
+    "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+    "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png": "fbc91708218de9adbda8850d48bfc23cb852e2d19efef08a22693f96fcd9f4ce",
+    "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png": "9249afc596cbf8169146d79c835f4e068b2b18c5cc284c16bdd83a69354ffefe",
+    "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace",
+    "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png": "06e65da6351a84c647fd30473daa4c6c590b3fd295e3d7d3e974b5c28f232b8b",
+    "assets/characters/individual_v165/fr_lethe_cultist__three_quarter.png": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+    "assets/characters/individual_v165/fr_lethe_cultist__three_quarter_west.png": "0bf94e48109ffe9478407d0f59a0c6b645071946291a654f18a882bb9f700227",
+    "assets/characters/individual_v165/fr_lethe_cultist__topdown_revised.png": "5aae7c0219eda5b72eb769c96f7e249efa16fdd018d59961de30b8654e25bfd9",
+    "assets/characters/individual_v165/fr_wy_pmc__three_quarter.png": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+    "assets/characters/individual_v165/fr_wy_pmc__three_quarter_west.png": "b2751028f5b9c6e92fc70d7c35efe2120148c30752b2a71c25839daa5500cd9e",
+    "assets/characters/individual_v165/fr_wy_pmc__topdown_revised.png": "e774b022364769ba58cb721b2273cd3f9d7ec3082217ed95d0d30333b1c3889a",
+    "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+    "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+    "assets/environment/colony_hangar/v113/archive_open.png": "49d306816c9e97ef8a0997f31693fb4c5cc4552484bceb1ca010440570df446c",
+    "assets/environment/colony_hangar/v113/archive_sealed.png": "ef58e1db8a4afb0aad05744403d090120c2951e1966e98088e0b72e59f057e80",
+    "assets/environment/colony_hangar/v113/evolution_chest.png": "45b496945744c5be5f8c6bc342f6c9bd45eb6427b8eec66ac3008bf0bf7924f1",
+    "assets/environment/colony_hangar/v113/relay_online.png": "c94ea72a598a00c488c10c99b47855c3ca2070ec4295deea2537254697eac050",
+    "assets/environment/colony_hangar/v113/relay_standby.png": "1e9bd5d98acbfaf6cb4cccb8ea0250af3529db5e4e74f8d1fb5ad942fbd31639",
+    "assets/environment/colony_hangar/v114/freight_stack.png": "eb7f4a1456109276c0bfe73008576f8ee79374dc68a73b1593e4e3aca6618fb9",
+    "assets/equipment/field_case/closed.png": "8257c71c7a97a91efb39edea9d3d17378161f5bb73e4e8e29f9e5735cb2178c8",
+    "assets/equipment/field_case/open.png": "356124b8508985dd198b925662d26a7110acf5d5b9a4e114cf2cc400fd80778e",
+    "assets/props/individual_v145/prop_base_generator.png": "c64b7661b2f0478d0a59a0b2bdf638f6196a548d6ce03149e313ecc16c1898b1",
+    "assets/props/individual_v145/prop_base_generator_destroyed.png": "a5b210cdfbc66e3c83c9f45e44c4042956e9a27e0b50a9fe534428b97813ad7b",
+    "assets/props/individual_v145/prop_derelict_floor.png": "a6ec39cb3e6c82cab6a751482bb7fccad1f8830b4dc2533fdda6469b906423a1",
+    "assets/props/individual_v145/prop_derelict_wall.png": "5546b59ff683aa1acfc30a6c757e84f6a9e06f7f6b84f2d0dc7694f4094ba13b",
+    "assets/props/individual_v145/prop_engineer_niche.png": "4e5a6631d6142a526834efc8ab1e5c4dec7b50168c7f8c9e827328961748ba85",
+    "assets/props/individual_v145/prop_engineer_pillar.png": "810c0a58b9c18e099ec7f6acc6d74af2742daf9534d1f86a380691744287c0b5",
+    "assets/props/individual_v164/prop_archive_case__three_quarter_open.png": "1a352f08a786e671700e220cf281749022295ba8b5db21683c201014a7eafe5f",
+    "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071",
+    "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png": "c9ccda0523f22d81a523ea3e7ce2e97f39ab67407368927aa840eeb6ef7531b0",
+    "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906",
+    "assets/props/individual_v165/prop_evolution_chest__three_quarter_closed.png": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c",
+    "assets/props/individual_v165/prop_evolution_chest__three_quarter_open.png": "5aef74f2c02c8cea41a37c4768bd9d9f3a6235616040da723498045cf5df111b",
+    "assets/props/individual_v165/prop_field_case__three_quarter_closed.png": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75",
+    "assets/props/individual_v165/prop_field_case__three_quarter_open.png": "f7a1e0faa8618f557d3016ed7d4e4c30a9ca0dca267767d1f7dad560b277d6cb",
+    "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2",
+    "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png": "778ee1e14164b5485cfbdc28d9e4ddb70f238ea3ac269a0ac18a2681dc704f9c",
+    "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f",
+    "assets/props/outpost_containment_vent/closed/fixed_000.png": "ba9286b3c78fa9456d950576ec3420a07e5a10418d8d91f7e1268cf64f389c0d",
+    "assets/props/outpost_containment_vent/open/fixed_000.png": "e34379730d668fc4b0cff29dd51b3c23a0c6a7a18a17d050ffd483daeae37631",
+    "assets/worlds/lv223/lv223_chamber.png": "2d22a953a8d9e87231a5864e05dffeb2d97081837fc6d45510e784e2f6b9e420",
+    "data/alien-base-blocked-subjects.v155.json": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "data/art-runtime-reconciliation.v145.json": "67fd64fe698ad565bd3f56af59244d36f236585ba21d174d9fc2b5ba20e8e2c7",
+    "data/art-runtime-reconciliation.v146.json": "b3846e57dacd30c5821c0560f8d8d4519308d8b638771ef09df429997854b811",
+    "data/art-runtime-reconciliation.v147.json": "9fd4a71900c7d51d82d9f993f791e232d22fee67ed48cfc2f843cc4141792698",
+    "data/art-runtime-reconciliation.v148.json": "de0d08f5595f46ccc3e4700df5f8ee7a54e4983de74740b8b048ab6bddafe36d",
+    "data/art-runtime-reconciliation.v149.json": "dc71e934fe4a6283f2e1f5021298a56105df2f9a4ece9ebbcf25849aa3a8d9ea",
+    "data/art-runtime-reconciliation.v150.json": "7b0e30b68e37153dfe5685dad85d2a48812315333df9ab82f76eab92787fcf07",
+    "data/art-runtime-reconciliation.v151.json": "0cca3a1592b6cc2e26eaad12c3b15ddec6cfaf78815e6b75dafd4d61be95276f",
+    "data/art-runtime-reconciliation.v152.json": "d9c7e2ecea8ca3735c74d226e0ec0b7a87a5de7030728ec202008329d7ef2d40",
+    "data/art-runtime-reconciliation.v153.json": "570ffd3e6288e5b0ce0beccdb2f0f72bf900a36fa44136dbe4832e3e53cdacd6",
+    "data/art-runtime-reconciliation.v154.json": "fc453faab0c92b93c8c1996eab4c92d835324e775659f4c0e2d6a3b21bf61fa8",
+    "data/art-runtime-reconciliation.v155.json": "0a40bceb3d5cc6fc315457d6adb01a1cab880abd30ac42f2a3a6607ce10f5196",
+    "data/art-runtime-reconciliation.v156.json": "b399d593a3ceb850878c74f2c0b42ac2f7fd19884f48357fd35be6853b6bbef1",
+    "data/art-runtime-reconciliation.v157.json": "4682cd4364d322edd4d805f586d56ac6f744c5ad4f428944a3ee0cb24492eaf2",
+    "data/art-runtime-reconciliation.v158.json": "5d14727f49c4b0c29dd5b2ebf5e6427ac0539c00e83107332f14aa1845d04a91",
+    "data/art-runtime-reconciliation.v159.json": "6290661d762a524590877fdf08a3e5375b8c55827be7abff6eb2373b60d72f45",
+    "data/art-runtime-reconciliation.v160.json": "cccd6c7809dae9b5bd491667fd9672c22c3d975ac621e38fbac0b6dd9ee1f8a2",
+    "data/art-runtime-reconciliation.v161.json": "4aa930e3a12d51dd6109eaa8fde2488bb6b333e3368bf510f37d68dc1a8cc142",
+    "data/art-runtime-reconciliation.v162.json": "8a4191cddc2ea8e70a315f0713f16dd39c100f50dfe0dc13adb799acd01c48a2",
+    "data/art-runtime-reconciliation.v163.json": "061485e7ac4ed043c0fc678a427075626087bfcf3b1e5f5b588b6cd831fe576e",
+    "data/art-runtime-reconciliation.v164.json": "432fc17418f458f850b58634c780cd4aab992a90d898390f851afc4955a3c505",
+    "data/art-runtime-reconciliation.v165.json": "ab2808793a061af2e59e5ce3345b48924148312ab90c35504a7b2e1bbff0f390",
+    "data/art-runtime-reconciliation.v166.json": "c62ce90ee69bb53eb5eb3a4de3cd4e764654592d7489218c1003cd32333a18cb",
+    "data/big-chap-art.v128.json": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a",
+    "data/containment-vent-art.v109.json": "5df9b3583cbccfdeb81112a52e570312146bfc4a5017eb2d56f56dc16f5a7a1c",
+    "data/content-lot3.v142.json": "10e361e60cbfafaf79b1003d3b53804ac6e4617d4d598fa0c515fd39ba8e4871",
+    "data/content-lot4.v143.json": "c32be0f8b1d153b5d4f94acf2332d0d88e4ad5ac97c9d6f982e1ffa050b5762f",
+    "data/field-case.v120.json": "772ab31bddaf8052af2a044a3650b6e28cd5003bd09bcfd5fbaa4245b5badab1",
+    "data/franchise-roster.v125.json": "42b2533af1e7bc7fea6e457b8f2f6b667b11980022f95326ad33bbec7a42cb9e",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+    "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+    "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+    "data/generation-individual-sprites-v151.json": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+    "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+    "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+    "data/generation-individual-sprites-v155.json": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+    "data/generation-individual-sprites-v156.json": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+    "data/generation-individual-sprites-v157.json": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+    "data/generation-individual-sprites-v158.json": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf",
+    "data/generation-individual-sprites-v159.json": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873",
+    "data/generation-individual-sprites-v160.json": "06dacfca2d2c54a0a227c56841b3c26af92ddde3d4961aff786a6a0416038acd",
+    "data/generation-individual-sprites-v161.json": "2e03e7434b91749f6d5316e8967a3a2d1e09453d0dcacff4b981ad1356c1b1ea",
+    "data/generation-individual-sprites-v162.json": "5997d513887864166b98068050d59e968d13fb2c4c19352b6eb26a9cac3588a0",
+    "data/generation-individual-sprites-v163.json": "2b1a175021ede444e3d0230f5675aeb5526f1b1ad77f2579d4d4a6e994f2d528",
+    "data/generation-individual-sprites-v164.json": "cf356d7f8fbf0d3ea29cc3fd4a978aff7662c828b26bd10eb64aad0fe279fa12",
+    "data/generation-individual-sprites-v165.json": "b468f72c717bb190cc1751d0c73d0418991eef89d1f0cbdb5b0638558e0e9cab",
+    "data/generation-individual-sprites-v166.json": "948ccf664082b817cfd13ff561d390b293a6438d4725264873a3957f2cd0637a",
+    "data/hangar-props.v113.json": "2bb24a8e8422b1595f94ba8b84f9c0719c3e725a4ea28edc3713708d2e4adffd",
+    "data/individual-sprite-coverage-v145.json": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "data/individual-sprites-v151.json": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+    "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "data/individual-sprites-v155.json": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+    "data/individual-sprites-v156.json": "aadf9ba3f978a30d4da6bd17b08a72dc9547f5174fda2f4771c3492bd9b47bc8",
+    "data/individual-sprites-v157.json": "1d89a03dfeaba621cc06358ec8ba36a3d7a5df84d6725f417efaae6d271e4124",
+    "data/individual-sprites-v158.json": "749070dee6f626ff9739ecd80f2d5f4754cec7e18144367ae47ec28ea2d3081a",
+    "data/individual-sprites-v159.json": "5892ae2d5e3170fdce53f30b6a45e44af40b4b1956dd684b66d51325d2799421",
+    "data/individual-sprites-v160.json": "2b6fb0c35a5eb1a96c474fe3afe76650f2434273edeab363ae9d10844fb08d84",
+    "data/individual-sprites-v161.json": "ae4f15bc16c1960bc6fdc8d9796fe4d5d2ebff571f90af42b60f1018c58c6866",
+    "data/individual-sprites-v162.json": "9609d2e60314aa5aac45a7c58ab3e47415df7421653234ebd41cf2611679ca8b",
+    "data/individual-sprites-v163.json": "c6f232a17946e563d4b41cad62615f8643acc8638fb6b1281ce5fea006bbc5b7",
+    "data/individual-sprites-v164.json": "5da09fa4ea3322d0c1901b6df66744db41acc52abbf9536fa5bb48f215072f51",
+    "data/individual-sprites-v165.json": "1b046196c5db04ee6b264740789006cae2e725d59a1eefc678795d7c9d8855ee",
+    "data/individual-sprites-v166.json": "2e00ced1b15b19eaebae9c9051970f278e69f466ac6cf1e206ec70aa855df36c",
+    "data/level-quartiers-derelict.v144.json": "29c80147a0fbe2e7a26616fd6f87a634e9afb7267dec53b26be71f5a49a8ae96",
+    "data/level-quartiers-survies.v144.json": "99c9d473dd20f9a0155e24536b945c24a2fd2af9895bae6fc03a72e5a443a028",
+    "data/level-quartiers.v144.json": "f363a8809f2e6c17e9b13a1a54ced9d21684ea274862c9b5a39a40ecb31c762a",
+    "data/outpost-fixtures-art.v114.json": "4cdb5c7c89c5de16b0a6064e22488cc5a31b3fc47fff87c699b7b77d3d4eeff8",
+    "data/protomorph-art.v128.json": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+    "data/runner-art.v128.json": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+    "data/sprite-production-gaps.v122.json": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e",
+    "data/stompy-art.v128.json": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339",
+    "docs/art/V145_FACTION_NPC_PROMPTS.md": "3a42cd312be03ac0927b45180efc551b988f97a2e961b85cef762437fa588d00",
+    "docs/art/V145_HERO_PROP_PROMPTS.md": "c7164d9f554f98bad72a071938da630db33e0dc81606539110a4b73a7192add5",
+    "docs/art/v161/navigation-bundled.json": "ad308913e9c756e58210e4d4550958a465ce17d7867fd926df9aa0a68b9a53f8",
+    "docs/art/v161/runtime-audit-current.json": "6682e780092ada8746bf4e662a8df6b1d529b7963053e35c4fcce0aae182c54a",
+    "docs/art/v162/navigation-bundled.json": "bd9831222df21e09cb45869eaf8c1bbc2d111230cf667ee99556780743d65a65",
+    "docs/art/v162/runtime-audit-current.json": "c291773280bb6f3de0e2440c1fe898f6eec191ee2cb333840555892f836c5ab3",
+    "docs/art/v162/source-screening-and-visual-review.json": "9ffb7f604338593a6303032947c523ba1bf9918d0ecf63fa46f9891dcaa47916",
+    "docs/art/v163/navigation-bundled.json": "7db823bd1a6d5ca444e593824a4581d488e804f9d625485d513bd99382f6de56",
+    "docs/art/v163/runtime-audit-current.json": "b82bd2056a720b84f0c8dbcf7f7c0aa172257ffffe6ed828f3ae726712ef4073",
+    "docs/art/v163/source-screening.json": "bd63e9cc2f0dd255d15c6c2b5dfc4665ca43b7216215bbdb11f1f1c97c555e87",
+    "docs/art/v164/source-screening.json": "e05943ab72fb3c10780b4a089acd355b86905e15a9c000814ee169971e4dc920",
+    "docs/art/v166/central-refresh-check.json": "06bcefeab9208533c6e2f7fa0b6732bf7d5461d8dcb6f31719ba2f017471785d",
+    "docs/art/v166/ci-fix-independent-review.json": "6e214cd250fa20c5e3a97bc0e72331dcb4d34eb731559a308b308b15c798837f",
+    "docs/art/v166/ci-followup.json": "443a5ffb29a331ff3f3e76aed1c3c0ec8e3ae7fc8fe7461a6e9f2f3c1a9dfefb",
+    "docs/art/v166/runtime-audit-current.json": "943b381cd1d36256d0a49303f9c70ec7c81dff8d792195c803598372a6809edb",
+    "docs/art/v166/source-screening.json": "cb87c5e06f48afdc7e01ff30a485dcd7f2d7fac5f5704b4c63fc0cfbc673b5d1",
+    "masters/hangar_v113/archive_case.png": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346",
+    "masters/hangar_v113/relay.png": "6ffb47b5bcd3b3222fa5a6a39b65a541d12855df3314f216fb3701499ef8ffb1",
+    "masters/outpost_containment_vent_closed.png": "3a2e70735e3c79cdd1fc9c14df78878d0f4c9308f396231b927605193eb85987",
+    "masters/outpost_containment_vent_open.png": "ddbbdad43265f0523b3ecd2c4d14d58b96b7c35dc085d97f78d4a284220b7fb9",
+    "masters/outpost_fixtures_v114/freight_stack.png": "73e9bf57bae808e3a0005ab0e658cb339e90374f2cedc23310eb4855966a4722",
+    "masters/v120/field-case/export.py": "635d91387e89819b28905ad97f11b848d03de6fe21d83a3cf5b30b902fc43b58",
+    "masters/v120/field-case/states.webp": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "prototype/individual-sprite-registry-v151.mjs": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11",
+    "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+    "prototype/individual-sprite-registry-v155.mjs": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37",
+    "prototype/individual-sprite-registry-v156.mjs": "62b382e99dc156f781fe9ddb731b4c64d94a00a5425299f86a4b3acd8c90fbe0",
+    "prototype/individual-sprite-registry-v157.mjs": "09c688c16b927ca6e0b163bb63e567a7afef56760bbf6df138077d5fd306bc9d",
+    "prototype/individual-sprite-registry-v158.mjs": "e08f2eb578869550f5a35ce567e3313566380b253aa262ce43e1c541d26d8c33",
+    "prototype/individual-sprite-registry-v159.mjs": "c858d39c2505761a64d72dfcff1d3e34054b59ba93811d167c3be329588a14fd",
+    "prototype/individual-sprite-registry-v160.mjs": "3d99265c716ee3becb017dfa2cc341ab2b5e156e4f6a729c90cfa4143c5a71b4",
+    "prototype/individual-sprite-registry-v161.mjs": "8e34c45ab58b0fc97158c42ee5e651a8612edee2355524fb7256e97f5b1161d4",
+    "prototype/individual-sprite-registry-v162.mjs": "84ebc184ec686bd158d5905d779c8444e42aef7cb4f106059036437099a4e55f",
+    "prototype/individual-sprite-registry-v163.mjs": "71cfa982d718451af0a0b422932b31c1946b86d5709d665d47978eed218ae369",
+    "prototype/individual-sprite-registry-v164.mjs": "eba95762ae569f1f1ebd0b7aaf0c7615bd81e6df57f14c58dced3f357eaa589e",
+    "prototype/individual-sprite-registry-v165.mjs": "4db05a8b9cf0f3ebc8f5bc802c0b3e925182dd4dab37e081223a95d46f1d7435",
+    "prototype/individual-sprite-registry-v166.mjs": "d2ea762f552041f474d770c447fe58937ced7e34290695ab1664b48c2a627507",
+    "data/individual-sprites-v167.json": "0a8120dad989bdd4c8b59f8a3b5a78d161fe53a6a92e2c3f765747ec85b432b3",
+    "prototype/individual-sprite-registry-v167.mjs": "32a719571bd717da111bc4583151f4a06ab0ab980806c7948deb9da9ffff8233",
+    "assets/characters/individual_v145/pnj_synthetique_service.png": "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c",
+    "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+    "assets/characters/individual_v145/class_tech.png": "771a052286ae55ffdf438036a58023c56c5e80420f6aff84fc0090d09442a474",
+    "assets/characters/individual_v145/arch_ship_armorer.png": "0d6344429c19eaf6d541f743586dd5c40b72072d5c9ef5b1b28b70bd3aaa6967",
+    "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50",
+    "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698",
+    "data/art-runtime-reconciliation.v167.json": "8d039955860e9275deea71112e8a7230690d140c4a885ebc47673988090b4376",
+    "docs/art/v167/runtime-audit-current.json": "1aef445d2b319c52aca6a8856b6aa5930cb4bc7773d5f2612f725abeb4fab4b7"
+  },
+  "plannedExports": [
+    {
+      "id": "class_tech__three_quarter_east",
+      "subjectId": "class_tech",
+      "category": "hero",
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "projection": "three-quarter",
+      "facing": "east"
+    },
+    {
+      "id": "class_tech__three_quarter_west",
+      "subjectId": "class_tech",
+      "category": "hero",
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west"
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_east",
+      "subjectId": "arch_ship_armorer",
+      "category": "hero",
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "projection": "three-quarter",
+      "facing": "east"
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_west",
+      "subjectId": "arch_ship_armorer",
+      "category": "hero",
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west"
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_east",
+      "subjectId": "pnj_synthetique_service",
+      "category": "npc",
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "projection": "three-quarter",
+      "facing": "east"
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_west",
+      "subjectId": "pnj_synthetique_service",
+      "category": "npc",
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_west",
+      "subjectId": "fr_snake_neca_2019",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west"
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_west",
+      "subjectId": "fr_rhino_neca_2020",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west"
+    }
+  ],
+  "entries": [
+    {
+      "id": "pnj_synthetique_service__three_quarter_east",
+      "subjectId": "pnj_synthetique_service",
+      "name": "Synthétique de service — trois quarts est",
+      "category": "npc",
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/assets/characters/individual_v145/pnj_synthetique_service.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/data/content-lot3.v142.json"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and existing V162 visual camera examples only; not calibrated from a measured 3D model.",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "maintenance_idle",
+      "anchor": [
+        0.4691409507923269,
+        0.8871951219512195
+      ],
+      "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+      "bytes": 716654,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        384,
+        59,
+        787,
+        1269
+      ],
+      "alphaBounds128": [
+        385,
+        59,
+        787,
+        1269
+      ],
+      "alphaCounts": {
+        "zero": 1290914,
+        "low1to31": 13679,
+        "atLeast32": 268495
+      },
+      "selectedAttemptId": "v168-service-east-01",
+      "limitations": [
+        "Original game character, not an identified canonical film character or costume.",
+        "Authored static flanks are not eight directions or a complete movement, firing or interaction animation.",
+        "Camera angle and ground-contact landmarks are visually estimated, not measured 3D calibration.",
+        "Requested eight percent top/bottom margins are not achieved; the complete silhouette remains within the canvas.",
+        "Faint low-alpha edge fringes are preserved in the unmodified generated PNG.",
+        "Front face and hidden costume surfaces are original reconstruction.",
+        "In the west view, the anatomical right-hip pouch is occluded on the far side; this does not independently establish its full 3D geometry."
+      ],
+      "runtimeUse": "original_character_view",
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162/V167 humanoids: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height.",
+        "notCanonicalMetres": true
+      },
+      "drawWidth": 62.35615484993477,
+      "footContactPoints": [
+        [
+          475,
+          1255
+        ],
+        [
+          650,
+          1073
+        ]
+      ]
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_west",
+      "subjectId": "pnj_synthetique_service",
+      "name": "Synthétique de service — trois quarts ouest",
+      "category": "npc",
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/assets/characters/individual_v145/pnj_synthetique_service.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/data/content-lot3.v142.json"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and existing V162 visual camera examples only; not calibrated from a measured 3D model.",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "maintenance_idle",
+      "anchor": [
+        0.48582151793160966,
+        0.8894817073170732
+      ],
+      "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c",
+      "bytes": 722079,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        384,
+        61,
+        778,
+        1271
+      ],
+      "alphaBounds128": [
+        384,
+        63,
+        778,
+        1270
+      ],
+      "alphaCounts": {
+        "zero": 1294437,
+        "low1to31": 12125,
+        "atLeast32": 266526
+      },
+      "selectedAttemptId": "v168-service-west-01",
+      "limitations": [
+        "Original game character, not an identified canonical film character or costume.",
+        "Authored static flanks are not eight directions or a complete movement, firing or interaction animation.",
+        "Camera angle and ground-contact landmarks are visually estimated, not measured 3D calibration.",
+        "Requested eight percent top/bottom margins are not achieved; the complete silhouette remains within the canvas.",
+        "Faint low-alpha edge fringes are preserved in the unmodified generated PNG.",
+        "Front face and hidden costume surfaces are original reconstruction.",
+        "In the west view, the anatomical right-hip pouch is occluded on the far side; this does not independently establish its full 3D geometry."
+      ],
+      "runtimeUse": "authored_character_direction",
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162/V167 humanoids: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height.",
+        "notCanonicalMetres": true
+      },
+      "drawWidth": 62.35615484993477,
+      "footContactPoints": [
+        [
+          665,
+          1261
+        ],
+        [
+          500,
+          1073
+        ]
+      ],
+      "projectionDefault": false
+    },
+    {
+      "id": "class_tech__three_quarter_east",
+      "subjectId": "class_tech",
+      "name": "Technicien des Marines — trois quarts est",
+      "category": "hero",
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/assets/characters/individual_v145/class_tech.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/prototype/heroes.mjs"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and existing V162 visual camera examples only; not calibrated from a measured 3D model.",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "empty_hands_mine_deployment_ready",
+      "anchor": [
+        0.4628857381150959,
+        0.9127286585365854
+      ],
+      "sha256": "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee",
+      "bytes": 890007,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        306,
+        49,
+        839,
+        1271
+      ],
+      "alphaBounds128": [
+        307,
+        50,
+        839,
+        1270
+      ],
+      "alphaCounts": {
+        "zero": 1221510,
+        "low1to31": 16079,
+        "atLeast32": 335499
+      },
+      "selectedAttemptId": "v168-tech-east-01",
+      "limitations": [
+        "Original game character, not an identified canonical film character or costume.",
+        "Authored static flanks are not eight directions or a complete movement, firing or interaction animation.",
+        "Camera angle and ground-contact landmarks are visually estimated, not measured 3D calibration.",
+        "Requested eight percent top/bottom margins are not achieved; the complete silhouette remains within the canvas.",
+        "Faint low-alpha edge fringes are preserved in the unmodified generated PNG.",
+        "Front face and chest armor are original reconstruction from the dorsal design.",
+        "Empty-handed body belongs only to the compatible ground-deployed mine loadout; mines and explosions remain separate existing game objects."
+      ],
+      "runtimeUse": "authored_hero_loadout",
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162/V167 humanoids: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height.",
+        "notCanonicalMetres": true
+      },
+      "drawWidth": 61.74381945042641,
+      "footContactPoints": [
+        [
+          410,
+          1260
+        ],
+        [
+          700,
+          1135
+        ]
+      ],
+      "heroWeaponId": "weapon_mines",
+      "weaponPresentation": "deployed"
+    },
+    {
+      "id": "class_tech__three_quarter_west",
+      "subjectId": "class_tech",
+      "name": "Technicien des Marines — trois quarts ouest",
+      "category": "hero",
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/assets/characters/individual_v145/class_tech.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/prototype/heroes.mjs"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and existing V162 visual camera examples only; not calibrated from a measured 3D model.",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "empty_hands_mine_deployment_ready",
+      "anchor": [
+        0.4916597164303586,
+        0.9066310975609756
+      ],
+      "sha256": "8c83b3951790049b66b2647ed6c068f2c5450bb0fab8f3dcc876c53c4f9a2b83",
+      "bytes": 822740,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        339,
+        48,
+        832,
+        1268
+      ],
+      "alphaBounds128": [
+        339,
+        49,
+        831,
+        1268
+      ],
+      "alphaCounts": {
+        "zero": 1250256,
+        "low1to31": 13072,
+        "atLeast32": 309760
+      },
+      "selectedAttemptId": "v168-tech-west-01",
+      "limitations": [
+        "Original game character, not an identified canonical film character or costume.",
+        "Authored static flanks are not eight directions or a complete movement, firing or interaction animation.",
+        "Camera angle and ground-contact landmarks are visually estimated, not measured 3D calibration.",
+        "Requested eight percent top/bottom margins are not achieved; the complete silhouette remains within the canvas.",
+        "Faint low-alpha edge fringes are preserved in the unmodified generated PNG.",
+        "Front face and chest armor are original reconstruction from the dorsal design.",
+        "Empty-handed body belongs only to the compatible ground-deployed mine loadout; mines and explosions remain separate existing game objects.",
+        "Right-hip tools and right-shoulder markings are occluded on the far side; their continuity is inferred from the authored identity rather than independently visible."
+      ],
+      "runtimeUse": "authored_hero_loadout",
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162/V167 humanoids: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height.",
+        "notCanonicalMetres": true
+      },
+      "drawWidth": 61.845038826574644,
+      "footContactPoints": [
+        [
+          717,
+          1257
+        ],
+        [
+          462,
+          1122
+        ]
+      ],
+      "projectionDefault": false,
+      "heroWeaponId": "weapon_mines",
+      "weaponPresentation": "deployed"
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_east",
+      "subjectId": "arch_ship_armorer",
+      "name": "Armurier de bord — trois quarts est",
+      "category": "hero",
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/assets/characters/individual_v145/arch_ship_armorer.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/prototype/archetypes-v142.mjs",
+        "https://propstore.com/product/aliens-1986/vasquezs-jeanette-goldstein-screen-matched-lightweight-m-41a-pulse-rifle/",
+        "https://images.propstore.com/0296213c140392b955639fa57dd35bb5.jpg",
+        "https://images.propstore.com/6d3ec20a79491d8c4ceca52316d9ad88.jpg",
+        "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and existing V162 visual camera examples only; not calibrated from a measured 3D model.",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "m41a_ready",
+      "anchor": [
+        0.4245204336947456,
+        0.916920731707317
+      ],
+      "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e",
+      "bytes": 1118813,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        203,
+        52,
+        1088,
+        1297
+      ],
+      "alphaBounds128": [
+        203,
+        53,
+        1087,
+        1296
+      ],
+      "alphaCounts": {
+        "zero": 1100550,
+        "low1to31": 17317,
+        "atLeast32": 455221
+      },
+      "selectedAttemptId": "v168-armorer-east-02",
+      "limitations": [
+        "Original game character, not an identified canonical film character or costume.",
+        "Authored static flanks are not eight directions or a complete movement, firing or interaction animation.",
+        "Camera angle and ground-contact landmarks are visually estimated, not measured 3D calibration.",
+        "Requested eight percent top/bottom margins are not achieved; the complete silhouette remains within the canvas.",
+        "Faint low-alpha edge fringes are preserved in the unmodified generated PNG.",
+        "Front face and hidden work-vest surfaces are original reconstruction.",
+        "M41A is baked into this static body and is restricted to the existing matching weapon_m41a loadout.",
+        "The upper muzzle remains shortened like the modified Vasquez auction prop; the intact retractable stock is reconstructed from the licensed NECA miniature, without 1:1 certification.",
+        "Targeted stock correction also introduced slight whole-image generative drift; no pixel-exact edit claim."
+      ],
+      "runtimeUse": "authored_hero_loadout",
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162/V167 humanoids: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height.",
+        "notCanonicalMetres": true
+      },
+      "drawWidth": 60.603170577045034,
+      "footContactPoints": [
+        [
+          328,
+          1285
+        ],
+        [
+          690,
+          1121
+        ]
+      ],
+      "heroWeaponId": "weapon_m41a",
+      "weaponPresentation": "baked",
+      "muzzleUV": [
+        0.8932443703085905,
+        0.2690548780487805
+      ],
+      "barrelAngle": 0,
+      "muzzleEvidence": {
+        "sourcePixel": [
+          1071,
+          353
+        ],
+        "reference": "Upper barrel tip, visually inspected by root and references reviewer; approximately ±3 source pixels and ±2 degrees.",
+        "notGrenadeLauncher": true
+      },
+      "weaponReferenceReview": "docs/art/v168/m41a-reference-review.json"
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_west",
+      "subjectId": "arch_ship_armorer",
+      "name": "Armurier de bord — trois quarts ouest",
+      "category": "hero",
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/assets/characters/individual_v145/arch_ship_armorer.png",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/prototype/archetypes-v142.mjs",
+        "https://propstore.com/product/aliens-1986/vasquezs-jeanette-goldstein-screen-matched-lightweight-m-41a-pulse-rifle/",
+        "https://images.propstore.com/0296213c140392b955639fa57dd35bb5.jpg",
+        "https://images.propstore.com/6d3ec20a79491d8c4ceca52316d9ad88.jpg",
+        "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and existing V162 visual camera examples only; not calibrated from a measured 3D model.",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "m41a_ready",
+      "anchor": [
+        0.5713094245204337,
+        0.9058689024390244
+      ],
+      "sha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4",
+      "bytes": 1192987,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        88,
+        45,
+        992,
+        1282
+      ],
+      "alphaBounds128": [
+        89,
+        46,
+        992,
+        1282
+      ],
+      "alphaCounts": {
+        "zero": 1089158,
+        "low1to31": 17376,
+        "atLeast32": 466554
+      },
+      "selectedAttemptId": "v168-armorer-west-01",
+      "limitations": [
+        "Original game character, not an identified canonical film character or costume.",
+        "Authored static flanks are not eight directions or a complete movement, firing or interaction animation.",
+        "Camera angle and ground-contact landmarks are visually estimated, not measured 3D calibration.",
+        "Requested eight percent top/bottom margins are not achieved; the complete silhouette remains within the canvas.",
+        "Faint low-alpha edge fringes are preserved in the unmodified generated PNG.",
+        "Front face and hidden work-vest surfaces are original reconstruction.",
+        "M41A is baked into this static body and is restricted to the existing matching weapon_m41a loadout.",
+        "The upper muzzle remains shortened like the modified Vasquez auction prop; the intact retractable stock is reconstructed from the licensed NECA miniature, without 1:1 certification.",
+        "Right-hip tape and rear tools are partly or wholly occluded on the far side; the near left hip does not duplicate them."
+      ],
+      "runtimeUse": "authored_hero_loadout",
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162/V167 humanoids: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height.",
+        "notCanonicalMetres": true
+      },
+      "drawWidth": 60.99510700761606,
+      "footContactPoints": [
+        [
+          886,
+          1269
+        ],
+        [
+          484,
+          1108
+        ]
+      ],
+      "projectionDefault": false,
+      "heroWeaponId": "weapon_m41a",
+      "weaponPresentation": "baked",
+      "muzzleUV": [
+        0.08256880733944955,
+        0.2553353658536585
+      ],
+      "barrelAngle": 3.141592653589793,
+      "muzzleEvidence": {
+        "sourcePixel": [
+          99,
+          335
+        ],
+        "reference": "Upper barrel tip, visually inspected by root and references reviewer; approximately ±3 source pixels and ±2 degrees.",
+        "notGrenadeLauncher": true
+      },
+      "weaponReferenceReview": "docs/art/v168/m41a-reference-review.json"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_west",
+      "subjectId": "fr_snake_neca_2019",
+      "name": "Snake Alien — NECA Kenner Tribute 2019 — trois quarts ouest",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-13-godzilla-1963",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien1.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien2.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien3.jpg",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and existing V162 visual camera examples only; not calibrated from a measured 3D model.",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "snake_slither_static_west",
+      "anchor": [
+        0.3212890625,
+        0.95849609375
+      ],
+      "sha256": "2f49bebe40bc90c7f53495764343dd2ecfe7176f9b0711cb854d790ec446ddab",
+      "bytes": 1796384,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        118,
+        17,
+        1430,
+        1008
+      ],
+      "alphaBounds128": [
+        119,
+        18,
+        1429,
+        1008
+      ],
+      "alphaCounts": {
+        "zero": 1172967,
+        "low1to31": 46810,
+        "atLeast32": 353087
+      },
+      "selectedAttemptId": "v168-snake-west-03",
+      "limitations": [
+        "Existing NECA collector interpretation; not a new film appearance or universally established biological caste.",
+        "Authored static flanks are not eight directions or a complete movement, firing or interaction animation.",
+        "Camera angle and ground-contact landmarks are visually estimated, not measured 3D calibration.",
+        "Requested eight percent top/bottom margins are not achieved; all appendages remain inside the canvas.",
+        "The static elevated pose interprets product photographs rather than a calibrated 3D scan; no 1:1 sculpt or biological scale certification.",
+        "Broad colored pixels visible in some raw previews are stored largely at alpha zero; alpha-aware review found no broad rendered haze. No alpha or RGB bytes were edited after generation.",
+        "The manufacturer-derived west pose differs from the earlier generated east fan and tail segmentation; the identity and useful displayed height are maintained, not a pixel-matched turnaround.",
+        "Exact hook counts and all hidden rear fan surfaces remain unverified; this limbless figure is not given arms or legs."
+      ],
+      "runtimeUse": "authored_character_direction",
+      "anchorEvidence": "Visual midpoint of two landmarks on the lowest body-tail bend contacting the ground. This serpentine subject has no feet; uncertainty approximately ±15 source pixels per point.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_snake_neca_2019__three_quarter_east",
+        "referenceUsefulHeightPx": 73.28125,
+        "referenceGameRadius": 10,
+        "referenceWidthFactor": 12,
+        "referenceDimensions": [
+          1536,
+          1024
+        ],
+        "referenceAlphaBounds32": [
+          56,
+          25,
+          1435,
+          963
+        ],
+        "method": "Keep the existing east useful height at the same gameplay radius: west widthFactor = east widthFactor × east alphaBounds32Height / east canvas width × west canvas width / west alphaBounds32Height.",
+        "notCanonicalMetres": true
+      },
+      "widthFactor": 11.358224016145307,
+      "groundContactPoints": [
+        [
+          440,
+          988
+        ],
+        [
+          547,
+          975
+        ]
+      ],
+      "projectionDefault": false
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_west",
+      "subjectId": "fr_rhino_neca_2020",
+      "name": "Rhino Alien — NECA Kenner Tribute 2020 — trois quarts ouest",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png",
+      "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+      "sourceUrls": [
+        "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516922.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516923.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516924.jpg",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/54d2b6fbed0decd1283f8351cc45505bf17fffab/assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "generationMethod": "image_gen",
+      "projection": "three-quarter",
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation and existing V162 visual camera examples only; not calibrated from a measured 3D model.",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "standing_three_quarter_west_static",
+      "anchor": [
+        0.44490014265335237,
+        0.8518270944741533
+      ],
+      "sha256": "3f90708747816350a38d8658eea43fe1f8e38004db1beaa916686d58bb60fe6b",
+      "bytes": 1524276,
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        131,
+        43,
+        1252,
+        1083
+      ],
+      "alphaBounds128": [
+        132,
+        44,
+        1251,
+        1082
+      ],
+      "alphaCounts": {
+        "zero": 1008414,
+        "low1to31": 38930,
+        "atLeast32": 525700
+      },
+      "selectedAttemptId": "v168-rhino-west-01",
+      "limitations": [
+        "Existing NECA collector interpretation; not a new film appearance or universally established biological caste.",
+        "Authored static flanks are not eight directions or a complete movement, firing or interaction animation.",
+        "Camera angle and ground-contact landmarks are visually estimated, not measured 3D calibration.",
+        "The requested maximum silhouette occupancy of 80 percent on each axis is met horizontally (79.96 percent) but not vertically (92.69 percent), measured at alpha >= 32; all appendages remain inside the canvas.",
+        "The static elevated pose interprets product photographs rather than a calibrated 3D scan; no 1:1 sculpt or biological scale certification.",
+        "Orange-amber body color follows the original 51692 collector edition; translucency and reflected material appearance are painted approximations, not measured optical properties.",
+        "The original east view is retained byte for byte; the authored west pose does not establish a complete animated or calibrated 3D turnaround.",
+        "Four limb contacts are visible. Independent review distinguishes five separate dorsal tubes; the sixth is occluded by the head vault. The curved shoulder projection is not counted as a sixth dorsal tube. This also limits verification of the retained east view."
+      ],
+      "runtimeUse": "authored_character_direction",
+      "anchorEvidence": "Visual centroid of four claw/sole contact landmarks, one per limb, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_rhino_neca_2020__three_quarter_east",
+        "referenceUsefulHeightPx": 88.09952153110046,
+        "referenceGameRadius": 15,
+        "referenceWidthFactor": 7.472203822541007,
+        "referenceDimensions": [
+          1402,
+          1122
+        ],
+        "referenceAlphaBounds32": [
+          150,
+          9,
+          1310,
+          1111
+        ],
+        "method": "Keep the existing east useful height at the same gameplay radius: west widthFactor = east widthFactor × east alphaBounds32Height / east canvas width × west canvas width / west alphaBounds32Height.",
+        "notCanonicalMetres": true
+      },
+      "widthFactor": 7.917662127346337,
+      "groundContactPoints": [
+        [
+          215,
+          910
+        ],
+        [
+          587,
+          1068
+        ],
+        [
+          608,
+          852
+        ],
+        [
+          1085,
+          993
+        ]
+      ],
+      "projectionDefault": false
+    }
+  ],
+  "aliasReuses": [],
+  "artReview": "docs/art/v168/selection-review.json",
+  "supersededDefaultViews": []
+}

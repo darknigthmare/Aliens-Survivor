@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {INDIVIDUAL_SPRITES,INDIVIDUAL_SPRITE_BATCHES} from "./individual-sprite-registry-current.mjs";
-import {createProjectionIndex,individualSpriteForView,individualSpriteForHeading,loadIndividualSprite} from "./individual-sprites-v145.mjs";
+import {INDIVIDUAL_SPRITES as CURRENT_SPRITES,INDIVIDUAL_SPRITE_BATCHES} from "./individual-sprite-registry-current.mjs";
+import {createProjectionIndex,createHeadingIndex,createIndividualSpriteRenderer,loadIndividualSprite} from "./individual-sprites-v145.mjs";
 import {drawFranchiseEnemy} from "./franchise-art.mjs";
 import {ROSTER_BY_ID} from "./franchise-roster.mjs";
 import {spriteMissionPresence,spriteDestinationHref} from "./individual-sprite-missions-v151.mjs";
@@ -13,6 +13,13 @@ import {serializeRun,restoreRun} from "./save.mjs";
 
 const manifest=JSON.parse(readFileSync(new URL("../data/individual-sprites-v160.json",import.meta.url),"utf8"));
 const history=Object.entries(INDIVIDUAL_SPRITE_BATCHES).filter(([version])=>Number(version)<160).flatMap(([,batch])=>Object.values(batch));
+// V160's missing-heading assertions describe this dated catalogue. Later
+// additive flanks are verified by their own lot's tests, not treated as absent.
+const spritesV160=Object.freeze(Object.assign({},...Object.entries(INDIVIDUAL_SPRITE_BATCHES)
+  .filter(([version])=>Number(version)<=160).map(([,batch])=>batch)));
+const projectionV160=createProjectionIndex(spritesV160),headingV160=createHeadingIndex(spritesV160,projectionV160);
+const spriteForViewV160=(subject,projection)=>spritesV160[projectionV160(subject,projection)]??null;
+const spriteForHeadingV160=(subject,projection,heading)=>spritesV160[headingV160(subject,projection,heading)]??null;
 const active=manifest.entries.filter(entry=>!entry.displayOnly),inspection=manifest.entries.filter(entry=>entry.displayOnly);
 const expectedGameplay={
   fr_colonial_agent:{r:10,hp:40,speed:60,damage:6,archetype:"ranged",from:45,role:"faction_squad"},
@@ -42,11 +49,11 @@ function fixture(subject,projection){
 test("V160 keeps all211 historical definitions and routes, with distinct original PNGs and an unplayable inspection entry",()=>{
   assert.equal(manifest.version,160);assert.equal(manifest.baseCommit,"b93dbd9f7e49abf146c93a63105d04ebdcce7fdd");assert.equal(history.length,211);
   const batch=INDIVIDUAL_SPRITE_BATCHES[160];assert.ok(batch);assert.deepEqual(Object.keys(batch).sort(),manifest.entries.map(entry=>entry.id).sort());
-  for(const entry of history)assert.equal(INDIVIDUAL_SPRITES[entry.id],entry);
+  for(const entry of history)assert.equal(CURRENT_SPRITES[entry.id],entry);
   const before=createProjectionIndex(Object.fromEntries(history.map(entry=>[entry.id,entry])));
   // This assertion describes the V160 delivery. Later additive batches may
   // supply previously missing views without rewriting any V160 definition.
-  const throughV160=createProjectionIndex(Object.fromEntries([...history,...Object.values(batch)].map(entry=>[entry.id,entry])));
+  const throughV160=projectionV160;
   for(const subject of new Set(history.map(entry=>entry.subjectId??entry.id)))for(const projection of ["topdown","three-quarter"]){
     const declared=active.find(entry=>(entry.subjectId??entry.id)===subject&&entry.projection===projection&&entry.projectionDefault!==false);
     assert.equal(throughV160(subject,projection),declared?.id??before(subject,projection),subject+" "+projection);
@@ -59,15 +66,16 @@ test("V160 keeps all211 historical definitions and routes, with distinct origina
     assert.equal(actual.category,"enemy");assert.equal(actual.visualStatus,"GENERATED_REVIEW_PENDING");
     if(entry.displayOnly){
       assert.equal(ROSTER_BY_ID[entry.subjectId??entry.id],undefined);
-      assert.equal(individualSpriteForHeading(entry.subjectId??entry.id,entry.projection,0),null);
+      assert.equal(spriteForHeadingV160(entry.subjectId??entry.id,entry.projection,0),null);
       const presence=spriteMissionPresence(actual);assert.equal(presence.artUse,"inspection_only");assert.deepEqual(presence.routes,[]);
     }
   }
   assert.ok(active.length>0);assert.ok(inspection.some(entry=>(entry.subjectId??entry.id)==="fr_panther_neca_2022"));
 });
 
-test("every playable V160 PNG is selected by the real enemy renderer at its gameplay radius, with pending/error and absent-heading fallback",t=>{
+test("every playable V160 PNG uses the real enemy renderer with pending/error fallback, while the dated V160 renderer rejects absent headings",t=>{
   const resources=installImages(t);
+  const drawV160=createIndividualSpriteRenderer(spritesV160,id=>resources.get(id));
   for(const entry of active){
     const subject=entry.subjectId??entry.id,expected=expectedGameplay[subject];assert.ok(expected,subject);
     const {run,enemy}=fixture(subject,entry.projection),resource=resources.get(entry.id),view=surface(entry.projection);
@@ -86,8 +94,14 @@ test("every playable V160 PNG is selected by the real enemy renderer at its game
         }
       }else assert.ok(view.calls.filter(([op])=>op==="fill").length>1,"The actual tactical body remains visible beyond the shadow.");
     };
-    assert.equal(individualSpriteForView(subject,entry.projection)?.id,entry.id);paint(east,null);ready(resource);paint(east,resource);
-    if(entry.projection==="three-quarter"&&!entry.mirrorSafe){assert.equal(individualSpriteForHeading(subject,entry.projection,Math.PI),null);paint(west,null);}
+    assert.equal(spriteForViewV160(subject,entry.projection)?.id,entry.id);paint(east,null);ready(resource);paint(east,resource);
+    if(entry.projection==="three-quarter"&&!entry.mirrorSafe){
+      assert.equal(spriteForHeadingV160(subject,entry.projection,Math.PI),null);
+      view.calls.length=0;
+      assert.equal(drawV160(view.ctx,subject,{x:enemy.x,y:enemy.y,radius:enemy.r,heading:Math.PI,projection:entry.projection}),false,
+        "V160 has no authored west view; its caller must retain the tactical fallback even with east ready");
+      assert.deepEqual(view.calls,[],"the dated renderer must not borrow or mirror its ready east image");
+    }
     else paint(west,resource);
     resource.image.onerror();paint(east,null);ready(resource);
   }
@@ -95,14 +109,14 @@ test("every playable V160 PNG is selected by the real enemy renderer at its game
 
 test("playable V160 views retain the intended Archives timing, selected camera and saved identity",()=>{
   for(const entry of active){
-    const subject=entry.subjectId??entry.id,expected=expectedGameplay[subject],registered=INDIVIDUAL_SPRITES[entry.id],presence=spriteMissionPresence(registered);
+    const subject=entry.subjectId??entry.id,expected=expectedGameplay[subject],registered=spritesV160[entry.id],presence=spriteMissionPresence(registered);
     assert.equal(presence.artUse,"runtime_pose");assert.equal(presence.routes.length,1);
     const route=presence.routes[0];assert.equal(route.id,"mission_salvage");assert.equal(route.from,expected.from);assert.equal(route.role,expected.role);
     assert.equal(spriteDestinationHref(route,entry.projection),"./index.html?contrat=mission_salvage&vue="+entry.projection);
     const {run,enemy}=fixture(subject,entry.projection),serialized=serializeRun(run),restored=restoreRun(serialized);assert.ok(restored);
     assert.equal(serializeRun(restored),serialized);assert.equal(restored.enemies[0].type,subject);assert.equal(restored.enemies[0].r,expected.r);
     assert.equal(restored.viewProjection,entry.projection);assert.equal(restored.rng,run.rng);assert.deepEqual(restored.enemies[0],enemy);
-    assert.equal(individualSpriteForView(restored.enemies[0].type,restored.viewProjection),registered);
+    assert.equal(spriteForViewV160(restored.enemies[0].type,restored.viewProjection),registered);
   }
   assert.equal(ROSTER_BY_ID.fr_panther_neca_2022,undefined,"The partial Panther sheet is not a playable identity.");
 });

@@ -3,6 +3,7 @@
 // animation. Loading/render state stays outside the simulation and its saves.
 import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-current.mjs";
 import {contextProjection, groundScale, missionView} from "./mission-projection.mjs";
+import {createHeroLoadoutArt} from "./hero-art-v168.mjs";
 
 const FACING = Object.freeze({east:0, south:Math.PI / 2, west:Math.PI, north:-Math.PI / 2});
 const EMPTY = Object.freeze({});
@@ -145,6 +146,10 @@ export function drawIndividualSprite(ctx, id, options = EMPTY) {
   return renderIndividualSprite(ctx, id, options);
 }
 
+const heroLoadoutArt=createHeroLoadoutArt(INDIVIDUAL_SPRITES,{load:loader,ready:individualSpriteReady,drawResource:drawIndividualResource});
+export const individualHeroLoadoutForView=(run,projection)=>heroLoadoutArt.definition(run,projection);
+export const individualHeroMuzzle=(ctx,run,cue)=>heroLoadoutArt.muzzle(ctx,run,cue);
+
 function individualHeroReady(run, entry = individualSpriteForView(run?.crewId, "topdown")) {
   if (entry?.category !== "hero" || entry.displayOnly) return false;
   // Readiness and drawing must use the same active body. A historical export
@@ -157,7 +162,7 @@ function individualHeroReady(run, entry = individualSpriteForView(run?.crewId, "
 }
 
 export function drawIndividualWeapon(ctx, run) {
-  if (contextProjection(ctx) === "three-quarter") return false; // no authored oblique weapon/body pair yet
+  if (contextProjection(ctx) === "three-quarter") return heroLoadoutArt.handlesWeapon(ctx,run);
   const entry = individualSpriteDefinition(run?.weaponId), p = run?.p;
   if (!p || entry?.category !== "weapon" || entry.displayOnly) return false;
   // Existing torsos already contain these weapons. Only a new full-body hero
@@ -171,7 +176,7 @@ export function drawIndividualWeapon(ctx, run) {
 }
 
 export function drawIndividualHero(ctx, run) {
-  if (contextProjection(ctx) === "three-quarter") return false;
+  if (contextProjection(ctx) === "three-quarter") return heroLoadoutArt.draw(ctx,run);
   const entry = individualSpriteForView(run?.crewId, "topdown"), p = run?.p;
   if (!p || entry?.category !== "hero" || !individualHeroReady(run,entry)) return false;
   return drawIndividualSprite(ctx, run.crewId, {x:p.x,y:p.y,heading:finite(p.marineHeading,0),width:entry.drawWidth ?? 56});

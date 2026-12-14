@@ -1,0 +1,26 @@
+{
+  "version": 168,
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "scripts/validate_bible.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.04,
+      "stdout": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/validate_expansion.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.04,
+      "stdout": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified.\n",
+      "stderr": ""
+    }
+  ]
+}

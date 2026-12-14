@@ -1,0 +1,1316 @@
+{
+  "version": 168,
+  "passed": true,
+  "method": "Actual view.mjs Archives terrain and actor pass on @napi-rs/canvas, with decoded PNGs and traced native transforms.",
+  "completeScope": true,
+  "reproduction": {
+    "command": "node scripts/render_casts_synth_v168.mjs [output-directory] [service]",
+    "dependency": "@napi-rs/canvas",
+    "dependencyResolution": "CODEX_PRIMARY_RUNTIME_NODE_MODULES or normal Node resolution"
+  },
+  "inputs": {
+    "baselineCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+    "runtimeSources": [
+      {
+        "path": "prototype/view.mjs",
+        "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+      },
+      {
+        "path": "prototype/core.mjs",
+        "sha256": "a5b8286e9d431c0905a7c77f4ab93d37845181082f1d2a5d2832907066d6133b"
+      },
+      {
+        "path": "prototype/contenu-lot3-v142.mjs",
+        "sha256": "45d30872e0ce9a656613208e75adaf8dded66ba04d6058f47e12699cd247d155"
+      },
+      {
+        "path": "prototype/npc-art-v162.mjs",
+        "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+      },
+      {
+        "path": "prototype/franchise-art.mjs",
+        "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+      },
+      {
+        "path": "prototype/individual-sprites-v145.mjs",
+        "sha256": "900640ee446ed37da8d0c35aad9ca5edf44af48bdd995a611ac0408790dab3db"
+      },
+      {
+        "path": "scripts/npc_v167_fixtures.mjs",
+        "sha256": "a83b9386c3951a482c171bd046417e326782cbc0e109576d7524303cff395af4"
+      },
+      {
+        "path": "scripts/casts_synth_v168_fixtures.mjs",
+        "sha256": "cfed98ebc14dbfc7e5b7a2cad92d15cd528bff8fef27d48fecacbc906bc0352f"
+      },
+      {
+        "path": "scripts/render_casts_synth_v168.mjs",
+        "sha256": "4daba59c42f20b882402e8e2238a34c16d8d7ca11ab8b59432ad2424b91dc202"
+      }
+    ]
+  },
+  "sourceAssets": [
+    {
+      "id": "pnj_synthetique_service",
+      "path": "assets/characters/individual_v145/pnj_synthetique_service.png",
+      "sha256": "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c"
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_east",
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f"
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_west",
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c"
+    },
+    {
+      "id": "fr_snake_neca_2019",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019.png",
+      "sha256": "55f422bde323d005d7b5f70da4d6b9705a6cc1ef8994138a537bb8009655fea2"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_east",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+      "sha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_west",
+      "path": "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png",
+      "sha256": "2f49bebe40bc90c7f53495764343dd2ecfe7176f9b0711cb854d790ec446ddab"
+    },
+    {
+      "id": "fr_rhino_neca_2020",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5"
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_east",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698"
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_west",
+      "path": "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png",
+      "sha256": "3f90708747816350a38d8658eea43fe1f8e38004db1beaa916686d58bb60fe6b"
+    }
+  ],
+  "checks": [
+    {
+      "subjectId": "pnj_synthetique_service",
+      "kind": "npc",
+      "mission": "mission_salvage",
+      "seed": 15,
+      "stage": "waiting",
+      "facing": "east",
+      "staged": {
+        "nativeSupport": {
+          "x": 1136,
+          "y": 432
+        },
+        "playerObservation": {
+          "x": 1236,
+          "y": 432
+        },
+        "contact": false,
+        "healthInput": 60,
+        "removedContactProbe": false,
+        "extraction": null
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 786,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "d755be667d2eb2100036417b1aef0bf400a2550efb654162442068d0932406d1",
+      "crop": {
+        "x": 245,
+        "y": 113,
+        "width": 210,
+        "height": 180
+      },
+      "detail": {
+        "support": {
+          "x": 350,
+          "y": 247.78502050365188
+        },
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_synthetique_service__three_quarter_east",
+          "destination": [
+            -29.253825774051965,
+            -60.53591680177154,
+            62.35615484993477,
+            68.23292340543321
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 247.7850341796875
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 350,
+            "y": 247.7850341796875
+          },
+          "rasterCache": true
+        },
+        "gauge": null,
+        "order": null,
+        "ring": {
+          "op": "arc",
+          "args": [
+            0,
+            0,
+            44,
+            0,
+            6.283185307179586
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 350,
+            "f": 247.7850341796875
+          },
+          "alpha": 1,
+          "fill": "#474f4c",
+          "stroke": "#9ac1ae"
+        },
+        "usefulHeight": 62.92822966507178,
+        "id": "pnj_synthetique_service__three_quarter_east",
+        "state": "attente",
+        "hp": 60,
+        "score": 0
+      },
+      "file": "service-synth-states.png"
+    },
+    {
+      "subjectId": "pnj_synthetique_service",
+      "kind": "npc",
+      "mission": "mission_salvage",
+      "seed": 15,
+      "stage": "waiting",
+      "facing": "west",
+      "staged": {
+        "nativeSupport": {
+          "x": 1136,
+          "y": 432
+        },
+        "playerObservation": {
+          "x": 1036,
+          "y": 432
+        },
+        "contact": false,
+        "healthInput": 60,
+        "removedContactProbe": false,
+        "extraction": null
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 586,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "8468542faf3380f3b6687d55910d55dd495dda263116e3bacbb27baf65e21886",
+      "crop": {
+        "x": 445,
+        "y": 113,
+        "width": 210,
+        "height": 180
+      },
+      "detail": {
+        "support": {
+          "x": 550,
+          "y": 247.78502050365188
+        },
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_synthetique_service__three_quarter_west",
+          "destination": [
+            -30.29396180157381,
+            -60.69193720589982,
+            62.35615484993477,
+            68.23292340543321
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 247.7850341796875
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 550,
+            "y": 247.7850341796875
+          },
+          "rasterCache": true
+        },
+        "gauge": null,
+        "order": null,
+        "ring": {
+          "op": "arc",
+          "args": [
+            0,
+            0,
+            44,
+            0,
+            6.283185307179586
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 550,
+            "f": 247.7850341796875
+          },
+          "alpha": 1,
+          "fill": "#474f4c",
+          "stroke": "#9ac1ae"
+        },
+        "usefulHeight": 62.92822966507178,
+        "id": "pnj_synthetique_service__three_quarter_west",
+        "state": "attente",
+        "hp": 60,
+        "score": 0
+      },
+      "file": "service-synth-states.png"
+    },
+    {
+      "subjectId": "pnj_synthetique_service",
+      "kind": "npc",
+      "mission": "mission_salvage",
+      "seed": 15,
+      "stage": "following",
+      "facing": "east",
+      "staged": {
+        "nativeSupport": {
+          "x": 1136,
+          "y": 432
+        },
+        "playerObservation": {
+          "x": 1236,
+          "y": 432
+        },
+        "contact": true,
+        "healthInput": 60,
+        "removedContactProbe": false,
+        "extraction": null
+      },
+      "depthFixtures": [
+        {
+          "id": 1,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 1148,
+          "y": 450,
+          "r": 11
+        },
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 1148,
+          "y": 414,
+          "r": 11
+        }
+      ],
+      "camera": {
+        "ox": 786,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "2d282925f7317c4304295baa28d2d0c3e41de5dbb4be1d8c52ce5a9602d1cde7",
+      "crop": {
+        "x": 245,
+        "y": 113,
+        "width": 210,
+        "height": 180
+      },
+      "detail": {
+        "support": {
+          "x": 350,
+          "y": 247.78502050365188
+        },
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_synthetique_service__three_quarter_east",
+          "destination": [
+            -29.253825774051965,
+            -60.53591680177154,
+            62.35615484993477,
+            68.23292340543321
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 247.7850341796875
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 350,
+            "y": 247.7850341796875
+          },
+          "rasterCache": true
+        },
+        "gauge": {
+          "hp": 60,
+          "maximum": 60,
+          "ratio": 1,
+          "color": "#5fe07a",
+          "layout": {
+            "largeur": 34,
+            "hauteur": 5,
+            "ratio": 1,
+            "couleur": "#5fe07a",
+            "x": -17,
+            "y": -72.46751552058208
+          },
+          "painted": {
+            "op": "fillRect",
+            "args": [
+              -17,
+              -72.46751552058208,
+              34,
+              5
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 350,
+              "f": 247.7850341796875
+            },
+            "alpha": 1,
+            "fill": "#5fe07a",
+            "stroke": "#e0c060"
+          }
+        },
+        "order": [
+          "rear existing enemy",
+          "service synth",
+          "front existing enemy",
+          "deferred label and health gauge"
+        ],
+        "ring": null,
+        "usefulHeight": 62.92822966507178,
+        "id": "pnj_synthetique_service__three_quarter_east",
+        "state": "suit",
+        "hp": 60,
+        "score": 0
+      },
+      "file": "service-synth-states.png"
+    },
+    {
+      "subjectId": "pnj_synthetique_service",
+      "kind": "npc",
+      "mission": "mission_salvage",
+      "seed": 15,
+      "stage": "following",
+      "facing": "west",
+      "staged": {
+        "nativeSupport": {
+          "x": 1136,
+          "y": 432
+        },
+        "playerObservation": {
+          "x": 1036,
+          "y": 432
+        },
+        "contact": true,
+        "healthInput": 30,
+        "removedContactProbe": false,
+        "extraction": null
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 586,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "805375a3970a47e2f8f7b7c33bada6ae202cf975ce94d209f154b90f29e3b390",
+      "crop": {
+        "x": 445,
+        "y": 113,
+        "width": 210,
+        "height": 180
+      },
+      "detail": {
+        "support": {
+          "x": 550,
+          "y": 247.78502050365188
+        },
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_synthetique_service__three_quarter_west",
+          "destination": [
+            -30.29396180157381,
+            -60.69193720589982,
+            62.35615484993477,
+            68.23292340543321
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 247.7850341796875
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 550,
+            "y": 247.7850341796875
+          },
+          "rasterCache": true
+        },
+        "gauge": {
+          "hp": 30,
+          "maximum": 60,
+          "ratio": 0.5,
+          "color": "#f2c14e",
+          "layout": {
+            "largeur": 34,
+            "hauteur": 5,
+            "ratio": 0.5,
+            "couleur": "#f2c14e",
+            "x": -17,
+            "y": -72.51952232195819
+          },
+          "painted": {
+            "op": "fillRect",
+            "args": [
+              -17,
+              -72.51952232195819,
+              17,
+              5
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 550,
+              "f": 247.7850341796875
+            },
+            "alpha": 1,
+            "fill": "#f2c14e",
+            "stroke": "#e0c060"
+          }
+        },
+        "order": null,
+        "ring": null,
+        "usefulHeight": 62.92822966507178,
+        "id": "pnj_synthetique_service__three_quarter_west",
+        "state": "suit",
+        "hp": 30,
+        "score": 0
+      },
+      "file": "service-synth-states.png"
+    },
+    {
+      "subjectId": "pnj_synthetique_service",
+      "kind": "npc",
+      "mission": "mission_salvage",
+      "seed": 15,
+      "stage": "dead",
+      "facing": "west",
+      "staged": {
+        "nativeSupport": {
+          "x": 1136,
+          "y": 432
+        },
+        "playerObservation": {
+          "x": 1036,
+          "y": 432
+        },
+        "contact": true,
+        "healthInput": 2,
+        "removedContactProbe": true,
+        "extraction": null
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 586,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "682ad2ff7ca1345c864cdc9abce67104460636201f462481a27ef446a2f1594a",
+      "crop": {
+        "x": 445,
+        "y": 113,
+        "width": 210,
+        "height": 180
+      },
+      "detail": {
+        "support": {
+          "x": 550,
+          "y": 247.78502050365188
+        },
+        "body": null,
+        "gauge": null,
+        "order": null,
+        "ring": null,
+        "id": "pnj_synthetique_service__three_quarter_west",
+        "state": "mort",
+        "hp": 0,
+        "score": 0
+      },
+      "file": "service-synth-states.png"
+    },
+    {
+      "subjectId": "pnj_synthetique_service",
+      "kind": "npc",
+      "mission": "mission_salvage",
+      "seed": 15,
+      "stage": "saved",
+      "facing": "east",
+      "staged": {
+        "nativeSupport": {
+          "x": 1136,
+          "y": 432
+        },
+        "playerObservation": {
+          "x": 1236,
+          "y": 432
+        },
+        "contact": true,
+        "healthInput": 60,
+        "removedContactProbe": false,
+        "extraction": {
+          "relocatedToActualExit": {
+            "x": 1840,
+            "y": 656
+          },
+          "reward": 400,
+          "secondReward": 0
+        }
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 1148,
+        "oy": 202.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "fa67d79dae5cedd452c03fb960cb20456485b5574b674ea0d2f3cc999bc34ee2",
+      "crop": {
+        "x": 587,
+        "y": 125,
+        "width": 210,
+        "height": 180
+      },
+      "detail": {
+        "support": {
+          "x": 692,
+          "y": 260.1169138851994
+        },
+        "body": null,
+        "gauge": null,
+        "order": null,
+        "ring": null,
+        "id": "pnj_synthetique_service__three_quarter_east",
+        "state": "sauve",
+        "hp": 60,
+        "score": 400
+      },
+      "file": "service-synth-states.png"
+    },
+    {
+      "subjectId": "fr_snake_neca_2019",
+      "kind": "enemy",
+      "side": "west",
+      "projection": "three-quarter",
+      "staged": {
+        "mission": "mission_salvage",
+        "seed": 168,
+        "tick": 18000,
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        },
+        "playerObservation": {
+          "x": 240,
+          "y": 688
+        },
+        "enemy": {
+          "id": 1,
+          "type": "fr_snake_neca_2019",
+          "x": 420,
+          "y": 688,
+          "r": 10
+        },
+        "note": "Existing roster probe at the 300-second threshold; no natural-spawn replay or new enemy."
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "de19df74489a2cd568da3cab28ae9e4f2710b7f6d9315e117d05056c11b8f9a8",
+      "detail": {
+        "id": "fr_snake_neca_2019__three_quarter_west",
+        "support": {
+          "x": 420,
+          "y": 260.1169138851994
+        },
+        "body": {
+          "op": "drawImage",
+          "id": "fr_snake_neca_2019__three_quarter_west",
+          "destination": [
+            -36.4927314581231,
+            -72.57875567608475,
+            113.58224016145307,
+            75.72149344096871
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 420,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 420,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "usefulHeight": 73.28125,
+        "crop": {
+          "x": 315,
+          "y": 125,
+          "width": 210,
+          "height": 180
+        }
+      },
+      "file": "caste-west-states.png"
+    },
+    {
+      "subjectId": "fr_snake_neca_2019",
+      "kind": "enemy",
+      "side": "east",
+      "projection": "three-quarter",
+      "staged": {
+        "mission": "mission_salvage",
+        "seed": 168,
+        "tick": 18000,
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        },
+        "playerObservation": {
+          "x": 600,
+          "y": 688
+        },
+        "enemy": {
+          "id": 1,
+          "type": "fr_snake_neca_2019",
+          "x": 420,
+          "y": 688,
+          "r": 10
+        },
+        "note": "Existing roster probe at the 300-second threshold; no natural-spawn replay or new enemy."
+      },
+      "camera": {
+        "ox": 150,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "e139ab8989fdad9b155582913d9f7e9761e396bcfef64c36cd81a7276feb421b",
+      "detail": {
+        "id": "fr_snake_neca_2019__three_quarter_east",
+        "support": {
+          "x": 270,
+          "y": 260.1169138851994
+        },
+        "body": {
+          "op": "drawImage",
+          "id": "fr_snake_neca_2019__three_quarter_east",
+          "destination": [
+            -82.8,
+            -72,
+            120,
+            80
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 270,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 270,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "usefulHeight": null
+      }
+    },
+    {
+      "subjectId": "fr_snake_neca_2019",
+      "kind": "enemy",
+      "side": "west",
+      "projection": "topdown",
+      "staged": {
+        "mission": "mission_salvage",
+        "seed": 168,
+        "tick": 18000,
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        },
+        "playerObservation": {
+          "x": 240,
+          "y": 688
+        },
+        "enemy": {
+          "id": 1,
+          "type": "fr_snake_neca_2019",
+          "x": 420,
+          "y": 688,
+          "r": 10
+        },
+        "note": "Existing roster probe at the 300-second threshold; no natural-spawn replay or new enemy."
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 428,
+        "W": 900,
+        "H": 520,
+        "sy": 1
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "649764201c743d3635f608b1517cfd6635057ff1ac9d33e30309e64f867ce643",
+      "detail": {
+        "id": "fr_snake_neca_2019",
+        "support": {
+          "x": 420,
+          "y": 260
+        }
+      }
+    },
+    {
+      "subjectId": "fr_rhino_neca_2020",
+      "kind": "enemy",
+      "side": "west",
+      "projection": "three-quarter",
+      "staged": {
+        "mission": "mission_salvage",
+        "seed": 168,
+        "tick": 18000,
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        },
+        "playerObservation": {
+          "x": 240,
+          "y": 688
+        },
+        "enemy": {
+          "id": 1,
+          "type": "fr_rhino_neca_2020",
+          "x": 420,
+          "y": 688,
+          "r": 15
+        },
+        "note": "Existing roster probe at the 300-second threshold; no natural-spawn replay or new enemy."
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "37d61f83a498861dad2810368fdda46447379a1141aa9d7ef5b08289b5e66e8b",
+      "detail": {
+        "id": "fr_rhino_neca_2020__three_quarter_west",
+        "support": {
+          "x": 420,
+          "y": 260.1169138851994
+        },
+        "body": {
+          "op": "drawImage",
+          "id": "fr_rhino_neca_2020__three_quarter_west",
+          "destination": [
+            -52.838535149061464,
+            -80.96261317629737,
+            118.76493191019506,
+            95.04582995951415
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 420,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 420,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "usefulHeight": 88.09952153110046,
+        "crop": {
+          "x": 315,
+          "y": 125,
+          "width": 210,
+          "height": 180
+        }
+      },
+      "file": "caste-west-states.png"
+    },
+    {
+      "subjectId": "fr_rhino_neca_2020",
+      "kind": "enemy",
+      "side": "east",
+      "projection": "three-quarter",
+      "staged": {
+        "mission": "mission_salvage",
+        "seed": 168,
+        "tick": 18000,
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        },
+        "playerObservation": {
+          "x": 600,
+          "y": 688
+        },
+        "enemy": {
+          "id": 1,
+          "type": "fr_rhino_neca_2020",
+          "x": 420,
+          "y": 688,
+          "r": 15
+        },
+        "note": "Existing roster probe at the 300-second threshold; no natural-spawn replay or new enemy."
+      },
+      "camera": {
+        "ox": 150,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "826d674a44f54ba9af0810ac746ab6ac9b2dc446b6e539cec17031eba0111f08",
+      "detail": {
+        "id": "fr_rhino_neca_2020__three_quarter_east",
+        "support": {
+          "x": 270,
+          "y": 260.1169138851994
+        },
+        "body": {
+          "op": "drawImage",
+          "id": "fr_rhino_neca_2020__three_quarter_east",
+          "destination": [
+            -52.679036948914096,
+            -81.62556576559365,
+            112.08305733811511,
+            89.69842391823478
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 270,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 270,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "usefulHeight": null
+      }
+    },
+    {
+      "subjectId": "fr_rhino_neca_2020",
+      "kind": "enemy",
+      "side": "west",
+      "projection": "topdown",
+      "staged": {
+        "mission": "mission_salvage",
+        "seed": 168,
+        "tick": 18000,
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        },
+        "playerObservation": {
+          "x": 240,
+          "y": 688
+        },
+        "enemy": {
+          "id": 1,
+          "type": "fr_rhino_neca_2020",
+          "x": 420,
+          "y": 688,
+          "r": 15
+        },
+        "note": "Existing roster probe at the 300-second threshold; no natural-spawn replay or new enemy."
+      },
+      "camera": {
+        "ox": 0,
+        "oy": 428,
+        "W": 900,
+        "H": 520,
+        "sy": 1
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "e39f61244046d3daeaa89f6cbe8a9234a82e5b615a0fcc01861a40df24d99ec8",
+      "detail": {
+        "id": "fr_rhino_neca_2020",
+        "support": {
+          "x": 420,
+          "y": 260
+        }
+      }
+    }
+  ],
+  "parity": {
+    "baselineCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+    "pixelsIdentical": true,
+    "cases": [
+      {
+        "subjectId": "pnj_synthetique_service",
+        "facing": "east",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "fe165ee7e9b48a93810949ae438ecd7d7159b98e0c0fd4decf65536473092fdf"
+      },
+      {
+        "subjectId": "pnj_synthetique_service",
+        "facing": "east",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "d60874a29afe6e8d646e6422f415c255c9af08c25f43c7a8fb71f7da6da1d2e1"
+      },
+      {
+        "subjectId": "pnj_synthetique_service",
+        "facing": "east",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "d60874a29afe6e8d646e6422f415c255c9af08c25f43c7a8fb71f7da6da1d2e1"
+      },
+      {
+        "subjectId": "pnj_synthetique_service",
+        "facing": "west",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "6bd26aab9a71dd7476adca5154381d3f20361186a236ee7481b1c2bb3f3da0c8"
+      },
+      {
+        "subjectId": "pnj_synthetique_service",
+        "facing": "west",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "d60874a29afe6e8d646e6422f415c255c9af08c25f43c7a8fb71f7da6da1d2e1"
+      },
+      {
+        "subjectId": "pnj_synthetique_service",
+        "facing": "west",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "d60874a29afe6e8d646e6422f415c255c9af08c25f43c7a8fb71f7da6da1d2e1"
+      },
+      {
+        "subjectId": "fr_snake_neca_2019",
+        "mode": "east",
+        "pixelsIdentical": true,
+        "sha256": "6c67ccae70a0b66002656833b9fe75cc41828da2fc892b067577d8b46d26c099"
+      },
+      {
+        "subjectId": "fr_snake_neca_2019",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "740e8dd250a84790b05ab20976eab8335085976447fba76295f462ee9d99b0f7"
+      },
+      {
+        "subjectId": "fr_snake_neca_2019",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "504d7607338f3cd77232d07bf795c9a9f4be6831cb193ef534c1e5a9c8f451f0"
+      },
+      {
+        "subjectId": "fr_snake_neca_2019",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "504d7607338f3cd77232d07bf795c9a9f4be6831cb193ef534c1e5a9c8f451f0"
+      },
+      {
+        "subjectId": "fr_rhino_neca_2020",
+        "mode": "east",
+        "pixelsIdentical": true,
+        "sha256": "83cff46c60478175d99eaffe98c8b88b2436e8166364f97eb2401d7ef4c17dc0"
+      },
+      {
+        "subjectId": "fr_rhino_neca_2020",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "e6a30aebb811c633516f64bbfe279e22fe9bae61f21d0a172c097f366fd4d934"
+      },
+      {
+        "subjectId": "fr_rhino_neca_2020",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "08ea64b2e5333f39eeec8017cefa28554c617d6854b7bdeafed6a43da66ac611"
+      },
+      {
+        "subjectId": "fr_rhino_neca_2020",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "08ea64b2e5333f39eeec8017cefa28554c617d6854b7bdeafed6a43da66ac611"
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "subjectId": "pnj_synthetique_service",
+      "side": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "f4e5a43f854607c30f8d50dd1d536d7b7fc7878eefb489d3a9cada3a8899e66b",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 586,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "a566d5904cfaec12688a51ad1a73f5edc9bd005ad7b36a770ec1ba224b42a678",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 586,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "f4e5a43f854607c30f8d50dd1d536d7b7fc7878eefb489d3a9cada3a8899e66b",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 586,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "a566d5904cfaec12688a51ad1a73f5edc9bd005ad7b36a770ec1ba224b42a678",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 586,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "fr_snake_neca_2019",
+      "side": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "77d995850177bfc2673bc52002fc9346b401fdf54835ceb1f1bb32fc375d626e",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "f67e0c67c75b81e7ce2f38d183bb99571f214305374c9111f8d02e1cfe2a9324",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "77d995850177bfc2673bc52002fc9346b401fdf54835ceb1f1bb32fc375d626e",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "f67e0c67c75b81e7ce2f38d183bb99571f214305374c9111f8d02e1cfe2a9324",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "fr_rhino_neca_2020",
+      "side": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "b87a1bc993dba97a8ccf7db056ac525116bc77cceb51f38c10514990bbd11038",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "4cf1e2c548a21e62b795fcea4cadd002618efa80344bb82eb322542de7686c59",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "b87a1bc993dba97a8ccf7db056ac525116bc77cceb51f38c10514990bbd11038",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "4cf1e2c548a21e62b795fcea4cadd002618efa80344bb82eb322542de7686c59",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    }
+  ],
+  "files": [
+    "service-synth-states.png",
+    "caste-west-states.png"
+  ],
+  "limits": [
+    "Native staged snapshots; no browser, network, mobile performance or human playtest.",
+    "The service synth is selected by the real Archives seed 15 and retains its native support except for the explicitly declared extraction fixture. Camera relocations are collision-valid but are not a walked route.",
+    "Contact and casualty use existing PNJ rules. Full and half health are declared inputs, not a narrated damage sequence; the contact probe is removed after death for legibility. Extraction relocates the following NPC to the actual exit and invokes the real one-time reward rule.",
+    "Snake and Rhino are two existing licensed collectible variants. Enemies are inserted as roster probes at 300 seconds, not replayed natural spawns. No roster, collision, stats or spawn rule is changed.",
+    "Each new flank remains a static authored view. There is no mirror, complete cycle or eight-direction claim; stature and foot contacts are visual estimates, not measured 3D dimensions.",
+    "Historical pixel checks use exact V167 registry/rendering modules and existing source assets, with shared current dependencies. They do not compare the entire prior application.",
+    "Unrelated HUD, darkness, pickups, shoulder lamp, sentries and the input loop are not exercised."
+  ]
+}

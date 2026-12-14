@@ -2,6 +2,8 @@ import {consumeField, isFieldAlert, observeField} from "./field-cues.mjs";
 import {playFieldSound, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
 import {playPatternSound, drawPatternCue, PATTERN_TICKS} from "./pattern-audio.mjs";
 import {rememberVehicleCue} from "./world-vehicle-fx-v156.mjs";
+import {individualHeroMuzzle} from "./individual-sprites-v145.mjs";
+import {contextProjection,groundScale} from "./mission-projection.mjs";
 
 // Muzzle sockets are measured from the firing torso PNGs at nominal game size.
 // In expedition mode one contract sprite pixel represents 0.052 metres.
@@ -28,8 +30,13 @@ function glow(ctx,x,y,r,color,mid) {
   ctx.fillStyle = fill; ctx.fillRect(x-r,y-r,r*2,r*2);
 }
 function muzzle(ctx, e, progress, reduced) {
-  const [forward,side] = e.socket || sockets[e.id];
-  ctx.rotate(e.angle); ctx.translate(forward,side);
+  if(e.authoredMuzzle){
+    const {x,y,angle}=e.authoredMuzzle,sy=groundScale(contextProjection(ctx));
+    ctx.translate(x,y/sy);ctx.scale(1,1/sy);ctx.rotate(angle);
+  }else{
+    const [forward,side] = e.socket || sockets[e.id];
+    ctx.rotate(e.angle); ctx.translate(forward,side);
+  }
   const heavy = e.id === "cannon" ? 2.4 : 1;
   ctx.scale(heavy,heavy);
   if (e.id === "fire") {
@@ -205,7 +212,14 @@ export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
     const remaining = 48 - alerts.length;
     scene.cues = remaining ? scene.cues.filter(e=>!isFieldAlert(e.id)).slice(-remaining).concat(alerts) : alerts;
   }
-  for (const e of scene.cues) drawCue(ctx,e,(run.tick-e.tick)/visualTicks[e.id],reduced,unit);
+  for (const e of scene.cues) {
+    // Resolve an explicitly attributed primary shot only while the matching
+    // body is ready. The cue keeps its emission point and facing; moving or
+    // turning later never transports an old flash. Other pulse emitters keep
+    // their historic socket, sound, projectile and saved simulation untouched.
+    const authoredMuzzle=unit===1?individualHeroMuzzle(ctx,run,e):null;
+    drawCue(ctx,authoredMuzzle?{...e,authoredMuzzle}:e,(run.tick-e.tick)/visualTicks[e.id],reduced,unit);
+  }
 }
 
 const seeds=Float64Array.from({length:456},(_,i)=>speck(i));

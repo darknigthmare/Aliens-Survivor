@@ -100,7 +100,7 @@ export function bindSpriteMissionAccess({select,description,status,missionLink,w
   const refresh=()=>{
     const route=presence.routes.find(row=>`${row.kind}:${row.id}`===select.value);
     const gate=spriteDestinationAccess(route,getProfile());
-    description.textContent=route?`${route.note} ${presence.note}`:presence.note;
+    description.textContent=route&&route.note!==presence.note?`${route.note} ${presence.note}`:presence.note;
     status.textContent=route?(gate.allowed?"Mission accessible avec ce profil.":gate.reason):"";
     for(const [kind,link] of [["mission",missionLink],["world",worldLink]]){
       link.hidden=route?.kind!==kind;

@@ -1,0 +1,26 @@
+{
+  "version": 168,
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=2",
+    "prototype/*.test.mjs"
+  ],
+  "files": 229,
+  "prototypeSha256Before": "29cb1ed8af80a967aee7f79c8bcdce9f12b7fbf2f4a0b04f483168df5777b825",
+  "prototypeModules": 487,
+  "sourceFingerprintAlgorithm": "Sorted prototype/*.mjs paths UTF-8 + NUL + raw bytes + NUL, SHA-256",
+  "exitCode": 0,
+  "seconds": 181.4,
+  "prototypeSha256After": "29cb1ed8af80a967aee7f79c8bcdce9f12b7fbf2f4a0b04f483168df5777b825",
+  "sourcesStable": true,
+  "logSha256": "c0b65397900391971e5d75c5aab5899f8ac5e21f34f9c4eb330753fe801dc818",
+  "tests": 1975,
+  "pass": 1975,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "summaryComplete": true
+}

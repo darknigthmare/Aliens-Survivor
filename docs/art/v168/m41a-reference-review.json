@@ -1,0 +1,121 @@
+{
+  "version": 168,
+  "subjectId": "arch_ship_armorer",
+  "compatibleWeaponId": "weapon_m41a",
+  "status": "SOURCES_INSPECTED_ADAPTED_BAKED_LOADOUT_ART_REVIEW_PENDING",
+  "primaryPage": {
+    "url": "https://propstore.com/product/aliens-1986/vasquezs-jeanette-goldstein-screen-matched-lightweight-m-41a-pulse-rifle/",
+    "downloadFile": "m41a-propstore-page.html",
+    "sha256": "280dd5e6e2fb7487511ec7567eefd17967a3a4701b4237d73f4eb836e1a1ca98",
+    "bytes": 87771,
+    "publishedClaim": "Auction provenance identifies the lightweight prop as Vasquez’s screen-matched Aliens rifle. This is the auction house’s attribution, not an independent authentication performed here.",
+    "materialCaveat": "The auction description records a main barrel shortened to align with the grenade launcher and a missing shoulder-stock component."
+  },
+  "photographs": [
+    {
+      "url": "https://images.propstore.com/07b33208514a8896d4129d9ef4c91620.jpg",
+      "sha256": "ac0ae8502e04ba84ebccc6e65dda557867531073ee5378491d06b3e92bc780b6",
+      "bytes": 116336,
+      "dimensions": [
+        1800,
+        758
+      ],
+      "filename": "m41a_propstore_00.jpg",
+      "sourceWork": "Aliens (1986)",
+      "kind": "auction_production_prop_photograph_reference_only",
+      "visuallyInspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+      "role": "Side-on right-facing prop.",
+      "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/m41a_propstore_00.jpg"
+    },
+    {
+      "url": "https://images.propstore.com/0296213c140392b955639fa57dd35bb5.jpg",
+      "sha256": "f137dc0f500905b78718dbf2240e2068993a8fddf7036971ac325fbcaa489d3c",
+      "bytes": 160065,
+      "dimensions": [
+        1800,
+        1155
+      ],
+      "filename": "m41a_propstore_01.jpg",
+      "sourceWork": "Aliens (1986)",
+      "kind": "auction_production_prop_photograph_reference_only",
+      "visuallyInspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+      "role": "Three-quarter right-facing prop; supplied to east generation.",
+      "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/m41a_propstore_01.jpg"
+    },
+    {
+      "url": "https://images.propstore.com/6d3ec20a79491d8c4ceca52316d9ad88.jpg",
+      "sha256": "a8e24aee45af1c391dd65353a63a86371d0b9c097aab0612974a1c64f11a4dcc",
+      "bytes": 150430,
+      "dimensions": [
+        1800,
+        1015
+      ],
+      "filename": "m41a_propstore_02.jpg",
+      "sourceWork": "Aliens (1986)",
+      "kind": "auction_production_prop_photograph_reference_only",
+      "visuallyInspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+      "role": "Three-quarter left-facing prop; supplied to west generation.",
+      "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/m41a_propstore_02.jpg"
+    },
+    {
+      "url": "https://images.propstore.com/b3c790f3eb7c1d927c02b5c701564c88.jpg",
+      "sha256": "9be29dd4645d987a2c83da3d61b1ff05936b61ceb1accd74a17ddd5c105f7ca1",
+      "bytes": 109640,
+      "dimensions": [
+        1800,
+        840
+      ],
+      "filename": "m41a_propstore_03.jpg",
+      "sourceWork": "Aliens (1986)",
+      "kind": "auction_production_prop_photograph_reference_only",
+      "visuallyInspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+      "role": "Opposite side-on prop.",
+      "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/m41a_propstore_03.jpg"
+    },
+    {
+      "url": "https://images.propstore.com/243749a5783fcfbe96f1d761b396b3a0.jpg",
+      "sha256": "c75f5e36c12f1753b3388e202341108f2241f7703bc68f6cf1ecaf3743026696",
+      "bytes": 142234,
+      "dimensions": [
+        1800,
+        1026
+      ],
+      "filename": "m41a_propstore_04.jpg",
+      "sourceWork": "Aliens (1986)",
+      "kind": "auction_production_prop_photograph_reference_only",
+      "visuallyInspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+      "role": "Rear three-quarter prop.",
+      "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/m41a_propstore_04.jpg"
+    },
+    {
+      "url": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg",
+      "sha256": "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519",
+      "bytes": 392837,
+      "dimensions": [
+        1300,
+        1040
+      ],
+      "filename": "m41a_neca_arsenal.jpg",
+      "sourceWork": "NECA Aliens Colonial Marines Arsenal Pack (2017)",
+      "kind": "manufacturer_product_photograph_reference_only",
+      "visuallyInspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected the full manufacturer photograph before v168-armorer-east-01; inventory reviewer separately inspected it after generation.",
+      "role": "Upper-left M41A miniature only: intact retractable stock, general silhouette; every other weapon, effect, accessory and background excluded from generation instructions.",
+      "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/m41a_neca_arsenal.jpg"
+    }
+  ],
+  "generationReferenceScope": "Only Propstore photographs 01 and 02 and the upper-left NECA M41A were supplied to the recorded calls. Other contact-sheet photographs were inspected but were not direct tool inputs.",
+  "reconstructionDecision": "E01 repeated the damaged stock and was excluded by QA. E02 restores a skeletal retractable stock from the licensed miniature; W01 preserves this correction. The compact upper muzzle remains derived from the modified auction prop.",
+  "limitations": [
+    "An original game armorer is carrying an adapted depiction of a referenced M41A; this is not a recreated named film character.",
+    "Stock correction and a shortened upper barrel combine two documented reference states, so no standard-production or 1:1 certification is claimed.",
+    "The gun is baked into a static full-body sprite for the matching existing weapon_m41a loadout; it is not a modular gun rig or a firing/reload animation.",
+    "Reference photographs remain outside the repository."
+  ],
+  "artisticallyApproved": false
+}

@@ -1,0 +1,832 @@
+{
+  "version": 168,
+  "baseCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+  "reviewDate": "2026-12-14",
+  "reviewer": "v168_references independent visual review",
+  "status": "EIGHT_SELECTED_STATIC_EXPORTS_REVIEWED_WITH_LIMITATIONS",
+  "fringeMethod": {
+    "predicate": "R>180 and R>2*G and R>2*B; count separately at alpha minima 1,32,128,240. RGB converted to signed integer before arithmetic.",
+    "interpretation": "Heuristic diagnostic, not a segmentation or quality certificate. Opaque costume/tool pixels may satisfy it. Raw previews can show RGB from alpha 0 pixels. All six humans were also inspected in an actual alpha-composited sheet, without a broad visible halo. Source PNG bytes untouched."
+  },
+  "limitations": [
+    "Review covers static source PNGs and diagnostic alpha composites. It does not replace native runtime scene, fallback, combat FX or animation tests.",
+    "Requested 35-degree camera, projected contact anchors and physical scale remain interpretations; no geometric 1:1 or final artistic certification.",
+    "All eight selected exports contain complete silhouettes, but none meets its full stated padding/occupancy contract. Human/Snake vertical margins are below 8 percent; Rhino height exceeds 80 percent occupancy. Exact measurements are recorded per image.",
+    "Hidden anatomical details cannot be certified from one static oblique view."
+  ],
+  "method": [
+    "Visually inspected all eight selected PNGs and the three original V145 human masters.",
+    "Inspected six primary NECA photographs, existing caste east views and the three Snake west candidates.",
+    "Applied actual RGBA alpha compositing on an opaque blue background for diagnostic views; original runtime PNG bytes were not modified.",
+    "Rechecked hashes, dimensions, alpha bounds, padding and pixel diagnostics independently.",
+    "Supplied approximate upper-rifle muzzle coordinates for the two Armorer orientations. Runtime and animation validation remain outside this visual review."
+  ],
+  "sourceReviews": [
+    "docs/art/v168/caste-reference-review.json",
+    "docs/art/v168/character-reference-review.json"
+  ],
+  "entries": [
+    {
+      "id": "pnj_synthetique_service__three_quarter_east",
+      "visuallyInspected": true,
+      "sourceMasterVisuallyInspected": true,
+      "decision": "PROVISIONALLY_ACCEPTABLE_WITH_RECORDED_LIMITATIONS",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "subjectId": "pnj_synthetique_service",
+      "facing": "east",
+      "sourceMaster": "assets/characters/individual_v145/pnj_synthetique_service.png",
+      "identityAndCostume": "Light beige-gray utility textiles, orange shoulder/collar trim, brown short hair, neck seam, work boots and bare empty hands match the observed V145 service identity. New face/chest are original reconstruction.",
+      "anatomyAndAsymmetry": "Complete head, two arms/hands, legs and boots. Right-hip pouch, wrench and orange tool handle are on the near wearer-right side, consistent with the V145 dorsal view.",
+      "visibleLimitations": [
+        "Raw preview showed edge colour; all detected red-dominant candidates have alpha below 32. The alpha-composited diagnostic shows no broad halo.",
+        "No combat weapon, rigid combat suit or bald combat-synthetic identity is introduced.",
+        "Front facial construction and utility-shirt chest layout were not determined by the V145 overhead source.",
+        "The explicit 8-percent margin requirement is not met vertically, despite a complete silhouette; see paddingContract for measurements."
+      ],
+      "path": "/workspace/scratch/2169bfb9f440/Aliens-Survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+      "bytes": 716654,
+      "alphaBounds32": [
+        384,
+        59,
+        787,
+        1269
+      ],
+      "paddingPxLTRB": [
+        384,
+        59,
+        412,
+        43
+      ],
+      "minimumPaddingPx": 43,
+      "minimumPaddingFractionOfCorrespondingDimension": 0.03277439024390244,
+      "redDominantPixelCountsByMinimumAlpha": {
+        "1": 925,
+        "32": 0,
+        "128": 0,
+        "240": 0
+      },
+      "alphaCounts": {
+        "zero": 1290914,
+        "low1to31": 13679,
+        "atLeast32": 268495
+      },
+      "exportPath": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "exportMatchesInspectedBytes": true,
+      "alphaCompositeInspected": true,
+      "renderedTransparencyReview": "No broad colored halo visible on the correctly alpha-composited blue diagnostic sheet. Raw preview can exaggerate hidden/very-low-alpha RGB.",
+      "paddingContract": {
+        "alphaThresholdUsed": 32,
+        "paddingFractionsLTRB": [
+          0.3202668890742285,
+          0.04496951219512195,
+          0.34361968306922436,
+          0.03277439024390244
+        ],
+        "opaqueBoundingBoxOccupancyWH": [
+          0.33611342785654713,
+          0.9222560975609756
+        ],
+        "entireVisibleSilhouetteWithinCanvas": true,
+        "requirement": "At least 8 percent clear margin on every side.",
+        "minMarginFractionRequested": 0.08,
+        "passesSidesLTRB": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "passes": false
+      }
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_west",
+      "visuallyInspected": true,
+      "sourceMasterVisuallyInspected": true,
+      "decision": "PROVISIONALLY_ACCEPTABLE_WITH_RECORDED_LIMITATIONS",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "subjectId": "pnj_synthetique_service",
+      "facing": "west",
+      "sourceMaster": "assets/characters/individual_v145/pnj_synthetique_service.png",
+      "identityAndCostume": "Same hair, service clothing, orange trim, neck seam, boots and bare empty hands as the east view.",
+      "anatomyAndAsymmetry": "Opposite flank authored without moving the right-hip tool pouch onto the visible left hip. Far-side pouch is not independently visible; occlusion is plausible, but its hidden attachment cannot be proved from this PNG.",
+      "visibleLimitations": [
+        "Raw preview showed edge colour; all detected red-dominant candidates have alpha below 32. The alpha-composited diagnostic shows no broad halo.",
+        "Face and garment details remain original reconstruction rather than a film character likeness.",
+        "The explicit 8-percent margin requirement is not met vertically, despite a complete silhouette; see paddingContract for measurements."
+      ],
+      "path": "/workspace/scratch/2169bfb9f440/Aliens-Survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c",
+      "bytes": 722079,
+      "alphaBounds32": [
+        384,
+        61,
+        778,
+        1271
+      ],
+      "paddingPxLTRB": [
+        384,
+        61,
+        421,
+        41
+      ],
+      "minimumPaddingPx": 41,
+      "minimumPaddingFractionOfCorrespondingDimension": 0.03125,
+      "redDominantPixelCountsByMinimumAlpha": {
+        "1": 1059,
+        "32": 0,
+        "128": 0,
+        "240": 0
+      },
+      "alphaCounts": {
+        "zero": 1294437,
+        "low1to31": 12125,
+        "atLeast32": 266526
+      },
+      "exportPath": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "exportMatchesInspectedBytes": true,
+      "alphaCompositeInspected": true,
+      "renderedTransparencyReview": "No broad colored halo visible on the correctly alpha-composited blue diagnostic sheet. Raw preview can exaggerate hidden/very-low-alpha RGB.",
+      "paddingContract": {
+        "alphaThresholdUsed": 32,
+        "paddingFractionsLTRB": [
+          0.3202668890742285,
+          0.04649390243902439,
+          0.3511259382819016,
+          0.03125
+        ],
+        "opaqueBoundingBoxOccupancyWH": [
+          0.3286071726438699,
+          0.9222560975609756
+        ],
+        "entireVisibleSilhouetteWithinCanvas": true,
+        "requirement": "At least 8 percent clear margin on every side.",
+        "minMarginFractionRequested": 0.08,
+        "passesSidesLTRB": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "passes": false
+      }
+    },
+    {
+      "id": "class_tech__three_quarter_east",
+      "visuallyInspected": true,
+      "sourceMasterVisuallyInspected": true,
+      "decision": "PROVISIONALLY_ACCEPTABLE_WITH_RECORDED_LIMITATIONS",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "subjectId": "class_tech",
+      "facing": "east",
+      "sourceMaster": "assets/characters/individual_v145/class_tech.png",
+      "identityAndCostume": "Padded communications cap, headset/microphone, olive rolled-sleeve clothes, worn rigid armor, right shoulder yellow marking, knee guards and boots correspond to the V145 original.",
+      "anatomyAndAsymmetry": "Complete body with empty hands; near wearer-right pouch, yellow tester, wrench and pliers are retained. The source does not establish hidden finger/forearm surfaces; fingerless-glove details are interpreted.",
+      "visibleLimitations": [
+        "Sparse coloured fringe is confined to very low alpha under the red-dominance check.",
+        "Visible face and front chest armor layout are reconstructed from an overhead body master.",
+        "The empty-hand pose does not establish a complete mine-deployment animation.",
+        "The explicit 8-percent margin requirement is not met vertically, despite a complete silhouette; see paddingContract for measurements."
+      ],
+      "path": "/workspace/scratch/2169bfb9f440/Aliens-Survivor/assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "sha256": "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee",
+      "bytes": 890007,
+      "alphaBounds32": [
+        306,
+        49,
+        839,
+        1271
+      ],
+      "paddingPxLTRB": [
+        306,
+        49,
+        360,
+        41
+      ],
+      "minimumPaddingPx": 41,
+      "minimumPaddingFractionOfCorrespondingDimension": 0.03125,
+      "redDominantPixelCountsByMinimumAlpha": {
+        "1": 91,
+        "32": 0,
+        "128": 0,
+        "240": 0
+      },
+      "alphaCounts": {
+        "zero": 1221510,
+        "low1to31": 16079,
+        "atLeast32": 335499
+      },
+      "exportPath": "assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "exportMatchesInspectedBytes": true,
+      "alphaCompositeInspected": true,
+      "renderedTransparencyReview": "No broad colored halo visible on the correctly alpha-composited blue diagnostic sheet. Raw preview can exaggerate hidden/very-low-alpha RGB.",
+      "paddingContract": {
+        "alphaThresholdUsed": 32,
+        "paddingFractionsLTRB": [
+          0.25521267723102586,
+          0.037347560975609755,
+          0.3002502085070892,
+          0.03125
+        ],
+        "opaqueBoundingBoxOccupancyWH": [
+          0.4445371142618849,
+          0.9314024390243902
+        ],
+        "entireVisibleSilhouetteWithinCanvas": true,
+        "requirement": "At least 8 percent clear margin on every side.",
+        "minMarginFractionRequested": 0.08,
+        "passesSidesLTRB": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "passes": false
+      }
+    },
+    {
+      "id": "class_tech__three_quarter_west",
+      "visuallyInspected": true,
+      "sourceMasterVisuallyInspected": true,
+      "decision": "PROVISIONALLY_ACCEPTABLE_WITH_RECORDED_LIMITATIONS",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "subjectId": "class_tech",
+      "facing": "west",
+      "sourceMaster": "assets/characters/individual_v145/class_tech.png",
+      "identityAndCostume": "Same padded cap, headset, olive clothes, armor and knee/boot construction as east.",
+      "anatomyAndAsymmetry": "Near wearer-left shoulder has no copied right-side yellow marking. Right-hip tools are not duplicated on the visible left side; far-side occlusion is plausible. Both hands remain empty.",
+      "visibleLimitations": [
+        "Sparse coloured fringe is confined to very low alpha under the red-dominance check.",
+        "Hidden far-side gear cannot be independently checked from this PNG.",
+        "Camera and limb posture are generated projections, not a measured rig turntable.",
+        "The explicit 8-percent margin requirement is not met vertically, despite a complete silhouette; see paddingContract for measurements."
+      ],
+      "path": "/workspace/scratch/2169bfb9f440/Aliens-Survivor/assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "sha256": "8c83b3951790049b66b2647ed6c068f2c5450bb0fab8f3dcc876c53c4f9a2b83",
+      "bytes": 822740,
+      "alphaBounds32": [
+        339,
+        48,
+        832,
+        1268
+      ],
+      "paddingPxLTRB": [
+        339,
+        48,
+        367,
+        44
+      ],
+      "minimumPaddingPx": 44,
+      "minimumPaddingFractionOfCorrespondingDimension": 0.03353658536585366,
+      "redDominantPixelCountsByMinimumAlpha": {
+        "1": 233,
+        "32": 0,
+        "128": 0,
+        "240": 0
+      },
+      "alphaCounts": {
+        "zero": 1250256,
+        "low1to31": 13072,
+        "atLeast32": 309760
+      },
+      "exportPath": "assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "exportMatchesInspectedBytes": true,
+      "alphaCompositeInspected": true,
+      "renderedTransparencyReview": "No broad colored halo visible on the correctly alpha-composited blue diagnostic sheet. Raw preview can exaggerate hidden/very-low-alpha RGB.",
+      "paddingContract": {
+        "alphaThresholdUsed": 32,
+        "paddingFractionsLTRB": [
+          0.2827356130108424,
+          0.036585365853658534,
+          0.3060884070058382,
+          0.03353658536585366
+        ],
+        "opaqueBoundingBoxOccupancyWH": [
+          0.41117597998331945,
+          0.9298780487804879
+        ],
+        "entireVisibleSilhouetteWithinCanvas": true,
+        "requirement": "At least 8 percent clear margin on every side.",
+        "minMarginFractionRequested": 0.08,
+        "passesSidesLTRB": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "passes": false
+      }
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_east",
+      "visuallyInspected": true,
+      "sourceMasterVisuallyInspected": true,
+      "decision": "PROVISIONALLY_ACCEPTABLE_WITH_RECORDED_LIMITATIONS",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "subjectId": "arch_ship_armorer",
+      "facing": "east",
+      "sourceMaster": "assets/characters/individual_v145/arch_ship_armorer.png",
+      "identityAndCostume": "Curled brown hair, safety goggles, olive work clothes, brown utility vest, dorsal tools, right-side tape roll, knee guards and dark work boots retained.",
+      "anatomyAndAsymmetry": "Right hand on rear pistol grip, left hand supporting fore-end; body, hands and rifle fit the image. Corrected E02 has an intact telescopic stock and descending butt plate, replacing the first attempt stub.",
+      "weapon": "M41A appearance is based partly on the modified Propstore auction prop. Upper barrel retains a shortened appearance; do not describe the rifle as a certified intact-film replica.",
+      "muzzle": {
+        "pixelApprox": [
+          1071,
+          353
+        ],
+        "imageDimensions": [
+          1199,
+          1312
+        ],
+        "uvApprox": [
+          0.8932443703085905,
+          0.2690548780487805
+        ],
+        "barrelAngleRadiansApprox": 0,
+        "angleUncertaintyRadians": 0.035,
+        "pixelUncertaintyApprox": 5,
+        "origin": "Upper rifle muzzle. Not the lower grenade-launcher opening around [1080,415].",
+        "calibrated3D": false
+      },
+      "visibleLimitations": [
+        "Only 15px bottom clearance at alpha 32; boots complete but framing is tight, not generous.",
+        "Upper barrel shortening is inherited from the modified prop reference.",
+        "The 17 detected opaque red-dominant pixels lie at x254..262/y370..374 on the red screwdriver handle, not on the outer alpha fringe.",
+        "Thin low-alpha edge color remains around parts of the silhouette.",
+        "The explicit 8-percent margin requirement is not met vertically, despite a complete silhouette; see paddingContract for measurements."
+      ],
+      "path": "/workspace/scratch/2169bfb9f440/generated_images/exec-aba43848-718d-48a1-9158-742cbc85eaf5.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e",
+      "bytes": 1118813,
+      "alphaBounds32": [
+        203,
+        52,
+        1088,
+        1297
+      ],
+      "paddingPxLTRB": [
+        203,
+        52,
+        111,
+        15
+      ],
+      "minimumPaddingPx": 15,
+      "minimumPaddingFractionOfCorrespondingDimension": 0.011432926829268292,
+      "redDominantPixelCountsByMinimumAlpha": {
+        "1": 116,
+        "32": 17,
+        "128": 17,
+        "240": 17
+      },
+      "alphaCounts": {
+        "zero": 1100550,
+        "low1to31": 17317,
+        "atLeast32": 455221
+      },
+      "exportPath": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "exportMatchesInspectedBytes": true,
+      "alphaCompositeInspected": true,
+      "renderedTransparencyReview": "No broad colored halo visible on the correctly alpha-composited blue diagnostic sheet. Raw preview can exaggerate hidden/very-low-alpha RGB.",
+      "paddingContract": {
+        "alphaThresholdUsed": 32,
+        "paddingFractionsLTRB": [
+          0.16930775646371976,
+          0.039634146341463415,
+          0.09257714762301918,
+          0.011432926829268292
+        ],
+        "opaqueBoundingBoxOccupancyWH": [
+          0.7381150959132611,
+          0.9489329268292683
+        ],
+        "entireVisibleSilhouetteWithinCanvas": true,
+        "requirement": "At least 8 percent clear margin on every side.",
+        "minMarginFractionRequested": 0.08,
+        "passesSidesLTRB": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "passes": false,
+        "requirementSource": "Armorer east initial prompt; E02 was a stock-only correction preserving the source image framing."
+      }
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_west",
+      "visuallyInspected": true,
+      "sourceMasterVisuallyInspected": true,
+      "decision": "PROVISIONALLY_ACCEPTABLE_WITH_RECORDED_LIMITATIONS",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "subjectId": "arch_ship_armorer",
+      "facing": "west",
+      "sourceMaster": "assets/characters/individual_v145/arch_ship_armorer.png",
+      "identityAndCostume": "Curled hair, goggles, rolled sleeves, utility vest, knee guards and boots retained. Intact telescopic stock remains visible.",
+      "anatomyAndAsymmetry": "Near left forearm supports fore-end; far right hand holds rear pistol grip. Right-side tape and tools are not duplicated on the near left side. Hidden attachment details cannot be certified from the opposite-flank PNG.",
+      "weapon": "M41A silhouette remains recognizable; upper-barrel shortening has the same source limitation as east.",
+      "muzzle": {
+        "pixelApprox": [
+          99,
+          335
+        ],
+        "imageDimensions": [
+          1199,
+          1312
+        ],
+        "uvApprox": [
+          0.08256880733944955,
+          0.2553353658536585
+        ],
+        "barrelAngleRadiansApprox": 3.141592653589793,
+        "angleUncertaintyRadians": 0.035,
+        "pixelUncertaintyApprox": 5,
+        "origin": "Upper rifle muzzle at left edge of rifle; not the lower grenade-launcher opening.",
+        "calibrated3D": false
+      },
+      "visibleLimitations": [
+        "30px bottom clearance at alpha 32; whole boots fit but margin is modest.",
+        "Detected red-dominant edge candidates are below alpha 32.",
+        "Right-side hidden gear can only be judged plausible under occlusion.",
+        "Upper barrel shortening remains; no certified 1:1 rifle replication.",
+        "The explicit 8-percent margin requirement is not met vertically, despite a complete silhouette; see paddingContract for measurements."
+      ],
+      "path": "/workspace/scratch/2169bfb9f440/generated_images/exec-3ab56dad-0f09-4301-95cb-0f5225d09f53.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "sha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4",
+      "bytes": 1192987,
+      "alphaBounds32": [
+        88,
+        45,
+        992,
+        1282
+      ],
+      "paddingPxLTRB": [
+        88,
+        45,
+        207,
+        30
+      ],
+      "minimumPaddingPx": 30,
+      "minimumPaddingFractionOfCorrespondingDimension": 0.022865853658536585,
+      "redDominantPixelCountsByMinimumAlpha": {
+        "1": 617,
+        "32": 0,
+        "128": 0,
+        "240": 0
+      },
+      "alphaCounts": {
+        "zero": 1089158,
+        "low1to31": 17376,
+        "atLeast32": 466554
+      },
+      "exportPath": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "exportMatchesInspectedBytes": true,
+      "alphaCompositeInspected": true,
+      "renderedTransparencyReview": "No broad colored halo visible on the correctly alpha-composited blue diagnostic sheet. Raw preview can exaggerate hidden/very-low-alpha RGB.",
+      "paddingContract": {
+        "alphaThresholdUsed": 32,
+        "paddingFractionsLTRB": [
+          0.07339449541284404,
+          0.03429878048780488,
+          0.17264386989157632,
+          0.022865853658536585
+        ],
+        "opaqueBoundingBoxOccupancyWH": [
+          0.7539616346955796,
+          0.9428353658536586
+        ],
+        "entireVisibleSilhouetteWithinCanvas": true,
+        "requirement": "At least 8 percent clear margin on every side.",
+        "minMarginFractionRequested": 0.08,
+        "passesSidesLTRB": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "passes": false
+      }
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_west",
+      "subjectId": "fr_snake_neca_2019",
+      "facing": "west",
+      "attemptId": "v168-snake-west-03",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "identityAndCostume": "Serpentine body, broad skeletal ventral fan, copper-brown cranial crest, dark green/black ventral material, pale fangs, lateral hooks and full bladed tail match the selected collector identity.",
+      "anatomyAndAsymmetry": "No humanoid arms or legs introduced. Head points left while body/fan remain oblique. Hook placement and hidden roots are reconstructed; exact count/geometry are not certified from the projection.",
+      "selectionReason": "W03 better preserves the larger fan surfaces and broad articulated tail segments seen in the manufacturer photos; W02 is greener/brighter and W01 more strongly inherits the prior generated master. Selection is based on morphology/material interpretation, not a proven halo cleanup.",
+      "projectionAndAppui": "Generated oblique west view. Proposed anchor near the lower tail bend at approximately [0.321289,0.958496] is visually plausible from projected points [440,988] and [547,975], not a measured 3D ground contact.",
+      "visibleLimitations": [
+        "Only 17px upper and 16px lower clearance at alpha 32. Whole crest and tail fit, but the explicit at-least-8-percent margin requirement is not met.",
+        "Tail posture is more extended along the ground than the old east view; no paired-frame animation consistency is claimed.",
+        "Exact hook count, jaw proportions and hidden rear-fan geometry remain interpreted.",
+        "Camera elevation 35 degrees, physical scale and geometric 1:1 are not certified.",
+        "Rear fan copper colour is established by the primary rear photo, but the rear fan surface is not directly demonstrated by this predominantly ventral oblique output."
+      ],
+      "path": "/workspace/scratch/2169bfb9f440/generated_images/exec-6f17d401-3282-494c-82e2-0957f7a6b202.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "2f49bebe40bc90c7f53495764343dd2ecfe7176f9b0711cb854d790ec446ddab",
+      "bytes": 1796384,
+      "alphaBounds32": [
+        118,
+        17,
+        1430,
+        1008
+      ],
+      "paddingPxLTRB": [
+        118,
+        17,
+        106,
+        16
+      ],
+      "minimumPaddingPx": 16,
+      "minimumPaddingFractionOfCorrespondingDimension": 0.015625,
+      "alphaCounts": {
+        "zero": 1172967,
+        "low1to31": 46810,
+        "atLeast32": 353087
+      },
+      "exportPath": "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png",
+      "exportMatchesInspectedBytes": true,
+      "visuallyInspected": true,
+      "alphaCompositeInspected": true,
+      "decision": "PROVISIONALLY_ACCEPTABLE_WITH_RECORDED_LIMITATIONS",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "renderedTransparencyReview": "No broad coloured halo visible after correct RGBA alpha compositing on blue; source PNG unchanged.",
+      "paddingContract": {
+        "alphaThresholdUsed": 32,
+        "paddingFractionsLTRB": [
+          0.07682291666666667,
+          0.0166015625,
+          0.06901041666666667,
+          0.015625
+        ],
+        "opaqueBoundingBoxOccupancyWH": [
+          0.8541666666666666,
+          0.9677734375
+        ],
+        "entireVisibleSilhouetteWithinCanvas": true,
+        "requirement": "At least 8 percent clear margin on every side.",
+        "minMarginFractionRequested": 0.08,
+        "passesSidesLTRB": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "passes": false
+      }
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_west",
+      "subjectId": "fr_rhino_neca_2020",
+      "facing": "west",
+      "attemptId": "v168-rhino-west-01",
+      "sourceWork": "NECA Kenner Tribute Rhino Alien original 51692 (2020)",
+      "identityAndCostume": "Original orange-amber material, dark maroon biomechanical ridges, massive arched cranial vault, forward horn, four clawed limbs, exposed jaw elements and short bladed tail are retained.",
+      "anatomyAndAsymmetry": "Five dorsal tubes are independently visible. The sixth expected region is occluded by the cranial vault. The large curved shoulder process is not counted as a sixth dorsal tube. Four limb/claw zones are distinct and complete.",
+      "dorsalTubeReview": {
+        "expectedByPrimaryFrontPhoto": 6,
+        "independentlyVisibleInOutput": 5,
+        "visibleTipPixelEstimates": [
+          [
+            562,
+            52
+          ],
+          [
+            390,
+            187
+          ],
+          [
+            799,
+            87
+          ],
+          [
+            656,
+            187
+          ],
+          [
+            609,
+            302
+          ]
+        ],
+        "notCountedShoulderProcessPixelEstimate": [
+          924,
+          311
+        ],
+        "occlusionConclusion": "Sixth dorsal-tube region hidden by the cranial vault; no claim that hidden tube geometry was independently verified."
+      },
+      "projectionAndAppui": "West-facing generated oblique stance. Four proposed projected claw contacts [215,910],[587,1068],[608,852],[1085,993] and anchor approximately [0.4449,0.8518] are visually plausible; no measured 3D ground plane is established.",
+      "visibleLimitations": [
+        "Upper 43px (3.83 percent) and lower 39px (3.48 percent) margins at alpha 32. Bounding-box width is 79.96 percent of the canvas (<=80 percent), but height is 92.69 percent (>80 percent), so the requested occupancy contract is not met vertically.",
+        "Only five dorsal tubes are independently visible; sixth-region occlusion must remain explicit.",
+        "Surface ridges, limb pose and translucency-to-painted-material interpretation are reconstructed.",
+        "No true manufacturer overhead/rear view was inspected; hidden surfaces remain uncertain.",
+        "Camera elevation 35 degrees, physical scale and geometric 1:1 are not certified."
+      ],
+      "path": "/workspace/scratch/2169bfb9f440/generated_images/exec-92e0a47a-3d48-41c8-a13c-eb0eebc44ab8.png",
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "sha256": "3f90708747816350a38d8658eea43fe1f8e38004db1beaa916686d58bb60fe6b",
+      "bytes": 1524276,
+      "alphaBounds32": [
+        131,
+        43,
+        1252,
+        1083
+      ],
+      "paddingPxLTRB": [
+        131,
+        43,
+        150,
+        39
+      ],
+      "minimumPaddingPx": 39,
+      "minimumPaddingFractionOfCorrespondingDimension": 0.034759358288770054,
+      "alphaCounts": {
+        "zero": 1008414,
+        "low1to31": 38930,
+        "atLeast32": 525700
+      },
+      "exportPath": "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png",
+      "exportMatchesInspectedBytes": true,
+      "visuallyInspected": true,
+      "alphaCompositeInspected": true,
+      "decision": "PROVISIONALLY_ACCEPTABLE_WITH_RECORDED_LIMITATIONS",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "renderedTransparencyReview": "No broad coloured halo visible after correct RGBA alpha compositing on blue; source PNG unchanged.",
+      "paddingContract": {
+        "alphaThresholdUsed": 32,
+        "paddingFractionsLTRB": [
+          0.09343794579172611,
+          0.03832442067736185,
+          0.10699001426533523,
+          0.034759358288770054
+        ],
+        "opaqueBoundingBoxOccupancyWH": [
+          0.7995720399429387,
+          0.9269162210338681
+        ],
+        "entireVisibleSilhouetteWithinCanvas": true,
+        "requirement": "At most 80 percent of canvas width and height, centered.",
+        "maxOccupancyRequested": 0.8,
+        "passesWidth": true,
+        "passesHeight": false,
+        "passes": false
+      }
+    }
+  ],
+  "previewReassessment": {
+    "affected": [
+      "V156 Snake east",
+      "V168 Snake west01",
+      "V168 Snake west02",
+      "V168 Snake west03"
+    ],
+    "initialAssessment": "Raw image previews led to a suspected broad halo. This motivated the earlier correction attempts.",
+    "correctiveEvidence": "RGBA alpha compositing against opaque RGB(26,52,77) does not show the broad halo. Fully transparent pixels may contain RGB shown by the raw preview.",
+    "finalConclusion": "Initial broad-halo defect claim withdrawn; W01/W02 are not proven bad-alpha outputs. W03 is preferred for source fidelity, not for a claimed cleanup.",
+    "rawPngBytesModified": false,
+    "recordsPolicy": "Preserve original preview-review reasons and the later reassessment, rather than rewriting the history."
+  },
+  "unselectedOutputChecks": [
+    {
+      "attemptId": "v168-armorer-east-01",
+      "pathLocalOnly": "/workspace/scratch/2169bfb9f440/generated_images/exec-b7582aa2-127f-49eb-8ca5-359122fbc4d6.png",
+      "reason": "Stock matched the broken/modified auction prop stub, not the intact stock visible in the NECA reference. Targeted stock correction E02 is selected.",
+      "correctionSatisfiesVisibleIssue": true
+    },
+    {
+      "attemptId": "v168-snake-west-01",
+      "sha256": "545034dcf2b7ea0b4c8944cf3380fd3d2b10666870546bdf38fcdf82c747464d",
+      "alphaCompositeInspected": true,
+      "conclusion": "No broad rendered halo; closer to old generated east style. W03 preferred for manufacturer-surface resemblance."
+    },
+    {
+      "attemptId": "v168-snake-west-02",
+      "sha256": "3b80f55380e29b4a51209efcbaecdad50f229e31d2597001e2e4eb66ef793dd1",
+      "alphaCompositeInspected": true,
+      "conclusion": "No broad rendered halo; stronger bright-green highlights than primary photos. W03 preferred."
+    }
+  ],
+  "qaArtifacts": [
+    {
+      "path": "docs/art/v168/qa-snake-west-alpha-composite.jpg",
+      "sha256": "314a4af761a18af81fcc0d8d3ae27cd587725202a61d64a85bf5f9c748478f3f",
+      "bytes": 239280,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sourceExports": [
+        {
+          "id": "fr_snake_neca_2019__three_quarter_west",
+          "sha256": "2f49bebe40bc90c7f53495764343dd2ecfe7176f9b0711cb854d790ec446ddab"
+        }
+      ],
+      "transformation": "Alpha-composite original RGBA over opaque RGB(26,52,77), preserve source dimensions, encode JPEG quality 95. No source pixels or source PNG bytes rewritten.",
+      "diagnosticOnly": true,
+      "usedByRuntime": false,
+      "protectedSourcePhotographsIncluded": false
+    },
+    {
+      "path": "docs/art/v168/qa-rhino-west-alpha-composite.jpg",
+      "sha256": "2c7abc8e02ab34ef0c1c2344414ef838ca0cb9f0ac000f4c4bc9822716cc3605",
+      "bytes": 334601,
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "sourceExports": [
+        {
+          "id": "fr_rhino_neca_2020__three_quarter_west",
+          "sha256": "3f90708747816350a38d8658eea43fe1f8e38004db1beaa916686d58bb60fe6b"
+        }
+      ],
+      "transformation": "Alpha-composite original RGBA over opaque RGB(26,52,77), preserve source dimensions, encode JPEG quality 95. No source pixels or source PNG bytes rewritten.",
+      "diagnosticOnly": true,
+      "usedByRuntime": false,
+      "protectedSourcePhotographsIncluded": false
+    },
+    {
+      "path": "docs/art/v168/qa-human-six-alpha-composite.jpg",
+      "sha256": "104bdd5c4c660c095535847de4521d2be9ceae711c67ed30439824bf726c4cd4",
+      "bytes": 254963,
+      "dimensions": [
+        1400,
+        1536
+      ],
+      "sourceExports": [
+        {
+          "id": "pnj_synthetique_service__three_quarter_east",
+          "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f"
+        },
+        {
+          "id": "pnj_synthetique_service__three_quarter_west",
+          "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c"
+        },
+        {
+          "id": "class_tech__three_quarter_east",
+          "sha256": "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee"
+        },
+        {
+          "id": "class_tech__three_quarter_west",
+          "sha256": "8c83b3951790049b66b2647ed6c068f2c5450bb0fab8f3dcc876c53c4f9a2b83"
+        },
+        {
+          "id": "arch_ship_armorer__three_quarter_east",
+          "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e"
+        },
+        {
+          "id": "arch_ship_armorer__three_quarter_west",
+          "sha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4"
+        }
+      ],
+      "transformation": "Alpha-composite original RGBA over opaque RGB(26,52,77); reduce each panel to fit 460x730 and arrange three columns/two rows with labels; encode JPEG quality 95. Diagnostic sheet only; not a runtime export.",
+      "diagnosticOnly": true,
+      "usedByRuntime": false,
+      "protectedSourcePhotographsIncluded": false
+    }
+  ],
+  "selectedExportCount": 8,
+  "allExportHashesMatchInspectedSourceBytes": true,
+  "runtimePngsModifiedByReviewer": false,
+  "protectedReferencePhotographsPublished": false
+}

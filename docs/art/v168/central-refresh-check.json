@@ -1,0 +1,16 @@
+{
+  "version": 168,
+  "repository": "darknigthmare/alien_base",
+  "branch": "main",
+  "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+  "tree": "79f02271ade1ed1c117e49882fd7e83c1f65a558",
+  "readOnly": true,
+  "recordedAtUtc": "2026-12-14 19:05:50 UTC",
+  "liveRefreshPerformed": true,
+  "headMatchesV167": true,
+  "priorReceipt": "docs/art/v167/central-refresh-check.json",
+  "readUrls": [
+    "https://api.github.com/repos/darknigthmare/alien_base/branches/main"
+  ],
+  "scope": "Live branch read returned the exact immutable commit/tree previously inspected in V167. Existing source and snapshot hashes are revalidated locally; no unseen branch or service outcome is asserted."
+}

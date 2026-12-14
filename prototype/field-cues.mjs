@@ -16,7 +16,7 @@ export function isFieldAlert(id) {
 export function observeField(run) {
   if (!queues.has(run)) queues.set(run, []);
 }
-export function signalField(run, id, x, y, angle = 0) {
+export function signalField(run, id, x, y, angle = 0, emitter) {
   const queue = queues.get(run);
   if (!queue) return;
   if (queue.length >= 64) {
@@ -25,7 +25,12 @@ export function signalField(run, id, x, y, angle = 0) {
     if (replace === -1) return;
     queue.splice(replace, 1);
   }
-  queue.push({id,x,y,angle,tick:run.tick,zone:run.zone});
+  const cue={id,x,y,angle,tick:run.tick,zone:run.zone};
+  // Optional presentation provenance. Legacy, support, NPC and vehicle calls
+  // keep their exact cue shape; no render attachment enters the simulation.
+  if(emitter?.kind==="player_primary"&&typeof emitter.crewId==="string"&&typeof emitter.weaponId==="string")
+    cue.emitter={kind:emitter.kind,crewId:emitter.crewId,weaponId:emitter.weaponId};
+  queue.push(cue);
 }
 export function consumeField(run) {
   const queue = queues.get(run);

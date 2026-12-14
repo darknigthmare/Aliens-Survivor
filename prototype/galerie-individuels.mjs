@@ -68,10 +68,14 @@ function paint() {
     $("view-coverage").textContent="Trois quarts : pile fixe dessinée depuis le sud, sans miroir. La palette couvre son emprise existante de trois cases sur trois ; les acteurs passent devant ou derrière son volume. Zénithale : le dessin V114 reste utilisé en mission, sans nouvel export dorsal.";
     $("projection").textContent="Trois quarts · volume fixe face sud";
   }
+  if(e.runtimeUse==="authored_hero_loadout"){
+    $("view-coverage").textContent="Trois quarts : flancs est et ouest dessinés, sans miroir. "+(e.weaponPresentation==="baked"?"Cette pose comprend le M41A du kit de l’armurier.":"Le technicien garde les mains libres ; ses mines sont déployées au sol.")+" Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.";
+  }
   $("source-work").textContent=e.sourceWork??e.work??e.source??e.origin??"voir la fiche de production";
   $("pose-caption").textContent=e.displayOnly?"Modèle d’inspection":["authored_interactive_prop_state","authored_floor_prop_state"].includes(e.runtimeUse)?"État "+propStateLabel:e.runtimeUse==="authored_static_obstacle"?"Pile de fret · fixe":e.runtimeUse==="authored_architecture_face"?"Module architectural · face sud":"Pose initiale";
   const uses={authored_floor_prop_state:"Clapet raccordé · au sol · état "+propStateLabel,authored_static_obstacle:"Fret raccordé · profondeur des acteurs",authored_interactive_prop_state:"Objet interactif raccordé · état "+propStateLabel,authored_architecture_face:"Parement sud raccordé · profondeur du terrain",authored_vehicle_renderer:"Véhicule raccordé · vue "+vehicleDirection+" "+vehicleState,authored_environment_renderer:"Structure de refroidissement raccordée · trois quarts",briefing:"Illustration du briefing du Derelict",authored_film_renderer:"Cycles de créature dédiés dans le jeu",existing_animated_weapon:"Galerie · couches d’arme animées existantes en jeu",gallery_existing_mount:"Galerie · engin monté existant en jeu",gallery_existing_effect:"Galerie · effet au sol existant en jeu"};
   $("runtime-use").textContent=uses[e.runtimeUse]??(e.displayOnly?"Galerie d’inspection":e.category==="prop"?"Décor ou objet raccordé":"Rendu raccordé · animations à compléter");
+  if(e.runtimeUse==="authored_hero_loadout")$("runtime-use").textContent="Opérateur raccordé · kit "+(e.heroWeaponId==="weapon_m41a"?"M41A":"mines au sol");
   if(individualSpriteForView(e.subjectId??id,e.projection??"topdown")?.supersedesView===id)$("runtime-use").textContent="Vue historique conservée ; la mission utilise la tenue actuelle.";
   $("source-link").href=e.src;$("file-size").textContent=ready?resource.image.naturalWidth+" × "+resource.image.naturalHeight+" px":"—";
   $("inspection-status").textContent=id+" · "+(ready?"image chargée · ancrage et ratio conservés":resource?.failed?"chargement impossible · le jeu conserve son rendu de secours":"chargement de l’image…");

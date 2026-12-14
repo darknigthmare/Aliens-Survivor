@@ -621,6 +621,48 @@ for entry in latest_views["entries"]:
     check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
 paths |= v167_paths
 assert len(paths) == latest_record["totalPngCount"] == 812 + len(v167_paths) == 816
+
+# V168 adds six original-character flanks and two complementary collector flanks.
+# Its explicit subject/equipment inventory does not broaden earlier guards.
+latest_record = load_json("data/art-runtime-reconciliation.v168.json")
+assert latest_record["version"] == "1.68"
+previous_latest = latest_record["previousReconciliation"]
+assert previous_latest["path"] == "data/art-runtime-reconciliation.v167.json"
+assert sha256((ROOT / previous_latest["path"]).read_bytes()).hexdigest() == previous_latest["sha256"]
+assert previous_latest["totalPngCount"] == len(paths) == 816
+latest_views = pinned_manifest(latest_record["individualManifest"], "data/individual-sprites-v168.json")
+v168_paths = {row["path"] for row in latest_views["entries"]}
+assert len(latest_views["entries"]) == len(v168_paths) == latest_record["newPngCount"] == latest_record["newRuntimePngCount"] == 8
+assert latest_record["newInspectionPngCount"] == latest_record["aliasReuseCount"] == latest_record["newGameplayIdentities"] == 0
+assert latest_record["newCatalogueSubjects"] == [] and not paths & v168_paths
+v168_subjects = {
+    "class_tech": ("hero", "weapon_mines", "deployed"),
+    "arch_ship_armorer": ("hero", "weapon_m41a", "baked"),
+    "pnj_synthetique_service": ("npc", None, None),
+    "fr_snake_neca_2019": ("enemy", None, None),
+    "fr_rhino_neca_2020": ("enemy", None, None),
+}
+assert {(entry["subjectId"], entry["facing"]) for entry in latest_views["entries"]} == {
+    (subject, side) for subject, (category, _, _) in v168_subjects.items()
+    for side in (("west",) if category == "enemy" else ("east", "west"))}
+for entry in latest_views["entries"]:
+    category, weapon, presentation = v168_subjects[entry["subjectId"]]
+    folder = "enemies" if category == "enemy" else "characters"
+    assert entry["id"] == entry["subjectId"] + "__three_quarter_" + entry["facing"]
+    assert entry["path"] == "assets/" + folder + "/individual_v168/" + entry["id"] + ".png"
+    assert entry["category"] == category and entry["projection"] == "three-quarter"
+    assert not entry.get("reuseOf") and not entry.get("displayOnly")
+    assert entry["mirrorSafe"] is False and entry["directionCoverage"] == [entry["facing"] + "_authored"]
+    if entry["facing"] == "west":
+        assert entry["projectionDefault"] is False
+    if category == "hero":
+        assert entry["runtimeUse"] == "authored_hero_loadout"
+        assert entry["heroWeaponId"] == weapon and entry["weaponPresentation"] == presentation
+    if category != "enemy":
+        assert entry["sourceWork"] == "ORI"
+    check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
+paths |= v168_paths
+assert len(paths) == latest_record["totalPngCount"] == 816 + len(v168_paths) == 824
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 + {len(v160_paths)} v160 + {len(v161_paths)} v161 + {len(v162_paths)} v162 + {len(v163_paths)} v163 + {len(v164_paths)} v164 + {len(v165_paths)} v165 + {len(v166_paths)} v166 + {len(v167_paths)} v167 PNGs verified ({len(paths)} total), including inspection-only art, retained historical images and explicit shared-file reuse.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 + {len(v160_paths)} v160 + {len(v161_paths)} v161 + {len(v162_paths)} v162 + {len(v163_paths)} v163 + {len(v164_paths)} v164 + {len(v165_paths)} v165 + {len(v166_paths)} v166 + {len(v167_paths)} v167 + {len(v168_paths)} v168 PNGs verified ({len(paths)} total), including inspection-only art, retained historical images and explicit shared-file reuse.")

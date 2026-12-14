@@ -22,7 +22,11 @@ jobs:
       - name: Install PNG validation dependency
         run: |
           python3 -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/requirements-art-validation.txt
-      - name: Validate V167 original NPC flanks
+      - name: Validate V168 Marine loadouts, service synthetic and collector flanks
+        run: |
+          python3 scripts/validate_individual_sprites_v168.py
+          node scripts/audit_individual_runtime_v168.mjs
+      - name: Preserve V167 original NPC flanks
         run: |
           python3 scripts/validate_individual_sprites_v167.py
           node scripts/audit_individual_runtime_v167.mjs

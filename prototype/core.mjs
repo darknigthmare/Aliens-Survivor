@@ -1254,7 +1254,8 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
     // v1.26 (BL-COH-39) : armes de la franchise sans échantillon : repère synthétisé par motif de tir.
     const shotCue=weaponCues[id]??(w.pattern?"pat_"+w.pattern:null);
-    if (shotCue) signalField(s,shotCue,p.x,p.y,a);
+    if (shotCue) signalField(s,shotCue,p.x,p.y,a,state===p&&id==="weapon_m41a"
+      ?{kind:"player_primary",crewId:s.crewId,weaponId:id}:undefined);
     if(id==="weapon_sentry"){
       for(const point of network??[p])placeSentry(s,Math.atan2(target.y-point.y,target.x-point.x),{x:point.x,y:point.y,expires:s.tick+1800,damage:power,interval:evolved?12:18,range:300+rank*10+(evolved?50:0)});
     }else if(id==="weapon_mines"){
