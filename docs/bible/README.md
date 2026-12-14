@@ -60,7 +60,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 189 | [Facehuggers, Warden et terrain en trois quarts V1.52](189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md) | 101 |
 | 190 | [Synthétiques et extraction en trois quarts V1.53](190_V153_SYNTHETIQUES_ET_EXTRACTION.md) | 87 |
 | 197 | [Rhino des Archives et agent colonial V1.60](197_V160_RHINO_ET_AGENT_COLONIAL.md) | 121 |
-| 198 | [Générateurs en trois quarts et profondeur V1.61](198_V161_GENERATEURS_ET_PROFONDEUR.md) | 77 |
+| 198 | [Générateurs en trois quarts et profondeur V1.61](198_V161_GENERATEURS_ET_PROFONDEUR.md) | 80 |
 | 196 | [Auriga, costume dorsal et orientations V1.59](196_V159_AURIGA_ET_DIRECTIONS.md) | 102 |
 | 195 | [Tenues cohérentes et soldat de l’Auriga V1.58](195_V158_TENUES_ET_AURIGA.md) | 106 |
 | 194 | [Call, récupération, flancs des véhicules et secours V1.57](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) | 115 |

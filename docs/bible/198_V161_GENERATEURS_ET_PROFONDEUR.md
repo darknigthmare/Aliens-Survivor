@@ -47,6 +47,7 @@ Le [bilan de validation](../art/v161/validation-summary.json) regroupe les résu
 
 - [Suite Node complète](../art/v161/node-validation.json) : **1 883 tests réussis dans 212 fichiers**, sans échec, annulation ou test ignoré. L’empreinte des modules est identique avant et après l’exécution.
 - [Validations Python](../art/v161/python-validation.json) : **20 contrôles réussis**, couvrant la bible, l’expansion, les manifestes V145 à V161 et l’inventaire global des PNG.
+- [Validations du terrain V144](../art/v161/terrain-validation.json) : **six contrôles supplémentaires réussis**, soit **26 validateurs Python** au total. Les [trois contrôles négatifs du branchement](../art/v161/terrain-hook-negative-controls.json) confirment qu’un appel absent, un corps envoyé à la mauvaise file ou une étiquette débranchée sont toujours rejetés.
 - [Galerie à deux largeurs](../art/v161/gallery-dom-checks.json) : quatre sélections à 620 et 350 pixels, passage entre les deux projections et conservation des liens de campagne.
 - [Construction web et autonome](../art/v161/build-validation.json) : six pages autonomes, huit comparaisons d’empreintes des nouveaux PNG et contrôle des modules de rendu exportés.
 - [Navigation du code empaqueté](../art/v161/navigation-bundled.json) : **254 destinations vérifiées**, dont les 252 historiques et les deux nouveaux liens avec projection et paramètre de campagne.
@@ -69,6 +70,8 @@ Les planches de [la base en expédition](../art/v161/generator-base-runtime.png)
 Le lot ajoute des vues à deux sujets déjà présents. Il n’ajoute aucune caste et ne modifie pas le traitement du Panther, qui reste réservé à l’inspection. Les trois rendus historiques de Runner, Protomorphe et Isolation restent distincts du compteur individuel, comme documenté en V160.
 
 L’assertion historique du test V160 porte maintenant sur le catalogue assemblé jusqu’à V160. Elle continuait auparavant à considérer toute nouvelle vue future comme une modification de V160. Les contrôles d’identité des anciennes définitions restent actifs ; les nouvelles vues et leur sélection sont vérifiées par les tests V161.
+
+Le [premier passage CI V161](https://github.com/darknigthmare/Aliens-Survivor/actions/runs/49241687595) a signalé un crochet absent dans le validateur historique du terrain V144 après réussite de la suite Node et de la construction autonome. Ce validateur cherchait littéralement `dessinerTerrain(ctx,s)`. L’appel V161 ajoute les deux fonctions de dessin différé ; sa forme exacte est maintenant acceptée dans la liste d’évolutions de rendu, comme celle de V147 l’était déjà. Le registre historique, les limites de crochets et les contrôles de simulation restent actifs. Le correctif ne change aucun module du jeu ni aucun PNG.
 
 ## Limites et suite
 

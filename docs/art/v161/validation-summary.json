@@ -7,7 +7,7 @@
     "nodeTests": 1883,
     "nodeTestFiles": 212,
     "nodeFailures": 0,
-    "pythonValidations": 20,
+    "pythonValidations": 26,
     "pythonFailures": 0,
     "webBuilds": 1,
     "standalonePages": 6,
@@ -18,7 +18,8 @@
     "preservedHistoricalDestinations": 252,
     "nativeScenes": 7,
     "pixelComparisonsWithV160": 15,
-    "pixelComparisonsIdentical": true
+    "pixelComparisonsIdentical": true,
+    "terrainHookNegativeControls": 3
   },
   "accounting": {
     "newPngs": 2,
@@ -59,6 +60,14 @@
     {
       "path": "docs/art/v161/runtime-audit-current.json",
       "sha256": "6682e780092ada8746bf4e662a8df6b1d529b7963053e35c4fcce0aae182c54a"
+    },
+    {
+      "path": "docs/art/v161/terrain-validation.json",
+      "sha256": "3a5a8ad1095630ced0b92c80400e5e3ba3d9f53fc4a05adcc9925a1059ed9213"
+    },
+    {
+      "path": "docs/art/v161/terrain-hook-negative-controls.json",
+      "sha256": "1ff91f2e8f3ccbd2e238e22a4d2401881332bf646afc95a3d25fb668fd79613b"
     }
   ],
   "limits": [
@@ -66,5 +75,16 @@
     "No complete animation cycle or film 1:1 approval. These generator props are original ORI project designs.",
     "Historical rescue accessories outside the actor depth queues retain their existing drawing order.",
     "Branch work in draft PR #121; this report does not assert a deployment or CI run of the future commit."
-  ]
+  ],
+  "ciFollowup": {
+    "firstRun": "https://github.com/darknigthmare/Aliens-Survivor/actions/runs/49241687595",
+    "firstRunConclusion": "failure",
+    "firstRunCommit": "83bfc7e91010bed39bf61cf588744368b1d93230",
+    "failure": "Historical terrain validator searched for the literal pre-V161 dessinerTerrain(ctx,s) call.",
+    "correction": "Accept the exact V161 actor/overlay callback form as an explicit rendering evolution; retain legacy hooks, limits and simulation checks.",
+    "runtimeAndPngsChanged": false,
+    "targetedValidatorsPassed": 6,
+    "invalidHookFixturesRejected": 3,
+    "futureCiResult": "Not asserted in this local report; see the PR checks for the final commit."
+  }
 }
