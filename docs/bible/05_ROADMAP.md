@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.57 — 14 décembre 2026
+
+Le [lot V157](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) ajoute cinq PNG et réemploie le commando V154 pour le chef de récupération : Call et le technicien caméra en trois quarts, APC ouest, Cheyenne ouest en vol et posé. La caméra ne tire plus ; le caisson médical suit le toit et le tri de profondeur de son porteur. Les références du costume et du visage de Call sont maintenant inspectées, avec les chaussures toujours reconstruites depuis une description. La couverture passe à **32 identités d'ennemis sur 93**, laissant **61 vues trois quarts manquantes**. Les cycles, les autres directions, les anciennes dorsales discordantes et les essais sur appareils physiques restent ouverts. La livraison se suit dans la PR #121.
+
 ## Suivi V1.56 — 14 décembre 2026
 
 Le [lot V156](193_V156_CASTES_VEHICULES_ET_EFFETS.md) raccorde six PNG, le Snake collector dans les Archives, les poses de l’APC et du Cheyenne au sol, une structure de refroidissement et trois sons contextuels avec souffle de propulsion. Les 29 identités d’ennemis couvertes en trois quarts se comptent sur 93 ; les 64 autres restent explicitement manquantes. Call reste en attente de références photographiques exploitables. Les cycles d’animation, les orientations supplémentaires, l’usine complète et les vérifications sur appareils physiques restent ouverts. La livraison est suivie dans la PR #121.

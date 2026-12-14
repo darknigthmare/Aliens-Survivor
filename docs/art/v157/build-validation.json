@@ -1,0 +1,1772 @@
+{
+  "version": 157,
+  "passed": true,
+  "web": true,
+  "standalonePages": 6,
+  "assetHashChecks": 24,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_web.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.63,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 5.46,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Accueil.html — 142 modules, 216 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.06,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Marine.html — 92 modules, 245 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.11,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.61,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Individuels.html — 55 modules, 193 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 4,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor.html — 141 modules, 689 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.39,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v157/builds/Aliens-Survivor-Expeditions.html — 195 modules, 458 ressources de module\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8"
+    },
+    {
+      "build": "web",
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955"
+    },
+    {
+      "build": "web",
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+      "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c"
+    },
+    {
+      "build": "web",
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "sha256": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+      "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "sha256": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+      "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "sha256": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+      "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "sha256": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+    }
+  ],
+  "limitations": [
+    "Standalone files built and image bytes verified; no interactive browser playtest performed."
+  ],
+  "bundledMissionNavigation": {
+    "version": 157,
+    "passed": true,
+    "assetAccounting": {
+      "catalogEntriesAdded": 6,
+      "newPngs": 5,
+      "historicalReuses": 1,
+      "distinctCatalogFiles": 193,
+      "reuse": {
+        "id": "fr_wy_recovery_lead__three_quarter_east",
+        "reuseOf": "fr_wy_commando__three_quarter_east",
+        "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+        "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+      }
+    },
+    "newBatchDestinations": [
+      {
+        "spriteId": "fr_call_copy__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter",
+        "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "fr_wy_recovery_lead__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter",
+        "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "fr_wy_recovery_tech__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter",
+        "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "vehicle_m577__three_quarter_west",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter",
+        "note": "APC M577 pilotable : flanc ouest en conduite ou à l’arrêt, cap ouest ±7,5°. Les autres directions utilisent leur pose dédiée ou le rendu dorsal. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "vehicle_ud4l__landed_three_quarter_west",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter",
+        "note": "Cheyenne pilotable depuis la plateforme : train sorti au sol, cap ouest ±7,5°. Le vol possède sa propre vue. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "vehicle_ud4l__three_quarter_west",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter",
+        "note": "Cheyenne pilotable depuis la plateforme : train rentré en vol, cap ouest ±7,5°. La pose au sol possède sa propre vue. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      }
+    ],
+    "artifact": "Aliens-Survivor-Individuels.html",
+    "standalonePagesPresent": 6,
+    "method": "Read generated HTML anchors and import map, execute the actual bundled navigation module in vm.SourceTextModule with a minimal DOM interface, then resolve each emitted link against the generated file. Optional web check resolves its actual static anchors.",
+    "anchors": {
+      "mission-launch": "./Aliens-Survivor.html",
+      "world-launch": "./Aliens-Survivor-Expeditions.html"
+    },
+    "webNavigation": {
+      "artifact": "prototype/galerie-individuels.html",
+      "anchors": {
+        "mission-launch": "./index.html",
+        "world-launch": "./expedition.html"
+      },
+      "destinationFilesExist": true,
+      "scope": "Static web anchor resolution only; bundled runtime navigation is exercised below."
+    },
+    "bundledNavigationSha256": "1d11920b3a051e34b3ed0f21de47e18b2a01f7cb3873a369b96b361b9df5b9a4",
+    "catalogEntries": 205,
+    "destinationChecks": 243,
+    "allDestinationFilesExist": true,
+    "selectedCameraRetained": true,
+    "westVehicleStateAndHeadingNotes": true,
+    "lockedArchiveLinkRemoved": true,
+    "browserValidated": false,
+    "checks": [
+      {
+        "spriteId": "annalee_call",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_apc_driver",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_colonist",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_company_scientist",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_expedition_scientist",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_inmate",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_scavenger",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_ship_armorer",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_synth_2093",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_synth_2122",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_synth_2142",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "arch_tug_crew",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "bishop",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "carter_burke",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "class_scout",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "class_tech",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "cpl_dietrich",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "cpl_ferro",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "crowe",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_andy_reprogrammed",
+        "destination": "mission_survival_f24",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_andy_reprogrammed",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_ash",
+        "destination": "mission_survival_f79",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_ash",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_bishop_copy",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_bloodburster",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_bloodburster",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_call_copy",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_colonial_agent",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_david",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_david",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_cultist",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_drone",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_runner",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_f97_auriga_soldier",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_f97_chestburster",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_f97_facehugger",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_facehugger_swarm",
+        "destination": "mission_survival_f24",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_facehugger_swarm",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_failed_clone",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_crusher",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_pathogen_brute",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_pathogen_popper",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_pathogen_stalker",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_spitter",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_synth_guardian",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_synth_incinerator",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_synth_sniper",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_synth_warden",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_fte_working_joe",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_hammerpede",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_hammerpede",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_infected_fifield",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_infected_fifield",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_iso_facehugger",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_isolation_drone",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_joe_hazard",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_lethe_cult_gunner",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_lethe_cultist",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_merc_gunner",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_merc_smuggler",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_neomorph",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_neomorph",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_offspring",
+        "destination": "mission_survival_f24",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_offspring",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_praetorian",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_protomorph",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_protomorph",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_raven",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_red_warrior",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_resurrection_warrior",
+        "destination": "mission_survival_f97",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_resurrection_warrior",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_rogue_king",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_rook",
+        "destination": "mission_survival_f24",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_rook",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_runner",
+        "destination": "mission_survival_f92",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_runner",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_seegson_marshal",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_seegson_security",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_sevastopol_looter",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_sevastopol_survivor",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_spore_pod",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_spore_pod",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_trilobite",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_trilobite",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_upp_gunner",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_upp_officer",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_upp_soldier",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_walter_copy",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_combat_synth",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_commando",
+        "destination": "mission_survival_f92",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_commando",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_heavy_pmc",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_pmc",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_pmc_officer",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_pmc_shotgunner",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_recovery_lead",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_wy_recovery_tech",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "lieutenant_gorman",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_armurier_comptoir",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_colon_survivant",
+        "destination": "mission_extract",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_colon_survivant",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_detenu_fiorina",
+        "destination": "mission_survival_f92",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_detenu_fiorina",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_equipage_civil",
+        "destination": "mission_survival_f79",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_equipage_civil",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_garde_colonie",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_marine_isole",
+        "destination": "mission_extract",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_marine_isole",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_medecin_colonie",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_personnel_compagnie",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_pillard_guetteur",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_survivant_sevastopol",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_synthetique_service",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "pnj_technicien_poste",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_base_generator",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_base_generator_destroyed",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_derelict_exterior",
+        "destination": "mission_survival_derelict",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "prop_derelict_floor",
+        "destination": "mission_survival_derelict",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_derelict_wall",
+        "destination": "mission_survival_derelict",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_engineer_floor",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_engineer_floor",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_engineer_niche",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_engineer_niche",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_engineer_pillar",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_engineer_pillar",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_space_jockey",
+        "destination": "mission_survival_derelict",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "robert_frost",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "sergeant_apone",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "spunkmeyer",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "walter",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_ak4047",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_auriga_pistol",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_backup_pistol",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_bolt_gun",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_cattle_prod",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_christie_sleeve_guns",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_dt57_medved",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_f44aa",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_fiorina_axe",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_fiorina_lead",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_fiorina_torch",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_hand_welder",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_harpoon_gun",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_ion_torch",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_ithaca37",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_kramer_ar",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_kramer_magnum",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_l33_pike",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m39_smg",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m41a",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m41a2",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m41a_mk2",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m41ae2",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m4a3",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m56",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m5_rpg",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_m83_sadar",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_maintenance_jack",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_motion_tracker",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_nsg23",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_ocap91_volcan",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_pistol",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_power_loader",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_prometheus_carbine",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_seegson_revolver",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_sevastopol_flamethrower",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_type88_har",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_u1_launcher",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "weapon_xm99a",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "wierzbowski",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "world_civilian_elio",
+        "destination": "fury161",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "world_civilian_ivo",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "world_civilian_mina",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "world_civilian_sora",
+        "destination": "planet4",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_praetorian",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_warrior",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_deacon",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_deacon",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_newborn",
+        "destination": "mission_survival_f97",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_newborn",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_romulus_warrior",
+        "destination": "mission_survival_f24",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_romulus_warrior",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_burster",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_burster__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_dd_charger",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_crusher",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_facehugger",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_facehugger__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_deacon__three_quarter_east",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_deacon__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_newborn__three_quarter_east",
+        "destination": "mission_survival_f97",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_newborn__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_dd_chestburster__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_dd_guardian",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_dd_guardian__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_neomorph__three_quarter_east",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_neomorph__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_rogue_king__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_trilobite__three_quarter_east",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_trilobite__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_fte_pathogen_brute__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_fte_pathogen_popper__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_fte_pathogen_stalker__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_infected_fifield__three_quarter_east",
+        "destination": "mission_survival_p12",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_infected_fifield__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_offspring__three_quarter_east",
+        "destination": "mission_survival_f24",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_offspring__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_spore_pod__three_quarter_east",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_spore_pod__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_bloodburster__three_quarter_east",
+        "destination": "mission_survival_c17",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_bloodburster__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_f97_chestburster__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_fte_synth_guardian__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_f97_facehugger__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_facehugger_swarm__three_quarter_east",
+        "destination": "mission_survival_f24",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_facehugger_swarm__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_fte_synth_warden__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_ash__three_quarter_east",
+        "destination": "mission_survival_f79",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_ash__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_fte_working_joe__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_andy_reprogrammed__three_quarter_east",
+        "destination": "mission_survival_f24",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_andy_reprogrammed__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_walter_copy__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_wy_commando__three_quarter_east",
+        "destination": "mission_survival_f92",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_wy_commando__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_mantis_neca_2016",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_mantis_neca_2016__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "prop_hadley_uplink__three_quarter",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "prop_hadley_uplink__topdown",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "prop_space_jockey__three_quarter_east",
+        "destination": "mission_survival_derelict",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "vehicle_ud4l__three_quarter_east",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_bishop_copy__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_snake_neca_2019",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "topdown"
+      },
+      {
+        "spriteId": "fr_snake_neca_2019__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "prop_aps_cooling_tower__three_quarter",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "vehicle_m577__three_quarter_east",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "vehicle_ud4l__landed_three_quarter_east",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter"
+      },
+      {
+        "spriteId": "fr_call_copy__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter",
+        "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "fr_wy_recovery_lead__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter",
+        "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "fr_wy_recovery_tech__three_quarter_east",
+        "destination": "mission_salvage",
+        "filename": "Aliens-Survivor.html",
+        "projection": "three-quarter",
+        "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "vehicle_m577__three_quarter_west",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter",
+        "note": "APC M577 pilotable : flanc ouest en conduite ou à l’arrêt, cap ouest ±7,5°. Les autres directions utilisent leur pose dédiée ou le rendu dorsal. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "vehicle_ud4l__landed_three_quarter_west",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter",
+        "note": "Cheyenne pilotable depuis la plateforme : train sorti au sol, cap ouest ±7,5°. Le vol possède sa propre vue. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      },
+      {
+        "spriteId": "vehicle_ud4l__three_quarter_west",
+        "destination": "hadley",
+        "filename": "Aliens-Survivor-Expeditions.html",
+        "projection": "three-quarter",
+        "note": "Cheyenne pilotable depuis la plateforme : train rentré en vol, cap ouest ±7,5°. La pose au sol possède sa propre vue. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+      }
+    ]
+  }
+}

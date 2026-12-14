@@ -134,6 +134,12 @@ export const ROSTER_IDS = Object.freeze(ROSTER.map(r => r.id));
 export const isRoster = type => Object.hasOwn(ROSTER_BY_ID, type);
 export const rosterFamily = type => ROSTER_BY_ID[type]?.family ?? null;
 
+// V157 : le technicien F92 porte une caméra. Son hostilité et ses déplacements
+// d'escouade restent une simulation ORI ; rWindup/rReady servent au cadrage.
+// Exception runtime : les statistiques v1.42 et les champs/IDs sauvegardés
+// restent inchangés, mais leur ancien tir cinétique n'est plus exécuté.
+export const rosterUsesCamera = type => type === "fr_wy_recovery_tech";
+
 // Statistiques fusionnées dans `stats` de core.mjs (mêmes clés que les ennemis existants).
 export const ROSTER_STATS = Object.freeze(Object.fromEntries(WITH_FACTIONS.map(r => [r.id, Object.freeze({
   hp: r.hp, r: r.r, speed: r.speed, damage: r.damage, xp: r.xp, family: r.family, archetype: r.archetype,
@@ -198,7 +204,10 @@ export function stepRoster(s, e, d, ctx) {
   }
   if (kind === "ranged" && e.family === "human") {
     const def = ROSTER_BY_ID[e.type], n = def.burst ?? 1; // la rafale se lit dans le registre : l'ennemi ne la porte pas
-    return stepSquad(s, e, d, ctx, t, () => { for (let k = 0; k < n; k++) ctx.shoot(e, e.rAngle + (k - (n - 1) / 2) * .09, def.shotDamage ?? 6, def.shot ?? "kinetic"); });
+    return stepSquad(s, e, d, ctx, t, () => {
+      if (rosterUsesCamera(e.type)) return;
+      for (let k = 0; k < n; k++) ctx.shoot(e, e.rAngle + (k - (n - 1) / 2) * .09, def.shotDamage ?? 6, def.shot ?? "kinetic");
+    });
   }
   if (kind === "ranged") {
     if (e.rWindup > 0) {

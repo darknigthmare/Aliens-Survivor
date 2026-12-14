@@ -1,7 +1,7 @@
 // Rendu Canvas procédural des ennemis de la franchise (prototype v1.25).
 // PROTOTYPE : silhouettes lisibles par forme (`look.shape`), couleurs de famille, aucune image, aucun
 // sprite de référence. Rien ici n'est une validation de fidélité visuelle (bible 03, 04).
-import {ROSTER_BY_ID} from "./franchise-roster.mjs";
+import {ROSTER_BY_ID,rosterUsesCamera} from "./franchise-roster.mjs";
 import {CASTE_SHAPES} from "./castes-v142.mjs"; // v1.42 : silhouettes géométriques BLOCKOUT
 import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
@@ -146,7 +146,8 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   }
   ctx.restore();
   // Télégraphie : bond, charge ou tir (rWindup) ; ligne et anneau lisibles avant l'impact.
-  if (e.rWindup > 0) {
+  // V157 : le cadrage du technicien caméra n'annonce pas un tir et ne produit aucun flash.
+  if (e.rWindup > 0 && !rosterUsesCamera(e.type)) {
     ctx.save(); ctx.strokeStyle = e.archetype === "ranged" ? "#e8c35a" : "#ff9a6a"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
     ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + Math.cos(e.rAngle) * 170, e.y + Math.sin(e.rAngle) * 170); ctx.stroke();
     ctx.restore();

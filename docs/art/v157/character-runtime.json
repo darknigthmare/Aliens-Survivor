@@ -1,0 +1,690 @@
+{
+  "version": 157,
+  "method": "Actual drawFranchiseEnemy on @napi-rs/canvas with decoded source PNGs; texture-cache origins and native transforms traced at drawImage calls.",
+  "scope": "Three retained enemy identities, labelled historical east counterparts, authored east poses and unsupported west tactical fallback. No vehicles.",
+  "dimensions": [
+    1920,
+    2546
+  ],
+  "panelDimensions": [
+    620,
+    644
+  ],
+  "commonZoom": 6,
+  "commonGroundPivot": {
+    "x": 310,
+    "y": 415.65
+  },
+  "sources": [
+    {
+      "id": "fr_call_copy",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV157": false,
+      "reuseOf": "annalee_call",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "mirrorSafe": null
+    },
+    {
+      "id": "fr_call_copy__three_quarter_east",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "fromV157": true,
+      "reuseOf": null,
+      "anchor": [
+        0.47,
+        0.955
+      ],
+      "widthFactor": 4,
+      "mirrorSafe": false
+    },
+    {
+      "id": "fr_wy_recovery_tech",
+      "path": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+      "sha256": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV157": false,
+      "reuseOf": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "mirrorSafe": null
+    },
+    {
+      "id": "fr_wy_recovery_tech__three_quarter_east",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "fromV157": true,
+      "reuseOf": null,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "widthFactor": 3.9,
+      "mirrorSafe": false
+    },
+    {
+      "id": "fr_wy_recovery_lead",
+      "path": "assets/characters/individual_v145/fr_wy_commando.png",
+      "sha256": "16effd44a4ee62ef4adcdb7cc4ec3ece2befa9da296e4dceb7ce0c44aeaa061d",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV157": false,
+      "reuseOf": "fr_wy_commando",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "mirrorSafe": null
+    },
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "fromV157": true,
+      "reuseOf": "fr_wy_commando__three_quarter_east",
+      "anchor": [
+        0.45,
+        0.95
+      ],
+      "widthFactor": 4.3,
+      "mirrorSafe": false
+    }
+  ],
+  "checks": [
+    {
+      "subject": "fr_call_copy",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "fr_call_copy",
+      "renderedEntry": "fr_call_copy",
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": false,
+      "historical": true,
+      "fallback": false,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "7a98fe7b90deabd6a36f081e5f560d0453038e7e7f25810df0ffc78b52d494ad",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/annalee_call.png",
+          "sourceSha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+          "rasterCache": false,
+          "destination": [
+            -27,
+            -27,
+            54,
+            54
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.64990234375
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 148,
+            "right": 472,
+            "top": 253.64990234375,
+            "bottom": 577.64990234375
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0
+      ],
+      "pivotErrorPixels": 0.00009765624997726263,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.64990234375
+      }
+    },
+    {
+      "subject": "fr_call_copy",
+      "projection": "three-quarter",
+      "heading": 0,
+      "entry": "fr_call_copy__three_quarter_east",
+      "renderedEntry": "fr_call_copy__three_quarter_east",
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": true,
+      "historical": false,
+      "fallback": false,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "17f0c1c2b9f2b2ee570be8bbe45baaef9989d5fce9e3974a455e1ec26fe92b0c",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+          "sourceSha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+          "rasterCache": true,
+          "destination": [
+            -16.919999999999998,
+            -51.57,
+            36,
+            54
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6.000000476837158,
+            "e": 310,
+            "f": 415.6500244140625
+          },
+          "determinant": 36.00000286102295,
+          "bounds": {
+            "left": 208.48000000000002,
+            "right": 424.48,
+            "top": 106.22999982357027,
+            "bottom": 430.2300255727768
+          }
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "dashes": [],
+      "rotations": [],
+      "pivotErrorPixels": 0.000024414062522737368,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.6500244140625
+      }
+    },
+    {
+      "subject": "fr_call_copy",
+      "projection": "three-quarter",
+      "heading": 3.141592653589793,
+      "entry": "fr_call_copy__three_quarter_east",
+      "renderedEntry": null,
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": false,
+      "historical": false,
+      "fallback": true,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "00f250605095a170dbf867082527c1b8a773e2066c73d6c17819339aca7d226b",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": null,
+      "result": true,
+      "draws": [],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        3.141592653589793
+      ]
+    },
+    {
+      "subject": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "fr_wy_recovery_tech",
+      "renderedEntry": "fr_wy_recovery_tech",
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": false,
+      "historical": true,
+      "fallback": false,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 16,
+        "rWindup": 15,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "082a0819f58c3bf284d0bbd488af6737ee5bd11a0ab416fe6421e54e65dba8f6",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+          "sourceSha256": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63",
+          "rasterCache": false,
+          "destination": [
+            -27,
+            -27,
+            54,
+            54
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.64990234375
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 148,
+            "right": 472,
+            "top": 253.64990234375,
+            "bottom": 577.64990234375
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0
+      ],
+      "pivotErrorPixels": 0.00009765624997726263,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.64990234375
+      }
+    },
+    {
+      "subject": "fr_wy_recovery_tech",
+      "projection": "three-quarter",
+      "heading": 0,
+      "entry": "fr_wy_recovery_tech__three_quarter_east",
+      "renderedEntry": "fr_wy_recovery_tech__three_quarter_east",
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": true,
+      "historical": false,
+      "fallback": false,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 16,
+        "rWindup": 15,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "104077813d4013679a12a7da47b23e7ffdd97b4535c7725d44e8cddcfc85faa9",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+          "sourceSha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8",
+          "rasterCache": true,
+          "destination": [
+            -17.55,
+            -48.96450000000001,
+            35.1,
+            52.650000000000006
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6.000000476837158,
+            "e": 310,
+            "f": 415.6500244140625
+          },
+          "determinant": 36.00000286102295,
+          "bounds": {
+            "left": 204.7,
+            "right": 415.3,
+            "top": 121.8630010659694,
+            "bottom": 437.76302617144586
+          }
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "dashes": [],
+      "rotations": [],
+      "pivotErrorPixels": 0.000024414062522737368,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.6500244140625
+      }
+    },
+    {
+      "subject": "fr_wy_recovery_tech",
+      "projection": "three-quarter",
+      "heading": 3.141592653589793,
+      "entry": "fr_wy_recovery_tech__three_quarter_east",
+      "renderedEntry": null,
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": false,
+      "historical": false,
+      "fallback": true,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 16,
+        "rWindup": 15,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "6c0414ffc9cf8fdcc32af5db0ce073f24c86f28dbe3b902932d18d48ee1bf732",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": null,
+      "result": true,
+      "draws": [],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        3.141592653589793
+      ]
+    },
+    {
+      "subject": "fr_wy_recovery_lead",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "fr_wy_recovery_lead",
+      "renderedEntry": "fr_wy_recovery_lead",
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": false,
+      "historical": true,
+      "fallback": false,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "106d960ee39becd0af93a676fd295c11edf69bb0607d63bf51e5b9da24c79bc6",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/fr_wy_commando.png",
+          "sourceSha256": "16effd44a4ee62ef4adcdb7cc4ec3ece2befa9da296e4dceb7ce0c44aeaa061d",
+          "rasterCache": false,
+          "destination": [
+            -30,
+            -30,
+            60,
+            60
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.64990234375
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 130,
+            "right": 490,
+            "top": 235.64990234375,
+            "bottom": 595.64990234375
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0
+      ],
+      "pivotErrorPixels": 0.00009765624997726263,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.64990234375
+      }
+    },
+    {
+      "subject": "fr_wy_recovery_lead",
+      "projection": "three-quarter",
+      "heading": 0,
+      "entry": "fr_wy_recovery_lead__three_quarter_east",
+      "renderedEntry": "fr_wy_recovery_lead__three_quarter_east",
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": true,
+      "historical": false,
+      "fallback": false,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "37005bf1d44194fdeb620ffccef3ae5d36a6652309811e5a4dcad8b351f1111d",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+          "sourceSha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c",
+          "rasterCache": false,
+          "destination": [
+            -19.35,
+            -61.275,
+            43,
+            64.5
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6.000000476837158,
+            "e": 310,
+            "f": 415.6500244140625
+          },
+          "determinant": 36.00000286102295,
+          "bounds": {
+            "left": 193.89999999999998,
+            "right": 451.9,
+            "top": 47.999995195865665,
+            "bottom": 435.00002595186237
+          }
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "dashes": [],
+      "rotations": [],
+      "pivotErrorPixels": 0.000024414062522737368,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.6500244140625
+      }
+    },
+    {
+      "subject": "fr_wy_recovery_lead",
+      "projection": "three-quarter",
+      "heading": 3.141592653589793,
+      "entry": "fr_wy_recovery_lead__three_quarter_east",
+      "renderedEntry": null,
+      "renderer": "drawFranchiseEnemy",
+      "fromV157": false,
+      "historical": false,
+      "fallback": true,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.65
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rReady": 0,
+        "rng": 157,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "690d06d92f019425ef827dd9fcf0c7ef5e10e2d3f0e2ea82f605f8b0543f8749",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": null,
+      "result": true,
+      "draws": [],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        3.141592653589793
+      ]
+    }
+  ],
+  "panels": 9,
+  "passed": true,
+  "runtimeProof": "recovery-camera-runtime-proof.json",
+  "visualReview": "character-runtime-review.md",
+  "limits": [
+    "Native staged renderer evidence; not browser, mobile, gamepad, full scene collision or human gameplay validation.",
+    "One static east pose per subject. West uses existing procedural tactical geometry. No mirrored costume, opposite artwork or completed animation is asserted.",
+    "The historical Call topdown has a khaki vest with large pockets; the new source-informed view has a navy jumpsuit. This discrepancy is retained and labelled.",
+    "The historical camera technician differs in headwear, gloves, boots and badges. The new image does not retroactively approve its dorsal counterpart.",
+    "The recovery leader reuses the V154 commando image, not a separately verified leader costume or film character.",
+    "Camera framing is captured after 16 actual core ticks, rWindup=15, with no weapon telegraph. Its broader runtime correction is covered by the sibling proof.",
+    "Collision radii, width factors and ground pivots are game readability choices. A shared geometric pivot does not certify sole geometry, metric scale, camera calibration or 1:1 fidelity.",
+    "Generated images remain review-pending. This script checks integrity, direction selection and unmodified saves; the separate review records visual observations."
+  ]
+}

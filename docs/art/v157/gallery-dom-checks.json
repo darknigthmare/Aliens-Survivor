@@ -1,0 +1,372 @@
+{
+  "version": 157,
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Six V157 entries at 620 and 350 pixels: five new PNGs plus one unchanged historical reuse; batch/view/category controls, same-subject switching, unmirrored authored directions, west vehicle state and ±7.5-degree coverage text, actual mission links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "fr_call_copy__three_quarter_east",
+    "fr_wy_recovery_tech__three_quarter_east",
+    "vehicle_m577__three_quarter_west",
+    "vehicle_ud4l__three_quarter_west",
+    "vehicle_ud4l__landed_three_quarter_west",
+    "fr_wy_recovery_lead__three_quarter_east"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 6,
+    "newPngs": 5,
+    "historicalReuses": 1,
+    "newPaths": [
+      "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "assets/vehicles/individual_v157/ud4l__three_quarter_west.png"
+    ],
+    "reuse": {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "reuseOf": "fr_wy_commando__three_quarter_east",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+    }
+  },
+  "catalog": "205 entrées · 193 fichiers · 168 sujets",
+  "results": [
+    {
+      "id": "fr_call_copy__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.65",
+      "headingLabel": "Pose dessinée · est",
+      "headingDisabled": true,
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_wy_recovery_tech__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.95",
+      "headingLabel": "Pose dessinée · est",
+      "headingDisabled": true,
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "vehicle_m577__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.79",
+      "headingLabel": "Pose dessinée · ouest",
+      "headingDisabled": true,
+      "coverage": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Ouest au sol (±7,5°). Les directions sans pose dédiée gardent le dorsal.",
+      "runtimeUse": "Véhicule raccordé · vue Ouest au sol",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&vue=three-quarter",
+          "note": "APC M577 pilotable : flanc ouest en conduite ou à l’arrêt, cap ouest ±7,5°. Les autres directions utilisent leur pose dédiée ou le rendu dorsal. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1983,
+        793
+      ],
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.11",
+      "headingLabel": "Pose dessinée · ouest",
+      "headingDisabled": true,
+      "coverage": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Ouest en vol (±7,5°). Les directions sans pose dédiée gardent le dorsal.",
+      "runtimeUse": "Véhicule raccordé · vue Ouest en vol",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&vue=three-quarter",
+          "note": "Cheyenne pilotable depuis la plateforme : train rentré en vol, cap ouest ±7,5°. La pose au sol possède sa propre vue. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1984,
+        793
+      ],
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.11",
+      "headingLabel": "Pose dessinée · ouest",
+      "headingDisabled": true,
+      "coverage": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Ouest au sol, train sorti (±7,5°). Les directions sans pose dédiée gardent le dorsal.",
+      "runtimeUse": "Véhicule raccordé · vue Ouest au sol, train sorti",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&vue=three-quarter",
+          "note": "Cheyenne pilotable depuis la plateforme : train sorti au sol, cap ouest ±7,5°. Le vol possède sa propre vue. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": true,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.28",
+      "headingLabel": "Pose dessinée · est",
+      "headingDisabled": true,
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_call_copy__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.65",
+      "headingLabel": "Pose dessinée · est",
+      "headingDisabled": true,
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_wy_recovery_tech__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.95",
+      "headingLabel": "Pose dessinée · est",
+      "headingDisabled": true,
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "vehicle_m577__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.01",
+      "headingLabel": "Pose dessinée · ouest",
+      "headingDisabled": true,
+      "coverage": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Ouest au sol (±7,5°). Les directions sans pose dédiée gardent le dorsal.",
+      "runtimeUse": "Véhicule raccordé · vue Ouest au sol",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&vue=three-quarter",
+          "note": "APC M577 pilotable : flanc ouest en conduite ou à l’arrêt, cap ouest ±7,5°. Les autres directions utilisent leur pose dédiée ou le rendu dorsal. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1983,
+        793
+      ],
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×0.63",
+      "headingLabel": "Pose dessinée · ouest",
+      "headingDisabled": true,
+      "coverage": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Ouest en vol (±7,5°). Les directions sans pose dédiée gardent le dorsal.",
+      "runtimeUse": "Véhicule raccordé · vue Ouest en vol",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&vue=three-quarter",
+          "note": "Cheyenne pilotable depuis la plateforme : train rentré en vol, cap ouest ±7,5°. La pose au sol possède sa propre vue. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1984,
+        793
+      ],
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×0.63",
+      "headingLabel": "Pose dessinée · ouest",
+      "headingDisabled": true,
+      "coverage": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Ouest au sol, train sorti (±7,5°). Les directions sans pose dédiée gardent le dorsal.",
+      "runtimeUse": "Véhicule raccordé · vue Ouest au sol, train sorti",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&vue=three-quarter",
+          "note": "Cheyenne pilotable depuis la plateforme : train sorti au sol, cap ouest ±7,5°. Le vol possède sa propre vue. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "projection": "three-quarter",
+      "reusedHistoricalPng": true,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.28",
+      "headingLabel": "Pose dessinée · est",
+      "headingDisabled": true,
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": {
+    "tested": true,
+    "subject": "fr_call_copy",
+    "from": "fr_call_copy",
+    "to": "fr_call_copy__three_quarter_east"
+  },
+  "missingView": {
+    "tested": true,
+    "subject": "vehicle_m577",
+    "text": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Est au sol (±7,5°). Les directions sans pose dédiée gardent le dorsal."
+  },
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture, no real save accessed.",
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        1504
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        1504
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this automated report.",
+  "passed": true
+}

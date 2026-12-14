@@ -487,10 +487,14 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     }:undefined);
     if(sky)drawRunningLights(ctx,vehicle,v===vehicle,sky);
     if(s.freight&&vehicle.kind!=="loader")drawHold(ctx,s,vehicle,c,refreshFieldSettings());
+    // In the oblique view the hull is deferred into the depth-sorted queue.
+    // Keep its medical roof attachment in the same layer, above this hull
+    // and below later foreground actors. The dorsal order stays unchanged.
+    if(oblique&&s.medevac&&vehicle===v)drawMedevac(ctx,s,c,sky.reduced,art.vehicles);
     });
   }
   if(s.works)drawWorks(ctx,s,c,sky.reduced);
-  if(s.medevac)drawMedevac(ctx,s,c,sky.reduced);
+  if(s.medevac&&!oblique)drawMedevac(ctx,s,c,sky.reduced);
   if(s.convoy)drawConvoyRoute(ctx,s,c);
   if(s.recovery)drawRecovery(ctx,world,s,zone,c,refreshFieldSettings());
   if(transition)paintActor(s.player.y,()=>drawBoarding(ctx,transition,art.marine));

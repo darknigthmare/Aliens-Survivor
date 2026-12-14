@@ -405,6 +405,30 @@ for entry in latest_views["entries"]:
     check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
 paths |= v156_paths
 assert len(paths) == latest_record["totalPngCount"] == 766
+# V157 adds five files and an explicit, byte-identical reuse of a V154 uniform.
+latest_record = load_json("data/art-runtime-reconciliation.v157.json")
+assert latest_record["version"] == "1.57"
+previous_latest = latest_record["previousReconciliation"]
+assert previous_latest["path"] == "data/art-runtime-reconciliation.v156.json"
+assert sha256((ROOT / previous_latest["path"]).read_bytes()).hexdigest() == previous_latest["sha256"]
+assert previous_latest["totalPngCount"] == len(paths) == 766
+latest_views = pinned_manifest(latest_record["individualManifest"], "data/individual-sprites-v157.json")
+v157_paths = {row["path"] for row in latest_views["entries"]}
+v157_new_paths = v157_paths - paths
+v157_reused_paths = v157_paths & paths
+assert len(latest_views["entries"]) == len(v157_paths) == 6
+assert len(v157_new_paths) == latest_record["newRuntimePngCount"] == 5
+assert v157_reused_paths == {"assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png"}
+assert latest_record["aliasReuseCount"] == 1
+for entry in latest_views["entries"]:
+    if entry["path"] in v157_reused_paths:
+        assert entry["reuseOf"] == "fr_wy_commando__three_quarter_east"
+        assert entry["id"] == "fr_wy_recovery_lead__three_quarter_east"
+    else:
+        assert any(entry["path"].startswith(f"assets/{folder}/individual_v157/") for folder in ("enemies", "vehicles"))
+    check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
+paths |= v157_paths
+assert len(paths) == latest_record["totalPngCount"] == 771
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 PNGs verified ({len(paths)} total), including superseded full-body Marines.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 PNGs verified ({len(paths)} total), including superseded full-body Marines and one unchanged V157 reuse.")

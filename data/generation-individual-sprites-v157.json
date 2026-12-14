@@ -1,0 +1,775 @@
+{
+  "version": 157,
+  "baseCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+  "date": "2026-12-14",
+  "scope": "Call and camera operator three-quarter poses, reuse of the existing commando uniform for the recovery leader, three west vehicle views, corrected medical mounting/depth and camera operator ranged behavior.",
+  "referencePolicy": "Source photographs were inspected but are not redistributed. Only URLs, hashes and exact generation requests are published; generated files are copied byte-for-byte.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_call_copy",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/496/lot/192064/13-Annalee-Call-s-Winona-Ryder-Distressed-Ensemble-ALIEN-RESURRECTION-1997",
+        "role": "Reference source for costume or face, see inspected image records."
+      },
+      {
+        "subjectId": "fr_call_copy",
+        "url": "https://www.bridgemanimages.com/en-US/noartistknown/alien-resurrection-by-jean-pierre-jeunet-1997/film-still/asset/4044756",
+        "role": "Reference source for costume or face, see inspected image records."
+      },
+      {
+        "subjectId": "fr_call_copy",
+        "url": "https://theartofcostume.com/2024/04/26/costuming-alien-resurrection-the-nightmare-reborn/",
+        "role": "Reference source for costume or face, see inspected image records."
+      },
+      {
+        "subjectId": "fr_call_copy",
+        "url": "https://entertainment.ha.com/itm/movie-tv-memorabilia/costumes/alien-resurrection-tcf-1997-winona-ryder-annalee-call-signature-jumpsuit-ensemble/a/7433-38332.s",
+        "role": "Text-only footwear description. Images not acquired; subsequent browser gallery blocked by DataDome. No attempt to solve or bypass."
+      },
+      {
+        "subjectId": "fr_wy_recovery_tech",
+        "url": "https://entertainment.ha.com/itm/movie-tv-memorabilia/weyland-yutani-camera-man-uniform-from-alien-3/a/997059-1505.s",
+        "role": "Primary production-used costume catalogue; large left chest patch, parka and trousers."
+      },
+      {
+        "subjectId": "fr_wy_recovery_tech",
+        "url": "https://www.imdb.com/title/tt0103644/mediaviewer/rm2892544768",
+        "role": "Film production still, Fox; camera operator in upper right."
+      },
+      {
+        "subjectId": "fr_wy_recovery_tech",
+        "url": "https://aliens30anni.wordpress.com/2017/11/08/bishop-ii-luomo-creduto-androide/",
+        "role": "Secondary host identifying and embedding the IMDb production still; not used as a model-design authority."
+      },
+      {
+        "subjectId": "vehicle_m577",
+        "url": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+        "role": "Primary reference source"
+      },
+      {
+        "subjectId": "vehicle_ud4l",
+        "url": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "role": "Primary reference source"
+      },
+      {
+        "subjectId": "vehicle_ud4l",
+        "url": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "role": "Primary reference source"
+      },
+      {
+        "subjectId": "vehicle_ud4l",
+        "url": "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "role": "Primary reference source"
+      }
+    ],
+    "images": [
+      {
+        "filename": "call-propstore.jpeg",
+        "url": "https://images.propstore.com/aad635a8661e31cdae7f2077a66b80d3.jpeg",
+        "sha256": "3db168a80d9a0b42c7517523d6c5b864114f7fa30bbd9ba47774b9f6fb09dd09",
+        "bytes": 101929,
+        "dimensions": [
+          753,
+          1800
+        ],
+        "inspected": true,
+        "role": "Production costume photograph: blue-grey overall, navy vest, diagonal zips, burgundy ribbing, cropped legs, socks. No boot image.",
+        "sourcePage": "https://propstoreauction.com/lot-details/index/catalog/496/lot/192064/13-Annalee-Call-s-Winona-Ryder-Distressed-Ensemble-ALIEN-RESURRECTION-1997"
+      },
+      {
+        "filename": "call-bridgeman.jpg",
+        "url": "https://images-cdn.bridgemanimages.com/api/1.0/image/600wm.XXX.53974040.7055475/4044756.jpg",
+        "sha256": "6015686e27ca39774efc667e872179fc3d96cef30f31cf8bef04e03cd386b327",
+        "bytes": 58413,
+        "dimensions": [
+          1023,
+          697
+        ],
+        "inspected": true,
+        "role": "Film still credited to Twentieth Century Fox / Diltz / Bridgeman: face, pixie hair, ear and collar.",
+        "sourcePage": "https://www.bridgemanimages.com/en-US/noartistknown/alien-resurrection-by-jean-pierre-jeunet-1997/film-still/asset/4044756"
+      },
+      {
+        "filename": "call-costume-bts.png",
+        "url": "https://i0.wp.com/theartofcostume.com/wp-content/uploads/2024/04/call-winona-.png?resize=1024%2C465&ssl=1",
+        "sha256": "09cfe1fa875ca0f3599f3f73afacda71d5b4faa97edc3c1169d9a063ea796272",
+        "bytes": 269730,
+        "dimensions": [
+          1024,
+          465
+        ],
+        "inspected": true,
+        "role": "Film and behind-the-scenes photographs on secondary costume article: clothing fit on actor; no full footwear. Caption credits 20th Century Fox.",
+        "sourcePage": "https://theartofcostume.com/2024/04/26/costuming-alien-resurrection-the-nightmare-reborn/"
+      },
+      {
+        "filename": "camera-costume.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/39836/34247475_1.jpg",
+        "sha256": "d29558dd8c4b1dcfe7f167c6be74d40cc181245d5111ed02a56a210c2eef9f34",
+        "bytes": 78143,
+        "dimensions": [
+          531,
+          1213
+        ],
+        "inspected": true,
+        "sourcePage": "https://entertainment.ha.com/itm/movie-tv-memorabilia/weyland-yutani-camera-man-uniform-from-alien-3/a/997059-1505.s",
+        "retrievedThrough": "https://www.barnebys.com/auctions/lot/weyland-yutani-camera-man-uniform-from-alien-3-sjhpQfx8-",
+        "role": "Original production-used Camera Man costume; off-white parka and ski half-bibs, fur hood, white/gray patch on left chest, silver sleeve strips and zip/fastener placement. The photograph shows a mannequin with no headgear or footwear."
+      },
+      {
+        "filename": "camera-production.jpg",
+        "url": "https://images-na.ssl-images-amazon.com/images/M/MV5BMjI4NDUzMzAxN15BMl5BanBnXkFtZTcwNTc0MTI3NA@@._V1_SX1500_CR0,0,1500,999_AL_.jpg",
+        "sha256": "d8b7260476e1dbc647d57e2034140c469ec8fbb380c89bf8ba66c09d9332d782",
+        "bytes": 237544,
+        "dimensions": [
+          1500,
+          999
+        ],
+        "inspected": true,
+        "sourcePage": "https://www.imdb.com/title/tt0103644/mediaviewer/rm2892544768",
+        "retrievedThrough": "https://aliens30anni.wordpress.com/2017/11/08/bishop-ii-luomo-creduto-androide/",
+        "role": "Fox production photograph; only unarmored camera operator at far upper right used. Shows light cap, light gloves, light footwear and black shoulder video camera. Commandos and orange furnace light are excluded from costume reconstruction."
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 6,
+        "url": "https://images.propstore.com/fda6ba0c0b37bc03777995cae6093db2-1.jpg",
+        "sha256": "6de0dd9defee666544270286c25fa0981c79e6e270794b0da634a970a9c68708",
+        "bytes": 31064,
+        "inspected": true,
+        "file": "apc-primary-06.jpg",
+        "filename": "apc-primary-06.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 7,
+        "url": "https://images.propstore.com/41a96c35326edec5146cb28e3466c738-1.jpg",
+        "sha256": "a19a2b24a490d854147fe3dd367af9abbc27e6f3b11c17b25065f9216800ee5f",
+        "bytes": 53604,
+        "inspected": true,
+        "file": "apc-primary-07.jpg",
+        "filename": "apc-primary-07.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 4,
+        "url": "https://images.propstore.com/6be90801cba563ed9db3fe5942e6a1fe-1.jpg",
+        "sha256": "9cc5d0a633bb4e382d9877119875ab08c5bad0978e69e8b3a5326f11714bd0a8",
+        "bytes": 36727,
+        "inspected": true,
+        "file": "apc-primary-04.jpg",
+        "filename": "apc-primary-04.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      },
+      {
+        "key": "cheyenne-primary-full",
+        "ordinal": 23,
+        "url": "https://images.propstore.com/4065dd2ece1f5e6eba984b785f15d73f.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "file": "cheyenne-primary-full-23.jpg",
+        "sha256": "cba1ea1e76c416227958b2e88a1d57f3f7bfa2db4d98a2226fb7afae2863976d",
+        "bytes": 629166,
+        "inspected": true,
+        "pageKey": "cheyenne-primary",
+        "filename": "cheyenne-primary-full-23.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 2,
+        "url": "https://images.propstore.com/3f60b94b6e50c566e2cd8968b9b4b4bb-1.jpg",
+        "sha256": "4636aa08e0c8c22462d1cc44dabf7cf96b600ab67a4118d9a5cd147101ed7a2c",
+        "bytes": 22250,
+        "inspected": true,
+        "file": "cheyenne-primary-02.jpg",
+        "filename": "cheyenne-primary-02.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 3,
+        "url": "https://images.propstore.com/ffdd07df4b56dfbcf5f1014b5d9015a2-1.jpg",
+        "sha256": "ce0fdf6e70cbd8291cf366ae6dcda21949ae34aa0674ddefa6867793382b085c",
+        "bytes": 21546,
+        "inspected": true,
+        "file": "cheyenne-primary-03.jpg",
+        "filename": "cheyenne-primary-03.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      },
+      {
+        "key": "cheyenne-bts-full",
+        "ordinal": 5,
+        "url": "https://images.propstore.com/b1a7f10476ac64f790069b4a406932d4.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "file": "cheyenne-bts-full-05.jpg",
+        "sha256": "3867431a6617fea11f18aed17ca0ce44b08865400b40308adc7a7d64dbb8f2f4",
+        "bytes": 104122,
+        "inspected": true,
+        "pageKey": "cheyenne-bts",
+        "filename": "cheyenne-bts-full-05.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 8,
+        "url": "https://images.propstore.com/98b7d98c434326875f3701836e942d16-1.jpg",
+        "sha256": "d471e98a40e08cdf5e7925613499a62a943325f96f899e0843c4af5a8ebeb1bb",
+        "bytes": 26926,
+        "inspected": true,
+        "file": "cheyenne-primary-08.jpg",
+        "filename": "cheyenne-primary-08.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      },
+      {
+        "key": "cheyenne-bts-full",
+        "ordinal": 2,
+        "url": "https://images.propstore.com/bf0c284d94386ab12bb19cd8c69fa20f.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "file": "cheyenne-bts-full-02.jpg",
+        "sha256": "690ee0d4013d7e1fde01745bb99a25aa0ec059456797fa6ae687926b08e15c33",
+        "bytes": 104204,
+        "inspected": true,
+        "pageKey": "cheyenne-bts",
+        "filename": "cheyenne-bts-full-02.jpg",
+        "inspectionPass": "V157 root reviewed local source photograph"
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "One static pose; no complete locomotion, action or opposite-facing animation.",
+    "The requested 35-degree three-quarter angle is a generated reconstruction, not a calibrated measurement.",
+    "Boots were reconstructed from the Heritage costume description; its image gallery was not inspected. Footwear shape, grille microdetails and stripe colours remain unverified.",
+    "Historical V145 top-down Call keeps its different khaki vest with large pockets; it is not retroactively approved by this new source-informed view.",
+    "Full sleeves are selected from the production costume photograph. The supplementary behind-the-scenes view has rolled sleeves and is used only for fit and identity.",
+    "Face, fingers, seams, hidden back and size in game remain generated interpretations. No 1:1 certification or diegetic metric scale is claimed.",
+    "The hostile reprogrammed Call is an existing local simulation role; the film character is not represented as a canonical enemy.",
+    "Static single pose; no walking, recording or attack animation cycle.",
+    "Requested 35-degree oblique view is a generated interpretation, not a calibrated measurement.",
+    "Display width and collision radius are local game readability choices; no diegetic metric scale or 1:1 certification.",
+    "Costume is tied to the production-used Camera Man ensemble and a film production photograph. Face, hidden seams, small camera controls and footwear details remain reconstructed.",
+    "The hostile recovery-technician role is a gameplay adaptation. V157 preserves its squad movement but suppresses new kinetic shots and weapon aiming telegraph; the production character carries a video camera.",
+    "Historical V145 dorsal differs in cap, glove/boot colors and chest/shoulder badges. It was not used as an appearance authority and is preserved unchanged.",
+    "Camera, outfit closures and patch are asymmetric; horizontal mirroring is disabled."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_call_copy__three_quarter_east:1",
+      "targetId": "fr_call_copy__three_quarter_east",
+      "subjectId": "fr_call_copy",
+      "projection": "three-quarter",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual transparent high-detail painted 2D character sprite for the existing Aliens: Survivor game.\nSubject: Annalee Call as portrayed by Winona Ryder in ALIEN RESURRECTION (1997), wearing her practical blue-grey jumpsuit and dark navy sleeveless vest. All three input images are visual references, not edit targets. Image 1 is the authentic production costume on a mannequin and governs the cut, panels, pockets, zips and proportions. Image 2 is the film facial reference and governs her face, cropped dark pixie hair, pale skin and large dark eyes. Image 3 shows the costume worn in the film and on set, and governs its fit on her slim adult figure. Create a new painted drawing; do not copy photographic backgrounds, display mannequins, publication lettering or watermarks.\nClothing: fitted navy canvas vest ending at the waist, two diagonal brass zip pockets high on the chest, the smaller slanted lower pockets, narrow burgundy piping, ribbed shoulder sections and side lacing. Blue-grey jumpsuit beneath it with long grey-blue sleeves, maroon ribbed raised collar, ribbed knee panels and the narrow ribbed centre gusset seen on the reference. Keep the trouser legs cropped above the ankles as in the actual costume, with a small area of dark striped leggings visible above the boots. Full sleeves down to the wrists for this pose. Gentle grime and cloth wear, without wounds. The boots are reconstructed from the documented Heritage Auctions description of the same character's costume: dark burgundy leather, heavy dark soles, black laces on metal hooks, brown padded collars, discreet metal grille details near the heel and sole. Preserve the modest proportions of work boots. These footwear details are a reconstruction because the supplied full-costume photograph only shows socks.\nPose and camera: entire upright adult character, one restrained alert walking step toward screen RIGHT (east), both hands empty and naturally bent, both legs and complete footwear clearly readable. Orthographic-style three-quarter camera approximately 35 degrees above the horizontal ground, enough downward view to see the hair crown and shoulders while keeping face and chest legible. Body and feet consistently face the movement direction. This is not a top-down body rotated sideways and not a flat side-on photograph.\nRendering and export: crisp realistic painted game art, neutral diffuse light and subtle self-shading, no stylized plastic toy joints. Exactly one complete person on a genuinely transparent RGBA canvas, generous clean transparent margins around all hair, fingers and shoes. No floor, no exterior cast shadow, no scene, no frame, no captions. No weapon, tactical armour, large cargo pouches, backpack or added straps. One static pose, no sprite sheet.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "call-propstore.jpeg",
+          "kind": "reference",
+          "sha256": "3db168a80d9a0b42c7517523d6c5b864114f7fa30bbd9ba47774b9f6fb09dd09"
+        },
+        {
+          "file": "call-bridgeman.jpg",
+          "kind": "reference",
+          "sha256": "6015686e27ca39774efc667e872179fc3d96cef30f31cf8bef04e03cd386b327"
+        },
+        {
+          "file": "call-costume-bts.png",
+          "kind": "reference",
+          "sha256": "09cfe1fa875ca0f3599f3f73afacda71d5b4faa97edc3c1169d9a063ea796272"
+        }
+      ],
+      "calledAtUtc": "2026-12-14T03:02:30.668854+00:00",
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "bounds32": [
+          178,
+          12,
+          797,
+          1531
+        ],
+        "alphaCounts": {
+          "zero": 1131373,
+          "low1to31": 27634,
+          "atLeast32": 413857
+        },
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Full unarmed body; source-informed navy vest with angled zips, blue-grey overall, cropped trouser legs and reconstructed burgundy boots. Both opaque Canvas composites show clean external transparency. Initial output selected.",
+        "exteriorAlphaSamples": {
+          "topLeft": 0,
+          "bottomRight": 0,
+          "leftOfTorso_200_600": 0
+        },
+        "transparentRgbNote": "Apparent raw-preview haze corresponds to RGB under alpha-zero exterior pixels. Both originals were composited with native Canvas over solid grey and green; no PNG pixels were edited or alpha-thresholded."
+      },
+      "output": {
+        "originalFile": "exec-2bd45760-1574-44e3-82b9-efaf79badab2.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          178,
+          12,
+          797,
+          1531
+        ],
+        "alphaCounts": {
+          "zero": 1131373,
+          "low1to31": 27634,
+          "atLeast32": 413857
+        },
+        "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+        "bytes": 1774862,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_call_copy__three_quarter_east:2",
+      "targetId": "fr_call_copy__three_quarter_east",
+      "subjectId": "fr_call_copy",
+      "projection": "three-quarter",
+      "kind": "targeted_transparency_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: background-extraction.\nImage 1 is the EDIT TARGET: the already generated full-body Annalee Call three-quarter east game sprite.\nChange ONLY the transparency outside the character silhouette. Remove the entire diffuse grey/brown exterior haze, soft backdrop and glow around the hair, hands, body and boots. All empty canvas immediately outside the true character contour must be completely transparent, alpha zero; retain only a narrow clean antialiased contour. There must be no external shadow or halo.\nPreserve the character exactly: same face and expression, haircut, navy vest, all diagonal zips and side lacing, blue-grey jumpsuit, fingers, leg position, maroon boots, body proportions, internal colour and shading, camera and facing. Keep the same 1024 by 1536 portrait canvas, framing and character position. Do not redesign, re-pose, rotate, mirror or crop anything. Preserve every complete finger and both boot soles. Do not change the lighting on the figure. Produce one clean transparent RGBA sprite, no scene or text.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-2bd45760-1574-44e3-82b9-efaf79badab2.png",
+          "kind": "edit_target",
+          "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2"
+        }
+      ],
+      "calledAtUtc": "2026-12-14T03:05:10.054947+00:00",
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "bounds32": [
+          175,
+          16,
+          798,
+          1529
+        ],
+        "alphaCounts": {
+          "zero": 1132440,
+          "low1to31": 24273,
+          "atLeast32": 416151
+        },
+        "status": "NOT_SELECTED_AFTER_QA",
+        "note": "Requested exterior-haze cleanup. Canvas comparison shows no material transparency gain over the original; folds and face changed slightly, so this extra output was not selected.",
+        "exteriorAlphaSamples": {
+          "topLeft": 0,
+          "bottomRight": 0,
+          "leftOfTorso_200_600": 0
+        },
+        "transparentRgbNote": "Apparent raw-preview haze corresponds to RGB under alpha-zero exterior pixels. Both originals were composited with native Canvas over solid grey and green; no PNG pixels were edited or alpha-thresholded."
+      },
+      "output": {
+        "originalFile": "exec-3a14b5f1-3d01-4357-ad65-4dee5d924df1.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          175,
+          16,
+          798,
+          1529
+        ],
+        "alphaCounts": {
+          "zero": 1132440,
+          "low1to31": 24273,
+          "atLeast32": 416151
+        },
+        "sha256": "ea32ee12eef6d556be9132af820a49fede2964b3ef8fca9b2281fc90fe1843de",
+        "bytes": 1792863,
+        "disposition": "not_selected_after_qa",
+        "selectedPath": null
+      }
+    },
+    {
+      "attemptId": "fr_wy_recovery_tech__three_quarter_east:1",
+      "targetId": "fr_wy_recovery_tech__three_quarter_east",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "three-quarter",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual transparent high-definition 2D game character sprite for Aliens: Survivor, subject fr_wy_recovery_tech__three_quarter_east.\nPrimary request: faithfully reconstruct the Weyland-Yutani CAMERA OPERATOR in the ending of Alien 3 (1992), as an elevated orthographic THREE-QUARTER EAST game view. This is a technical recovery team member, not the armored commandos beside him.\n\nReference 1 is a production-used cameraman costume photograph (Profiles in History / Heritage 997059 lot 1505). It is the authority for the WHITE SKI PARKA, off-white trousers and tailoring: soft off-white nylon, cream faux-fur split hood folded around the collar/shoulders, rounded wide shoulder flaps, hidden vertical front closure with a row of large round off-white fasteners on the WEARER'S RIGHT, diagonal hand pockets, reflective silver strips on the outer sleeves, ribbed white cuffs/hem, and long vertical front zips on the white ski trousers. The large circular chest patch on the WEARER'S LEFT is white satin with a faint gray double-W emblem, not a yellow/black military badge. Keep that specific costume instead of generic armor.\nReference 2 is a Fox production photograph of the ending. Use ONLY the unarmored CAMERA OPERATOR STANDING ABOVE THE OTHER MEN AT THE FAR UPPER RIGHT. It establishes his clear light-colored soft cap, exposed unmasked face, light-colored gloves, white/light gray footwear and bulky black shoulder-mounted early-1990s science-fiction VIDEO CAMERA. Do not copy any other person. Ignore the orange furnace lighting; use the neutral off-white materials in reference 1.\n\nNew camera: orthographic three-quarter game projection looking DOWN from approximately 35 degrees above the horizontal ground, seeing the front/near flank together with the top of the shoulders and cap. The operator's body and video camera lens face SCREEN RIGHT / EAST; his face is partly visible. Keep vertical standing height. This is not a flat top-down sprite or an eye-level side portrait.\n\nPose: one intact adult man in a natural alert upright stance, feet separated slightly with a subtle weight shift, both feet on the same invisible level ground. The bulky compact black video camera rests at his RIGHT shoulder; right gloved hand holds its grip near the shoulder, left gloved hand supports it underneath. Short camera lens points right. Retain the oblong camera housing, top handle and compact eyepiece seen in reference 2; no gun barrel, firearm, combat armor or additional gadgets. His headwear is a light gray/off-white soft cap with a short brim, his hood is down. Wear only the parka, matching white ski trousers, pale gloves and light gray/white boots shown by the references. No black armored helmet, chrome visor, chest armor, black gloves, yellow patches, extra pouches or long coat.\n\nRendering: detailed cinematic painted 2D game art, realistic fabric folds and modest production wear, readable material surfaces under neutral diffuse illumination. Entire man, both shoes and complete camera comfortably inside a portrait canvas with transparent margins. Genuinely transparent alpha background, no floor, scenery, fence, other character, display stand, typography, captions, logos outside the costume or cast shadow on a plane. One individual static sprite, not a sheet. Treat unseen surface and face details conservatively; the sources control the costume and equipment.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "camera-costume.jpg",
+          "kind": "reference",
+          "sha256": "d29558dd8c4b1dcfe7f167c6be74d40cc181245d5111ed02a56a210c2eef9f34"
+        },
+        {
+          "file": "camera-production.jpg",
+          "kind": "reference",
+          "sha256": "d8b7260476e1dbc647d57e2034140c469ec8fbb380c89bf8ba66c09d9332d782"
+        }
+      ],
+      "outcome": "generated",
+      "calledAtUtc": "2026-12-14T03:01:54.273Z",
+      "qa": {
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "bounds32": [
+          196,
+          19,
+          778,
+          1525
+        ],
+        "alphaCounts": {
+          "zero": 1054402,
+          "low1to31": 23907,
+          "atLeast32": 494555
+        },
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Full body and camera complete. Elevated right-facing pose, off-white parka/trousers, left chest W patch, cream fur hood, light cap/gloves/boots and right-shoulder camera inspected. Left shoulder sleeve pocket and right-side fastener column preserved. Camera dimensions and facial likeness are interpretive; selected for pending art review.",
+        "exteriorAlphaSamples": {
+          "topLeft": 0,
+          "topCenter": 0,
+          "leftMid": 0,
+          "rightMid": 0,
+          "betweenFeet": 0
+        },
+        "transparentRgbNote": "Apparent RGB haze outside the character has alpha zero in inspected samples. No raster retouch, masking, thresholding or resampling applied."
+      },
+      "output": {
+        "originalFile": "exec-dad54fdf-6816-4c2f-94d7-adb9ea74186d.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          196,
+          19,
+          778,
+          1525
+        ],
+        "alphaCounts": {
+          "zero": 1054402,
+          "low1to31": 23907,
+          "atLeast32": 494555
+        },
+        "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8",
+        "bytes": 2033540,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "vehicle_m577__three_quarter_west:1",
+      "targetId": "vehicle_m577__three_quarter_west",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter",
+      "kind": "precise_object_edit",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one individual transparent high-detail vehicle sprite for Aliens: Survivor.\nEdit target: image 1 is the existing authored M577 east-facing game sprite. Produce a new, independently rendered opposite-facing view of the same M577, using images 2-4 as primary photographs of the production model for the actual opposite flank. Do not mirror image 1. Preserve its realistic material language and vehicle proportions.\nReference roles: image 2 shows the entire correct opposite flank with the nose pointing LEFT. Image 3 gives its rear twin-barrel turret detail. Image 4 gives the frontal asymmetry and windshield/forward gun placement. These reference photographs constrain geometry, not an instruction to copy their photographic framing.\nCamera: orthographic-style 35 degrees above the horizontal ground, side-dominant three-quarter view. The complete APC points due WEST, nose and both gun barrels to the LEFT edge, rear to the RIGHT; its long travel axis is horizontal on screen, with visible top and near flank. This is the opposite physical flank of image 1: a long recessed rectangular maintenance panel with TWO dark square grilles and a small narrow centre latch, between the two near wheels. Preserve the small twin circular vents under that panel. The separate angular crew access panel is at the forward nose, in front of the front wheel. Do NOT repeat the large full-height central passenger door from image 1 onto this opposite flank.\nKeep the very low wide wedge chassis, four thick wheels total with huge shallow metal wheel covers, hard polygon fenders, broad sloping flat roof, asymmetrical forward recessed cab and small forward circular twin gun on its correctly located far side, large rear polygon twin cannon turret pointing along the hull to the left, roof loops and the three short tubes on the rear shoulder as photographed. Weathered desaturated olive-brown military metal, restrained worn edges, no invented armour or stowage. All wheels and both turrets stay within generous transparent margin.\nOne complete vehicle only, neutral diffuse light, crisp painted realistic 2D game asset. Genuine transparent background, no ground, no pedestal, no projected shadow, no scene, no labels, no rulers, no watermark, no replacement insignia. Keep natural unmirrored markings where legible. No driver or other figure.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "m577__three_quarter_east.png",
+          "kind": "historical_generated_view",
+          "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+          "sourceCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+          "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d"
+        },
+        {
+          "file": "apc-primary-06.jpg",
+          "kind": "reference",
+          "sha256": "6de0dd9defee666544270286c25fa0981c79e6e270794b0da634a970a9c68708"
+        },
+        {
+          "file": "apc-primary-07.jpg",
+          "kind": "reference",
+          "sha256": "a19a2b24a490d854147fe3dd367af9abbc27e6f3b11c17b25065f9216800ee5f"
+        },
+        {
+          "file": "apc-primary-04.jpg",
+          "kind": "reference",
+          "sha256": "9cc5d0a633bb4e382d9877119875ab08c5bad0978e69e8b3a5326f11714bd0a8"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "status": "review_pending",
+        "note": "Opposite physical flank includes two grille service panels and front crew access door; no mirrored passenger door. Four-wheel chassis interpreted from visible two near wheels. Static pose and camera not calibrated."
+      },
+      "output": {
+        "originalFile": "exec-6e9897dd-bd1d-49bd-8539-dfd85ac2da6a.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          42,
+          93,
+          1741,
+          840
+        ],
+        "alphaCounts": {
+          "zero": 632086,
+          "low1to31": 41075,
+          "atLeast32": 900377
+        },
+        "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955",
+        "bytes": 1951075,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/vehicles/individual_v157/m577__three_quarter_west.png"
+      }
+    },
+    {
+      "attemptId": "vehicle_ud4l__three_quarter_west:1",
+      "targetId": "vehicle_ud4l__three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "kind": "precise_object_edit",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one individual transparent high-detail vehicle sprite for Aliens: Survivor.\nEdit target: image 1 is the existing east-facing Cheyenne landed game sprite. Render a new view of this same craft facing the opposite direction, with landing gear fully retracted for flight. This is a new drawing of the actual opposite flank, never a horizontal mirror. Keep its silhouette, worn olive-brown finish, panel shapes and realistic painted game style consistent.\nReference roles: image 2 is the real production miniature from above, controlling its exact planform, short forward pods and tail surfaces. Image 3 shows the real opposite flank in a front three-quarter view with folded wing/pod assemblies. Image 4 shows that opposite side in profile. The production miniature was dressed as 01 and 02 on different flanks; for continuity with the target sprite, this game craft is the second dropship 02, so the visible large side number is 02, correctly readable and not mirrored. Retain the distinct details of this opposite flank, red warning panel outlines and pale tail edge lines. Do not copy a display stand or photographic background.\nCamera: orthographic-style 35 degrees ABOVE the horizontal ground, side-dominant THREE-QUARTER with top surfaces clearly visible. Nose points due WEST / LEFT, tail to RIGHT. Travel axis horizontal on screen, no pitch or roll. Show complete silhouette with generous margin. This is neither eye-level profile nor vertical top-down. Same closed, folded upper weapon-wing state as the target and photographs 2-4.\nKeep the long blunt downward cockpit nose with angular glazing, two forward bulbous nacelles/rocket pods, short compact folded wings around the main hull, two high rear engine nacelles, deep rounded belly and distinctive long tail with a vertical fin, two swept slanting fins and two outboard horizontal stabilizers as visible in the top reference. All landing struts and pads are fully stowed inside the hull: no feet, no hanging rear support, no skids. Keep the rear underside ventral fin separate from landing gear. Top hatches and reference proportions stay exact to the images; no added spaceship parts. Restrained weathering, neutral diffuse light and readable details at game scale.\nOne complete craft only. Genuine transparent background with clean alpha and generous blank transparent margin all around. NO floor, backdrop, shadow, smoke, exhaust glow or halo. No labels, rulers, watermark or extra figures. No shadow painted into the alpha.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "ud4l__landed_three_quarter_east.png",
+          "kind": "historical_generated_view",
+          "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+          "sourceCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+          "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab"
+        },
+        {
+          "file": "cheyenne-primary-full-23.jpg",
+          "kind": "reference",
+          "sha256": "cba1ea1e76c416227958b2e88a1d57f3f7bfa2db4d98a2226fb7afae2863976d"
+        },
+        {
+          "file": "cheyenne-primary-02.jpg",
+          "kind": "reference",
+          "sha256": "4636aa08e0c8c22462d1cc44dabf7cf96b600ab67a4118d9a5cd147101ed7a2c"
+        },
+        {
+          "file": "cheyenne-primary-03.jpg",
+          "kind": "reference",
+          "sha256": "ce0fdf6e70cbd8291cf366ae6dcda21949ae34aa0674ddefa6867793382b085c"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "status": "review_pending",
+        "note": "West pose has independent readable 02 number, no deployed landing feet, folded pod state. Primary miniature has mixed 01/02 numbers; local craft keeps 02 for continuity. Hidden flank details and requested camera remain interpreted."
+      },
+      "output": {
+        "originalFile": "exec-a378ea54-5b9f-456c-87fa-6ff7d5f7a046.png",
+        "dimensions": [
+          1983,
+          793
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          38,
+          26,
+          1952,
+          669
+        ],
+        "alphaCounts": {
+          "zero": 815920,
+          "low1to31": 22380,
+          "atLeast32": 734219
+        },
+        "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c",
+        "bytes": 1485618,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png"
+      }
+    },
+    {
+      "attemptId": "vehicle_ud4l__landed_three_quarter_west:1",
+      "targetId": "vehicle_ud4l__landed_three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "kind": "precise_object_edit",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit.\nAsset type: individual transparent game vehicle sprite, a matched landed state.\nEdit target: image 1 is the new west-facing Cheyenne flight sprite. Produce its LANDED state. Keep exactly the same west-facing camera, 35-degree top/three-quarter view, orientation, hull silhouette, proportions, paint, glazing, readable 02 side markings, folded weapons, canvas framing and hull position. Nose stays LEFT. Do not reflect, rotate or reframe the hull. The new view must register over the target hull for an in-game state change.\nChange only the LANDING GEAR: deploy the three production supports under the existing hull, leaving the complete nose, nacelles, tail and markings as in image 1. Two forward landing struts descend from under the forward pods, with blocky rectangular upper sections, dark inner articulated shafts and wide shallow rectangular footpads with chamfered corners. Perspective hides part of the far forward leg but the near forward pad is fully seen. One articulated rear support under the aft belly has slanted paired mechanical links meeting one broad rounded rectangular footpad. All three pads contact the same horizontal world ground plane with consistent camera projection; the far pad sits higher in image due to perspective. Do not add a fourth leg or central belly stand. Leave clear transparency around each foot and between mechanical links.\nReference roles: image 2 is the existing east-facing landed sprite for the game's material and gear consistency; use its support types, not its viewing side. Image 3 shows production-era photographs of the original front landing support under the real ship in the Sulaco hangar. Image 4 is a close-up of the actual rear articulated support on the production miniature. Image 5 shows original production photographs with the gear deployed. These photos constrain support geometry and attachment points. Acknowledge occluded geometry by staying restrained rather than inventing additional appendages.\nOne complete craft only. Neutral diffuse light. Genuine transparent background; no backdrop, floor, projected shadow, exhaust, smoke, halo, stand, labels, rulers or watermark. Keep clean alpha, all pads entirely within generous transparent margin. Do not change any other design element.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "ud4l__three_quarter_west.png",
+          "kind": "generated_view",
+          "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+          "fromAttemptId": "vehicle_ud4l__three_quarter_west:1",
+          "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c"
+        },
+        {
+          "file": "ud4l__landed_three_quarter_east.png",
+          "kind": "historical_generated_view",
+          "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+          "sourceCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+          "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab"
+        },
+        {
+          "file": "cheyenne-bts-full-05.jpg",
+          "kind": "reference",
+          "sha256": "3867431a6617fea11f18aed17ca0ce44b08865400b40308adc7a7d64dbb8f2f4"
+        },
+        {
+          "file": "cheyenne-primary-08.jpg",
+          "kind": "reference",
+          "sha256": "d471e98a40e08cdf5e7925613499a62a943325f96f899e0843c4af5a8ebeb1bb"
+        },
+        {
+          "file": "cheyenne-bts-full-02.jpg",
+          "kind": "reference",
+          "sha256": "690ee0d4013d7e1fde01745bb99a25aa0ec059456797fa6ae687926b08e15c33"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "status": "review_pending",
+        "note": "Matched west hull with two front supports and one articulated rear support. Camera/framing constrained to the flight asset. Minor hull pixels/proportions differ; no exact pixel identity, gear animation or calibrated geometry claimed."
+      },
+      "output": {
+        "originalFile": "exec-7921ee6c-0c5d-450b-9369-ddb82637fe8c.png",
+        "dimensions": [
+          1984,
+          793
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          38,
+          20,
+          1965,
+          783
+        ],
+        "alphaCounts": {
+          "zero": 742603,
+          "low1to31": 21726,
+          "atLeast32": 808983
+        },
+        "sha256": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2",
+        "bytes": 1616772,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png"
+      }
+    }
+  ],
+  "historicalReuses": [
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "subjectId": "fr_wy_recovery_lead",
+      "sourceEntryId": "fr_wy_commando__three_quarter_east",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c",
+      "basis": "data/individual-sprites-v145.json explicitly uses reuseOf fr_wy_commando for fr_wy_recovery_lead, unchanged byte-identical dorsal. Same source costume applicable to the role; no rank badge or different character identity is claimed."
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_call_copy__three_quarter_east",
+      "subjectId": "fr_call_copy",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png"
+    },
+    {
+      "id": "fr_wy_recovery_tech__three_quarter_east",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_west",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png"
+    },
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "subjectId": "fr_wy_recovery_lead",
+      "projection": "three-quarter",
+      "status": "reused_source_review_pending",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png"
+    }
+  ],
+  "deferredTargets": [],
+  "summary": {
+    "toolCalls": 6,
+    "generatedOutputs": 6,
+    "technicalFailures": 0,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 5,
+    "historicalReusedPngs": 1,
+    "catalogEntriesAdded": 6,
+    "notSelectedAfterQa": 1
+  },
+  "retrievalLimitations": [
+    {
+      "site": "Heritage Auctions",
+      "obstacle": "DataDome verification/HTTP403 on interactive gallery; text available through search.",
+      "downstreamAction": "Browser navigation toward separate Propstore photo CDN rejected by automatic approval review as access-control circumvention.",
+      "response": "Stopped browser path; all three usable local source photographs had already been obtained and inspected before the block. No further source access attempted."
+    }
+  ]
+}

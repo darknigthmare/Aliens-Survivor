@@ -51,7 +51,16 @@ test("V156 preserves eleven historical batches, bytes and routes while exposing 
   assert.equal(old.length,193);assert.equal(Object.keys(V156).length,manifest.entries.length);
   for(const e of old)assert.equal(CURRENT[e.id],e);
   const baseline=JSON.parse(readFileSync(new URL("../docs/art/v155/runtime-audit-current.json",import.meta.url),"utf8"));
-  for(const e of baseline.entries)assert.deepEqual(spriteMissionPresence(CURRENT[e.id]).routes,e.routes,e.id);
+  for(const e of baseline.entries){
+    const routes=spriteMissionPresence(CURRENT[e.id]).routes;
+    if(e.id==="vehicle_ud4l__three_quarter_east"){
+      // V157 corrects the east-heading description now that the opposite
+      // flank exists; destination, access role and projection are retained.
+      const identity=({note,...route})=>route;
+      assert.deepEqual(routes.map(identity),e.routes.map(identity),e.id);
+      assert.equal(routes[0].note,"Cheyenne pilotable depuis la plateforme : train rentré en vol, cap est ±7,5°. Les autres directions et la pose au sol utilisent leur pose dédiée ou le rendu dorsal.");
+    }else assert.deepEqual(routes,e.routes,e.id);
+  }
   for(const e of manifest.entries){
     assert.equal(individualSpriteDefinition(e.id),V156[e.id]);
     if(e.projectionDefault!==false)assert.equal(individualSpriteForView(e.subjectId,e.projection),V156[e.id]);

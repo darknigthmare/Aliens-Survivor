@@ -13,6 +13,7 @@ export const CHEYENNE_VIEW_V155=Object.freeze({
   id:"vehicle_ud4l__three_quarter_east",
   path:"assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
   anchor:Object.freeze([.503,.575]),
+  medicalRoof:Object.freeze([.65,.44]),
   opaqueWidthFraction:(1490-55)/1536,
   headingWindow:Math.PI/24,
   visualStatus:"GENERATED_REVIEW_PENDING"
@@ -23,6 +24,7 @@ export const APC_VIEW_V156=Object.freeze({
   id:"vehicle_m577__three_quarter_east",
   path:"assets/vehicles/individual_v156/m577__three_quarter_east.png",
   anchor:Object.freeze([.5,.7]),
+  medicalRoof:Object.freeze([.6,.37]),
   opaqueWidthFraction:(1731-43)/1774,
   headingWindow:Math.PI/24,
   visualStatus:"GENERATED_REVIEW_PENDING"
@@ -33,7 +35,41 @@ export const CHEYENNE_LANDED_VIEW_V156=Object.freeze({
   id:"vehicle_ud4l__landed_three_quarter_east",
   path:"assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
   anchor:Object.freeze([.5,.87]),
+  medicalRoof:Object.freeze([.65,.32]),
   opaqueWidthFraction:(1947-36)/1984,
+  headingWindow:Math.PI/24,
+  visualStatus:"GENERATED_REVIEW_PENDING"
+});
+// Dedicated opposite-flank artwork. These west-facing poses are never mirrored
+// from an east image. Their physical heading stays separate from the small
+// residual screen rotation, so a west-facing hull is never painted upside down.
+export const APC_WEST_VIEW_V157=Object.freeze({
+  id:"vehicle_m577__three_quarter_west",
+  path:"assets/vehicles/individual_v157/m577__three_quarter_west.png",
+  anchor:Object.freeze([.5,.7]),
+  medicalRoof:Object.freeze([.4,.37]),
+  opaqueWidthFraction:(1741-42)/1774,
+  authoredHeading:Math.PI,
+  headingWindow:Math.PI/24,
+  visualStatus:"GENERATED_REVIEW_PENDING"
+});
+export const CHEYENNE_WEST_VIEW_V157=Object.freeze({
+  id:"vehicle_ud4l__three_quarter_west",
+  path:"assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+  anchor:Object.freeze([.5,.87]),
+  medicalRoof:Object.freeze([.35,.32]),
+  opaqueWidthFraction:(1952-38)/1983,
+  authoredHeading:Math.PI,
+  headingWindow:Math.PI/24,
+  visualStatus:"GENERATED_REVIEW_PENDING"
+});
+export const CHEYENNE_LANDED_WEST_VIEW_V157=Object.freeze({
+  id:"vehicle_ud4l__landed_three_quarter_west",
+  path:"assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+  anchor:Object.freeze([.5,.87]),
+  medicalRoof:Object.freeze([.35,.32]),
+  opaqueWidthFraction:(1965-38)/1984,
+  authoredHeading:Math.PI,
   headingWindow:Math.PI/24,
   visualStatus:"GENERATED_REVIEW_PENDING"
 });
@@ -271,7 +307,10 @@ export function loadVehicleArt() {
   for(const [key,src] of [
     ["dropshipThreeQuarter",new URL("../assets/vehicles/individual_v155/ud4l__three_quarter_east.png",import.meta.url)],
     ["apcThreeQuarter",new URL("../assets/vehicles/individual_v156/m577__three_quarter_east.png",import.meta.url)],
-    ["dropshipLandedThreeQuarter",new URL("../assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",import.meta.url)]
+    ["dropshipLandedThreeQuarter",new URL("../assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",import.meta.url)],
+    ["apcThreeQuarterWest",new URL("../assets/vehicles/individual_v157/m577__three_quarter_west.png",import.meta.url)],
+    ["dropshipThreeQuarterWest",new URL("../assets/vehicles/individual_v157/ud4l__three_quarter_west.png",import.meta.url)],
+    ["dropshipLandedThreeQuarterWest",new URL("../assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",import.meta.url)]
   ]){
     const oblique=new Image();
     oblique.src=src;
@@ -322,20 +361,31 @@ function drawServiceMarks(ctx,v) {
   ctx.restore();
 }
 
+// Layout shared by the hull and its ORI medical attachment. Roof points are
+// visual metadata on each inspected image, not new physical/canonical mounts.
+export function vehicleObliqueLayout(v,art,projection){
+  if(projection!=="three-quarter"||v.kind==="loader")return null;
+  const k=VEHICLE_TYPES[v.kind],west=Math.cos(v.heading)<0;
+  const view=v.kind==="apc"&&!v.airborne?(west?APC_WEST_VIEW_V157:APC_VIEW_V156):
+    v.kind==="dropship"?(v.airborne?(west?CHEYENNE_WEST_VIEW_V157:CHEYENNE_VIEW_V155):
+      (west?CHEYENNE_LANDED_WEST_VIEW_V157:CHEYENNE_LANDED_VIEW_V156)):null;
+  const key=v.kind==="apc"?"apcThreeQuarter":v.airborne?"dropshipThreeQuarter":"dropshipLandedThreeQuarter";
+  const image=art?.[key+(west?"West":"")];
+  const delta=v.heading-(view?.authoredHeading??0),residual=Math.atan2(Math.sin(delta),Math.cos(delta));
+  if(!view||!Number.isFinite(residual)||Math.abs(residual)>view.headingWindow+1e-12||
+    !image?.complete||!(image.naturalWidth>0&&image.naturalHeight>0))return null;
+  const width=k.length/view.opaqueWidthFraction,height=width*image.naturalHeight/image.naturalWidth;
+  return {view,image,width,height,angle:Math.atan2(Math.sin(residual)*groundScale(projection),Math.cos(residual)),
+    medicalRoof:{x:(view.medicalRoof[0]-view.anchor[0])*width,y:(view.medicalRoof[1]-view.anchor[1])*height}};
+}
+
 export function drawVehicle(ctx,v,art,operation) {
   if(v.kind==="loader"){
     drawLoader(ctx,v,LOADER_LOAD.offset,operation);
     drawServiceMarks(ctx,v);
     return;
   }
-  const k=VEHICLE_TYPES[v.kind], image=art[v.kind];
-  const view=v.kind==="apc"&&!v.airborne?APC_VIEW_V156:
-    v.kind==="dropship"?(v.airborne?CHEYENNE_VIEW_V155:CHEYENNE_LANDED_VIEW_V156):null;
-  const oblique=art[v.kind==="apc"?"apcThreeQuarter":v.airborne?"dropshipThreeQuarter":"dropshipLandedThreeQuarter"],
-    projection=contextProjection(ctx);
-  const authored=view && projection==="three-quarter" &&
-    Math.abs(Math.atan2(Math.sin(v.heading),Math.cos(v.heading)))<=view.headingWindow &&
-    oblique?.complete && oblique.naturalWidth && oblique.naturalHeight;
+  const k=VEHICLE_TYPES[v.kind],image=art[v.kind],layout=vehicleObliqueLayout(v,art,contextProjection(ctx));
   ctx.save();
   ctx.translate(v.x,v.y);
   if (v.airborne) {
@@ -356,16 +406,15 @@ export function drawVehicle(ctx,v,art,operation) {
       ctx.beginPath(); ctx.ellipse(-k.length*.07,side*k.width*.34,1.1,.45,0,0,Math.PI*2);ctx.fill();
     }
   };
-  if(authored){
+  if(layout){
     // Shadows and hover lights remain on the physical ground plane. The
     // authored hull keeps its height instead of being squashed a second time.
     if(v.airborne){ctx.save();ctx.rotate(v.heading);hoverLight();ctx.restore();}
     drawUpright(ctx,0,0,()=>{
+      const {view,image,width,height,angle}=layout;
       ctx.save();
-      ctx.rotate(Math.atan2(Math.sin(v.heading)*groundScale(projection),Math.cos(v.heading)));
-      const width=k.length/view.opaqueWidthFraction;
-      const height=width*oblique.naturalHeight/oblique.naturalWidth;
-      ctx.drawImage(oblique,-view.anchor[0]*width,-view.anchor[1]*height,width,height);
+      ctx.rotate(angle);
+      ctx.drawImage(image,-view.anchor[0]*width,-view.anchor[1]*height,width,height);
       ctx.restore();
     });
     // The existing muzzle flash still follows the physical heading.
