@@ -25,7 +25,7 @@ import {GRILLE_QUARTIERS} from "./grille-v144.mjs";
 import {courteTick} from "./survie-courte-v143.mjs";
 import {BUTIN} from "./survie-butin-v143.mjs";
 import {LIEU_IDS} from "./survie-lieux-v143.mjs";
-import {dessinerCaseArt, dessinerAppuis, libelleMonde, noterQuartiers} from "./quartiers-art-v144.mjs"; // habillage et libellés (dessin seul)
+import {dessinerCaseArt, dessinerFacadesArt, dessinerAppuis, libelleMonde, noterQuartiers} from "./quartiers-art-v144.mjs"; // habillage et libellés (dessin seul)
 import {terrainOuvrirQuartier, terrainDescripteurRefus} from "./terrain-v144.mjs"; // un quartier qui s'ouvre rend son terrain utilisable
 
 const TILE = 32, TICK = 60, {COLS, ROWS} = GRILLE_QUARTIERS, N = COLS * ROWS;
@@ -647,6 +647,11 @@ export const quartiersLignes = s => s.quartiers
 export function dessinerCaseQuartier(ctx, s, x, y) {
   const plan = planDe(s);
   dessinerCaseArt(ctx, s, plan, defsDe(plan), x, y);
+}
+// Elevated faces join the actor queue instead of the floor's 32px tile clip.
+export function dessinerArchitectureQuartiers(ctx,s,paintActor,view){
+  if(!s?.quartiers)return 0;
+  const plan=planDe(s);return dessinerFacadesArt(ctx,s,plan,defsDe(plan),paintActor,view);
 }
 // Par-dessus le terrain, en coordonnées du monde : voile des quartiers fermés, libellés, commandes de sas,
 // cadres des points d'appui.

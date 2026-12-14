@@ -56,7 +56,7 @@ const {groundScale,setContextProjection,depthSorted}=await mod("mission-projecti
 const {grilleDe}=await mod("grille-v144.mjs");
 const {individualTerrainImages}=await mod("individual-scenery-v145.mjs");
 const {dessinerTerrain}=await mod("terrain-v144.mjs");
-const {dessinerCaseQuartier,dessinerQuartiers}=await mod("quartiers-v144.mjs");
+const {dessinerCaseQuartier,dessinerQuartiers,dessinerArchitectureQuartiers}=await mod("quartiers-v144.mjs");
 const {drawMarine,loadMarineSprites}=await mod("marine.mjs");
 const {loadHangarSprites,drawDeckTile,drawBulkhead,drawRelay,drawArchive,drawEvolutionChest}=await mod("hangar-art.mjs");
 const {loadOutpostFixtures,drawOutpostFixtures,drawFloorZones}=await mod("outpost-fixtures.mjs");
@@ -113,7 +113,7 @@ const viewSource=readFileSync(root+"prototype/view.mjs","utf8"),passStart=viewSo
 assert.ok(passStart>=0&&passEnd>passStart);
 function missionPass(ctx,s){
   const noop=()=>{},scope={ctx,s,canvas:ctx.canvas,station:false,brood:false,containment:false,drill:false,patrol:false,
-    groundScale,setContextProjection,depthSorted,dessinerTerrain,dessinerCaseQuartier,dessinerQuartiers,TILE:32,SURVIVAL_APC_MISSION:"unused",
+    groundScale,setContextProjection,depthSorted,dessinerTerrain,dessinerCaseQuartier,dessinerQuartiers,dessinerArchitectureQuartiers,TILE:32,SURVIVAL_APC_MISSION:"unused",
     grilleDe,entryParams:new URLSearchParams(),terrainCache:{draw:()=>false},hangarSprites,outpostFixtures,serviceStructures,marineSprites,
     warriorRemainsSprites:{},outpostContacts:{},medicalSprites:{},lureSprite:{},medicalButton:{setAttribute:noop},lureCount:{},lureButton:{},
     fieldCaseCapacity,withinCaseReach,clearLine,individualTerrainImages,sceneOf,doorPressureStatus,canExtract,extractionStatus,

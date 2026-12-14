@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.63 — 14 décembre 2026
+
+Le [lot V163](200_V163_ARCHITECTURE_ET_PAREMENTS.md) ajoute trois élévations sud de modules existants : pilier et niche Engineer, paroi du Derelict. Leur montage de 32 unités utilise des repères mesurés, conserve les proportions, sort la hauteur du cache de sol et suit la profondeur des acteurs. Les images reprennent les caps V145 avec des références photographiques de production inspectées ; les dimensions du film et une caméra optique exacte ne sont pas certifiées. Cinq appels réussis donnent trois PNG retenus et deux résultats intermédiaires non retenus, sans refus. Le catalogue compte **225 entrées, 212 fichiers distincts et 170 sujets**, pour **790 PNG d’assets**. La couverture individuelle des ennemis demeure **36/94**. Autres normales, angles supplémentaires, contrôle de cadence sur appareils et approbation artistique restent ouverts.
+
 ## Suivi V1.62 — 14 décembre 2026
 
 Le [lot V162](199_V162_PNJ_ET_SYNTHETIQUE.md) apporte cinq vues pour trois personnages ORI existants : synthétique de combat W-Y est, technicien et médecin est/ouest. Les flancs des PNJ sont sélectionnés explicitement, leurs appuis et leur hauteur utile sont mesurés et leurs indications restent au-dessus des silhouettes dans la file de profondeur. Neuf appels ont produit huit images et un refus ; trois premières vues ouest ont été écartées pour défauts de latéralité, deux corrections sont retenues. Le synthétique ouest demeure absent après refus de correction. Le catalogue atteint **222 entrées, 209 PNG distincts et 170 sujets**, dont **36/94** identités d’ennemis avec une vue individuelle trois quarts. Cycles, directions intermédiaires, approbation artistique et essais sur appareils restent ouverts.

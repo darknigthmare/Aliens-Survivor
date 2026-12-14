@@ -53,7 +53,7 @@ const {groundScale,setContextProjection,depthSorted,worldToScreen}=await mod("mi
 const {create,restoreGrid}=await mod("core.mjs");
 const {serializeRun}=await mod("save.mjs");
 const {dessinerTerrain,TERRAIN,terrainOuvrirQuartier}=await mod("terrain-v144.mjs");
-const {dessinerCaseQuartier,dessinerQuartiers}=await mod("quartiers-v144.mjs");
+const {dessinerCaseQuartier,dessinerQuartiers,dessinerArchitectureQuartiers}=await mod("quartiers-v144.mjs");
 const {grilleDe}=await mod("grille-v144.mjs");
 const {individualTerrainImages}=await mod("individual-scenery-v145.mjs");
 const {drawFranchiseEnemy}=await mod("franchise-art.mjs");
@@ -160,7 +160,7 @@ const viewSource=readFileSync(root+"prototype/view.mjs","utf8"),passStart=viewSo
 assert.ok(passStart>=0&&passEnd>passStart);
 function districtPass(ctx,s){
   const noop=()=>{},scope={ctx,s,canvas:ctx.canvas,station:false,brood:false,containment:false,drill:false,patrol:false,
-    groundScale,setContextProjection,depthSorted,dessinerTerrain,dessinerCaseQuartier,dessinerQuartiers,TILE:32,SURVIVAL_APC_MISSION:"unused",
+    groundScale,setContextProjection,depthSorted,dessinerTerrain,dessinerCaseQuartier,dessinerQuartiers,dessinerArchitectureQuartiers,TILE:32,SURVIVAL_APC_MISSION:"unused",
     grilleDe,entryParams:new URLSearchParams(),terrainCache:{draw:()=>false},hangarSprites:{},outpostFixtures:{},serviceStructures:{},
     marineSprites:art.marine,warriorRemainsSprites:{},outpostContacts:{},medicalSprites:{},lureSprite:{},
     medicalButton:{setAttribute:noop},lureCount:{},lureButton:{},fieldCaseCapacity:()=>100,withinCaseReach:()=>true,clearLine:()=>true,

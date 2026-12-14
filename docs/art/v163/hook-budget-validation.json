@@ -1,0 +1,74 @@
+{
+  "version": 163,
+  "passed": true,
+  "method": "Extract and execute the real pure hook checker via Python AST; pass historical/current sources and explicit in-memory negative fixtures without editing prototype.",
+  "validator": "scripts/validate_level_quartiers_v144.py",
+  "validatorSha256": "dd5883744dd15fed4fbf1ba2b0cea7618fbbdb2daa79817988ae1de9e1ac8e56",
+  "historicalViewLimit": 7,
+  "additionalAllowedExactV163Calls": 1,
+  "prototypeFilesModified": false,
+  "cases": [
+    {
+      "case": "historical_seven_lines",
+      "expectedAccepted": true,
+      "accepted": true,
+      "errors": []
+    },
+    {
+      "case": "current_seven_plus_exact_v163",
+      "expectedAccepted": true,
+      "accepted": true,
+      "errors": []
+    },
+    {
+      "case": "duplicate_exact_v163",
+      "expectedAccepted": false,
+      "accepted": false,
+      "errors": [
+        "prototype/view.mjs : CROCHET V163 UNIQUE ET EXACT ATTENDU (2 APPEL(S), 2 LIGNE(S) EXACTE(S))"
+      ]
+    },
+    {
+      "case": "arbitrary_additional_hook",
+      "expectedAccepted": false,
+      "accepted": false,
+      "errors": [
+        "prototype/view.mjs : 8 LIGNES DE CROCHET (7 AU PLUS)"
+      ]
+    },
+    {
+      "case": "changed_v163_arguments",
+      "expectedAccepted": false,
+      "accepted": false,
+      "errors": [
+        "prototype/view.mjs : CROCHET V163 UNIQUE ET EXACT ATTENDU (1 APPEL(S), 0 LIGNE(S) EXACTE(S))",
+        "prototype/view.mjs : 8 LIGNES DE CROCHET (7 AU PLUS)"
+      ]
+    },
+    {
+      "case": "duplicate_on_same_line",
+      "expectedAccepted": false,
+      "accepted": false,
+      "errors": [
+        "prototype/view.mjs : CROCHET V163 UNIQUE ET EXACT ATTENDU (2 APPEL(S), 0 LIGNE(S) EXACTE(S))",
+        "prototype/view.mjs : 8 LIGNES DE CROCHET (7 AU PLUS)"
+      ]
+    },
+    {
+      "case": "core_budget_unchanged",
+      "expectedAccepted": false,
+      "accepted": false,
+      "errors": [
+        "prototype/core.mjs : 16 LIGNES DE CROCHET (15 AU PLUS)"
+      ]
+    },
+    {
+      "case": "save_budget_unchanged",
+      "expectedAccepted": false,
+      "accepted": false,
+      "errors": [
+        "prototype/save.mjs : 5 LIGNES DE CROCHET (4 AU PLUS)"
+      ]
+    }
+  ]
+}

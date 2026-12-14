@@ -1,0 +1,171 @@
+{
+  "version": 163,
+  "passed": true,
+  "baseCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+  "prototypeSha256": "2eb0a22e63486d4abe112a1a9b67f8356da7df6d1269f8556a2cf3ba9b2bdf92",
+  "results": {
+    "nodeTests": 1905,
+    "nodeTestFiles": 216,
+    "nodeFailures": 0,
+    "pythonValidations": 30,
+    "pythonFailures": 0,
+    "webBuilds": 1,
+    "standalonePages": 6,
+    "newAssetHashChecks": 12,
+    "webRuntimeModuleChecks": 9,
+    "gallerySelections": 6,
+    "projectionRoundTrips": 3,
+    "bundledDestinationChecks": 264,
+    "preservedHistoricalDestinations": 259,
+    "newDestinations": 5,
+    "nativeScenes": 12,
+    "pixelComparisonsWithV162": 24,
+    "pixelComparisonsIdentical": true,
+    "historicalFileHashChecks": 103,
+    "genericProjectionDefaultChanges": 0,
+    "identicalStandalonePagesAfterStreamingFix": 5,
+    "hookBudgetCases": 8
+  },
+  "generation": {
+    "toolCalls": 5,
+    "generatedOutputs": 5,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 3,
+    "newRuntimePngs": 3,
+    "notSelectedAfterQa": 2
+  },
+  "accounting": {
+    "newPngs": 3,
+    "newSubjects": 0,
+    "catalogEntries": 225,
+    "catalogUniquePngs": 212,
+    "subjects": 170,
+    "runtimeEligibleEntries": 217,
+    "inspectionOnlyEntries": 7,
+    "briefingEntries": 1,
+    "routedEntries": 224,
+    "assetPngs": 790,
+    "partialSouthArchitectureFaces": 3,
+    "enemyIdentitiesWithIndividualThreeQuarter": 36,
+    "enemyIdentities": 94,
+    "enemyIdentitiesStillMissingIndividualThreeQuarter": 58
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v163/node-validation.json",
+      "sha256": "fcb94ad65af5fc2faa9a716f1143ee24d926980ce67988675fffce4093f19096"
+    },
+    {
+      "path": "docs/art/v163/python-validation.json",
+      "sha256": "b60901facec2274ac4e537cfae1867ca2b64264c5574ec99d4117a60faefb969"
+    },
+    {
+      "path": "docs/art/v163/build-validation.json",
+      "sha256": "101d0eb02c457c4c81772a9c9261a275cd8ef3d5e44b770b65083069ea4ae756"
+    },
+    {
+      "path": "docs/art/v163/runtime-audit-current.json",
+      "sha256": "b82bd2056a720b84f0c8dbcf7f7c0aa172257ffffe6ed828f3ae726712ef4073"
+    },
+    {
+      "path": "docs/art/v163/navigation-bundled.json",
+      "sha256": "7db823bd1a6d5ca444e593824a4581d488e804f9d625485d513bd99382f6de56"
+    },
+    {
+      "path": "docs/art/v163/gallery-dom-checks.json",
+      "sha256": "4f3a262ebe30f5050ea1f355e87a82058ea12166596be159adbd2023171806a4"
+    },
+    {
+      "path": "docs/art/v163/gallery-visual-review.json",
+      "sha256": "a6eba74d0b3dba29d33ca9bd5711fdab7aab1ef484fb21efa3db3026013e7c87"
+    },
+    {
+      "path": "docs/art/v163/architecture-runtime-review.json",
+      "sha256": "4e8824ec7174ffd731acf2999d620e81eafc17ca450ab98643f1901bd8fc7722"
+    },
+    {
+      "path": "docs/art/v163/architecture-art-review.json",
+      "sha256": "3449b3fbc1de813c84b33e6724138bd5273015b4b1f49f093a8af08bc3f4b1d7"
+    },
+    {
+      "path": "docs/art/v163/independent-art-review.json",
+      "sha256": "771eac951d634c64cb04bf1de227aacf91dbebb562acdb1e0c94051939b437b5"
+    },
+    {
+      "path": "docs/art/v163/runtime-independent-review.json",
+      "sha256": "46c4c00a853170b883611bcf9fe6f41042ab2e4fae6c22c22d8bc968639213d7"
+    },
+    {
+      "path": "docs/art/v163/reference-provenance.json",
+      "sha256": "32a984839f46c6ad6695d74f338fa365c27b47ac956e7918f4dc96788fca1e12"
+    },
+    {
+      "path": "docs/art/v163/source-screening.json",
+      "sha256": "bd63e9cc2f0dd255d15c6c2b5dfc4665ca43b7216215bbdb11f1f1c97c555e87"
+    },
+    {
+      "path": "docs/art/v163/historical-pins.json",
+      "sha256": "114bce8e6429345baeaca9a29e48255fa85e7cbb412d15bbac75712fea6129ff"
+    },
+    {
+      "path": "docs/art/v163/hook-budget-validation.json",
+      "sha256": "ab26a5ae91f320d16f5add75dc315c69628f73671b5094ad6219334349c3873a"
+    },
+    {
+      "path": "docs/art/v163/standalone-before-streaming.json",
+      "sha256": "db750e3a9f8f6add8aa67c95c157b0689272a11ebfe604cfcefa8108cd4960fc"
+    },
+    {
+      "path": "docs/art/v163/documentation-validation.json",
+      "sha256": "ec6515285e7b47c078e1d258bda53f500ab6368330a45a77682be4f618c14951"
+    },
+    {
+      "path": "docs/art/v163/gallery-oblique.png",
+      "sha256": "e52a4294511b30485d1ffe97d902ac4db81efc458a3abbc496d59a259a914c04"
+    },
+    {
+      "path": "docs/art/v163/gallery-oblique-narrow.png",
+      "sha256": "8dc86bf61e8d075f6363efc885e408c1fc37dd32e73fd40a32d90b08dbfe1b04"
+    },
+    {
+      "path": "docs/art/v163/architecture-lv223.png",
+      "sha256": "0fd0044c68fb8fdac149cd12a21f9e1ba63eef284e753e324c628568c38b6c11"
+    },
+    {
+      "path": "docs/art/v163/architecture-planet4.png",
+      "sha256": "d2eedd7654dbe1e9e9df0def99f3c61e8ec2091b8edfd3273c09feacc5033b05"
+    },
+    {
+      "path": "docs/art/v163/architecture-derelict.png",
+      "sha256": "64e9ae63bbc4fb2a4874f8a9f9080cc9f8cbeb47112b6ca09b783b6738e09aed"
+    },
+    {
+      "path": "docs/art/v163/architecture-derelict-joints.png",
+      "sha256": "ed70e440c131c424cc749a6da936851369641d2be83c282022cf0d4114e042cb"
+    },
+    {
+      "path": "data/individual-sprites-v163.json",
+      "sha256": "c6f232a17946e563d4b41cad62615f8643acc8638fb6b1281ce5fea006bbc5b7"
+    },
+    {
+      "path": "data/generation-individual-sprites-v163.json",
+      "sha256": "2b1a175021ede444e3d0230f5675aeb5526f1b1ad77f2579d4d4a6e994f2d528"
+    },
+    {
+      "path": "data/art-runtime-reconciliation.v163.json",
+      "sha256": "061485e7ac4ed043c0fc678a427075626087bfcf3b1e5f5b588b6cd831fe576e"
+    }
+  ],
+  "limits": [
+    "Native Canvas and declared DOM fixtures; no browser/device test, frame-timing benchmark or human playtest.",
+    "The native scene proof uses real seed-7 plans and staged state without simulation ticks; HUD, darkness and the later input loop are omitted.",
+    "Pixel equality covers the named V162 dorsal and unavailable/invalid-facade cases, not every historical application frame.",
+    "Only south architectural faces are authored. Other normals and diagonal-only corners retain historical rendering.",
+    "Ground spans are chosen placement geometry, including the niche envelope and Derelict shaft axes; no surveyed film-set dimensions or 3D camera calibration.",
+    "Generated modular adaptations remain GENERATED_REVIEW_PENDING with artisticallyApproved false; integration acceptance is not 1:1 certification.",
+    "The source photographs are represented by provenance URLs and hashes only; no protected reference photo is published in this repository.",
+    "The central refusal registry was an explicitly recorded local snapshot; no new live synchronization is claimed.",
+    "Build and local verification success do not attest a public-site deployment or completed hosted CI run."
+  ]
+}

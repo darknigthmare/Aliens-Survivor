@@ -18,6 +18,7 @@ import {grilleDe, colonnesDe} from "./grille-v144.mjs";
 import {drawIndividualFloor,drawIndividualWall} from "./individual-scenery-v145.mjs";
 import {individualSpriteForView,individualSpriteReady,loadIndividualSprite} from "./individual-sprites-v145.mjs";
 import {contextProjection} from "./mission-projection.mjs";
+import {architectureArtwork,architectureInView,architectureOpacity,drawArchitectureFace} from "./architecture-art-v163.mjs";
 
 const TILE = 32;
 export const GRAMMAIRES_ART = Object.freeze(["bloc", "exterieur", "dedale", "ruche", "hall", "roche", "coque", "ingenieur"]);
@@ -296,6 +297,37 @@ export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
     return;
   }
   if(!drawIndividualWall(ctx,g,px,py,t.bords[i]))mur(ctx, px, py, g, t.bords[i], h);
+}
+
+// Derived face locations are cached by plan, outside simulation/saves. Current
+// grid openings and image readiness are still checked on every render, including
+// a stationary camera while the floor raster remains cached.
+const facesArchitecturales=new WeakMap();
+export function facadesDuPlan(plan,defs,graine=0){
+  const decor=decorDuPlan(plan,defs,graine),old=facesArchitecturales.get(plan);
+  if(old?.decor===decor)return old.faces;
+  const faces=[];
+  for(let y=0;y<plan.rows-1;y++)for(let x=0;x<plan.cols;x++){
+    const i=y*plan.cols+x,g=decor.gram[i];
+    if(plan.base[i]||!(decor.bords[i]&4)||(g!==6&&g!==7))continue;
+    const subject=g===6?"prop_derelict_wall":x%3===0?"prop_engineer_pillar":"prop_engineer_niche";
+    faces.push({x,y,index:i,southIndex:i+plan.cols,subject,depth:(y+1)*TILE});
+  }
+  facesArchitecturales.set(plan,{decor,faces});return faces;
+}
+
+export function dessinerFacadesArt(ctx,s,plan,defs,paintActor,view){
+  if(contextProjection(ctx)!=="three-quarter"||!s?.quartiers)return 0;
+  const artBySubject=new Map();let count=0;
+  for(const face of facadesDuPlan(plan,defs,s.seed)){
+    if(s.grid[face.index]||!s.grid[face.southIndex]||siegePiloteIllustre(ctx,s,face.x,face.y))continue;
+    if(!artBySubject.has(face.subject))artBySubject.set(face.subject,architectureArtwork(face.subject));
+    const art=artBySubject.get(face.subject),x=face.x*TILE;
+    if(!art||!architectureInView(art,x,face.depth,view))continue;
+    const opacity=architectureOpacity(art,s.p,x,face.depth),draw=()=>drawArchitectureFace(ctx,art,x,face.depth,opacity);
+    if(paintActor)paintActor(face.depth,draw);else draw();count++;
+  }
+  return count;
 }
 
 // ---- Libellés du monde et HUD ----------------------------------------------------------------------------

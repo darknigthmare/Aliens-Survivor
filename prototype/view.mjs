@@ -78,7 +78,7 @@ import {dessinerButin, butinLignes} from "./survie-butin-v143.mjs";
 import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContrat,indiceOperateurs,afficherIndiceOperateurs} from "./lisibilite-v143.mjs"; // v1.43 : lisibilité (bible 178 §8)
 import {ARCHETYPE_EQUIPMENT} from "./archetypes-v142.mjs";
 import {dessinerPurge} from "./survie-purge-v143.mjs";
-import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers,quartiersCanal} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue();import {activerQuartiersSurviesVue} from "./quartiers-survies-v144.mjs";activerQuartiersSurviesVue();import {activerQuartiersDerelictVue} from "./quartiers-derelict-v144.mjs";activerQuartiersDerelictVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
+import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers,dessinerArchitectureQuartiers,quartiersCanal} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue();import {activerQuartiersSurviesVue} from "./quartiers-survies-v144.mjs";activerQuartiersSurviesVue();import {activerQuartiersDerelictVue} from "./quartiers-derelict-v144.mjs";activerQuartiersDerelictVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
 import {activerTerrainVue,terrainEntree,dessinerTerrain,dessinerTerrainEcran} from "./terrain-v144.mjs";activerTerrainVue(); // v1.44 : terrain utilisable (touche T)
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
@@ -1077,6 +1077,7 @@ function render(){
   dessinerButin(ctx,s); // v1.43 : casiers et ramassages (BLOCKOUT)
   dessinerGenre2(ctx,s); // v1.43, second lot : lieux nommés et largage (BLOCKOUT)
   const terrainActors=[],terrainOverlays=[];
+  dessinerArchitectureQuartiers(ctx,s,(y,draw)=>terrainActors.push({y,draw}),{x:ox,y:oy,w:W,h:worldHeight});
   dessinerTerrain(ctx,s,(y,draw)=>terrainActors.push({y,draw}),draw=>terrainOverlays.push(draw));
   dessinerQuartiers(ctx,s); // v1.44 : voile des quartiers fermés, sas, commandes, libellés (BLOCKOUT)
   for (const alert of s.ventAlerts) drawVentAlert(alert);

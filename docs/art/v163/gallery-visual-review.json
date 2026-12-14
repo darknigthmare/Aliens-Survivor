@@ -1,0 +1,30 @@
+{
+  "version": 163,
+  "reviewer": "/root/v162_registry",
+  "method": "Visual inspection of the two generated native Canvas gallery boards, after the actual gallery module completed its DOM-fixture checks.",
+  "images": [
+    {
+      "path": "docs/art/v163/gallery-oblique.png",
+      "sha256": "e52a4294511b30485d1ffe97d902ac4db81efc458a3abbc496d59a259a914c04",
+      "inspected": true
+    },
+    {
+      "path": "docs/art/v163/gallery-oblique-narrow.png",
+      "sha256": "8dc86bf61e8d075f6363efc885e408c1fc37dd32e73fd40a32d90b08dbfe1b04",
+      "inspected": true
+    }
+  ],
+  "decision": "accepted_for_gallery_display",
+  "findings": [
+    "All three modules remain entirely visible inside their preview cells at both tested widths.",
+    "The checkerboard remains visible through the niche opening and outside every silhouette.",
+    "Pivot markers align with the chosen support line; the niche pivot lies in the empty center by design.",
+    "Pillar and Derelict retain distinct tall proportions; niche remains low, as documented.",
+    "No unintended mirroring or visible outer background rectangle is present in the inspected composites."
+  ],
+  "limitations": [
+    "These boards show Canvas preview content and headings, not a complete browser/CSS screenshot.",
+    "Native scene depth, frame timing and physical-device behavior are separate checks.",
+    "This display review is not a 1:1 film reconstruction or broad artistic certification."
+  ]
+}

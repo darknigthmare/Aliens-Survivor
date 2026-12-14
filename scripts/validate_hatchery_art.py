@@ -519,6 +519,24 @@ for entry in latest_views["entries"]:
     check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
 paths |= v162_paths
 assert len(paths) == latest_record["totalPngCount"] == 782 + len(v162_paths)
+# V163 adds explicit south wall faces; the historical full-camera defaults stay intact.
+latest_record = load_json("data/art-runtime-reconciliation.v163.json")
+assert latest_record["version"] == "1.63"
+previous_latest = latest_record["previousReconciliation"]
+assert previous_latest["path"] == "data/art-runtime-reconciliation.v162.json"
+assert sha256((ROOT / previous_latest["path"]).read_bytes()).hexdigest() == previous_latest["sha256"]
+assert previous_latest["totalPngCount"] == len(paths) == 787
+latest_views = pinned_manifest(latest_record["individualManifest"], "data/individual-sprites-v163.json")
+v163_paths = {row["path"] for row in latest_views["entries"]}
+assert len(latest_views["entries"]) == len(v163_paths) == latest_record["newPngCount"] == latest_record["newRuntimePngCount"]
+assert latest_record["newInspectionPngCount"] == latest_record["aliasReuseCount"] == 0
+assert not paths & v163_paths
+for entry in latest_views["entries"]:
+    assert entry["path"] == "assets/props/individual_v163/" + entry["id"] + ".png"
+    assert not entry.get("reuseOf") and entry["projectionDefault"] is False
+    check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
+paths |= v163_paths
+assert len(paths) == latest_record["totalPngCount"] == 787 + len(v163_paths)
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
-print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 + {len(v160_paths)} v160 + {len(v161_paths)} v161 + {len(v162_paths)} v162 PNGs verified ({len(paths)} total), including inspection-only art, retained historical images and explicit shared-file reuse.")
+print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 + {len(v160_paths)} v160 + {len(v161_paths)} v161 + {len(v162_paths)} v162 + {len(v163_paths)} v163 PNGs verified ({len(paths)} total), including inspection-only art, retained historical images and explicit shared-file reuse.")

@@ -210,7 +210,7 @@ function actualSurvivalPass(ctx,s,calls){
     canExtract:()=>false,extractionStatus:()=>({active:false}),refreshFieldSettings:()=>true,enemyInView:()=>true,
     isEnemyConcealed:()=>false,drawFranchiseEnemy:(_ctx,enemy)=>calls.push({op:"actor",id:enemy.id,y:enemy.y}),
     drawMarine:()=>calls.push({op:"actor",id:"player",y:s.p.y}),drawArmeBlockout:()=>true};
-  for(const name of ["drawShoulderLamp","circle","drawRelay","dessinerButin","dessinerGenre2","dessinerQuartiers","dessinerVaguesV143",
+  for(const name of ["drawShoulderLamp","circle","drawRelay","dessinerButin","dessinerGenre2","dessinerQuartiers","dessinerArchitectureQuartiers","dessinerVaguesV143",
     "drawWarriorRemains","drawLot3Pnj","drawLot4Poste"])scope[name]=noop;
   vm.runInNewContext(source.slice(start,end)+"\nctx.restore();",scope,{timeout:1000});
 }

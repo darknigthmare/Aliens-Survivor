@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "version": "V163",
+  "date": "2026-12-14",
+  "reviewer": "independent /root/review_v160",
+  "scope": "Read-only review of the current runtime sources and existing helper contracts; no repository code changes, no test execution by reviewer.",
+  "baseHead": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+  "files": [
+    {
+      "path": "prototype/architecture-art-v163.mjs",
+      "sha256": "dd206199b2e93f5e6e0048db027d8336f754bf79b4e440f40f2c797609927741"
+    },
+    {
+      "path": "prototype/quartiers-art-v144.mjs",
+      "sha256": "e8f9fce4e352bfa6832d1ecb12f541fe7327710606c059a85789b6ce8111b45d"
+    },
+    {
+      "path": "prototype/quartiers-v144.mjs",
+      "sha256": "d1ac19ebab910b156d6eb4df90f066bca62e17d803bd8976abba4d55768cffda"
+    },
+    {
+      "path": "prototype/view.mjs",
+      "sha256": "3aa8c1088f403d65d713a97bb7806316b634df99c710592ffef635dd5d924ff0"
+    }
+  ],
+  "supportingFiles": [
+    "prototype/individual-sprites-v145.mjs",
+    "prototype/individual-scenery-v145.mjs",
+    "prototype/mission-projection.mjs"
+  ],
+  "checks": [
+    {
+      "area": "South-face selection",
+      "result": "pass_by_code_review",
+      "evidence": "facadesDuPlan skips plan.base floor cells, requires decor.bords bit4 and grammar6/7. No authored north/east/west or diagonal-only face is queued."
+    },
+    {
+      "area": "Door and grid state",
+      "result": "pass_by_code_review",
+      "evidence": "dessinerFacadesArt rechecks current s.grid at the face cell and south neighbor each frame. Open floor cells and south neighbors that are currently closed are skipped. Existing illustrated pilot-seat block is excluded."
+    },
+    {
+      "area": "Generic variant isolation",
+      "result": "pass_by_code_review",
+      "evidence": "architectureGeometry requires projectionDefault=false and authored_architecture_face. createProjectionIndex skips these entries; drawIndividualWall keeps its existing procedural fallback in unsupported views."
+    },
+    {
+      "area": "Complete height and clipping",
+      "result": "pass_by_code_review",
+      "evidence": "drawArchitectureFace clips x to ±16 and y between art.top/verticalScale and the baseline. There is no 32 px vertical clipping. drawIndividualResource applies reciprocal groundScale to keep upright sprites vertical."
+    },
+    {
+      "area": "Depth and viewport",
+      "result": "pass_by_code_review",
+      "evidence": "Faces enter terrainActors at depth (y+1)*32. view.mjs merges them with actors and depthSorted orders by y in three-quarter view. architectureInView converts visual bounds back to world Y using the same ground scale."
+    },
+    {
+      "area": "Player legibility",
+      "result": "pass_by_code_review_native_QA_owned_by_runtime",
+      "evidence": "architectureOpacity lowers opacity to .32 only when a player behind the wall overlaps the projected bounds. Collision caps remain underneath. Actual appearance must be read from runtime native scenes already in progress."
+    },
+    {
+      "area": "Load and error fallback",
+      "result": "pass_by_code_review",
+      "evidence": "architectureArtwork checks readiness/failed state every frame and drawArchitectureFace checks again. The procedural wall is never removed by this separate actor pass; an unavailable image simply contributes no elevated face, including with a stationary terrain cache."
+    },
+    {
+      "area": "Simulation isolation",
+      "result": "pass_by_code_review",
+      "evidence": "Face cache uses WeakMap outside simulation; current grid is only read. No RNG, collision, save, gameplay state or actor order mutation introduced by reviewed paths."
+    }
+  ],
+  "blockingFindings": [],
+  "decision": "No blocking defect found in the reviewed current paths. Native composition, joins and fade proofs remain with root/runtime.",
+  "testRequests": [],
+  "testRequestRationale": "The runtime owner is already producing relevant native scenes and targeted checks; no redundant additional tests requested."
+}
