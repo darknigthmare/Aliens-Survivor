@@ -1000,7 +1000,7 @@ function render(){
   setContextProjection(ctx,s.viewProjection);
   // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
   const filmDef=ancienPlan&&s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId,s.sector):null;
-  const freightArtwork=!station&&!brood&&!s.betty&&!s.closed&&!s.quartiers&&!filmDef?.site
+  const freightArtwork=!station&&!brood&&!s.betty&&!s.closed&&ancienPlan&&!filmDef?.site
     ?environmentPropArtwork(ctx,"prop_freight_stack","fixed"):null;
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.scale(1,sy);ctx.translate(-ox,-oy);
   const paintTiles=(target,bounds)=>{

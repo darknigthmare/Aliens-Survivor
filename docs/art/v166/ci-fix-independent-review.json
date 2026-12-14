@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "version": 166,
+  "kind": "ci_fix_independent_review",
+  "reviewDate": "2026-12-14",
+  "parentCommit": "45655125b8a5187c97156116009bc8179676c731",
+  "ciRunThatExposedHookBudget": "49301306789",
+  "decision": "NO_BLOCKER_FOUND_READ_ONLY_SOURCE_AND_RECEIPT_REVIEW",
+  "independentOfRuntimeAuthorship": true,
+  "scope": "Read-only inspection of the unique view.mjs change, the unchanged historical quartiers validator and the author native comparison receipt. Only this new review file was written; no historical report, runtime source, validator, test or native proof was modified.",
+  "reviewedSources": {
+    "prototype/view.mjs": {
+      "parentSha256": "fc30067762e80165aa6d46dbceafbbb0ecb9ecf8640454bc67f3b317ac5fdf1f",
+      "currentSha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9",
+      "byteIdenticalToParent": false
+    },
+    "scripts/validate_level_quartiers_v144.py": {
+      "parentSha256": "dd5883744dd15fed4fbf1ba2b0cea7618fbbdb2daa79817988ae1de9e1ac8e56",
+      "currentSha256": "dd5883744dd15fed4fbf1ba2b0cea7618fbbdb2daa79817988ae1de9e1ac8e56",
+      "byteIdenticalToParent": true
+    }
+  },
+  "sourceDiff": {
+    "runtimeFilesChanged": 1,
+    "linesReplaced": 1,
+    "before": "const freightArtwork=!station&&!brood&&!s.betty&&!s.closed&&!s.quartiers&&!filmDef?.site",
+    "after": "const freightArtwork=!station&&!brood&&!s.betty&&!s.closed&&ancienPlan&&!filmDef?.site",
+    "exactReplacementReconstructsCurrentSource": true
+  },
+  "semanticChecks": [
+    {
+      "id": "existing_boolean_reused",
+      "result": "pass",
+      "evidence": "ancienPlan is already defined as !s.quartiers seven lines before freightArtwork, in the same lexical render scope. This variable was already used to select the legacy film plan."
+    },
+    {
+      "id": "no_intervening_change",
+      "result": "pass",
+      "evidence": "There is no await and no write to s.quartiers between the definition and the use. Intermediate camera/projection/film selection statements do not change this state. Reading the existing boolean therefore preserves the original condition in this render frame."
+    },
+    {
+      "id": "unchanged_render_admission",
+      "result": "pass",
+      "evidence": "Station, brood, Betty, closed missions, quartiers and film-site exclusions remain the same. Image selection, readiness, fallback, terrain asset key and actor depth queues are unchanged."
+    },
+    {
+      "id": "historical_gate_not_widened",
+      "result": "pass",
+      "evidence": "The quartiers validator is byte-identical to the published parent. Its seven-line view.mjs hook budget, required hooks and exact single V163 architecture-call exception are unchanged. Reusing the existing decision removes a duplicate direct state reference rather than increasing the allowed budget."
+    },
+    {
+      "id": "native_author_receipt_consistent",
+      "result": "pass",
+      "evidence": "The author receipt records a successful native rerun with six byte-identical PNG boards and one byte-identical alpha JSON. The new native report hash and its current view.mjs hash match the read files; all other report fields are recorded identical. The published native report remains unchanged."
+    }
+  ],
+  "hookBudget": {
+    "limitParent": 7,
+    "limitCurrent": 7,
+    "countedViewLinesParent": 8,
+    "countedViewLinesCurrent": 7,
+    "sameCountingExpression": true,
+    "exactV163CallExceptionUnchanged": true
+  },
+  "nativeEvidence": {
+    "authorReceiptSource": "/workspace/scratch/2169bfb9f440/v166/ci-fix/native-comparison.json",
+    "authorReceiptSha256": "dc79c885c3a862d17a38a26c3379524b7c5747dbc19410649d10d7f314953caf",
+    "receiptSnapshot": {
+      "schemaVersion": 1,
+      "version": 166,
+      "kind": "post_ci_fix_native_comparison",
+      "publishedCommit": "45655125b8a5187c97156116009bc8179676c731",
+      "fix": "Reuse local const ancienPlan=!s.quartiers in freightArtwork; no validator change.",
+      "command": "node scripts/render_environment_props_v166.mjs /workspace/scratch/2169bfb9f440/v166/ci-fix/native",
+      "exitCode": 0,
+      "script": {
+        "path": "scripts/render_environment_props_v166.mjs",
+        "sha256": "7ea863b1f7893f448563464adbaa3cf850ae356ae9ea277033187961a342254d"
+      },
+      "totals": {
+        "scenes": 8,
+        "interactionCheckpoints": 5,
+        "pixelParityComparisons": 29,
+        "stationaryCacheTransitions": 7
+      },
+      "comparisons": [
+        {
+          "file": "environment-props-containment.png",
+          "publishedSha256": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930",
+          "postFixSha256": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930",
+          "bytesIdentical": true,
+          "publishedProofInWorkingTreeUnchanged": true
+        },
+        {
+          "file": "environment-props-freight.png",
+          "publishedSha256": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b",
+          "postFixSha256": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b",
+          "bytesIdentical": true,
+          "publishedProofInWorkingTreeUnchanged": true
+        },
+        {
+          "file": "environment-props-quartiers.png",
+          "publishedSha256": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125",
+          "postFixSha256": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125",
+          "bytesIdentical": true,
+          "publishedProofInWorkingTreeUnchanged": true
+        },
+        {
+          "file": "shutter-placement-pair.png",
+          "publishedSha256": "24b1048e586942dda4c5c8acbc56506414c612155d7396ac86f6cbc01ed5f00d",
+          "postFixSha256": "24b1048e586942dda4c5c8acbc56506414c612155d7396ac86f6cbc01ed5f00d",
+          "bytesIdentical": true,
+          "publishedProofInWorkingTreeUnchanged": true
+        },
+        {
+          "file": "freight-alpha-native-probe.png",
+          "publishedSha256": "4e26d7114f9c8c2717ac867ca80523072fa8b32c4756d14a3fd67a1feb7ded59",
+          "postFixSha256": "4e26d7114f9c8c2717ac867ca80523072fa8b32c4756d14a3fd67a1feb7ded59",
+          "bytesIdentical": true,
+          "publishedProofInWorkingTreeUnchanged": true
+        },
+        {
+          "file": "freight-placement-review.png",
+          "publishedSha256": "ee1e92c29f600695aec1c84d23a7594e4c2248e5dc5381c29ddf987b71fdd109",
+          "postFixSha256": "ee1e92c29f600695aec1c84d23a7594e4c2248e5dc5381c29ddf987b71fdd109",
+          "bytesIdentical": true,
+          "publishedProofInWorkingTreeUnchanged": true
+        },
+        {
+          "file": "freight-alpha-native-probe.json",
+          "publishedSha256": "2ca13128d42cfaa5fa0d5a5a6f44730d56d31e51368202bec9d2b8d2decaa415",
+          "postFixSha256": "2ca13128d42cfaa5fa0d5a5a6f44730d56d31e51368202bec9d2b8d2decaa415",
+          "bytesIdentical": true,
+          "publishedProofInWorkingTreeUnchanged": true
+        }
+      ],
+      "byteIdenticalPngCount": 6,
+      "byteIdenticalAlphaJsonCount": 1,
+      "publishedNativeReportSha256": "3293a829d1900478e14f241a97ff01e69973e44d735c5bd17bff4afce70365f9",
+      "postFixNativeReportSha256": "3733d8976ea382383827f37b0a512d804c86cde1118835e6bd22ef803e490d88",
+      "reportDifferences": [
+        {
+          "path": "sourceHashes.prototype/view.mjs",
+          "before": "fc30067762e80165aa6d46dbceafbbb0ecb9ecf8640454bc67f3b317ac5fdf1f",
+          "after": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+        }
+      ],
+      "allOtherReportFieldsIdentical": true,
+      "publishedNativeReportUnchanged": true,
+      "semanticReview": {
+        "constDefinedBeforeUse": true,
+        "value": "!s.quartiers",
+        "sameLexicalRenderScope": true,
+        "noAwaitBetweenDefinitionAndUse": true,
+        "noInterveningWriteToQuartiers": true,
+        "sourceDiff": "One condition term replaced by its already-computed boolean; all other source lines unchanged at review time."
+      },
+      "limitations": [
+        "This comparison repeats the scoped native proof; it does not claim a browser or phone session.",
+        "The new scene PNGs are byte-identical to the six final V166 boards already inspected; no new visual difference is present."
+      ]
+    },
+    "publishedReport": {
+      "path": "docs/art/v166/environment-props-runtime-review.json",
+      "sha256": "3293a829d1900478e14f241a97ff01e69973e44d735c5bd17bff4afce70365f9"
+    },
+    "postFixReport": {
+      "sourcePath": "/workspace/scratch/2169bfb9f440/v166/ci-fix/native/environment-props-runtime-review.json",
+      "sha256": "3733d8976ea382383827f37b0a512d804c86cde1118835e6bd22ef803e490d88",
+      "currentViewHashMatches": true
+    },
+    "reviewerExecution": "No native script, test or build rerun; this review reads the author receipt and checks its report/source hashes."
+  },
+  "blockers": [],
+  "limits": [
+    "This is source and retained-receipt review. The author executed the native proof; the reviewer did not repeat it or the focused/global tests.",
+    "Native parity retains the established scope: eight staged scenes, five interaction checkpoints, 29 selected historical comparisons and seven readiness transitions, with no browser/device playthrough claimed.",
+    "The existing oblique terrain path still uses direct rendering; this correction does not introduce or claim oblique bitmap-cache hits.",
+    "Corrected packaging is handled separately by the parent. This receipt does not attest a corrected build, GitHub rerun or publication outcome."
+  ]
+}

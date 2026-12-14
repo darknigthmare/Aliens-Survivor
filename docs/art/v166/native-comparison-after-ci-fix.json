@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "version": 166,
+  "kind": "post_ci_fix_native_comparison",
+  "publishedCommit": "45655125b8a5187c97156116009bc8179676c731",
+  "fix": "Reuse local const ancienPlan=!s.quartiers in freightArtwork; no validator change.",
+  "command": "node scripts/render_environment_props_v166.mjs /workspace/scratch/2169bfb9f440/v166/ci-fix/native",
+  "exitCode": 0,
+  "script": {
+    "path": "scripts/render_environment_props_v166.mjs",
+    "sha256": "7ea863b1f7893f448563464adbaa3cf850ae356ae9ea277033187961a342254d"
+  },
+  "totals": {
+    "scenes": 8,
+    "interactionCheckpoints": 5,
+    "pixelParityComparisons": 29,
+    "stationaryCacheTransitions": 7
+  },
+  "comparisons": [
+    {
+      "file": "environment-props-containment.png",
+      "publishedSha256": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930",
+      "postFixSha256": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930",
+      "bytesIdentical": true,
+      "publishedProofInWorkingTreeUnchanged": true
+    },
+    {
+      "file": "environment-props-freight.png",
+      "publishedSha256": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b",
+      "postFixSha256": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b",
+      "bytesIdentical": true,
+      "publishedProofInWorkingTreeUnchanged": true
+    },
+    {
+      "file": "environment-props-quartiers.png",
+      "publishedSha256": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125",
+      "postFixSha256": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125",
+      "bytesIdentical": true,
+      "publishedProofInWorkingTreeUnchanged": true
+    },
+    {
+      "file": "shutter-placement-pair.png",
+      "publishedSha256": "24b1048e586942dda4c5c8acbc56506414c612155d7396ac86f6cbc01ed5f00d",
+      "postFixSha256": "24b1048e586942dda4c5c8acbc56506414c612155d7396ac86f6cbc01ed5f00d",
+      "bytesIdentical": true,
+      "publishedProofInWorkingTreeUnchanged": true
+    },
+    {
+      "file": "freight-alpha-native-probe.png",
+      "publishedSha256": "4e26d7114f9c8c2717ac867ca80523072fa8b32c4756d14a3fd67a1feb7ded59",
+      "postFixSha256": "4e26d7114f9c8c2717ac867ca80523072fa8b32c4756d14a3fd67a1feb7ded59",
+      "bytesIdentical": true,
+      "publishedProofInWorkingTreeUnchanged": true
+    },
+    {
+      "file": "freight-placement-review.png",
+      "publishedSha256": "ee1e92c29f600695aec1c84d23a7594e4c2248e5dc5381c29ddf987b71fdd109",
+      "postFixSha256": "ee1e92c29f600695aec1c84d23a7594e4c2248e5dc5381c29ddf987b71fdd109",
+      "bytesIdentical": true,
+      "publishedProofInWorkingTreeUnchanged": true
+    },
+    {
+      "file": "freight-alpha-native-probe.json",
+      "publishedSha256": "2ca13128d42cfaa5fa0d5a5a6f44730d56d31e51368202bec9d2b8d2decaa415",
+      "postFixSha256": "2ca13128d42cfaa5fa0d5a5a6f44730d56d31e51368202bec9d2b8d2decaa415",
+      "bytesIdentical": true,
+      "publishedProofInWorkingTreeUnchanged": true
+    }
+  ],
+  "byteIdenticalPngCount": 6,
+  "byteIdenticalAlphaJsonCount": 1,
+  "publishedNativeReportSha256": "3293a829d1900478e14f241a97ff01e69973e44d735c5bd17bff4afce70365f9",
+  "postFixNativeReportSha256": "3733d8976ea382383827f37b0a512d804c86cde1118835e6bd22ef803e490d88",
+  "reportDifferences": [
+    {
+      "path": "sourceHashes.prototype/view.mjs",
+      "before": "fc30067762e80165aa6d46dbceafbbb0ecb9ecf8640454bc67f3b317ac5fdf1f",
+      "after": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+    }
+  ],
+  "allOtherReportFieldsIdentical": true,
+  "publishedNativeReportUnchanged": true,
+  "semanticReview": {
+    "constDefinedBeforeUse": true,
+    "value": "!s.quartiers",
+    "sameLexicalRenderScope": true,
+    "noAwaitBetweenDefinitionAndUse": true,
+    "noInterveningWriteToQuartiers": true,
+    "sourceDiff": "One condition term replaced by its already-computed boolean; all other source lines unchanged at review time."
+  },
+  "limitations": [
+    "This comparison repeats the scoped native proof; it does not claim a browser or phone session.",
+    "The new scene PNGs are byte-identical to the six final V166 boards already inspected; no new visual difference is present."
+  ]
+}
