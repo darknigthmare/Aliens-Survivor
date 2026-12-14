@@ -9,6 +9,7 @@ import {FACTION_SQUADS} from "./archetypes-v142.mjs";
 import {V148_ACTIVE_HORDE,V148_ARCHIVE} from "./contenu-v148.mjs";
 import {V155_ACTIVE_HORDE,V155_ARCHIVE} from "./contenu-v155.mjs";
 import {V156_ACTIVE_HORDE,V156_ARCHIVE} from "./contenu-v156.mjs";
+import {V160_ACTIVE_HORDE,V160_ARCHIVE} from "./contenu-v160.mjs";
 import {SURVIVAL} from "./survival.mjs";
 import {missionAccess,worldAccess} from "./progression.mjs";
 import {missionView} from "./mission-projection.mjs";
@@ -28,7 +29,7 @@ function enemyMissions(subject){
   }
   let from=null,role="archive_pool";
   if(ROSTER_IDS.includes(subject)||factionMembers.has(subject))from=45;
-  else for(const [ids,seconds] of [[CASTE_IDS,CASTE_ARCHIVE.from],[LOT2_CASTE_IDS,LOT2_ARCHIVE.from],[LOT3_CASTE_IDS,LOT3_ARCHIVE.from],[LOT4_CASTE_IDS,LOT4_ARCHIVE.from],[V148_ACTIVE_HORDE,V148_ARCHIVE.guardianFrom],[V155_ACTIVE_HORDE,V155_ARCHIVE.from],[V156_ACTIVE_HORDE,V156_ARCHIVE.from]]){
+  else for(const [ids,seconds] of [[CASTE_IDS,CASTE_ARCHIVE.from],[LOT2_CASTE_IDS,LOT2_ARCHIVE.from],[LOT3_CASTE_IDS,LOT3_ARCHIVE.from],[LOT4_CASTE_IDS,LOT4_ARCHIVE.from],[V148_ACTIVE_HORDE,V148_ARCHIVE.guardianFrom],[V155_ACTIVE_HORDE,V155_ARCHIVE.from],[V156_ACTIVE_HORDE,V156_ARCHIVE.from],[V160_ACTIVE_HORDE,V160_ARCHIVE.from]]){
     if(ids.includes(subject)){from=seconds;break;}
   }
   if(from!==null){

@@ -1,0 +1,109 @@
+{
+  "version": 160,
+  "reviewer": "v160_synthetics independent art pass",
+  "date": "2026-12-14",
+  "dateTimezone": "Europe/Paris",
+  "subjectId": "fr_colonial_agent",
+  "viewId": "fr_colonial_agent__three_quarter_east",
+  "decision": "accept_for_integration_review_pending",
+  "blockingDefects": [],
+  "image": {
+    "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+    "bytes": 987329,
+    "dimensions": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBounds1": [
+      0,
+      35,
+      1167,
+      1312
+    ],
+    "alphaBounds32": [
+      218,
+      37,
+      1020,
+      1274
+    ],
+    "alphaBounds128": [
+      219,
+      39,
+      1020,
+      1273
+    ],
+    "alphaDiagnostics": {
+      "zero": 1154364,
+      "alpha1To31": 15338,
+      "alpha32To127": 3311,
+      "alpha128To239": 4343,
+      "alpha240To255": 395732,
+      "alpha255": 594,
+      "borderMaxAlpha": 1,
+      "borderNonzeroPixels": 28,
+      "borderPixelsAtLeast32": 0,
+      "meanAlphaForPixelsAtLeast32": 250.60515982210586
+    },
+    "imageModified": false
+  },
+  "source": {
+    "path": "assets/characters/individual_v145/fr_colonial_agent.png",
+    "sha256": "423166fede32fec4882fb4329bc78aafc5e2b0c073fadf995adbc81bf03e9b86",
+    "sourceWork": "ORI",
+    "role": "Historical project-original costume/material/equipment continuity, not canonical franchise or actor reference",
+    "inspected": true,
+    "preserved": true
+  },
+  "checks": [
+    {
+      "check": "whole_body_framing",
+      "passed": true,
+      "observation": "Hair crown, both elbows/hands and both boot soles remain inside useful alpha bounds; ≥32-alpha silhouette has left218/right179/top37/bottom38 pixels of padding."
+    },
+    {
+      "check": "camera_and_facing",
+      "passed": true,
+      "observation": "View is genuinely elevated oblique, showing hair crown, front/near torso flank and boot tops; face and pistol point screen right. It is not a rotated overhead sprite. Exact elevation/azimuth are not calibrated."
+    },
+    {
+      "check": "silhouette_and_costume",
+      "passed": true,
+      "observation": "Unarmoured adult civilian-security silhouette, dark slate jacket, light grey collar, navy trousers, short dark-grey hair, brown harness/belt and dark lace-up boots follow V145. No helmet, USCM plating, camouflage, visible insignia or large added equipment."
+    },
+    {
+      "check": "hands_and_held_prop",
+      "passed": true,
+      "observation": "Exactly two arm-to-wrist paths and two hands are readable. One hand grips the compact pistol, the supporting hand wraps the grip below; no detached wrist or extra arm/hand seen. Finger occlusion and exact trigger contact remain a static illustration rather than rig evidence."
+    },
+    {
+      "check": "radio_and_paper_pouch",
+      "passed": true,
+      "observation": "Black radio with antenna and tan paperwork pouch with visible papers are present together on the belt at the visible rear/lateral hip. Perspective accounts for placement; rear anatomical side is not independently calibrated."
+    },
+    {
+      "check": "transparent_export",
+      "passed": true,
+      "observation": "RGBA with alpha0–255; no opaque background/floor or visible baked shadow plane. All four edges remain below alpha32. Low-alpha residue reaches left and bottom image edges and is recorded, not silently thresholded or trimmed."
+    },
+    {
+      "check": "source_integrity",
+      "passed": true,
+      "observation": "Candidate and historical source were only read for visual inspection and alpha/hash measurements; no raster pixels were changed."
+    }
+  ],
+  "nonblockingLimitations": [
+    "The source overhead does not establish a canonical face or full jacket front. The new anonymous face, front flap pockets and front closure are conservative original design additions; no film or named-actor fidelity claim is justified.",
+    "Cloth distressing, creases and mottling on trousers are a little stronger than V145. They remain in the same muted navy/slate palette; a material-polish pass could later reduce this.",
+    "Requested35-degree elevation is visually plausible but unmeasured; the standing pose is static and does not provide walk, fire, reload or eight-direction cycles.",
+    "The source canvas and new canvas differ (1254square versus1199×1312). Runtime anchor and size must use the actual image dimensions and measured silhouette.",
+    "This pass inspected the raw image in the image viewer and computed alpha diagnostics. It did not perform a full renderer, coloured-background board, browser or device test.",
+    "Fine antialiasing residue includes alpha1–31 outside the useful silhouette. Preserve bytes as generated; renderer-scale QA should confirm it remains invisible on final scene backgrounds."
+  ],
+  "noGenerationCallsInReview": true,
+  "readyForParentIntegrationQA": true
+}

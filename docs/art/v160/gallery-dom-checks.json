@@ -1,0 +1,334 @@
+{
+  "version": 160,
+  "passed": true,
+  "method": "Actual galerie-individuels.mjs, declared DOM fixture, native Canvas and original local PNG decoding",
+  "scope": "Every selected V160 entry at620/350px, ready source, headings and controls, paired runtime projections, explicitly unplayable inspection entry, preserved Auriga west selection and actual mission links",
+  "selectedIds": [
+    "fr_panther_neca_2022",
+    "fr_colonial_agent__three_quarter_east",
+    "fr_rhino_neca_2020",
+    "fr_rhino_neca_2020__three_quarter_east"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 4,
+    "newUniquePngs": 4,
+    "aliasEntries": 0,
+    "runtimeEntries": 3,
+    "inspectionOnlyEntries": 1,
+    "newPaths": [
+      "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png"
+    ]
+  },
+  "catalog": "215 entrées · 202 fichiers · 170 sujets",
+  "results": [
+    {
+      "id": "fr_panther_neca_2022",
+      "width": 620,
+      "dimensions": [
+        1983,
+        793
+      ],
+      "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "projection": "topdown",
+      "facing": "east",
+      "displayOnly": true,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : absente · secours tactique. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Galerie d’inspection",
+      "missionDestinations": []
+    },
+    {
+      "id": "fr_colonial_agent__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.19",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_rhino_neca_2020",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "projection": "topdown",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.95",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_panther_neca_2022",
+      "width": 350,
+      "dimensions": [
+        1983,
+        793
+      ],
+      "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "projection": "topdown",
+      "facing": "east",
+      "displayOnly": true,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.1",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : absente · secours tactique. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Galerie d’inspection",
+      "missionDestinations": []
+    },
+    {
+      "id": "fr_colonial_agent__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.3",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_rhino_neca_2020",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "projection": "topdown",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.86",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.51",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "160",
+      "projection": "topdown",
+      "selectedIds": [
+        "fr_panther_neca_2022",
+        "fr_rhino_neca_2020"
+      ]
+    },
+    {
+      "batch": "160",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "fr_colonial_agent__three_quarter_east",
+        "fr_rhino_neca_2020__three_quarter_east"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": [
+    {
+      "subjectId": "fr_colonial_agent",
+      "from": "fr_colonial_agent",
+      "to": "fr_colonial_agent__three_quarter_east",
+      "backTo": "fr_colonial_agent"
+    },
+    {
+      "subjectId": "fr_rhino_neca_2020",
+      "from": "fr_rhino_neca_2020",
+      "to": "fr_rhino_neca_2020__three_quarter_east",
+      "backTo": "fr_rhino_neca_2020"
+    }
+  ],
+  "inspectionCases": [
+    {
+      "id": "fr_panther_neca_2022",
+      "selectable": true,
+      "coverage": "Zénithale : fichier disponible. Trois quarts : absente · secours tactique. Les orientations affichées proviennent d’une seule image.",
+      "playableLinkPresent": false,
+      "rosterEntryPresent": false
+    }
+  ],
+  "inheritedAurigaWestPreserved": true,
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture. No real profile accessed.",
+  "browserStatus": "NOT_RUN: these fixtures do not certify browser layout, CSS, HTTP, phone performance or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        1034
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        1034
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this report."
+}

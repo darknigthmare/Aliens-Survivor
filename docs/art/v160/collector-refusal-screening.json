@@ -1,0 +1,977 @@
+{
+  "asOf": "2026-12-14",
+  "baselineCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+  "generationFiles": [
+    {
+      "path": "data/generation-individual-sprites-v146.json",
+      "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222"
+    },
+    {
+      "path": "data/generation-individual-sprites-v147.json",
+      "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d"
+    },
+    {
+      "path": "data/generation-individual-sprites-v148.json",
+      "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793"
+    },
+    {
+      "path": "data/generation-individual-sprites-v149.json",
+      "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d"
+    },
+    {
+      "path": "data/generation-individual-sprites-v150.json",
+      "sha256": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8"
+    },
+    {
+      "path": "data/generation-individual-sprites-v151.json",
+      "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b"
+    },
+    {
+      "path": "data/generation-individual-sprites-v152.json",
+      "sha256": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a"
+    },
+    {
+      "path": "data/generation-individual-sprites-v153.json",
+      "sha256": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e"
+    },
+    {
+      "path": "data/generation-individual-sprites-v154.json",
+      "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc"
+    },
+    {
+      "path": "data/generation-individual-sprites-v155.json",
+      "sha256": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251"
+    },
+    {
+      "path": "data/generation-individual-sprites-v156.json",
+      "sha256": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127"
+    },
+    {
+      "path": "data/generation-individual-sprites-v157.json",
+      "sha256": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa"
+    },
+    {
+      "path": "data/generation-individual-sprites-v158.json",
+      "sha256": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf"
+    },
+    {
+      "path": "data/generation-individual-sprites-v159.json",
+      "sha256": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873"
+    }
+  ],
+  "generationFileCount": 14,
+  "localBlockedAttemptCount": 19,
+  "localBlockedSubjects": [
+    "fr_big_chap",
+    "fr_boiler",
+    "fr_dd_chestburster",
+    "fr_dd_crusher",
+    "fr_dd_drone",
+    "fr_dd_praetorian",
+    "fr_dd_queen",
+    "fr_dd_runner",
+    "fr_dd_titan",
+    "fr_dd_warrior",
+    "fr_fte_spitter",
+    "fr_hammerpede",
+    "fr_praetorian",
+    "fr_prowler",
+    "fr_raven",
+    "fr_red_warrior",
+    "fr_resurrection_warrior",
+    "fr_romulus_warrior"
+  ],
+  "localBlockedSubjectCount": 18,
+  "baselineAuditLocalCount": 58,
+  "baselineAuditLocalSubjects": [
+    "fr_acm_facehugger",
+    "fr_acm_soldier",
+    "fr_big_chap",
+    "fr_boiler",
+    "fr_burster",
+    "fr_c17_chestburster",
+    "fr_c17_facehugger",
+    "fr_cloned_queen",
+    "fr_crusher",
+    "fr_dd_charger",
+    "fr_dd_chestburster",
+    "fr_dd_crusher",
+    "fr_dd_drone",
+    "fr_dd_facehugger",
+    "fr_dd_praetorian",
+    "fr_dd_queen",
+    "fr_dd_runner",
+    "fr_dd_titan",
+    "fr_dd_warrior",
+    "fr_deacon",
+    "fr_engineer",
+    "fr_f24_chestburster",
+    "fr_f79_chestburster",
+    "fr_f92_young_runner",
+    "fr_fte_drone",
+    "fr_fte_runner",
+    "fr_fte_spitter",
+    "fr_fte_warrior",
+    "fr_hammerpede",
+    "fr_isolation_drone",
+    "fr_lurker",
+    "fr_newborn",
+    "fr_praetorian",
+    "fr_protomorph",
+    "fr_prowler",
+    "fr_raven",
+    "fr_red_warrior",
+    "fr_resurrection_warrior",
+    "fr_romulus_warrior",
+    "fr_runner",
+    "weapon_88mod4",
+    "weapon_auriga_flamethrower",
+    "weapon_auriga_rifle",
+    "weapon_combat_knife",
+    "weapon_covenant_rifle",
+    "weapon_johner_gun",
+    "weapon_m240",
+    "weapon_m37a2",
+    "weapon_m42a",
+    "weapon_m42a3",
+    "weapon_m4ra",
+    "weapon_mk221",
+    "weapon_molotov",
+    "weapon_nostromo_incinerator",
+    "weapon_pipe_bomb",
+    "weapon_pistol",
+    "weapon_prometheus_flamethrower",
+    "weapon_sevastopol_shotgun"
+  ],
+  "centralSnapshot": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "count": 15,
+    "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "blob": "65b69975b06d14774d3bb3146b7aca7ddb6069de",
+    "liveVerifiedBy": "/root",
+    "liveVerifiedOn": "2026-12-14",
+    "liveVerification": "Parent confirmed main still matches pinned snapshot, 15 unchanged blocked subjects."
+  },
+  "candidateMatches": [
+    {
+      "proposedSubjectId": "fr_panther_neca_2022",
+      "aliases": [
+        "Panther Alien",
+        "NECA Panther",
+        "Kenner Panther",
+        "51715"
+      ],
+      "localRefusalMatch": false,
+      "centralRefusalMatch": false
+    },
+    {
+      "proposedSubjectId": "fr_rhino_neca_2020",
+      "aliases": [
+        "Rhino Alien",
+        "NECA Rhino",
+        "Kenner Rhino",
+        "51692"
+      ],
+      "localRefusalMatch": false,
+      "centralRefusalMatch": false
+    }
+  ],
+  "incidentalMentions": [
+    {
+      "file": "data/generation-individual-sprites-v147.json",
+      "subjectId": "fr_dd_crusher",
+      "attemptId": "fr_dd_crusher__three_quarter_east:1",
+      "tokens": [
+        "rhinoceros"
+      ],
+      "contextAssessment": "V147 Crusher prompt excludes a rhinoceros-like quadrupedal Crusher of another game; not a NECA/Kenner Rhino request."
+    }
+  ],
+  "excludedNecaCandidates": [
+    "Gorilla Alien NECA 2016 Series 10",
+    "Scorpion Alien NECA 2019 Series 13",
+    "Razor Claws NECA",
+    "Arachnoid NECA"
+  ],
+  "blockedAttempts": [
+    {
+      "file": "data/generation-individual-sprites-v146.json",
+      "subjectId": "fr_big_chap",
+      "attemptId": "fr_big_chap",
+      "outcome": "moderation_blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v146.json",
+      "subjectId": "fr_dd_warrior",
+      "attemptId": "fr_dd_warrior_dorsal_final",
+      "outcome": "moderation_blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v147.json",
+      "subjectId": "fr_romulus_warrior",
+      "attemptId": "fr_romulus_warrior__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v147.json",
+      "subjectId": "fr_dd_praetorian",
+      "attemptId": "fr_dd_praetorian__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v147.json",
+      "subjectId": "fr_dd_warrior",
+      "attemptId": "fr_dd_warrior__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v147.json",
+      "subjectId": "fr_dd_crusher",
+      "attemptId": "fr_dd_crusher__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v147.json",
+      "subjectId": "fr_prowler",
+      "attemptId": "fr_prowler:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v147.json",
+      "subjectId": "fr_boiler",
+      "attemptId": "fr_boiler:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v148.json",
+      "subjectId": "fr_dd_drone",
+      "attemptId": "fr_dd_drone__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v148.json",
+      "subjectId": "fr_dd_runner",
+      "attemptId": "fr_dd_runner__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v148.json",
+      "subjectId": "fr_resurrection_warrior",
+      "attemptId": "fr_resurrection_warrior__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v148.json",
+      "subjectId": "fr_dd_titan",
+      "attemptId": "fr_dd_titan__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v148.json",
+      "subjectId": "fr_dd_queen",
+      "attemptId": "fr_dd_queen__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v148.json",
+      "subjectId": "fr_dd_chestburster",
+      "attemptId": "fr_dd_chestburster:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v149.json",
+      "subjectId": "fr_hammerpede",
+      "attemptId": "fr_hammerpede__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v149.json",
+      "subjectId": "fr_red_warrior",
+      "attemptId": "fr_red_warrior__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v149.json",
+      "subjectId": "fr_fte_spitter",
+      "attemptId": "fr_fte_spitter__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v149.json",
+      "subjectId": "fr_raven",
+      "attemptId": "fr_raven__three_quarter_east:1",
+      "outcome": "blocked"
+    },
+    {
+      "file": "data/generation-individual-sprites-v151.json",
+      "subjectId": "fr_praetorian",
+      "attemptId": "fr_praetorian__three_quarter_east:1",
+      "outcome": "blocked"
+    }
+  ],
+  "broaderHistoricalJsonScreen": {
+    "dataAndArtJsonFilesRead": 640,
+    "exactNameRegex": "\\b(?:panther|rhino|night cougar|bull alien)\\b|fr_panther|fr_rhino",
+    "matches": [
+      {
+        "path": "data/franchise/base/apex.json",
+        "sha256": "84c89ad13eb1453616ab46b86470e383c677cdd14312475a616ebd58d97324bc",
+        "matches": [
+          " du Wakanda\",\"category\":\"crossover_research\",\"status\":\"catalogued_not_implemented\",\"work\":\"Predator vs. Black Panther (Marvel Comics 2024, Benjamin Percy)\",\"classification\":\"crossover\",\"sourceStatus\":\"RESEARCH_ONLY\",\"continuity\":\"UNSPECIFIED\",\"collection\":\"crossoverPrey\"},{\"id\":\"apex:crossoverPre"
+        ]
+      },
+      {
+        "path": "data/franchise/base/central.json",
+        "sha256": "67da14abec133e4bec12a911506914896535d34c862fee0b24cb92a13a377fa4",
+        "matches": [
+          "\":\"catalogued_not_implemented\",\"classification\":\"original-tcg-gameplay-card\"},{\"id\":\"card.avp.x_bull\",\"name\":\"Bull Alien\",\"category\":\"game-card\",\"status\":\"catalogued_not_implemented\",\"classification\":\"original-tcg-gameplay-card\"},{\"id\":\"card.avp.x_chestburster\",\"name\":\"Chestburster\",\"category\":\"game"
+        ]
+      },
+      {
+        "path": "data/franchise/base/tcg.json",
+        "sha256": "44104e6074c6bd01224d7690346c9fd3292b0ce9df0feab084a7c3169fb4fbf4",
+        "matches": [
+          "\",\"status\":\"catalogued_not_implemented\",\"sourceGroup\":\"cards\",\"classification\":\"UNIT\"},{\"id\":\"X_BULL\",\"name\":\"Bull Alien\",\"category\":\"game_card\",\"status\":\"catalogued_not_implemented\",\"sourceGroup\":\"cards\",\"classification\":\"UNIT\"},{\"id\":\"X_MANTIS\",\"name\":\"Mantis Alien\",\"category\":\"game_card\",\"status\""
+        ]
+      },
+      {
+        "path": "data/franchise/external-research.v1.json",
+        "sha256": "f9e3767b4da26d9de5a177990c34e528f86f8c399b0136c2ce28c8ee7b23ca4c",
+        "matches": [
+          "\"https://www.avpgalaxy.net/merch/neca/aliens/other/\",\n      \"kind\": \"secondary_collectible_index\"\n    },\n    \"rhino\": {\n      \"url\": \"https://www.bbcw.com/item-types/action-figures-8-12-/aliens-7-scale-figures-ultimate-rhino-alien-kenner-tribute-\",\n      \"kind\": \"distributor\"\n    },\n    \"merch\"",
+          "\"rhino\": {\n      \"url\": \"https://www.bbcw.com/item-types/action-figures-8-12-/aliens-7-scale-figures-ultimate-rhino-alien-kenner-tribute-\",\n      \"kind\": \"distributor\"\n    },\n    \"merch\": {\n      \"url\": \"https://www.avpgalaxy.net/merch/\",\n      \"kind\": \"secondary_index\"\n    },\n    \"gameArchive\"",
+          "unverified\",\n      \"admission\": \"research_only_no_spawn\"\n    },\n    {\n      \"id\": \"lead.0206\",\n      \"name\": \"Bull Alien\",\n      \"work\": \"Kenner Aliens (1992–1995)\",\n      \"category\": \"collectible_morph\",\n      \"source\": \"kennerNames\",\n      \"scope\": \"licensed_collectible_variant\",\n      \"design\": \"",
+          "unverified\",\n      \"admission\": \"research_only_no_spawn\"\n    },\n    {\n      \"id\": \"lead.0207\",\n      \"name\": \"Rhino Alien\",\n      \"work\": \"Kenner Aliens (1992–1995)\",\n      \"category\": \"collectible_morph\",\n      \"source\": \"kennerNames\",\n      \"scope\": \"licensed_collectible_variant\",\n      \"desi",
+          "unverified\",\n      \"admission\": \"research_only_no_spawn\"\n    },\n    {\n      \"id\": \"lead.0213\",\n      \"name\": \"Panther Alien\",\n      \"work\": \"Kenner Aliens (1992–1995)\",\n      \"category\": \"collectible_morph\",\n      \"source\": \"kennerNames\",\n      \"scope\": \"licensed_collectible_variant\",\n      \"desi",
+          "unverified\",\n      \"admission\": \"research_only_no_spawn\"\n    },\n    {\n      \"id\": \"lead.0215\",\n      \"name\": \"Night Cougar Alien\",\n      \"work\": \"Kenner Aliens (1992–1995)\",\n      \"category\": \"collectible_morph\",\n      \"source\": \"kennerNames\",\n      \"scope\": \"licensed_collectible_variant\",\n      \"desi",
+          "unverified\",\n      \"admission\": \"research_only_no_spawn\"\n    },\n    {\n      \"id\": \"lead.0236\",\n      \"name\": \"Panther Alien\",\n      \"work\": \"NECA Aliens Ultimate and exclusives\",\n      \"category\": \"collectible_morph\",\n      \"source\": \"necaStandalone\",\n      \"scope\": \"licensed_collectible_variant\"",
+          "unverified\",\n      \"admission\": \"research_only_no_spawn\"\n    },\n    {\n      \"id\": \"lead.0237\",\n      \"name\": \"Night Cougar Alien\",\n      \"work\": \"NECA Aliens Ultimate and exclusives\",\n      \"category\": \"collectible_morph\",\n      \"source\": \"necaStandalone\",\n      \"scope\": \"licensed_collectible_variant\"",
+          "d\",\n      \"admission\": \"research_only_no_spawn\"\n    },\n    {\n      \"id\": \"lead.0243\",\n      \"name\": \"Ultimate Rhino Alien\",\n      \"work\": \"NECA Kenner Tribute\",\n      \"category\": \"collectible_morph\",\n      \"source\": \"rhino\",\n      \"scope\": \"licensed_collectible_variant\",\n      \"design\": \"distin",
+          "te Rhino Alien\",\n      \"work\": \"NECA Kenner Tribute\",\n      \"category\": \"collectible_morph\",\n      \"source\": \"rhino\",\n      \"scope\": \"licensed_collectible_variant\",\n      \"design\": \"distinct_identity_or_variant_review\",\n      \"status\": \"catalogued_not_implemented\",\n      \"visualStatus\": \"unveri"
+        ]
+      },
+      {
+        "path": "data/franchise/references/all-media-asset-evidence-v91.json",
+        "sha256": "31c8d5df79a7393c6037c7bbdef6dfed175f06809f56d7ecd1c93f054771b7dd",
+        "matches": [
+          "-30/audit-v91/source-physical-collectibles.json\",\n      \"archivalId\": \"mega-collectibles-066\",\n      \"name\": \"Bull Alien\",\n      \"kind\": \"figurine\",\n      \"work\": \"Eaglemoss Kenner tribute\",\n      \"edition\": \"edition_unconfirmed\",\n      \"priority\": \"P0_VISUAL_IDENTITY\",\n      \"evidenceScore\": 0,\n   ",
+          "-30/audit-v91/source-physical-collectibles.json\",\n      \"archivalId\": \"mega-collectibles-068\",\n      \"name\": \"Panther Alien\",\n      \"kind\": \"figurine\",\n      \"work\": \"Eaglemoss Kenner tribute\",\n      \"edition\": \"edition_unconfirmed\",\n      \"priority\": \"P0_VISUAL_IDENTITY\",\n      \"evidenceScore\": ",
+          "rvivor/2026-11-30/audit-v91/source-artist-model-galleries.json\",\n      \"archivalId\": \"v08-22\",\n      \"name\": \"Panther Alien\",\n      \"kind\": \"unclassified\",\n      \"work\": \"NECA\",\n      \"edition\": \"edition_unconfirmed\",\n      \"priority\": \"P1_DOCUMENTARY\",\n      \"evidenceScore\": 1,\n      \"sourceUrlC",
+          "rvivor/2026-11-30/audit-v91/source-artist-model-galleries.json\",\n      \"archivalId\": \"v08-23\",\n      \"name\": \"Night Cougar Alien\",\n      \"kind\": \"unclassified\",\n      \"work\": \"NECA\",\n      \"edition\": \"edition_unconfirmed\",\n      \"priority\": \"P1_DOCUMENTARY\",\n      \"evidenceScore\": 1,\n      \"sourceUrlC",
+          "rvivor/2026-11-30/audit-v91/source-artist-model-galleries.json\",\n      \"archivalId\": \"v08-24\",\n      \"name\": \"Rhino Alien\",\n      \"kind\": \"unclassified\",\n      \"work\": \"Kenner vintage\",\n      \"edition\": \"edition_unconfirmed\",\n      \"priority\": \"P1_DOCUMENTARY\",\n      \"evidenceScore\": 1,\n      \"",
+          "rvivor/2026-11-30/audit-v91/source-artist-model-galleries.json\",\n      \"archivalId\": \"v08-20\",\n      \"name\": \"Rhino Alien original\",\n      \"kind\": \"unclassified\",\n      \"work\": \"NECA\",\n      \"edition\": \"edition_unconfirmed\",\n      \"priority\": \"P1_DOCUMENTARY\",\n      \"evidenceScore\": 2,\n      \"s",
+          "rvivor/2026-11-30/audit-v91/source-artist-model-galleries.json\",\n      \"archivalId\": \"v08-21\",\n      \"name\": \"Rhino Alien V2\",\n      \"kind\": \"unclassified\",\n      \"work\": \"NECA\",\n      \"edition\": \"edition_unconfirmed\",\n      \"priority\": \"P1_DOCUMENTARY\",\n      \"evidenceScore\": 2,\n      \"sourceU"
+        ]
+      },
+      {
+        "path": "data/franchise/references/all-media-image-identity-escalations-v92.json",
+        "sha256": "d68603e7613dc6abf30bb2435bfbb54cf99676e827a685d3b32a95a5e4030a8b",
+        "matches": [
+          "json\",\n      \"mediaFamily\": \"physical-collectibles\",\n      \"work\": \"Eaglemoss Kenner tribute\",\n      \"name\": \"Bull Alien\",\n      \"kind\": \"figurine\",\n      \"edition\": \"edition_unconfirmed\",\n      \"priorPriority\": \"P0_VISUAL_IDENTITY\",\n      \"flags\": [\n        \"NAME_COLLIDES_WITH_CENTRAL_ENTITY\"\n     "
+        ]
+      },
+      {
+        "path": "data/franchise/references/all-media-specific-gaps-v90.json",
+        "sha256": "b187cc17947497a98c9e213f6bd7dfcc2feeb2470296dc8cb3bc2f317e3fd81e",
+        "matches": [
+          "\"sourceContinuity\": \"KENNER_COLLECTIBLE\",\n      \"coverageState\": \"toy_sculpt_variant_mold_qa\",\n      \"name\": \"Night Cougar versus Panther mold\",\n      \"kind\": \"sculpt_comparison\",\n      \"sourceIds\": [\n        \"kenner\",\n        \"figure\"\n      ],\n      \"reviewNeeded\": \"exact media/version, names, front/",
+          "\"KENNER_COLLECTIBLE\",\n      \"coverageState\": \"toy_sculpt_variant_mold_qa\",\n      \"name\": \"Night Cougar versus Panther mold\",\n      \"kind\": \"sculpt_comparison\",\n      \"sourceIds\": [\n        \"kenner\",\n        \"figure\"\n      ],\n      \"reviewNeeded\": \"exact media/version, names, front/back/side views"
+        ]
+      },
+      {
+        "path": "data/franchise/references/artist-galleries-v08.json",
+        "sha256": "df8cf811ef2b381f20ac771686ad5f72da6bc31c12ce9e2fddaf77676c843711",
+        "matches": [
+          "allery\",\n      \"review\": \"page_text_reviewed_2026-11-29\",\n      \"rights\": \"unknown\"\n    },\n    {\n      \"id\": \"rhino\",\n      \"url\": \"https://toynewsi.com/139-35977\",\n      \"type\": \"licensed_figure_photo_gallery\",\n      \"review\": \"page_text_reviewed_2026-11-29\",\n      \"rights\": \"unknown\"\n    },\n ",
+          "allery\",\n      \"review\": \"page_text_reviewed_2026-11-29\",\n      \"rights\": \"unknown\"\n    },\n    {\n      \"id\": \"rhino-v2\",\n      \"url\": \"https://www.toyark.com/2020/09/16/aliens-kenner-tribute-rhino-alien-variant-figure-by-neca-402111\",\n      \"type\": \"repaint_gallery\",\n      \"review\": \"page_text_",
+          "n\"\n    },\n    {\n      \"id\": \"rhino-v2\",\n      \"url\": \"https://www.toyark.com/2020/09/16/aliens-kenner-tribute-rhino-alien-variant-figure-by-neca-402111\",\n      \"type\": \"repaint_gallery\",\n      \"review\": \"page_text_reviewed_2026-11-29\",\n      \"rights\": \"unknown\"\n    },\n    {\n      \"id\": \"rhino-v",
+          "allery\",\n      \"review\": \"page_text_reviewed_2026-11-29\",\n      \"rights\": \"unknown\"\n    },\n    {\n      \"id\": \"rhino-v2-pack\",\n      \"url\": \"https://www.toyark.com/2021/01/15/final-packaging-for-the-aliens-kenner-tribute-rhino-alien-variant-figure-by-neca-415514\",\n      \"type\": \"packaging_galler",
+          "rhino-v2-pack\",\n      \"url\": \"https://www.toyark.com/2021/01/15/final-packaging-for-the-aliens-kenner-tribute-rhino-alien-variant-figure-by-neca-415514\",\n      \"type\": \"packaging_gallery\",\n      \"review\": \"page_text_reviewed_2026-11-29\",\n      \"rights\": \"unknown\"\n    },\n    {\n      \"id\": \"panth",
+          "allery\",\n      \"review\": \"page_text_reviewed_2026-11-29\",\n      \"rights\": \"unknown\"\n    },\n    {\n      \"id\": \"panther-cougar\",\n      \"url\": \"https://www.toyark.com/2021/08/27/aliens-kenner-tribute-panther-alien-and-night-cougar-alien-by-neca-441594\",\n      \"type\": \"licensed_figure_gallery\",\n     ",
+          " },\n    {\n      \"id\": \"panther-cougar\",\n      \"url\": \"https://www.toyark.com/2021/08/27/aliens-kenner-tribute-panther-alien-and-night-cougar-alien-by-neca-441594\",\n      \"type\": \"licensed_figure_gallery\",\n      \"review\": \"page_text_reviewed_2026-11-29\",\n      \"rights\": \"unknown\"\n    },\n    {\n    ",
+          "se images before angle certification\"\n    },\n    {\n      \"id\": \"v08-20\",\n      \"work\": \"NECA\",\n      \"name\": \"Rhino Alien original\",\n      \"sourceIds\": [\n        \"rhino\",\n        \"sdcc\"\n      ],\n      \"verifiedViews\": [],\n      \"status\": \"pending_image_review\",\n      \"note\": \"Inspect precise im",
+          "    \"id\": \"v08-20\",\n      \"work\": \"NECA\",\n      \"name\": \"Rhino Alien original\",\n      \"sourceIds\": [\n        \"rhino\",\n        \"sdcc\"\n      ],\n      \"verifiedViews\": [],\n      \"status\": \"pending_image_review\",\n      \"note\": \"Inspect precise images before angle certification\"\n    },\n    {\n      \"",
+          "se images before angle certification\"\n    },\n    {\n      \"id\": \"v08-21\",\n      \"work\": \"NECA\",\n      \"name\": \"Rhino Alien V2\",\n      \"sourceIds\": [\n        \"rhino-v2\",\n        \"rhino-v2-pack\"\n      ],\n      \"verifiedViews\": [],\n      \"status\": \"pending_image_review\",\n      \"note\": \"Paint varian"
+        ]
+      },
+      {
+        "path": "data/franchise/references/ccg-kenner-v53.json",
+        "sha256": "3a82866315954246197effca1f511aa53357e63f7244914dc53fc4bc108eb07e",
+        "matches": [
+          "orted\"\n    },\n    {\n      \"id\": \"v53-48\",\n      \"work\": \"Kenner\",\n      \"kind\": \"UK bio card\",\n      \"name\": \"Panther Alien\",\n      \"sourceIds\": [\n        \"kenner\"\n      ],\n      \"status\": \"pending_media_review\",\n      \"productionAllowed\": false,\n      \"verifiedViews\": [],\n      \"note\": \"duplicat",
+          "orted\"\n    },\n    {\n      \"id\": \"v53-49\",\n      \"work\": \"Kenner\",\n      \"kind\": \"UK bio card\",\n      \"name\": \"Night Cougar Alien / Puma Alien\",\n      \"sourceIds\": [\n        \"kenner\"\n      ],\n      \"status\": \"pending_media_review\",\n      \"productionAllowed\": false,\n      \"verifiedViews\": [],\n      \"not"
+        ]
+      },
+      {
+        "path": "data/franchise/references/coverage-v09.json",
+        "sha256": "fe68c1eb4f24b3eaec6a7a69551530d05f2d15d8e9c64daba8c882f83362b2aa",
+        "matches": [
+          ": [],\n      \"status\": \"text_index_reviewed_image_pending\"\n    },\n    {\n      \"work\": \"Kenner\",\n      \"name\": \"Bull Alien\",\n      \"sourceIds\": [\n        \"kenner\",\n        \"sku\",\n        \"cards\",\n        \"auction\"\n      ],\n      \"note\": \"Catalog and packaging leads; verify SKU, sculpt and loose rear v",
+          ": [],\n      \"status\": \"text_index_reviewed_image_pending\"\n    },\n    {\n      \"work\": \"Kenner\",\n      \"name\": \"Night Cougar Alien\",\n      \"sourceIds\": [\n        \"kenner\",\n        \"sku\",\n        \"cards\",\n        \"auction\"\n      ],\n      \"note\": \"Catalog and packaging leads; verify SKU, sculpt and loose ",
+          ": [],\n      \"status\": \"text_index_reviewed_image_pending\"\n    },\n    {\n      \"work\": \"Kenner\",\n      \"name\": \"Rhino Alien\",\n      \"sourceIds\": [\n        \"kenner\",\n        \"sku\",\n        \"cards\",\n        \"auction\"\n      ],\n      \"note\": \"Catalog and packaging leads; verify SKU, sculpt and loose "
+        ]
+      },
+      {
+        "path": "data/franchise/references/fandom-214-evidence-rollup-v103.json",
+        "sha256": "e1a4ee8c45037298530fdaf31b8d4189116a62258ec716f517990cf4004cb0f0",
+        "matches": [
+          "diaAndVisualQa\": true,\n      \"rightsCleared\": false\n    },\n    {\n      \"id\": \"fandom-v92-033\",\n      \"name\": \"Bull Alien\",\n      \"originWikiCategories\": [\n        \"TOYS\"\n      ],\n      \"originalPriority\": \"P1_MULTIREF_PARTS\",\n      \"originalPresence\": \"EXACT_ENTITY_NAME_NOT_EQUIVALENCE\",\n      \"iden",
+          "diaAndVisualQa\": true,\n      \"rightsCleared\": false\n    },\n    {\n      \"id\": \"fandom-v92-156\",\n      \"name\": \"Rhino Alien\",\n      \"originWikiCategories\": [\n        \"TOYS\"\n      ],\n      \"originalPriority\": \"P3_NO_DUPLICATE\",\n      \"originalPresence\": \"STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE\",\n  "
+        ]
+      },
+      {
+        "path": "data/franchise/references/fandom-audit-triage-v92.json",
+        "sha256": "168cefbd456781554c2c502ba8e7ea79b95b8f06fa422193a315685a5748f0fe",
+        "matches": [
+          "htsCleared\": false,\n      \"newOfficialCaste\": false\n    },\n    {\n      \"id\": \"fandom-v92-033\",\n      \"name\": \"Bull Alien\",\n      \"fandomCategories\": [\n        \"TOYS\"\n      ],\n      \"sourceCategoryUrls\": [\n        \"https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles\"\n      ],\n      \"ta",
+          "lName\": true,\n      \"canonicalNameMatches\": [\n        {\n          \"id\": \"card.avp.x_bull\",\n          \"name\": \"Bull Alien\",\n          \"category\": \"game-card\"\n        }\n      ],\n      \"archivedStructuredRefs\": [\n        \"data/franchise/external-research.v1.json\",\n        \"data/franchise/references/cov",
+          "htsCleared\": false,\n      \"newOfficialCaste\": false\n    },\n    {\n      \"id\": \"fandom-v92-156\",\n      \"name\": \"Rhino Alien\",\n      \"fandomCategories\": [\n        \"TOYS\"\n      ],\n      \"sourceCategoryUrls\": [\n        \"https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles\"\n      ],\n   "
+        ]
+      },
+      {
+        "path": "data/franchise/references/fandom-media-taxonomy-seed-v92.json",
+        "sha256": "cf3edf3fc057a5e999b20a6085910b2601bd592c819d8cb7785b78af1949fc4d",
+        "matches": [
+          ",\n      \"newOfficialCaste\": false,\n      \"requiresVersionSpecificQA\": true\n    },\n    {\n      \"displayName\": \"Bull Alien\",\n      \"groupKeys\": [\n        \"TOYS\"\n      ],\n      \"communitySourceUrls\": [\n        \"https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles\"\n      ],\n      \"fandomCa",
+          ",\n      \"newOfficialCaste\": false,\n      \"requiresVersionSpecificQA\": true\n    },\n    {\n      \"displayName\": \"Rhino Alien\",\n      \"groupKeys\": [\n        \"TOYS\"\n      ],\n      \"communitySourceUrls\": [\n        \"https://avp.fandom.com/wiki/Category%3AAlien_toys_and_collectibles\"\n      ],\n      \"fa"
+        ]
+      },
+      {
+        "path": "data/franchise/references/fandom-p1-manual-arcade-source-audit-v97.json",
+        "sha256": "e1b7264827e0d467ad124b8500175551a4fd192127e845d3f15b0242e855fcac",
+        "matches": [
+          "cumentedFacts\": [],\n      \"manualGameMechanicsConfirmed\": false,\n      \"id\": \"fandom-v92-033\",\n      \"name\": \"Bull Alien\",\n      \"originPriority\": \"P1_MULTIREF_PARTS\",\n      \"originPresence\": \"EXACT_ENTITY_NAME_NOT_EQUIVALENCE\",\n      \"originalStructuredLinks\": 5,\n      \"sourceRefsExisting\": [\n     "
+        ]
+      },
+      {
+        "path": "data/franchise/references/gameplay-gap-frames-v77.json",
+        "sha256": "a84e0d8fa57c41d427995a5b536e9ac305b09f5482e402fc4691acef5a3dd28f",
+        "matches": [
+          "\"parentName\": \"Gorilla Alien\",\n      \"detail\": \"Timecoded 3:05:51; not necessarily equal to Kenner Gorilla or Rhino\",\n      \"sourceIds\": [\n        \"INF_LONG\",\n        \"INF_ALT\",\n        \"INF_OFFICIAL\"\n      ],\n      \"videoAnchor\": \"INF_LONG_gorilla\",\n      \"anchorConfidence\": \"uploader_timestam"
+        ]
+      },
+      {
+        "path": "data/franchise/references/games-specific-audit-v71.json",
+        "sha256": "62f757fbbdb3203fa8e38745c7e6d4525f7abf7abf5949aafa1d7a020260fc3a",
+        "matches": [
+          "      \"inf_wiki\"\n      ],\n      \"sourcePrecision\": \"subject_named\",\n      \"sourceClaim\": \"Reported as Gorilla/Rhino; alias contested, use one encounter ID.\",\n      \"releaseScope\": \"NintendoDS_2011\",\n      \"variantOf\": null,\n      \"context\": \"gameplay_or_documented_customization\",\n      \"chapter",
+          ": \"3:05:51\",\n      \"chapterTimeReview\": \"video_description_only_not_frame_inspected\",\n      \"alternateName\": \"Rhino Alien / Gorilla King\",\n      \"possibleExistingId\": null,\n      \"verificationState\": \"documentary_reference_not_screen_matched\",\n      \"observedViews\": [],\n      \"verifiedViews\": [",
+          ",\n      \"target\": \"five_boss_encounters\",\n      \"finding\": \"Three Queen battles, Jockey-Alien, Phobos Gorilla/Rhino hybrid; 'Empress' encounter label requires retail UI confirmation\",\n      \"required\": \"encounter_vs_species_split\"\n    },\n    {\n      \"code\": \"v71-acm\",\n      \"severity\": \"materia"
+        ]
+      },
+      {
+        "path": "data/franchise/references/global-collectibles-v57.json",
+        "sha256": "5ee4546727f6140ab66cfbc97f8e6095226628d472e95fa9f1ad3fcf8a8bf3eb",
+        "matches": [
+          ": \"mega-collectibles-066\",\n      \"work\": \"Eaglemoss Kenner tribute\",\n      \"kind\": \"figurine\",\n      \"name\": \"Bull Alien\",\n      \"sourceIds\": [\n        \"eaglemoss\"\n      ],\n      \"evidenceStatus\": \"text_reference\",\n      \"visualStatus\": \"pending_visual_review\",\n      \"productionAllowed\": false,\n    ",
+          ": \"mega-collectibles-068\",\n      \"work\": \"Eaglemoss Kenner tribute\",\n      \"kind\": \"figurine\",\n      \"name\": \"Panther Alien\",\n      \"sourceIds\": [\n        \"eaglemoss\"\n      ],\n      \"evidenceStatus\": \"text_reference\",\n      \"visualStatus\": \"pending_visual_review\",\n      \"productionAllowed\": false"
+        ]
+      },
+      {
+        "path": "data/franchise/references/media-original-complementary-visual-queue-v82.json",
+        "sha256": "dc799d3abb17f6bd4e6d99a4fe61142679d737f6fd785b13b0e8875afecbb276",
+        "matches": [
+          "ENCE\"\n      ]\n    },\n    {\n      \"id\": \"v82-016\",\n      \"priorCandidateId\": \"missing-v79-032\",\n      \"name\": \"Rhino Alien (Kenner)\",\n      \"medium\": \"Kenner/Hasbro Aliens toy line 1992–1998\",\n      \"sourceGroup\": \"KEN92_98\",\n      \"classification\": \"collector_design\",\n      \"action\": \"rhino_fig",
+          "igure?action=seriesitemlist&id=189&mode=1&series=alienskenner&ssid=-1\"\n      ],\n      \"subjectNotes\": \"Kenner Rhino animal-inspired sculpt; verify paint variant and packaging\",\n      \"sourceIdentityStatus\": \"media-scoped name/alias requires edition-and-frame QA\",\n      \"regionOrEditionGate\": \"K",
+          "ENCE\"\n      ]\n    },\n    {\n      \"id\": \"v82-019\",\n      \"priorCandidateId\": \"missing-v79-035\",\n      \"name\": \"Night Cougar Alien (Kenner)\",\n      \"medium\": \"Kenner/Hasbro Aliens toy line 1992–1998\",\n      \"sourceGroup\": \"KEN92_98\",\n      \"classification\": \"collector_variant_repaint_possible\",\n      \"a",
+          "riesitemlist&id=189&mode=1&series=alienskenner&ssid=-1\"\n      ],\n      \"subjectNotes\": \"Potential relation to Panther repaint; compare molds before making distinct anatomy\",\n      \"sourceIdentityStatus\": \"media-scoped name/alias requires edition-and-frame QA\",\n      \"regionOrEditionGate\": \"Kenner"
+        ]
+      },
+      {
+        "path": "data/franchise/references/original-caste-variant-gap-v79.json",
+        "sha256": "9f9601b5404ab24cd61bd7cc479edd777d3e4d2b7c822f9601823698d8231350",
+        "matches": [
+          "Implemented\": false,\n      \"rights\": \"not_cleared\"\n    },\n    {\n      \"id\": \"missing-v79-032\",\n      \"name\": \"Rhino Alien (Kenner)\",\n      \"work\": \"Kenner/Hasbro Aliens toy line 1992–1998\",\n      \"group\": \"collector_original_variant\",\n      \"identityGapStatus\": \"collector_design_without_central",
+          "ity with catalog, sculpt/mold/palette and pose evidence\",\n      \"notes\": \"toy/host archetype, not Infestation Rhino/Gorilla\",\n      \"approvedVisualViews\": [],\n      \"productionReady\": false,\n      \"licensedArtCopied\": false,\n      \"gameplayImplemented\": false,\n      \"rights\": \"not_cleared\"\n    ",
+          "Implemented\": false,\n      \"rights\": \"not_cleared\"\n    },\n    {\n      \"id\": \"missing-v79-035\",\n      \"name\": \"Night Cougar Alien (Kenner)\",\n      \"work\": \"Kenner/Hasbro Aliens toy line 1992–1998\",\n      \"group\": \"collector_original_variant\",\n      \"identityGapStatus\": \"collector_repaint_not_new_caste\"",
+          "ensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence\",\n      \"notes\": \"related Panther sculpt / repaint variants: confirm mold and edition\",\n      \"approvedVisualViews\": [],\n      \"productionReady\": false,\n      \"licensedArtCopied\": false,\n      \"gameplayImplemented"
+        ]
+      }
+    ],
+    "assessment": "Exact-name matches were reviewed: catalogued research-only collectible leads, pending visual QA records, a Marvel Black Panther crossover, and a distinct Infestation Gorilla/Rhino encounter. None is a tool refusal of NECA Panther 51715 or NECA Rhino 51692. No candidate ID already exists in runtime roster.",
+    "namedHistoricalRecords": [
+      {
+        "file": "data/franchise/base/apex.json",
+        "id": "apex:prey:prey_xeno_rhino_crusher",
+        "name": "Xénomorphe Rhinocéros Cuirassé",
+        "category": "crossover_research",
+        "status": "catalogued_not_implemented",
+        "work": "Aliens: Hive Wars (Kenner / Dark Horse)",
+        "classification": "organism",
+        "sourceStatus": "RESEARCH_ONLY",
+        "continuity": "UNSPECIFIED",
+        "collection": "prey"
+      },
+      {
+        "file": "data/franchise/base/apex.json",
+        "id": "apex:crossoverPrey:crossover_black_panther",
+        "name": "Roi T'Challa — La Panthère Noire du Wakanda",
+        "category": "crossover_research",
+        "status": "catalogued_not_implemented",
+        "work": "Predator vs. Black Panther (Marvel Comics 2024, Benjamin Percy)",
+        "classification": "crossover",
+        "sourceStatus": "RESEARCH_ONLY",
+        "continuity": "UNSPECIFIED",
+        "collection": "crossoverPrey"
+      },
+      {
+        "file": "data/franchise/external-research.v1.json",
+        "id": "lead.0207",
+        "name": "Rhino Alien",
+        "work": "Kenner Aliens (1992–1995)",
+        "category": "collectible_morph",
+        "source": "kennerNames",
+        "scope": "licensed_collectible_variant",
+        "design": "sculpt_or_repaint_to_classify",
+        "status": "catalogued_not_implemented",
+        "visualStatus": "unverified",
+        "admission": "research_only_no_spawn"
+      },
+      {
+        "file": "data/franchise/external-research.v1.json",
+        "id": "lead.0213",
+        "name": "Panther Alien",
+        "work": "Kenner Aliens (1992–1995)",
+        "category": "collectible_morph",
+        "source": "kennerNames",
+        "scope": "licensed_collectible_variant",
+        "design": "sculpt_or_repaint_to_classify",
+        "status": "catalogued_not_implemented",
+        "visualStatus": "unverified",
+        "admission": "research_only_no_spawn"
+      },
+      {
+        "file": "data/franchise/external-research.v1.json",
+        "id": "lead.0215",
+        "name": "Night Cougar Alien",
+        "work": "Kenner Aliens (1992–1995)",
+        "category": "collectible_morph",
+        "source": "kennerNames",
+        "scope": "licensed_collectible_variant",
+        "design": "sculpt_or_repaint_to_classify",
+        "status": "catalogued_not_implemented",
+        "visualStatus": "unverified",
+        "admission": "research_only_no_spawn"
+      },
+      {
+        "file": "data/franchise/external-research.v1.json",
+        "id": "lead.0236",
+        "name": "Panther Alien",
+        "work": "NECA Aliens Ultimate and exclusives",
+        "category": "collectible_morph",
+        "source": "necaStandalone",
+        "scope": "licensed_collectible_variant",
+        "design": "sculpt_or_repaint_to_classify",
+        "status": "catalogued_not_implemented",
+        "visualStatus": "unverified",
+        "admission": "research_only_no_spawn"
+      },
+      {
+        "file": "data/franchise/external-research.v1.json",
+        "id": "lead.0237",
+        "name": "Night Cougar Alien",
+        "work": "NECA Aliens Ultimate and exclusives",
+        "category": "collectible_morph",
+        "source": "necaStandalone",
+        "scope": "licensed_collectible_variant",
+        "design": "sculpt_or_repaint_to_classify",
+        "status": "catalogued_not_implemented",
+        "visualStatus": "unverified",
+        "admission": "research_only_no_spawn"
+      },
+      {
+        "file": "data/franchise/external-research.v1.json",
+        "id": "lead.0243",
+        "name": "Ultimate Rhino Alien",
+        "work": "NECA Kenner Tribute",
+        "category": "collectible_morph",
+        "source": "rhino",
+        "scope": "licensed_collectible_variant",
+        "design": "distinct_identity_or_variant_review",
+        "status": "catalogued_not_implemented",
+        "visualStatus": "unverified",
+        "admission": "research_only_no_spawn"
+      },
+      {
+        "file": "data/franchise/references/all-media-asset-evidence-v91.json",
+        "workorderId": "v91:physical-collectibles:068",
+        "family": "physical-collectibles",
+        "sourcePath": "data/research/aliens-survivor/2026-11-30/audit-v91/source-physical-collectibles.json",
+        "archivalId": "mega-collectibles-068",
+        "name": "Panther Alien",
+        "kind": "figurine",
+        "work": "Eaglemoss Kenner tribute",
+        "edition": "edition_unconfirmed",
+        "priority": "P0_VISUAL_IDENTITY",
+        "evidenceScore": 0,
+        "sourceUrlCount": 1,
+        "unverifiedMediaViews": true,
+        "observedThumbnailLeads": 0,
+        "centralSameNameCount": 0,
+        "releaseAndRightsReview": true,
+        "productionAllowed": false
+      },
+      {
+        "file": "data/franchise/references/all-media-asset-evidence-v91.json",
+        "workorderId": "v91:artist-model-galleries:022",
+        "family": "artist-model-galleries",
+        "sourcePath": "data/research/aliens-survivor/2026-11-30/audit-v91/source-artist-model-galleries.json",
+        "archivalId": "v08-22",
+        "name": "Panther Alien",
+        "kind": "unclassified",
+        "work": "NECA",
+        "edition": "edition_unconfirmed",
+        "priority": "P1_DOCUMENTARY",
+        "evidenceScore": 1,
+        "sourceUrlCount": 1,
+        "unverifiedMediaViews": true,
+        "observedThumbnailLeads": 0,
+        "centralSameNameCount": 0,
+        "releaseAndRightsReview": true,
+        "productionAllowed": false
+      },
+      {
+        "file": "data/franchise/references/all-media-asset-evidence-v91.json",
+        "workorderId": "v91:artist-model-galleries:023",
+        "family": "artist-model-galleries",
+        "sourcePath": "data/research/aliens-survivor/2026-11-30/audit-v91/source-artist-model-galleries.json",
+        "archivalId": "v08-23",
+        "name": "Night Cougar Alien",
+        "kind": "unclassified",
+        "work": "NECA",
+        "edition": "edition_unconfirmed",
+        "priority": "P1_DOCUMENTARY",
+        "evidenceScore": 1,
+        "sourceUrlCount": 1,
+        "unverifiedMediaViews": true,
+        "observedThumbnailLeads": 0,
+        "centralSameNameCount": 0,
+        "releaseAndRightsReview": true,
+        "productionAllowed": false
+      },
+      {
+        "file": "data/franchise/references/all-media-asset-evidence-v91.json",
+        "workorderId": "v91:artist-model-galleries:024",
+        "family": "artist-model-galleries",
+        "sourcePath": "data/research/aliens-survivor/2026-11-30/audit-v91/source-artist-model-galleries.json",
+        "archivalId": "v08-24",
+        "name": "Rhino Alien",
+        "kind": "unclassified",
+        "work": "Kenner vintage",
+        "edition": "edition_unconfirmed",
+        "priority": "P1_DOCUMENTARY",
+        "evidenceScore": 1,
+        "sourceUrlCount": 1,
+        "unverifiedMediaViews": true,
+        "observedThumbnailLeads": 0,
+        "centralSameNameCount": 0,
+        "releaseAndRightsReview": true,
+        "productionAllowed": false
+      },
+      {
+        "file": "data/franchise/references/all-media-asset-evidence-v91.json",
+        "workorderId": "v91:artist-model-galleries:020",
+        "family": "artist-model-galleries",
+        "sourcePath": "data/research/aliens-survivor/2026-11-30/audit-v91/source-artist-model-galleries.json",
+        "archivalId": "v08-20",
+        "name": "Rhino Alien original",
+        "kind": "unclassified",
+        "work": "NECA",
+        "edition": "edition_unconfirmed",
+        "priority": "P1_DOCUMENTARY",
+        "evidenceScore": 2,
+        "sourceUrlCount": 2,
+        "unverifiedMediaViews": true,
+        "observedThumbnailLeads": 0,
+        "centralSameNameCount": 0,
+        "releaseAndRightsReview": true,
+        "productionAllowed": false
+      },
+      {
+        "file": "data/franchise/references/all-media-asset-evidence-v91.json",
+        "workorderId": "v91:artist-model-galleries:021",
+        "family": "artist-model-galleries",
+        "sourcePath": "data/research/aliens-survivor/2026-11-30/audit-v91/source-artist-model-galleries.json",
+        "archivalId": "v08-21",
+        "name": "Rhino Alien V2",
+        "kind": "unclassified",
+        "work": "NECA",
+        "edition": "edition_unconfirmed",
+        "priority": "P1_DOCUMENTARY",
+        "evidenceScore": 2,
+        "sourceUrlCount": 2,
+        "unverifiedMediaViews": true,
+        "observedThumbnailLeads": 0,
+        "centralSameNameCount": 0,
+        "releaseAndRightsReview": true,
+        "productionAllowed": false
+      },
+      {
+        "file": "data/franchise/references/all-media-specific-gaps-v90.json",
+        "id": "v90-046",
+        "mediaGroup": "KENNER98",
+        "work": "Aliens Hive Wars figures",
+        "sourceContinuity": "KENNER_COLLECTIBLE",
+        "coverageState": "toy_sculpt_variant_mold_qa",
+        "name": "Night Cougar versus Panther mold",
+        "kind": "sculpt_comparison",
+        "reviewNeeded": "exact media/version, names, front/back/side views if visually possible, animation/attacks/props/gear and detached FX",
+        "sourceEvidenceState": "publisher_or_archival_index_only_not_verified_frame",
+        "globalNewCaste": false,
+        "rightsCleared": false,
+        "gameplayImplemented": false,
+        "thirdPartyArtCopied": false,
+        "visualAccuracyStatus": "NOT_1_TO_1_APPROVED",
+        "note": "1998 packaging photos are seller references without image reuse permission",
+        "indexDetectionScope": "only parsed `work`/`game`/`medium`/`media`/`title` fields, not every mention within 175 documents"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "rhino",
+        "url": "https://toynewsi.com/139-35977",
+        "type": "licensed_figure_photo_gallery",
+        "review": "page_text_reviewed_2026-11-29",
+        "rights": "unknown"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "rhino-v2",
+        "url": "https://www.toyark.com/2020/09/16/aliens-kenner-tribute-rhino-alien-variant-figure-by-neca-402111",
+        "type": "repaint_gallery",
+        "review": "page_text_reviewed_2026-11-29",
+        "rights": "unknown"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "rhino-v2-pack",
+        "url": "https://www.toyark.com/2021/01/15/final-packaging-for-the-aliens-kenner-tribute-rhino-alien-variant-figure-by-neca-415514",
+        "type": "packaging_gallery",
+        "review": "page_text_reviewed_2026-11-29",
+        "rights": "unknown"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "panther-cougar",
+        "url": "https://www.toyark.com/2021/08/27/aliens-kenner-tribute-panther-alien-and-night-cougar-alien-by-neca-441594",
+        "type": "licensed_figure_gallery",
+        "review": "page_text_reviewed_2026-11-29",
+        "rights": "unknown"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "v08-20",
+        "work": "NECA",
+        "name": "Rhino Alien original",
+        "status": "pending_image_review",
+        "note": "Inspect precise images before angle certification"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "v08-21",
+        "work": "NECA",
+        "name": "Rhino Alien V2",
+        "status": "pending_image_review",
+        "note": "Paint variant, not new caste"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "v08-22",
+        "work": "NECA",
+        "name": "Panther Alien",
+        "status": "pending_image_review",
+        "note": "Inspect precise images before angle certification"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "v08-23",
+        "work": "NECA",
+        "name": "Night Cougar Alien",
+        "status": "pending_image_review",
+        "note": "Inspect precise images before angle certification"
+      },
+      {
+        "file": "data/franchise/references/artist-galleries-v08.json",
+        "id": "v08-24",
+        "work": "Kenner vintage",
+        "name": "Rhino Alien",
+        "status": "pending_image_review",
+        "note": "Inspect precise images before angle certification"
+      },
+      {
+        "file": "data/franchise/references/ccg-kenner-v53.json",
+        "id": "v53-48",
+        "work": "Kenner",
+        "kind": "UK bio card",
+        "name": "Panther Alien",
+        "status": "pending_media_review",
+        "productionAllowed": false,
+        "note": "duplicate card numbering 14 and 15 reported"
+      },
+      {
+        "file": "data/franchise/references/ccg-kenner-v53.json",
+        "id": "v53-49",
+        "work": "Kenner",
+        "kind": "UK bio card",
+        "name": "Night Cougar Alien / Puma Alien",
+        "status": "pending_media_review",
+        "productionAllowed": false,
+        "note": "duplicate card numbering 14 and 15 reported"
+      },
+      {
+        "file": "data/franchise/references/coverage-v09.json",
+        "work": "Kenner",
+        "name": "Night Cougar Alien",
+        "note": "Catalog and packaging leads; verify SKU, sculpt and loose rear views",
+        "status": "text_index_reviewed_image_pending"
+      },
+      {
+        "file": "data/franchise/references/coverage-v09.json",
+        "work": "Kenner",
+        "name": "Rhino Alien",
+        "note": "Catalog and packaging leads; verify SKU, sculpt and loose rear views",
+        "status": "text_index_reviewed_image_pending"
+      },
+      {
+        "file": "data/franchise/references/fandom-214-evidence-rollup-v103.json",
+        "id": "fandom-v92-156",
+        "name": "Rhino Alien",
+        "originalPriority": "P3_NO_DUPLICATE",
+        "originalPresence": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+        "identityScope": "TOY_SCULPT_NOT_CINEMA",
+        "sourceResearchTier": "P3_NO_NEW_ENTITY_DUPLICATE_GUARD",
+        "researchManifest": "data/research/aliens-survivor/2026-11-30/fandom-audit-triage-v92.json",
+        "communityCategoryLeadCount": 1,
+        "originalGameOrPublicationFrameApproved": false,
+        "gameplayInSurvivorImplemented": false,
+        "newOfficialXenoCaste": false,
+        "requiresExactMediaAndVisualQa": true,
+        "rightsCleared": false
+      },
+      {
+        "file": "data/franchise/references/fandom-audit-triage-v92.json",
+        "id": "fandom-v92-156",
+        "name": "Rhino Alien",
+        "taxonomy": "TOY_SCULPT_NOT_CINEMA",
+        "priority": "P3_NO_DUPLICATE",
+        "detectedInCentralName": false,
+        "presenceInterpretation": "STRUCTURED_RESEARCH_IN_OLD_OR_NEW_FILE",
+        "sourceContinuityGate": "SOURCE_AND_EDITION_UNCHECKED",
+        "fandomOnlyNotProofOfOfficialName": true,
+        "individualVsCasteUndetermined": true,
+        "primaryEvidencePassed": false,
+        "gameplayImplemented": false,
+        "rightsCleared": false,
+        "newOfficialCaste": false
+      },
+      {
+        "file": "data/franchise/references/fandom-media-taxonomy-seed-v92.json",
+        "displayName": "Rhino Alien",
+        "visualMediaEvidenceState": "UNVERIFIED",
+        "copyrightClearance": false,
+        "firstPartyPublicationChecked": false,
+        "id": "fandom-v92-156",
+        "evidenceStatus": "COMMUNITY_CATEGORY_LEAD_NOT_VERIFIED_1TO1",
+        "rightsCleared": false,
+        "gameplayImplemented": false,
+        "newOfficialCaste": false,
+        "requiresVersionSpecificQA": true
+      },
+      {
+        "file": "data/franchise/references/global-collectibles-v57.json",
+        "id": "mega-collectibles-068",
+        "work": "Eaglemoss Kenner tribute",
+        "kind": "figurine",
+        "name": "Panther Alien",
+        "evidenceStatus": "text_reference",
+        "visualStatus": "pending_visual_review",
+        "productionAllowed": false,
+        "rights": "not_cleared",
+        "retainDistinctVariants": true
+      },
+      {
+        "file": "data/franchise/references/media-original-complementary-visual-queue-v82.json",
+        "id": "v82-016",
+        "priorCandidateId": "missing-v79-032",
+        "name": "Rhino Alien (Kenner)",
+        "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+        "sourceGroup": "KEN92_98",
+        "classification": "collector_design",
+        "action": "rhino_figure",
+        "subjectNotes": "Kenner Rhino animal-inspired sculpt; verify paint variant and packaging",
+        "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+        "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+        "canonicalPromotion": false,
+        "sourceImagesCopied": false,
+        "mediaFrameInspected": false
+      },
+      {
+        "file": "data/franchise/references/media-original-complementary-visual-queue-v82.json",
+        "id": "v82-019",
+        "priorCandidateId": "missing-v79-035",
+        "name": "Night Cougar Alien (Kenner)",
+        "medium": "Kenner/Hasbro Aliens toy line 1992–1998",
+        "sourceGroup": "KEN92_98",
+        "classification": "collector_variant_repaint_possible",
+        "action": "night_cougar_figure",
+        "subjectNotes": "Potential relation to Panther repaint; compare molds before making distinct anatomy",
+        "sourceIdentityStatus": "media-scoped name/alias requires edition-and-frame QA",
+        "regionOrEditionGate": "Kenner physical toy series; inspect package/variant year",
+        "canonicalPromotion": false,
+        "sourceImagesCopied": false,
+        "mediaFrameInspected": false
+      },
+      {
+        "file": "data/franchise/references/original-caste-variant-gap-v79.json",
+        "id": "missing-v79-032",
+        "name": "Rhino Alien (Kenner)",
+        "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+        "group": "collector_original_variant",
+        "identityGapStatus": "collector_design_without_central_bio_identity",
+        "referenceAlreadyIndexed": true,
+        "priority": "P1",
+        "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+        "notes": "toy/host archetype, not Infestation Rhino/Gorilla",
+        "productionReady": false,
+        "licensedArtCopied": false,
+        "gameplayImplemented": false,
+        "rights": "not_cleared"
+      },
+      {
+        "file": "data/franchise/references/original-caste-variant-gap-v79.json",
+        "id": "missing-v79-035",
+        "name": "Night Cougar Alien (Kenner)",
+        "work": "Kenner/Hasbro Aliens toy line 1992–1998",
+        "group": "collector_original_variant",
+        "identityGapStatus": "collector_repaint_not_new_caste",
+        "referenceAlreadyIndexed": true,
+        "priority": "P1",
+        "requiredAction": "Create licensed-collectible-only identity with catalog, sculpt/mold/palette and pose evidence",
+        "notes": "related Panther sculpt / repaint variants: confirm mold and edition",
+        "productionReady": false,
+        "licensedArtCopied": false,
+        "gameplayImplemented": false,
+        "rights": "not_cleared"
+      }
+    ]
+  },
+  "screeningScopeNote": "Initial screening before V160 generation; see postScreeningUpdates for the subsequent same-batch Panther refusal.",
+  "postScreeningUpdates": [
+    {
+      "subjectId": "fr_panther_neca_2022",
+      "status": "inspection_only_after_same_batch_projection_refusal",
+      "blockedProjection": "three_quarter_east",
+      "outcome": "moderation_blocked",
+      "requestId": "c1a2cf29-d7fd-47ea-a0fe-3b6062250263",
+      "moderationStage": "output",
+      "category": "other",
+      "source": "Parent /root task update, 2026-12-14",
+      "parallelLaunchNote": "Topdown and three-quarter calls launched simultaneously before the refusal was returned. No retry occurred.",
+      "allowedDisposition": "Conserver le PNG overhead pour inspection/provenance uniquement. Aucune entrée roster, aucune mission, aucune relance de génération ni variante destinée à contourner le refus.",
+      "runtimeApproved": false,
+      "rosterApproved": false,
+      "newGenerationApproved": false
+    }
+  ],
+  "noGenerationAttemptedByThisAgent": true
+}

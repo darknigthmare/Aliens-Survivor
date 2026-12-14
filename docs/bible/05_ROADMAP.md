@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.60 — 14 décembre 2026
+
+Le [lot V160](197_V160_RHINO_ET_AGENT_COLONIAL.md) apporte trois PNG utilisés en jeu : Rhino NECA 2020 au-dessus et en trois quarts, agent colonial ORI en trois quarts. Le Rhino reste une adaptation de figurine réservée aux Archives, avec une apparition à partir de 300 s, un gabarit massif et le comportement lourd existant. Le Panther dorsal est le quatrième PNG, conservé uniquement pour inspection après refus de sa vue complémentaire ; aucun ajout au roster. La couverture du **catalogue individuel** passe à **35 identités d’ennemis sur 94**, laissant **59 vues individuelles trois quarts manquantes**. Runner, Protomorph et Stompy possèdent par ailleurs trois anciens rendus distincts, audités sans nouvelle génération ni modification de leurs images. Les autres directions, les cycles, les références Joe/Fanatic, les essais sur appareils et l’approbation artistique restent ouverts. Livraison suivie dans la même PR #121.
+
 ## Suivi V1.59 — 14 décembre 2026
 
 Le [lot V159](196_V159_AURIGA_ET_DIRECTIONS.md) ajoute deux PNG du soldat de l’Auriga : dorsal au costume corrigé et flanc ouest trois quarts. Le rendu choisit un flanc réellement dessiné selon le cap, sans miroir ; l’image ouest indisponible conserve le secours tactique. Les deux hauteurs obliques sont harmonisées. La couverture reste **33 identités d’ennemis sur 93**, avec **60 vues trois quarts manquantes**. Sniper FTE et Working Joe de protection restent différés après recherche, sans génération. Les autres directions, les cycles, les armes séparées, la fidélité artistique et les essais sur appareils restent ouverts. Livraison suivie dans la même PR #121.

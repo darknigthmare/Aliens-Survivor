@@ -86,10 +86,14 @@ test("new castes inherit destinations from actual film and archive pools, includ
   assert.deepEqual(spriteMissionPresence({id:"fr_invented_subject",category:"enemy"}).routes,[]);
 });
 
-test("every delivered catalogue entry has an explicit route while inspection-only files retain their separate status",()=>{
+test("runtime catalogue entries have evidenced routes and explicit inspection-only subjects may remain unrouted",()=>{
   for(const entry of Object.values(INDIVIDUAL_SPRITES)){
     const presence=spriteMissionPresence(entry);
-    assert.ok(presence.routes.length,entry.id+" needs an evidenced destination");
+    if(entry.displayOnly && !presence.routes.length){
+      assert.equal(entry.runtimeUse,"inspection_only",entry.id+" must explicitly declare why it has no playable destination");
+      assert.equal(presence.artUse,"inspection_only");
+      assert.match(presence.note,/Aucune présence jouable déclarée/);
+    }else assert.ok(presence.routes.length,entry.id+" needs an evidenced destination");
     assert.equal(presence.subjectId,entry.subjectId??entry.id);
     if(entry.displayOnly)assert.notEqual(presence.artUse,"runtime_pose",entry.id);
     for(const route of presence.routes){
