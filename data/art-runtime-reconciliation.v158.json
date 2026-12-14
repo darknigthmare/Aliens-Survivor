@@ -1,0 +1,55 @@
+{
+  "version": "1.58",
+  "baseCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+  "scope": "Corrected top-down Call and camera-operator costumes; one shared Call body for hero and hostile simulation; active-body readiness and scale follow the selected entry. Referenced Auriga soldier three-quarter east.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v157.json",
+    "sha256": "4682cd4364d322edd4d805f586d56ac6f744c5ad4f428944a3ee0cb24492eaf2",
+    "totalPngCount": 771
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v158.json",
+    "sha256": "749070dee6f626ff9739ecd80f2d5f4754cec7e18144367ae47ec28ea2d3081a",
+    "entryCount": 4,
+    "uniquePathCount": 3
+  },
+  "newRuntimePngCount": 3,
+  "totalPngCount": 774,
+  "topdownExportCount": 2,
+  "threeQuarterExportCount": 1,
+  "aliasReuseCount": 1,
+  "subjectsInBatch": [
+    "annalee_call",
+    "fr_call_copy",
+    "fr_f97_auriga_soldier",
+    "fr_wy_recovery_tech"
+  ],
+  "supersededDefaultViews": [
+    {
+      "subjectId": "annalee_call",
+      "projection": "topdown",
+      "oldId": "annalee_call",
+      "newId": "annalee_call__topdown_v158",
+      "historicalPngRetained": true
+    },
+    {
+      "subjectId": "fr_call_copy",
+      "projection": "topdown",
+      "oldId": "fr_call_copy",
+      "newId": "fr_call_copy__topdown_v158",
+      "historicalPngRetained": true
+    },
+    {
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "oldId": "fr_wy_recovery_tech",
+      "newId": "fr_wy_recovery_tech__topdown_v158",
+      "historicalPngRetained": true
+    }
+  ],
+  "remainingPlannedExportIds": [
+    "fr_david__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

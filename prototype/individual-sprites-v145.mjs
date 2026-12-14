@@ -111,10 +111,11 @@ export function drawIndividualSprite(ctx, id, options = EMPTY) {
   return drawIndividualResource(ctx, loader(selected), options);
 }
 
-function individualHeroReady(run) {
-  const entry = individualSpriteDefinition(run?.crewId);
+function individualHeroReady(run, entry = individualSpriteForView(run?.crewId, "topdown")) {
   if (entry?.category !== "hero" || entry.displayOnly) return false;
-  const hero = loader(run.crewId);
+  // Readiness and drawing must use the same active body. A historical export
+  // may already be cached while a newer default is still loading or has failed.
+  const hero = loader(entry.id);
   // Load both layers together, including while either image is still pending.
   // The historical marine remains visible until its replacement is complete.
   const weapon = LAYERED_WEAPONS.has(run.weaponId) ? loader(run.weaponId) : null;
@@ -137,8 +138,8 @@ export function drawIndividualWeapon(ctx, run) {
 
 export function drawIndividualHero(ctx, run) {
   if (contextProjection(ctx) === "three-quarter") return false;
-  const entry = individualSpriteDefinition(run?.crewId), p = run?.p;
-  if (!p || entry?.category !== "hero" || !individualHeroReady(run)) return false;
+  const entry = individualSpriteForView(run?.crewId, "topdown"), p = run?.p;
+  if (!p || entry?.category !== "hero" || !individualHeroReady(run,entry)) return false;
   return drawIndividualSprite(ctx, run.crewId, {x:p.x,y:p.y,heading:finite(p.marineHeading,0),width:entry.drawWidth ?? 56});
 }
 

@@ -54,7 +54,7 @@ test("the three V157 enemy identities draw their east pose with its anchor and k
   }
 });
 
-test("Call, the camera operator and the reused recovery leader retain their existing saved identities and dorsal defaults",()=>{
+test("Call, the camera operator and the reused recovery leader retain saved identities with only the declared V158 dorsal replacements",()=>{
   const historical=Object.entries(INDIVIDUAL_SPRITE_BATCHES).filter(([v])=>Number(v)<157).flatMap(([,batch])=>Object.values(batch));
   const oldView=createProjectionIndex(Object.fromEntries(historical.map(e=>[e.id,e])));
   const alias=V157.fr_wy_recovery_lead__three_quarter_east,source=CURRENT.fr_wy_commando__three_quarter_east;
@@ -63,6 +63,7 @@ test("Call, the camera operator and the reused recovery leader retain their exis
   for(const key of ["path","anchor","widthFactor","facing","mirrorSafe","directionCoverage"])assert.deepEqual(alias[key],source[key]);
   const run=create(157,"weapon_m41a","mission_salvage");run.viewProjection="three-quarter";
   const identities=[...enemies.map(e=>e.subjectId),"fr_wy_commando"];
+  const revisedDefaults={fr_call_copy:"fr_call_copy__topdown_v158",fr_wy_recovery_tech:"fr_wy_recovery_tech__topdown_v158"};
   const spawned=identities.map((id,i)=>addEnemy(run,id,run.p.x+30+i*20,run.p.y+20));
   assert.ok(spawned.every(Boolean));
   const restored=restoreRun(serializeRun(run));assert.ok(restored);
@@ -71,7 +72,12 @@ test("Call, the camera operator and the reused recovery leader retain their exis
     const back=restored.enemies.find(e=>e.id===enemy.id);assert.ok(back);
     assert.equal(back.type,enemy.type);assert.equal(back.r,ROSTER_BY_ID[enemy.type].r);assert.equal(back.hp,enemy.hp);
     assert.equal(individualSpriteForView(back.type,"three-quarter"),individualSpriteForView(enemy.type,"three-quarter"));
-    assert.equal(individualSpriteForView(back.type,"topdown")?.id??null,oldView(enemy.type,"topdown"));
+    const replacement=revisedDefaults[enemy.type];
+    if(replacement){
+      assert.equal(CURRENT[replacement].subjectId,enemy.type);
+      assert.equal(CURRENT[replacement].supersedesView,oldView(enemy.type,"topdown"));
+    }
+    assert.equal(individualSpriteForView(back.type,"topdown")?.id??null,replacement??oldView(enemy.type,"topdown"));
   }
   for(const entry of enemies){
     assert.equal(individualSpriteForView(entry.subjectId,"three-quarter"),V157[entry.id]);

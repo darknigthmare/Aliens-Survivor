@@ -1,0 +1,1213 @@
+{
+  "version": 158,
+  "method": "Actual drawMarine/drawIndividualWeapon and drawFranchiseEnemy on @napi-rs/canvas with decoded source PNGs; historical comparison explicitly uses drawIndividualResource. Texture-cache origins and native transforms are traced at drawImage calls.",
+  "scope": "Three corrected dorsal defaults, preserved three-quarter counterparts, a real pending-body fallback for Call, and the Auriga soldier when present in the assembled manifest.",
+  "dimensions": [
+    1920,
+    3334
+  ],
+  "panelDimensions": [
+    620,
+    644
+  ],
+  "commonZoom": 6,
+  "commonGroundPivot": {
+    "x": 310,
+    "y": 415.87199999999996
+  },
+  "sources": [
+    {
+      "id": "annalee_call",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV158": false,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 56,
+      "widthFactor": null,
+      "mirrorSafe": null
+    },
+    {
+      "id": "annalee_call__topdown_v158",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV158": true,
+      "reuseOf": null,
+      "supersedesView": "annalee_call",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 41.611111111111114,
+      "widthFactor": 4.458333333333333,
+      "mirrorSafe": false
+    },
+    {
+      "id": "fr_call_copy",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV158": false,
+      "reuseOf": "annalee_call",
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 56,
+      "widthFactor": 6,
+      "mirrorSafe": null
+    },
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV158": true,
+      "reuseOf": "annalee_call__topdown_v158",
+      "supersedesView": "fr_call_copy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 41.611111111111114,
+      "widthFactor": 4.458333333333333,
+      "mirrorSafe": false
+    },
+    {
+      "id": "fr_call_copy__three_quarter_east",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "fromV158": false,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.47,
+        0.955
+      ],
+      "drawWidth": null,
+      "widthFactor": 4,
+      "mirrorSafe": false
+    },
+    {
+      "id": "fr_wy_recovery_tech",
+      "path": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+      "sha256": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV158": false,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 56,
+      "widthFactor": 6,
+      "mirrorSafe": null
+    },
+    {
+      "id": "fr_wy_recovery_tech__topdown_v158",
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "sha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "fromV158": true,
+      "reuseOf": null,
+      "supersedesView": "fr_wy_recovery_tech",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 54.0951718138321,
+      "widthFactor": 5.795911265767725,
+      "mirrorSafe": false
+    },
+    {
+      "id": "fr_wy_recovery_tech__three_quarter_east",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "fromV158": false,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "drawWidth": null,
+      "widthFactor": 3.9,
+      "mirrorSafe": false
+    },
+    {
+      "id": "fr_f97_auriga_soldier",
+      "path": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+      "sha256": "b09ab066ce2857ee0e2def1bd39d1ed1915921e9d07fb7a1bbec3328a951de64",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV158": false,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 56,
+      "widthFactor": 6,
+      "mirrorSafe": null
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_east",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "fromV158": true,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.425,
+        0.958
+      ],
+      "drawWidth": null,
+      "widthFactor": 6.4,
+      "mirrorSafe": false
+    },
+    {
+      "id": "weapon_auriga_pistol",
+      "path": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+      "sha256": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "fromV158": false,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 13,
+      "widthFactor": null,
+      "mirrorSafe": null
+    }
+  ],
+  "modules": [
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "68a8a0da493842520135e7bce56e8b86513af8c538abdd3026ee453715858cb5"
+    },
+    {
+      "path": "prototype/marine.mjs",
+      "sha256": "80efab3b87627b026bb7d63ecae3873b17aa3daa1a024b0312678d049a10f6d6"
+    },
+    {
+      "path": "prototype/franchise-art.mjs",
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "c210222fbf7e4fa026a51f8be4cc5a16cb3d1089acbca9fe2dcb0d6f8afa398c"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v158.mjs",
+      "sha256": "e08f2eb578869550f5a35ce567e3313566380b253aa262ce43e1c541d26d8c33"
+    },
+    {
+      "path": "scripts/render_art_v158.mjs",
+      "sha256": "b0ec23c089bba413fbdc3a774384087f1fcbaaab56b83f91b74999e90018e4fd"
+    }
+  ],
+  "checks": [
+    {
+      "subject": "annalee_call",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "annalee_call",
+      "renderedEntry": "annalee_call",
+      "renderer": "drawIndividualResource (explicit historical inspection)",
+      "mode": "history",
+      "fromV158": false,
+      "historical": true,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_survival_f97",
+        "crewId": "annalee_call",
+        "weaponId": "weapon_auriga_pistol",
+        "tick": 0,
+        "rWindup": null,
+        "rTicks": null,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "7ffce4ec0927aaaae15da97066908a94547fa9928b614391dd739f987868e334",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/annalee_call.png",
+          "sourceSha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+          "rasterCache": false,
+          "destination": [
+            -28,
+            -28,
+            56,
+            56
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 142,
+            "right": 478,
+            "top": 247.8720703125,
+            "bottom": 583.8720703125
+          }
+        },
+        {
+          "sourcePath": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+          "sourceSha256": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed",
+          "rasterCache": true,
+          "destination": [
+            -6.5,
+            -2.1666666666666665,
+            13,
+            4.333333333333333
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 346,
+            "f": 445.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 307,
+            "right": 385,
+            "top": 432.8720703125,
+            "bottom": 458.8720703125
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0,
+        0
+      ],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "annalee_call",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "annalee_call__topdown_v158",
+      "renderedEntry": "annalee_call__topdown_v158",
+      "renderer": "drawMarine + drawIndividualWeapon",
+      "mode": "runtime",
+      "fromV158": true,
+      "historical": false,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_survival_f97",
+        "crewId": "annalee_call",
+        "weaponId": "weapon_auriga_pistol",
+        "tick": 0,
+        "rWindup": null,
+        "rTicks": null,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "7ffce4ec0927aaaae15da97066908a94547fa9928b614391dd739f987868e334",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v158/annalee_call__topdown.png",
+          "sourceSha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+          "rasterCache": true,
+          "destination": [
+            -20.805555555555557,
+            -20.805555555555557,
+            41.611111111111114,
+            41.611111111111114
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 185.16666666666666,
+            "right": 434.83333333333337,
+            "top": 291.03873697916663,
+            "bottom": 540.7054036458334
+          }
+        },
+        {
+          "sourcePath": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+          "sourceSha256": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed",
+          "rasterCache": true,
+          "destination": [
+            -6.5,
+            -2.1666666666666665,
+            13,
+            4.333333333333333
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 346,
+            "f": 445.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 307,
+            "right": 385,
+            "top": 432.8720703125,
+            "bottom": 458.8720703125
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0,
+        0
+      ],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "annalee_call",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "annalee_call__topdown_v158",
+      "renderedEntry": null,
+      "renderer": "drawMarine + drawIndividualWeapon",
+      "mode": "pending",
+      "fromV158": false,
+      "historical": false,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_survival_f97",
+        "crewId": "annalee_call",
+        "weaponId": "weapon_auriga_pistol",
+        "tick": 0,
+        "rWindup": null,
+        "rTicks": null,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "7ffce4ec0927aaaae15da97066908a94547fa9928b614391dd739f987868e334",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/idle.png",
+          "sourceSha256": "cd17d5e9ecfc47c6b4138efa49866d0f12303b1e2f2bafc1ce2d756ab1d743f4",
+          "rasterCache": false,
+          "destination": [
+            -28,
+            -28,
+            56,
+            56
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 142,
+            "right": 478,
+            "top": 247.8720703125,
+            "bottom": 583.8720703125
+          }
+        },
+        {
+          "sourcePath": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/unarmed.png",
+          "sourceSha256": "9874f3c31bbfbd6516e0a3052a1d012eab1862756ef34bb3f38c6df8c75d752c",
+          "rasterCache": false,
+          "destination": [
+            -28,
+            -28,
+            56,
+            56
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 142,
+            "right": 478,
+            "top": 247.8720703125,
+            "bottom": 583.8720703125
+          }
+        },
+        {
+          "sourcePath": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+          "sourceSha256": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed",
+          "rasterCache": true,
+          "destination": [
+            -6.5,
+            -2.1666666666666665,
+            13,
+            4.333333333333333
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 346,
+            "f": 445.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 307,
+            "right": 385,
+            "top": 432.8720703125,
+            "bottom": 458.8720703125
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "subject": "fr_call_copy",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "fr_call_copy",
+      "renderedEntry": "fr_call_copy",
+      "renderer": "drawIndividualResource (explicit historical inspection)",
+      "mode": "history",
+      "fromV158": false,
+      "historical": true,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "1448c092cd7b9cba02b838b015744d69e7c6cc77972bc963aa613df272478216",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/annalee_call.png",
+          "sourceSha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+          "rasterCache": false,
+          "destination": [
+            -27,
+            -27,
+            54,
+            54
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 148,
+            "right": 472,
+            "top": 253.8720703125,
+            "bottom": 577.8720703125
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0
+      ],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "fr_call_copy",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "fr_call_copy__topdown_v158",
+      "renderedEntry": "fr_call_copy__topdown_v158",
+      "renderer": "drawFranchiseEnemy",
+      "mode": "runtime",
+      "fromV158": true,
+      "historical": false,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "1448c092cd7b9cba02b838b015744d69e7c6cc77972bc963aa613df272478216",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v158/annalee_call__topdown.png",
+          "sourceSha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+          "rasterCache": true,
+          "destination": [
+            -20.0625,
+            -20.0625,
+            40.125,
+            40.125
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 189.625,
+            "right": 430.375,
+            "top": 295.4970703125,
+            "bottom": 536.2470703125
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0
+      ],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "fr_call_copy",
+      "projection": "three-quarter",
+      "heading": 0,
+      "entry": "fr_call_copy__three_quarter_east",
+      "renderedEntry": "fr_call_copy__three_quarter_east",
+      "renderer": "drawFranchiseEnemy",
+      "mode": "runtime",
+      "fromV158": false,
+      "historical": false,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "e3834b896eb9ad33e0f52d826c7dfcf8f890125f6ecc594cc14d4ae17b06e402",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+          "sourceSha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+          "rasterCache": true,
+          "destination": [
+            -16.919999999999998,
+            -51.57,
+            36,
+            54
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6.000000476837158,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36.00000286102295,
+          "bounds": {
+            "left": 208.48000000000002,
+            "right": 424.48,
+            "top": 106.45204572200777,
+            "bottom": 430.4520714712143
+          }
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "dashes": [],
+      "rotations": [],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "fr_wy_recovery_tech",
+      "renderedEntry": "fr_wy_recovery_tech",
+      "renderer": "drawIndividualResource (explicit historical inspection)",
+      "mode": "history",
+      "fromV158": false,
+      "historical": true,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 16,
+        "rWindup": 15,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "89557bb9dad3d7f8698fce40b8c0dec41af38eb364a922b7c288166cb962f32e",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+          "sourceSha256": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63",
+          "rasterCache": false,
+          "destination": [
+            -27,
+            -27,
+            54,
+            54
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 148,
+            "right": 472,
+            "top": 253.8720703125,
+            "bottom": 577.8720703125
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0
+      ],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "fr_wy_recovery_tech__topdown_v158",
+      "renderedEntry": "fr_wy_recovery_tech__topdown_v158",
+      "renderer": "drawFranchiseEnemy",
+      "mode": "runtime",
+      "fromV158": true,
+      "historical": false,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 16,
+        "rWindup": 15,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "89557bb9dad3d7f8698fce40b8c0dec41af38eb364a922b7c288166cb962f32e",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+          "sourceSha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad",
+          "rasterCache": false,
+          "destination": [
+            -26.081600695954766,
+            -17.387733797303177,
+            52.16320139190953,
+            34.775467594606354
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 153.5103958242714,
+            "right": 466.4896041757286,
+            "top": 311.54566752868095,
+            "bottom": 520.198473096319
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0
+      ],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "fr_wy_recovery_tech",
+      "projection": "three-quarter",
+      "heading": 0,
+      "entry": "fr_wy_recovery_tech__three_quarter_east",
+      "renderedEntry": "fr_wy_recovery_tech__three_quarter_east",
+      "renderer": "drawFranchiseEnemy",
+      "mode": "runtime",
+      "fromV158": false,
+      "historical": false,
+      "zoom": 6,
+      "radius": 9,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 16,
+        "rWindup": 15,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "7f4647f7fa63190401cc27d812c7c0d06d20a5bc8cfed4d62dd1d585c327e73e",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+          "sourceSha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8",
+          "rasterCache": true,
+          "destination": [
+            -17.55,
+            -48.96450000000001,
+            35.1,
+            52.650000000000006
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6.000000476837158,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36.00000286102295,
+          "bounds": {
+            "left": 204.7,
+            "right": 415.3,
+            "top": 122.0850469644069,
+            "bottom": 437.98507206988336
+          }
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "dashes": [],
+      "rotations": [],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "fr_f97_auriga_soldier",
+      "projection": "topdown",
+      "heading": 0,
+      "entry": "fr_f97_auriga_soldier",
+      "renderedEntry": "fr_f97_auriga_soldier",
+      "renderer": "drawFranchiseEnemy",
+      "mode": "runtime",
+      "fromV158": false,
+      "historical": false,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "fc5f981bf59ba0775bc927334aaa3bfd084f0c5d71e25c9e89cf2f2805c47c99",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+          "sourceSha256": "b09ab066ce2857ee0e2def1bd39d1ed1915921e9d07fb7a1bbec3328a951de64",
+          "rasterCache": false,
+          "destination": [
+            -30,
+            -30,
+            60,
+            60
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 130,
+            "right": 490,
+            "top": 235.8720703125,
+            "bottom": 595.8720703125
+          }
+        }
+      ],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        0
+      ],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "heading": 0,
+      "entry": "fr_f97_auriga_soldier__three_quarter_east",
+      "renderedEntry": "fr_f97_auriga_soldier__three_quarter_east",
+      "renderer": "drawFranchiseEnemy",
+      "mode": "runtime",
+      "fromV158": true,
+      "historical": false,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "df9dd70f66401ae9e32c720f6b7fb4ce05543d358e4dc29e1b3396c6d202b15b",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+          "sourceSha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e",
+          "rasterCache": false,
+          "destination": [
+            -27.2,
+            -61.312,
+            64,
+            64
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6.000000476837158,
+            "e": 310,
+            "f": 415.8720703125
+          },
+          "determinant": 36.00000286102295,
+          "bounds": {
+            "left": 146.8,
+            "right": 530.8,
+            "top": 48.00004107666018,
+            "bottom": 432.0000715942383
+          }
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "dashes": [],
+      "rotations": [],
+      "pivotErrorPixels": 0.00007031250004274625,
+      "projectedPivot": {
+        "x": 310,
+        "y": 415.8720703125
+      }
+    },
+    {
+      "subject": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "heading": 3.141592653589793,
+      "entry": "fr_f97_auriga_soldier__three_quarter_east",
+      "renderedEntry": null,
+      "renderer": "drawFranchiseEnemy",
+      "mode": "west",
+      "fromV158": false,
+      "historical": false,
+      "zoom": 6,
+      "radius": 10,
+      "groundPivot": {
+        "x": 310,
+        "y": 415.87199999999996
+      },
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 158,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "saveHash": "c97b583258c9f9e6748b45b4540db4e0cd06c88ad2ed4fb270a8578b204a97fc",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [],
+      "scales": [],
+      "dashes": [],
+      "rotations": [
+        3.141592653589793
+      ]
+    }
+  ],
+  "panels": 12,
+  "passed": true,
+  "limits": [
+    "Native staged renderer evidence; not browser, mobile, gamepad, full scene collision or human gameplay validation.",
+    "Historical comparators are direct inspections of retained PNGs, not the current default selector. Current panels use the shipped runtime renderers.",
+    "The pending-body panel substitutes an undecoded NativeImage on the active resource while the historical body remains decoded. The save and physical actor are unchanged.",
+    "Call's actual Auriga kit retains its separate pistol. Unlike baked-weapon torso replacements, this pistol remains available over the unarmed fallback; no playable equipment rule is changed.",
+    "Costumes, seams and proportions remain generated interpretations. Pistol grip, hands, soles, metric scale and requested camera angles are not certified.",
+    "Dorsal views can rotate in the ground plane without a horizontal mirror. A static rotation is not an action cycle or complete oblique direction coverage.",
+    "The technician framing fixture advances 16 actual core ticks with no projectile or weapon telegraph; broader V157 behaviour tests remain separate.",
+    "Generated images remain review-pending. Native geometry and save checks do not substitute for artistic approval."
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "version": 158,
+  "date": "2026-12-14",
+  "baseCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+  "scope": "Reference-only reassessment of existing fr_david C17 three-quarter east; no generated output",
+  "subject": {
+    "subjectId": "fr_david",
+    "name": "David",
+    "sourceWork": "C17",
+    "workTitle": "Alien: Covenant (2017)",
+    "identityConstraint": "Existing C17 David; not Prometheus David 8 and not Walter",
+    "costumeConstraint": "Match the cloak phase only after obtaining coherent real-film references; no substitution with the final Walter disguise"
+  },
+  "requiredOutput": {
+    "id": "fr_david__three_quarter_east",
+    "path": "assets/enemies/individual_v158/fr_david__three_quarter_east.png",
+    "projection": "three-quarter",
+    "facing": "east",
+    "cameraTiltDegrees": 35,
+    "transparentBackground": true,
+    "fullBody": true,
+    "mirrorAllowed": false,
+    "cameraStatus": "proposed reconstruction, not photographically certified"
+  },
+  "refusalAudit": {
+    "path": "docs/art/v158/david-refusal-audit.json",
+    "sha256": "5a541f17332b90f689bb095d17a7dee4e0d03db8e1dd2787eee77a738249e1e9",
+    "localJournals": 12,
+    "centralSnapshot": {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+      "version": "v10",
+      "asOf": "2026-12-05",
+      "count": 15,
+      "matchingSubjects": []
+    },
+    "generationAllowedByRefusalAudit": true,
+    "generationRefusalFound": false
+  },
+  "historicalDorsal": {
+    "id": "fr_david",
+    "sourceWork": "C17",
+    "path": "assets/characters/individual_v145/fr_david.png",
+    "sha256": "b271a19b4ac84ff248ba2a51a215f51fc28c434a7be3363e3ef814685a8f4e7d",
+    "status": "GENERATED_REVIEW_PENDING",
+    "inspected": true,
+    "observation": "Cape taupe brune à gros plis, tête blonde aux cheveux courts, vêtement foncé dessous, bottes foncées ; ces détails générés ne sont pas une référence de film.",
+    "bytes": 583989,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      255
+    ],
+    "alphaBoundsAt32": [
+      299,
+      395,
+      992,
+      891
+    ]
+  },
+  "referenceCatalog": {
+    "pages": [
+      {
+        "url": "https://www.20thcenturystudios.com/movies/alien-covenant",
+        "kind": "studio",
+        "observation": "Photogramme officiel réinspecté, mais phase de déguisement final ; pas de tenue en cape complète.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://www.framestore.com/work/alien-covenant",
+        "kind": "vfx_vendor",
+        "observation": "Photo de dos en cape réinspectée ; occultation par la table.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://propstoreauction.com/lot-details/index/catalog/456/lot/172257/456-David-s-Michael-Fassbender-Hat-and-Jacket-ALIEN-COVENANT-2017",
+        "kind": "primary_auction_catalog",
+        "observation": "La notice identifie explicitement le déguisement final en Walter après son élimination. Ce lien historique V145 ne prouve pas la cape. Aucune photo de ce lot utilisée.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://propstoreauction.com/lot-details/index/catalog/361/lot/106572/Lot-35-ALIEN-COVENANT-2017-Engineer-Cloaks",
+        "kind": "primary_auction_catalog",
+        "observation": "Deux capes d’Ingénieurs, sans attribution à David. Pas de substitution de costume ni de mesure tirée de ce lot.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+        "kind": "secondary_trailer_analysis",
+        "observation": "Repérage ancien d’une vue de cape, mais téléchargement du média bloqué HTTP 403 en V154. Texte repéré en V158 ; média non relancé.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://www.avpgalaxy.net/alien-movies/alien-covenant/teaser-trailer-breakdown/",
+        "kind": "secondary_trailer_analysis",
+        "observation": "Contexte de Walter avec lampe en tunique technique, utilisé uniquement pour écarter la confusion du nouveau cliché ABC. Aucun média téléchargé.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://www.goodmorningamerica.com/news/video/michael-fassbender-dishes-alien-covenant-47430492",
+        "kind": "broadcaster",
+        "localFile": "abc-page.html",
+        "observation": "Page publique accessible HTTP 200 ; image de promotion inspectée, mauvaise tenue.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false,
+        "bytes": 64422,
+        "sha256": "10a3144f46ad27c9d2e3ec5b3bb3c178cb6cc0495c2740c32ea55cc557a8a332"
+      },
+      {
+        "url": "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+        "kind": "press",
+        "localFile": "wbur-page.html",
+        "observation": "Page publique accessible HTTP 200 ; deux clichés Mark Rogers/Fox inspectés, aucun David en cape.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false,
+        "bytes": 177600,
+        "sha256": "6323d2bc9b8b682eb24fb31b080ecfdb7cb79f7cf06d2e3514fb240694c51159"
+      },
+      {
+        "url": "https://www.awn.com/vfxworld/vfx-supervisor-charley-henley-unleashes-new-wave-xenomorphs-alien-covenant",
+        "kind": "interview_vfx_supervisor",
+        "observation": "Entretien repéré confirmant les prestataires et séquences ; aucune photo complète de David en cape obtenue ou utilisée depuis cette page.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      }
+    ],
+    "images": [
+      {
+        "filename": "david_framestore_cloak.jpg",
+        "url": "https://www.framestore.com/sites/default/files/styles/full_width_688_x_variable_height/public/2022-07/alien%20covenant%20image%2010.jpg?itok=-yXtRayW",
+        "pageUrl": "https://www.framestore.com/work/alien-covenant",
+        "referenceKind": "primary_vfx_vendor_film_still",
+        "retrieval": "original cached V154 bytes reused; no new network request",
+        "observation": "David de dos, cape et capuche dans la salle des têtes. Une table masque la moitié inférieure. Le devant, la fermeture, le visage, les cheveux et les pieds ne sont pas visibles.",
+        "admissibility": "partial_back_only",
+        "bytes": 18279,
+        "sha256": "b0237860230f75fb9dfa7170026ccea9079b8964f5573c9c9e946e225115d99e",
+        "dimensions": [
+          688,
+          387
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false,
+        "localPath": "/workspace/scratch/ca3dacbe40a1/v158/david/david_framestore_cloak.jpg"
+      },
+      {
+        "filename": "david_studio.jpeg",
+        "url": "https://lumiere-a.akamaihd.net/v1/images/image_5c093599.jpeg?region=0,0,1600,750",
+        "pageUrl": "https://www.20thcenturystudios.com/movies/alien-covenant",
+        "referenceKind": "primary_studio_film_still",
+        "retrieval": "original cached V154 bytes reused; no new network request",
+        "observation": "Gros plan du David aux cheveux courts et avec pansements dans la phase de déguisement final. Aucune cape ni jambe visible. Ne pas assembler ce visage avec la cape antérieure comme une tenue unique attestée.",
+        "admissibility": "excluded_different_costume_phase",
+        "bytes": 194241,
+        "sha256": "43a653d6360e0e69afae1bf068da8e3bdbe3076bc37e0673a031c567e878f0c8",
+        "dimensions": [
+          1600,
+          750
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false,
+        "localPath": "/workspace/scratch/ca3dacbe40a1/v158/david/david_studio.jpeg"
+      },
+      {
+        "filename": "abc-promo.jpg",
+        "url": "https://s.abcnews.com/images/Entertainment/HT-Fassbender-AlienCovenant-MEM-170516_4x5_608.jpg",
+        "pageUrl": "https://www.goodmorningamerica.com/news/video/michael-fassbender-dishes-alien-covenant-47430492",
+        "referenceKind": "film_promo_still_on_broadcaster",
+        "retrieval": "new public HTTP 200 download",
+        "observation": "Fassbender en tunique technique bleue/sombre à capuche, lampe tenue devant lui. Cette tenue ne correspond pas à la cape grossière du sujet recherché. Le contexte de la séquence de lampe est attribué à Walter par la décomposition de bande-annonce AVPGalaxy ; aucune assimilation à David en cape.",
+        "admissibility": "excluded_wrong_outfit_identity_not_primary_captioned",
+        "bytes": 23021,
+        "sha256": "0465d1a8ddce316f393e0d1cfa3f517762e6ef662096a4efc331460e5584180e",
+        "dimensions": [
+          487,
+          608
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false,
+        "localPath": "/workspace/scratch/ca3dacbe40a1/v158/david/abc-promo.jpg"
+      },
+      {
+        "filename": "wbur-scene-2.jpg",
+        "url": "https://media.wbur.org/wp/2017/05/0512_alien-covenant-2.jpg",
+        "pageUrl": "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+        "referenceKind": "primary_studio_still_secondary_press_host",
+        "credit": "Mark Rogers / Twentieth Century Fox, caption on WBUR page",
+        "retrieval": "new public HTTP 200 download",
+        "observation": "Silhouettes de membres armés de l’équipage dans les herbes face à une lumière orangée. Aucun David identifiable en cape ; aucune preuve de sa tenue.",
+        "admissibility": "excluded_target_absent",
+        "bytes": 47654,
+        "sha256": "79bb78fcca066775ce6d18a62eb4c9e3783c949e55e4ff8c9290fd47c8a1cdd5",
+        "dimensions": [
+          1700,
+          1133
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false,
+        "localPath": "/workspace/scratch/ca3dacbe40a1/v158/david/wbur-scene-2.jpg"
+      },
+      {
+        "filename": "wbur-scene-4.jpg",
+        "url": "https://media.wbur.org/wp/2017/05/0512_alien-covenant-4.jpg",
+        "pageUrl": "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+        "referenceKind": "primary_studio_still_secondary_press_host",
+        "credit": "Mark Rogers / Twentieth Century Fox, caption on WBUR page",
+        "retrieval": "new public HTTP 200 download",
+        "observation": "Rangée de capsules du vaisseau, aucun personnage visible en pied. Aucune preuve du costume de David.",
+        "admissibility": "excluded_target_absent",
+        "bytes": 146666,
+        "sha256": "b006a17922e10e0535a190535376c2e082df0716b4350a81badf1f4f66b1741d",
+        "dimensions": [
+          1700,
+          1133
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false,
+        "localPath": "/workspace/scratch/ca3dacbe40a1/v158/david/wbur-scene-4.jpg"
+      }
+    ],
+    "historicalUnavailableMedia": [
+      {
+        "subjectId": "fr_david",
+        "url": "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+        "primaryVisualCandidate": false,
+        "observation": "Repérage de photogramme de bande-annonce frontal ; sa récupération à l’adresse de média exposée a renvoyéHTTP403. Aucun fichier accessible, aucune inspection locale ni entrée générateur.",
+        "recordedIn": "data/generation-individual-sprites-v154.json",
+        "retriedInV158": false
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://www.avpgalaxy.net/alien-movies/alien-covenant/gallery/production-stills/",
+        "primaryVisualCandidate": false,
+        "observation": "Index de photogrammes de production repéré en recherche, ouverture indisponible et téléchargement publicHTTP403 ; aucune image utilisée.",
+        "recordedIn": "data/generation-individual-sprites-v154.json",
+        "retriedInV158": false
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://medium.com/luwd-media/alien-covenant-s-david-walter-meeting-is-2017-s-most-compellingly-erotic-sequence-5f5ee03e9f80",
+        "primaryVisualCandidate": false,
+        "observation": "Photogramme frontal en cape identifié via recherche image ; le média exposé renvoieHTTP403 lors du téléchargement. Aucun fichier exploitable ni entrée générateur.",
+        "recordedIn": "data/generation-individual-sprites-v154.json",
+        "retriedInV158": false
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://www.mpcvfx.com/en/filmography/alien-covenant/",
+        "primaryVisualCandidate": true,
+        "observation": "Images de production repérées. Média O_071_drd_0067 renvoyé vide(0octet) ; aucune inspection possible, aucun usage.",
+        "recordedIn": "data/generation-individual-sprites-v154.json",
+        "retriedInV158": false
+      }
+    ]
+  },
+  "prompts": [],
+  "inputHashes": [],
+  "outputHashes": [],
+  "alpha": null,
+  "attempts": [],
+  "entryConfiguration": {},
+  "deferredTargets": [
+    {
+      "id": "fr_david__three_quarter_east",
+      "subjectId": "fr_david",
+      "sourceWork": "C17",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les sources accessibles inspectées ne documentent pas une silhouette complète et cohérente de David en cape. Le seul dos de cape filmé est occulté par une table. Les autres vues montrent une autre phase de costume, une tunique technique différente ou aucun David. Les sources frontales déjà indisponibles en V154 ne sont pas relancées. Aucune génération suffisamment étayée n’est engagée.",
+        "missingEvidence": [
+          "Vue nette et inspectable de David en cape montrant l’ouverture ou fermeture frontale, le col et le visage dans la même phase du film.",
+          "Vue de la cape entière, de son ourlet et du vêtement inférieur, des jambes et des pieds ; ne pas supposer des bottes à partir du sprite généré V145.",
+          "Confirmation photographique de la longueur et de la couleur des cheveux pour cette tenue sans mélanger le déguisement final de David en Walter."
+        ],
+        "sourceUrls": [
+          "https://www.20thcenturystudios.com/movies/alien-covenant",
+          "https://www.framestore.com/work/alien-covenant",
+          "https://propstoreauction.com/lot-details/index/catalog/456/lot/172257/456-David-s-Michael-Fassbender-Hat-and-Jacket-ALIEN-COVENANT-2017",
+          "https://propstoreauction.com/lot-details/index/catalog/361/lot/106572/Lot-35-ALIEN-COVENANT-2017-Engineer-Cloaks",
+          "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+          "https://www.avpgalaxy.net/alien-movies/alien-covenant/teaser-trailer-breakdown/",
+          "https://www.goodmorningamerica.com/news/video/michael-fassbender-dishes-alien-covenant-47430492",
+          "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+          "https://www.awn.com/vfxworld/vfx-supervisor-charley-henley-unleashes-new-wave-xenomorphs-alien-covenant"
+        ]
+      }
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_david__three_quarter_east",
+      "subjectId": "fr_david",
+      "sourceWork": "C17",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les sources accessibles inspectées ne documentent pas une silhouette complète et cohérente de David en cape. Le seul dos de cape filmé est occulté par une table. Les autres vues montrent une autre phase de costume, une tunique technique différente ou aucun David. Les sources frontales déjà indisponibles en V154 ne sont pas relancées. Aucune génération suffisamment étayée n’est engagée.",
+        "missingEvidence": [
+          "Vue nette et inspectable de David en cape montrant l’ouverture ou fermeture frontale, le col et le visage dans la même phase du film.",
+          "Vue de la cape entière, de son ourlet et du vêtement inférieur, des jambes et des pieds ; ne pas supposer des bottes à partir du sprite généré V145.",
+          "Confirmation photographique de la longueur et de la couleur des cheveux pour cette tenue sans mélanger le déguisement final de David en Walter."
+        ],
+        "sourceUrls": [
+          "https://www.20thcenturystudios.com/movies/alien-covenant",
+          "https://www.framestore.com/work/alien-covenant",
+          "https://propstoreauction.com/lot-details/index/catalog/456/lot/172257/456-David-s-Michael-Fassbender-Hat-and-Jacket-ALIEN-COVENANT-2017",
+          "https://propstoreauction.com/lot-details/index/catalog/361/lot/106572/Lot-35-ALIEN-COVENANT-2017-Engineer-Cloaks",
+          "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+          "https://www.avpgalaxy.net/alien-movies/alien-covenant/teaser-trailer-breakdown/",
+          "https://www.goodmorningamerica.com/news/video/michael-fassbender-dishes-alien-covenant-47430492",
+          "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+          "https://www.awn.com/vfxworld/vfx-supervisor-charley-henley-unleashes-new-wave-xenomorphs-alien-covenant"
+        ]
+      }
+    }
+  ],
+  "sourceCaveats": [
+    "Absence of David from the refusal lists permits research but does not establish visual sufficiency.",
+    "V145 is GENERATED_REVIEW_PENDING and its short blond hair, boots and cloak construction are generated observations, not film evidence.",
+    "The primary Propstore Hat and Jacket lot concerns the final disguise as Walter, not David’s earlier cloak.",
+    "The primary Engineer Cloaks lot does not identify a cloak as David’s costume.",
+    "No alternative identity, costume phase, blocked media retry, access challenge bypass or raster image edit was used.",
+    "No generation request was submitted; empty prompt, input and output arrays record non-execution rather than missing logs.",
+    "No 1:1 fidelity claim, body scale claim, anchor or widthFactor is proposed without a generated and inspected asset."
+  ],
+  "summary": {
+    "referenceImagesInspected": 5,
+    "newPublicImagesDownloaded": 3,
+    "historicalOriginalsReinspected": 2,
+    "generatedImages": 0,
+    "generatorCalls": 0,
+    "generatorRefusals": 0,
+    "newRepositoryFiles": 0,
+    "decision": "deferred_reference_gap"
+  }
+}

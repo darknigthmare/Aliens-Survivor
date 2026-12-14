@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.58 — 14 décembre 2026
+
+Le [lot V158](195_V158_TENUES_ET_AURIGA.md) ajoute trois PNG pour quatre entrées : Call vue du dessus partagée avec sa copie, technicien caméra vu du dessus et soldat de l’Auriga en trois quarts. Les trois dorsales actives utilisent leurs costumes récents et des dimensions d’affichage contrôlées ; le chargement du héros et le retour de projection dans l’atelier suivent la vue actuelle. Les exports historiques restent consultables. L’audit courant confirme **33 identités d’ennemis sur 93** couvertes et **60 vues trois quarts manquantes**. David demeure différé pour manque de références de sa tenue en cape. Les poses restent statiques ; prise du pistolet, dorsal Auriga, autres directions, cycles et essais sur appareils restent ouverts. La livraison se suit dans la PR #121.
+
 ## Suivi V1.57 — 14 décembre 2026
 
 Le [lot V157](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) ajoute cinq PNG et réemploie le commando V154 pour le chef de récupération : Call et le technicien caméra en trois quarts, APC ouest, Cheyenne ouest en vol et posé. La caméra ne tire plus ; le caisson médical suit le toit et le tri de profondeur de son porteur. Les références du costume et du visage de Call sont maintenant inspectées, avec les chaussures toujours reconstruites depuis une description. La couverture passe à **32 identités d'ennemis sur 93**, laissant **61 vues trois quarts manquantes**. Les cycles, les autres directions, les anciennes dorsales discordantes et les essais sur appareils physiques restent ouverts. La livraison se suit dans la PR #121.

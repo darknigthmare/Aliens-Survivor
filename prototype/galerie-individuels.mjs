@@ -1,5 +1,5 @@
 import {INDIVIDUAL_SPRITES,INDIVIDUAL_SPRITE_BATCHES} from "./individual-sprite-registry-current.mjs";
-import {loadIndividualSprite,individualSpriteReady,drawIndividualResource,individualViewCoverage} from "./individual-sprites-v145.mjs";
+import {loadIndividualSprite,individualSpriteReady,drawIndividualResource,individualViewCoverage,individualSpriteForView} from "./individual-sprites-v145.mjs";
 import {bindSpriteMissionAccess} from "./individual-sprite-missions-v151.mjs";
 import {loadProfile,PROFILE_KEY} from "./meta.mjs";
 
@@ -55,6 +55,7 @@ function paint() {
   $("pose-caption").textContent=e.displayOnly?"Modèle d’inspection":"Pose initiale";
   const uses={authored_vehicle_renderer:"Véhicule raccordé · vue "+vehicleDirection+" "+vehicleState,authored_environment_renderer:"Structure de refroidissement raccordée · trois quarts",briefing:"Illustration du briefing du Derelict",authored_film_renderer:"Cycles de créature dédiés dans le jeu",existing_animated_weapon:"Galerie · couches d’arme animées existantes en jeu",gallery_existing_mount:"Galerie · engin monté existant en jeu",gallery_existing_effect:"Galerie · effet au sol existant en jeu"};
   $("runtime-use").textContent=uses[e.runtimeUse]??(e.displayOnly?"Galerie d’inspection":e.category==="prop"?"Décor ou objet raccordé":"Rendu raccordé · animations à compléter");
+  if(individualSpriteForView(e.subjectId??id,e.projection??"topdown")?.supersedesView===id)$("runtime-use").textContent="Vue historique conservée ; la mission utilise la tenue actuelle.";
   $("source-link").href=e.src;$("file-size").textContent=ready?resource.image.naturalWidth+" × "+resource.image.naturalHeight+" px":"—";
   $("inspection-status").textContent=id+" · "+(ready?"image chargée · ancrage et ratio conservés":resource?.failed?"chargement impossible · le jeu conserve son rendu de secours":"chargement de l’image…");
   const aspect=ready?resource.image.naturalHeight/resource.image.naturalWidth:1,anchorY=e.anchor?.[1]??.5,sideExtent=Math.max(e.anchor?.[0]??.5,1-(e.anchor?.[0]??.5));
@@ -78,7 +79,13 @@ function populate(preferred) {
   select.replaceChildren();
   for (const [id,e] of entries.filter(([id,e])=>(category.value==="all"||e.category===category.value)&&(batch.value==="all"||Object.hasOwn(INDIVIDUAL_SPRITE_BATCHES[batch.value]??{},id))&&(viewFilter.value==="all"||(e.projection==="high-oblique"?"three-quarter":e.projection)===viewFilter.value))) select.add(new Option(name(id,e)+" · "+(e.projection==="topdown"?"zénithale":"3/4"),id));
   if ([...select.options].some(o=>o.value===preferred)) select.value=preferred;
-  else {const sameSubject=[...select.options].find(o=>(INDIVIDUAL_SPRITES[o.value].subjectId??o.value)===preferredSubject);if(sameSubject)select.value=sameSubject.value;}
+  else {
+    const options=[...select.options],previousProjection=INDIVIDUAL_SPRITES[preferred]?.projection;
+    const projection=viewFilter.value==="all"?(previousProjection==="high-oblique"?"three-quarter":previousProjection):viewFilter.value;
+    const active=projection?individualSpriteForView(preferredSubject,projection):null;
+    const sameSubject=options.find(o=>o.value===active?.id)??options.find(o=>(INDIVIDUAL_SPRITES[o.value].subjectId??o.value)===preferredSubject);
+    if(sameSubject)select.value=sameSubject.value;
+  }
   $("previous").disabled=$("next").disabled=!select.options.length;
   paint();
 }
