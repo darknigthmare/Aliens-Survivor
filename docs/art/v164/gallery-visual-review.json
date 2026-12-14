@@ -1,0 +1,29 @@
+{
+  "version": 164,
+  "status": "INSPECTED_WITH_DOCUMENTED_LIMITS",
+  "method": "Visual inspection of the two rendered native-Canvas gallery boards after the declared DOM/control check.",
+  "boards": [
+    {
+      "path": "docs/art/v164/gallery-oblique.png",
+      "sha256": "9e75603b6c59c2f88e5aa3b219a0d44dcfd6b2c2f550275089269f91025c97fc"
+    },
+    {
+      "path": "docs/art/v164/gallery-oblique-narrow.png",
+      "sha256": "04f0c7bb566252838218244ad73643d84dc1ccdd980fa38c5db4a6285c963c88"
+    }
+  ],
+  "observations": [
+    "All nine complete silhouettes fit inside their preview cells at both declared widths; no useful alpha edge is clipped.",
+    "Standby and online retain their common housing; crate states preserve recognisable blue bands and reinforced shell while the raised lid changes height.",
+    "East and west characters have distinct authored silhouettes, and the hooded dorsal Joe remains readable at its projected centre.",
+    "Checkerboard is visible around the original RGBA subjects; no opaque background rectangle appears in these compositions.",
+    "The gallery clamps zoom to each specimen and cell. The narrow Marshal preview is smaller to fit its wide stance; these boards are not a uniform physical-scale comparison."
+  ],
+  "limits": [
+    "The fixture uses the real gallery module and decoded PNGs, not an actual browser/CSS/device session.",
+    "Native mission proofs separately establish the chosen game scale and depth behavior.",
+    "No artistic 1:1 approval, complete turnaround or animation certification."
+  ],
+  "artisticallyApproved": false,
+  "browserValidated": false
+}

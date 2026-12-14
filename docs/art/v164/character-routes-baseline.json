@@ -1,0 +1,278 @@
+[
+  {
+    "id": "fr_joe_hazard",
+    "entry": {
+      "id": "fr_joe_hazard",
+      "name": "Working Joe en combinaison de protection",
+      "category": "enemy",
+      "path": "assets/characters/individual_v145/fr_joe_hazard.png",
+      "sourceWork": "G14",
+      "sourceUrls": [
+        "https://alienisolation.fandom.com/wiki/Working_Joe",
+        "https://alienisolation.fandom.com/wiki/Artificial_Life"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        302,
+        397,
+        986,
+        882
+      ],
+      "sha256": "99bedc9e2e00d63a247bb059c8954e4f8ea811b52285f81e09d248525398ae5c",
+      "bytes": 501168,
+      "generationMethod": "image_gen",
+      "limitations": [
+        "One initial static pose; action and directional animation and visual source approval remain incomplete."
+      ],
+      "widthFactor": 6,
+      "drawWidth": 56,
+      "inspection": "Caméra dorsale est et silhouette inspectées ; détail des costumes/accessoires et ressemblance à valider."
+    },
+    "roster": {
+      "id": "fr_joe_hazard",
+      "sourceStatus": "to_verify",
+      "verification": "à vérifier sur l'œuvre",
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "name": "Working Joe en combinaison de protection",
+      "family": "synthetic",
+      "source": "G14",
+      "canon": "licensed_game",
+      "work": "Alien: Isolation",
+      "era": "2137",
+      "edition": "jeu de base",
+      "archetype": "brute",
+      "hp": 95,
+      "r": 11,
+      "speed": 54,
+      "damage": 16,
+      "xp": 6,
+      "look": {
+        "shape": "blk_disc",
+        "body": "#b8862c",
+        "accent": "#f2e6c8",
+        "blockout": true
+      },
+      "behaviorNote": "Réutilise l'archétype lourd existant ; la résistance aux étourdissements du jeu n'est PAS codée."
+    },
+    "stats": {
+      "hp": 95,
+      "r": 11,
+      "speed": 54,
+      "damage": 16,
+      "xp": 6,
+      "family": "synthetic",
+      "archetype": "brute"
+    },
+    "routes": {
+      "subjectId": "fr_joe_hazard",
+      "artUse": "runtime_pose",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "note": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    }
+  },
+  {
+    "id": "fr_seegson_marshal",
+    "entry": {
+      "id": "fr_seegson_marshal",
+      "name": "Marshal de Sévastopol",
+      "category": "enemy",
+      "path": "assets/characters/individual_v145/fr_seegson_marshal.png",
+      "sourceWork": "G14",
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Waits",
+        "https://alienisolation.sega.jp/special_conceptart.html",
+        "https://www.imfdb.org/wiki/Alien%3A_Isolation"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        274,
+        404,
+        1064,
+        876
+      ],
+      "sha256": "8a2cbe3074e1f02330b4276e2e204a5abffcbcfeb7b361f0d973fabf69b81ada",
+      "bytes": 472030,
+      "generationMethod": "image_gen",
+      "limitations": [
+        "One initial static pose; action and directional animation and visual source approval remain incomplete."
+      ],
+      "widthFactor": 6,
+      "drawWidth": 56,
+      "inspection": "Caméra dorsale est et silhouette inspectées ; détail des costumes/accessoires et ressemblance à valider."
+    },
+    "roster": {
+      "id": "fr_seegson_marshal",
+      "name": "Marshal de Sévastopol",
+      "family": "human",
+      "source": "G14",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 9,
+      "hp": 40,
+      "r": 10,
+      "speed": 60,
+      "damage": 6,
+      "xp": 4,
+      "look": {
+        "shape": "humanoid",
+        "body": "#36404a",
+        "accent": "#e1b45a"
+      }
+    },
+    "stats": {
+      "hp": 40,
+      "r": 10,
+      "speed": 60,
+      "damage": 6,
+      "xp": 4,
+      "family": "human",
+      "archetype": "ranged"
+    },
+    "routes": {
+      "subjectId": "fr_seegson_marshal",
+      "artUse": "runtime_pose",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "note": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    }
+  },
+  {
+    "id": "fr_wy_pmc",
+    "entry": {
+      "id": "fr_wy_pmc",
+      "name": "Mercenaire Weyland-Yutani",
+      "category": "enemy",
+      "path": "assets/characters/individual_v145/fr_wy_pmc.png",
+      "sourceWork": "G13",
+      "sourceUrls": [
+        "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+        "https://www.avpgalaxy.net/games/aliens-colonial-marines-sega/gallery/concept-art/",
+        "https://www.mobygames.com/game/59738/aliens-colonial-marines/screenshots/"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        303,
+        388,
+        1041,
+        876
+      ],
+      "sha256": "f59c612279a9d1a509bf88c0c52d3a12223f591478ce938a9bb3cd24735317c9",
+      "bytes": 550800,
+      "generationMethod": "image_gen",
+      "limitations": [
+        "One initial static pose; action and directional animation and visual source approval remain incomplete."
+      ],
+      "widthFactor": 6,
+      "drawWidth": 56,
+      "inspection": "Caméra dorsale est et silhouette inspectées ; détail des costumes/accessoires et ressemblance à valider."
+    },
+    "roster": {
+      "id": "fr_wy_pmc",
+      "name": "Mercenaire Weyland-Yutani",
+      "family": "human",
+      "source": "G13",
+      "canon": "licensed_game",
+      "sourceStatus": "game_seen",
+      "archetype": "ranged",
+      "shot": "kinetic",
+      "shotDamage": 6,
+      "burst": 3,
+      "hp": 46,
+      "r": 10,
+      "speed": 66,
+      "damage": 6,
+      "xp": 5,
+      "look": {
+        "shape": "humanoid",
+        "body": "#262626",
+        "accent": "#d0a23c"
+      }
+    },
+    "stats": {
+      "hp": 46,
+      "r": 10,
+      "speed": 66,
+      "damage": 6,
+      "xp": 5,
+      "family": "human",
+      "archetype": "ranged"
+    },
+    "routes": {
+      "subjectId": "fr_wy_pmc",
+      "artUse": "runtime_pose",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "note": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    }
+  }
+]

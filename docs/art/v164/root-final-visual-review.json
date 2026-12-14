@@ -1,0 +1,46 @@
+{
+  "version": 164,
+  "reviewer": "root",
+  "status": "inspected_with_documented_limits",
+  "scope": "Independent final inspection of the named final native compositions after source/runtime verification; no artistic certification.",
+  "boards": [
+    {
+      "path": "docs/art/v164/interactive-props-extract.png",
+      "sha256": "2143f640778d9d833e767e71005ccc730b562568afdad1eedecb9e1be19ae274"
+    },
+    {
+      "path": "docs/art/v164/interactive-props-hangar_patrol.png",
+      "sha256": "8b1dc2269baafc5687b92c22306a412fa1bed3747142e060806563b31157d5fe"
+    },
+    {
+      "path": "docs/art/v164/gallery-oblique-narrow.png",
+      "sha256": "04f0c7bb566252838218244ad73643d84dc1ccdd980fa38c5db4a6285c963c88"
+    },
+    {
+      "path": "docs/art/v164/enemy-pose-review.png",
+      "sha256": "a53d294b22c8a67e5b017fb461b61d80a5ebb03930967e31da101b1afb5c1e3f"
+    },
+    {
+      "path": "docs/art/v164/enemy-salvage-east.png",
+      "sha256": "12f7ca84b8bf46260bd3e0455da2e0ee3882d46d085c7ba1012825acf767ecfe"
+    },
+    {
+      "path": "docs/art/v164/enemy-salvage-west.png",
+      "sha256": "1c99319f8ec7dfb9d2d85ea425dc0546910677be6ca63b9182c52f973be3c4a8"
+    }
+  ],
+  "observations": [
+    "Props remain vertical with readable front/top/side and correct actor depth; archive body alignment is stable across its states.",
+    "All nine gallery silhouettes fit their narrow cells; per-entry zoom is distinct from physical game scale.",
+    "Joe and Marshal authored east/west poses remain upright at game scale, with distinct asymmetrical clothing and correct foreground/background ordering.",
+    "The revised overhead Joe clearly retains the raised hood, with a wider lateral stance and preserved forward useful width.",
+    "The final pose board has separated notes and row titles after the layout-only correction."
+  ],
+  "limits": [
+    "The fixed BALISE label can overlap an immediately rearward actor in a stress fixture.",
+    "These are selected Native Canvas passes and declared DOM fixtures, not a human browser/mobile playthrough.",
+    "Static authored views and estimated placement do not certify every costume detail, full animation cycles or canonical 1:1 dimensions."
+  ],
+  "artisticallyApproved": false,
+  "runtimeChangesRequested": false
+}

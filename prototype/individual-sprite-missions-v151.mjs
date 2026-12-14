@@ -14,7 +14,7 @@ import {SURVIVAL} from "./survival.mjs";
 import {missionAccess,worldAccess} from "./progression.mjs";
 import {missionView} from "./mission-projection.mjs";
 
-const labels={mission_salvage:"Archives · simulation",mission_extract:"Extraction",mission_survival_derelict:"Survie du Derelict"};
+const labels={mission_salvage:"Archives · simulation",mission_extract:"Extraction",mission_hangar_patrol:"Patrouille du hangar",mission_survival_derelict:"Survie du Derelict"};
 const time=seconds=>`${Math.floor(seconds/60)} min ${String(seconds%60).padStart(2,"0")}`;
 const mission=(id,note,extra={})=>({id,kind:"mission",label:FILM_SURVIVALS[id]?.label??labels[id]??id,note,...extra});
 const world=(id,label,note,extra={})=>({id,kind:"world",label,note,...extra});
@@ -63,7 +63,9 @@ export function spriteMissionPresence(entry){
     else if(subject==="vehicle_ud4l")routes=[world("hadley","Expédition · Hadley’s Hope",entry.landedOnly?"Cheyenne pilotable depuis la plateforme : train sorti au sol, cap est ±7,5°. Les autres directions et le vol utilisent leur pose dédiée ou le rendu dorsal.":"Cheyenne pilotable depuis la plateforme : train rentré en vol, cap est ±7,5°. Les autres directions et la pose au sol utilisent leur pose dédiée ou le rendu dorsal.",{role:"vehicle"})];
     else if(subject==="vehicle_m577")routes=[world("hadley","Expédition · Hadley’s Hope","APC M577 pilotable : flanc est en conduite ou à l’arrêt, cap est ±7,5°. Les autres directions utilisent leur pose dédiée ou le rendu dorsal.",{role:"vehicle"})];
   }else if(entry.category==="prop"){
-    if(subject==="prop_hadley_uplink")routes=[world("hadley","Expédition · Hadley’s Hope","Tour de liaison, au nord-ouest de la colonie, près de la zone de trafic. La vue choisie suit celle de la mission.",{role:"scenery"})];
+    if(subject==="prop_colony_relay")routes=["mission_extract","mission_salvage","mission_hangar_patrol"].map(id=>mission(id,"Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113.",{role:"interactive_prop"}));
+    else if(subject==="prop_archive_case")routes=["mission_extract","mission_salvage"].map(id=>mission(id,"Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113.",{role:"interactive_prop"}));
+    else if(subject==="prop_hadley_uplink")routes=[world("hadley","Expédition · Hadley’s Hope","Tour de liaison, au nord-ouest de la colonie, près de la zone de trafic. La vue choisie suit celle de la mission.",{role:"scenery"})];
     else if(subject==="prop_aps_cooling_tower")routes=[world("hadley","Expédition · Hadley’s Hope","Structure de refroidissement sur le processeur atmosphérique, au sud de la colonie. Décor trois quarts ; la vue zénithale garde le bâtiment dorsal existant.",{role:"scenery"})];
     else if(subject.startsWith("prop_base_generator"))routes=[world("hadley","Campagne · Hadley’s Hope","Générateur principal à l’ouest de la plateforme ; l’état détruit dépend des dégâts subis.",{campaign:true,role:"scenery"})];
     else if(subject.startsWith("prop_engineer_"))routes=["mission_survival_p12","mission_survival_c17"].map(id=>mission(id,"Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture.",{role:"scenery"}));

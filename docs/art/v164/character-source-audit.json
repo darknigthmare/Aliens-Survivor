@@ -1,0 +1,447 @@
+{
+  "version": 164,
+  "baseCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "date": "2026-12-14",
+  "scope": "Read-only candidate selection. Repository files not modified by this agent. No image generation or publication.",
+  "missingEnemyCount": 58,
+  "shortlist": [
+    {
+      "id": "fr_seegson_marshal",
+      "priority": 1,
+      "decision": "best-supported candidate; ready for root source review",
+      "identity": "Generic Sevastopol Colonial Marshal, G14; Waits is the final-game uniform reference, not a Seegson private guard. No named actor likeness certification.",
+      "refusalFound": false,
+      "referenceFiles": [
+        "sega-waits-final.jpg",
+        "alien-isolation-screenshot-061.jpg",
+        "alien-isolation-screenshot-066.jpg"
+      ],
+      "primaryPage": "https://alienisolation.sega.jp/story.html",
+      "missingView": "No individual three-quarter entry; authored east and west are useful.",
+      "observedCorrections": [
+        "Keep badge and arm patch on anatomical left; gold collar pins and cap inscription derive from released-game source.",
+        "Existing dorsal has a plain cap crown/back and a more conventional narrow revolver; the new primary image shows the front lettering and squarer weapon housing. Do not copy fictional SWAT armor or cut-content private guards."
+      ],
+      "limits": [
+        "Primary photo is upper body only; secondary official capture confirms trousers but not complete footwear or rear seams.",
+        "Generic-role face and hidden rear details remain conservative reconstruction, not certified 1:1 turnaround."
+      ],
+      "historicalSprite": {
+        "path": "assets/characters/individual_v145/fr_seegson_marshal.png",
+        "sha256": "8a2cbe3074e1f02330b4276e2e204a5abffcbcfeb7b361f0d973fabf69b81ada",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaBounds32": [
+          274,
+          404,
+          1064,
+          876
+        ],
+        "widthFactor": 6,
+        "drawWidth": 56
+      },
+      "runtime": {
+        "radius": 10,
+        "archetype": "ranged",
+        "fallbackShape": "humanoid",
+        "routes": [
+          {
+            "id": "mission_salvage",
+            "kind": "mission",
+            "label": "Archives · simulation",
+            "note": "Rencontres aléatoires après 0 min 45.",
+            "from": 45,
+            "role": "archive_pool"
+          }
+        ],
+        "renderer": "prototype/franchise-art.mjs: drawFranchiseEnemy → drawIndividualSprite → createHeadingIndex / drawIndividualResource"
+      }
+    },
+    {
+      "id": "fr_joe_hazard",
+      "priority": 2,
+      "decision": "non-refused, but complete final-costume reference gap remains",
+      "identity": "Hazard/Industrial/Reactor/APOLLO/Raincoat Working Joe in Alien: Isolation G14. Distinct from standard Joe, FTE Joe and original WY combat synthetic.",
+      "refusalFound": false,
+      "referenceFiles": [
+        "HazmatWJ2.png",
+        "HazmatWJ1.jpg",
+        "HazmatWJ4.png",
+        "jack-perry-joe-04.jpg",
+        "jack-perry-workingjoe.jpg"
+      ],
+      "primaryPage": "https://sinhouse.artstation.com/projects/zlvVD",
+      "missingView": "No individual three-quarter entry; east/west missing.",
+      "observedCorrections": [
+        "Hood must cover crown; V145 exposed crown conflicts with game captures.",
+        "Game has central zip, black face-edge seal, dark gloves, shoulder reinforcement, upper-left chest circular connector and lower-right circular connector.",
+        "V145 rear pouch, straps, blue-gray elbow/knee bands are not established by inspected game references; do not promote them to canonical costume."
+      ],
+      "limits": [
+        "Five newly downloaded game captures are on a community archive; original capturer or video timecode not established. File-description retrieval returned403 and was stopped.",
+        "No sufficiently detailed complete boots or back image. Jack Perry material is primary but depicts standard Joe only.",
+        "V152/V153/V159/V160 explicitly deferred without tool attempt; that is not a generation refusal."
+      ],
+      "historicalSprite": {
+        "path": "assets/characters/individual_v145/fr_joe_hazard.png",
+        "sha256": "99bedc9e2e00d63a247bb059c8954e4f8ea811b52285f81e09d248525398ae5c",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaBounds32": [
+          302,
+          397,
+          986,
+          882
+        ],
+        "widthFactor": 6,
+        "drawWidth": 56
+      },
+      "runtime": {
+        "radius": 11,
+        "archetype": "brute",
+        "fallbackShape": "blk_disc",
+        "routes": [
+          {
+            "id": "mission_salvage",
+            "kind": "mission",
+            "label": "Archives · simulation",
+            "note": "Rencontres aléatoires dès 5 min 00.",
+            "from": 300,
+            "role": "archive_pool"
+          }
+        ],
+        "renderer": "prototype/franchise-art.mjs: drawFranchiseEnemy → drawIndividualSprite → createHeadingIndex / drawIndividualResource"
+      }
+    },
+    {
+      "id": "fr_wy_pmc",
+      "priority": 3,
+      "decision": "backup only; primary final-model costume gap",
+      "identity": "Human WY private military contractor of Aliens: Colonial Marines G13. Distinct from G23 commando, original WY combat synthetic, and refused fr_acm_soldier xenomorph.",
+      "refusalFound": false,
+      "referenceFiles": [],
+      "primaryPage": "https://zerply.com/r/29Fe4UQa/alien-colonial-marines-concept",
+      "missingView": "No individual three-quarter entry; east/west missing.",
+      "observedCorrections": [
+        "Dorsal is white/gray corporate armor over charcoal, shoulder orange accents, dark helmet and two-handed rifle; exact final PMC armor pattern is not verified by a new primary model image."
+      ],
+      "limits": [
+        "Manuel Gomez primary portfolio image is Raven+Marine, excluded for PMC. His linked gallery presents CAPTCHA; stopped.",
+        "Available generic concept archive and V145 generated dorsal do not establish final-game PMC back/helmet/weapon. Do not substitute Dark Descent commando."
+      ],
+      "historicalSprite": {
+        "path": "assets/characters/individual_v145/fr_wy_pmc.png",
+        "sha256": "f59c612279a9d1a509bf88c0c52d3a12223f591478ce938a9bb3cd24735317c9",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaBounds32": [
+          303,
+          388,
+          1041,
+          876
+        ],
+        "widthFactor": 6,
+        "drawWidth": 56
+      },
+      "runtime": {
+        "radius": 10,
+        "archetype": "ranged",
+        "fallbackShape": "humanoid",
+        "routes": [
+          {
+            "id": "mission_salvage",
+            "kind": "mission",
+            "label": "Archives · simulation",
+            "note": "Escouades aléatoires après 0 min 45.",
+            "from": 45,
+            "role": "faction_squad"
+          }
+        ],
+        "renderer": "prototype/franchise-art.mjs: drawFranchiseEnemy → drawIndividualSprite → createHeadingIndex / drawIndividualResource"
+      }
+    }
+  ],
+  "refusalEvidence": "refusal-screening.json",
+  "runtimeEvidence": "runtime-routes.json",
+  "references": [
+    {
+      "source": "working-joe",
+      "pageUrl": "https://sinhouse.artstation.com/projects/zlvVD",
+      "url": "https://cdna.artstation.com/p/assets/images/images/010/120/250/large/jack-perry-joe-game.jpg?1522692448",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/jack-perry-joe-game.jpg",
+      "sha256": "ba1d9e97e3bec22998bea451ac858e2b6e3ee8437585134d51fa3e0a80c7dfab",
+      "bytes": 216029,
+      "inspected": false
+    },
+    {
+      "source": "working-joe",
+      "pageUrl": "https://sinhouse.artstation.com/projects/zlvVD",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/010/120/253/large/jack-perry-joe.jpg?1522692452",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/jack-perry-joe.jpg",
+      "sha256": "c5b61baf99ddb4a46311568971b35065e6b57a009ad26b86ad72b5969f2678f2",
+      "bytes": 121902,
+      "inspected": false
+    },
+    {
+      "source": "working-joe",
+      "pageUrl": "https://sinhouse.artstation.com/projects/zlvVD",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/010/120/267/large/jack-perry-joe-04.jpg?1522692504",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/jack-perry-joe-04.jpg",
+      "sha256": "c228337209b06f331573a08b8f017c8745a7c22fb0c5b111fadc5e4b8c682ba0",
+      "bytes": 157766,
+      "inspected": true,
+      "sourceClass": "primary_production_artist",
+      "visualObservation": "Final standard Joe face and work jacket; face/material anatomy reference only. NOT Hazard costume."
+    },
+    {
+      "source": "working-joe",
+      "pageUrl": "https://sinhouse.artstation.com/projects/zlvVD",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/010/120/249/large/jack-perry-workingjoe.jpg?1522692449",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/jack-perry-workingjoe.jpg",
+      "sha256": "1e842136bc8d409ced293e5cb9f0c4ae71926aa5a67351f8274519ebf239ad94",
+      "bytes": 362230,
+      "inspected": true,
+      "sourceClass": "primary_production_artist",
+      "visualObservation": "Standard Joe front/profile/back costume sheet hosted by its creator. NOT Hazard costume; do not transfer brown suit or orange side stripes."
+    },
+    {
+      "source": "working-joe",
+      "pageUrl": "https://sinhouse.artstation.com/projects/zlvVD",
+      "url": "https://cdna.artstation.com/p/assets/images/images/010/120/252/large/jack-perry-android-01.jpg?1522692451",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/jack-perry-android-01.jpg",
+      "sha256": "023c1bd91a69bbc0bb87d4d9fb18496f441c9bbfb9fbfe4e98661e140c9c6c3e",
+      "bytes": 79220,
+      "inspected": false
+    },
+    {
+      "source": "working-joe",
+      "pageUrl": "https://sinhouse.artstation.com/projects/zlvVD",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/010/120/255/large/jack-perry-joe-2.jpg?1522692454",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/jack-perry-joe-2.jpg",
+      "sha256": "a718bcbcb3686fa01eb5ff4e4caf75fe98ce556d88d9167de23aa1a6fd06a7f8",
+      "bytes": 188067,
+      "inspected": false
+    },
+    {
+      "source": "sega-concept",
+      "pageUrl": "https://alienisolation.sega.jp/special_conceptart.html",
+      "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara02_l.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/01chara02_l.jpg",
+      "sha256": "a6f0340bfb383350ccad571e0c388fac9baa41c4386ff4d82a667697641529f5",
+      "bytes": 481834,
+      "inspected": true,
+      "sourceClass": "primary_publisher_early_concept",
+      "visualObservation": "Early utility-worker variations, not final Hazard or Marshal; excluded as costume authority."
+    },
+    {
+      "source": "sega-concept",
+      "pageUrl": "https://alienisolation.sega.jp/special_conceptart.html",
+      "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara03_l.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/01chara03_l.jpg",
+      "sha256": "a909bc0bc0b69086d6fc02f67ca10e2e6b147c627c5baa96ce4632cefbcedc57",
+      "bytes": 203380,
+      "inspected": true,
+      "sourceClass": "primary_publisher_early_concept",
+      "visualObservation": "Early station-crew costume variations, not final Hazard or Marshal; excluded as costume authority."
+    },
+    {
+      "source": "sega-concept",
+      "pageUrl": "https://alienisolation.sega.jp/special_conceptart.html",
+      "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara04_l.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/01chara04_l.jpg",
+      "sha256": "313814e9ac832c4a3b8a077c854e7c5475141d6e8b5f85f6b32f9554137b8822",
+      "bytes": 169300,
+      "inspected": true,
+      "sourceClass": "primary_publisher_early_concept",
+      "visualObservation": "Stylized early main-character/costume sheet; not final Hazard. Does not replace released Waits image."
+    },
+    {
+      "source": "sega-concept",
+      "pageUrl": "https://alienisolation.sega.jp/special_conceptart.html",
+      "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara05_l.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/01chara05_l.jpg",
+      "sha256": "2798fa22de1c6d8c988860d0bbfc46c3edf0b7ae2c88ca1fe0b150adb31ab417",
+      "bytes": 233967,
+      "inspected": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-061.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/alien-isolation-screenshot-061.jpg",
+      "sha256": "74cecd642a14b9896faf98f02ae46e5703fa4fd24f2dcc6578c7f996162aba19",
+      "bytes": 888005,
+      "inspected": true,
+      "sourceClass": "publisher_screenshot_rehosted_secondary",
+      "visualObservation": "Waits costume, star badge at anatomical left breast, gray trousers. Lower shoes are cropped; official provenance asserted by archive, original publisher URL not traced for this copy."
+    },
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-066.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/alien-isolation-screenshot-066.jpg",
+      "sha256": "6d3487e8c99e284c4a41d6f1e525c1bdf26cce4e3cda12b39125bae5f849996b",
+      "bytes": 842860,
+      "inspected": true,
+      "sourceClass": "publisher_screenshot_rehosted_secondary",
+      "visualObservation": "Close-up of cap, face, shirt, collar pins, left chest star and worn dark jacket."
+    },
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-121.jpg",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/alien-isolation-screenshot-121.jpg",
+      "sha256": "073ef4fb2b353b908a81cd842e37385bcea472affc9dfa93a3a3af2b308276a9",
+      "bytes": 202741,
+      "inspected": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/f/f5/HazmatWJ2.png/revision/latest?cb=20260710120529",
+      "page": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/HazmatWJ2.png",
+      "sha256": "1509cd97f0f1be05927360cb10359b889f3fc1feec7aae39c90d0c410599ae56",
+      "bytes": 169184,
+      "role": "in-game screenshot, community archive; not developer-hosted costume sheet",
+      "inspected": true,
+      "sourceClass": "released_game_capture_secondary_host",
+      "visualObservation": "Hazard Joe frontal, crown enclosed by orange hood with black face seal, central zip, circular fitting on anatomical upper-left chest and second lower-right torso, black gloves and shoulder reinforcements. Boots cropped."
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/6/66/HazmatWJ4.png/revision/latest?cb=20260710120657",
+      "page": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/HazmatWJ4.png",
+      "sha256": "ef6bc095f61ac0c9f8f89431205e73aff52532140f6b2fc5ad580b51646f1dab",
+      "bytes": 49334,
+      "role": "in-game screenshot, community archive; not developer-hosted costume sheet",
+      "inspected": true,
+      "sourceClass": "released_game_capture_secondary_host",
+      "visualObservation": "Distant dark side silhouette in server room; insufficient detail for boots or seams."
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/4/4d/HazmatWJ.png/revision/latest?cb=20260710120409",
+      "page": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/HazmatWJ.png",
+      "sha256": "92920042943a4fb186d3095a3f424b50eda442ba4b31323c7b1d541bc518971f",
+      "bytes": 28136,
+      "role": "in-game screenshot, community archive; not developer-hosted costume sheet",
+      "inspected": true,
+      "sourceClass": "released_game_capture_secondary_host",
+      "visualObservation": "Very close face/hood; low resolution, partly dark. No lower body or rear."
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/9/95/HazmatWJ1.jpg/revision/latest?cb=20260710120458",
+      "page": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/HazmatWJ1.jpg",
+      "sha256": "66b1122abff8dbcda549008bfae1ad44e032fa57a2b846205ffd69f457c67ffd",
+      "bytes": 31544,
+      "role": "in-game screenshot, community archive; not developer-hosted costume sheet",
+      "inspected": true,
+      "sourceClass": "released_game_capture_secondary_host",
+      "visualObservation": "Close face/hood/zip/shoulder reinforcement. No lower body or rear."
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/4/4c/HazmatWJ3.png/revision/latest?cb=20260710120615",
+      "page": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/HazmatWJ3.png",
+      "sha256": "9ad187048fdfbb34d128cacfe027d12463d06b929906ac18dcd39e4fa8d6a73e",
+      "bytes": 27650,
+      "role": "in-game screenshot, community archive; not developer-hosted costume sheet",
+      "inspected": true,
+      "sourceClass": "released_game_capture_secondary_host",
+      "visualObservation": "Warm-lit face/hood and upper torso; no lower body or rear."
+    },
+    {
+      "url": "https://alienisolation.sega.jp/img/news150508_1_11.jpg",
+      "page": "https://alienisolation.sega.jp/story.html",
+      "publicationDate": "2015-05-08",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/sega-waits-final.jpg",
+      "sha256": "434bb27bb2b37cc78bb4fe28df0549c11f81656a57c4c07554b284220fbf8c4d",
+      "bytes": 43694,
+      "role": "publisher-hosted released-game character image, Waits costume reference",
+      "inspected": true,
+      "sourceClass": "primary_publisher_final_game",
+      "visualObservation": "Waits: navy jacket, pale blue shirt and black tie, gold round collar pins, MARSHAL cap, circular upper-left-arm Marshal/Sevastopol patch, compact square-housed revolver in right trigger hand/left support. Upper body only."
+    },
+    {
+      "url": "https://zerply-library.accelerator.net/b14/7616bbb58fc59e56ea79df09f6edeb14/media_library/e8d5d17d6d717f33d78ae11f44df0755/main;resize(1600,900,fit).jpg?auto=webp",
+      "page": "https://zerply.com/r/29Fe4UQa/alien-colonial-marines-concept",
+      "path": "/workspace/scratch/2169bfb9f440/v164/candidates/manuel-gomez-aliens-concept.webp",
+      "sha256": "cc53c06b1bcb0a0fafd1b94eee7dcf12d8374c93c0564e8a413f9e9417f77d94",
+      "bytes": 166662,
+      "inspected": true,
+      "sourceClass": "primary_production_artist",
+      "visualObservation": "Inspected Raven concept with a Colonial Marine scale figure. Neither figure is a WY human PMC. Excluded for this candidate; no generation proposed from this image."
+    }
+  ],
+  "specificRefusalDistinctions": {
+    "fr_wy_combat_synth": {
+      "identity": "ORI combat synthetic",
+      "attemptId": "v162-fr_wy_combat_synth-west-02",
+      "outcome": "blocked",
+      "stage": "input",
+      "category": "violence",
+      "requestId": "4550b77d-8e4f-40d3-a05a-9d008afa886b",
+      "scope": "Subject remains excluded. Does not identify G14 hazard Joe or human PMC."
+    },
+    "fr_acm_soldier": {
+      "identity": "G13 xenomorph Soldier, family:xeno",
+      "scope": "Locally blocked, excluded. It is not the G13 human PMC."
+    }
+  },
+  "orientationContract": {
+    "category": "enemy",
+    "projection": "three-quarter",
+    "east": {
+      "id": "<subject>__three_quarter_east",
+      "facing": "east",
+      "runtimeUse": "original_character_view",
+      "projectionDefault": true,
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ]
+    },
+    "west": {
+      "id": "<subject>__three_quarter_west",
+      "facing": "west",
+      "runtimeUse": "authored_character_direction",
+      "projectionDefault": false,
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ]
+    },
+    "measurements": "Measure dimensions, alphaBounds32, sole midpoint anchor and widthFactor per selected output. widthFactor = targetUsefulHeight * imageWidth / (alphaUsefulHeight * actualCollisionRadius). Do not copy dorsal56/6.",
+    "existingBehavior": "rTicks/rAngle windup heading already respected. Missing/loading/failed direction returns tactical fallback, never mirrored or borrowed opposite pose. Topdown remains historical."
+  },
+  "recommendation": "Selected root scope supersedes the earlier candidate ranking. Implement the existing renderer for two authored flanks per subject plus additive corrected Joe dorsal, preserving documented source limits.",
+  "limits": [
+    "No live refresh of central refusal registry: pinned v10 snapshot as of2026-12-05.",
+    "Source photographs/captures remain scratch references, not repository assets.",
+    "All three current gameplay routes are mission_salvage; no dedicated G14 or G13 film encounter is implied.",
+    "Rook and David excluded from this batch per parent scope."
+  ],
+  "selectionAfterRootReview": {
+    "selectedSubjects": [
+      "fr_joe_hazard",
+      "fr_seegson_marshal"
+    ],
+    "selectedPlannedViewIds": [
+      "fr_joe_hazard__three_quarter_east",
+      "fr_joe_hazard__three_quarter_west",
+      "fr_joe_hazard__topdown_v164",
+      "fr_seegson_marshal__three_quarter_east",
+      "fr_seegson_marshal__three_quarter_west"
+    ],
+    "decision": "Root inspected final SEGA Waits, official screenshots061/066, HazmatWJ1/2 and Jack Perry face. Proceed with source limitations documented; no 1:1 approval.",
+    "sourceWork": "G14",
+    "sourceLimits": [
+      "Joe boots and rear not completely referenced; conservative reconstruction remains review pending.",
+      "Marshal role uses Waits costume as reference, not a new Waits identity."
+    ],
+    "notSelected": [
+      "fr_wy_pmc"
+    ],
+    "dorsalCorrection": "Additive new Joe topdown view, hood worn, asymmetrical connectors, remove unverified pouch/blue panels; original V145 stays inspectable."
+  }
+}

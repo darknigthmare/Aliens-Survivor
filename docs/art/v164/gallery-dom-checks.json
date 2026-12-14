@@ -1,0 +1,766 @@
+{
+  "version": 164,
+  "passed": true,
+  "method": "Actual galerie-individuels.mjs, declared DOM fixture, native Canvas and original local PNG decoding",
+  "scope": "Every selected V164 entry at620/350px, ready source, headings and controls, actor camera round trips, explicit prop states and retained historical Joe inspection, preserved Auriga west selection and actual mission links",
+  "selectedIds": [
+    "prop_colony_relay__three_quarter_standby",
+    "prop_archive_case__three_quarter_sealed",
+    "prop_colony_relay__three_quarter_online",
+    "prop_archive_case__three_quarter_open",
+    "fr_joe_hazard__three_quarter",
+    "fr_seegson_marshal__three_quarter",
+    "fr_joe_hazard__three_quarter_west",
+    "fr_joe_hazard__topdown_revised",
+    "fr_seegson_marshal__three_quarter_west"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 9,
+    "newUniquePngs": 9,
+    "aliasEntries": 0,
+    "runtimeEntries": 9,
+    "inspectionOnlyEntries": 0,
+    "newPaths": [
+      "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png",
+      "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png",
+      "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png",
+      "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png",
+      "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png",
+      "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+      "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+      "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+      "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png"
+    ]
+  },
+  "catalog": "234 entrées · 221 fichiers · 172 sujets",
+  "results": [
+    {
+      "id": "prop_colony_relay__three_quarter_standby",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : état veille dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.",
+      "runtimeUse": "Objet interactif raccordé · état veille",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_hangar_patrol",
+          "href": "./index.html?contrat=mission_hangar_patrol&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_archive_case__three_quarter_sealed",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : état scellée dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.",
+      "runtimeUse": "Objet interactif raccordé · état scellée",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_colony_relay__three_quarter_online",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : état actif dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.",
+      "runtimeUse": "Objet interactif raccordé · état actif",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_hangar_patrol",
+          "href": "./index.html?contrat=mission_hangar_patrol&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_archive_case__three_quarter_open",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : état ouverte dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.",
+      "runtimeUse": "Objet interactif raccordé · état ouverte",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.06",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_seegson_marshal__three_quarter",
+      "width": 620,
+      "dimensions": [
+        1216,
+        1293
+      ],
+      "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.14",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.08",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_joe_hazard__topdown_revised",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png",
+      "projection": "topdown",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_seegson_marshal__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1216,
+        1294
+      ],
+      "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.19",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_colony_relay__three_quarter_standby",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.81",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : état veille dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.",
+      "runtimeUse": "Objet interactif raccordé · état veille",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_hangar_patrol",
+          "href": "./index.html?contrat=mission_hangar_patrol&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_archive_case__three_quarter_sealed",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.01",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : état scellée dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.",
+      "runtimeUse": "Objet interactif raccordé · état scellée",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_colony_relay__three_quarter_online",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.81",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : état actif dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.",
+      "runtimeUse": "Objet interactif raccordé · état actif",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_hangar_patrol",
+          "href": "./index.html?contrat=mission_hangar_patrol&vue=three-quarter",
+          "note": "Relais de la colonie : le même terminal passe de veille à actif après interaction. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_archive_case__three_quarter_open",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.01",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : état ouverte dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.",
+      "runtimeUse": "Objet interactif raccordé · état ouverte",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Caisse d’archives : son couvercle s’ouvre après récupération. Sa vue trois quarts suit cet état ; la vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.06",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_seegson_marshal__three_quarter",
+      "width": 350,
+      "dimensions": [
+        1216,
+        1293
+      ],
+      "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.29",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.08",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_joe_hazard__topdown_revised",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png",
+      "projection": "topdown",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.08",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_seegson_marshal__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1216,
+        1294
+      ],
+      "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png",
+      "projection": "three-quarter",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.33",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "164",
+      "projection": "topdown",
+      "selectedIds": [
+        "fr_joe_hazard__topdown_revised"
+      ]
+    },
+    {
+      "batch": "164",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "fr_joe_hazard__three_quarter",
+        "fr_joe_hazard__three_quarter_west",
+        "fr_seegson_marshal__three_quarter",
+        "fr_seegson_marshal__three_quarter_west",
+        "prop_archive_case__three_quarter_open",
+        "prop_archive_case__three_quarter_sealed",
+        "prop_colony_relay__three_quarter_online",
+        "prop_colony_relay__three_quarter_standby"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": [
+    {
+      "subjectId": "fr_joe_hazard",
+      "from": "fr_joe_hazard__topdown_revised",
+      "to": "fr_joe_hazard__three_quarter",
+      "backTo": "fr_joe_hazard__topdown_revised"
+    },
+    {
+      "subjectId": "fr_seegson_marshal",
+      "from": "fr_seegson_marshal",
+      "to": "fr_seegson_marshal__three_quarter",
+      "backTo": "fr_seegson_marshal"
+    }
+  ],
+  "propStates": [
+    {
+      "id": "prop_colony_relay__three_quarter_standby",
+      "propState": "standby",
+      "caption": "État veille",
+      "legacyCatalogueAliasAdded": false
+    },
+    {
+      "id": "prop_colony_relay__three_quarter_online",
+      "propState": "online",
+      "caption": "État actif",
+      "legacyCatalogueAliasAdded": false
+    },
+    {
+      "id": "prop_archive_case__three_quarter_sealed",
+      "propState": "sealed",
+      "caption": "État scellée",
+      "legacyCatalogueAliasAdded": false
+    },
+    {
+      "id": "prop_archive_case__three_quarter_open",
+      "propState": "open",
+      "caption": "État ouverte",
+      "legacyCatalogueAliasAdded": false
+    }
+  ],
+  "historicalJoe": {
+    "tested": true,
+    "inspectable": true,
+    "label": "Vue historique conservée ; la mission utilise la tenue actuelle."
+  },
+  "inspectionCases": [],
+  "inheritedAurigaWestPreserved": true,
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture. No real profile accessed.",
+  "browserStatus": "NOT_RUN: these fixtures do not certify browser layout, CSS, HTTP, phone performance or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        2444
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        2444
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this report."
+}

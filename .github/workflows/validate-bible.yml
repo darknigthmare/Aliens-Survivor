@@ -22,10 +22,12 @@ jobs:
       - name: Install PNG validation dependency
         run: |
           python3 -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/requirements-art-validation.txt
-      - name: Validate V163 architectural faces and current coverage
+      - name: Validate V164 interactive prop states and character coverage
         run: |
-          python3 scripts/validate_individual_sprites_v163.py
-          node scripts/audit_individual_runtime_v163.mjs
+          python3 scripts/validate_individual_sprites_v164.py
+          node scripts/audit_individual_runtime_v164.mjs
+      - name: Preserve V163 architectural-face validation
+        run: python3 scripts/validate_individual_sprites_v163.py
       - name: Validate initial bible and AI skills
         run: python3 scripts/validate_bible.py
       - name: Validate Alien_base bridge, expanded registries and KESTREL concepts

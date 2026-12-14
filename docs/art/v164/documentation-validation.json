@@ -1,0 +1,2742 @@
+{
+  "version": 164,
+  "passed": true,
+  "scope": "Local links in final README, bible index, roadmap and chapter 201, plus final document metadata gates after consolidation. External URLs are provenance, not re-fetched by this link check.",
+  "documentHashes": {
+    "README.md": "e7a12f824b27426862788d2ddd5cf741a305dc865fe208a52259f342babcb95a",
+    "docs/bible/README.md": "96314d2a5285001d32671c8eddcaf206cf1f2acde600d97be5ecdae3ff1afd15",
+    "docs/bible/05_ROADMAP.md": "860e7f033ca97e0ea14d8f908ce87b7491bc91c9b60fdb07b22a1e820360e429",
+    "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md": "305dec12c52353cefce355fffc90af816a6228284fd60eeb66709a44e1467e8f"
+  },
+  "localLinkChecks": 540,
+  "missingLocalLinks": [],
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/validate_bible.py"
+      ],
+      "exitCode": 0,
+      "stdout": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED.\n",
+      "stderr": "",
+      "scriptSha256": "35f67f07bbf2cd2f08b9ca933569f8deb813d7b2f7441af98d06ecb1affb4aee"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/validate_expansion.py"
+      ],
+      "exitCode": 0,
+      "stdout": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified.\n",
+      "stderr": "",
+      "scriptSha256": "d83580dba2db2dbef6cb5a85483ca1dcc288bebf9697d2e6d700563d71bb29e7"
+    }
+  ],
+  "diffCheck": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "checks": [
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=164",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=163",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/200_V163_ARCHITECTURE_ET_PAREMENTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=162",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/199_V162_PNJ_ET_SYNTHETIQUE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=161",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/198_V161_GENERATEURS_ET_PROFONDEUR.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=160",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/197_V160_RHINO_ET_AGENT_COLONIAL.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=159",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/196_V159_AURIGA_ET_DIRECTIONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=158",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/195_V158_TENUES_ET_AURIGA.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=157",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=156",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/193_V156_CASTES_VEHICULES_ET_EFFETS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=155",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=154",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/191_V154_PERSONNAGES_ET_GENERATEUR.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=153",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/190_V153_SYNTHETIQUES_ET_EXTRACTION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=152",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=151",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/188_V151_CREATURES_RACCORDEMENT_MISSIONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=150",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/187_V150_FILMS_ET_PATHOGEN_TROIS_QUARTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=148",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/185_V148_CREATURES_VUES_ET_ARCHIVES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=147",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/184_V147_CASTES_PERSPECTIVE_MISSION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html?lot=146",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/183_V146_COMPLEMENT_CREATURES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-individuels.html",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/182_V145_SPRITES_INDIVIDUELS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/174_V141_INTERVENTIONS_DE_HADLEY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/173_V140_DERNIERE_FREQUENCE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/172_V139_RELEVE_ET_CONVOI.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/171_V138_BASE_ET_DEFENSE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/170_V137_CAMPAGNE_SECOURS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/169_V136_ESCOUADE_VEHICULES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/168_V135_SURVIE_GUIDAGE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/167_V134_EXPEDITION_HADLEY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/166_V133_ALERTE_SUCCES_PROGRESSION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/165_V132_CIBLAGE_PROTOCOLES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/164_V131_GAMEPLAY_COMPLET.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/163_V130_DIFFICULTES_INFINI.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/162_V129_MOTION_GALERIE_PERFORMANCE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/161_V128_CARTES_CREATURES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/160_V127_NAVIGATION_BISHOP_GUERRIER.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/INTERFACE_POSTE_OPERATIONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/SPRITES_PRODUCTION_V122.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/159_V126_SECTEURS_ESCOUADES_DOSSIERS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/158_V125_FRANCHISE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/157_V124_CONTRATS_META.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/156_META_OPERATION_V123.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/155_SECTEUR_HORDE_V122.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/154_SURVIE_CAPACITES_V121.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/152_RENAISSANCE_V120.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/151_EQUIPAGE_BETTY_V119.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/150_TRANSIT_EQUIPAGE_V118.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/AURIGA_V118.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/149_CHAMBRE_DE_LA_REINE_V117.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/148_ACCUEIL_HADLEY_LV223_V116.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/169_V136_ESCOUADE_VEHICULES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/147_EXPEDITIONS_V114.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/HADLEY_WORLD.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/SPRITES_V114.webp",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/SPRITES_V114.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/SPRITES_V113.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/146_KONAMI_BOMBS_V111.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/141_REINE_KONAMI_ATTAQUE_DISTANCE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/145_MARINE_USCM_EQUIPEMENT_V111.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/marine-patrol-art.v111.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/153_AUDIT_COHERENCE_CONCEPT_V121.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/00_VISION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/01_GAMEPLAY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/02_CONTENT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/03_ART_AUDIO.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/04_TECH.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/05_ROADMAP.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/06_CANON.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/07_ABILITIES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/22_MODES_META_ECONOMY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/08_ALIEN_BASE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/09_ENEMIES_BOSSES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/10_STAGES_MISSIONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/11_SYSTEMES_EQUILIBRAGE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/12_PIPELINE_VISUEL_1_1.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/13_EXTENSION_ORIGINALE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/14_BACKLOG_EXECUTION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/15_CONTINUITES_DLC.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/16_UI_AUDIO_ACCESSIBILITE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".ai-tools/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "AGENTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/17_COMBAT_BUILD.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/18_PROCEDURAL_LEVEL_DESIGN.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/19_UI_UX_FLOW.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/20_VFX_SFX_MUSIC.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/21_CONTENT_PRODUCTION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/22_MODES_META_ECONOMY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/23_AI_DIRECTOR_MISSIONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/24_TECH_QA_RELEASE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/worldgen.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/presentation.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/dynamic-events.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/25_ARSENAL_EQUIPMENT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/26_SQUADS_COMPANIONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/27_VEHICLES_DEPLOYABLES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/28_HIVE_ECOLOGY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/29_BIOMES_PROPS_INTERACTION.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/30_NARRATIVE_CAMPAIGN.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/31_ANIMATION_CAMERA_ART.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/32_EDITOR_MODDING.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/33_BALANCE_ACCESSIBILITY_PLATFORM.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/34_PRODUCTION_MATRIX.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/production-systems.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/35_FRANCHISE_CATALOG.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/base/index.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/external-research.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/alien-base-links.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/52_CONCEPT_CUT_VARIANTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/concept-cut-variants.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/87_GLOBAL_REMAINDER.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/global-coverage-v57.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/global-visual-evidence-v57.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/88_EVIDENCE_AND_WORKORDERS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/89_TARGETED_GAPS_AND_SPIKE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/90_ILM_TACTICAL_SPIKE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/91_ROGUE_DOORS_SAVE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/92_ISOLATION_DLC_AND_ARSENAL.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/93_EARTH_FIRETEAM_BUILDS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/94_EARTH_TACTICAL_ELITES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/95_SALVAGE_RETRO_VARIANTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/retro-mp-crosswalk-v65.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/96_FILM_MULTIVIEW_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/films-multireference-v66.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/97_CASTES_ARMES_REFERENCES.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/caste-weapon-multiref-v67.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/98_GAMES_CASTES_WEAPONS_MULTIREF.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/games-castes-weapons-multiref-v68.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/99_GAME_ASSET_EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/games-asset-evidence-v69.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/100_GAMES_UPDATED_2026_AFE2.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/games-release-assets-v70.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/101_ROGUE_INFESTATION_ACM_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/games-specific-audit-v71.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/102_PSP_MOBILE_PC_GAME_GAPS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/games-mobile-psp-evidence-v72.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/103_CLASSIC_GAMES_ASSET_QA.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/game-classic-platforms-v73.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/104_GAMES_SOURCE_ATTRIBUTION_QA.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/game-frame-evidence-v74.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/105_CASTES_ARMES_COVERAGE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/caste-weapon-actionability-v75.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/audit_castes_weapons_v75.py",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/106_UNDERREFERENCED_CASTES_ARMS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/underreferenced-castes-arms-v76.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/export_underreferenced_v76.py",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/107_GAMEPLAY_GAPS_CASTES_WEAPONS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/gameplay-gap-frames-v77.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/gameplay-coverage-v77.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/validate_gameplay_gap_v77.py",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/alien-base-reference-federation.v78.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/108_REFERENCE_FEDERATION_RETRO_GAMEPLAY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/validate_alien_base_federation_v78.py",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/gameplay-remainders-v78.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/109_ORIGINAL_CASTES_AND_VARIANTS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/original-caste-variant-gap-v79.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/110_ORIGINAL_MORPHS_MEDIA_QA.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/original-caste-deep-dive-v80.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/art-backlog.v1.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/KESTREL_MORPHOLOGY_PROMPTS_V80.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/111_GAME_ORIGINAL_VISUAL_QA.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/game-original-visual-queue-v81.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/media-original-art-backlog-v81.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "scripts/build_production_workorders.py",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/GAME_ORIGINAL_SPRITE_PROMPTS_V81.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/128_FANDOM_P0_IDENTITY_GATES_V96.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/fandom-p0-identity-gates-v96.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/129_FANDOM_P1_PRIMARY_MEDIA_V97.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/fandom-p1-manual-arcade-source-audit-v97.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/130_FANDOM_P2_MEDIA_EDITIONS_V98.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/fandom-p2-media-edition-triage-v98.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/131_FANDOM_P2_SOURCE_DIFFERENTIAL_V99.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/fandom-p2-source-differential-v99.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/132_FANDOM_P2_SOURCES_V100.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/fandom-p2-source-identity-v100.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/133_FANDOM_P2_MEDIA_GAPS_V101.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/fandom-p2-remaining-crosswalk-v101.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/dbd-alien-costume-2026-identity-v101.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/134_FANDOM_P2_EDITION_SOURCES_V102.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/fandom-p2-edition-source-closure-v102.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/135_FANDOM_ALL_214_ROLLUP_V103.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/fandom-214-evidence-rollup-v103.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/136_RETRO_EXACT_SPRITES_AND_REGIONS_V104.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/capcom-cps2-named-sheets-v104.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/konami-gx875-regional-sprite-matrix-v104.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/137_KONAMI_P0_BOSS_ALIAS_QA_V105.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/konami-p0-boss-alias-crosswalk-v105.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/hatchery-prototype-art.v106.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/ALIENS_1986_EGG_FACEHUGGER.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/138_CAPCOM_CPS2_REPLAY_POSES_V106.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/franchise/references/konami-gx875-japan-p0-replay-v106.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/art/FACEHUGGER_MOTION_V107.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/motion-tracker-viewer.v107.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/139_FACEHUGGER_MOUVEMENT_KONAMI_POWER_LOADER_V107.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/chestburster-motion.v109.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "data/containment-vent-art.v109.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/142_CHESTBURSTER_ET_ARMES_KONAMI_V109.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/README.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/143_GUERRIER_ALIENS_1986_VUES_V110.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/bible/144_KONAMI_FLAME_V110.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "prototype/galerie-guerrier.html",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "199_V162_PNJ_ET_SYNTHETIQUE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "198_V161_GENERATEURS_ET_PROFONDEUR.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "197_V160_RHINO_ET_AGENT_COLONIAL.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "196_V159_AURIGA_ET_DIRECTIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "195_V158_TENUES_ET_AURIGA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "193_V156_CASTES_VEHICULES_ET_EFFETS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "191_V154_PERSONNAGES_ET_GENERATEUR.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "190_V153_SYNTHETIQUES_ET_EXTRACTION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "188_V151_CREATURES_RACCORDEMENT_MISSIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "187_V150_FILMS_ET_PATHOGEN_TROIS_QUARTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "185_V148_CREATURES_VUES_ET_ARCHIVES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "184_V147_CASTES_PERSPECTIVE_MISSION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "183_V146_COMPLEMENT_CREATURES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "182_V145_SPRITES_INDIVIDUELS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "174_V141_INTERVENTIONS_DE_HADLEY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "173_V140_DERNIERE_FREQUENCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "30_NARRATIVE_CAMPAIGN.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "26_SQUADS_COMPANIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "27_VEHICLES_DEPLOYABLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "23_AI_DIRECTOR_MISSIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "175_AUDIT_LORE_CONCEPT_V141.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "06_CANON.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "176_PLAN_INSERTION_CONTENU_V142.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v142--audit-de-lore-et-de-concept-12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "00_VISION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "01_GAMEPLAY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "07_ABILITIES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "11_SYSTEMES_EQUILIBRAGE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "22_MODES_META_ECONOMY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "153_AUDIT_COHERENCE_CONCEPT_V121.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "00_VISION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "01_GAMEPLAY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "02_CONTENT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "03_ART_AUDIO.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "04_TECH.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "05_ROADMAP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "06_CANON.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "07_ABILITIES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "08_ALIEN_BASE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "09_ENEMIES_BOSSES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "10_STAGES_MISSIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "11_SYSTEMES_EQUILIBRAGE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "12_PIPELINE_VISUEL_1_1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "13_EXTENSION_ORIGINALE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "14_BACKLOG_EXECUTION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "15_CONTINUITES_DLC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "16_UI_AUDIO_ACCESSIBILITE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "153_AUDIT_COHERENCE_CONCEPT_V121.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "154_SURVIE_CAPACITES_V121.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "155_SECTEUR_HORDE_V122.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "156_META_OPERATION_V123.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "157_V124_CONTRATS_META.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "158_V125_FRANCHISE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "159_V126_SECTEURS_ESCOUADES_DOSSIERS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "175_AUDIT_LORE_CONCEPT_V141.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "176_PLAN_INSERTION_CONTENU_V142.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "177_V142_CODE_LORE_CAMPAGNE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "178_V142_CONTENU_INSERE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "179_ECART_GENRE_SURVIVOR.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "180_V143_MECANIQUES_GENRE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "181_LEVEL_DESIGN_QUARTIERS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "182_V145_SPRITES_INDIVIDUELS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "183_V146_COMPLEMENT_CREATURES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "184_V147_CASTES_PERSPECTIVE_MISSION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "185_V148_CREATURES_VUES_ET_ARCHIVES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "187_V150_FILMS_ET_PATHOGEN_TROIS_QUARTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "188_V151_CREATURES_RACCORDEMENT_MISSIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "190_V153_SYNTHETIQUES_ET_EXTRACTION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "197_V160_RHINO_ET_AGENT_COLONIAL.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "198_V161_GENERATEURS_ET_PROFONDEUR.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "199_V162_PNJ_ET_SYNTHETIQUE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "200_V163_ARCHITECTURE_ET_PAREMENTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "196_V159_AURIGA_ET_DIRECTIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "195_V158_TENUES_ET_AURIGA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "193_V156_CASTES_VEHICULES_ET_EFFETS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "191_V154_PERSONNAGES_ET_GENERATEUR.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "17_COMBAT_BUILD.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "18_PROCEDURAL_LEVEL_DESIGN.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "19_UI_UX_FLOW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "20_VFX_SFX_MUSIC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "21_CONTENT_PRODUCTION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "22_MODES_META_ECONOMY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "23_AI_DIRECTOR_MISSIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "24_TECH_QA_RELEASE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "25_ARSENAL_EQUIPMENT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "26_SQUADS_COMPANIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "27_VEHICLES_DEPLOYABLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "28_HIVE_ECOLOGY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "29_BIOMES_PROPS_INTERACTION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "30_NARRATIVE_CAMPAIGN.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "31_ANIMATION_CAMERA_ART.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "32_EDITOR_MODDING.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "33_BALANCE_ACCESSIBILITY_PLATFORM.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "34_PRODUCTION_MATRIX.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "89_TARGETED_GAPS_AND_SPIKE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "90_ILM_TACTICAL_SPIKE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "91_ROGUE_DOORS_SAVE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "92_ISOLATION_DLC_AND_ARSENAL.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "93_EARTH_FIRETEAM_BUILDS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "94_EARTH_TACTICAL_ELITES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "95_SALVAGE_RETRO_VARIANTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "113_KESTREL_AND_COMBAT_ATOMIC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "114_KESTREL_GAMEPLAY_PROTOTYPE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "115_KESTREL_RESIN_ACID_GROUP_AI.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "116_KESTREL_ECOLOGY_AND_DEFENSE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "117_KESTREL_INDUSTRIAL_ECOSYSTEM.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "118_KESTREL_ALL_ORIGINAL_ROLES_PROTOTYPED.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "139_FACEHUGGER_MOUVEMENT_KONAMI_POWER_LOADER_V107.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "140_SENTINELLE_ET_REPRISE_FACEHUGGER_V108.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "141_REINE_KONAMI_ATTAQUE_DISTANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "142_CHESTBURSTER_ET_ARMES_KONAMI_V109.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "143_GUERRIER_ALIENS_1986_VUES_V110.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "144_KONAMI_FLAME_V110.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "145_MARINE_USCM_EQUIPEMENT_V111.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "146_KONAMI_BOMBS_V111.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "147_EXPEDITIONS_V114.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "148_ACCUEIL_HADLEY_LV223_V116.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "149_CHAMBRE_DE_LA_REINE_V117.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "150_TRANSIT_EQUIPAGE_V118.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "151_EQUIPAGE_BETTY_V119.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "152_RENAISSANCE_V120.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "05_ROADMAP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "35_FRANCHISE_CATALOG.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "36_REFERENCE_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "37_REFERENCE_GAPS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "38_ARTIST_GALLERIES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "39_REFERENCE_COVERAGE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "40_FIRETEAM_REFERENCE_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "41_ISOLATION_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "42_EARTH_ROGUE_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "43_CLASSIC_MODERN_REFERENCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "44_COMICS_REFERENCE_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "45_DARKHORSE_REFERENCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "46_RARE_COMICS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "47_NOVELS_COLLECTIBLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "48_REFERENCE_CONSOLIDATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "49_REFERENCE_VALIDATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "50_AVP_REFERENCE_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "51_PRIMAL_HUNT_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "52_CONCEPT_CUT_VARIANTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "53_RETRO_MEDIA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "54_ARCADE_ROSTERS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "55_JAGUAR_GAMEBOY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "56_TRILOGY_ALIEN3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "57_THANATOS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "58_INFESTATION_ARMAGEDDON.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "59_VISUAL_REFERENCE_GATE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "60_CAPCOM_EXACT_ASSETS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "61_CAPCOM_ARCHIVE_INDEX.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "62_CAPCOM_LINKS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "63_CAPCOM_REMAINING_LINKS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "64_RETRO_ASSET_EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "65_PROTOTYPE_AUDIO.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "66_NES_AUDIO_FOLLOWUP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "67_CRUCIBLE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "68_RESURRECTION_PROTOTYPES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "69_MOBILE_AVP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "70_ACM_MULTIPLAYER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "71_MP_NAMED_VARIANTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "72_AVP_MP_COMPLETE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "73_ACM_DLC_EXCLUSIVES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "74_ACM_MAPS_STASIS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "75_FIRETEAM_COSMETICS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "76_FIRETEAM_PATHOGEN_PRESTIGE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "77_FIRETEAM_HORDE_HARDCORE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "78_ONLINE_COMIC_ADVENTURE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "79_TABLETOP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "80_PRODOS_HORRORCLIX.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "81_GF9_LEADING_EDGE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "82_LEGENDARY_ENCOUNTERS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "83_CCG_KENNER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "84_CONCEPT_COLLECTIBLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "85_COLLECTIBLE_CATALOG.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "86_MOLD_PROVENANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "87_GLOBAL_REMAINDER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "88_EVIDENCE_AND_WORKORDERS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "96_FILM_MULTIVIEW_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "97_CASTES_ARMES_REFERENCES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "98_GAMES_CASTES_WEAPONS_MULTIREF.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "99_GAME_ASSET_EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "100_GAMES_UPDATED_2026_AFE2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "101_ROGUE_INFESTATION_ACM_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "102_PSP_MOBILE_PC_GAME_GAPS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "103_CLASSIC_GAMES_ASSET_QA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "104_GAMES_SOURCE_ATTRIBUTION_QA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "105_CASTES_ARMES_COVERAGE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "106_UNDERREFERENCED_CASTES_ARMS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "107_GAMEPLAY_GAPS_CASTES_WEAPONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "108_REFERENCE_FEDERATION_RETRO_GAMEPLAY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "109_ORIGINAL_CASTES_AND_VARIANTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "110_ORIGINAL_MORPHS_MEDIA_QA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "111_GAME_ORIGINAL_VISUAL_QA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "112_MEDIA_ORIGINAL_REMAINDERS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "119_KESTREL_ART_PRODUCTION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "120_ALL_MEDIA_OMISSIONS_V90.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "121_ALL_MEDIA_ASSET_EVIDENCE_V91.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "121_ALL_MEDIA_WORK_BY_WORK_QA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "123_VISUAL_PROVENANCE_QUARANTINE_V92.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "124_CUT_CONCEPT_SOURCE_RECOVERY_V93.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "125_ISOLATION_2_2026_SOURCE_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "126_FANDOM_XENOPEDIA_DIFFERENTIAL_V92.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "127_DARK_DESCENT_CREATOR_SOURCES_V95.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "128_FANDOM_P0_IDENTITY_GATES_V96.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "129_FANDOM_P1_PRIMARY_MEDIA_V97.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "130_FANDOM_P2_MEDIA_EDITIONS_V98.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "131_FANDOM_P2_SOURCE_DIFFERENTIAL_V99.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "132_FANDOM_P2_SOURCES_V100.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "133_FANDOM_P2_MEDIA_GAPS_V101.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "134_FANDOM_P2_EDITION_SOURCES_V102.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "135_FANDOM_ALL_214_ROLLUP_V103.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "136_RETRO_EXACT_SPRITES_AND_REGIONS_V104.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "137_KONAMI_P0_BOSS_ALIAS_QA_V105.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "138_CAPCOM_CPS2_REPLAY_POSES_V106.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "160_V127_NAVIGATION_BISHOP_GUERRIER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "161_V128_CARTES_CREATURES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "162_V129_MOTION_GALERIE_PERFORMANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "163_V130_DIFFICULTES_INFINI.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "164_V131_GAMEPLAY_COMPLET.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "165_V132_CIBLAGE_PROTOCOLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "166_V133_ALERTE_SUCCES_PROGRESSION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "167_V134_EXPEDITION_HADLEY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "168_V135_SURVIE_GUIDAGE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "169_V136_ESCOUADE_VEHICULES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "170_V137_CAMPAGNE_SECOURS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "171_V138_BASE_ET_DEFENSE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "172_V139_RELEVE_ET_CONVOI.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "173_V140_DERNIERE_FREQUENCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/README.md",
+      "target": "174_V141_INTERVENTIONS_DE_HADLEY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "200_V163_ARCHITECTURE_ET_PAREMENTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "199_V162_PNJ_ET_SYNTHETIQUE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "198_V161_GENERATEURS_ET_PROFONDEUR.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "197_V160_RHINO_ET_AGENT_COLONIAL.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "196_V159_AURIGA_ET_DIRECTIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "195_V158_TENUES_ET_AURIGA.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "193_V156_CASTES_VEHICULES_ET_EFFETS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "174_V141_INTERVENTIONS_DE_HADLEY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "173_V140_DERNIERE_FREQUENCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v140--12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "172_V139_RELEVE_ET_CONVOI.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v139--12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v138--12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "171_V138_BASE_ET_DEFENSE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "170_V137_CAMPAGNE_SECOURS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v137--12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "169_V136_ESCOUADE_VEHICULES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v136--12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "26_SQUADS_COMPANIONS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "27_VEHICLES_DEPLOYABLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "168_V135_SURVIE_GUIDAGE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "14_BACKLOG_EXECUTION.md#suivi-v135--12-décembre-2026",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "167_V134_EXPEDITION_HADLEY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "14_BACKLOG_EXECUTION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "166_V133_ALERTE_SUCCES_PROGRESSION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "165_V132_CIBLAGE_PROTOCOLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "164_V131_GAMEPLAY_COMPLET.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "163_V130_DIFFICULTES_INFINI.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "162_V129_MOTION_GALERIE_PERFORMANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "161_V128_CARTES_CREATURES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "160_V127_NAVIGATION_BISHOP_GUERRIER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "153_AUDIT_COHERENCE_CONCEPT_V121.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "154_SURVIE_CAPACITES_V121.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "155_SECTEUR_HORDE_V122.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "162_V129_MOTION_GALERIE_PERFORMANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "156_META_OPERATION_V123.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "157_V124_CONTRATS_META.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/05_ROADMAP.md",
+      "target": "158_V125_FRANCHISE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../../data/generation-individual-sprites-v164.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../../data/individual-sprites-v164.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../../prototype/galerie-individuels.html?lot=164",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/runtime-audit-current.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../../data/art-runtime-reconciliation.v164.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../../data/hangar-props.v113.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/historical-pins.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/independent-prop-art-review.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../../prototype/interactive-prop-art-v164.mjs",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../../prototype/hangar-art.mjs",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/interactive-props-runtime-review.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/interactive-props-extract.png",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/interactive-props-salvage.png",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/interactive-props-hangar_patrol.png",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/character-routes-baseline.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../../prototype/individual-sprite-missions-v151.mjs",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/independent-enemy-art-review.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/reference-provenance.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/character-source-audit.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/source-screening.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/enemy-placements.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/gallery-dom-checks.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/gallery-oblique.png",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/gallery-oblique-narrow.png",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/gallery-visual-review.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/node-validation.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/python-validation.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/source-output-verification.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/build-validation.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/navigation-bundled.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/enemy-runtime-review.json",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/enemy-salvage-east.png",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/enemy-salvage-west.png",
+      "exists": true
+    },
+    {
+      "document": "docs/bible/201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+      "target": "../art/v164/enemy-pose-review.png",
+      "exists": true
+    }
+  ]
+}

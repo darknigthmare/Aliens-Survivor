@@ -1,0 +1,218 @@
+{
+  "version": 164,
+  "passed": true,
+  "baseCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "prototypeSha256": "6404b742c6cbaeeb95194745845635d9e833125cc7641e626a301be351a5a710",
+  "results": {
+    "nodeTests": 1921,
+    "nodeTestFiles": 219,
+    "nodeFailures": 0,
+    "pythonValidations": 23,
+    "pythonFailures": 0,
+    "webBuilds": 1,
+    "standalonePages": 6,
+    "newAssetHashChecks": 36,
+    "webRuntimeModuleChecks": 9,
+    "gallerySelections": 18,
+    "projectionRoundTrips": 2,
+    "bundledDestinationChecks": 279,
+    "preservedHistoricalDestinations": 264,
+    "newDestinations": 15,
+    "nativePropScenes": 10,
+    "nativeEnemyScenes": 2,
+    "nativeScenes": 12,
+    "realPropInteractions": 5,
+    "propPixelComparisonsWithV163": 20,
+    "enemyPixelComparisonsWithV163": 16,
+    "pixelComparisonsWithV163": 36,
+    "pixelComparisonsIdentical": true,
+    "historicalFileHashChecks": 119,
+    "genericProjectionDefaultChanges": 3,
+    "originalImageAndPromptChecks": 9
+  },
+  "generation": {
+    "toolCalls": 9,
+    "generatedOutputs": 9,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 9,
+    "newRuntimePngs": 9,
+    "notSelectedAfterQa": 0
+  },
+  "accounting": {
+    "newPngs": 9,
+    "newSubjects": 2,
+    "newGameplayIdentities": 0,
+    "catalogEntries": 234,
+    "catalogUniquePngs": 221,
+    "subjects": 172,
+    "runtimeEligibleEntries": 226,
+    "inspectionOnlyEntries": 7,
+    "briefingEntries": 1,
+    "routedEntries": 233,
+    "assetPngs": 799,
+    "interactivePropStates": 4,
+    "characterViews": 5,
+    "enemyIdentitiesWithIndividualThreeQuarter": 38,
+    "enemyIdentities": 94,
+    "enemyIdentitiesStillMissingIndividualThreeQuarter": 56
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v164/build-validation.json",
+      "sha256": "d420ccfa049f6c32665eb66749e963c16aff933de7d83ed1202442709f930649"
+    },
+    {
+      "path": "docs/art/v164/character-refusal-screening.json",
+      "sha256": "d675a3cd8525b9e3915535080f5713d586f1d9808c34a87744bdb273b87e5314"
+    },
+    {
+      "path": "docs/art/v164/character-routes-baseline.json",
+      "sha256": "dca0ae98b0d618f3fa39afb6ba7ba57e7f1d351ea49ee03910161e4b6503f70a"
+    },
+    {
+      "path": "docs/art/v164/character-source-audit.json",
+      "sha256": "b26b56e4604ee1fd5574e3811aa7039421a1e5c9fb23ee2d63ba3cfb23cfbcd4"
+    },
+    {
+      "path": "docs/art/v164/documentation-validation.json",
+      "sha256": "e1a5b1ab65249372791008ab995c7ebf61e2f8c8cf5f9b50c8fe375ea86d9837"
+    },
+    {
+      "path": "docs/art/v164/enemy-placements.json",
+      "sha256": "1792bbf54c0e76c0448f6ca2322258796b22afaf53fc48d2aca93fc3940d19ca"
+    },
+    {
+      "path": "docs/art/v164/enemy-pose-review.png",
+      "sha256": "a53d294b22c8a67e5b017fb461b61d80a5ebb03930967e31da101b1afb5c1e3f"
+    },
+    {
+      "path": "docs/art/v164/enemy-runtime-review.json",
+      "sha256": "04ac217e9eca67c5a32f3e912cffff0203454b4da100f696c25e618842e0e25a"
+    },
+    {
+      "path": "docs/art/v164/enemy-salvage-east.png",
+      "sha256": "12f7ca84b8bf46260bd3e0455da2e0ee3882d46d085c7ba1012825acf767ecfe"
+    },
+    {
+      "path": "docs/art/v164/enemy-salvage-west.png",
+      "sha256": "1c99319f8ec7dfb9d2d85ea425dc0546910677be6ca63b9182c52f973be3c4a8"
+    },
+    {
+      "path": "docs/art/v164/gallery-dom-checks.json",
+      "sha256": "bfc120551a8d31421dc1c8d7494fdee7a1b9d185e837783e474dc06924c7247d"
+    },
+    {
+      "path": "docs/art/v164/gallery-oblique-narrow.png",
+      "sha256": "04f0c7bb566252838218244ad73643d84dc1ccdd980fa38c5db4a6285c963c88"
+    },
+    {
+      "path": "docs/art/v164/gallery-oblique.png",
+      "sha256": "9e75603b6c59c2f88e5aa3b219a0d44dcfd6b2c2f550275089269f91025c97fc"
+    },
+    {
+      "path": "docs/art/v164/gallery-visual-review.json",
+      "sha256": "234d40cdb5a4e0698ff8f2f3b2be935ee7c6433fe88fc669cefde655a67b3a6e"
+    },
+    {
+      "path": "docs/art/v164/historical-pins.json",
+      "sha256": "7ddd76972da3a1da34333138c01d0ad592c401a130672269745a6d473e3f0824"
+    },
+    {
+      "path": "docs/art/v164/independent-enemy-art-review.json",
+      "sha256": "df8bc6273949ec276ed385595f37abfd45c92c424008ed4797d9994316cb9eee"
+    },
+    {
+      "path": "docs/art/v164/independent-prop-art-review.json",
+      "sha256": "42a897533e8c2a478ba2dce87f7ae2e20d39304176fc8a9b147e5876f62fb7b5"
+    },
+    {
+      "path": "docs/art/v164/independent-prop-art-review.md",
+      "sha256": "3255e77cb62830d36a68de6e425d4dad724c6a1f77732e46a029aa067d6911aa"
+    },
+    {
+      "path": "docs/art/v164/interactive-props-extract.png",
+      "sha256": "2143f640778d9d833e767e71005ccc730b562568afdad1eedecb9e1be19ae274"
+    },
+    {
+      "path": "docs/art/v164/interactive-props-hangar_patrol.png",
+      "sha256": "8b1dc2269baafc5687b92c22306a412fa1bed3747142e060806563b31157d5fe"
+    },
+    {
+      "path": "docs/art/v164/interactive-props-runtime-review.json",
+      "sha256": "7d028afeb5eaa3b5f5325e6c5254d20615c3bbfe1e152c8b6530baa6d9f0866a"
+    },
+    {
+      "path": "docs/art/v164/interactive-props-runtime-review.md",
+      "sha256": "faf88d7d0d796a3b88fd0752b44cb7c3a2ced20334f7ecbe50d89079a25aba57"
+    },
+    {
+      "path": "docs/art/v164/interactive-props-salvage.png",
+      "sha256": "ff9c6d37e819096fe3b4d3a4271f2083e1eae72637eea143806d4a4c9430b95b"
+    },
+    {
+      "path": "docs/art/v164/navigation-bundled.json",
+      "sha256": "7d46e0da5076f7d789311b552157a3854f272f605e7dec3f8c99391f0666c94b"
+    },
+    {
+      "path": "docs/art/v164/node-validation.json",
+      "sha256": "afb1a5dc3ebc4e985e7ee9a10c6f6e040567633583ec6aa0ec11f652806ee882"
+    },
+    {
+      "path": "docs/art/v164/python-validation.json",
+      "sha256": "4fbd2f7b08e67135b2a3b7fa42758b1aa77adb1972d9af494d12ff43404e049c"
+    },
+    {
+      "path": "docs/art/v164/reference-provenance.json",
+      "sha256": "79f2951c2452b0991d414ddf943b0d7f2c3a0ddd47f89be795284b78aadd4e81"
+    },
+    {
+      "path": "docs/art/v164/root-final-visual-review.json",
+      "sha256": "3ef984c5b99b311c89ebd0a912a1e39d0ff0a7d022461ccadcf2651671c22e9f"
+    },
+    {
+      "path": "docs/art/v164/runtime-audit-current.json",
+      "sha256": "86a4d3e2d3d2ae5e3560090f4cd98d65e25f66d250f202f7698b7fa05013ac22"
+    },
+    {
+      "path": "docs/art/v164/runtime-independent-review.json",
+      "sha256": "5044b90b27fde48f067b2e2a1638ea9bcbf2f3dd42353d1003e900a6d9a72b45"
+    },
+    {
+      "path": "docs/art/v164/selection-review.json",
+      "sha256": "a859e6f1ecb8d13466d1baf14ea8f5143be0a6d89f2470d609abb461571f91cc"
+    },
+    {
+      "path": "docs/art/v164/source-output-verification.json",
+      "sha256": "ab1740c230dc01e9eda09e30b43f468f57e705c48aa8a1cda65a49e18caeabab"
+    },
+    {
+      "path": "docs/art/v164/source-screening.json",
+      "sha256": "e05943ab72fb3c10780b4a089acd355b86905e15a9c000814ee169971e4dc920"
+    },
+    {
+      "path": "data/individual-sprites-v164.json",
+      "sha256": "5da09fa4ea3322d0c1901b6df66744db41acc52abbf9536fa5bb48f215072f51"
+    },
+    {
+      "path": "data/generation-individual-sprites-v164.json",
+      "sha256": "cf356d7f8fbf0d3ea29cc3fd4a978aff7662c828b26bd10eb64aad0fe279fa12"
+    },
+    {
+      "path": "data/art-runtime-reconciliation.v164.json",
+      "sha256": "432fc17418f458f850b58634c780cd4aab992a90d898390f851afc4955a3c505"
+    }
+  ],
+  "limits": [
+    "Native Canvas and declared DOM fixtures; no browser/device test, frame-timing benchmark or human playtest.",
+    "The native scene proofs use real mission plans with prepared actor positions and selected render passes; enemy encounters are staged, while real pool thresholds and prop interactions are checked separately.",
+    "Pixel equality covers 36 named V163 loading/error, historical inspection and unchanged dorsal cases, not every application frame. The revised Joe dorsal intentionally differs.",
+    "Two authored enemy flanks and four fixed prop state views are delivered. They do not imply full turnarounds, locomotion, actions or lid animation.",
+    "Support anchors, useful display heights and the 35-degree camera target are chosen technical placement values, not canonical dimensions or calibrated 3D geometry.",
+    "The fixed BALISE overlay can cross an actor torso immediately behind the relay in the staged stress scene; the label and prop remain legible.",
+    "Source gaps remain at shoes, backs, fine insignia and firearm details. Generated adaptations remain GENERATED_REVIEW_PENDING with artisticallyApproved false; technical acceptance is not 1:1 certification.",
+    "The ORI props are established original game designs. Third-party reference photographs are recorded by source URLs and hashes only, with primary and secondary hosts distinguished.",
+    "The central refusal registry remains an explicitly recorded local snapshot; no new live synchronization is claimed.",
+    "Local build and verification success do not attest a public-site deployment or completed hosted CI run."
+  ]
+}

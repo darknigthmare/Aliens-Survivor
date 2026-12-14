@@ -1,0 +1,774 @@
+{
+  "sourceFiles": [
+    {
+      "path": "data/sprite-production-gaps.v122.json",
+      "sha256": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/individual-sprite-coverage-v145.json",
+      "sha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/big-chap-art.v128.json",
+      "sha256": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/runner-art.v128.json",
+      "sha256": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/protomorph-art.v128.json",
+      "sha256": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/stompy-art.v128.json",
+      "sha256": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v146.json",
+      "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v147.json",
+      "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v148.json",
+      "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v149.json",
+      "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v150.json",
+      "sha256": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v151.json",
+      "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v152.json",
+      "sha256": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v153.json",
+      "sha256": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v154.json",
+      "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v155.json",
+      "sha256": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v156.json",
+      "sha256": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v157.json",
+      "sha256": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v158.json",
+      "sha256": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v159.json",
+      "sha256": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v160.json",
+      "sha256": "06dacfca2d2c54a0a227c56841b3c26af92ddde3d4961aff786a6a0416038acd",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v161.json",
+      "sha256": "2e03e7434b91749f6d5316e8967a3a2d1e09453d0dcacff4b981ad1356c1b1ea",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v162.json",
+      "sha256": "5997d513887864166b98068050d59e968d13fb2c4c19352b6eb26a9cac3588a0",
+      "matchesPinnedHash": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v163.json",
+      "sha256": "2b1a175021ede444e3d0230f5675aeb5526f1b1ad77f2579d4d4a6e994f2d528",
+      "verification": "Current V163 ledger read and hashed; no V163 blocked outputs."
+    }
+  ],
+  "localBlockedCount": 60,
+  "localBlockedSubjects": [
+    "fr_acm_facehugger",
+    "fr_acm_soldier",
+    "fr_big_chap",
+    "fr_boiler",
+    "fr_burster",
+    "fr_c17_chestburster",
+    "fr_c17_facehugger",
+    "fr_cloned_queen",
+    "fr_crusher",
+    "fr_dd_charger",
+    "fr_dd_chestburster",
+    "fr_dd_crusher",
+    "fr_dd_drone",
+    "fr_dd_facehugger",
+    "fr_dd_praetorian",
+    "fr_dd_queen",
+    "fr_dd_runner",
+    "fr_dd_titan",
+    "fr_dd_warrior",
+    "fr_deacon",
+    "fr_engineer",
+    "fr_f24_chestburster",
+    "fr_f79_chestburster",
+    "fr_f92_young_runner",
+    "fr_fte_drone",
+    "fr_fte_runner",
+    "fr_fte_spitter",
+    "fr_fte_warrior",
+    "fr_hammerpede",
+    "fr_isolation_drone",
+    "fr_lurker",
+    "fr_newborn",
+    "fr_panther_neca_2022",
+    "fr_praetorian",
+    "fr_protomorph",
+    "fr_prowler",
+    "fr_raven",
+    "fr_red_warrior",
+    "fr_resurrection_warrior",
+    "fr_romulus_warrior",
+    "fr_runner",
+    "fr_wy_combat_synth",
+    "weapon_88mod4",
+    "weapon_auriga_flamethrower",
+    "weapon_auriga_rifle",
+    "weapon_combat_knife",
+    "weapon_covenant_rifle",
+    "weapon_johner_gun",
+    "weapon_m240",
+    "weapon_m37a2",
+    "weapon_m42a",
+    "weapon_m42a3",
+    "weapon_m4ra",
+    "weapon_mk221",
+    "weapon_molotov",
+    "weapon_nostromo_incinerator",
+    "weapon_pipe_bomb",
+    "weapon_pistol",
+    "weapon_prometheus_flamethrower",
+    "weapon_sevastopol_shotgun"
+  ],
+  "centralPinned": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "version": "v10",
+    "asOf": "2026-12-05",
+    "count": 15,
+    "liveRefreshPerformed": false
+  },
+  "aliases": {
+    "fr_joe_hazard": [
+      "fr_joe_hazard",
+      "Hazmat",
+      "Raincoat",
+      "Reactor Joe",
+      "Apollo Joe",
+      "Industrial Joe",
+      "Working Joe en combinaison",
+      "Working Joe Hazard"
+    ],
+    "fr_seegson_marshal": [
+      "fr_seegson_marshal",
+      "Colonial Marshal",
+      "Marshal Waits",
+      "Marshal de Sévastopol",
+      "Sevastopol Marshal"
+    ],
+    "fr_wy_pmc": [
+      "fr_wy_pmc",
+      "Weyland-Yutani PMC",
+      "Weyland-Yutani Mercenary",
+      "private military contractor"
+    ],
+    "fr_dd_cultist": [
+      "fr_dd_cultist",
+      "fr_lethe_cultist",
+      "Darwin Era",
+      "Fanatic"
+    ]
+  },
+  "matches": {
+    "fr_joe_hazard": [
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/49/id",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/49/name",
+        "matched": [
+          "Working Joe en combinaison"
+        ],
+        "text": "Working Joe en combinaison de protection"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/49/path",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "assets/characters/individual_v145/fr_joe_hazard.png"
+      },
+      {
+        "path": "data/generation-individual-sprites-v152.json",
+        "field": "/sourceCaveats/3",
+        "matched": [
+          "Working Joe Hazard"
+        ],
+        "text": "Une seule nouvelle image a été générée dans cette branche de travail : Warden FTE. Crusher FTE et Working Joe Hazard sont différés faute de références, sans appel et sans refus."
+      },
+      {
+        "path": "data/generation-individual-sprites-v152.json",
+        "field": "/plannedOutcomes/5/id",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v152.json",
+        "field": "/plannedOutcomes/5/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v152.json",
+        "field": "/plannedOutcomes/5/referenceGap/missingEvidence/0",
+        "matched": [
+          "Hazmat"
+        ],
+        "text": "Vue primaire lisible du corps entier de la variante Hazard/Hazmat de Working Joe dans Alien: Isolation."
+      },
+      {
+        "path": "data/generation-individual-sprites-v153.json",
+        "field": "/plannedOutcomes/6/id",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v153.json",
+        "field": "/plannedOutcomes/6/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v153.json",
+        "field": "/plannedOutcomes/6/referenceGap/missingEvidence/0",
+        "matched": [
+          "Industrial Joe"
+        ],
+        "text": "Complete primary released-game Hazard/Industrial Joe costume, including hood, gloves and boots."
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/referenceCatalog/pages/12/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/referenceCatalog/pages/13/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/referenceCatalog/pages/14/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/referenceCatalog/pages/15/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/referenceCatalog/pages/16/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/plannedOutcomes/3/id",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/plannedOutcomes/3/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/deferredTargets/1/id",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/deferredTargets/1/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "field": "/referenceOnlyReviews/1/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/sourceCaveats/9",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "Working Joe de protection fr_joe_hazard reste différé : les recherches V160 ne fournissent aucune nouvelle image primaire inspectée établissant ensemble le corps final, les mains, les bottes et le dos. Les pistes partielles ou secondairement reprises ne suffis"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/plannedOutcomes/5/id",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/plannedOutcomes/5/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/deferredTargets/0/id",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/deferredTargets/0/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/4/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/5/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/6/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/7/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/referenceOnlyReviews/0/subjectId",
+        "matched": [
+          "fr_joe_hazard"
+        ],
+        "text": "fr_joe_hazard"
+      }
+    ],
+    "fr_seegson_marshal": [
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/34/id",
+        "matched": [
+          "fr_seegson_marshal"
+        ],
+        "text": "fr_seegson_marshal"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/34/name",
+        "matched": [
+          "Marshal de Sévastopol"
+        ],
+        "text": "Marshal de Sévastopol"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/34/path",
+        "matched": [
+          "fr_seegson_marshal"
+        ],
+        "text": "assets/characters/individual_v145/fr_seegson_marshal.png"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/attempts/2/prompt",
+        "matched": [
+          "Sevastopol Marshal"
+        ],
+        "text": "Use case: identity-preserve. Asset type: one individual full-body transparent high-definition 2D game character sprite.\nImage 1 is the existing original character design from the user's Aliens: Survivor project, viewed straight from above. Create a new THREE-Q"
+      }
+    ],
+    "fr_wy_pmc": [
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/32/id",
+        "matched": [
+          "fr_wy_pmc"
+        ],
+        "text": "fr_wy_pmc"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/32/path",
+        "matched": [
+          "fr_wy_pmc"
+        ],
+        "text": "assets/characters/individual_v145/fr_wy_pmc.png"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/54/id",
+        "matched": [
+          "fr_wy_pmc"
+        ],
+        "text": "fr_wy_pmc_shotgunner"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/54/path",
+        "matched": [
+          "fr_wy_pmc"
+        ],
+        "text": "assets/characters/individual_v145/fr_wy_pmc_shotgunner.png"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/79/id",
+        "matched": [
+          "fr_wy_pmc"
+        ],
+        "text": "fr_wy_pmc_officer"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/79/path",
+        "matched": [
+          "fr_wy_pmc"
+        ],
+        "text": "assets/characters/individual_v145/fr_wy_pmc_officer.png"
+      }
+    ],
+    "fr_dd_cultist": [
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/47/id",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/47/name",
+        "matched": [
+          "Darwin Era"
+        ],
+        "text": "Adepte de Darwin Era"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/47/path",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "assets/characters/individual_v145/fr_dd_cultist.png"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/86/id",
+        "matched": [
+          "fr_lethe_cultist"
+        ],
+        "text": "fr_lethe_cultist"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/86/path",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "assets/characters/individual_v145/fr_dd_cultist.png"
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "field": "/entries/86/reuseOf",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/sourceCaveats/10",
+        "matched": [
+          "Fanatic"
+        ],
+        "text": "Les Fanatics ordinaires de Dark Descent restent différés : le portfolio conceptuel comporte notamment un Guardian V01 rejeté et ses images n’ont pas pu être inspectées; les sept images de jeu/publicité accessibles inspectées ne montrent aucun corps complet de "
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/plannedOutcomes/6/id",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/plannedOutcomes/6/subjectId",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/plannedOutcomes/7/id",
+        "matched": [
+          "fr_lethe_cultist"
+        ],
+        "text": "fr_lethe_cultist__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/plannedOutcomes/7/subjectId",
+        "matched": [
+          "fr_lethe_cultist"
+        ],
+        "text": "fr_lethe_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/deferredTargets/1/id",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/deferredTargets/1/subjectId",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/deferredTargets/2/id",
+        "matched": [
+          "fr_lethe_cultist"
+        ],
+        "text": "fr_lethe_cultist__three_quarter_east"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/deferredTargets/2/subjectId",
+        "matched": [
+          "fr_lethe_cultist"
+        ],
+        "text": "fr_lethe_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/3/subjectIds/0",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/3/subjectIds/1",
+        "matched": [
+          "fr_lethe_cultist"
+        ],
+        "text": "fr_lethe_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/3/detail",
+        "matched": [
+          "Fanatic"
+        ],
+        "text": "Portfolio de Raymond Sébastien : concepts Fanatics/Androids/Weyland-Yutani Commando, dont Guardian V01 explicitement rejeté dans le texte. Aucun concept non vu n’est certifié comme modèle final; aucune requête API, alias ou CDN après le refus."
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/8/subjectIds/0",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/8/subjectIds/1",
+        "matched": [
+          "fr_lethe_cultist"
+        ],
+        "text": "fr_lethe_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/8/outcome",
+        "matched": [
+          "Fanatic"
+        ],
+        "text": "HTTP200; seven images inspected and excluded for Fanatic"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/retrievalLimitations/8/detail",
+        "matched": [
+          "Fanatic"
+        ],
+        "text": "Images de jeu/publicité republiées dans un entretien développeurs : Marines, xénomorphes, key art et commandos visibles. Aucun Fanatic ordinaire complet identifié; les détails et hashes des sept images restent dans synthetics/dd-images.json."
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/referenceOnlyReviews/1/subjectId",
+        "matched": [
+          "fr_dd_cultist"
+        ],
+        "text": "fr_dd_cultist"
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "field": "/referenceOnlyReviews/2/subjectId",
+        "matched": [
+          "fr_lethe_cultist"
+        ],
+        "text": "fr_lethe_cultist"
+      }
+    ]
+  },
+  "candidateIdBlockedMatches": {
+    "fr_joe_hazard": false,
+    "fr_seegson_marshal": false,
+    "fr_wy_pmc": false,
+    "fr_dd_cultist": false
+  },
+  "note": "Text mentions are candidates for review, not refusals. Joe mentions in deferredTargets/plannedOutcomes are explicitly not attempted; negative prompt mentions do not count as a refusal.",
+  "conclusion": {
+    "fr_joe_hazard": {
+      "refusalFound": false,
+      "review": "Explicit identity and aliases checked; reference deferrals and negative prompt comparisons excluded."
+    },
+    "fr_seegson_marshal": {
+      "refusalFound": false,
+      "review": "Explicit identity and aliases checked; reference deferrals and negative prompt comparisons excluded."
+    },
+    "fr_wy_pmc": {
+      "refusalFound": false,
+      "review": "Explicit identity and aliases checked; reference deferrals and negative prompt comparisons excluded."
+    }
+  },
+  "sourceScope": "24 pinned sources hash-matched, plus V163 generation ledger. Central snapshot remains local v10 as of2026-12-05; no live refresh."
+}

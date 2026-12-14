@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": 1,
+  "version": "V164",
+  "renderer": "@napi-rs/canvas, actual view.mjs mission pass",
+  "baselineCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "sourceHashes": {
+    "prototype/view.mjs": "5df28c33a8516f5f0ece6783b471c3dd277e187882b4778f99bfaa49ade2ff3f",
+    "prototype/hangar-art.mjs": "dc1432f8c4bdeec46f4adbe8504857137494b858051e67cb518cf3dcd97469c8",
+    "prototype/interactive-prop-art-v164.mjs": "8576da02490fdb5992d3910241130d7b39742620051640523b6a20b009772719"
+  },
+  "sourcePngs": [
+    {
+      "id": "prop_colony_relay__three_quarter_standby",
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png",
+      "sha256": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906"
+    },
+    {
+      "id": "prop_colony_relay__three_quarter_online",
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+      "sha256": "c9ccda0523f22d81a523ea3e7ce2e97f39ab67407368927aa840eeb6ef7531b0"
+    },
+    {
+      "id": "prop_archive_case__three_quarter_sealed",
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+      "sha256": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071"
+    },
+    {
+      "id": "prop_archive_case__three_quarter_open",
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+      "sha256": "1a352f08a786e671700e220cf281749022295ba8b5db21683c201014a7eafe5f"
+    }
+  ],
+  "checks": [
+    {
+      "name": "mission_extract-standby",
+      "mission": "mission_extract",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "standby",
+      "sourceId": "prop_colony_relay__three_quarter_standby",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_colony_relay__three_quarter_standby",
+        "destination": [
+          -22.71767810026385,
+          -36.42040457343887,
+          45.21899736147757,
+          45.21899736147757
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 192.7216796875
+        },
+        "pivot": {
+          "x": 346,
+          "y": 192.7216796875
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 662,
+        "oy": 0,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 1008,
+        "y": 336
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor"
+      ],
+      "label": null,
+      "labelGap": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "interactive-props-extract.png"
+    },
+    {
+      "name": "mission_extract-online",
+      "mission": "mission_extract",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "online",
+      "sourceId": "prop_colony_relay__three_quarter_online",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_colony_relay__three_quarter_online",
+        "destination": [
+          -22.71767810026385,
+          -36.42040457343887,
+          45.21899736147757,
+          45.21899736147757
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 192.7216796875
+        },
+        "pivot": {
+          "x": 346,
+          "y": 192.7216796875
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 662,
+        "oy": 0,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 1008,
+        "y": 336
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor"
+      ],
+      "label": null,
+      "labelGap": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_extract-relay",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 4
+      },
+      "file": "interactive-props-extract.png"
+    },
+    {
+      "name": "mission_extract-sealed",
+      "mission": "mission_extract",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "sealed",
+      "sourceId": "prop_archive_case__three_quarter_sealed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_archive_case__three_quarter_sealed",
+        "destination": [
+          -26.09743040685225,
+          -43.426124197002146,
+          52.36188436830835,
+          52.36188436830835
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 195.589599609375
+        },
+        "pivot": {
+          "x": 346,
+          "y": 195.589599609375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 566,
+        "oy": 571,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 912,
+        "y": 912
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor"
+      ],
+      "label": null,
+      "labelGap": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "interactive-props-extract.png"
+    },
+    {
+      "name": "mission_extract-open",
+      "mission": "mission_extract",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "open",
+      "sourceId": "prop_archive_case__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_archive_case__three_quarter_open",
+        "destination": [
+          -26.09743040685225,
+          -42.77890792291221,
+          52.36188436830835,
+          52.36188436830835
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 195.589599609375
+        },
+        "pivot": {
+          "x": 346,
+          "y": 195.589599609375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 566,
+        "oy": 571,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 912,
+        "y": 912
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor"
+      ],
+      "label": null,
+      "labelGap": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_extract-archive",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 4
+      },
+      "file": "interactive-props-extract.png"
+    },
+    {
+      "name": "mission_salvage-standby",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "standby",
+      "sourceId": "prop_colony_relay__three_quarter_standby",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_colony_relay__three_quarter_standby",
+        "destination": [
+          -22.71767810026385,
+          -36.42040457343887,
+          45.21899736147757,
+          45.21899736147757
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 192.7216796875
+        },
+        "pivot": {
+          "x": 346,
+          "y": 192.7216796875
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 662,
+        "oy": 0,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 1008,
+        "y": 336
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor"
+      ],
+      "label": null,
+      "labelGap": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "interactive-props-salvage.png"
+    },
+    {
+      "name": "mission_salvage-online",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "online",
+      "sourceId": "prop_colony_relay__three_quarter_online",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_colony_relay__three_quarter_online",
+        "destination": [
+          -22.71767810026385,
+          -36.42040457343887,
+          45.21899736147757,
+          45.21899736147757
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 192.7216796875
+        },
+        "pivot": {
+          "x": 346,
+          "y": 192.7216796875
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 662,
+        "oy": 0,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 1008,
+        "y": 336
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor"
+      ],
+      "label": null,
+      "labelGap": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_salvage-relay",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 4
+      },
+      "file": "interactive-props-salvage.png"
+    },
+    {
+      "name": "mission_salvage-sealed",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "sealed",
+      "sourceId": "prop_archive_case__three_quarter_sealed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_archive_case__three_quarter_sealed",
+        "destination": [
+          -26.09743040685225,
+          -43.426124197002146,
+          52.36188436830835,
+          52.36188436830835
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 195.589599609375
+        },
+        "pivot": {
+          "x": 346,
+          "y": 195.589599609375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 566,
+        "oy": 571,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 912,
+        "y": 912
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor"
+      ],
+      "label": null,
+      "labelGap": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "interactive-props-salvage.png"
+    },
+    {
+      "name": "mission_salvage-open",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "open",
+      "sourceId": "prop_archive_case__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_archive_case__three_quarter_open",
+        "destination": [
+          -26.09743040685225,
+          -42.77890792291221,
+          52.36188436830835,
+          52.36188436830835
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 195.589599609375
+        },
+        "pivot": {
+          "x": 346,
+          "y": 195.589599609375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 566,
+        "oy": 571,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 912,
+        "y": 912
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor"
+      ],
+      "label": null,
+      "labelGap": null,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_salvage-archive",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 4
+      },
+      "file": "interactive-props-salvage.png"
+    },
+    {
+      "name": "mission_hangar_patrol-standby",
+      "mission": "mission_hangar_patrol",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "standby",
+      "sourceId": "prop_colony_relay__three_quarter_standby",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_colony_relay__three_quarter_standby",
+        "destination": [
+          -22.71767810026385,
+          -36.42040457343887,
+          45.21899736147757,
+          45.21899736147757
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 194.1556396484375
+        },
+        "pivot": {
+          "x": 346,
+          "y": 194.1556396484375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 150,
+        "oy": 349.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 496,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "BALISE label"
+      ],
+      "label": {
+        "op": "fillText",
+        "args": [
+          "BALISE",
+          0,
+          -42.263852242744065
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 194.1556396484375
+        }
+      },
+      "labelGap": 8,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "interactive-props-hangar_patrol.png"
+    },
+    {
+      "name": "mission_hangar_patrol-online",
+      "mission": "mission_hangar_patrol",
+      "seed": 7,
+      "projection": "three-quarter",
+      "state": "online",
+      "sourceId": "prop_colony_relay__three_quarter_online",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_colony_relay__three_quarter_online",
+        "destination": [
+          -22.71767810026385,
+          -36.42040457343887,
+          45.21899736147757,
+          45.21899736147757
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 194.1556396484375
+        },
+        "pivot": {
+          "x": 346,
+          "y": 194.1556396484375
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 150,
+        "oy": 349.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 496,
+        "y": 688
+      },
+      "order": [
+        "rear actor",
+        "prop",
+        "front actor",
+        "BALISE label"
+      ],
+      "label": {
+        "op": "fillText",
+        "args": [
+          "BALISE",
+          0,
+          -42.335971855760775
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 346,
+          "f": 194.1556396484375
+        }
+      },
+      "labelGap": 8,
+      "stateUnchangedDuringRender": true,
+      "aspectPreserved": true,
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "stationaryLoad": {
+        "name": "mission_hangar_patrol-relay",
+        "cameraUnchanged": true,
+        "pendingAuthored": 0,
+        "loadedAuthored": 1
+      },
+      "file": "interactive-props-hangar_patrol.png"
+    }
+  ],
+  "interactions": [
+    {
+      "mission": "mission_extract",
+      "action": "step({interact:true})",
+      "terminalActivated": true,
+      "tick": 1,
+      "originalCoordinatesPreserved": true
+    },
+    {
+      "mission": "mission_extract",
+      "action": "interactCache(run)",
+      "cacheId": "cache_infirmary",
+      "claimed": true,
+      "alarmRaised": true,
+      "originalCoordinatesPreserved": true
+    },
+    {
+      "mission": "mission_salvage",
+      "action": "step({interact:true})",
+      "terminalActivated": true,
+      "tick": 1,
+      "originalCoordinatesPreserved": true
+    },
+    {
+      "mission": "mission_salvage",
+      "action": "interactCache(run)",
+      "cacheId": "cache_infirmary",
+      "claimed": true,
+      "alarmRaised": true,
+      "originalCoordinatesPreserved": true
+    },
+    {
+      "mission": "mission_hangar_patrol",
+      "action": "step({interact:true})",
+      "terminalActivated": true,
+      "tick": 1,
+      "originalCoordinatesPreserved": true
+    }
+  ],
+  "placement": [
+    {
+      "mission": "mission_extract",
+      "meaning": "Measured front shell contacts, excluding the hanging latches; visual 2D marks with a few source pixels of uncertainty.",
+      "contacts": [
+        [
+          {
+            "x": 330.34154175588867,
+            "y": 201.81122701836858
+          },
+          {
+            "x": 358.5267665952891,
+            "y": 201.81122701836858
+          }
+        ],
+        [
+          {
+            "x": 330.34154175588867,
+            "y": 201.7903490740431
+          },
+          {
+            "x": 358.5267665952891,
+            "y": 201.83210496269405
+          }
+        ]
+      ],
+      "deltas": [
+        {
+          "x": 0,
+          "y": -0.02087794432549117
+        },
+        {
+          "x": 0,
+          "y": 0.02087794432546275
+        }
+      ],
+      "toleranceGamePx": 0.1,
+      "preservedBaseScale": true,
+      "pixelIdenticalBodiesClaimed": false
+    },
+    {
+      "mission": "mission_salvage",
+      "meaning": "Measured front shell contacts, excluding the hanging latches; visual 2D marks with a few source pixels of uncertainty.",
+      "contacts": [
+        [
+          {
+            "x": 330.34154175588867,
+            "y": 201.81122701836858
+          },
+          {
+            "x": 358.5267665952891,
+            "y": 201.81122701836858
+          }
+        ],
+        [
+          {
+            "x": 330.34154175588867,
+            "y": 201.7903490740431
+          },
+          {
+            "x": 358.5267665952891,
+            "y": 201.83210496269405
+          }
+        ]
+      ],
+      "deltas": [
+        {
+          "x": 0,
+          "y": -0.02087794432549117
+        },
+        {
+          "x": 0,
+          "y": 0.02087794432546275
+        }
+      ],
+      "toleranceGamePx": 0.1,
+      "preservedBaseScale": true,
+      "pixelIdenticalBodiesClaimed": false
+    }
+  ],
+  "historicalParity": [
+    {
+      "name": "mission_extract-relay",
+      "mission": "mission_extract",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "ff15f4d8223474354ae8a25b07846f0662336622d6a991cb2186d256a3ef4bf5"
+    },
+    {
+      "name": "mission_extract-relay",
+      "mission": "mission_extract",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "ff15f4d8223474354ae8a25b07846f0662336622d6a991cb2186d256a3ef4bf5"
+    },
+    {
+      "name": "mission_extract-relay",
+      "mission": "mission_extract",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "ff15f4d8223474354ae8a25b07846f0662336622d6a991cb2186d256a3ef4bf5"
+    },
+    {
+      "name": "mission_extract-relay",
+      "mission": "mission_extract",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "3563c6ca2a7033b787cc64cd5e51dfe454969dafcd76e02dcf6c16fbd4dfdb28"
+    },
+    {
+      "name": "mission_extract-archive",
+      "mission": "mission_extract",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "b7839ccd840324b90c6b4d91ace18e2b6a2d7f175078717b069840647c2d62cb"
+    },
+    {
+      "name": "mission_extract-archive",
+      "mission": "mission_extract",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "b7839ccd840324b90c6b4d91ace18e2b6a2d7f175078717b069840647c2d62cb"
+    },
+    {
+      "name": "mission_extract-archive",
+      "mission": "mission_extract",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "b7839ccd840324b90c6b4d91ace18e2b6a2d7f175078717b069840647c2d62cb"
+    },
+    {
+      "name": "mission_extract-archive",
+      "mission": "mission_extract",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "28750faf8c00e33f47bd095779c0b995bf19e646ded26874c61e74460e2faab8"
+    },
+    {
+      "name": "mission_salvage-relay",
+      "mission": "mission_salvage",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "7697f6e0d24fb94f73e29417ff4feee9915cbc3eddcc3579e717014c8316d32d"
+    },
+    {
+      "name": "mission_salvage-relay",
+      "mission": "mission_salvage",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "7697f6e0d24fb94f73e29417ff4feee9915cbc3eddcc3579e717014c8316d32d"
+    },
+    {
+      "name": "mission_salvage-relay",
+      "mission": "mission_salvage",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "7697f6e0d24fb94f73e29417ff4feee9915cbc3eddcc3579e717014c8316d32d"
+    },
+    {
+      "name": "mission_salvage-relay",
+      "mission": "mission_salvage",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "8990258e3a5f256716613b3257a15c7a7b6c7f30876e1c0c81bf870d8921072c"
+    },
+    {
+      "name": "mission_salvage-archive",
+      "mission": "mission_salvage",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "b7839ccd840324b90c6b4d91ace18e2b6a2d7f175078717b069840647c2d62cb"
+    },
+    {
+      "name": "mission_salvage-archive",
+      "mission": "mission_salvage",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "b7839ccd840324b90c6b4d91ace18e2b6a2d7f175078717b069840647c2d62cb"
+    },
+    {
+      "name": "mission_salvage-archive",
+      "mission": "mission_salvage",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "b7839ccd840324b90c6b4d91ace18e2b6a2d7f175078717b069840647c2d62cb"
+    },
+    {
+      "name": "mission_salvage-archive",
+      "mission": "mission_salvage",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "28750faf8c00e33f47bd095779c0b995bf19e646ded26874c61e74460e2faab8"
+    },
+    {
+      "name": "mission_hangar_patrol-relay",
+      "mission": "mission_hangar_patrol",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "aef913f3e0ca726a5ad13e5821c90363702afeb6c7b2a69f675f6befd93a030d"
+    },
+    {
+      "name": "mission_hangar_patrol-relay",
+      "mission": "mission_hangar_patrol",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "aef913f3e0ca726a5ad13e5821c90363702afeb6c7b2a69f675f6befd93a030d"
+    },
+    {
+      "name": "mission_hangar_patrol-relay",
+      "mission": "mission_hangar_patrol",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "aef913f3e0ca726a5ad13e5821c90363702afeb6c7b2a69f675f6befd93a030d"
+    },
+    {
+      "name": "mission_hangar_patrol-relay",
+      "mission": "mission_hangar_patrol",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "89ca765044cfadd9958bbd8ae05aae06f9f997ed47f08d1d70bff16960eceb77"
+    }
+  ],
+  "totals": {
+    "scenes": 10,
+    "interactions": 5,
+    "pixelParityComparisons": 20
+  },
+  "files": [
+    {
+      "path": "interactive-props-extract.png",
+      "sha256": "2143f640778d9d833e767e71005ccc730b562568afdad1eedecb9e1be19ae274"
+    },
+    {
+      "path": "interactive-props-salvage.png",
+      "sha256": "ff9c6d37e819096fe3b4d3a4271f2083e1eae72637eea143806d4a4c9430b95b"
+    },
+    {
+      "path": "interactive-props-hangar_patrol.png",
+      "sha256": "8b1dc2269baafc5687b92c22306a412fa1bed3747142e060806563b31157d5fe"
+    }
+  ],
+  "limitations": [
+    "Scenes use genuine mission plans and interaction functions, with player/actor positions staged for inspection.",
+    "The normal generated hostiles are replaced by two stable Bishop-copy fixtures after the interaction, solely for depth inspection.",
+    "No live browser, touch input, HUD DOM or phone test is claimed.",
+    "The ORI images are static state illustrations, not animation or measured 3D geometry."
+  ],
+  "visualReview": {
+    "allBoardsInspected": true,
+    "propsReadablyGrounded": true,
+    "sourceAspectPreserved": true,
+    "opaqueHaloObserved": false,
+    "labelLimitation": "BALISE remains readable and clear of the prop but can cross the torso of an actor immediately behind it in the staged stress scene."
+  }
+}

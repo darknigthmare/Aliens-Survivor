@@ -1,0 +1,740 @@
+{
+  "schema": 1,
+  "script": "scripts/render_enemy_v164.mjs",
+  "renderer": "@napi-rs/canvas",
+  "baselineCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "historicalSourceHashes": {
+    "individual-sprite-registry-current.mjs": "eaa2f742851c43a7504a4310edce6b739889fe4dc0a263ee84258fa2a00f6263",
+    "individual-sprites-v145.mjs": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1",
+    "franchise-art.mjs": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+  },
+  "sourceHashes": {
+    "prototype/franchise-art.mjs": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e",
+    "prototype/individual-sprites-v145.mjs": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1",
+    "prototype/view.mjs": "5df28c33a8516f5f0ece6783b471c3dd277e187882b4778f99bfaa49ade2ff3f",
+    "prototype/franchise-roster.mjs": "5b1c464051c91b1b3574d821cbb30d8d80a1dc797a8e484afbc4493cb7f6fe41",
+    "prototype/castes-v142.mjs": "ea6310646eab594b1a0cfbc67dffecf059e4727f8af732b38262044700e90a60",
+    "prototype/core.mjs": "b94fa94c9b322ac699cce76491d6c35b402ceedb1f1512d2d99fd3b22b4f4d68",
+    "prototype/save.mjs": "8a46b2371ad51284009363eb6c9e08b9c9e6c4b15d9f28193cf50dc355762e66",
+    "prototype/individual-sprite-registry-current.mjs": "a835116f1dc8fd05a8ffc8051e5339ba2392d1c715c564ccbf2e88e939bc4781",
+    "prototype/individual-sprite-registry-v164.mjs": "eba95762ae569f1f1ebd0b7aaf0c7615bd81e6df57f14c58dced3f357eaa589e"
+  },
+  "imageHashes": {
+    "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png": "9249afc596cbf8169146d79c835f4e068b2b18c5cc284c16bdd83a69354ffefe",
+    "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+    "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png": "fbc91708218de9adbda8850d48bfc23cb852e2d19efef08a22693f96fcd9f4ce",
+    "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace",
+    "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png": "06e65da6351a84c647fd30473daa4c6c590b3fd295e3d7d3e974b5c28f232b8b"
+  },
+  "files": [
+    "docs/art/v164/enemy-salvage-east.png",
+    "docs/art/v164/enemy-salvage-west.png",
+    "docs/art/v164/enemy-pose-review.png"
+  ],
+  "scenes": [
+    {
+      "file": "enemy-salvage-east.png",
+      "mission": "mission_salvage",
+      "seed": 5,
+      "tick": 18000,
+      "facing": "east",
+      "camera": {
+        "ox": 654,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "npcSupportPositionsUnchanged": true,
+      "stagedEnemyInputOrder": [
+        {
+          "field": "pnj",
+          "side": "front",
+          "id": 1,
+          "type": "fr_seegson_marshal",
+          "x": 990,
+          "y": 322,
+          "r": 10
+        },
+        {
+          "field": "pnj",
+          "side": "rear",
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "x": 962,
+          "y": 286,
+          "r": 11
+        },
+        {
+          "field": "poste",
+          "side": "front",
+          "id": 3,
+          "type": "fr_joe_hazard",
+          "x": 862,
+          "y": 532,
+          "r": 11
+        },
+        {
+          "field": "poste",
+          "side": "rear",
+          "id": 4,
+          "type": "fr_seegson_marshal",
+          "x": 834,
+          "y": 510,
+          "r": 10
+        }
+      ],
+      "saveUnchanged": true,
+      "saveHash": "8b24f163e3aa088d28781203937ac1b29ad42f983c9563efcd011ee4f6301030",
+      "rng": 5,
+      "details": [
+        {
+          "field": "pnj",
+          "id": "pnj_medecin_colonie__three_quarter_east",
+          "support": {
+            "x": 322,
+            "y": 174.36723665071798
+          },
+          "label": {
+            "op": "fillText",
+            "args": [
+              "PNJ",
+              0,
+              -83.90283400809719
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": {
+            "op": "strokeRect",
+            "args": [
+              -18.5,
+              -76.40283400809719,
+              37,
+              8
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "oneBody": true,
+          "order": [
+            "fr_joe_hazard",
+            "pnj_medecin_colonie",
+            "fr_seegson_marshal",
+            "NPC readout"
+          ]
+        },
+        {
+          "field": "poste",
+          "id": "pnj_technicien_poste__three_quarter_east",
+          "support": {
+            "x": 194,
+            "y": 302.8483583933523
+          },
+          "label": {
+            "op": "fillText",
+            "args": [
+              "ATELIER ×3",
+              0,
+              -69.41160672943357
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 194,
+              "f": 302.8483581542969
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": null,
+          "oneBody": true,
+          "order": [
+            "fr_seegson_marshal",
+            "pnj_technicien_poste",
+            "fr_joe_hazard",
+            "NPC readout"
+          ]
+        }
+      ],
+      "crops": [
+        {
+          "x": 217,
+          "y": 74,
+          "width": 210,
+          "height": 132
+        },
+        {
+          "x": 89,
+          "y": 203,
+          "width": 210,
+          "height": 132
+        }
+      ],
+      "enemyDraws": [
+        {
+          "op": "drawImage",
+          "id": "fr_joe_hazard__three_quarter",
+          "destination": [
+            -20.587498658270427,
+            -63.997710114852076,
+            43.805919223000345,
+            65.70887883450052
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 308,
+            "f": 164.04286193847656
+          },
+          "pivot": {
+            "x": 308,
+            "y": 164.04286193847656
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_seegson_marshal__three_quarter",
+          "destination": [
+            -27.707018053411204,
+            -62.92822966507179,
+            61.11879175137963,
+            64.98897840011008
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 336,
+            "f": 184.69161987304688
+          },
+          "pivot": {
+            "x": 336,
+            "y": 184.69161987304688
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_seegson_marshal__three_quarter",
+          "destination": [
+            -27.707018053411204,
+            -62.92822966507179,
+            61.11879175137963,
+            64.98897840011008
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 180,
+            "f": 292.52398681640625
+          },
+          "pivot": {
+            "x": 180,
+            "y": 292.52398681640625
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_joe_hazard__three_quarter",
+          "destination": [
+            -20.587498658270427,
+            -63.997710114852076,
+            43.805919223000345,
+            65.70887883450052
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 208,
+            "f": 305.1426696777344
+          },
+          "pivot": {
+            "x": 208,
+            "y": 305.1426696777344
+          },
+          "rasterCache": true
+        }
+      ]
+    },
+    {
+      "file": "enemy-salvage-west.png",
+      "mission": "mission_salvage",
+      "seed": 5,
+      "tick": 18000,
+      "facing": "west",
+      "camera": {
+        "ox": 270,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "npcSupportPositionsUnchanged": true,
+      "stagedEnemyInputOrder": [
+        {
+          "field": "pnj",
+          "side": "front",
+          "id": 1,
+          "type": "fr_seegson_marshal",
+          "x": 962,
+          "y": 322,
+          "r": 10
+        },
+        {
+          "field": "pnj",
+          "side": "rear",
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "x": 990,
+          "y": 286,
+          "r": 11
+        },
+        {
+          "field": "poste",
+          "side": "front",
+          "id": 3,
+          "type": "fr_joe_hazard",
+          "x": 834,
+          "y": 532,
+          "r": 11
+        },
+        {
+          "field": "poste",
+          "side": "rear",
+          "id": 4,
+          "type": "fr_seegson_marshal",
+          "x": 862,
+          "y": 510,
+          "r": 10
+        }
+      ],
+      "saveUnchanged": true,
+      "saveHash": "90051db7074085eb357d3d100dd8bc994e976a030375f7902239d7f4cd9516ea",
+      "rng": 5,
+      "details": [
+        {
+          "field": "pnj",
+          "id": "pnj_medecin_colonie__three_quarter_west",
+          "support": {
+            "x": 706,
+            "y": 174.36723665071798
+          },
+          "label": {
+            "op": "fillText",
+            "args": [
+              "PNJ",
+              0,
+              -83.92194177014122
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 706,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": {
+            "op": "strokeRect",
+            "args": [
+              -18.5,
+              -76.42194177014122,
+              37,
+              8
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 706,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "oneBody": true,
+          "order": [
+            "fr_joe_hazard",
+            "pnj_medecin_colonie",
+            "fr_seegson_marshal",
+            "NPC readout"
+          ]
+        },
+        {
+          "field": "poste",
+          "id": "pnj_technicien_poste__three_quarter_west",
+          "support": {
+            "x": 578,
+            "y": 302.8483583933523
+          },
+          "label": {
+            "op": "fillText",
+            "args": [
+              "ATELIER ×3",
+              0,
+              -69.34126256970603
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 578,
+              "f": 302.8483581542969
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": null,
+          "oneBody": true,
+          "order": [
+            "fr_seegson_marshal",
+            "pnj_technicien_poste",
+            "fr_joe_hazard",
+            "NPC readout"
+          ]
+        }
+      ],
+      "crops": [
+        {
+          "x": 601,
+          "y": 74,
+          "width": 210,
+          "height": 132
+        },
+        {
+          "x": 473,
+          "y": 203,
+          "width": 210,
+          "height": 132
+        }
+      ],
+      "enemyDraws": [
+        {
+          "op": "drawImage",
+          "id": "fr_joe_hazard__three_quarter_west",
+          "destination": [
+            -20.983191913421155,
+            -63.71803444716394,
+            43.716761992560045,
+            65.57514298884007
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 720,
+            "f": 164.04286193847656
+          },
+          "pivot": {
+            "x": 720,
+            "y": 164.04286193847656
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_seegson_marshal__three_quarter_west",
+          "destination": [
+            -31.60113195967678,
+            -62.355248951573515,
+            60.58648240120925,
+            64.47278637102367
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 692,
+            "f": 184.69161987304688
+          },
+          "pivot": {
+            "x": 692,
+            "y": 184.69161987304688
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_seegson_marshal__three_quarter_west",
+          "destination": [
+            -31.60113195967678,
+            -62.355248951573515,
+            60.58648240120925,
+            64.47278637102367
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 592,
+            "f": 292.52398681640625
+          },
+          "pivot": {
+            "x": 592,
+            "y": 292.52398681640625
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_joe_hazard__three_quarter_west",
+          "destination": [
+            -20.983191913421155,
+            -63.71803444716394,
+            43.716761992560045,
+            65.57514298884007
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 564,
+            "f": 305.1426696777344
+          },
+          "pivot": {
+            "x": 564,
+            "y": 305.1426696777344
+          },
+          "rasterCache": true
+        }
+      ]
+    }
+  ],
+  "statureReference": {
+    "id": "fr_colonial_agent__three_quarter_east",
+    "targetHeight": 62.92822966507178,
+    "scales": [
+      {
+        "id": "fr_joe_hazard__three_quarter",
+        "radius": 11,
+        "canvasWidth": 43.805919223000345,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 27.977608566252172,
+        "anchor": [
+          0.469970703125,
+          0.9739583333333334
+        ]
+      },
+      {
+        "id": "fr_joe_hazard__three_quarter_west",
+        "radius": 11,
+        "canvasWidth": 43.716761992560045,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 26.084903884232606,
+        "anchor": [
+          0.47998046875,
+          0.9716796875
+        ]
+      },
+      {
+        "id": "fr_seegson_marshal__three_quarter",
+        "radius": 10,
+        "canvasWidth": 61.11879175137963,
+        "alphaHeight": 62.92822966507179,
+        "alphaWidth": 45.638045156457814,
+        "anchor": [
+          0.45333059210526316,
+          0.9682907965970611
+        ]
+      },
+      {
+        "id": "fr_seegson_marshal__three_quarter_west",
+        "radius": 10,
+        "canvasWidth": 60.58648240120925,
+        "alphaHeight": 62.928229665071775,
+        "alphaWidth": 44.79214447260454,
+        "anchor": [
+          0.5215871710526315,
+          0.9671561051004637
+        ]
+      }
+    ]
+  },
+  "parity": [
+    {
+      "label": "fr_joe_hazard east pending",
+      "pixelsIdentical": true,
+      "currentSha256": "5029e778464146c3372fcea4dc55e2cfc6b3a5a717db7ecaabb4e467578c9275",
+      "baselineSha256": "5029e778464146c3372fcea4dc55e2cfc6b3a5a717db7ecaabb4e467578c9275",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_joe_hazard east failed",
+      "pixelsIdentical": true,
+      "currentSha256": "5029e778464146c3372fcea4dc55e2cfc6b3a5a717db7ecaabb4e467578c9275",
+      "baselineSha256": "5029e778464146c3372fcea4dc55e2cfc6b3a5a717db7ecaabb4e467578c9275",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_joe_hazard west pending",
+      "pixelsIdentical": true,
+      "currentSha256": "4676b951a2e9cf39eff283695f284ffebd7739613593b2ce43732a2fb572f6de",
+      "baselineSha256": "4676b951a2e9cf39eff283695f284ffebd7739613593b2ce43732a2fb572f6de",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_joe_hazard west failed",
+      "pixelsIdentical": true,
+      "currentSha256": "4676b951a2e9cf39eff283695f284ffebd7739613593b2ce43732a2fb572f6de",
+      "baselineSha256": "4676b951a2e9cf39eff283695f284ffebd7739613593b2ce43732a2fb572f6de",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_seegson_marshal east pending",
+      "pixelsIdentical": true,
+      "currentSha256": "4f2f59dd05e739f35fa43fea441e8700b237d7a11710cb3042e80035cf55a75d",
+      "baselineSha256": "4f2f59dd05e739f35fa43fea441e8700b237d7a11710cb3042e80035cf55a75d",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_seegson_marshal east failed",
+      "pixelsIdentical": true,
+      "currentSha256": "4f2f59dd05e739f35fa43fea441e8700b237d7a11710cb3042e80035cf55a75d",
+      "baselineSha256": "4f2f59dd05e739f35fa43fea441e8700b237d7a11710cb3042e80035cf55a75d",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_seegson_marshal west pending",
+      "pixelsIdentical": true,
+      "currentSha256": "a3fcd82171f20b46af9c78263491ac69e5cf59f7817bcf82969bf33e495f49c5",
+      "baselineSha256": "a3fcd82171f20b46af9c78263491ac69e5cf59f7817bcf82969bf33e495f49c5",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_seegson_marshal west failed",
+      "pixelsIdentical": true,
+      "currentSha256": "a3fcd82171f20b46af9c78263491ac69e5cf59f7817bcf82969bf33e495f49c5",
+      "baselineSha256": "a3fcd82171f20b46af9c78263491ac69e5cf59f7817bcf82969bf33e495f49c5",
+      "differingPixels": 0
+    },
+    {
+      "label": "Marshal dorsal 0",
+      "pixelsIdentical": true,
+      "currentSha256": "eba764d71b831907ce63df83fbb31ffca81aef21fb6896859fef0f33687e26a0",
+      "baselineSha256": "eba764d71b831907ce63df83fbb31ffca81aef21fb6896859fef0f33687e26a0",
+      "differingPixels": 0
+    },
+    {
+      "label": "Marshal dorsal 1.5707963267948966",
+      "pixelsIdentical": true,
+      "currentSha256": "bc4c2421488458201c9f68a06ddbac9d000e0ff5fa34245f18f051a33377769d",
+      "baselineSha256": "bc4c2421488458201c9f68a06ddbac9d000e0ff5fa34245f18f051a33377769d",
+      "differingPixels": 0
+    },
+    {
+      "label": "Marshal dorsal 3.141592653589793",
+      "pixelsIdentical": true,
+      "currentSha256": "3b2cb1a296ed490d66d9c2d0b9c881535620ec9e3485d182162b5f706dd17c1d",
+      "baselineSha256": "3b2cb1a296ed490d66d9c2d0b9c881535620ec9e3485d182162b5f706dd17c1d",
+      "differingPixels": 0
+    },
+    {
+      "label": "Marshal dorsal -1.5707963267948966",
+      "pixelsIdentical": true,
+      "currentSha256": "12b89be87e8d7d415162f539e78e2351b71e316635d06b4a80e512a74eacaba3",
+      "baselineSha256": "12b89be87e8d7d415162f539e78e2351b71e316635d06b4a80e512a74eacaba3",
+      "differingPixels": 0
+    },
+    {
+      "label": "Joe dorsal pending tactical fallback",
+      "pixelsIdentical": true,
+      "currentSha256": "2cae74a59e5d60691159a2aa95320f19650d630c451af53d080242e3e54d6f80",
+      "baselineSha256": "2cae74a59e5d60691159a2aa95320f19650d630c451af53d080242e3e54d6f80",
+      "differingPixels": 0
+    },
+    {
+      "label": "Joe dorsal failed tactical fallback",
+      "pixelsIdentical": true,
+      "currentSha256": "2cae74a59e5d60691159a2aa95320f19650d630c451af53d080242e3e54d6f80",
+      "baselineSha256": "2cae74a59e5d60691159a2aa95320f19650d630c451af53d080242e3e54d6f80",
+      "differingPixels": 0
+    },
+    {
+      "label": "Joe historical inspection 0",
+      "pixelsIdentical": true,
+      "currentSha256": "e202dafecd65b85ff3fdb845303b64cf94a4bc97e5559fd9c61a00e20f1f940e",
+      "baselineSha256": "e202dafecd65b85ff3fdb845303b64cf94a4bc97e5559fd9c61a00e20f1f940e",
+      "differingPixels": 0
+    },
+    {
+      "label": "Joe historical inspection 3.141592653589793",
+      "pixelsIdentical": true,
+      "currentSha256": "7787e165729634777ae1b68d9e8fff736a2ef9aecc52f3a8f099b96629995a09",
+      "baselineSha256": "7787e165729634777ae1b68d9e8fff736a2ef9aecc52f3a8f099b96629995a09",
+      "differingPixels": 0
+    }
+  ],
+  "intentionalDorsalRevision": {
+    "subjectId": "fr_joe_hazard",
+    "previousView": "fr_joe_hazard",
+    "activeView": "fr_joe_hazard__topdown_revised",
+    "oldSha256": "2933131c255db1289a368f9255670849c302db72312a15c6a7732e18dc20c842",
+    "newSha256": "bba17f99b7b18648a32d4b314711e253e43d9f17ee579cab64679d59dee4cb1d",
+    "oldAlphaWidth": 36,
+    "newAlphaWidth": 36,
+    "newAlphaHeight": 38.306636155606405,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "collisionRadius": 11
+  },
+  "routeEvidence": {
+    "sourceWork": "G14",
+    "mission": "mission_salvage",
+    "role": "archive_pool",
+    "joeFromSeconds": 300,
+    "marshalGateSeconds": 45,
+    "dedicatedG14FilmMission": false,
+    "joeBefore300": null,
+    "joeAt300": "fr_joe_hazard",
+    "marshalAt46": "fr_seegson_marshal"
+  },
+  "targetedTests": "prototype/enemy-art-v164.test.mjs",
+  "limits": [
+    "Native Canvas staged snapshots, not a browser playthrough or an automatic encounter recording. Scene tick is staged at 300 seconds; pool thresholds are checked independently.",
+    "Real seed-5 grid, NPC support points, terrain pass and enemy renderer. Four enemies are placed using addEnemy on verified walkable cells to test both depth orders.",
+    "The view.mjs terrain/actor/annotation pass is executed without DOM bootstrap; unrelated empty effects and interface widgets are inert. Mission terrain cache is bypassed for these oblique snapshots.",
+    "Historical renderer, selector and catalogue are pinned to V163. Other imported dependencies and historical sprite batch files use the checked-out project; this is a bounded pixel comparison, not a historical application rebuild.",
+    "Joe dorsal change is intentional. Marshal dorsal, historical Joe direct inspection and loading/error tactical fallbacks have exact native pixel parity in the recorded cases.",
+    "Fixed two-flank poses do not imply authored north/south views, locomotion or action animation. No mirroring, collision, saves, RNG or spawn rule is introduced.",
+    "Technical support anchors and stature are approved; source gaps at shoes/back and small costume details remain. GENERATED_REVIEW_PENDING is unchanged."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 164,
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "prototype/*.test.mjs"
+  ],
+  "files": 219,
+  "exitCode": 0,
+  "seconds": 91.74,
+  "tests": 1921,
+  "pass": 1921,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "prototypeSha256Before": "6404b742c6cbaeeb95194745845635d9e833125cc7641e626a301be351a5a710",
+  "prototypeSha256After": "6404b742c6cbaeeb95194745845635d9e833125cc7641e626a301be351a5a710",
+  "sourcesStable": true
+}

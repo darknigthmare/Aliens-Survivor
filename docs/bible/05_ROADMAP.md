@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.64 — 14 décembre 2026
+
+Le [lot V164](201_V164_OBJETS_ET_TENUES_ISOLATION.md) retient neuf sorties originales : quatre états d’objets ORI et cinq vues de deux rôles G14 existants. Les props passent dans la profondeur des acteurs tout en gardant leurs secours V113 ; la caisse ouverte recale sa coque avec une ancre mesurée. Joe de protection et Marshal possèdent leurs flancs est/ouest, et le dorsal corrigé du Joe reste additif. Les sources primaires, les captures réhébergées et les parties de costume encore reconstruites sont distinguées. Les neuf appels ont réussi sans refus. Le catalogue atteint **234 entrées, 221 fichiers distincts et 172 sujets**, pour **799 PNG d’assets** ; les ennemis sont couverts à **38/94**, avec **56 manques**. Les 1 921 tests Node, 23 validations Python, six autonomes et 279 destinations empaquetées passent. Animation, références complètes du dos et des bottes, cadence sur appareils et approbation artistique restent ouverts.
+
 ## Suivi V1.63 — 14 décembre 2026
 
 Le [lot V163](200_V163_ARCHITECTURE_ET_PAREMENTS.md) ajoute trois élévations sud de modules existants : pilier et niche Engineer, paroi du Derelict. Leur montage de 32 unités utilise des repères mesurés, conserve les proportions, sort la hauteur du cache de sol et suit la profondeur des acteurs. Les images reprennent les caps V145 avec des références photographiques de production inspectées ; les dimensions du film et une caméra optique exacte ne sont pas certifiées. Cinq appels réussis donnent trois PNG retenus et deux résultats intermédiaires non retenus, sans refus. Le catalogue compte **225 entrées, 212 fichiers distincts et 170 sujets**, pour **790 PNG d’assets**. La couverture individuelle des ennemis demeure **36/94**. Autres normales, angles supplémentaires, contrôle de cadence sur appareils et approbation artistique restent ouverts.

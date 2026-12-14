@@ -1,8 +1,8 @@
 # Index de la bible
 
-**Version v1.63 (bible, architecture et parements).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.64 (bible, objets et tenues d’Isolation).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
-**Nouveau lot :** [200 — Architecture, parements et profondeur](200_V163_ARCHITECTURE_ET_PAREMENTS.md).
+**Nouveau lot :** [201 — Objets interactifs et tenues d’Isolation](201_V164_OBJETS_ET_TENUES_ISOLATION.md).
 
 **Livraison actuelle :** [199 — PNJ en trois quarts et synthétique original](199_V162_PNJ_ET_SYNTHETIQUE.md) · [198 — Générateurs en trois quarts et profondeur](198_V161_GENERATEURS_ET_PROFONDEUR.md) · [197 — Rhino des Archives et agent colonial](197_V160_RHINO_ET_AGENT_COLONIAL.md) · [196 — Auriga, costume dorsal et orientations](196_V159_AURIGA_ET_DIRECTIONS.md) · [195 — tenues cohérentes et soldat de l’Auriga](195_V158_TENUES_ET_AURIGA.md) · [194 — Call, récupération, flancs des véhicules et secours](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) · [193 — Snake, Bishop, véhicules et effets](193_V156_CASTES_VEHICULES_ET_EFFETS.md) · [192 — Mantis, Cheyenne, décors et météo](192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md) · [191 — personnages et générateur en trois quarts](191_V154_PERSONNAGES_ET_GENERATEUR.md) · [190 — synthétiques et extraction en trois quarts](190_V153_SYNTHETIQUES_ET_EXTRACTION.md) · [189 — Facehuggers, Warden et terrain](189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md) · [188 — créatures et raccordement aux missions](188_V151_CREATURES_RACCORDEMENT_MISSIONS.md) · [187 — films et Pathogen en trois quarts](187_V150_FILMS_ET_PATHOGEN_TROIS_QUARTS.md) · [186 — vues complémentaires et cycles restaurés](186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md) · [185 — nouvelles vues et profils des Archives](185_V148_CREATURES_VUES_ET_ARCHIVES.md) · [184 — castes et vue de trois quarts en mission](184_V147_CASTES_PERSPECTIVE_MISSION.md) · [183 — complément de créatures V1.46](183_V146_COMPLEMENT_CREATURES.md) · [182 — exports individuels V1.45](182_V145_SPRITES_INDIVIDUELS.md).
 
@@ -65,6 +65,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 198 | [Générateurs en trois quarts et profondeur V1.61](198_V161_GENERATEURS_ET_PROFONDEUR.md) | 82 |
 | 199 | [PNJ en trois quarts et synthétique original V1.62](199_V162_PNJ_ET_SYNTHETIQUE.md) | 99 |
 | 200 | [Architecture, parements et profondeur V1.63](200_V163_ARCHITECTURE_ET_PAREMENTS.md) | 79 |
+| 201 | [Objets interactifs et tenues d’Isolation V1.64](201_V164_OBJETS_ET_TENUES_ISOLATION.md) | 102 |
 | 196 | [Auriga, costume dorsal et orientations V1.59](196_V159_AURIGA_ET_DIRECTIONS.md) | 102 |
 | 195 | [Tenues cohérentes et soldat de l’Auriga V1.58](195_V158_TENUES_ET_AURIGA.md) | 106 |
 | 194 | [Call, récupération, flancs des véhicules et secours V1.57](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) | 115 |

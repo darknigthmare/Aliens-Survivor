@@ -54,9 +54,14 @@ function paint() {
   const architectureFace=entries.some(([,candidate])=>(candidate.subjectId??candidate.id)===(e.subjectId??id)&&candidate.runtimeUse==="authored_architecture_face");
   if(architectureFace)$("view-coverage").textContent="Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.";
   if(e.runtimeUse==="authored_architecture_face")$("projection").textContent="Trois quarts · parement sud en coupe basse";
+  const propStateLabel=({standby:"veille",online:"actif",sealed:"scellée",open:"ouverte"})[e.propState];
+  if(e.runtimeUse==="authored_interactive_prop_state"){
+    $("view-coverage").textContent="Trois quarts : état "+propStateLabel+" dessiné pour la scène fixe, sans miroir. Zénithale : les images V113 restent utilisées en mission ; elles ne sont pas ajoutées au catalogue individuel. L’état change après interaction.";
+    $("projection").textContent="Trois quarts · scène fixe face sud";
+  }
   $("source-work").textContent=e.sourceWork??e.work??e.source??e.origin??"voir la fiche de production";
-  $("pose-caption").textContent=e.displayOnly?"Modèle d’inspection":e.runtimeUse==="authored_architecture_face"?"Module architectural · face sud":"Pose initiale";
-  const uses={authored_architecture_face:"Parement sud raccordé · profondeur du terrain",authored_vehicle_renderer:"Véhicule raccordé · vue "+vehicleDirection+" "+vehicleState,authored_environment_renderer:"Structure de refroidissement raccordée · trois quarts",briefing:"Illustration du briefing du Derelict",authored_film_renderer:"Cycles de créature dédiés dans le jeu",existing_animated_weapon:"Galerie · couches d’arme animées existantes en jeu",gallery_existing_mount:"Galerie · engin monté existant en jeu",gallery_existing_effect:"Galerie · effet au sol existant en jeu"};
+  $("pose-caption").textContent=e.displayOnly?"Modèle d’inspection":e.runtimeUse==="authored_interactive_prop_state"?"État "+propStateLabel:e.runtimeUse==="authored_architecture_face"?"Module architectural · face sud":"Pose initiale";
+  const uses={authored_interactive_prop_state:"Objet interactif raccordé · état "+propStateLabel,authored_architecture_face:"Parement sud raccordé · profondeur du terrain",authored_vehicle_renderer:"Véhicule raccordé · vue "+vehicleDirection+" "+vehicleState,authored_environment_renderer:"Structure de refroidissement raccordée · trois quarts",briefing:"Illustration du briefing du Derelict",authored_film_renderer:"Cycles de créature dédiés dans le jeu",existing_animated_weapon:"Galerie · couches d’arme animées existantes en jeu",gallery_existing_mount:"Galerie · engin monté existant en jeu",gallery_existing_effect:"Galerie · effet au sol existant en jeu"};
   $("runtime-use").textContent=uses[e.runtimeUse]??(e.displayOnly?"Galerie d’inspection":e.category==="prop"?"Décor ou objet raccordé":"Rendu raccordé · animations à compléter");
   if(individualSpriteForView(e.subjectId??id,e.projection??"topdown")?.supersedesView===id)$("runtime-use").textContent="Vue historique conservée ; la mission utilise la tenue actuelle.";
   $("source-link").href=e.src;$("file-size").textContent=ready?resource.image.naturalWidth+" × "+resource.image.naturalHeight+" px":"—";

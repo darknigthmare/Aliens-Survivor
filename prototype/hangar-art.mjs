@@ -1,4 +1,5 @@
 import {doorCenter, TILE} from "./core.mjs";
+import {interactivePropArtwork,drawInteractivePropArtwork} from "./interactive-prop-art-v164.mjs";
 
 export function loadHangarSprites() {
   const sprites = {};
@@ -72,7 +73,13 @@ export function drawBulkhead(ctx, def, open, sprites) {
   ctx.restore();
 }
 
-export function drawRelay(ctx, relay, sprites) {
+export function drawRelay(ctx, relay, sprites, paintActor) {
+  const art=interactivePropArtwork(ctx,"prop_colony_relay",relay.activated?"online":"standby");
+  if(art){
+    const draw=()=>drawInteractivePropArtwork(ctx,art,relay.x,relay.y);
+    if(paintActor)paintActor(relay.y,draw);else draw();
+    return art;
+  }
   const sprite = relay.activated ? sprites.relay_online : sprites.relay_standby;
   if (!drawReady(ctx, sprite, relay.x-22, relay.y-22, 44, 44)) {
     ctx.fillStyle = relay.activated ? "#3b8063" : "#b78436";
@@ -80,7 +87,13 @@ export function drawRelay(ctx, relay, sprites) {
   }
 }
 
-export function drawArchive(ctx, cache, sprites) {
+export function drawArchive(ctx, cache, sprites, paintActor) {
+  const art=interactivePropArtwork(ctx,"prop_archive_case",cache.claimed?"open":"sealed");
+  if(art){
+    const draw=()=>drawInteractivePropArtwork(ctx,art,cache.x,cache.y);
+    if(paintActor)paintActor(cache.y,draw);else draw();
+    return art;
+  }
   const sprite = cache.claimed ? sprites.archive_open : sprites.archive_sealed;
   // Both PNGs share a base anchor below the raised lid.
   if (!drawReady(ctx, sprite, cache.x-24, cache.y-31, 48, 48)) {

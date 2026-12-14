@@ -1,0 +1,188 @@
+{
+  "version": 164,
+  "baseCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "references": [
+    {
+      "subjectId": "prop_colony_relay",
+      "propState": "standby",
+      "historicalEntity": "colony_relay",
+      "historicalManifest": "data/hangar-props.v113.json",
+      "path": "assets/environment/colony_hangar/v113/relay_standby.png",
+      "sha256": "1e9bd5d98acbfaf6cb4cccb8ea0250af3529db5e4e74f8d1fb5ad942fbd31639",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alphaBounds32": [
+        17,
+        40,
+        495,
+        473
+      ],
+      "sourceWork": "ORI",
+      "master": "masters/hangar_v113/relay.png",
+      "masterSha256": "6ffb47b5bcd3b3222fa5a6a39b65a541d12855df3314f216fb3701499ef8ffb1",
+      "isPhotographicReference": false,
+      "role": "Existing original game design and state registration; no measured film prop geometry."
+    },
+    {
+      "subjectId": "prop_colony_relay",
+      "propState": "online",
+      "historicalEntity": "colony_relay",
+      "historicalManifest": "data/hangar-props.v113.json",
+      "path": "assets/environment/colony_hangar/v113/relay_online.png",
+      "sha256": "c94ea72a598a00c488c10c99b47855c3ca2070ec4295deea2537254697eac050",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alphaBounds32": [
+        17,
+        40,
+        495,
+        473
+      ],
+      "sourceWork": "ORI",
+      "master": "masters/hangar_v113/relay.png",
+      "masterSha256": "6ffb47b5bcd3b3222fa5a6a39b65a541d12855df3314f216fb3701499ef8ffb1",
+      "isPhotographicReference": false,
+      "role": "Existing original game design and state registration; no measured film prop geometry."
+    },
+    {
+      "subjectId": "prop_archive_case",
+      "propState": "sealed",
+      "historicalEntity": "archive_case",
+      "historicalManifest": "data/hangar-props.v113.json",
+      "path": "assets/environment/colony_hangar/v113/archive_sealed.png",
+      "sha256": "ef58e1db8a4afb0aad05744403d090120c2951e1966e98088e0b72e59f057e80",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alphaBounds32": [
+        49,
+        171,
+        463,
+        496
+      ],
+      "sourceWork": "ORI",
+      "master": "masters/hangar_v113/archive_case.png",
+      "masterSha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346",
+      "isPhotographicReference": false,
+      "role": "Existing original game design and state registration; no measured film prop geometry."
+    },
+    {
+      "subjectId": "prop_archive_case",
+      "propState": "open",
+      "historicalEntity": "archive_case",
+      "historicalManifest": "data/hangar-props.v113.json",
+      "path": "assets/environment/colony_hangar/v113/archive_open.png",
+      "sha256": "49d306816c9e97ef8a0997f31693fb4c5cc4552484bceb1ca010440570df446c",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alphaBounds32": [
+        46,
+        28,
+        466,
+        496
+      ],
+      "sourceWork": "ORI",
+      "master": "masters/hangar_v113/archive_case.png",
+      "masterSha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346",
+      "isPhotographicReference": false,
+      "role": "Existing original game design and state registration; no measured film prop geometry."
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-HazmatWJ2",
+      "filename": "HazmatWJ2.png",
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/f/f5/HazmatWJ2.png/revision/latest?cb=20260710120529",
+      "sourcePage": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "sha256": "1509cd97f0f1be05927360cb10359b889f3fc1feec7aae39c90d0c410599ae56",
+      "bytes": 169184,
+      "sourceWork": "G14",
+      "sourceClass": "released_game_capture_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "Hazard Joe frontal, crown enclosed by orange hood with black face seal, central zip, circular fitting on anatomical upper-left chest and second lower-right torso, black gloves and shoulder reinforcements. Boots cropped.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-HazmatWJ1",
+      "filename": "HazmatWJ1.jpg",
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/9/95/HazmatWJ1.jpg/revision/latest?cb=20260710120458",
+      "sourcePage": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "sha256": "66b1122abff8dbcda549008bfae1ad44e032fa57a2b846205ffd69f457c67ffd",
+      "bytes": 31544,
+      "sourceWork": "G14",
+      "sourceClass": "released_game_capture_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "Close face/hood/zip/shoulder reinforcement. No lower body or rear.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-jack-perry-joe-04",
+      "filename": "jack-perry-joe-04.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/010/120/267/large/jack-perry-joe-04.jpg?1522692504",
+      "sourcePage": "https://sinhouse.artstation.com/projects/zlvVD",
+      "sha256": "c228337209b06f331573a08b8f017c8745a7c22fb0c5b111fadc5e4b8c682ba0",
+      "bytes": 157766,
+      "sourceWork": "G14",
+      "sourceClass": "primary_production_artist",
+      "inspectedBeforeGeneration": true,
+      "role": "Final standard Joe face and work jacket; face/material anatomy reference only. NOT Hazard costume.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-sega-waits-final",
+      "filename": "sega-waits-final.jpg",
+      "url": "https://alienisolation.sega.jp/img/news150508_1_11.jpg",
+      "sourcePage": "https://alienisolation.sega.jp/story.html",
+      "sha256": "434bb27bb2b37cc78bb4fe28df0549c11f81656a57c4c07554b284220fbf8c4d",
+      "bytes": 43694,
+      "sourceWork": "G14",
+      "sourceClass": "primary_publisher_final_game",
+      "inspectedBeforeGeneration": true,
+      "role": "Waits: navy jacket, pale blue shirt and black tie, gold round collar pins, MARSHAL cap, circular upper-left-arm Marshal/Sevastopol patch, compact square-housed revolver in right trigger hand/left support. Upper body only.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-alien-isolation-screenshot-061",
+      "filename": "alien-isolation-screenshot-061.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-061.jpg",
+      "sourcePage": "https://www.avpgalaxy.net/games/alien-isolation/gallery/screenshots/",
+      "sha256": "74cecd642a14b9896faf98f02ae46e5703fa4fd24f2dcc6578c7f996162aba19",
+      "bytes": 888005,
+      "sourceWork": "G14",
+      "sourceClass": "publisher_screenshot_rehosted_secondary",
+      "inspectedBeforeGeneration": true,
+      "role": "Waits costume, star badge at anatomical left breast, gray trousers. Lower shoes are cropped; official provenance asserted by archive, original publisher URL not traced for this copy.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-alien-isolation-screenshot-066",
+      "filename": "alien-isolation-screenshot-066.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-066.jpg",
+      "sourcePage": "https://www.avpgalaxy.net/games/alien-isolation/gallery/screenshots/",
+      "sha256": "6d3487e8c99e284c4a41d6f1e525c1bdf26cce4e3cda12b39125bae5f849996b",
+      "bytes": 842860,
+      "sourceWork": "G14",
+      "sourceClass": "publisher_screenshot_rehosted_secondary",
+      "inspectedBeforeGeneration": true,
+      "role": "Close-up of cap, face, shirt, collar pins, left chest star and worn dark jacket.",
+      "imagePublishedInRepository": false
+    }
+  ],
+  "characterSourceAudit": "docs/art/v164/character-source-audit.json",
+  "notes": [
+    "ORI props reuse established V113 game designs, not film-measured geometry.",
+    "Primary SEGA final-game uniform and Jack Perry face references remain distinct from community or secondary-hosted captures.",
+    "External reference images remain outside the repository; only origins, hashes and inspection observations are published."
+  ]
+}

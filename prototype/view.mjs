@@ -88,6 +88,7 @@ prepareOfflineNavigation(()=>{
 });
 import {loadOutpostFixtures, drawOutpostFixtures, drawFloorZones} from "./outpost-fixtures.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
+import {drawInteractivePropLabel} from "./interactive-prop-art-v164.mjs";
 
 prepareFieldAudio();
 initM577Viewer();
@@ -1061,10 +1062,15 @@ function render(){
   if (!station) drawShoulderLamp(ctx,s);
   if (!station) circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
   if (s.missionId===SURVIVAL_APC_MISSION) drawConvoyApc(s.exit,canExtract(s));
-  if ((!drill || patrol) && !s.betty && !s.closed) drawRelay(ctx,s.terminal,hangarSprites);
+  const terrainActors=[],terrainOverlays=[];
+  const relayArtwork=(!drill||patrol)&&!s.betty&&!s.closed
+    ?drawRelay(ctx,s.terminal,hangarSprites,(y,draw)=>terrainActors.push({y,draw})):null;
   if (patrol) {
-    ctx.fillStyle = "#e1d4a0";
-    ctx.fillText("BALISE",s.terminal.x-23,s.terminal.y-23);
+    if(relayArtwork)terrainOverlays.push(()=>drawInteractivePropLabel(ctx,relayArtwork,s.terminal.x,s.terminal.y,"BALISE"));
+    else {
+      ctx.fillStyle = "#e1d4a0";
+      ctx.fillText("BALISE",s.terminal.x-23,s.terminal.y-23);
+    }
   }
   for (const chest of s.chests){
     drawEvolutionChest(ctx,chest,hangarSprites);
@@ -1076,14 +1082,13 @@ function render(){
   for (const crate of s.crates) drawCommonCrate(crate);
   dessinerButin(ctx,s); // v1.43 : casiers et ramassages (BLOCKOUT)
   dessinerGenre2(ctx,s); // v1.43, second lot : lieux nommés et largage (BLOCKOUT)
-  const terrainActors=[],terrainOverlays=[];
   dessinerArchitectureQuartiers(ctx,s,(y,draw)=>terrainActors.push({y,draw}),{x:ox,y:oy,w:W,h:worldHeight});
   dessinerTerrain(ctx,s,(y,draw)=>terrainActors.push({y,draw}),draw=>terrainOverlays.push(draw));
   dessinerQuartiers(ctx,s); // v1.44 : voile des quartiers fermés, sas, commandes, libellés (BLOCKOUT)
   for (const alert of s.ventAlerts) drawVentAlert(alert);
   dessinerVaguesV143(ctx,s);
   if(s.closed)dessinerFlecheObjectif(ctx,s); // flèche vers la balise en cours (BLOCKOUT)
-  if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites);
+  if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites,(y,draw)=>terrainActors.push({y,draw}));
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
   for (const pool of s.acid) drawAcid(ctx,pool,s.tick,acidSprites);
   if (s.archiveRemains) drawArchiveRemains(ctx,s.archiveRemains,s.tick,outpostContacts,refreshFieldSettings());
