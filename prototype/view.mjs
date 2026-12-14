@@ -1076,7 +1076,8 @@ function render(){
   for (const crate of s.crates) drawCommonCrate(crate);
   dessinerButin(ctx,s); // v1.43 : casiers et ramassages (BLOCKOUT)
   dessinerGenre2(ctx,s); // v1.43, second lot : lieux nommés et largage (BLOCKOUT)
-  dessinerTerrain(ctx,s); // v1.44 : portes, soudures, flaques, vapeur, cuves, générateurs (BLOCKOUT)
+  const terrainActors=[],terrainOverlays=[];
+  dessinerTerrain(ctx,s,(y,draw)=>terrainActors.push({y,draw}),draw=>terrainOverlays.push(draw));
   dessinerQuartiers(ctx,s); // v1.44 : voile des quartiers fermés, sas, commandes, libellés (BLOCKOUT)
   for (const alert of s.ventAlerts) drawVentAlert(alert);
   dessinerVaguesV143(ctx,s);
@@ -1162,7 +1163,7 @@ function render(){
     ])if(e.type===kind&&windup>0)circle(e.x,e.y,e.r+7,null,color);
     if(e.type==="elite"){ctx.fillStyle="#c57c78";ctx.fillRect(e.x-20,e.y-25,40*Math.min(1,Math.max(0,e.hp/(e.enrageAt?e.enrageAt/.4:e.finalElite===false?185:220))),3);}
     ctx.globalAlpha=beforeAlpha;};
-  const actors=s.enemies.map(e=>({y:e.y,draw:()=>drawContact(e)}));
+  const actors=[...terrainActors,...s.enemies.map(e=>({y:e.y,draw:()=>drawContact(e)}))];
   if(brood)actors.push({y:s.enemies.find(e=>e.type==="queen")?.y??p.y,draw:()=>drawBroodQueen(ctx,s,broodSprites)});
   if(station)actors.push({y:p.y,draw:()=>drawStationPeopleAndProps(ctx,s,stationSprites)});
   else {
@@ -1171,6 +1172,7 @@ function render(){
     actors.push({y:p.y,draw:()=>{drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s)||drawLot2Arme(ctx,s)||drawLot3Arme(ctx,s)||drawLot4Arme(ctx,s)||drawIndividualWeapon(ctx,s);}});
   }
   for(const actor of sy===1?actors:depthSorted(actors))actor.draw();
+  for(const draw of terrainOverlays)draw();
   drawAcidShield(ctx,s,reducedOrdnance);
   drawHuggerGrab(ctx,s,facehuggerSprites);
   if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));

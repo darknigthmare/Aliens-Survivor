@@ -1,0 +1,177 @@
+{
+  "version": 161,
+  "passed": true,
+  "web": true,
+  "standalonePages": 6,
+  "assetHashChecks": 8,
+  "uniqueFileAndBuildHashChecks": 8,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_web.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.58,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 4.14,
+      "stdout": "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Accueil.html — 148 modules, 227 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.51,
+      "stdout": "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Marine.html — 98 modules, 256 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.12,
+      "stdout": "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.44,
+      "stdout": "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Individuels.html — 60 modules, 204 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.17,
+      "stdout": "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor.html — 147 modules, 700 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.55,
+      "stdout": "/workspace/scratch/2169bfb9f440/v161/builds/Aliens-Survivor-Expeditions.html — 201 modules, 469 ressources de module\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "build": "web",
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161"
+    },
+    {
+      "build": "web",
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68"
+    }
+  ],
+  "webRuntimeModuleChecks": [
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "465dd8d48a5eedf5393da5afc335cfb1eebe235c0d6d5d7ad98005027f523e52"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "0ad20002403f95977dbb0c664af83a7c82563a3435414f7b5fae52133469afe2"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v161.mjs",
+      "sha256": "8e34c45ab58b0fc97158c42ee5e651a8612edee2355524fb7256e97f5b1161d4"
+    },
+    {
+      "path": "prototype/generator-art-v161.mjs",
+      "sha256": "889bada8cc20720ec52ec8c3423e6d2f78d87f0cdca1b4efe6abb6b6342a41b1"
+    },
+    {
+      "path": "prototype/world-generator-art.mjs",
+      "sha256": "75e0d0c4b4c471de2a0d0043595cb6adceef4efd5c50075cb63464457c0fe124"
+    },
+    {
+      "path": "prototype/world-render.mjs",
+      "sha256": "77f47b6661053d2cad318c9a54aee31b6edd2e2224008b4d11bca9700d3fe69e"
+    },
+    {
+      "path": "prototype/terrain-v144.mjs",
+      "sha256": "9477c010b54380e4462ff530fcec3c441abc91a6697379e89476ba56812c4684"
+    },
+    {
+      "path": "prototype/view.mjs",
+      "sha256": "c4447552f89da1d4bed12a46b7ba9a609e0fbfaf4e8fc95937e52fa2e4aabaff"
+    }
+  ],
+  "limitations": [
+    "Standalone files built and exact image bytes verified. No interactive browser or device playtest is claimed."
+  ]
+}

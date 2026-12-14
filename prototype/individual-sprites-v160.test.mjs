@@ -44,9 +44,12 @@ test("V160 keeps all211 historical definitions and routes, with distinct origina
   const batch=INDIVIDUAL_SPRITE_BATCHES[160];assert.ok(batch);assert.deepEqual(Object.keys(batch).sort(),manifest.entries.map(entry=>entry.id).sort());
   for(const entry of history)assert.equal(INDIVIDUAL_SPRITES[entry.id],entry);
   const before=createProjectionIndex(Object.fromEntries(history.map(entry=>[entry.id,entry])));
+  // This assertion describes the V160 delivery. Later additive batches may
+  // supply previously missing views without rewriting any V160 definition.
+  const throughV160=createProjectionIndex(Object.fromEntries([...history,...Object.values(batch)].map(entry=>[entry.id,entry])));
   for(const subject of new Set(history.map(entry=>entry.subjectId??entry.id)))for(const projection of ["topdown","three-quarter"]){
     const declared=active.find(entry=>(entry.subjectId??entry.id)===subject&&entry.projection===projection&&entry.projectionDefault!==false);
-    assert.equal(individualSpriteForView(subject,projection)?.id??null,declared?.id??before(subject,projection),subject+" "+projection);
+    assert.equal(throughV160(subject,projection),declared?.id??before(subject,projection),subject+" "+projection);
   }
   for(const entry of manifest.entries){
     const actual=batch[entry.id],png=readFileSync(actual.src);

@@ -22,6 +22,8 @@
 import {survie30} from "./survie-purge-v143.mjs";
 import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
 import {drawIndividualScenery} from "./individual-scenery-v145.mjs";
+import {generatorObliqueArtwork,drawGeneratorArtwork,drawGeneratorGlass} from "./generator-art-v161.mjs";
+import {contextProjection} from "./mission-projection.mjs";
 import {LIEU_DEFS} from "./survie-lieux-v143.mjs";
 import {GRILLE_BASE, grilleDe, colonnesDe} from "./grille-v144.mjs";
 import {dessinerAppuis, dessinerLibelleGeste, dessinerVoile, dessinerPlaqueQuartier} from "./quartiers-art-v144.mjs"; // dessin seul
@@ -627,7 +629,7 @@ function sansIssueVue(s, porte) {
 }
 // En coordonnées du monde : portes, bouches, flaques, conduites, cuves, générateurs, points d'appui.
 // Les éléments d'un quartier fermé ne sont pas dessinés.
-export function dessinerTerrain(ctx, s) {
+export function dessinerTerrain(ctx, s, paintActor, paintOverlay) {
   courante = s;
   const k = s.terrain;
   if (!k) return;
@@ -717,7 +719,32 @@ export function dessinerTerrain(ctx, s) {
   for (const g of k.generateurs) {
     if (!vu(g)) continue;
     const o = milieu(g);
-    if(!drawIndividualSprite(ctx,"prop_base_generator",{x:o.x,y:o.y,width:32})){
+    const art=generatorObliqueArtwork(ctx,"prop_base_generator",32);
+    if(art){
+      // The charge ring marks a floor interaction; the carter and its glass
+      // join the actor queue at their support point. No simulation field moves.
+      if(!g.relance&&g.charge){
+        ctx.strokeStyle="#ffbf43";ctx.lineWidth=3;ctx.beginPath();
+        ctx.arc(o.x,o.y,20,-Math.PI/2,-Math.PI/2+Math.PI*2*g.charge/T.generateurTicks);ctx.stroke();
+      }
+      const body=()=>{
+        ctx.save();
+        drawGeneratorArtwork(ctx,art,o.x,o.y);
+        drawGeneratorGlass(ctx,art,g.relance?"#7fe0a0":"#ff8a5c",1,o.x,o.y);
+        ctx.restore();
+      };
+      if(paintActor)paintActor(o.y,body);else body();
+      if(!g.relance){
+        const label=()=>{
+          ctx.save();ctx.translate(o.x,o.y);ctx.scale(1,1/art.verticalScale);
+          ctx.fillStyle="#ffd9c4";ctx.font="bold 10px monospace";ctx.textAlign="center";
+          ctx.fillText("GÉNÉRATEUR",0,art.bounds.top-8);ctx.restore();
+        };
+        if(paintOverlay)paintOverlay(label);else label();
+      }
+      continue;
+    }
+    if(contextProjection(ctx)==="three-quarter"||!drawIndividualSprite(ctx,"prop_base_generator",{x:o.x,y:o.y,width:32})){
       ctx.fillStyle = "#2c363c"; ctx.fillRect(o.x - 13, o.y - 13, 26, 26);
     }
     ctx.fillStyle = g.relance ? "#7fe0a0" : "#ff8a5c"; ctx.fillRect(o.x - 4, o.y - 4, 8, 8);

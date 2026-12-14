@@ -1,0 +1,244 @@
+{
+  "version": 161,
+  "baseCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+  "baseTree": "7f3ddb40d1cec9988feb47f87ce40cbaa7179c07",
+  "scope": "Two missing original generator views, additive to V145, with status attachments and ground-depth integration.",
+  "generationJournal": "data/generation-individual-sprites-v161.json",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json",
+    "data/individual-sprites-v152.json",
+    "data/individual-sprites-v153.json",
+    "data/individual-sprites-v154.json",
+    "data/individual-sprites-v155.json",
+    "data/individual-sprites-v156.json",
+    "data/individual-sprites-v157.json",
+    "data/individual-sprites-v158.json",
+    "data/individual-sprites-v159.json",
+    "data/individual-sprites-v160.json"
+  ],
+  "historicalSha256": {
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "data/individual-sprites-v151.json": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+    "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "data/individual-sprites-v155.json": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+    "data/individual-sprites-v156.json": "aadf9ba3f978a30d4da6bd17b08a72dc9547f5174fda2f4771c3492bd9b47bc8",
+    "data/individual-sprites-v157.json": "1d89a03dfeaba621cc06358ec8ba36a3d7a5df84d6725f417efaae6d271e4124",
+    "data/individual-sprites-v158.json": "749070dee6f626ff9739ecd80f2d5f4754cec7e18144367ae47ec28ea2d3081a",
+    "data/individual-sprites-v159.json": "5892ae2d5e3170fdce53f30b6a45e44af40b4b1956dd684b66d51325d2799421",
+    "data/individual-sprites-v160.json": "2b6fb0c35a5eb1a96c474fe3afe76650f2434273edeab363ae9d10844fb08d84",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "prototype/individual-sprite-registry-v151.mjs": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11",
+    "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+    "prototype/individual-sprite-registry-v155.mjs": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37",
+    "prototype/individual-sprite-registry-v156.mjs": "62b382e99dc156f781fe9ddb731b4c64d94a00a5425299f86a4b3acd8c90fbe0",
+    "prototype/individual-sprite-registry-v157.mjs": "09c688c16b927ca6e0b163bb63e567a7afef56760bbf6df138077d5fd306bc9d",
+    "prototype/individual-sprite-registry-v158.mjs": "e08f2eb578869550f5a35ce567e3313566380b253aa262ce43e1c541d26d8c33",
+    "prototype/individual-sprite-registry-v159.mjs": "c858d39c2505761a64d72dfcff1d3e34054b59ba93811d167c3be329588a14fd",
+    "prototype/individual-sprite-registry-v160.mjs": "3d99265c716ee3becb017dfa2cc341ab2b5e156e4f6a729c90cfa4143c5a71b4",
+    "data/art-runtime-reconciliation.v145.json": "67fd64fe698ad565bd3f56af59244d36f236585ba21d174d9fc2b5ba20e8e2c7",
+    "data/art-runtime-reconciliation.v146.json": "b3846e57dacd30c5821c0560f8d8d4519308d8b638771ef09df429997854b811",
+    "data/art-runtime-reconciliation.v147.json": "9fd4a71900c7d51d82d9f993f791e232d22fee67ed48cfc2f843cc4141792698",
+    "data/art-runtime-reconciliation.v148.json": "de0d08f5595f46ccc3e4700df5f8ee7a54e4983de74740b8b048ab6bddafe36d",
+    "data/art-runtime-reconciliation.v149.json": "dc71e934fe4a6283f2e1f5021298a56105df2f9a4ece9ebbcf25849aa3a8d9ea",
+    "data/art-runtime-reconciliation.v150.json": "7b0e30b68e37153dfe5685dad85d2a48812315333df9ab82f76eab92787fcf07",
+    "data/art-runtime-reconciliation.v151.json": "0cca3a1592b6cc2e26eaad12c3b15ddec6cfaf78815e6b75dafd4d61be95276f",
+    "data/art-runtime-reconciliation.v152.json": "d9c7e2ecea8ca3735c74d226e0ec0b7a87a5de7030728ec202008329d7ef2d40",
+    "data/art-runtime-reconciliation.v153.json": "570ffd3e6288e5b0ce0beccdb2f0f72bf900a36fa44136dbe4832e3e53cdacd6",
+    "data/art-runtime-reconciliation.v154.json": "fc453faab0c92b93c8c1996eab4c92d835324e775659f4c0e2d6a3b21bf61fa8",
+    "data/art-runtime-reconciliation.v155.json": "0a40bceb3d5cc6fc315457d6adb01a1cab880abd30ac42f2a3a6607ce10f5196",
+    "data/art-runtime-reconciliation.v156.json": "b399d593a3ceb850878c74f2c0b42ac2f7fd19884f48357fd35be6853b6bbef1",
+    "data/art-runtime-reconciliation.v157.json": "4682cd4364d322edd4d805f586d56ac6f744c5ad4f428944a3ee0cb24492eaf2",
+    "data/art-runtime-reconciliation.v158.json": "5d14727f49c4b0c29dd5b2ebf5e6427ac0539c00e83107332f14aa1845d04a91",
+    "data/art-runtime-reconciliation.v159.json": "6290661d762a524590877fdf08a3e5375b8c55827be7abff6eb2373b60d72f45",
+    "data/art-runtime-reconciliation.v160.json": "cccd6c7809dae9b5bd491667fd9672c22c3d975ac621e38fbac0b6dd9ee1f8a2",
+    "assets/props/individual_v145/prop_base_generator.png": "c64b7661b2f0478d0a59a0b2bdf638f6196a548d6ce03149e313ecc16c1898b1",
+    "assets/props/individual_v145/prop_base_generator_destroyed.png": "a5b210cdfbc66e3c83c9f45e44c4042956e9a27e0b50a9fe534428b97813ad7b",
+    "data/sprite-production-gaps.v122.json": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e",
+    "data/individual-sprite-coverage-v145.json": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+    "data/big-chap-art.v128.json": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a",
+    "data/runner-art.v128.json": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+    "data/protomorph-art.v128.json": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+    "data/stompy-art.v128.json": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+    "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+    "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+    "data/generation-individual-sprites-v151.json": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+    "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+    "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+    "data/generation-individual-sprites-v155.json": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+    "data/generation-individual-sprites-v156.json": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+    "data/generation-individual-sprites-v157.json": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+    "data/generation-individual-sprites-v158.json": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf",
+    "data/alien-base-blocked-subjects.v155.json": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "data/generation-individual-sprites-v159.json": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873",
+    "data/generation-individual-sprites-v160.json": "06dacfca2d2c54a0a227c56841b3c26af92ddde3d4961aff786a6a0416038acd"
+  },
+  "plannedExports": [
+    {
+      "id": "prop_base_generator__three_quarter",
+      "subjectId": "prop_base_generator",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "prop_base_generator_destroyed__three_quarter",
+      "subjectId": "prop_base_generator_destroyed",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "category": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "three-quarter",
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation, not calibrated from a 3D model",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "fixed_scene_prop"
+      ],
+      "anchor": [
+        0.5,
+        0.63
+      ],
+      "drawWidth": 54,
+      "runtimeWidthScale": 0.9663992829191168,
+      "generationMethod": "image_gen",
+      "runtimeUse": "original_generator_prop",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Original game design; no identical film machine is claimed.",
+        "Visible dorsal parts are preserved; previously unseen vertical walls are an original reconstruction.",
+        "The camera angle and ground anchor are visual placement estimates, not measured 3D calibration.",
+        "One static state view; no dedicated directional set or damage transition animation.",
+        "Useful side margins are about six percent, below the requested eight percent; no edge is clipped."
+      ],
+      "id": "prop_base_generator__three_quarter",
+      "subjectId": "prop_base_generator",
+      "name": "Générateur de base — trois quarts",
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/2161bcb61d6d17383de5e30ccb95bd47f513083f/assets/props/individual_v145/prop_base_generator.png"
+      ],
+      "pose": "intact",
+      "selectedAttemptId": "v161-generator-angle-correction",
+      "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161",
+      "bytes": 1781478,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        78,
+        178,
+        1231,
+        1038
+      ],
+      "alphaCounts": {
+        "zero": 773378,
+        "low1to31": 14951,
+        "atLeast32": 784759
+      },
+      "statusLightUV": [
+        0.48628048780487804,
+        0.4103419516263553
+      ],
+      "statusLightRadiiUV": [
+        0.06707317073170732,
+        0.03836530442035029
+      ]
+    },
+    {
+      "category": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "three-quarter",
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "Requested elevation, not calibrated from a 3D model",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "fixed_scene_prop"
+      ],
+      "anchor": [
+        0.5,
+        0.63
+      ],
+      "drawWidth": 54,
+      "runtimeWidthScale": 0.9663992829191168,
+      "generationMethod": "image_gen",
+      "runtimeUse": "original_generator_prop",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Original game design; no identical film machine is claimed.",
+        "Visible dorsal parts are preserved; previously unseen vertical walls are an original reconstruction.",
+        "The camera angle and ground anchor are visual placement estimates, not measured 3D calibration.",
+        "One static state view; no dedicated directional set or damage transition animation.",
+        "Useful side margins are about six percent, below the requested eight percent; no edge is clipped."
+      ],
+      "id": "prop_base_generator_destroyed__three_quarter",
+      "subjectId": "prop_base_generator_destroyed",
+      "name": "Générateur de base détruit — trois quarts",
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/2161bcb61d6d17383de5e30ccb95bd47f513083f/assets/props/individual_v145/prop_base_generator_destroyed.png"
+      ],
+      "pose": "destroyed",
+      "selectedAttemptId": "v161-generator-destroyed",
+      "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68",
+      "bytes": 1776922,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        75,
+        177,
+        1232,
+        1036
+      ],
+      "alphaCounts": {
+        "zero": 770699,
+        "low1to31": 14329,
+        "atLeast32": 788060
+      }
+    }
+  ],
+  "supersededDefaultViews": [],
+  "aliasReuses": [],
+  "artReview": "docs/art/v161/generator-art-review.json"
+}

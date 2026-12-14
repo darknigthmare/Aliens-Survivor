@@ -1,0 +1,70 @@
+{
+  "version": 161,
+  "passed": true,
+  "baseCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+  "prototypeSha256": "8923fcf7a2344e3a7066b54dac6f018cef20460ac83000b2aaa49356a6e3de1b",
+  "results": {
+    "nodeTests": 1883,
+    "nodeTestFiles": 212,
+    "nodeFailures": 0,
+    "pythonValidations": 20,
+    "pythonFailures": 0,
+    "webBuilds": 1,
+    "standalonePages": 6,
+    "newAssetHashChecks": 8,
+    "webRuntimeModuleChecks": 8,
+    "gallerySelections": 4,
+    "bundledDestinationChecks": 254,
+    "preservedHistoricalDestinations": 252,
+    "nativeScenes": 7,
+    "pixelComparisonsWithV160": 15,
+    "pixelComparisonsIdentical": true
+  },
+  "accounting": {
+    "newPngs": 2,
+    "newSubjects": 0,
+    "catalogEntries": 217,
+    "catalogUniquePngs": 204,
+    "subjects": 170,
+    "assetPngs": 782,
+    "enemyIdentitiesWithIndividualThreeQuarter": 35,
+    "enemyIdentities": 94,
+    "enemyIdentitiesStillMissingIndividualThreeQuarter": 59
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v161/node-validation.json",
+      "sha256": "25167c0c83a823d70c0108c754f8b4a81f9c39126cde8cffa2ada4cf9f54a50e"
+    },
+    {
+      "path": "docs/art/v161/python-validation.json",
+      "sha256": "5f955c5760d2f6e39b9b792329122a8e273fa3cb0275d5a6b8496846fe3993b5"
+    },
+    {
+      "path": "docs/art/v161/build-validation.json",
+      "sha256": "f15dbebc99bbd9bf129bd1bb31375104dd01a4b17ace9e794a05733e178421c8"
+    },
+    {
+      "path": "docs/art/v161/gallery-dom-checks.json",
+      "sha256": "f8d4c37b2690161bb0782f2abe9fbdc36d477c41de2b9664105857ded4348dac"
+    },
+    {
+      "path": "docs/art/v161/navigation-bundled.json",
+      "sha256": "ad308913e9c756e58210e4d4550958a465ce17d7867fd926df9aa0a68b9a53f8"
+    },
+    {
+      "path": "docs/art/v161/generator-runtime-review.json",
+      "sha256": "985692861d754c4cb57ebb2f08cf2f9aec7c9a5f07b5de6416778633e04010ba"
+    },
+    {
+      "path": "docs/art/v161/runtime-audit-current.json",
+      "sha256": "6682e780092ada8746bf4e662a8df6b1d529b7963053e35c4fcce0aae182c54a"
+    }
+  ],
+  "limits": [
+    "Native Canvas and declared DOM fixtures; no browser/device test or human playtest.",
+    "No complete animation cycle or film 1:1 approval. These generator props are original ORI project designs.",
+    "Historical rescue accessories outside the actor depth queues retain their existing drawing order.",
+    "Branch work in draft PR #121; this report does not assert a deployment or CI run of the future commit."
+  ]
+}

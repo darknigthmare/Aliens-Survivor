@@ -450,7 +450,9 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(s.incident)drawIncident(ctx,world,s,zone,c,refreshFieldSettings());
   if(s.colony)drawColony(ctx,world,s,zone,c,sky.reduced);
   if(s.grid)drawGrid(ctx,s,c,refreshFieldSettings());
-  if(s.career)drawGenerator(ctx,s,c,sky.reduced); // BL-LORE-25 : générateur principal de la base.
+  const generatorOverlays=[];
+  if(s.career)drawGenerator(ctx,s,c,sky.reduced,
+    (y,draw)=>elevatedScenery.push({y,draw}),draw=>generatorOverlays.push(draw));
   if(s.frontier)drawFrontier(ctx,s,c,refreshFieldSettings());
   if(sky&&s.pack?.warning?.zone===s.zone)drawVentWarning(ctx,s.pack.warning,c,sky);
   // The cutaway scenery is painted on its ground footprint. Bodies and vehicles
@@ -533,6 +535,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     }
   });
   for(const item of depthSorted(actorPaints))item.draw();
+  for(const draw of generatorOverlays)draw();
   ctx.lineWidth=Math.max(.07,1.4/c.scale);ctx.strokeStyle="#ffcb72";
   for(const b of s.shots){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.018,b.y-b.vy*.018);ctx.stroke();}
   for(const hit of s.impacts){ctx.strokeStyle="#c2db6d";ctx.beginPath();ctx.arc(hit.x,hit.y,.25+(.24-hit.life)*3,0,2*Math.PI);ctx.stroke();}

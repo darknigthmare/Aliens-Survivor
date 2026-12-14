@@ -1,0 +1,157 @@
+{
+  "version": 161,
+  "checkedAgainst": "4edf3e7f324bdbf31f6e01dd3deb91ee34fc58c3",
+  "scope": [
+    "prop_base_generator",
+    "prop_base_generator_destroyed"
+  ],
+  "method": "Revalidated all source file hashes from V160 character screening, inspected V160 attempts and restrictions, checked both exact IDs and original-base-generator identity against local and pinned central lists. No new central live revision asserted.",
+  "sourceFiles": [
+    {
+      "path": "data/sprite-production-gaps.v122.json",
+      "sha256": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/individual-sprite-coverage-v145.json",
+      "sha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/big-chap-art.v128.json",
+      "sha256": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/runner-art.v128.json",
+      "sha256": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/protomorph-art.v128.json",
+      "sha256": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/stompy-art.v128.json",
+      "sha256": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v146.json",
+      "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v147.json",
+      "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v148.json",
+      "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v149.json",
+      "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v150.json",
+      "sha256": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v151.json",
+      "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v152.json",
+      "sha256": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v153.json",
+      "sha256": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v154.json",
+      "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v155.json",
+      "sha256": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v156.json",
+      "sha256": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v157.json",
+      "sha256": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v158.json",
+      "sha256": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v159.json",
+      "sha256": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873",
+      "matchesRecorded": true
+    },
+    {
+      "path": "data/generation-individual-sprites-v160.json",
+      "sha256": "06dacfca2d2c54a0a227c56841b3c26af92ddde3d4961aff786a6a0416038acd"
+    }
+  ],
+  "localSubjectsBeforeV160": 58,
+  "centralPinnedSubjectCount": 15,
+  "identities": [
+    {
+      "subjectId": "prop_base_generator",
+      "sourceWork": "Original Aliens: Survivor base generator",
+      "exactLocalMatch": false,
+      "aliasLocalMatch": false,
+      "centralMatches": []
+    },
+    {
+      "subjectId": "prop_base_generator_destroyed",
+      "sourceWork": "Original Aliens: Survivor base generator",
+      "exactLocalMatch": false,
+      "aliasLocalMatch": false,
+      "centralMatches": []
+    }
+  ],
+  "subjectAliasesReviewed": [
+    "base generator",
+    "générateur principal de la base",
+    "generator destroyed",
+    "original ORI generator"
+  ],
+  "references": [
+    {
+      "path": "assets/props/individual_v145/prop_base_generator.png",
+      "sha256": "c64b7661b2f0478d0a59a0b2bdf638f6196a548d6ce03149e313ecc16c1898b1"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_base_generator_destroyed.png",
+      "sha256": "a5b210cdfbc66e3c83c9f45e44c4042956e9a27e0b50a9fe534428b97813ad7b"
+    }
+  ],
+  "callsByThisAgent": 0,
+  "publishedEquivalentCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+  "equivalentTree": "7f3ddb40d1cec9988feb47f87ce40cbaa7179c07"
+}

@@ -1,0 +1,30 @@
+{
+  "version": "1.61",
+  "baseCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+  "scope": "Two missing original generator views, additive to V145, with status attachments and ground-depth integration.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v160.json",
+    "sha256": "cccd6c7809dae9b5bd491667fd9672c22c3d975ac621e38fbac0b6dd9ee1f8a2",
+    "totalPngCount": 780
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v161.json",
+    "sha256": "ae4f15bc16c1960bc6fdc8d9796fe4d5d2ebff571f90af42b60f1018c58c6866",
+    "entryCount": 2,
+    "uniquePathCount": 2
+  },
+  "newPngCount": 2,
+  "newRuntimePngCount": 2,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 782,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 2,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "prop_base_generator",
+    "prop_base_generator_destroyed"
+  ],
+  "supersededDefaultViews": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

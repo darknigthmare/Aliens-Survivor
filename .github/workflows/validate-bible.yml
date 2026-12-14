@@ -680,7 +680,10 @@ jobs:
       - name: Validate V159 authored character directions
         run: |
           python3 scripts/validate_individual_sprites_v159.py
-      - name: Validate V160 collector scope, original character and current coverage
+      - name: Validate V160 collector scope and original character
         run: |
           python3 scripts/validate_individual_sprites_v160.py
-          node scripts/audit_individual_runtime_v160.mjs
+      - name: Validate V161 generator views and current coverage
+        run: |
+          python3 scripts/validate_individual_sprites_v161.py
+          node scripts/audit_individual_runtime_v161.mjs

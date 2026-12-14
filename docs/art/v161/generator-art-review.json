@@ -1,0 +1,71 @@
+{
+  "version": 161,
+  "sourceWork": "ORI",
+  "sourceReferences": [
+    {
+      "path": "assets/props/individual_v145/prop_base_generator.png",
+      "sourceCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+      "sha256": "c64b7661b2f0478d0a59a0b2bdf638f6196a548d6ce03149e313ecc16c1898b1",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "role": "Existing original game design and state continuity, not a film prop photograph"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_base_generator_destroyed.png",
+      "sourceCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+      "sha256": "a5b210cdfbc66e3c83c9f45e44c4042956e9a27e0b50a9fe534428b97813ad7b",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspected": true,
+      "role": "Existing original game design and state continuity, not a film prop photograph"
+    }
+  ],
+  "selectedIds": [
+    "prop_base_generator__three_quarter",
+    "prop_base_generator_destroyed__three_quarter"
+  ],
+  "visuallyRetained": [
+    "octagonal gray-green lid",
+    "bolted central glass ring",
+    "four corner flexible hoses",
+    "three large lateral cooling fins per side",
+    "rectangular service panels",
+    "opposed yellow-black warning stripes"
+  ],
+  "destroyedState": [
+    "unlit fractured central glass",
+    "upper-left and lower-right housing fractures",
+    "bent side cooling fins",
+    "two small openings with exposed wires"
+  ],
+  "stateSilhouetteIoU32": 0.9910512643934254,
+  "sameCanvas": true,
+  "placement": {
+    "anchor": [
+      0.5,
+      0.63
+    ],
+    "meaning": "Estimated centre of the ground footprint, shared by both states.",
+    "widthReference": "Both oblique states retain the useful width of the intact V145 dorsal at each caller width.",
+    "statusLightUV": [
+      0.48628048780487804,
+      0.4103419516263553
+    ],
+    "statusLightRadiiUV": [
+      0.06707317073170732,
+      0.03836530442035029
+    ]
+  },
+  "sourcePngBytesPreserved": true,
+  "retouchPerformed": false,
+  "artisticallyApproved": false,
+  "limitations": [
+    "Original game design; no identical film machine is claimed.",
+    "Visible dorsal parts are preserved; previously unseen vertical walls are an original reconstruction.",
+    "The camera angle and ground anchor are visual placement estimates, not measured 3D calibration.",
+    "One static state view; no dedicated directional set or damage transition animation.",
+    "Useful side margins are about six percent, below the requested eight percent; no edge is clipped."
+  ],
+  "firstAttemptDiscardedFor": "Camera too high; corrected by a new image_gen call, not by rescaling pixels."
+}

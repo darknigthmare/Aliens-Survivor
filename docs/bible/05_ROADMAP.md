@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.61 — 14 décembre 2026
+
+Le [lot V161](198_V161_GENERATEURS_ET_PROFONDEUR.md) ajoute les deux états trois quarts du générateur original de la base, également utilisé dans les quartiers. Le voyant rejoint le verre, les étiquettes restent au-dessus du carter et les corps utilisent la profondeur des acteurs existants. Trois appels ont produit trois images ; une première caméra trop haute a été écartée et deux PNG sont intégrés. Les dorsaux V145 restent intacts. Le catalogue atteint **217 entrées, 204 PNG distincts et 170 sujets** ; les ennemis restent à **35/94** dans le catalogue trois quarts. Transitions, tri des accessoires de secours et essais sur appareils restent ouverts.
+
 ## Suivi V1.60 — 14 décembre 2026
 
 Le [lot V160](197_V160_RHINO_ET_AGENT_COLONIAL.md) apporte trois PNG utilisés en jeu : Rhino NECA 2020 au-dessus et en trois quarts, agent colonial ORI en trois quarts. Le Rhino reste une adaptation de figurine réservée aux Archives, avec une apparition à partir de 300 s, un gabarit massif et le comportement lourd existant. Le Panther dorsal est le quatrième PNG, conservé uniquement pour inspection après refus de sa vue complémentaire ; aucun ajout au roster. La couverture du **catalogue individuel** passe à **35 identités d’ennemis sur 94**, laissant **59 vues individuelles trois quarts manquantes**. Runner, Protomorph et Stompy possèdent par ailleurs trois anciens rendus distincts, audités sans nouvelle génération ni modification de leurs images. Les autres directions, les cycles, les références Joe/Fanatic, les essais sur appareils et l’approbation artistique restent ouverts. Livraison suivie dans la même PR #121.
