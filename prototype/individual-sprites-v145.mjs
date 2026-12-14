@@ -35,6 +35,9 @@ export const individualSpriteReady = resource => !!resource && !resource.failed 
 export function createProjectionIndex(registry) {
   const index = new Map();
   for (const [id, entry] of Object.entries(registry)) {
+    // State-specific artwork (for example lowered landing gear) is selected
+    // explicitly by its renderer, never as the subject's generic camera view.
+    if (entry.projectionDefault === false) continue;
     const subject = entry.subjectId ?? id, projection = entry.projection === "high-oblique" ? "three-quarter" : entry.projection ?? "topdown";
     if (!index.has(subject)) index.set(subject, new Map());
     const views = index.get(subject);

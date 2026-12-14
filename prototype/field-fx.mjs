@@ -1,6 +1,7 @@
 import {consumeField, isFieldAlert, observeField} from "./field-cues.mjs";
 import {playFieldSound, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
 import {playPatternSound, drawPatternCue, PATTERN_TICKS} from "./pattern-audio.mjs";
+import {rememberVehicleCue} from "./world-vehicle-fx-v156.mjs";
 
 // Muzzle sockets are measured from the firing torso PNGs at nominal game size.
 // In expedition mode one contract sprite pixel represents 0.052 metres.
@@ -184,6 +185,7 @@ export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
   for (const e of consumeField(run)) {
     // Le préavis de conduit passe par la radio déduite de l'état du terrain.
     if (e.zone !== run.zone || e.id==="packWarning" || (radioSent&&(e.id==="radio"||e.id===radioSent))) continue;
+    rememberVehicleCue(run,e);
     const dx=(e.x-listener.x)/unit, dy=(e.y-listener.y)/unit;
     const distance=Math.hypot(dx,dy);
     if (e.id.startsWith("pat_")) playPatternSound(e.id.slice(4),dx/270,1/(1+(distance/220)**2));

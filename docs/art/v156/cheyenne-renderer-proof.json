@@ -1,0 +1,67 @@
+{
+  "version": 156,
+  "renderer": "prototype/world-vehicles.mjs drawVehicle",
+  "backend": "@napi-rs/canvas native Canvas; not browser",
+  "scenes": [
+    {
+      "label": "Cheyenne historique · vue dorsale · posé",
+      "view": "topdown",
+      "heading": 0,
+      "airborne": false,
+      "light": true
+    },
+    {
+      "label": "Cheyenne V156 · trois quarts · posé",
+      "view": "three-quarter",
+      "heading": 0,
+      "airborne": false,
+      "light": false
+    },
+    {
+      "label": "Cheyenne V155 · trois quarts · en vol",
+      "view": "three-quarter",
+      "heading": 0,
+      "airborne": true,
+      "light": false
+    },
+    {
+      "label": "Cheyenne V156 · posé sur sol clair",
+      "view": "three-quarter",
+      "heading": 0,
+      "airborne": false,
+      "light": true
+    }
+  ],
+  "scale": 22,
+  "gameplayEnvelopeMetres": [
+    25.2,
+    10.4
+  ],
+  "asset": {
+    "id": "vehicle_ud4l__landed_three_quarter_east",
+    "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+    "anchor": [
+      0.5,
+      0.87
+    ],
+    "opaqueWidthFraction": 0.9632056451612904,
+    "headingWindow": 0.1308996938995747,
+    "visualStatus": "GENERATED_REVIEW_PENDING"
+  },
+  "flightAsset": {
+    "id": "vehicle_ud4l__three_quarter_east",
+    "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+    "anchor": [
+      0.503,
+      0.575
+    ],
+    "opaqueWidthFraction": 0.9342447916666666,
+    "headingWindow": 0.1308996938995747,
+    "visualStatus": "GENERATED_REVIEW_PENDING"
+  },
+  "limitations": [
+    "Static harness of actual renderer, not interactive playtest.",
+    "Visual scale preserves existing gameplay length; no new official dimension.",
+    "Generated images remain review-pending; not calibrated 3D or animation."
+  ]
+}

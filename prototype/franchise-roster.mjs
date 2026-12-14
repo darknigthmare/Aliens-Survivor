@@ -3,6 +3,7 @@ import {sensorDetects,sensingRange} from "./sensing.mjs";
 import {CASTES,CASTE_IDS,CASTE_STEPS,stepCaste,casteFilmHorde,casteOffspring,casteArchiveType} from "./castes-v142.mjs";
 import {V148_ENEMIES} from "./contenu-v148.mjs";
 import {V155_ENEMIES} from "./contenu-v155.mjs";
+import {V156_ENEMIES} from "./contenu-v156.mjs";
 // Registre de la franchise (prototype v1.25) : xénomorphes, organismes du pathogène, synthétiques et
 // humains hostiles des films et des jeux licenciés, intégrés comme ENNEMIS par archétypes de comportement.
 //
@@ -122,7 +123,7 @@ export const ALL_ROSTER = Object.freeze([...ROSTER, ...CASTES]);
 export const ALL_ROSTER_IDS = Object.freeze([...ROSTER.map(r => r.id), ...CASTE_IDS]);
 // BL-LORE-22 : les factions humaines par rôle (archetypes-v142.mjs) partagent le comportement, les statistiques
 // et le dessin du registre, sans entrer dans ROSTER, ROSTER_IDS ni ALL_ROSTER (tirages inchangés).
-const WITH_FACTIONS = Object.freeze([...ALL_ROSTER, ...FACTION_ROSTER, ...LOT2_CASTES, ...LOT3_CASTES, ...LOT4_CASTES, ...V148_ENEMIES, ...V155_ENEMIES]); // historical registries remain unchanged
+const WITH_FACTIONS = Object.freeze([...ALL_ROSTER, ...FACTION_ROSTER, ...LOT2_CASTES, ...LOT3_CASTES, ...LOT4_CASTES, ...V148_ENEMIES, ...V155_ENEMIES, ...V156_ENEMIES]); // historical registries remain unchanged
 export const ROSTER_BY_ID = Object.freeze(Object.fromEntries(WITH_FACTIONS.map(r => [r.id, r])));
 import {stepSquad} from "./human-squad.mjs";
 import {FACTION_ROSTER} from "./archetypes-v142.mjs";

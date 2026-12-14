@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi V1.56 — 14 décembre 2026
+
+Le [lot V156](193_V156_CASTES_VEHICULES_ET_EFFETS.md) raccorde six PNG, le Snake collector dans les Archives, les poses de l’APC et du Cheyenne au sol, une structure de refroidissement et trois sons contextuels avec souffle de propulsion. Les 29 identités d’ennemis couvertes en trois quarts se comptent sur 93 ; les 64 autres restent explicitement manquantes. Call reste en attente de références photographiques exploitables. Les cycles d’animation, les orientations supplémentaires, l’usine complète et les vérifications sur appareils physiques restent ouverts. La livraison est suivie dans la PR #121.
+
 ## Suivi v1.41 — 12 décembre 2026
 
 Les [interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) ajoutent le transport médical, le trajet libre de l’APC, trois travaux et une évacuation de six habitants. La cadence est consultable en jeu. Les [tickets BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026) distinguent la couverture du prototype et les essais sur appareils physiques.

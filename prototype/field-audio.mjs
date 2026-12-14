@@ -1,6 +1,7 @@
 import {HORDE_SOUNDS,isFieldAlert} from "./field-cues.mjs";
 import {mechanicalBank} from "./mobility-audio.mjs";
 import {localRadio,radioBank} from "./radio-audio.mjs";
+import {VEHICLE_AUDIO_CUES,VEHICLE_AUDIO_SECONDS} from "./vehicle-audio-v156.mjs";
 
 // Offsets are in source samples, independent of the device's AudioContext rate.
 // This original 24 kHz mono bank is addressed in seconds after decoding.
@@ -43,18 +44,82 @@ const weatherBanks={
   hadleyRain:{cues:{hadleyRain:WEATHER_CUES.hadleyRain},url:()=>new URL("../assets/audio/v155/hadley-rain.wav",import.meta.url)},
   dropshipWash:{cues:{dropshipWash:WEATHER_CUES.dropshipWash},url:()=>new URL("../assets/audio/v155/dropship-wash.wav",import.meta.url)}
 };
-const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lureBank,renaissanceBank,...Object.values(weatherBanks)];
+// URL littérales : le paquet autonome doit embarquer ces trois WAV exacts.
+const vehicleBanks={
+  apcDrive:{cues:{apcDrive:VEHICLE_AUDIO_CUES.apcDrive},url:()=>new URL("../assets/audio/v156/apc-drive.wav",import.meta.url)},
+  jetLift:{cues:{jetLift:VEHICLE_AUDIO_CUES.jetLift},url:()=>new URL("../assets/audio/v156/cheyenne-lift.wav",import.meta.url)},
+  jetSettle:{cues:{jetSettle:VEHICLE_AUDIO_CUES.jetSettle},url:()=>new URL("../assets/audio/v156/cheyenne-settle.wav",import.meta.url)}
+};
+const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lureBank,renaissanceBank,
+  ...Object.values(weatherBanks),...Object.values(vehicleBanks)];
 const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
 const sampleRate = 24000;
 const voices = new Set(), nextCue = new Map();
+const vehicleEvents=new Set();
 const radio=localRadio();
 let context, master, limiter, background, ambient, ambientGain, ambientName, requestedBed, fadingBed;
 let volume = .65, reduced = false, spoken = false, nextSettings = -Infinity;
 let initialized = false, interfaceGeneration = 0, interfaceVoice, radioVoice;
 let detail,nextDetail=0;
 let weatherRequest;
+let vehicleRequest,vehicleVoice,retiringVehicle;
 const weatherVoices=new Map();
 const retiringWeather=new Map();
+function cancelVehicleEvents(){
+  for(const {source,gain} of vehicleEvents){
+    gain.gain.setTargetAtTime(0,context.currentTime,.004);
+    source.stop(context.currentTime+.025);
+  }
+  vehicleEvents.clear();
+}
+function stopVehicle(fade=.045){
+  if(retiringVehicle){retiringVehicle.source.stop(context.currentTime);retiringVehicle=undefined;}
+  if(!vehicleVoice)return;
+  const voice=vehicleVoice;vehicleVoice=undefined;
+  voice.gain.gain.setTargetAtTime(0,context.currentTime,Math.max(.004,fade));
+  voice.source.stop(context.currentTime+fade*3);
+  if(fade)retiringVehicle=voice;
+}
+function syncVehicle(){
+  if(requestedBed!=="hadleyWind"||!vehicleRequest||!fieldSynthBus()||!document.hasFocus())return;
+  if(vehicleRequest.level<=.001){stopVehicle(.06);return;}
+  const now=context.currentTime,bank=vehicleBanks.apcDrive;
+  if(!bank.buffer){loadBank(bank);return;}
+  if(!vehicleVoice){
+    if(retiringVehicle){retiringVehicle.source.stop(now);retiringVehicle=undefined;}
+    const source=context.createBufferSource(),gain=context.createGain(),stereo=context.createStereoPanner?.(),filter=context.createBiquadFilter?.();
+    source.buffer=bank.buffer;source.loop=true;source.loopStart=0;source.loopEnd=VEHICLE_AUDIO_SECONDS.apcDrive;
+    gain.gain.value=0;
+    if(filter){filter.type="lowpass";filter.Q.value=.5;source.connect(filter);filter.connect(gain);}
+    else source.connect(gain);
+    if(stereo){gain.connect(stereo);stereo.connect(background);}else gain.connect(background);
+    const voice={source,gain,stereo,filter};vehicleVoice=voice;
+    source.onended=()=>{
+      if(vehicleVoice===voice)vehicleVoice=undefined;
+      if(retiringVehicle===voice)retiringVehicle=undefined;
+      source.disconnect();gain.disconnect();stereo?.disconnect();filter?.disconnect();
+    };
+    source.playbackRate.value=vehicleRequest.rate;
+    if(stereo)stereo.pan.value=vehicleRequest.pan;
+    if(filter)filter.frequency.value=vehicleRequest.occluded?950:4800;
+    source.start(now,vehicleRequest.time%VEHICLE_AUDIO_SECONDS.apcDrive);
+  }
+  const {source,gain,stereo,filter}=vehicleVoice;
+  gain.gain.setTargetAtTime(vehicleRequest.level,now,.12);
+  source.playbackRate.setTargetAtTime?.(vehicleRequest.rate,now,.16);
+  stereo?.pan.setTargetAtTime?.(vehicleRequest.pan,now,.1);
+  filter?.frequency.setTargetAtTime?.(vehicleRequest.occluded?950:4800,now,.14);
+}
+
+export function setFieldVehicle(mix,time=0){
+  if(requestedBed!=="hadleyWind")return;
+  vehicleRequest={level:Number.isFinite(mix?.level)?Math.max(0,Math.min(.34,mix.level)):0,
+    pan:Number.isFinite(mix?.pan)?Math.max(-.84,Math.min(.84,mix.pan)):0,
+    rate:Number.isFinite(mix?.rate)?Math.max(.65,Math.min(1.5,mix.rate)):1,
+    occluded:!!mix?.occluded,time:Number.isFinite(time)?Math.max(0,time):0};
+  syncVehicle();
+}
+
 function stopWeather(fade=.045){
   if(!fade){for(const {source} of retiringWeather.values())source.stop(context.currentTime);retiringWeather.clear();}
   for(const [name,voice] of weatherVoices){
@@ -154,7 +219,7 @@ export function refreshFieldSettings(force = false) {
     const n = storedVolume == null || storedVolume === "" ? .65 : Number(storedVolume);
     const nextVolume = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : .65;
     spoken=voice==="1";
-    if(!nextVolume){cancelRadio();cancelDetail();stopWeather(0);}
+    if(!nextVolume){cancelRadio();cancelDetail();stopWeather(0);stopVehicle(0);cancelVehicleEvents();vehicleRequest=undefined;}
     else if(!spoken||nextVolume!==volume)radio.stop();
     volume=nextVolume;
     reduced = fx === "1" || (fx !== "0" && !!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
@@ -191,9 +256,11 @@ function syncBed() {
 }
 export function setFieldAmbience(name) {
   const next = name === "duct" || name === "wind" || name === "hadleyWind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" || name === "renaissanceAir" ? name : null;
-  if (requestedBed && next !== requestedBed) { cancelInterface(); cancelRadio(); cancelDetail(); }
+  if (requestedBed && next !== requestedBed) { cancelInterface(); cancelRadio(); cancelDetail(); cancelVehicleEvents(); }
   if(next!=="hadleyWind"){stopWeather(next ? .035 : 0);weatherRequest=undefined;}
+  if(next!=="hadleyWind"){stopVehicle(next ? .035 : 0);vehicleRequest=undefined;}
   if (next && requestedBed!==next && context) loadBank(bankFor(next));
+  if(next==="hadleyWind"&&requestedBed!==next&&context)for(const bank of Object.values(vehicleBanks))loadBank(bank);
   requestedBed = next;
   syncBed();
 }
@@ -205,7 +272,7 @@ function loadBank(bank) {
       if (!response.ok) throw new Error("audio");
       return response.arrayBuffer();
     }).then(data => context.decodeAudioData(data))
-      .then(audio => { bank.buffer = audio; syncBed(); syncWeather(); })
+      .then(audio => { bank.buffer = audio; syncBed(); syncWeather(); syncVehicle(); })
       .catch(() => {}).finally(() => { bank.loading = null; });
   }
   return bank.loading;
@@ -229,10 +296,11 @@ function unlock(name=requestedBed) {
   loadBank(lureBank);
   loadBank(rainRifleBank);
   if (requestedBed) loadBank(bankFor(requestedBed));
+  if(requestedBed==="hadleyWind")for(const bank of Object.values(vehicleBanks))loadBank(bank);
   return Promise.all([resume, ready]).then(syncBed);
 }
 function quiet() {
-  cancelInterface(); cancelRadio(); cancelDetail(); stopWeather(0); endBed();
+  cancelInterface(); cancelRadio(); cancelDetail(); stopWeather(0); stopVehicle(0);cancelVehicleEvents();vehicleRequest=undefined;endBed();
   for (const source of voices) source.stop();
   if (context?.state === "running") context.suspend().catch(() => {});
 }
@@ -253,7 +321,11 @@ export function prepareFieldAudio() {
 export function playFieldSound(name, pan = 0, strength = 1) {
   const horde = Object.hasOwn(HORDE_SOUNDS,name);
   const sample = horde ? HORDE_SOUNDS[name] : name;
-  const bank = mechanicalBank(context,sample) ?? radioBank(context,sample) ?? bankFor(sample);
+  const authored=Object.hasOwn(vehicleBanks,sample)?vehicleBanks[sample]:null;
+  if(authored&&(!requestedBed||!document.hasFocus()))return;
+  // Le son court historique reste disponible pendant un échec/retard réseau.
+  // Aucun chargement ne rejoue ensuite l'événement déjà consommé.
+  const bank = (authored?.buffer?authored:null) ?? mechanicalBank(context,sample) ?? radioBank(context,sample) ?? bankFor(sample);
   if (!bank.buffer || !Object.hasOwn(bank.cues, sample) || context.state !== "running" || document.hidden || !volume || strength < .025) return;
   const now = context.currentTime;
   const minGap = horde ? .65 : name === "acid" ? .085 : (name === "step" || name === "gravel") ? .15 : .028;
@@ -261,6 +333,7 @@ export function playFieldSound(name, pan = 0, strength = 1) {
   // Aliases share a sample cooldown, including simultaneous elite/finale alarms.
   if (now < (nextCue.get(sample) ?? -Infinity) || voices.size >= (alert ? 16 : 13)) return;
   nextCue.set(sample, now + minGap);
+  if(authored)cancelVehicleEvents();
   const [offset, length] = bank.cues[sample], src = context.createBufferSource(), gain = context.createGain();
   src.buffer = bank.buffer; gain.gain.value = Math.min(1,strength);
   const rate = name === "hordeFinale" ? 1.2 : 1;
@@ -279,14 +352,17 @@ export function playFieldSound(name, pan = 0, strength = 1) {
   if (stereo) { stereo.pan.value = Math.max(-.9, Math.min(.9, pan)); gain.connect(stereo); stereo.connect(bus); }
   else gain.connect(bus);
   voices.add(src);
+  const voice={source:src,gain,stereo};
+  if(authored)vehicleEvents.add(voice);
   src.onended = () => {
     if (interfaceVoice?.source === src) interfaceVoice = undefined;
     if (radioVoice?.source === src) radioVoice = undefined;
     if (detail?.source === src) detail=undefined;
+    vehicleEvents.delete(voice);
     voices.delete(src); src.disconnect(); gain.disconnect(); stereo?.disconnect();
   };
   src.start(now, offset / sampleRate, length / sampleRate);
-  return {source:src, gain, stereo};
+  return voice;
 }
 // Une seule texture de proximité en plus du fond. On déplace cette voix avec
 // l'auditeur, dans le budget d'ambiance et en amont du ducking des alertes.

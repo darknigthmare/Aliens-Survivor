@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: the authored east flight view preserves visible length and cancels only the camera squash
+ok 1 - the authored east flight view preserves visible length and cancels only the camera squash
+  ---
+  duration_ms: 2.28688
+  type: 'test'
+  ...
+# Subtest: only the documented east window selects the authored flight pose, without mirroring
+ok 2 - only the documented east window selects the authored flight pose, without mirroring
+  ---
+  duration_ms: 0.988729
+  type: 'test'
+  ...
+# Subtest: landing, dorsal camera, incomplete images and other vehicle kinds keep the historical artwork
+ok 3 - landing, dorsal camera, incomplete images and other vehicle kinds keep the historical artwork
+  ---
+  duration_ms: 1.162013
+  type: 'test'
+  ...
+# Subtest: ground shadow and engine lights stay below the upright hull while flashes follow the physical heading
+ok 4 - ground shadow and engine lights stay below the upright hull while flashes follow the physical heading
+  ---
+  duration_ms: 0.571873
+  type: 'test'
+  ...
+# Subtest: the vehicle loader registers the new image alongside both historical textures
+ok 5 - the vehicle loader registers the new image alongside both historical textures
+  ---
+  duration_ms: 0.481855
+  type: 'test'
+  ...
+# Subtest: the APC east pose keeps the gameplay length, original aspect and ground-footprint pivot
+ok 6 - the APC east pose keeps the gameplay length, original aspect and ground-footprint pivot
+  ---
+  duration_ms: 1.748328
+  type: 'test'
+  ...
+# Subtest: the APC authored view is restricted to the east window and never mirrored for another flank
+ok 7 - the APC authored view is restricted to the east window and never mirrored for another flank
+  ---
+  duration_ms: 0.499562
+  type: 'test'
+  ...
+# Subtest: top-down, unavailable APC views and an invalid flying APC retain the historical renderer
+ok 8 - top-down, unavailable APC views and an invalid flying APC retain the historical renderer
+  ---
+  duration_ms: 0.831779
+  type: 'test'
+  ...
+# Subtest: the physical APC muzzle and V155 flight state remain independent of the new chassis image
+ok 9 - the physical APC muzzle and V155 flight state remain independent of the new chassis image
+  ---
+  duration_ms: 0.333579
+  type: 'test'
+  ...
+# Subtest: the landed Cheyenne is selected explicitly by state, with a ground pivot and unchanged flight artwork
+ok 10 - the landed Cheyenne is selected explicitly by state, with a ground pivot and unchanged flight artwork
+  ---
+  duration_ms: 0.265214
+  type: 'test'
+  ...
+# Subtest: landed and flying Cheyenne views fall back independently while loading or outside the east view
+ok 11 - landed and flying Cheyenne views fall back independently while loading or outside the east view
+  ---
+  duration_ms: 0.472031
+  type: 'test'
+  ...
+# Subtest: the asset loader keeps the two historical textures and all three authored views available
+ok 12 - the asset loader keeps the two historical textures and all three authored views available
+  ---
+  duration_ms: 0.38055
+  type: 'test'
+  ...
+# Subtest: the APC accelerates, stops, reverses and turns in the opposite direction in reverse
+ok 13 - the APC accelerates, stops, reverses and turns in the opposite direction in reverse
+  ---
+  duration_ms: 3.11267
+  type: 'test'
+  ...
+# Subtest: an APC nose cannot cross a thin wall or tunnel through a corner during a long frame
+ok 14 - an APC nose cannot cross a thin wall or tunnel through a corner during a long frame
+  ---
+  duration_ms: 1.384623
+  type: 'test'
+  ...
+# Subtest: the Cheyenne lifts, overflies solids, rejects blocked landing, lands stopped and opens its rear ramp
+ok 15 - the Cheyenne lifts, overflies solids, rejects blocked landing, lands stopped and opens its rear ramp
+  ---
+  duration_ms: 1.770932
+  type: 'test'
+  ...
+# Subtest: airborne map bounds respect the whole craft and both platforms can fire after cooldown
+ok 16 - airborne map bounds respect the whole craft and both platforms can fire after cooldown
+  ---
+  duration_ms: 1.397933
+  type: 'test'
+  ...
+# Subtest: vehicle art uses two distinct textures, metre-sized world rectangles and rotation
+ok 17 - vehicle art uses two distinct textures, metre-sized world rectangles and rotation
+  ---
+  duration_ms: 0.920264
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 358.308742

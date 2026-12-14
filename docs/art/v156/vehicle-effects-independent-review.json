@@ -1,0 +1,185 @@
+{
+  "version": 156,
+  "reviewer": "v155_castes",
+  "scope": "Independent read-only review of V156 vehicle audio and transient ground effects; runtime unchanged by reviewer",
+  "status": "PASS_WITH_STATED_LIMITS",
+  "blockingFindings": [],
+  "filesInspected": [
+    {
+      "path": "prototype/vehicle-audio-v156.mjs",
+      "sha256": "916f638df91e962620f38495485df05671b587e5191f514d5e204225cb61c92d"
+    },
+    {
+      "path": "prototype/world-vehicle-fx-v156.mjs",
+      "sha256": "9486c756ab8d7c4f9c6bd3c1bf123d0cd42b202036edb8c8924f15f75ab12fa7"
+    },
+    {
+      "path": "prototype/field-audio.mjs",
+      "sha256": "f36a8e40e22425b5a076ca66f01dd61c34bdd5c689540a275ef02b208fd6b1d4"
+    },
+    {
+      "path": "prototype/world-space-audio.mjs",
+      "sha256": "b143a2aa8fd59a3b91ae6b7164fe8061736b1222110303cae975cf35ce027ead"
+    },
+    {
+      "path": "prototype/field-fx.mjs",
+      "sha256": "e455b7f19e850af62c2ab1e2d0e73b5e27485d8dea547a12ea6fe2441e0d8574"
+    },
+    {
+      "path": "prototype/world-render.mjs",
+      "sha256": "7649b4b715ab7563a87eecf7871a1dfc0d0c4b13ee8d16c420d5ff7fc5e74b08"
+    },
+    {
+      "path": "prototype/vehicle-audio-v156.test.mjs",
+      "sha256": "d2106295602b3799d1ccd0144fe221e471c2a12894fb37df5c2e8b0aba219866"
+    },
+    {
+      "path": "prototype/vehicle-context-v156.test.mjs",
+      "sha256": "8f11d5d3a9067587107384610b5d5b227be71cc3aa078b184686fc86361c5f09"
+    },
+    {
+      "path": "docs/art/v156/vehicle-effects-runtime.png",
+      "sha256": "d1978e9f526c5ff45f243b27ddb71f18eeb9869447fbb87720a5be87c0af9640"
+    },
+    {
+      "path": "docs/art/v156/vehicle-effects-runtime-review.json",
+      "sha256": "708415fc195e9c9b8ec7895bc7b31110de2ebd02e5e07a50d9edd75598e15ee0"
+    },
+    {
+      "path": "docs/art/v156/vehicle-audio-review.json",
+      "sha256": "dff6cb6bff7ce038bf9b43025ab71244488bd5d31ebee93ebd7be95c754fa5ef"
+    }
+  ],
+  "tests": {
+    "command": "node --test prototype/contenu-v156.test.mjs prototype/vehicle-audio-v156.test.mjs prototype/vehicle-context-v156.test.mjs",
+    "passed": 17,
+    "failed": 0,
+    "reviewRelevantAudioFxTests": 10,
+    "additionalOwnCasteIntegrationTests": 7
+  },
+  "temporaryAssemblyObservation": "First review run passed the five audio tests but could not import vehicle-context tests while root had switched current registry before generating individual-sprite-registry-v156.mjs. Full retry after registry generation passed; no runtime change was made to bypass the missing module.",
+  "checks": [
+    {
+      "area": "APC voice ownership",
+      "result": "One continuous APC loop, reused for gain/rate/pan/filter changes; localSound excludes APC from the historical groundMotor cue. A retiring loop is stopped before a new one is created; one cached fetch per bank."
+    },
+    {
+      "area": "Pause, focus, hidden tab and mute",
+      "result": "setFieldAmbience(null), quiet(), and mute cancel the active and retiring loop and short vehicle events; clear the pending loop request. Creation requires unlocked running context, nonzero volume, visible document and focus. Late decoding cannot restart a paused loop or replay an already consumed one-shot."
+    },
+    {
+      "area": "Transition replacement",
+      "result": "jetLift/jetSettle use the authored WAV when ready, otherwise the existing short mechanical fallback. New vehicle one-shots fade and stop their predecessor; bank loading has no one-shot callback. Existing shared voice/cooldown limits remain."
+    },
+    {
+      "area": "Mix and occlusion",
+      "result": "Pure vehicleMix selects the loudest current-zone exterior moving APC, attenuates distance and existing wall occlusion and excludes stopped/airborne/remote vehicles. No simulation property or enemy acoustic state is changed."
+    },
+    {
+      "area": "Transient lifetime and storage",
+      "result": "Effects are stored only in a WeakMap keyed by the run, at most eight cues; same ship replaces its prior transition. Zone changes, reverse time, expired durations and non-playing result clear effects. Progress uses run.time in seconds; no saved properties, RNG calls or physics edits."
+    },
+    {
+      "area": "Projection and draw order",
+      "result": "Ground ellipses and streaks inherit the world transform exactly once and use the recorded heading. Coarse culling encloses the authored effect extent. drawScene paints transitions before vehicle ground shadows and vehicles. Reduced mode draws zero transient strokes."
+    },
+    {
+      "area": "Native image proof",
+      "result": "Inspected vehicle-effects-runtime.png and its 8-scene report. Four active takeoff/landing views show six paths below the vehicle, reduced and expired controls show zero. APC controls have no jet effect. Reports preserve serialized state; an APC comparison differs by two single-channel rounding units, which the report discloses."
+    }
+  ],
+  "limits": [
+    "Code and deterministic/native checks do not certify subjective sound quality; no physical listening was performed by this reviewer.",
+    "WAV recipes and effect timing are original game adaptations, not copied or calibrated film masters.",
+    "Native canvas proof is not a browser/mobile playtest or performance certification.",
+    "Flight remains the existing binary state; no continuous altitude, animated gear or changed vehicle collision footprint is added.",
+    "The inspected native proof predates any later regeneration of the vehicle artwork; the reviewed audio/VFX logic is independent of sprite identity."
+  ],
+  "postReviewLoaderChange": {
+    "status": "PASS",
+    "reviewMode": "Targeted read-only follow-up; no runtime edit and no full test-suite rerun",
+    "reason": "Standalone packaging requires literal resource URLs; the three new WAV URLs and authored vehicle PNG URLs now expose their actual paths directly.",
+    "fieldAudio": {
+      "path": "prototype/field-audio.mjs",
+      "previousReviewSha256": "f36a8e40e22425b5a076ca66f01dd61c34bdd5c689540a275ef02b208fd6b1d4",
+      "currentSha256": "c41612163b9e9ddb9ae781194db8cb11dd1bbfaf69133b449bd63712d88436a8",
+      "verifiedOnlyDelta": "Reversing only the vehicleBanks literal map and removed VEHICLE_AUDIO_FILES import in memory reproduces the exact previous review hash. No mix, stop, fallback, readiness or event-lifetime logic changed.",
+      "priorHashReproduced": true
+    },
+    "worldVehicles": {
+      "path": "prototype/world-vehicles.mjs",
+      "currentSha256": "3753e20f215178cb03dfcfca284452cfa8cb770eb0f328916174ea57ec109849",
+      "verifiedScope": "The new literal URL entries match CHEYENNE_VIEW_V155, APC_VIEW_V156 and CHEYENNE_LANDED_VIEW_V156 paths and the existing art keys used by drawVehicle. The loop still creates one Image per entry and assigns it under that key. The historical expedition loader and shadow load listener remain."
+    },
+    "audioMappings": [
+      {
+        "id": "apcDrive",
+        "cueSamples": [
+          0,
+          96000
+        ],
+        "path": "assets/audio/v156/apc-drive.wav",
+        "sha256": "76346c37114026c3dddced22de6855070a9e1a9c2b5be7d9cfc6a2ea0e343894",
+        "exists": true,
+        "unchangedSincePriorAudioReport": true
+      },
+      {
+        "id": "jetLift",
+        "cueSamples": [
+          0,
+          45600
+        ],
+        "path": "assets/audio/v156/cheyenne-lift.wav",
+        "sha256": "ab65bbb580968ebb8b1b84bfad3009c70befb902d5faeb01d157408902dff92c",
+        "exists": true,
+        "unchangedSincePriorAudioReport": true
+      },
+      {
+        "id": "jetSettle",
+        "cueSamples": [
+          0,
+          37200
+        ],
+        "path": "assets/audio/v156/cheyenne-settle.wav",
+        "sha256": "50af51d8f4cc37ee032f4456c5a66641ea5f22a6e1cf9a185be589ce509a27ce",
+        "exists": true,
+        "unchangedSincePriorAudioReport": true
+      }
+    ],
+    "imageMappings": [
+      {
+        "artKey": "dropshipThreeQuarter",
+        "id": "vehicle_ud4l__three_quarter_east",
+        "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+        "sha256": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e",
+        "exists": true,
+        "matchesExportedViewDefinition": true
+      },
+      {
+        "artKey": "apcThreeQuarter",
+        "id": "vehicle_m577__three_quarter_east",
+        "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+        "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+        "exists": true,
+        "matchesExportedViewDefinition": true
+      },
+      {
+        "artKey": "dropshipLandedThreeQuarter",
+        "id": "vehicle_ud4l__landed_three_quarter_east",
+        "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+        "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+        "exists": true,
+        "matchesExportedViewDefinition": true
+      }
+    ],
+    "checksPerformed": [
+      "Read the literal loader maps and their consuming IDs.",
+      "Matched the audio map against VEHICLE_AUDIO_FILES and VEHICLE_AUDIO_CUES, and hashed the three existing WAVs.",
+      "Invoked loadVehicleArt with a non-network Image stub and verified the three resulting file URLs against their exported view definitions and actual PNGs.",
+      "Reconstructed the prior field-audio source in memory to prove that only the loader declaration/import changed."
+    ],
+    "fixtureNote": "The first Image stub lacked addEventListener for the historical shadow listener; the stub was completed and the read-only URL check passed. No application file was changed for this check.",
+    "blockingFindings": [],
+    "buildAndSuiteEvidence": "Parent reports 37 audio tests, 17 vehicle tests and the accueil standalone build passing after the loader fix. These broader commands were not rerun by this reviewer; the parent is executing the final suite and six builds."
+  }
+}

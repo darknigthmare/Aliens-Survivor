@@ -1,0 +1,208 @@
+{
+  "version": 156,
+  "script": "scripts/test_v156_asset_contract.py",
+  "command": "python3 scripts/test_v156_asset_contract.py",
+  "validator": "scripts/validate_individual_sprites_v156.py",
+  "validatorSha256": "85d735e318e31c8c50effb1ef1c8728dc34333d332f585313dc4b3a6dc0eb23e",
+  "result": "PASS",
+  "summary": {
+    "cases": 8,
+    "negativeCases": 7,
+    "passed": 8,
+    "negativeRejectedAtExpectedGuard": 7
+  },
+  "nonMutating": {
+    "method": "deepcopy JSON overlays, mocked Path.read_bytes, in-memory wave.open",
+    "protectedFileCount": 55,
+    "beforeAggregateSha256": "31d5f01822a52521433bb6ae0cceedd936820a79662224730dd937f313e3d94e",
+    "afterAggregateSha256": "31d5f01822a52521433bb6ae0cceedd936820a79662224730dd937f313e3d94e",
+    "changedProtectedFiles": [],
+    "protectedFilesSha256": {
+      "assets/audio/v156/apc-drive.wav": "76346c37114026c3dddced22de6855070a9e1a9c2b5be7d9cfc6a2ea0e343894",
+      "assets/audio/v156/cheyenne-lift.wav": "ab65bbb580968ebb8b1b84bfad3009c70befb902d5faeb01d157408902dff92c",
+      "assets/audio/v156/cheyenne-settle.wav": "50af51d8f4cc37ee032f4456c5a66641ea5f22a6e1cf9a185be589ce509a27ce",
+      "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png": "7e564f0098a46c2086c8a22651854c08dc0b29d52bf51049080ac10a7270c303",
+      "assets/enemies/individual_v156/fr_snake_neca_2019.png": "55f422bde323d005d7b5f70da4d6b9705a6cc1ef8994138a537bb8009655fea2",
+      "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50",
+      "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png": "1ce7fa11dffb3225d9957b09c1120173ee832f78195ccdf61bd55b78e4e000f0",
+      "assets/vehicles/individual_v156/m577__three_quarter_east.png": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+      "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+      "data/alien-base-blocked-subjects.v155.json": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+      "data/art-runtime-reconciliation.v155.json": "0a40bceb3d5cc6fc315457d6adb01a1cab880abd30ac42f2a3a6607ce10f5196",
+      "data/art-runtime-reconciliation.v156.json": "b399d593a3ceb850878c74f2c0b42ac2f7fd19884f48357fd35be6853b6bbef1",
+      "data/big-chap-art.v128.json": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a",
+      "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+      "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+      "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+      "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+      "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+      "data/generation-individual-sprites-v151.json": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+      "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+      "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+      "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+      "data/generation-individual-sprites-v155.json": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+      "data/generation-individual-sprites-v156.json": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+      "data/individual-sprite-coverage-v145.json": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+      "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+      "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+      "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+      "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+      "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+      "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+      "data/individual-sprites-v151.json": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+      "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+      "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+      "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+      "data/individual-sprites-v155.json": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+      "data/individual-sprites-v156.json": "aadf9ba3f978a30d4da6bd17b08a72dc9547f5174fda2f4771c3492bd9b47bc8",
+      "data/protomorph-art.v128.json": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+      "data/runner-art.v128.json": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+      "data/sprite-production-gaps.v122.json": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e",
+      "data/stompy-art.v128.json": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339",
+      "docs/art/v156/vehicle-audio-review.json": "dff6cb6bff7ce038bf9b43025ab71244488bd5d31ebee93ebd7be95c754fa5ef",
+      "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+      "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+      "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+      "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+      "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+      "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+      "prototype/individual-sprite-registry-v151.mjs": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11",
+      "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+      "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+      "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+      "prototype/individual-sprite-registry-v155.mjs": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37",
+      "prototype/individual-sprite-registry-v156.mjs": "62b382e99dc156f781fe9ddb731b4c64d94a00a5425299f86a4b3acd8c90fbe0",
+      "scripts/validate_individual_sprites_v156.py": "85d735e318e31c8c50effb1ef1c8728dc34333d332f585313dc4b3a6dc0eb23e"
+    }
+  },
+  "cases": [
+    {
+      "id": "unchanged_baseline",
+      "description": "The real, unchanged V156 contract must pass.",
+      "expected": "accepted",
+      "jsonOverlays": [],
+      "byteOverlays": [],
+      "observed": "accepted",
+      "passed": true,
+      "validatorOutput": "V156: six new PNGs, eight returned images, two separate technical failures, three original WAVs; eleven historical batches and explicit landed-state selection preserved."
+    },
+    {
+      "id": "missing_generation_prompt",
+      "description": "A returned image cannot be accepted with an empty recorded prompt.",
+      "expected": "rejected_by_guard",
+      "jsonOverlays": [
+        "data/generation-individual-sprites-v156.json"
+      ],
+      "byteOverlays": [],
+      "observed": "rejected",
+      "passed": true,
+      "exception": "AssertionError",
+      "message": "",
+      "validatorLine": 51,
+      "validatorSource": "assert a['tool']=='image_gen.imagegen' and a['transparentBackground'] is True and a['prompt'].strip()",
+      "expectedGuard": "a['prompt'].strip()"
+    },
+    {
+      "id": "reference_provenance_hash",
+      "description": "An input-reference hash must match its inspected reference catalog entry.",
+      "expected": "rejected_by_guard",
+      "jsonOverlays": [
+        "data/generation-individual-sprites-v156.json"
+      ],
+      "byteOverlays": [],
+      "observed": "rejected",
+      "passed": true,
+      "exception": "AssertionError",
+      "message": "",
+      "validatorLine": 54,
+      "validatorSource": "if r['kind']=='reference':assert r['file'] in names and r['sha256']==by_ref[r['file']]['sha256']",
+      "expectedGuard": "r['sha256']==by_ref[r['file']]['sha256']"
+    },
+    {
+      "id": "landed_pose_cannot_be_generic_default",
+      "description": "A landed-only Cheyenne view cannot override the airborne generic projection.",
+      "expected": "rejected_by_guard",
+      "jsonOverlays": [
+        "data/individual-sprites-v156.json"
+      ],
+      "byteOverlays": [],
+      "observed": "rejected",
+      "passed": true,
+      "exception": "AssertionError",
+      "message": "",
+      "validatorLine": 85,
+      "validatorSource": "assert landed['projectionDefault'] is False and landed['landedOnly'] is True and landed.get('airborneOnly') is not True",
+      "expectedGuard": "landed['projectionDefault'] is False"
+    },
+    {
+      "id": "identity_outside_plan",
+      "description": "A generation attempt for an unplanned identity must be rejected.",
+      "expected": "rejected_by_guard",
+      "jsonOverlays": [
+        "data/generation-individual-sprites-v156.json"
+      ],
+      "byteOverlays": [],
+      "observed": "rejected",
+      "passed": true,
+      "exception": "AssertionError",
+      "message": "",
+      "validatorLine": 49,
+      "validatorSource": "assert a['targetId'] in planned and a['subjectId']==planned[a['targetId']]['subjectId']",
+      "expectedGuard": "a['targetId'] in planned"
+    },
+    {
+      "id": "historical_refusal_under_eligible_alias",
+      "description": "An eligible runtime ID cannot alias an identity in the immutable central refusal snapshot.",
+      "expected": "rejected_by_guard",
+      "jsonOverlays": [
+        "data/individual-sprites-v156.json"
+      ],
+      "byteOverlays": [],
+      "observed": "rejected",
+      "passed": true,
+      "exception": "AssertionError",
+      "message": "A recorded refusal cannot be retried under a new view or alias",
+      "validatorLine": 36,
+      "validatorSource": "assert subject not in blocked and tuple(info['centralIdentity']) not in central_keys,'A recorded refusal cannot be retried under a new view or alias'",
+      "expectedGuard": "tuple(info['centralIdentity']) not in central_keys"
+    },
+    {
+      "id": "altered_audio_bytes",
+      "description": "A same-length PCM payload change with unchanged review metadata must fail its digest.",
+      "expected": "rejected_by_guard",
+      "jsonOverlays": [],
+      "byteOverlays": [
+        "assets/audio/v156/apc-drive.wav"
+      ],
+      "observed": "rejected",
+      "passed": true,
+      "exception": "AssertionError",
+      "message": "",
+      "validatorLine": 97,
+      "validatorSource": "assert digest(r['path'])==r['sha256'] and (ROOT/r['path']).stat().st_size==r['bytes']",
+      "expectedGuard": "digest(r['path'])==r['sha256']"
+    },
+    {
+      "id": "broken_pcm_loop_with_matching_digest",
+      "description": "A recalculated SHA must not hide a changed final PCM sample and broken loop seam.",
+      "expected": "rejected_by_guard",
+      "jsonOverlays": [
+        "docs/art/v156/vehicle-audio-review.json"
+      ],
+      "byteOverlays": [
+        "assets/audio/v156/apc-drive.wav"
+      ],
+      "observed": "rejected",
+      "passed": true,
+      "exception": "AssertionError",
+      "message": "Loop endpoint discontinuity",
+      "validatorLine": 101,
+      "validatorSource": "if r['loop']:assert pcm[:2]==pcm[-2:],'Loop endpoint discontinuity'",
+      "expectedGuard": "pcm[:2]==pcm[-2:]"
+    }
+  ],
+  "limits": [
+    "These are validator contract checks, not image fidelity or audible-quality approval.",
+    "No image generation, network operation or modification of real manifests/assets is performed."
+  ]
+}

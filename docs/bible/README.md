@@ -1,8 +1,8 @@
 # Index de la bible
 
-**Version v1.55 (bible, code, créatures, décors et météo).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.56 (bible, code, castes, véhicules et effets).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
-**Livraison actuelle :** [192 — Mantis, Cheyenne, décors et météo](192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md) · [191 — personnages et générateur en trois quarts](191_V154_PERSONNAGES_ET_GENERATEUR.md) · [190 — synthétiques et extraction en trois quarts](190_V153_SYNTHETIQUES_ET_EXTRACTION.md) · [189 — Facehuggers, Warden et terrain](189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md) · [188 — créatures et raccordement aux missions](188_V151_CREATURES_RACCORDEMENT_MISSIONS.md) · [187 — films et Pathogen en trois quarts](187_V150_FILMS_ET_PATHOGEN_TROIS_QUARTS.md) · [186 — vues complémentaires et cycles restaurés](186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md) · [185 — nouvelles vues et profils des Archives](185_V148_CREATURES_VUES_ET_ARCHIVES.md) · [184 — castes et vue de trois quarts en mission](184_V147_CASTES_PERSPECTIVE_MISSION.md) · [183 — complément de créatures V1.46](183_V146_COMPLEMENT_CREATURES.md) · [182 — exports individuels V1.45](182_V145_SPRITES_INDIVIDUELS.md).
+**Livraison actuelle :** [193 — Snake, Bishop, véhicules et effets](193_V156_CASTES_VEHICULES_ET_EFFETS.md) · [192 — Mantis, Cheyenne, décors et météo](192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md) · [191 — personnages et générateur en trois quarts](191_V154_PERSONNAGES_ET_GENERATEUR.md) · [190 — synthétiques et extraction en trois quarts](190_V153_SYNTHETIQUES_ET_EXTRACTION.md) · [189 — Facehuggers, Warden et terrain](189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md) · [188 — créatures et raccordement aux missions](188_V151_CREATURES_RACCORDEMENT_MISSIONS.md) · [187 — films et Pathogen en trois quarts](187_V150_FILMS_ET_PATHOGEN_TROIS_QUARTS.md) · [186 — vues complémentaires et cycles restaurés](186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md) · [185 — nouvelles vues et profils des Archives](185_V148_CREATURES_VUES_ET_ARCHIVES.md) · [184 — castes et vue de trois quarts en mission](184_V147_CASTES_PERSPECTIVE_MISSION.md) · [183 — complément de créatures V1.46](183_V146_COMPLEMENT_CREATURES.md) · [182 — exports individuels V1.45](182_V145_SPRITES_INDIVIDUELS.md).
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 
@@ -19,7 +19,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 130 |
 | 3 | [Bible visuelle, animations, VFX, SFX et conformité 1:1](03_ART_AUDIO.md) | 68 |
 | 4 | [Architecture technique et contrats de données](04_TECH.md) | 68 |
-| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 209 |
+| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 213 |
 | 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 111 |
 | 7 | [Armes, passifs, évolutions et héros (gameplay)](07_ABILITIES.md) | 138 |
 | 8 | [Liaison bidirectionnelle avec ALIEN_BASE](08_ALIEN_BASE.md) | 52 |
@@ -59,6 +59,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 188 | [Créatures et raccordement aux missions V1.51](188_V151_CREATURES_RACCORDEMENT_MISSIONS.md) | 101 |
 | 189 | [Facehuggers, Warden et terrain en trois quarts V1.52](189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md) | 101 |
 | 190 | [Synthétiques et extraction en trois quarts V1.53](190_V153_SYNTHETIQUES_ET_EXTRACTION.md) | 87 |
+| 193 | [Snake, Bishop, véhicules et effets V1.56](193_V156_CASTES_VEHICULES_ET_EFFETS.md) | 111 |
 | 192 | [Mantis, Cheyenne, décors et météo V1.55](192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md) | 113 |
 | 191 | [Personnages et générateur en trois quarts V1.54](191_V154_PERSONNAGES_ET_GENERATEUR.md) | 77 |
 

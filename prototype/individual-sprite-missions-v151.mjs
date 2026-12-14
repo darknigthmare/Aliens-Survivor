@@ -8,6 +8,7 @@ import {LOT4_CASTE_IDS,LOT4_ARCHIVE,LOT4_PNJ_BY_ID} from "./contenu-lot4-v143.mj
 import {FACTION_SQUADS} from "./archetypes-v142.mjs";
 import {V148_ACTIVE_HORDE,V148_ARCHIVE} from "./contenu-v148.mjs";
 import {V155_ACTIVE_HORDE,V155_ARCHIVE} from "./contenu-v155.mjs";
+import {V156_ACTIVE_HORDE,V156_ARCHIVE} from "./contenu-v156.mjs";
 import {SURVIVAL} from "./survival.mjs";
 import {missionAccess,worldAccess} from "./progression.mjs";
 import {missionView} from "./mission-projection.mjs";
@@ -27,7 +28,7 @@ function enemyMissions(subject){
   }
   let from=null,role="archive_pool";
   if(ROSTER_IDS.includes(subject)||factionMembers.has(subject))from=45;
-  else for(const [ids,seconds] of [[CASTE_IDS,CASTE_ARCHIVE.from],[LOT2_CASTE_IDS,LOT2_ARCHIVE.from],[LOT3_CASTE_IDS,LOT3_ARCHIVE.from],[LOT4_CASTE_IDS,LOT4_ARCHIVE.from],[V148_ACTIVE_HORDE,V148_ARCHIVE.guardianFrom],[V155_ACTIVE_HORDE,V155_ARCHIVE.from]]){
+  else for(const [ids,seconds] of [[CASTE_IDS,CASTE_ARCHIVE.from],[LOT2_CASTE_IDS,LOT2_ARCHIVE.from],[LOT3_CASTE_IDS,LOT3_ARCHIVE.from],[LOT4_CASTE_IDS,LOT4_ARCHIVE.from],[V148_ACTIVE_HORDE,V148_ARCHIVE.guardianFrom],[V155_ACTIVE_HORDE,V155_ARCHIVE.from],[V156_ACTIVE_HORDE,V156_ARCHIVE.from]]){
     if(ids.includes(subject)){from=seconds;break;}
   }
   if(from!==null){
@@ -57,9 +58,11 @@ export function spriteMissionPresence(entry){
     note=entry.category==="hero"?"Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.":"Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.";
     routes=[mission("mission_salvage",note,{role:"loadout"})];
   }else if(entry.category==="vehicle"){
-    if(subject==="vehicle_ud4l")routes=[world("hadley","Expédition · Hadley’s Hope","Cheyenne pilotable depuis la plateforme : la vue 3/4 est disponible en vol, dans le secteur Est ; les autres orientations gardent le rendu dorsal.",{role:"vehicle"})];
+    if(subject==="vehicle_ud4l")routes=[world("hadley","Expédition · Hadley’s Hope",entry.landedOnly?"Cheyenne pilotable depuis la plateforme : cette vue 3/4 montre le train sorti, au sol, dans le secteur Est ; le vol possède sa propre vue.":"Cheyenne pilotable depuis la plateforme : la vue 3/4 est disponible en vol, dans le secteur Est ; les autres orientations gardent le rendu dorsal.",{role:"vehicle"})];
+    else if(subject==="vehicle_m577")routes=[world("hadley","Expédition · Hadley’s Hope","APC M577 pilotable : vue 3/4 dans le secteur Est, en conduite ou à l’arrêt ; les autres orientations gardent le rendu dorsal.",{role:"vehicle"})];
   }else if(entry.category==="prop"){
     if(subject==="prop_hadley_uplink")routes=[world("hadley","Expédition · Hadley’s Hope","Tour de liaison, au nord-ouest de la colonie, près de la zone de trafic. La vue choisie suit celle de la mission.",{role:"scenery"})];
+    else if(subject==="prop_aps_cooling_tower")routes=[world("hadley","Expédition · Hadley’s Hope","Structure de refroidissement sur le processeur atmosphérique, au sud de la colonie. Décor trois quarts ; la vue zénithale garde le bâtiment dorsal existant.",{role:"scenery"})];
     else if(subject.startsWith("prop_base_generator"))routes=[world("hadley","Campagne · Hadley’s Hope","Générateur principal à l’ouest de la plateforme ; l’état détruit dépend des dégâts subis.",{campaign:true,role:"scenery"})];
     else if(subject.startsWith("prop_engineer_"))routes=["mission_survival_p12","mission_survival_c17"].map(id=>mission(id,"Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture.",{role:"scenery"}));
     else if(subject.startsWith("prop_derelict_")||subject==="prop_space_jockey")routes=[mission("mission_survival_derelict",subject==="prop_space_jockey"?"Salle du pilote, après ouverture de son quartier.":subject==="prop_derelict_exterior"?"Illustration du briefing du contrat ; ce PNG n’est pas un obstacle de terrain.":"Sols et murs des galeries de l’épave, à mesure de leur ouverture.",{role:artUse==="briefing"?"briefing":"scenery"})];

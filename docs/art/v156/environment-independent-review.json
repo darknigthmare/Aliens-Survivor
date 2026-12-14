@@ -1,0 +1,166 @@
+{
+  "version": 156,
+  "reviewer": "agent /root/v155_sfx_vfx",
+  "independent": true,
+  "status": "PASS_WITH_DECLARED_ART_LIMITS",
+  "blockingFindings": [],
+  "scope": "Read-only review of the processor cooling-facade renderer, world integration, dedicated regression tests, supplied primary artifact photos, PNG alpha, and two native environment panels.",
+  "runtimeFilesInspected": [
+    {
+      "path": "prototype/world-cooling-v156.mjs",
+      "sha256": "bc06ef8362ba27fd2eaadb61b02c49429b528b391f98bfbbb25a4701bca20561"
+    },
+    {
+      "path": "prototype/world-render.mjs",
+      "sha256": "7649b4b715ab7563a87eecf7871a1dfc0d0c4b13ee8d16c420d5ff7fc5e74b08"
+    },
+    {
+      "path": "prototype/world-hadley.mjs",
+      "sha256": "cbd70092e602477bc89d36723f501e2ff80259e961429ae616cabd6d71e9feab"
+    },
+    {
+      "path": "prototype/individual-sprites-v156.test.mjs",
+      "sha256": "311cf49c609328d46539f3a1c3550c7fd24e310a876946d03e27889e53ebbf5f"
+    }
+  ],
+  "asset": {
+    "path": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png",
+    "sha256": "1ce7fa11dffb3225d9957b09c1120173ee832f78195ccdf61bd55b78e4e000f0",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "anchor": [
+      0.5,
+      0.94
+    ],
+    "facing": "south",
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "transparentPixels": 1170137,
+    "partiallyOpaquePixels": 402727,
+    "alphaBounds32": [
+      19,
+      17,
+      1503,
+      1020
+    ],
+    "cornerAlpha": 0,
+    "centralGapAlpha": 0
+  },
+  "references": {
+    "page": "https://www.thepropgallery.com/aliens-original-aps-cooling-tower-miniature/",
+    "pageOpened": true,
+    "inspected": [
+      {
+        "file": "Aliens-APS-01.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-01.jpg",
+        "sha256": "ef89b84b3183a43e2ab270dc4764d9699d6467844769571181e7f536b88cf4b5"
+      },
+      {
+        "file": "Aliens-APS-02.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-02.jpg",
+        "sha256": "7158045faaacf70acd92e12dbf8d38566f6524c14edb0e0c058d70e4eea0ecfd"
+      },
+      {
+        "file": "Aliens-APS-04.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-04.jpg",
+        "sha256": "d835b4e662e265a438d6d8d883eb9466f29909137e1839805ba8e3e7f2dd603e"
+      },
+      {
+        "file": "aliens-APS-BTS_01.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/aliens-APS-BTS_01.jpg",
+        "sha256": "a14e15d3093a56b77eee813b861737ab5f979b3ba7a3f3c247a3d9ba07940c83"
+      }
+    ],
+    "observations": [
+      "Tapered central frame, wide diagonal buttresses, two upper tips, corrugated panel, paired pipes and lower crossbrace are represented.",
+      "Production image establishes one narrow component beside a larger plant; the delivered sprite is not a reconstruction of the entire plant."
+    ]
+  },
+  "verified": [
+    {
+      "id": "footprint",
+      "result": "PASS",
+      "evidence": "Existing 146 by 120 processor solid and both entrances retained; only artSubject added in world-hadley."
+    },
+    {
+      "id": "projection",
+      "result": "PASS",
+      "evidence": "Dedicated renderer only selects three-quarter. Width=0.88*146=128.48; height follows 1536:1024. Anchor [0.5,0.94], facing south, no residual rotation; exactly one upright compensation."
+    },
+    {
+      "id": "anchor_depth",
+      "result": "PASS",
+      "evidence": "Anchor y=processor.y+0.30h, sort depth=processor.y+h/2. Tests render north actor behind and south actor in front, with unchanged saves."
+    },
+    {
+      "id": "culling",
+      "result": "PASS",
+      "evidence": "Projected full PNG bounds extend above physical footprint. sceneryFor retains the prop when only that upper silhouette intersects the viewport; far-away camera excludes it."
+    },
+    {
+      "id": "fallback",
+      "result": "PASS",
+      "evidence": "Topdown, pending image and failed resource keep the historical processor roof. New facade is suppressed in those states. The roof remains in loaded three-quarter too, because this is an added component on the existing plant."
+    },
+    {
+      "id": "native_visual",
+      "result": "PASS",
+      "evidence": "Both environment panels opened and visually inspected. New facade and both feet are entirely framed. Transparent corners and center opening do not paint a full image rectangle. Historical plant rectangle remains structural presentation."
+    }
+  ],
+  "tests": {
+    "command": "node --test prototype/individual-sprites-v156.test.mjs",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 284.922521,
+    "preCompilationProbe": "Blocked by not-yet-built individual-sprite-registry-v156.mjs; rerun passed after root compiled the registry."
+  },
+  "nativeProof": {
+    "image": "docs/art/v156/content-runtime.png",
+    "sha256": "e3807da6e92139afa251b1cbd9ccc2065d0e25fd342b32e1771d44cb6354bba7",
+    "report": "docs/art/v156/content-runtime-review.json",
+    "environmentChecks": [
+      {
+        "projection": "topdown",
+        "saveUnchanged": true,
+        "solidCenterStillBlocked": true,
+        "fullPngCanvasInsideViewport": null,
+        "historicalRoofRetained": true,
+        "draws": []
+      },
+      {
+        "projection": "three-quarter",
+        "saveUnchanged": true,
+        "solidCenterStillBlocked": true,
+        "fullPngCanvasInsideViewport": true,
+        "historicalRoofRetained": true,
+        "draws": [
+          {
+            "sourcePath": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png",
+            "sourceSha256": "1ce7fa11dffb3225d9957b09c1120173ee832f78195ccdf61bd55b78e4e000f0",
+            "bounds": {
+              "left": 276.5517527961731,
+              "right": 623.4477589225769,
+              "top": 194.823017801412,
+              "bottom": 426.08702188568117
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "nonBlockingLimits": [
+    "Scale 146 by 120, width factor 0.88 and placement are local gameplay presentation, not film measurements.",
+    "One front-dominant oblique reconstruction is supplied; camera elevation 35 degrees is requested, not geometrically calibrated.",
+    "Historical circular plant/roof and its rectangle remain visible; this review does not certify the old plant geometry or complete APS fidelity.",
+    "Bottom alpha bounds reach y=1020 on a 1024-pixel canvas: whole lower foot is visible, but only four pixels of export margin remain.",
+    "PNG maximum alpha is 254 as declared in the manifest; interior art is near-opaque rather than mathematically 255.",
+    "Native staged Canvas evidence and five regression tests do not constitute a browser playtest or artistic 1:1 approval."
+  ],
+  "mutations": "Only this independent review report was written; no environment runtime, asset, manifest, or test changed by reviewer."
+}

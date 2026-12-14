@@ -1,0 +1,613 @@
+{
+  "version": 156,
+  "baseCommit": "217334ac339461259d939fef7ba087f83c02a545",
+  "generatedDate": "2026-12-14",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json",
+    "data/individual-sprites-v152.json",
+    "data/individual-sprites-v153.json",
+    "data/individual-sprites-v154.json",
+    "data/individual-sprites-v155.json"
+  ],
+  "historicalSha256": {
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "data/individual-sprites-v151.json": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+    "prototype/individual-sprite-registry-v151.mjs": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11",
+    "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+    "data/individual-sprites-v155.json": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+    "prototype/individual-sprite-registry-v155.mjs": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+    "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+    "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+    "data/generation-individual-sprites-v151.json": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+    "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+    "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+    "data/generation-individual-sprites-v155.json": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251"
+  },
+  "scope": "New Snake collector identity restricted to Archives, Bishop three-quarter, APC and landed Cheyenne poses, referenced APS cooling structure, original vehicle audio and visual reactions.",
+  "subjects": {
+    "fr_snake_neca_2019": {
+      "name": "Snake Alien — NECA Kenner Tribute 2019",
+      "category": "enemy",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "centralIdentity": [
+        "castes",
+        "snake-alien",
+        "kenner-tribute-neca-series-13-2019"
+      ],
+      "identityStatus": "licensed_collectible_EXT_archives_only"
+    },
+    "fr_bishop_copy": {
+      "name": "Bishop copie",
+      "category": "enemy",
+      "sourceWork": "Aliens (1986), NECA Bishop Series 3 reference",
+      "centralIdentity": [
+        "synthetics",
+        "bishop",
+        "aliens-1986"
+      ],
+      "identityStatus": "existing_simulation_identity_new_view"
+    },
+    "vehicle_m577": {
+      "name": "APC M577",
+      "category": "vehicle",
+      "sourceWork": "Aliens (1986) production miniature",
+      "centralIdentity": [
+        "vehicles",
+        "m577-apc",
+        "aliens-1986"
+      ],
+      "identityStatus": "existing_pilotable_vehicle"
+    },
+    "vehicle_ud4l": {
+      "name": "UD-4L Cheyenne au sol",
+      "category": "vehicle",
+      "sourceWork": "Aliens (1986) production miniature and landing bay photographs",
+      "centralIdentity": [
+        "vehicles",
+        "ud4l-cheyenne",
+        "aliens-1986"
+      ],
+      "identityStatus": "existing_pilotable_vehicle_state_specific_view"
+    },
+    "prop_aps_cooling_tower": {
+      "name": "Structure de refroidissement APS",
+      "category": "prop",
+      "sourceWork": "Aliens (1986) production cooling tower miniature",
+      "centralIdentity": [
+        "environment",
+        "aps-cooling-tower",
+        "aliens-1986"
+      ],
+      "identityStatus": "referenced_film_structure_on_existing_processor_footprint"
+    }
+  },
+  "cameraContract": {
+    "threeQuarterElevationRequested": 35,
+    "overheadElevationRequested": 90,
+    "measuredFrom3D": false
+  },
+  "centralRefusalSnapshot": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "repository": "darknigthmare/alien_base",
+    "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "sourcePath": "data/research/aliens-survivor/2026-12-05/provenance/v10/sync_v10/blocked_subjects.json"
+  },
+  "plannedExports": [
+    {
+      "id": "fr_snake_neca_2019",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_east",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_bishop_copy__three_quarter_east",
+      "subjectId": "fr_bishop_copy",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_east",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "prop_aps_cooling_tower__three_quarter",
+      "subjectId": "prop_aps_cooling_tower",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_snake_neca_2019",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "topdown",
+      "name": "Snake Alien — NECA Kenner Tribute 2019 — vue de dessus",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        35,
+        115,
+        1683,
+        753
+      ],
+      "alphaCounts": {
+        "zero": 1190147,
+        "low1to31": 31922,
+        "atLeast32": 351469
+      },
+      "sha256": "55f422bde323d005d7b5f70da4d6b9705a6cc1ef8994138a537bb8009655fea2",
+      "bytes": 1141665,
+      "anchor": [
+        0.69,
+        0.5
+      ],
+      "widthFactor": 12,
+      "facing": "east",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "snake_slither_static",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-13-godzilla-1963",
+        "https://github.com/darknigthmare/alien_base/blob/b7aad70211333c4d71859cd3adf5756eae706e8f/data/entities.v1.json",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien1.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien2.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien3.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Static single pose only; no locomotion or attack animation cycle.",
+        "Requested camera angle is a generated interpretation, not a calibrated measurement.",
+        "Display width and collision radius are local game readability choices; no diegetic metric scale or 1:1 certification.",
+        "NECA Series 13 collector sculpt; not a new film appearance or universal biological caste.",
+        "Extended fan and tail exceed the small local contact radius; this image does not define the collision outline.",
+        "Three manufacturer views constrain the form, but joint articulation, hook detail and projected posture remain interpreted.",
+        "A single targeted generation correction changed the dorsal fan highlights to copper-brown using the official rear reference; the first generated dorsal is not exported.",
+        "Requested vertical dorsal angle (90 degrees) is not geometrically calibrated; no equivalent official overhead photograph was available."
+      ],
+      "selectedAttemptId": "fr_snake_neca_2019:2"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_east",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "three-quarter",
+      "name": "Snake Alien — NECA Kenner Tribute 2019 — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        56,
+        25,
+        1435,
+        963
+      ],
+      "alphaCounts": {
+        "zero": 1230380,
+        "low1to31": 43473,
+        "atLeast32": 299011
+      },
+      "sha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50",
+      "bytes": 1729592,
+      "anchor": [
+        0.69,
+        0.9
+      ],
+      "widthFactor": 12,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "snake_slither_static",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-13-godzilla-1963",
+        "https://github.com/darknigthmare/alien_base/blob/b7aad70211333c4d71859cd3adf5756eae706e8f/data/entities.v1.json",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien1.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien2.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien3.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Static single pose only; no locomotion or attack animation cycle.",
+        "Requested camera angle is a generated interpretation, not a calibrated measurement.",
+        "Display width and collision radius are local game readability choices; no diegetic metric scale or 1:1 certification.",
+        "NECA Series 13 collector sculpt; not a new film appearance or universal biological caste.",
+        "Extended fan and tail exceed the small local contact radius; this image does not define the collision outline.",
+        "Three manufacturer views constrain the form, but joint articulation, hook detail and projected posture remain interpreted.",
+        "Requested 35-degree oblique view is not geometrically calibrated."
+      ],
+      "selectedAttemptId": "fr_snake_neca_2019__three_quarter_east:1"
+    },
+    {
+      "id": "fr_bishop_copy__three_quarter_east",
+      "subjectId": "fr_bishop_copy",
+      "projection": "three-quarter",
+      "name": "Bishop copie — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        160,
+        32,
+        823,
+        1519
+      ],
+      "alphaCounts": {
+        "zero": 1122568,
+        "low1to31": 29166,
+        "atLeast32": 421130
+      },
+      "sha256": "7e564f0098a46c2086c8a22651854c08dc0b29d52bf51049080ac10a7270c303",
+      "bytes": 1781222,
+      "anchor": [
+        0.48,
+        0.96
+      ],
+      "widthFactor": 4,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "bishop_walk_static",
+      "sourceWork": "Aliens (1986), NECA Bishop Series 3 reference",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/facehugger-friday-aliens-series-3-bishop-action-figure",
+        "https://necaonline.com/wp-content/uploads/2014/11/Bishop1.jpg",
+        "https://necaonline.com/wp-content/uploads/2014/11/Bishop2.jpg",
+        "https://necaonline.com/wp-content/uploads/2014/11/Bishop4.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Static single pose only; no locomotion or attack animation cycle.",
+        "Requested camera angle is a generated interpretation, not a calibrated measurement.",
+        "Display width and collision radius are local game readability choices; no diegetic metric scale or 1:1 certification.",
+        "Official NECA Bishop figure photographs establish clothing and appearance; face, fingers and badge are generated interpretations.",
+        "Bishop hostile copy is an existing local Archives simulation role; the image does not claim that behavior is from the film.",
+        "Requested 35-degree oblique view is not geometrically calibrated."
+      ],
+      "selectedAttemptId": "fr_bishop_copy__three_quarter_east:1"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_east",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter",
+      "name": "M577 APC — trois quarts est",
+      "category": "vehicle",
+      "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        43,
+        110,
+        1731,
+        848
+      ],
+      "alphaCounts": {
+        "zero": 661572,
+        "low1to31": 54831,
+        "atLeast32": 857135
+      },
+      "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+      "bytes": 1901737,
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "widthFactor": 6,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "grounded_east",
+      "sourceWork": "Aliens (1986) production miniature",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+        "https://images.propstore.com/df52cb8662710cdc64e26dc88efb30a1-1.jpg",
+        "https://images.propstore.com/6be90801cba563ed9db3fe5942e6a1fe-1.jpg",
+        "https://images.propstore.com/fda6ba0c0b37bc03777995cae6093db2-1.jpg",
+        "https://images.propstore.com/41a96c35326edec5146cb28e3466c738-1.jpg",
+        "https://images.propstore.com/b32b7b31c289d98fd10c544b3cbe5d3f-1.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Source: original photo-matched 1/12 filming APC miniature, Propstore stock 163215. Restored tyre/armour/cannon details and missing screen-absent roof pieces are documented by the auction source.",
+        "Existing gameplay envelope 9.2 × 3.65 metres is unchanged. Alpha-bounds compensation preserves the old 9.2 metre visible length at zero heading, not a newly verified canonical measurement.",
+        "Near-side access door, asymmetric windshield/front turret and rear twin cannon are referenced; precise wheel diameter, barrel detail and paint colour are uncalibrated. No wheel, turret or door animation.",
+        "Single static east-facing oblique image; requested camera elevation is reconstructed rather than a calibrated 3D projection. No 1:1 certification.",
+        "Dedicated vehicle renderer selects the authored view only for three-quarter camera and within plus/minus 7.5 degrees of east. Other headings, top-down and unavailable images keep the historical dorsal/procedural fallback. No mirroring.",
+        "The original PNG is copied byte-for-byte; no resampling, background removal or repainting. Generated review pending."
+      ],
+      "selectedAttemptId": "v156-apc-01",
+      "drawWidth": 260,
+      "runtimeUse": "authored_vehicle_renderer",
+      "runtimeWindowDegrees": 7.5,
+      "landedOnly": true,
+      "projectionDefault": true
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "name": "UD-4L Cheyenne — posé, trois quarts est",
+      "category": "vehicle",
+      "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+      "dimensions": [
+        1984,
+        793
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        36,
+        15,
+        1947,
+        782
+      ],
+      "alphaCounts": {
+        "zero": 770367,
+        "low1to31": 31497,
+        "atLeast32": 771448
+      },
+      "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+      "bytes": 1622029,
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "widthFactor": 6,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "landed_gear_extended_east",
+      "sourceWork": "Aliens (1986) production miniature and landing bay photographs",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "https://images.propstore.com/3f13b26d49ae7f745a22a592e8c6afbf.jpg",
+        "https://images.propstore.com/cc2f6d5684bf66770062ade1e883167c.jpg",
+        "https://images.propstore.com/303747ddd562f65ac80eccabcc96323b.jpg",
+        "https://images.propstore.com/4065dd2ece1f5e6eba984b785f15d73f.jpg",
+        "https://images.propstore.com/bf0c284d94386ab12bb19cd8c69fa20f.jpg",
+        "https://images.propstore.com/b1a7f10476ac64f790069b4a406932d4.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Source: large original filming miniature Propstore stock 148115 for hull/tail/surface, and original production photographs stock 117670 for complete deployed landing gear. The restored display model has replacement front pads and partly retracted front gear; that incomplete deployment is not used as the standing pose.",
+        "The production photo group 02 shows the complete deployed silhouette; groups 04/05 show both front supports under the forward nacelles. The model detail 22 confirms the rear articulated support. Small articulation, pad proportions and markings remain approximate across these source scales.",
+        "One initial generation followed by one targeted camera-elevation correction. The first six-reference request failed parameter validation before model generation; no model refusal occurred.",
+        "Existing gameplay envelope 25.2 × 10.4 metres is unchanged. Alpha-bounds compensation preserves the old 25.2 metre visible length at zero heading; footpads sit within the unchanged broad collision envelope. Ground pivot is estimated from the rendered supports, not an official centre-of-mass coordinate.",
+        "Land pose is explicitly selected by the dedicated renderer with airborne=false; generic projection selection keeps the V155 flight pose as its default. V155 flight PNG remains unchanged. No animated gear transition, ramp operation or per-heading set.",
+        "Single static east-facing oblique image; requested camera elevation is reconstructed rather than a calibrated 3D projection. No 1:1 certification.",
+        "Dedicated vehicle renderer selects the authored view only for three-quarter camera and within plus/minus 7.5 degrees of east. Other headings, top-down and unavailable images keep the historical dorsal/procedural fallback. No mirroring.",
+        "The original PNG is copied byte-for-byte; no resampling, background removal or repainting. Generated review pending."
+      ],
+      "selectedAttemptId": "v156-cheyenne-landed-03",
+      "drawWidth": 420,
+      "runtimeUse": "authored_vehicle_renderer",
+      "runtimeWindowDegrees": 7.5,
+      "landedOnly": true,
+      "projectionDefault": false
+    },
+    {
+      "id": "prop_aps_cooling_tower__three_quarter",
+      "subjectId": "prop_aps_cooling_tower",
+      "projection": "three-quarter",
+      "name": "Structure de refroidissement APS — trois quarts",
+      "category": "prop",
+      "path": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        19,
+        17,
+        1503,
+        1020
+      ],
+      "alphaCounts": {
+        "zero": 1170137,
+        "low1to31": 21473,
+        "atLeast32": 381254
+      },
+      "sha256": "1ce7fa11dffb3225d9957b09c1120173ee832f78195ccdf61bd55b78e4e000f0",
+      "bytes": 1729108,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "widthFactor": 6,
+      "facing": "south",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "fixed_south_authored"
+      ],
+      "pose": "static_cooling_facade",
+      "sourceWork": "Aliens (1986) production cooling tower miniature",
+      "sourceUrls": [
+        "https://www.thepropgallery.com/aliens-original-aps-cooling-tower-miniature/",
+        "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-01.jpg",
+        "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-02.jpg",
+        "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-04.jpg",
+        "https://www.thepropgallery.com/media/wysiwyg/aliens-APS-BTS_01.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Reconstruction d’une seule structure de refroidissement, pas de l’usine complète. Photos de la miniature de tournage et photographie de production inspectées.",
+        "Pas de photographie zénithale directe ni de modèle 3D mesuré. Une seule vue trois quarts demandée à35 degrés, non calibrée.",
+        "Implantation visuelle sur l’empreinte existante du processeur du jeu : échelle et emplacement adaptés, sans valeur métrique film certifiée.",
+        "Aucune nouvelle collision, aucun passage déplacé. Vue de dessus assurée par le décor dorsal existant ; aucun sprite zénithal dédié livré dans ce lot."
+      ],
+      "selectedAttemptId": "prop_aps_cooling_tower__three_quarter:2",
+      "drawWidth": 200,
+      "runtimeUse": "authored_environment_renderer"
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_snake_neca_2019",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019.png"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_east",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png"
+    },
+    {
+      "id": "fr_bishop_copy__three_quarter_east",
+      "subjectId": "fr_bishop_copy",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_east",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png"
+    },
+    {
+      "id": "prop_aps_cooling_tower__three_quarter",
+      "subjectId": "prop_aps_cooling_tower",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png"
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v156.json",
+  "aliasReuses": [],
+  "deferredTargets": [
+    {
+      "subjectId": "fr_call_copy",
+      "projection": "three-quarter",
+      "status": "reference_images_not_retrieved",
+      "reason": "Existing primary Propstore lot text is searchable, but direct retrieval returns HTTP403. No source multiview photograph was obtained/inspected; no generation proposed from description alone."
+    }
+  ],
+  "limitations": [
+    "Six new selected PNGs. Technical failures are separately recorded, never counted as generated images or moderation refusals.",
+    "Snake is a licensed collector design used in the Archives simulation; it is not a film-canonical biological caste.",
+    "Static authored views only; no complete eight-direction or animation set, calibrated camera or certified1:1 conformity.",
+    "Existing public site is not deployed by this draft PR update."
+  ]
+}

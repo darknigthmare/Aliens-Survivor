@@ -45,6 +45,8 @@ import {drawVehicle,loadVehicleArt,VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {loadMarineSprites,drawMarine} from "./marine.mjs";
 import {drawLoaderStrike} from "./world-loader-combat.mjs";
 import {isHadleyUplink,uplinkVisible,uplinkReady,drawHadleyUplink} from "./world-uplink-v155.mjs";
+import {drawVehicleTransitions} from "./world-vehicle-fx-v156.mjs";
+import {isProcessorCooling,coolingTowerLayout,coolingTowerVisible,coolingTowerReady,drawProcessorCooling} from "./world-cooling-v156.mjs";
 
 function image(url){const im=new Image();im.src=url;return im;}
 export function loadWorldArt(firstWorld){
@@ -144,7 +146,8 @@ export function sceneryFor(zone,c){
   const next={x:c.x-16,y:c.y-16,right:c.x+c.w+16,bottom:c.y+c.h+16,
     count:zone.props.length+zone.walls.length,
     props:zone.props.filter(p=>visible(p.x,p.y,p.w,p.h,region)||
-      (isHadleyUplink(p)&&uplinkVisible(p,region,"three-quarter"))),
+      (isHadleyUplink(p)&&uplinkVisible(p,region,"three-quarter"))||
+      (isProcessorCooling(p)&&coolingTowerVisible(p,region))),
     walls:zone.walls.filter(([x,y,w,h])=>visible(x+w/2,y+h/2,w,h,region))};
   neighborhoods.set(zone,next);
   return next;
@@ -363,6 +366,10 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   }
   const elevatedScenery=[];
   for(const p of scenery.props){
+    if(isProcessorCooling(p)&&coolingTowerVisible(p,c,contextProjection(ctx))&&coolingTowerReady(p,contextProjection(ctx))){
+      elevatedScenery.push({y:coolingTowerLayout(p,contextProjection(ctx)).depth,draw:()=>drawProcessorCooling(ctx,p)});
+      // Retain the processor's existing roof, solid footprint and all entrances.
+    }
     if(isHadleyUplink(p)){
       const projection=contextProjection(ctx);
       if(!uplinkVisible(p,c,projection))continue;
@@ -401,6 +408,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   const light=sky&&shadowSource(s,c,scenery);
   if(sky){
     drawHadleyLight(ctx,s,zone,c,sky,scenery);
+    if(zone.exterior)drawVehicleTransitions(ctx,s,c,sky);
     if(zone.exterior)for(const vehicle of s.vehicles){
       if(vehicle.zone===s.zone&&visible(vehicle.x,vehicle.y,42,42,c))drawVehicleGround(ctx,vehicle,sky);
     }

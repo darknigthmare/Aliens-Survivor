@@ -118,6 +118,7 @@ surface.props.push(prop("freightCase",padX+7,padY+3,2.5,1.57),
   prop("beacon",1394,696,2,2),prop("beacon",2016,631,2,2),
   prop("beacon",2340,607,2,2),prop("crate",3319,621,6,3));
 solid(surface,"processor",apX,apY,146,120,"Processeur atmosphérique");
+surface.props.at(-1).artSubject="prop_aps_cooling_tower";
 for(const [x,y] of [[1081,2655],[1090,2695],[1301,2680],[1313,2718]]) solid(surface,"tank",x,y,14,16);
 for(const [x,y] of [[1102,660],[1112,658],[1274,711],[1268,740],[1224,751]]) {
   surface.props.push(prop("crate",x,y,4.8,2.4));

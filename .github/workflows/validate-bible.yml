@@ -667,4 +667,8 @@ jobs:
         run: |
           python3 scripts/validate_individual_sprites_v155.py
           python3 scripts/test_v155_asset_contract.py
-          node scripts/audit_individual_runtime_v155.mjs
+      - name: Validate V156 state-specific vehicles, castes and original effects
+        run: |
+          python3 scripts/validate_individual_sprites_v156.py
+          python3 scripts/test_v156_asset_contract.py
+          node scripts/audit_individual_runtime_v156.mjs

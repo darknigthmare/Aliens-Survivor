@@ -1,0 +1,24 @@
+{
+  "version": 156,
+  "suite": "vehicle audio and transient VFX regression",
+  "command": "node --test prototype/vehicle-audio-v156.test.mjs prototype/vehicle-context-v156.test.mjs prototype/weather-audio-v155.test.mjs prototype/mobility-audio.test.mjs prototype/world-atmosphere.test.mjs prototype/world-audio.test.mjs prototype/field-fx.test.mjs",
+  "testFiles": 7,
+  "tests": 37,
+  "newTests": 10,
+  "passed": 37,
+  "failed": 0,
+  "skipped": 0,
+  "durationMs": 522.696982,
+  "documentValidators": {
+    "python3 scripts/validate_bible.py": "PASS",
+    "python3 scripts/validate_expansion.py": "PASS"
+  },
+  "nativeProof": "scripts/render_vehicle_fx_v156.mjs",
+  "physicalListeningPerformed": false,
+  "browserPlaytestPerformed": false,
+  "limits": [
+    "Only the named regression group was run by this agent, not the entire project suite.",
+    "PCM and fake Web Audio checks do not replace listening or browser-device testing.",
+    "The existing convoy keeps the player aboard; off-board spatialization is a controlled mix fixture, not a new autonomous convoy feature."
+  ]
+}

@@ -4,7 +4,7 @@ import {clearSight} from "./world-engine.mjs";
 import {INCIDENT} from "./world-incident.mjs";
 import {GRID} from "./world-grid.mjs";
 import {RAIL} from "./world-driver.mjs";
-import {fieldSynthBus,spatialDetail,setFieldWeather} from "./field-audio.mjs";
+import {fieldSynthBus,spatialDetail,setFieldWeather,setFieldVehicle} from "./field-audio.mjs";
 const samples=new WeakMap();
 // Valeurs de mix ORI, sans unité de vitesse canonique et sans effet sur l'IA.
 // La même horloge/front que le rendu commande les couches de vent et de pluie.
@@ -22,6 +22,23 @@ export function weatherMix(s,zone,sky){
     if(level>wash){wash=level;pan=Math.max(-.84,Math.min(.84,dx/18));}
   }
   return {wind,rain:.035+.255*rain**1.3,wash,pan};
+}
+// Une seule boucle APC au premier plan : joueur ou convoi, vitesse réelle,
+// atténuation par distance et par les parois déjà présentes dans le monde.
+export function vehicleMix(s,zone){
+  let mix={level:0,pan:0,rate:1,occluded:false};
+  if(!zone.exterior||s.result!=="playing")return mix;
+  const listener=s.vehicles[s.seat]??s.player;
+  for(const v of s.vehicles){
+    if(v.kind!=="apc"||v.zone!==s.zone||v.airborne||Math.abs(v.speed)<=.35)continue;
+    const dx=v.x-listener.x,dy=v.y-listener.y,d2=dx*dx+dy*dy;
+    if(d2>46**2)continue;
+    const occluded=!clearSight(zone,listener,v),speed=Math.min(1,Math.abs(v.speed)/24);
+    const level=(.10+.23*Math.sqrt(speed))/(1+d2/121)*(occluded?.32:1);
+    if(level>mix.level)mix={level,pan:Math.max(-.84,Math.min(.84,dx/18)),
+      rate:.72+.68*Math.sqrt(speed),occluded};
+  }
+  return mix;
 }
 export function localSound(s,zone,sky){
   const vehicle=s.vehicles[s.seat],p=vehicle??s.player;
@@ -59,7 +76,7 @@ export function localSound(s,zone,sky){
     }
   }
   if(vehicle?.airborne)source(vehicle,"flightWhine",.41);
-  else if(vehicle?.speed)source(vehicle,"groundMotor",.27+Math.min(.21,Math.abs(vehicle.speed)*.015));
+  else if(vehicle?.speed&&vehicle.kind!=="apc")source(vehicle,"groundMotor",.27+Math.min(.21,Math.abs(vehicle.speed)*.015));
   if(zone.exterior&&sky.rain>.48&&strength<.12){
     name="rainGust";strength=.22*sky.rain;pan=.52*Math.sin(s.time*1.35);
   }
@@ -72,6 +89,7 @@ export function updateSpatialAudio(s,zone,sky){
   if(last?.zone===s.zone&&s.time>=last.time&&s.time-last.time<.14)return;
   samples.set(s,{zone:s.zone,time:s.time});
   setFieldWeather(weatherMix(s,zone,sky),s.time);
+  setFieldVehicle(vehicleMix(s,zone),s.time);
   const {name,pan,strength}=localSound(s,zone,sky);
   spatialDetail(name,pan,strength);
 }
