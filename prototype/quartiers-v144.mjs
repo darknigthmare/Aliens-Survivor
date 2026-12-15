@@ -545,7 +545,8 @@ let parDefaut = false;
 let extension = null;
 // Plusieurs inscriptions se chaînent (cartes fermées, puis Survies de film) : la première qui admet le contrat répond.
 export const etendreQuartiers = e => { const p = extension; extension = !p ? e : {admet: (m, d) => p.admet(m, d) || e.admet(m, d), creer: (...a) => p.creer(...a) ?? e.creer(...a), plan: s => p.plan(s) ?? e.plan(s),
-  pas: (s, api) => p.pas(s, api) || e.pas(s, api), valide: d => (p.admet(d.missionId, d) ? p : e).valide(d), libelle: (s, k) => p.libelle(s, k) ?? e.libelle(s, k), canal: s => p.canal?.(s) ?? e.canal?.(s)}; };
+  pas: (s, api) => p.pas(s, api) || e.pas(s, api), valide: d => (p.admet(d.missionId, d) ? p : e).valide(d), libelle: (s, k) => p.libelle(s, k) ?? e.libelle(s, k), canal: s => p.canal?.(s) ?? e.canal?.(s),
+  dessus: (...a) => { p.dessus?.(...a); e.dessus?.(...a); }}; }; // dessus : dessin propre au lieu après l'aplat d'un quartier (silhouette du Derelict)
 // Bandeau du lieu d'un plan en quartiers qui en déclare un (le Derelict) ; null sinon : la vue garde le sien.
 export const quartiersCanal = s => s?.quartiers ? extension?.canal?.(s) ?? null : null;
 const planDe = s => extension?.plan(s) ?? quartiersPlan(s.seed);
@@ -665,6 +666,7 @@ export function dessinerQuartiers(ctx, s) {
   defs.forEach((def, k) => {
     const [x, y, w, h] = def.cases, ouvert = quartierOuvert(s, k);
     if (!ouvert) { ctx.fillStyle = "#0c1114"; ctx.fillRect(x * TILE, y * TILE, w * TILE, h * TILE); }
+    extension?.dessus?.(ctx, s, plan, k, ouvert);
     ctx.fillStyle = ouvert ? "#93aaa6" : "#ffbf43";
     libelleMonde(ctx, s, def.nom.toUpperCase() + (ouvert ? "" : extension?.libelle(s, k) ?? " — FERMÉ, OUVERTURE À " + horloge(ouvertureTick(s, k - 1))), x * TILE + 10, y * TILE + 20, 13);
   });

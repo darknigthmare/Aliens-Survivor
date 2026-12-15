@@ -46,6 +46,7 @@ import {QUARTIERS, atelierDePlan, generateur, quartiersGraine, grilleDuPlan, val
 import {FORMES} from "./quartiers-cartes-v144.mjs";
 import {terrainOuvrirQuartier} from "./terrain-v144.mjs";
 import {FRAMES} from "./mission-frame.mjs";
+import {habillageDuPilote, libelleMonde} from "./quartiers-art-v144.mjs";
 
 const TILE = 32, TICK = 60, {COLS, ROWS} = GRILLE_QUARTIERS;
 const centre = ([x, y]) => ({x: (x + .5) * TILE, y: (y + .5) * TILE});
@@ -94,7 +95,9 @@ const SAS = geler([
   {quartier: 4, cases: [72, 49, 3, 3], commande: [73, 47]},   // puits ouest, depuis la galerie
   {quartier: 4, cases: [90, 49, 3, 3], commande: [91, 47]}    // puits est, depuis la galerie
 ]);
-const DEPART = [15, 43], RELAIS = [9, 34], SORTIE = [20, 56];
+// Ancres. Relais : hors du HUD à l'écran de départ (bible 181 §19, défaut 4), à 14 cases de marche du départ
+// (15 avant, en [9, 34]). Extraction : dans le rectangle du point de pose, comme le registre l'annonce (§23).
+const DEPART = [15, 43], RELAIS = [26, 46], SORTIE = [17, 45];
 const APPUI = geler({id: "point_de_pose", nom: "Point de pose", x: 12, y: 40, w: 7, h: 7, socle: [13, 43], quartier: "plateau"});
 // Salles ovales [cx, cy, rx, ry] ; la graine élargit certaines d'une case.
 const GALERIES = geler({entreeNord: [72, 13, 5, 4], entreeSud: [72, 37, 5, 4], grande: [84, 25, 7, 6], nord: [92, 11, 4, 3], sud: [92, 39, 4, 3]});
@@ -390,8 +393,46 @@ function valide(d) {
   return etatsAtteignables(derelictPlan(d.seed)).has(masque); // la soute ne s'ouvre pas avant la galerie qui porte ses commandes
 }
 
+// ---- Silhouette extérieure de l'épave (dessin seulement, BLOCKOUT, forme ORIGINALE) ------------------------
+// Vue du dehors (pilote dans un quartier d'habillage « roche »), l'épave se lit comme une coque sombre ovale
+// et nervurée posée au bout des abords, au lieu d'un aplat noir. Formes géométriques simples, choisies pour ce
+// plan : un ovale, des nervures concentriques, des membrures courbes. Ni mur, ni grille, ni règle ne changent.
+// Position et tailles en cases : chiffres de dessin, provisoires.
+export const DERELICT_SILHOUETTE = Object.freeze({status: "PROVISOIRE", visual: "BLOCKOUT", centre: [95, 44], rayons: [33, 43], bord: 62,
+  coque: "#1b1824", nervure: "rgba(126,116,156,.24)", trait: "rgba(176,166,206,.5)", libelle: "ÉPAVE · SILHOUETTE EXTÉRIEURE · BLOCKOUT"});
+const EPAVE = DEFS.map((q, k) => q.grammaire === "epave" ? k : -1).filter(k => k >= 0);
+const DERNIER_DEHORS = Math.min(...EPAVE) - 1;
+export const silhouetteVisible = s => porte(s) && habillageDuPilote(s) === "roche";
+function dessinerSilhouette(ctx) {
+  const S = DERELICT_SILHOUETTE, cx = (S.centre[0] + .5) * TILE, cy = (S.centre[1] + .5) * TILE, rx = S.rayons[0] * TILE, ry = S.rayons[1] * TILE;
+  ctx.fillStyle = S.coque; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = S.nervure; ctx.lineWidth = 4;
+  for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.ellipse(cx, cy, rx * (1 - i * .18), ry * (1 - i * .14), 0, 0, Math.PI * 2); ctx.stroke(); }
+  for (let j = -3; j <= 3; j++) { // membrures : courbes d'un bord à l'autre, bombées vers l'ouest
+    const y = cy + j * ry / 4, d = rx * Math.sqrt(1 - (j / 4) ** 2);
+    ctx.beginPath(); ctx.moveTo(cx - d, y); ctx.quadraticCurveTo(cx - d * .2, y - ry * .06, cx + d, y); ctx.stroke();
+  }
+  ctx.strokeStyle = S.trait; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+}
+// Appelée par dessinerQuartiers après l'aplat de chaque quartier, avant son libellé. Au dernier quartier du dehors :
+// toute la silhouette, sauf sur les quartiers de l'épave déjà ouverts ; puis, sur chaque quartier de l'épave fermé,
+// de nouveau, par-dessus son aplat.
+function dessus(ctx, s, plan, k, ouvert) {
+  if (!silhouetteVisible(s) || (k !== DERNIER_DEHORS && (!EPAVE.includes(k) || ouvert))) return;
+  ctx.save(); ctx.beginPath();
+  if (k === DERNIER_DEHORS) {
+    ctx.rect(DERELICT_SILHOUETTE.bord * TILE, 0, (COLS - DERELICT_SILHOUETTE.bord) * TILE, ROWS * TILE);
+    for (const e of EPAVE) if (quartierOuvertDerelict(s, e)) { const [x, y, w, h] = DEFS[e].cases; ctx.rect(x * TILE, y * TILE, w * TILE, h * TILE); }
+    ctx.clip("evenodd");
+  } else { const [x, y, w, h] = DEFS[k].cases; ctx.rect(x * TILE, y * TILE, w * TILE, h * TILE); ctx.clip(); }
+  dessinerSilhouette(ctx);
+  ctx.restore();
+  if (k === DERNIER_DEHORS) { ctx.save(); ctx.fillStyle = DERELICT_SILHOUETTE.trait; libelleMonde(ctx, s, DERELICT_SILHOUETTE.libelle, (DERELICT_SILHOUETTE.bord - 12) * TILE, s.p.y - 70, 11, "center"); ctx.restore(); }
+}
+const quartierOuvertDerelict = (s, k) => k === 0 || !!s.quartiers?.ouverts?.[k - 1];
+
 // L'inscription n'admet le contrat que pour un état qui porte le lieu : Hadley garde son propre contrôle.
-etendreQuartiers({admet: (m, d) => derelictMissionAdmise(m) && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined, canal: s => porte(s) ? DERELICT_CANAL_CADRE : null});
+etendreQuartiers({admet: (m, d) => derelictMissionAdmise(m) && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined, dessus, canal: s => porte(s) ? DERELICT_CANAL_CADRE : null});
 
 // Activation par la vue : seulement avec &lieu=derelict dans l'adresse, et jamais avec &plan=ancien.
 export function activerQuartiersDerelictVue(loc = globalThis.location) {

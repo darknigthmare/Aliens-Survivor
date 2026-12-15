@@ -31,7 +31,10 @@ const ETAT = {revision: 1, ouverts: FERMES, tenue: [0, 0, 0, 0], lieu: "derelict
 test("le registre reprend les valeurs du code ; statuts PROVISOIRE et BLOCKOUT ; fiche du lieu ; classement de source", () => {
   assert.equal(QUARTIERS_DERELICT.status, "PROVISOIRE"); assert.equal(QUARTIERS_DERELICT.visual, "BLOCKOUT");
   assert.deepEqual(data.values, JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(QUARTIERS_DERELICT).filter(([k]) => !["status", "visual"].includes(k))))));
-  const {status, visual_status, ...fiche} = data.lieu;
+  // Registre épinglé par empreinte (manifestes v1.63 à v1.69) : ancres corrigées déclarées à part (v1.44p).
+  const anc = JSON.parse(fs.readFileSync(new URL("../data/level-quartiers-derelict-ancres.v144p.json", import.meta.url), "utf8"));
+  assert.deepEqual(anc.avant, {relais: data.lieu.relais, sortie: data.lieu.sortie});
+  const {status, visual_status, ...fiche} = {...data.lieu, ...anc.lieu};
   assert.deepEqual(fiche, JSON.parse(JSON.stringify(derelictFiche())));
   assert.equal(status, "PROVISOIRE"); assert.equal(visual_status, "BLOCKOUT");
   const f = derelictFiche();
@@ -78,7 +81,7 @@ test("déterminisme : même graine, même plan ; la graine fait varier le plan ;
   const a = genererDerelict(42), b = genererDerelict(42), c = genererDerelict(43);
   assert.deepEqual(a.base, b.base); assert.deepEqual(a.terrain, b.terrain); assert.deepEqual(a.casiers, b.casiers);
   assert.notDeepEqual(a.base, c.base);
-  for (const p of [a, c, derelictDeRepli()]) { assert.deepEqual([p.depart, p.relais, p.sortie], [[15, 43], [9, 34], [20, 56]]); assert.deepEqual(p.sas.map(s => s.cases), derelictFiche().sas.map(s => s.cases)); }
+  for (const p of [a, c, derelictDeRepli()]) { assert.deepEqual([p.depart, p.relais, p.sortie], [[15, 43], [26, 46], [17, 45]]); assert.deepEqual(p.sas.map(s => s.cases), derelictFiche().sas.map(s => s.cases)); }
   assert.equal(derelictPlan(42), derelictPlan(42), "plan mis en cache");
   const source = fs.readFileSync(new URL("./quartiers-derelict-v144.mjs", import.meta.url), "utf8").replace(/^\s*\/\/.*$/gm, "");
   assert.ok(!/\bs\.rng\b|Math\.random|Date\.now|from "\.\/core\.mjs"/.test(source));

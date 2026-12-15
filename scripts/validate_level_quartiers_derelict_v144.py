@@ -46,6 +46,11 @@ if "inchangée" not in source.get("ennemis", {}).get("detail", ""): errors.appen
 missions = data.get("missions", {})
 if missions.get("contrat") != "mission_survival" or missions.get("lieu") != "derelict" or len(missions.get("unchanged", [])) < 5: errors.append("MISSIONS : CONTRAT mission_survival, LIEU derelict, CE QUI NE CHANGE PAS")
 c = data.get("lieu", {})
+# Correctif v1.44p : le registre est épinglé par empreinte (manifestes v1.63 à v1.69) ; les ancres corrigées
+# (relais, extraction) sont déclarées à part et remplacent les siennes.
+_anc = json.loads((ROOT / "data/level-quartiers-derelict-ancres.v144p.json").read_text(encoding="utf-8"))
+if _anc.get("avant") != {k: c.get(k) for k in ("relais", "sortie")}: errors.append("CORRECTIF DES ANCRES : VALEURS D'AVANT")
+c = {**c, **_anc.get("lieu", {})}
 if (c.get("id"), c.get("lieu"), c.get("contrat"), c.get("cols"), c.get("rows")) != ("derelict", "Derelict", "mission_survival", 128, 88): errors.append("LIEU : DERELICT, 128 × 88, CONTRAT mission_survival")
 if c.get("status") != "PROVISOIRE" or c.get("visual_status") != "BLOCKOUT": errors.append("LIEU : STATUTS")
 qs = c.get("quartiers", [])
@@ -65,6 +70,13 @@ for a in sas:
     if a.get("commande") != ([x + 1, y - 2] if a.get("ouvre") == "soute" else [x - 2, y + 1]): errors.append("COMMANDE DE SAS DEUX CASES AVANT LE SAS")
 if c.get("ouvertures") != {"survieMinutes": [4, 10, 16, 22]} or c.get("sortieQuartier") != "plateau": errors.append("OUVERTURES 4:00, 10:00, 16:00, 22:00 ; EXTRACTION AU POINT DE POSE")
 if c.get("appui", {}).get("quartier") != "plateau": errors.append("POINT D'APPUI : LE POINT DE POSE")
+# Bible 181 §23 : l'ancre d'extraction est dans le rectangle du point de pose ; §19, défaut 4 : le relais ne passe
+# pas sous le HUD à l'écran de départ (1280 × 720, caméra bornée au bord de la carte ; zones du HUD de l'habillage).
+ap, so, rl, de = c.get("appui", {}), c.get("sortie", [0, 0]), c.get("relais", [0, 0]), c.get("depart", [0, 0])
+if not (ap.get("x", 0) <= so[0] < ap.get("x", 0) + ap.get("w", 0) and ap.get("y", 0) <= so[1] < ap.get("y", 0) + ap.get("h", 0)): errors.append("EXTRACTION DANS LE RECTANGLE DU POINT DE POSE")
+ox, oy = max(0, min(128 * 32 - 1280, (de[0] + .5) * 32 - 640)), max(0, min(88 * 32 - 720, (de[1] + .5) * 32 - 360))
+rx, ry = rl[0] * 32 - ox, rl[1] * 32 - oy
+if (rx < 470 and ry < 160) or (rx + 32 > 1280 - 150 and ry < 145) or ry + 32 > 720 - 120 or not (0 <= rx < 1280 and 0 <= ry < 720): errors.append("RELAIS SOUS LE HUD OU HORS DE L'ÉCRAN DE DÉPART")
 values = data.get("values", {})
 if data.get("save", {}).get("fields") != ["quartiers"] or data.get("save", {}).get("shape", {}).get("lieu") != "derelict": errors.append("SAUVEGARDE : CHAMP quartiers, ÉTAT QUI PORTE LE LIEU")
 choix = data.get("terrain", {}).get("choices", {})
