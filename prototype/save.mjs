@@ -33,7 +33,7 @@ import {V156_IDS,v156StateValid} from "./contenu-v156.mjs";
 import {V160_IDS,v160StateValid} from "./contenu-v160.mjs";
 import {v143Valide} from "./survie-evenements-v143.mjs";
 import {survieV143Valide,survieV143Reprise} from "./survie-butin-v143.mjs";
-import {genre2Valide} from "./survie-genre2-v143.mjs";
+import {genre2Valide} from "./survie-genre2-v143.mjs";import {retourneeValide} from "./carte-retournee-v144.mjs";
 import {terrainValide} from "./terrain-v144.mjs";
 import {grilleDe} from "./grille-v144.mjs";import {quartiersValide} from "./quartiers-v144.mjs";
 // Types d'ennemis éliminés gardés dans les statistiques : les 40 d'avant la franchise, plus tout le registre
@@ -210,7 +210,7 @@ export function restoreRun(raw){
   if(!Object.hasOwn(d,"v143"))d.v143=null;require(v143Valide(d),"événements v1.43"); // sauvegarde antérieure : sans événements ni ordres
   require(survieV143Valide(survieV143Reprise(d)),"butin ou purge de Survie"); // v1.43 : une ancienne sauvegarde reçoit un état vide
   if(!Object.hasOwn(d,"quartiers"))d.quartiers=null;require(quartiersValide(d),"quartiers v1.44");({COLS:largeur,ROWS:hauteur}=grilleDe(d)); // sauvegarde antérieure : ancien plan
-  if(!Object.hasOwn(d,"genre2"))d.genre2=null;require(genre2Valide(d),"second lot de mécaniques v1.43"); // sauvegarde antérieure : sans lieux, largage ni Survie courte
+  if(!Object.hasOwn(d,"genre2"))d.genre2=null;require(genre2Valide(d),"second lot de mécaniques v1.43");if(!Object.hasOwn(d,"retournee"))d.retournee=null;require(retourneeValide(d),"carte retournée v1.44"); // sauvegarde antérieure : sans lieux, largage ni Survie courte
   if(!Object.hasOwn(d,"terrain"))d.terrain=null;require(terrainValide(d),"terrain utilisable v1.44"); // sauvegarde antérieure : sans terrain utilisable
   // Montages de terrain v1.43 : champ présent seulement après un premier montage ; écarté le temps du contrôle des champs.
   const montages=Object.hasOwn(d,"montages")?d.montages:null;if(montages!==null){require(montagesValides(d,weaponMagazine),"montages de terrain");delete d.montages;}

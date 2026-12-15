@@ -50,7 +50,7 @@ import {v155ArchiveType,v155CanSpawn} from "./contenu-v155.mjs";
 import {v156ArchiveType,v156CanSpawn} from "./contenu-v156.mjs";
 import {v160ArchiveType,v160CanSpawn} from "./contenu-v160.mjs";
 import {survieV143Creer,butinImpact,survieV143Step} from "./survie-butin-v143.mjs"; // v1.43 : casiers à butin, purge létale, mitraillage
-import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";import {courteHorloge,courteTick,courteHeure} from "./survie-courte-v143.mjs"; // v1.43, second lot : Survie de 15 minutes, lieux nommés, largage payant
+import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";import {courteHorloge,courteTick,courteHeure} from "./survie-courte-v143.mjs"; import {retourneeCreer} from "./carte-retournee-v144.mjs"; // v1.43, second lot : Survie de 15 minutes, lieux nommés, largage payant ; v1.44 : carte retournée
 import {terrainCreer,terrainMurs,terrainApproche,terrainMort,terrainImpact,terrainStep,boucheSoudee} from "./terrain-v144.mjs"; // v1.44 : terrain utilisable (bible 181 §5)
 import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
@@ -507,7 +507,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
   s.v143=v143Creer(s,options); // v1.43 : null sans l'option evenementsV143
-  rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);quartiersInstaller(s);
+  rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);s.retournee=retourneeCreer(s,options);quartiersInstaller(s);
   // v1.44 : null sans l'option terrain. Sur le plan en quartiers, le descripteur est celui du plan ; ailleurs, il est dérivé de la carte.
   s.terrain=terrainCreer(s,options,()=>({bouches:[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])],sas:sceneOf(s).doors}),s.quartiers?quartiersTerrain:null);
   return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire

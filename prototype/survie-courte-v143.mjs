@@ -33,6 +33,9 @@ export const courteActive = s => !!s?.genre2?.courte;
 export const courteHorloge = (s, secondes) => courteActive(s) ? secondes * FACTEUR : secondes; // horloge du directeur
 export const courteTick = (s, secondes) => courteActive(s) ? secondes * TICK / FACTEUR : secondes * TICK; // jalon réel
 export const courteDuree = (s, secondes) => courteActive(s) ? secondes / FACTEUR : secondes;
+// v1.44 (bible 180 §6 point 5) : jalon exprimé en ticks de la chronologie de 30 minutes -> tick réel.
+export const courteLibelle = (s, label) => courteActive(s) ? label.replace("(30 min)", "(15 min)") : label; // titre de la partie en Survie courte
+export const courteTickDe = (s, ticks) => courteActive(s) ? ticks / FACTEUR : ticks;
 export function courteHeure(s, secondes) {
   if (!courteActive(s)) return String(secondes / 60).padStart(2, "0") + ":00";
   const t = Math.round(secondes / FACTEUR);

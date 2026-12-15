@@ -9,6 +9,10 @@
 // (activée par la vue) : les parties de référence anciennes restent sans.
 import {isFilmSurvival, filmTypes, filmBase} from "./franchise-roster.mjs";
 import {tirageDerive, ordresCreer, ordresStep, ordresValide, ordreSomme, ordreFacteur} from "./survie-ordres-v143.mjs";
+// v1.44 (bible 180 §6 point 5) : en Survie de quinze minutes, le programme (en ticks de la chronologie de
+// 30 minutes, inchangé et sauvegardé tel quel) est lu à l'horloge de direction : chaque événement tombe à
+// la moitié de sa minute. Le préavis reste en secondes réelles. Sans variante courte, rien ne change.
+import {courteHorloge, courteTickDe} from "./survie-courte-v143.mjs";
 
 const TICK = 60;
 export const SURVIE_V143_MISSION = "mission_survival";
@@ -71,7 +75,7 @@ export const vagueAnnoncee = s => {
 };
 export const preavisTicks = s => Math.round((VAGUES_V143.preavis + ordreSomme(s, "preavis")) * TICK);
 export function effectifVague(s, type) {
-  const d = VAGUES_V143[type], paliers = Math.floor(s.tick / TICK / VAGUES_V143.palier);
+  const d = VAGUES_V143[type], paliers = Math.floor(courteHorloge(s, s.tick / TICK) / VAGUES_V143.palier);
   return Math.round((d.base + d.parPalier * paliers) * ordreFacteur(s, "renfort"));
 }
 
@@ -118,16 +122,16 @@ export function v143Step(s, api) {
   if (ordresStep(s)) return;
   const w = v.vagues, e = w.programme[w.prochain];
   if (!e) return;
-  const cap = CAPS_V143[e.cap];
-  if (!w.annoncee && s.tick < e.at && s.tick >= e.at - preavisTicks(s)) {
+  const cap = CAPS_V143[e.cap], at = courteTickDe(s, e.at);
+  if (!w.annoncee && s.tick < at && s.tick >= at - preavisTicks(s)) {
     w.annoncee = true;
-    const delai = Math.ceil((e.at - s.tick) / TICK);
+    const delai = Math.ceil((at - s.tick) / TICK);
     // v1.44 (défaut D5) : « Alerte », et non « Détecteur » : l'annonce ne dépend pas d'un détecteur porté.
     journal(s, silence(s) ? "Vibrations dans la structure. Origine non localisée."
       : e.type === "encerclement" ? "Alerte : mouvement dans les conduits, tous azimuts. Encerclement dans " + delai + " s. Brèche prévue : " + cap + "."
       : "Alerte : essaim rapide en approche, côté " + cap + ". Contact dans " + delai + " s.");
   }
-  if (s.tick >= e.at) {
+  if (s.tick >= at) {
     const poses = declencherVague(s, e, api);
     w.prochain++; w.annoncee = false;
     journal(s, e.type === "encerclement" ? "Encerclement : " + poses + (poses > 1 ? " contacts" : " contact") + " par les conduits. Brèche : " + cap + "."
@@ -145,7 +149,7 @@ export function v143Valide(s) {
   if (!w || typeof w !== "object" || Array.isArray(w) || Object.keys(w).sort().join() !== "annoncee,prochain,programme") return false;
   const programme = programmeV143(s.seed);
   if (JSON.stringify(w.programme) !== JSON.stringify(programme) || typeof w.annoncee !== "boolean") return false;
-  if (w.prochain !== programme.filter(e => e.at <= s.tick).length) return false;
-  if (w.annoncee && !(w.prochain < programme.length && s.tick >= programme[w.prochain].at - preavisTicks(s))) return false;
+  if (w.prochain !== programme.filter(e => courteTickDe(s, e.at) <= s.tick).length) return false;
+  if (w.annoncee && !(w.prochain < programme.length && s.tick >= courteTickDe(s, programme[w.prochain].at) - preavisTicks(s))) return false;
   return ordresValide(s);
 }

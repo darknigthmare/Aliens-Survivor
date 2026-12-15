@@ -78,7 +78,7 @@ import {dessinerButin, butinLignes} from "./survie-butin-v143.mjs";
 import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContrat,indiceOperateurs,afficherIndiceOperateurs} from "./lisibilite-v143.mjs"; // v1.43 : lisibilité (bible 178 §8)
 import {ARCHETYPE_EQUIPMENT} from "./archetypes-v142.mjs";
 import {dessinerPurge} from "./survie-purge-v143.mjs";
-import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers,dessinerArchitectureQuartiers,quartiersCanal} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue();import {activerQuartiersSurviesVue} from "./quartiers-survies-v144.mjs";activerQuartiersSurviesVue();import {activerQuartiersDerelictVue} from "./quartiers-derelict-v144.mjs";activerQuartiersDerelictVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
+import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree,courteHorloge,courteLibelle} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers,dessinerArchitectureQuartiers,quartiersCanal} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue();import {activerQuartiersSurviesVue} from "./quartiers-survies-v144.mjs";activerQuartiersSurviesVue();import {activerQuartiersDerelictVue} from "./quartiers-derelict-v144.mjs";activerQuartiersDerelictVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
 import {activerTerrainVue,terrainEntree,dessinerTerrain,dessinerTerrainEcran} from "./terrain-v144.mjs";activerTerrainVue(); // v1.44 : terrain utilisable (touche T)
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
@@ -91,6 +91,7 @@ import {environmentPropArtwork} from "./environment-prop-art-v166.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 import {drawInteractivePropLabel} from "./interactive-prop-art-v164.mjs";
 import {drawEquipmentPropLabel,updateEvolutionChestPreview} from "./interactive-prop-art-v165.mjs";
+import {panneauLargage,caisseOuverte,caisseChoisie,toucheCaisseRefusee} from "./largage-panneau-v144.mjs";import {activerRetourneeVue,armerRetournee,retourneeOptions,retourneeProposee,retourneeLignes} from "./carte-retournee-v144.mjs";activerRetourneeVue(); // v1.44 : panneau du largage, carte retournée
 
 prepareFieldAudio();
 initM577Viewer();
@@ -108,7 +109,7 @@ function toggleBanish(){banishMode=!banishMode && !!s.levelTools?.banish && s.of
 function pickOffer(id){
   if (id===undefined) return;
   if (banishMode) {if (banishOffer(s,id)) banishMode=false;previous="";return;}
-  choose(s,id);
+  const largage=caisseOuverte(s);if(choose(s,id)&&largage)caisseChoisie(s);
 }
 skipButton.onclick=skipOffer;
 banishButton.onclick=toggleBanish;
@@ -126,7 +127,7 @@ function runRules(missionId,weaponId,crewId){
   if (!rulesAllowKit(rules,weaponId,crewId)) rules.directives=rules.directives.filter(id=>id!=="silence");
   return rules;
 }
-function createForView(...args) { const run=create(...args);run.viewProjection=selectedMissionView();return run; }
+function createForView(...args) { args[4]=retourneeOptions(args[2],args[4]??{});const run=create(...args);run.viewProjection=selectedMissionView();return run; }
 function startDaily(date,missionId="mission_survival"){
   s=createForView(dailySeed(date),"weapon_m41a",missionId,"marine",{difficulty:DEFAULT_DIFFICULTY,rules:{directives:[],alert:0,daily:date}});
   showRunLoadout();keys.clear();previous="";acc=0;banishMode=false;preflight=false;
@@ -321,14 +322,14 @@ function openScreen(name) {
     const rows=[["Durée de mission",timecode(s.tick)],["Niveau atteint",s.p.level],["Neutralisations",s.kills],["Équipement",weaponDefinition(s.weaponId).label]];
     panel.hidden=!recap;
     retry.hidden=!recap || !retrySettings(profile,s);
-    retry.disabled=retry.hidden;
+    retry.disabled=retry.hidden;element("retournee-v144").hidden=retry.hidden||!retourneeProposee(s);
     retry.nextElementSibling.classList.toggle("primary",retry.hidden);
     if(recap){
       panel.dataset.result=s.state;
       write(element("report-heading"),recap.won?"Mission accomplie":"Dernier coup reçu");
       write(element("report-cause"),recap.cause);
       write(element("report-tip"),recap.tip);
-      rows.push(["Élites éliminées",recap.elites],["Évolutions",recap.evolutions],["Graine du secteur",recap.sector],...butinLignes(s),...genre2Lignes(s));
+      rows.push(["Élites éliminées",recap.elites],["Évolutions",recap.evolutions],["Graine du secteur",recap.sector],...butinLignes(s),...genre2Lignes(s),...retourneeLignes(s));
     }
     if(enSansFin()&&sansFinBilan){
       write(element("report-heading"),sansFinBilan.entete);write(element("report-cause"),sansFinBilan.cause);write(element("report-tip"),sansFinBilan.conseil);
@@ -401,12 +402,13 @@ element("retry-survival").onclick=()=>{
     syncLoadout();openScreen("deployment");return;
   }
   const encore=enSansFin();
-  s=createForView(s.seed,s.weaponId,s.missionId,s.crewId,options);
+  if(s.retournee)armerRetournee(s.retournee.regles);s=createForView(s.seed,s.weaponId,s.missionId,s.crewId,options);armerRetournee(null);
   if(encore)armerSansFin();
   releaseInputs();banishMode=false;preflight=false;previous="";entryAccessNotice="";
   saveStatus.textContent="";runReport.textContent="";
   showRunLoadout();closeConsole();
 };
+element("retournee-v144").onclick=()=>{if(consoleScreen!=="report"||!retourneeProposee(s))return;armerRetournee(s.rules);element("retry-survival").onclick();armerRetournee(null);};
 element("deployment-load").onclick=()=>element("load").click();
 function syncScreens() {
   if (s.state==="upgrade") {
@@ -484,6 +486,7 @@ addEventListener("keydown",e=>{
     return;
   }
   if(s.state==="upgrade") {
+  if(toucheCaisseRefusee(s,k)){e.preventDefault();return;}
   if (k==="r") {e.preventDefault();if (!e.repeat) {if(s.pendingChest)nextChestPage(s);else refreshRequisitions(s);}return;}
   if (k==="x") {e.preventDefault();if (!e.repeat) skipOffer();return;}
   if (k==="b") {e.preventDefault();if (!e.repeat) toggleBanish();return;}
@@ -683,7 +686,7 @@ function handlePadMenu(edges) {
     return;
   }
   const upgrading = s.state === "upgrade";
-  if (upgrading && edges.has("reload")) {if(s.pendingChest)nextChestPage(s);else refreshRequisitions(s);return;}
+  if (upgrading && edges.has("reload")) {if(caisseOuverte(s))return;if(s.pendingChest)nextChestPage(s);else refreshRequisitions(s);return;}
   if(upgrading&&s.pendingChest&&edges.has("door")){cancelChestChoice(s);return;}
   const controls = upgrading ? Array.from(choices.children)
     : [...consolePanel.querySelectorAll("button,select,a,summary,input")]
@@ -963,7 +966,7 @@ function render(){
   const station=s.missionId===SEEGSON_MISSION;
   if (displayedMission !== s.missionId || displayedDifficulty !== s.difficulty || displayedSansFin !== enSansFin()) {
     displayedMission = s.missionId;displayedDifficulty=s.difficulty;displayedSansFin=enSansFin();
-    const contractTitle=derelictTitre(s,derelictFormeVue)??titreContrat(MISSION_DEFS[s.missionId].label,enSansFin()?sansFin.variante:null);
+    const contractTitle=derelictTitre(s,derelictFormeVue)??courteLibelle(s,titreContrat(MISSION_DEFS[s.missionId].label,enSansFin()?sansFin.variante:null));
     lureButton.hidden=lureControls.hidden=!s.noisemaker;
     medicalButton.hidden=medicalControls.hidden=!s.fieldCase;
     write(instruments["contract-name"],contractTitle+(difficultySupported(s.missionId)?" · "+difficultyOf(s).label:""));
@@ -1253,7 +1256,7 @@ function render(){
     ] : brood ? [
       "PV "+p.hp+"/"+p.maxHp,WEAPON_DEFS[s.weaponId].label+" · "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),
       "Contacts "+s.enemies.length,...queenTelemetry
-    ] : [isSurvival(s.missionId)?t+(isEndless(s.missionId)?" · INFINI · cycle "+(endlessCycle(secs)+1)+" · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():enSansFin()?" · "+etiquetteSansFin(sansFin):" / "+String(courteDuree(s,survivalTimeline(s.missionId).duration)/60).padStart(2,"0")+":00 · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase()):t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.closed?"Objectif · "+closedObjective(s):s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];if(supportsDynamicAlert(s)){const risk=alertSummary(s);h.push("Alerte "+risk.current+"/5 · départ "+risk.initial+" · objectifs "+risk.objectives);}const sasLog=sasDefenseStatus(s);if(sasLog.available)h.push("Défense de sas "+sasLog.seconds+"/60 s · meilleur "+Math.floor(sasLog.bestTicks/TICK)+" s");const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
+    ] : [isSurvival(s.missionId)?t+(isEndless(s.missionId)?" · INFINI · cycle "+(endlessCycle(secs)+1)+" · "+breathPhase(secs,survivalTimeline(s.missionId)).toUpperCase():enSansFin()?" · "+etiquetteSansFin(sansFin):" / "+String(courteDuree(s,survivalTimeline(s.missionId).duration)/60).padStart(2,"0")+":00 · "+breathPhase(courteHorloge(s,secs),survivalTimeline(s.missionId)).toUpperCase()):t,...(s.missionId==="mission_salvage"?["SIMULATION"]:[]),...(s.crewId==="marine"?[]:[COLONIAL_CREW[s.crewId]]),WEAPON_DEFS[s.weaponId].label,"PV "+p.hp+"/"+p.maxHp,"Chargeur "+(p.reload?"RECHARGE":p.ammo+"/"+p.mag),"Niv. "+p.level,"XP "+p.xp+"/"+xpNeeded(s),abilityLabel(s),"Éliminations "+s.kills,"Menaces "+s.enemies.length,...(singleContinuity(s.missionId)||isFilmSurvival(s.missionId)?[]:["KESTREL "+s.enemies.filter(e=>e.type.startsWith("ori_")).length]),...(s.enemies.some(e=>e.type.startsWith("fr_"))?["Franchise "+s.enemies.filter(e=>e.type.startsWith("fr_")).length]:[]),"Coffres "+s.chests.length,...(containment ? ["Clapet "+(s.containment.shutterClosed?"fermé":"ouvert")] : []),...(sentryDrill ? ["Assaut "+s.drillWave+"/2"] : []),...(drill ? ["Issue "+(canExtract(s)?"ouverte":"verrouillée")] : [(s.closed?"Objectif · "+closedObjective(s):s.betty?"Objectif "+(s.betty.step+(bettyReady(s)?0:1))+"/3 · "+bettyObjective(s):"Relais "+(s.terminal.activated?"OK":"À ACTIVER")),...(s.missionId==="mission_salvage"?["Archives "+cacheCount(s)+"/"+s.cacheTerminals.length]:[]),"Alarme "+Math.max(0,Math.ceil((s.alarmUntil-s.tick)/TICK))+"s"]),"Mission "+MISSION_DEFS[s.missionId].label,s.tick>=s.deployReady?"Pose disponible":"Prochaine pose "+Math.ceil((s.deployReady-s.tick)/TICK)+" s",s.evolved?"ÉVOLUTION":"Arme "+p.rank+"/8"];if(supportsDynamicAlert(s)){const risk=alertSummary(s);h.push("Alerte "+risk.current+"/5 · départ "+risk.initial+" · objectifs "+risk.objectives);}const sasLog=sasDefenseStatus(s);if(sasLog.available)h.push("Défense de sas "+sasLog.seconds+"/60 s · meilleur "+Math.floor(sasLog.bestTicks/TICK)+" s");const html=h.map(v=>"<span>"+v+"</span>").join("");if(hud.innerHTML!==html)hud.innerHTML=html;
   }
   const charging = eggDrill && s.enemies.some(e => e.type === "hugger" && e.motion.phase === "coil");
   let drillInstruction = "";
@@ -1320,6 +1323,7 @@ function render(){
         banishButton.setAttribute("aria-pressed",String(banishMode));
       }
       rankTitle.textContent=pending?(pending.kind==="boss"?"Coffre de boss":"Coffre d’élite")+(pending.type==="evolution"?" · Évolution":" · Récompense"):(station ? "Spécialisation" : "Réquisition")+" · Niveau "+s.p.level;
+      panneauLargage(s,{titre:rankTitle,texte:element("rank-text"),renouveler:refreshButton,passer:skipButton,ecarter:banishButton});
       s.offers.forEach((id,index)=>{
         const button=document.createElement("button");
         if (station) stationChoice(button,id,index);

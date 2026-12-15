@@ -76,10 +76,15 @@ export function largageChoix(s, offres, event) {
   const liste = offres(s).slice(0, LARGAGE.choices);
   k.etat = "fait";
   if (!liste.length) return false;
-  s.offers = liste; s.state = "upgrade";
+  s.offers = liste; s.state = "upgrade"; ouverts.add(s); // v1.44 : la vue montre le panneau propre du largage
   event(s, "Caisse de réquisition ouverte : choisissez une amélioration.");
   return true;
 }
+
+// v1.44 : choix du largage ouvert (vue seulement, hors sauvegarde : une partie reprise montre le panneau ordinaire).
+const ouverts = new WeakSet();
+export const largageOuvert = s => s?.state === "upgrade" && ouverts.has(s);
+export const largageFermer = s => { ouverts.delete(s); };
 
 export function largageValide(d) {
   const k = d.genre2.largage, {COLS, ROWS} = grilleDe(d);

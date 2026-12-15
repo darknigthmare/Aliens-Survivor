@@ -6,6 +6,9 @@ import {derelictFiche} from "./quartiers-derelict-v144.mjs"; // décision 72 : n
 import {colonnesDe} from "./grille-v144.mjs"; // v1.44 : 64 colonnes, ou 128 avec le plan en quartiers
 import {endlessClock} from "./endless.mjs";
 import {SURVIVAL_APC_MISSION,breathPhase,isSurvival,survivalTimeline} from "./survival.mjs";
+// v1.44 (bible 180 §6 point 5) : en Survie de quinze minutes, phase et jalons sont lus à l'horloge de
+// direction (doublée) ; les comptes à rebours et l'heure du chef restent affichés en temps réel.
+import {courteHorloge,courteDuree} from "./survie-courte-v143.mjs";
 
 const cell=(p,COLS)=>Math.floor(p.y/TILE)*COLS+Math.floor(p.x/TILE);
 const centre=(i,COLS)=>({x:(i%COLS+.5)*TILE,y:(Math.floor(i/COLS)+.5)*TILE});
@@ -79,16 +82,16 @@ function waveSignal(s,timeline,elapsed,phase){
   const time=timeline.endless?endlessClock(elapsed):elapsed;
   if(!timeline.endless&&time>=timeline.duration)return "Purge";
   if(s.bossSpawned&&!s.bossDefeated)return "Chef actif";
-  const untilBoss=Math.ceil(timeline.bossAt-time);
+  const untilBoss=Math.ceil(courteDuree(s,timeline.bossAt-time));
   if(untilBoss>0&&untilBoss<=10)return "Pic · Chef dans "+untilBoss+" s";
   if(phase==="accalmie")return "Accalmie · XP proche à vue";
   const cycle=time%timeline.cycle;
   if(phase==="montée"){
-    const left=Math.ceil(Math.min(timeline.peakAt-cycle,timeline.bossAt-60-time));
+    const left=Math.ceil(courteDuree(s,Math.min(timeline.peakAt-cycle,timeline.bossAt-60-time)));
     return left<=10?"Montée · Pic dans "+left+" s":"Montée";
   }
-  const left=Math.ceil(timeline.lullAt-cycle);
-  return time+left<timeline.bossAt-60 && left<=10?"Pic · Accalmie dans "+left+" s":"Pic";
+  const left=Math.ceil(courteDuree(s,timeline.lullAt-cycle));
+  return time+Math.ceil(timeline.lullAt-cycle)<timeline.bossAt-60 && left<=10?"Pic · Accalmie dans "+left+" s":"Pic";
 }
 
 function orders(s,timeline,elapsed,hold){
@@ -101,10 +104,10 @@ function orders(s,timeline,elapsed,hold){
   }
   if(!s.bossDefeated){
     if(s.bossSpawned)return {stage:"boss",objective:"Neutraliser le chef"};
-    return {stage:"survive",objective:elapsed<timeline.bossAt?"Survivre · Chef à "+clock(timeline.bossAt):"Survivre · Chef imminent"};
+    return {stage:"survive",objective:elapsed<timeline.bossAt?"Survivre · Chef à "+clock(courteDuree(s,timeline.bossAt)):"Survivre · Chef imminent"};
   }
   const atExit=insideExtractionPad(s);
-  if(!canExtract(s))return {stage:"wait",signal:departure+" dans "+Math.ceil(timeline.extractAt-elapsed)+" s",
+  if(!canExtract(s))return {stage:"wait",signal:departure+" dans "+Math.ceil(courteDuree(s,timeline.extractAt-elapsed))+" s",
     ...atExit?{objective:"Pad atteint"}:guideTo(s,s.exit,"Rejoindre le pad")};
   const label=timeline.endless?"Retrait facultatif":apc?"Rejoindre l’APC":"Rejoindre le pad";
   return {stage:"extract",...atExit?{objective:departure+" · "+hold.secondsRemaining+" s",command:"interact"}:guideTo(s,s.exit,label)};
@@ -112,7 +115,7 @@ function orders(s,timeline,elapsed,hold){
 
 export function survivalGuide(s){
   if(!isSurvival(s.missionId)||s.state==="dead"||s.state==="won")return null;
-  const timeline=survivalTimeline(s.missionId),elapsed=s.tick/TICK,phase=breathPhase(elapsed,timeline);
+  const timeline=survivalTimeline(s.missionId),elapsed=courteHorloge(s,s.tick/TICK),phase=breathPhase(elapsed,timeline);
   const order=orders(s,timeline,elapsed,extractionStatus(s));
   // The core reopens an overlapping deferred choice before testing the relay
   // or pad. Do not promise that the same press will activate both.

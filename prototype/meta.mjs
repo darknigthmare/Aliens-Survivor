@@ -206,7 +206,7 @@ export function runScore(s) {
   return Math.round(score*difficultyOf(s).score)+(s.chestRewards?.score??0);
 }
 import {ordresCredits} from "./survie-ordres-v143.mjs";
-import {largagePaye} from "./survie-largage-v143.mjs";import {courteActive,courteSolde} from "./survie-courte-v143.mjs"; // v1.43, second lot
+import {largagePaye} from "./survie-largage-v143.mjs";import {courteActive,courteSolde} from "./survie-courte-v143.mjs";import {retourneeActive,retourneeSolde} from "./carte-retournee-v144.mjs"; // v1.43, second lot
 export function runCredits(s) {
   if(isEndless(s.missionId))return 0;
   // Le défi quotidien ne rapporte qu'un score (22 §1 : seed partagée, classement local).
@@ -282,7 +282,7 @@ export function settleRun(profile, s) {
   const sig = runSignature(s);
   if (profile.lastRun === sig || ((s.difficulty??DEFAULT_DIFFICULTY)===DEFAULT_DIFFICULTY && profile.lastRun===legacyRunSignature(s))) return null;
   const credits = runCredits(s), score = runScore(s);
-  if(courteActive(s))return courteSolde(profile,s,sig,credits,score); // v1.43 : la Survie de 15 minutes a son bilan à part
+  if(courteActive(s))return courteSolde(profile,s,sig,credits,score);if(retourneeActive(s))return retourneeSolde(profile,s,sig,credits,score); // v1.43 : la Survie de 15 minutes a son bilan à part
   // Infini grants only its local score, before any direct or chained progression.
   if(isEndless(s.missionId)){
     profile.runs++;profile.bestScore=Math.max(profile.bestScore,score);profile.lastRun=sig;

@@ -4,6 +4,7 @@
 // TOUTES LES VALEURS SONT PROVISOIRES (à mesurer en partie réelle). Registre : data/gameplay-evenements.v143.json.
 // Aucun tirage dans le générateur du moteur : les offres dérivent de la graine par un générateur à part.
 import {currentAlert} from "./dynamic-alert.mjs";
+import {courteTick} from "./survie-courte-v143.mjs"; // v1.44 : moments lus à l'horloge de direction en Survie courte
 
 const TICK = 60;
 
@@ -106,7 +107,7 @@ function journal(s, text) { s.events.push({tick: s.tick, text}); if (s.events.le
 // Appelé à chaque tick : ouvre une offre au moment prévu. Tant qu'elle est ouverte, le moteur attend.
 export function ordresStep(s) {
   const o = etat(s);
-  if (!o || o.offre || o.prochain >= ORDRES_V143.moments.length || s.tick < ORDRES_V143.moments[o.prochain] * TICK) return false;
+  if (!o || o.offre || o.prochain >= ORDRES_V143.moments.length || s.tick < courteTick(s, ORDRES_V143.moments[o.prochain])) return false;
   o.prochain++;
   o.offre = offreAttendue(s, o);
   journal(s, o.offre.regime === "impose" ? "Relais : ordre de la Compagnie. Exécution sans délai."
@@ -146,11 +147,11 @@ export function ordresValide(s) {
   const m = ORDRES_V143.moments;
   if (!entier(o.prochain) || !entier(o.refus) || !entier(o.sanctions) || !entier(s.tick) || o.sanctions > o.refus) return false;
   if (!Array.isArray(o.acceptes) || new Set(o.acceptes).size !== o.acceptes.length || !o.acceptes.every(id => ORDRE_IDS.includes(id))) return false;
-  const dus = m.filter(t => t * TICK <= s.tick).length;
+  const dus = m.filter(t => courteTick(s, t) <= s.tick).length;
   if (o.prochain !== dus || o.acceptes.length + o.refus !== o.prochain - (o.offre ? 1 : 0)) return false;
   if (o.offre === null) return true;
   if (typeof o.offre !== "object" || Array.isArray(o.offre) || Object.keys(o.offre).sort().join() !== "ids,regime" || !Array.isArray(o.offre.ids)) return false;
   // L'offre ouverte fige le moteur : elle se recalcule donc à l'identique.
-  return s.tick === m[o.prochain - 1] * TICK && JSON.stringify(o.offre) === JSON.stringify(offreAttendue(s, o));
+  return s.tick === courteTick(s, m[o.prochain - 1]) && JSON.stringify(o.offre) === JSON.stringify(offreAttendue(s, o));
 }
 export {ADDITIFS as ORDRE_EFFETS_ADDITIFS};
