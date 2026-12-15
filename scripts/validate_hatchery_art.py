@@ -663,6 +663,13 @@ for entry in latest_views["entries"]:
     check_png({"path":entry["path"],"sha256":entry["sha256"],"pivotXY":entry["anchor"]},entry["dimensions"])
 paths |= v168_paths
 assert len(paths) == latest_record["totalPngCount"] == 816 + len(v168_paths) == 824
+# V169's seven views are checked in depth by validate_individual_sprites_v169.py; here they only join the inventory.
+v169_record = load_json("data/art-runtime-reconciliation.v169.json")
+v169_views = pinned_manifest(v169_record["individualManifest"], "data/individual-sprites-v169.json")
+v169_paths = {row["path"] for row in v169_views["entries"]}
+assert len(v169_paths) == 7 and not (v169_paths & paths)
+paths |= v169_paths
+assert len(paths) == v169_record["totalPngCount"] == 831
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
 print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 + {len(v160_paths)} v160 + {len(v161_paths)} v161 + {len(v162_paths)} v162 + {len(v163_paths)} v163 + {len(v164_paths)} v164 + {len(v165_paths)} v165 + {len(v166_paths)} v166 + {len(v167_paths)} v167 + {len(v168_paths)} v168 PNGs verified ({len(paths)} total), including inspection-only art, retained historical images and explicit shared-file reuse.")
