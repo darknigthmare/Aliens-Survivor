@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {hadley} from "../prototype/world-hadley.mjs";
-import {hadleyHorde} from "../prototype/world-horde.mjs";
+import {hadleyHorde,chooseHorde} from "../prototype/world-horde.mjs";
 import {beginWorld,decodeWorld,encodeWorld,interact,stepWorld} from "../prototype/world-engine.mjs";
 import {advanceCareer,careerReady,careerReport} from "../prototype/world-career.mjs";
 import {commandSquad,squadSummary} from "../prototype/world-squad.mjs";
@@ -63,13 +63,17 @@ function ambulance(world,hz,terminal,crew){
   s=resume(world,s);
   assert.ok(careerReady(s));
   if(crew)commandSquad(world,s,"rally");
+  // BL-LORE-18 : la campagne monte de niveau. Une carte ouverte suspend le monde et les
+  // interactions, comme en Expédition de survie : le pilote la prend avant de continuer.
+  const pick=()=>{while(s.horde?.offers.length)assert.ok(chooseHorde(s,0));};
   for(let i=0;i<20*hz;i++){
     const dx=world.extraction.x-s.player.x,dy=world.extraction.y-s.player.y,d=Math.hypot(dx,dy);
     if(d<.1)break;
     const scale=1/Math.max(7/hz,d);
-    stepWorld(world,s,{x:dx*scale,y:dy*scale,sprint:true},1/hz);
+    pick();stepWorld(world,s,{x:dx*scale,y:dy*scale,sprint:true},1/hz);
   }
-  for(let i=0;i<6*hz;i++)stepWorld(world,s,{},1/hz);
+  for(let i=0;i<6*hz;i++){pick();stepWorld(world,s,{},1/hz);}
+  pick();
   assert.match(interact(world,s),/Extraction/);
   s=resume(world,s);
   const {log}=careerReport(world,s);

@@ -1,0 +1,239 @@
+{
+  "version": 146,
+  "date": "2026-12-13",
+  "generator": "image_gen",
+  "cameraContract": "Orthographic dorsal 90 degrees, east-facing, transparent RGBA; all top projections reconstructed from available oblique/profile references.",
+  "sourcePolicy": "Only generated exports are committed. External reference photographs remain reference inputs and are linked, not redistributed.",
+  "references": {
+    "deacon_2": {
+      "url": "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-2.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "deacon_3": {
+      "url": "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-3.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "deacon_4": {
+      "url": "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-4.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "bigchap_front": {
+      "url": "https://store.necaonline.com/cdn/shop/files/51598_Q_Scale_Alien_5.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "bigchap_neutral": {
+      "url": "https://store.necaonline.com/cdn/shop/files/51598_UNP_1.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "bigchap_side": {
+      "url": "https://store.necaonline.com/cdn/shop/files/51598_Q_Scale_Alien_1.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "newborn_1": {
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn1.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "newborn_2": {
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn2.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "newborn_3": {
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn3.jpg",
+      "kind": "licensed figure photograph"
+    },
+    "romulus_21": {
+      "url": "https://images.squarespace-cdn.com/content/v1/5bfdc74875f9ee194f3e0add/1725568371921-HZ6XVTPFRGZHRFRBFKGU/Xeno-SELECTS-21.jpg",
+      "kind": "Legacy Effects production model photograph"
+    },
+    "romulus_hero_01": {
+      "url": "https://images.squarespace-cdn.com/content/v1/5bfdc74875f9ee194f3e0add/1725569695899-V1UWI6LBGY245CBYWL6K/Xeno-Test-Hero-SELECTS-1.jpg",
+      "kind": "Legacy Effects production model photograph"
+    },
+    "dd_warrior_01": {
+      "url": "https://cdnb.artstation.com/p/assets/images/images/072/017/437/large/tamas-kerti-alien-warrior-realtime-01.jpg?1706461629",
+      "kind": "original game character artist presentation render"
+    },
+    "dd_warrior_02": {
+      "url": "https://cdna.artstation.com/p/assets/images/images/072/017/438/large/tamas-kerti-alien-warrior-realtime-02.jpg?1706461632",
+      "kind": "original game character artist presentation render"
+    },
+    "dd_warrior_03": {
+      "url": "https://cdnb.artstation.com/p/assets/images/images/072/017/441/large/tamas-kerti-alien-warrior-realtime-03.jpg?1706461635",
+      "kind": "original game character artist presentation render"
+    },
+    "dd_praetorian_04": {
+      "url": "https://cdna.artstation.com/p/assets/images/images/072/963/526/large/tamas-kerti-alien-praetorian-realtime-04.jpg?1708600411",
+      "kind": "original game character artist presentation render"
+    },
+    "dd_praetorian_05": {
+      "url": "https://cdna.artstation.com/p/assets/images/images/072/963/528/large/tamas-kerti-alien-praetorian-realtime-05.jpg?1708600414",
+      "kind": "original game character artist presentation render"
+    },
+    "dd_praetorian_06": {
+      "url": "https://cdna.artstation.com/p/assets/images/images/072/963/530/large/tamas-kerti-alien-praetorian-realtime-06.jpg?1708600417",
+      "kind": "original game character artist presentation render"
+    }
+  },
+  "attempts": [
+    {
+      "attemptId": "fr_big_chap",
+      "id": "fr_big_chap",
+      "referenceInputs": [
+        "bigchap_front",
+        "bigchap_neutral",
+        "bigchap_side"
+      ],
+      "prompt": "Adapt the Big Chap creature in these official NECA reference photographs into ONE individual production sprite for Aliens: Survivor. Keep the specific Alien (1979) design: long smooth smoky translucent head dome with the inner cranial structure faintly visible, narrow black biomechanical torso, ribbed organic cables, four rear dorsal tubes and the small central dorsal projection, very long slim arms with elongated articulated fingers, lean humanoid legs and a long annulated tail with a small pointed blade. Preserve the reference proportions and details; remove the toy articulation seams. Camera MUST be exactly vertically overhead, orthographic, showing the dorsal surfaces rather than a side view. Face toward screen right. Use a forward-leaning stalking crouch with two arms and two legs naturally separated enough to read from above; entire tail flows behind to the left in a loose curve. Keep it graceful and elongated as Big Chap, not bulky or armoured like a Warrior. Polished realistic 2D game rendering, fine graphite-black and subtle silver surface detail, broad neutral illumination with readable volumes. Complete creature alone on a genuinely transparent square RGBA canvas, requested 1536 by 1536, all extremities and the full tail inside with at least eight percent clear margin. No scenery, floor, base, cast shadow, fog, text, frame, collage, other creatures, or violence. Reference images supply anatomy and identity only; replace their background and camera completely.",
+      "transparentBackground": true,
+      "toolOutcome": "moderation_blocked",
+      "selection": "blocked",
+      "generatedFilename": null,
+      "review": "No output image; image tool returned moderation_blocked / other. No retry or alternate-provider attempt.",
+      "toolCategory": "other",
+      "toolRequestId": "626a9b9e-f518-464e-924e-f1d1baeab5c4"
+    },
+    {
+      "attemptId": "fr_deacon",
+      "id": "fr_deacon",
+      "referenceInputs": [
+        "deacon_4",
+        "deacon_3",
+        "deacon_2"
+      ],
+      "prompt": "Create one individual game sprite for Aliens: Survivor by adapting the Deacon creature shown in the three provided NECA reference photographs. The references define its identity and anatomy, not the camera or photographic background. Show the complete Deacon from a strictly vertical overhead orthographic camera, facing screen right, in a low alert crouch with the back and crown visible. This is the Deacon from Prometheus (2012): eyeless pointed wedge-like rear cranium, tapering sharply backward over the shoulders, rounded face end toward the right, dark petroleum-blue organic skin with fine surface folds, very slender long arms, two bent legs, narrow ribbed torso. Preserve the observed silhouette and proportions of the reference. No tail and no projecting dorsal tubes. Give the two arms and two legs distinct readable silhouettes from above, with hands and feet anatomically connected. Render as a polished realistic 2D game asset with fine hand-painted material detail, coherent forms and restrained neutral illumination. One creature only, complete within a square 1536 by 1536 transparent RGBA canvas, generous empty margin on every side. The entire background must be truly transparent. No ground plane, pedestal, cast shadow, labels, UI, border, grid, collage or extra objects. Remove toy joints and seams but preserve the creature design. Keep the pose intact and neutral, with no scene of violence.",
+      "transparentBackground": true,
+      "toolOutcome": "image_returned",
+      "selection": "selected",
+      "generatedFilename": "exec-80608bff-bfb4-46e6-a943-3738862879d8.png",
+      "review": "Dorsal low crouch; body and limbs complete. Top geometry reconstructed from oblique references."
+    },
+    {
+      "attemptId": "fr_romulus_warrior",
+      "id": "fr_romulus_warrior",
+      "referenceInputs": [
+        "romulus_21",
+        "romulus_hero_01"
+      ],
+      "prompt": "Produce one individual transparent gameplay sprite of the intact adult Xenomorph from Alien: Romulus, adapting the two Legacy Effects production reference images. Image one is the full body identity and proportions, image two documents the translucent cranial surface. Preserve this Romulus design with very long limbs, narrow ribbed torso, dark brown-black biomechanical surfaces, massive smooth elongated smoky translucent dome, four rear dorsal tubes and the curved shoulder structures shown in the model. The dome remains intact; this is the generic Renaissance adult, not a damaged Scorched variant. Change the camera to a STRICT vertical overhead orthographic view, back and crown facing the viewer, head facing screen right, tail flowing left in a loose curve. Neutral low stalking posture, two complete arms and two legs, hands and feet anatomically joined and readable. Every limb and the complete segmented tail and tip must fit with at least eight percent empty space around the silhouette. Match the references' lean proportions without exaggerated armour, giant spikes or a Queen crown. Polished detailed 2D game asset, realistic subtle material shading and restrained neutral light suitable for gameplay at small size. One creature only on a truly transparent RGBA canvas, requested square 1536 by 1536. Remove display stand and studio background. No text, logo, watermark, floor, cast shadow, other objects, inset views or border. No violence or gore.",
+      "transparentBackground": true,
+      "toolOutcome": "image_returned",
+      "selection": "superseded",
+      "generatedFilename": "exec-a63f7cfa-6b6c-4c46-bbf3-22b3efdf6b7b.png",
+      "review": "Head projected too far in front of shoulders; superseded by targeted correction."
+    },
+    {
+      "attemptId": "fr_dd_warrior",
+      "id": "fr_dd_warrior",
+      "referenceInputs": [
+        "dd_warrior_01",
+        "dd_warrior_02",
+        "dd_warrior_03"
+      ],
+      "prompt": "Create ONE individual transparent gameplay sprite by adapting the Warrior Xenomorph shown in the three production model references by Tamas Kerti for Aliens: Dark Descent (2023). Maintain this exact model identity: long segmented ridged skull, median row of small raised cranial plates, ribbed side channels, large curved shoulder collars, four tall hollow-ended dorsal tubes, slender elongated dark graphite biomechanical body, long clawed arms with pointed rear forearm flanges, long lean jointed legs and a long vertebrated tail with raised triangular plates and a terminal blade. Preserve the model's intentionally exaggerated strategy-game proportions. Change the view to exactly vertical orthographic overhead, all dorsal surfaces toward the viewer, head facing screen right and complete tail curving behind toward the left. A neutral slightly crouched stalking-ready posture, two arms and two legs clearly distinct and correctly joined. Use polished richly detailed realistic 2D game rendering, readable graphite and restrained steel-grey highlights, broad neutral illumination. One complete creature only on a truly transparent RGBA square canvas, requested 1536 by 1536, at least eight percent empty space around every extremity. No floor or cast shadow, stand, scenery, background, logos, text, frame, extra views, duplicate creatures or violent action. Preserve anatomical design from the references while replacing their camera and presentation.",
+      "transparentBackground": true,
+      "toolOutcome": "image_returned",
+      "selection": "selected",
+      "generatedFilename": "exec-70619f90-c81d-4ce1-8d25-8dc9978f3318.png",
+      "review": "Initial dorsal view retained. First correction rolled the skull; final correction was blocked without an output. Forward head placement, flat median ridge and very regular tubes remain open."
+    },
+    {
+      "attemptId": "fr_newborn",
+      "id": "fr_newborn",
+      "referenceInputs": [
+        "newborn_1",
+        "newborn_2",
+        "newborn_3"
+      ],
+      "prompt": "Adapt the creature from these three official NECA references into ONE individual transparent sprite for Aliens: Survivor. Identity: the Newborn from Alien Resurrection (1997), preserving its large elongated irregular ivory skull, bone-like cranial ridges and cavities, narrow torso, extremely long slender arms and fingers, thin legs and pale ivory-green organic surface. Preserve its anatomy as shown; this is not a standard black Xenomorph. It has no long tail and no external dorsal pipes. Remove all toy joints, stand, support arm and background. Camera strictly vertically overhead, orthographic, showing the crown, back, shoulders, forearms and feet; face points exactly screen right. Use a neutral forward-leaning hunched alert posture with feet supporting the weight, arms held slightly away from the torso; two arms, two legs, all naturally connected and individually readable. Render a detailed realistic 2D game asset with subtle pale green-cream surface shading and restrained neutral light. Keep the entire creature inside a square transparent RGBA canvas, requested 1536 by 1536, with generous clear margin. One creature and one pose only. No floor, shadow, display base, labels, frame, grid, collage or scenery. This is a neutral full creature asset, no violent action.",
+      "transparentBackground": true,
+      "toolOutcome": "image_returned",
+      "selection": "rejected_artistic_camera",
+      "generatedFilename": "exec-23b836a5-a7cb-4864-bc40-da28c4e5084c.png",
+      "review": "View too oblique for the current dorsal batch; superseded by camera correction."
+    },
+    {
+      "attemptId": "fr_newborn_camera_corrected",
+      "id": "fr_newborn",
+      "referenceInputs": [
+        "generated:fr_newborn"
+      ],
+      "prompt": "Correct ONLY the camera and facing of this Newborn game sprite. Keep this same Alien Resurrection Newborn identity, ivory-green skin, elongated irregular porous skull, anatomy and surface detail, same two arms and two legs and no tail. The present view is oblique; replace it with a genuinely VERTICAL TOP-DOWN ORTHOGRAPHIC projection, the camera looking straight down at 90 degrees. Show the crown centered on the horizontal body axis, symmetrical visible dorsal shoulders and back, head pointing exactly to the RIGHT (+X, east), pelvis to the left. The face is at the far right end and mostly hidden under the head from this overhead camera: do not show a large lateral facial profile, side of torso, or three-quarter perspective. Retain the hunched neutral stance with limbs distinct, anatomically natural, and fully within the square image. Preserve highly detailed realistic 2D game rendering and true transparent RGBA background. No floor, shadow, stand, text, frame, new anatomy or extra objects. Leave ample transparent margin. Requested canvas 1536 by 1536.",
+      "transparentBackground": true,
+      "toolOutcome": "image_returned",
+      "selection": "selected",
+      "generatedFilename": "exec-6f4c4370-bf4a-4c92-90ef-11260378ce3f.png",
+      "review": "Dorsal projection corrected. Low crouch and thick hands/shoulders remain review points; face is not visible."
+    },
+    {
+      "attemptId": "fr_dd_praetorian",
+      "id": "fr_dd_praetorian",
+      "referenceInputs": [
+        "dd_praetorian_04",
+        "dd_praetorian_05",
+        "dd_praetorian_06"
+      ],
+      "prompt": "Adapt this specific Praetorian from the three Tamas Kerti production model references for Aliens: Dark Descent (2023) into ONE individual transparent gameplay sprite. Preserve its distinctive elongated broad flattened swept-back cranial crest with ridged edges and serrated central crest, the pale ochre-ivory front forehead plate, graphite-black ribbed biomechanical torso, curved shoulder collars, long blade-like dorsal spines projecting rearward in a fan, two long clawed arms, two powerful bent legs and long thick segmented bladed tail. Follow the actual model's proportions and colours. The dorsal appendages are pointed spines, unlike the Warrior's hollow cylindrical tubes. This creature has one pair of arms, not a Queen's four-arm anatomy. Camera exactly VERTICAL OVERHEAD, orthographic, showing the crest from above, back and shoulders. Creature faces exactly screen RIGHT, rear and full tail extend left with a loose curve. Neutral slightly hunched alert stance with all four limbs distinct. Polished richly detailed realistic 2D game asset, restrained graphite and grey-green material shading with the observed ochre forehead, broad neutral illumination. Complete creature on a genuinely transparent square RGBA canvas, requested 1536 by 1536, all extremities and crest and tail tip in frame with eight percent clear margin. No floor, cast shadow, stand, scenery, lettering, branding, panels, duplicates, blood or action scene. The supplied images define the subject; replace their background and presentation with the overhead sprite.",
+      "transparentBackground": true,
+      "toolOutcome": "image_returned",
+      "selection": "selected",
+      "generatedFilename": "exec-2063a4e7-0645-4399-8fe3-533d41cd0ade.png",
+      "review": "Crown and dorsal spines distinct, limbs and tail complete; ochre forehead extent and regular crown ribs remain open."
+    },
+    {
+      "attemptId": "fr_romulus_warrior_cranium_corrected",
+      "id": "fr_romulus_warrior",
+      "referenceInputs": [
+        "generated:fr_romulus_warrior",
+        "romulus_21",
+        "romulus_hero_01"
+      ],
+      "prompt": "Image 1 is the game sprite to correct; images 2 and 3 are the Alien Romulus production reference for anatomy. Make ONE precise anatomical correction to image 1: reposition the long head dome so its elongated posterior portion sweeps BACK over the neck and shoulders, matching the reference's neck attachment beneath the front third of the head. In this east-facing overhead view, the dome must overlap the shoulder region toward the LEFT; it must not appear as a long snout entirely projected in front of the shoulders. Keep the distinctive smooth translucent Romulus dome and the rounded face end at the right. Keep the camera exactly vertical overhead, maintain east-facing direction, two arms, two legs, four dorsal tubes, shoulder loops, body, full curved tail, proportions, palette, materials and all other features. Do not flip the creature or rotate to a side view. Preserve true transparency, square canvas, crisp detailed gameplay rendering and generous margins. One entire creature only, no scenery, text or extra views.",
+      "transparentBackground": true,
+      "toolOutcome": "image_returned",
+      "selection": "selected",
+      "generatedFilename": "exec-f844988e-65f1-4588-b7fb-2619b6ff7386.png",
+      "review": "Better overlap between skull and shoulders. Posterior dome still very tapered. Intact generic adult, not cracked Scorched variant."
+    },
+    {
+      "attemptId": "fr_dd_warrior_cranium_corrected",
+      "id": "fr_dd_warrior",
+      "referenceInputs": [
+        "generated:fr_dd_warrior",
+        "dd_warrior_01",
+        "dd_warrior_03"
+      ],
+      "prompt": "Image 1 is the gameplay sprite to correct. Images 2 and 3 are the actual Aliens Dark Descent Warrior production model, showing its cranial shape and neck attachment. Correct ONLY the head's placement and top anatomy to follow those references: the long posterior part of the skull extends BACK over the neck and shoulders, with the neck attachment underneath the forward third of the head. In the east-facing overhead sprite this means the rear skull overlaps toward the LEFT above the shoulders instead of projecting almost entirely out to the right like a long snout. Maintain the rounded face at the right end, elongated ridge-covered skull, segmented cranial panels and a clearly raised slightly serrated median line as in the references. Preserve the existing strictly vertical overhead orthographic camera, facing east, complete body, two arms, two legs, four dorsal tubes, shoulder rings, forearm blades and full curled tail exactly. Keep graphite-black materials, restrained highlights, true transparent RGBA background, square canvas and clear margins. One complete individual creature only. No scene, text, frame or additional views.",
+      "transparentBackground": true,
+      "toolOutcome": "image_returned",
+      "selection": "rejected_artistic_camera",
+      "generatedFilename": "exec-77dedfce-e621-414f-8b1e-5de9a50f324a.png",
+      "review": "Head overlap improved but skull appears rolled sideways with a prominent subcranial side surface; not selected."
+    },
+    {
+      "attemptId": "fr_dd_warrior_dorsal_final",
+      "id": "fr_dd_warrior",
+      "referenceInputs": [
+        "generated:fr_dd_warrior",
+        "dd_warrior_01",
+        "dd_warrior_03"
+      ],
+      "prompt": "Use case: precise-object-edit.\nAsset type: transparent game sprite for Alien: Survivor.\n\nINPUT ROLES:\nImage 1 is the edit target and the sole authority for the composition, camera, pose, scale, lighting and body.\nImages 2 and 3 are primary anatomical references of the Aliens: Dark Descent Warrior. Use them only to understand the cranial construction and how the long rear cranial vault extends back over the neck. Do not copy their side-view camera angles or upright poses.\n\nMAKE ONE LOCAL CORRECTION TO IMAGE 1:\nKeep the forward forehead tip pointing exactly right/east at its existing position. Extend only the rear portion of the elongated cranial vault toward the left/west, so the back of the skull overlaps the central neck and the space between the shoulder arches. This should make the head feel anatomically seated over the neck and shoulders, rather than attached at the very back of a long snout. Give this posterior extension a rounded organic termination. Preserve the recognizable ribbed, segmented Warrior skull.\n\nSTRICT CAMERA AND HEAD GEOMETRY:\nKeep the existing true dorsal orthographic camera directly overhead at 90 degrees. View the crown of the skull squarely from directly above. The head remains level: zero roll, zero yaw relative to the horizontal east/west body axis. Its longitudinal ridge lies precisely on that horizontal centerline. The left/right halves of the dorsal skull are bilaterally symmetrical above and below that line. Show both dorsal halves equally. No three-quarter head, no oblique head, no exposed lower cheek, no side jaw, and no strip of underside cranial ribbing on just one side. The two sides of the skull must read identically as dorsal surfaces. Keep the gently raised median cranial ridge and segmented ribs as surface relief seen directly from above.\n\nINVARIANTS:\nPreserve all of Image 1 outside the cranial correction: same body, shoulder arches, exactly four dorsal tubes in their current positions, two arms and two legs in the same crouched pose, hands and feet, forearm blades, spinal anatomy, entire segmented tail and terminal blade, same graphite coloration and surface finish. Preserve the original framing and margins. Do not rotate or shift the creature, move the camera, add anatomy, or crop anything. No text, logo, border, ground, or cast shadow. Output one isolated full creature on genuine transparent alpha.",
+      "transparentBackground": true,
+      "toolOutcome": "moderation_blocked",
+      "selection": "blocked",
+      "generatedFilename": null,
+      "review": "No output. Initial Warrior retained after comparison; no additional attempt.",
+      "toolCategory": "other",
+      "toolRequestId": "6bc66e8e-777c-43d0-aac6-4c61316949f5"
+    }
+  ],
+  "summary": {
+    "attempts": 10,
+    "imagesReturned": 8,
+    "selectedCreatureExports": 5,
+    "supersededOrRejectedImages": 3,
+    "blockedAttempts": 2,
+    "certified1to1Assets": 0,
+    "completeAnimationCycles": 0
+  }
+}

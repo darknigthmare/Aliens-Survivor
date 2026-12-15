@@ -1,0 +1,103 @@
+{
+  "version": "1.51",
+  "date": "2026-12-13",
+  "baseCommit": "31d400c36410482add2179d607cb9025be2e3975",
+  "status": "local_validation_passed",
+  "passed": true,
+  "generation": {
+    "toolCalls": 6,
+    "generatedOutputs": 5,
+    "blockedOutputs": 1,
+    "selectedPngs": 3,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 2,
+    "deferredViews": 0,
+    "referenceDeferredViews": 1
+  },
+  "node": {
+    "report": "node-validation.json",
+    "files": 182,
+    "metrics": {
+      "tests": 1757,
+      "pass": 1757,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "seconds": 96.07,
+    "priorMismatchCorrected": "Synchronized the Garde FTE title in data/dossier-fiches.v143.json, then reran the entire suite."
+  },
+  "python": {
+    "report": "python-validation.json",
+    "gateCount": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "build": {
+    "report": "build-validation.json",
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 12,
+    "bundledMissionNavigation": {
+      "passed": true,
+      "artifact": "Aliens-Survivor-Individuels.html",
+      "method": "Read generated HTML anchors and import map, execute the actual bundled navigation module in vm.SourceTextModule with a minimal DOM interface, then resolve each emitted link against the generated file.",
+      "anchors": {
+        "mission-launch": "./Aliens-Survivor.html",
+        "world-launch": "./Aliens-Survivor-Expeditions.html"
+      },
+      "bundledNavigationSha256": "1ce07c5434f6532db628e0742015ec1655e4b928774fa79bbeb7f3212e497bce",
+      "catalogEntries": 179,
+      "destinationChecks": 213,
+      "allDestinationFilesExist": true,
+      "selectedCameraRetained": true,
+      "lockedArchiveLinkRemoved": true,
+      "browserValidated": false
+    }
+  },
+  "renderer": {
+    "passed": true,
+    "report": "projection-renderer-checks.json",
+    "inspectedBoards": [
+      "projection-creatures.png",
+      "projection-world.png"
+    ]
+  },
+  "gallery": {
+    "passed": true,
+    "report": "gallery-dom-checks.json",
+    "selectedEntries": 3,
+    "widths": [
+      620,
+      350
+    ],
+    "checks": 6,
+    "inspectedBoard": "gallery-oblique.png"
+  },
+  "codeReview": {
+    "report": "code-review.json",
+    "blockingFindings": 0
+  },
+  "runtimeAudit": {
+    "report": "runtime-audit-current.json",
+    "totals": {
+      "entries": 179,
+      "distinctSubjects": 162,
+      "uniquePaths": 168,
+      "runtimeEligibleEntries": 172,
+      "inspectionOnlyEntries": 6,
+      "briefingEntries": 1,
+      "routedEntries": 179,
+      "unroutedEntries": 0
+    },
+    "usableThreeQuarterViews": 18
+  },
+  "limitations": [
+    "Native Canvas and DOM fixtures were used; no interactive browser or mobile playtest was performed.",
+    "Selected exports are GENERATED_REVIEW_PENDING, artisticallyApproved false, with no certified exact physical dimensions or calibrated image angle.",
+    "No complete animation cycle was added.",
+    "This is a work-branch delivery, not a production deployment.",
+    "GitHub Actions results are tracked against the published commit in PR121, not asserted by this local report."
+  ]
+}

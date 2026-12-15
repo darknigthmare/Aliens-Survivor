@@ -1,0 +1,89 @@
+{
+  "version": 168,
+  "baseCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+  "status": "ORIGINAL_MASTERS_INSPECTED_NEW_DIRECTIONS_PENDING",
+  "method": "Direct image inspection of each unmodified V145 PNG with view_image, plus its existing role/equipment definition. Service and combat synthetic masters were inspected together. These are original project designs, not photographic franchise reference images.",
+  "subjects": [
+    {
+      "subjectId": "class_tech",
+      "sourcePath": "assets/characters/individual_v145/class_tech.png",
+      "sha256": "771a052286ae55ffdf438036a58023c56c5e80420f6aff84fc0090d09442a474",
+      "inspected": true,
+      "category": "hero",
+      "sourceWork": "ORI",
+      "sourceRegistry": "prototype/heroes.mjs",
+      "costume": "Weathered olive uniform with sleeves rolled above the forearms; rigid shoulder/back armor; brown padded communications cap with headphones and microphone; dark gloves, work boots and knee guards.",
+      "hair": "Short dark hair visible at the cap edge; face mostly hidden in dorsal view.",
+      "anatomicalSides": "Large pouch, yellow electrical tester, wrench and yellow-handled pliers are on the wearer right side (bottom side of the east-facing dorsal).",
+      "hands": "Empty in the V145 source. Keep that body design for the mine-deployment loadout.",
+      "newViewConstraint": "Do not mirror tools to the left when turning west. New face/front chest details are ORI reconstruction.",
+      "heroWeaponId": "weapon_mines",
+      "weaponPresentation": "deployed"
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "sourcePath": "assets/characters/individual_v145/arch_ship_armorer.png",
+      "sha256": "0d6344429c19eaf6d541f743586dd5c40b72072d5c9ef5b1b28b70bd3aaa6967",
+      "inspected": true,
+      "category": "hero",
+      "sourceWork": "ORI",
+      "sourceRegistry": "prototype/archetypes-v142.mjs",
+      "costume": "Weathered olive rolled-sleeve work clothing, brown utility vest/back panel, knee pads, black work boots. Clear safety goggles and tightly curled brown hair.",
+      "anatomicalSides": "Tool roll is on the back; the roll includes screwdrivers, pliers and an open-ended wrench. An adhesive-tape roll hangs at the wearer right side (bottom side of the east-facing dorsal).",
+      "hands": "Empty in the original V145 body. A new complete loadout pose can include the actual compatible M41A, separately documented as the known weapon.",
+      "newViewConstraint": "Preserve the visible goggles, curly hair and work clothing. Do not copy the different pnj_armurier_comptoir apron identity.",
+      "heroWeaponId": "weapon_m41a",
+      "weaponPresentation": "baked"
+    },
+    {
+      "subjectId": "pnj_synthetique_service",
+      "sourcePath": "assets/characters/individual_v145/pnj_synthetique_service.png",
+      "sha256": "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c",
+      "inspected": true,
+      "category": "npc",
+      "sourceWork": "ORI",
+      "sourceRegistry": "data/content-lot3.v142.json",
+      "costume": "Light beige-gray worn utility textile, orange trim at the shoulders and neck, brown belt and boots. Short brown hair and a subtle synthetic seam at the back of the neck.",
+      "anatomicalSides": "Small pouch with a visible open-ended wrench and a tool handle is at the wearer right hip (bottom of the east-facing dorsal).",
+      "hands": "Bare and empty. No weapon, armor or combat knife visible.",
+      "newViewConstraint": "Preserve the soft utility clothing, brown hair, orange trim, neutral maintenance identity and right-hip tools. Front face is an original reconstruction.",
+      "refusalComparison": "Inspected side-by-side with the refused original combat synthetic. The service NPC has brown hair, textile clothing, bare empty hands and maintenance tools; the combat subject has a bald head, black/yellow rigid armor, gloves, WY back plate and a compact gun. Identity, costume and role are distinct."
+    }
+  ],
+  "comparisonOnly": [
+    {
+      "subjectId": "fr_wy_combat_synth",
+      "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+      "sha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+      "inspected": true,
+      "usedAsGenerationReference": false,
+      "observed": "Bald pale head; black/yellow armored combat clothing, gloves, WY back emblem and compact firearm. Distinct from the brown-haired beige/orange unarmed maintenance NPC."
+    }
+  ],
+  "casteMasterWarnings": [
+    {
+      "subjectId": "fr_fte_crusher",
+      "path": "assets/enemies/individual_v145/fr_fte_crusher.png",
+      "sha256": "d3218fa972ce7bfa2bd2b4d0b7d52869f3cf111081157a1bc192d4fbad519653",
+      "inspected": true,
+      "warning": "Historical generated dorsal shows a pale triangular plate and short heavy tail; these proportions were already marked interpretive in V145 and must not be used as the sole final-game authority."
+    },
+    {
+      "subjectId": "fr_iso_facehugger",
+      "path": "assets/enemies/individual_v145/fr_iso_facehugger.png",
+      "sha256": "bbd90aa4071d3e9e6469e030d80e4b6f67e83e5cb9d66e8ec43f893b642292f1",
+      "inspected": true,
+      "warning": "Historical generated dorsal has eight legs but fans them strongly toward the front. Isolation-specific geometry remains unapproved and requires a newly inspected game reference."
+    },
+    {
+      "subjectId": "fr_failed_clone",
+      "path": "assets/enemies/individual_v145/fr_failed_clone.png",
+      "sha256": "934937d3eae116b03c4dae74b5942c419a18efe4d9029df565ed69741e49fadc",
+      "inspected": true,
+      "warning": "Pale hybrid composite with elongated skull, short tail and four limbs; explicitly not an identified clone from the film. Do not label it as a 1:1 film clone."
+    }
+  ],
+  "protectedReferenceImagesPublished": false,
+  "artisticallyApproved": false,
+  "completeAnimationCycle": false
+}

@@ -1,0 +1,114 @@
+{
+  "version": 149,
+  "compiler": "/root/v148_film_views",
+  "scope": "Independent cross-review of two selected generated candidates; no generated pixels or production files edited.",
+  "reviews": {
+    "rogueKing": {
+      "reviewer": "/root/v148_film_views",
+      "subjectId": "fr_rogue_king",
+      "outputSha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52",
+      "inspectedSources": [
+        "pmdhal-04_a02.jpg",
+        "pmdhal-04_a05.jpg",
+        "pmdhal-04_a06.jpg",
+        "pmdhal-04_b01.jpg"
+      ],
+      "disposition": "ACCEPT_GENERATED_REVIEW_PENDING",
+      "identity": "The open ribbed crown, tall thin spines, large lateral hooks, red frontal tissue, segmented bladed tail and four substantial limbs track the licensed Prime1 presentation model. No blocking silhouette discrepancy observed.",
+      "perspective": "Front-biased three-quarter turned screen right. Flank and depth are visible; the exact requested 35 degree elevation is not measurable from a generated image.",
+      "alpha": {
+        "range": [
+          0,
+          255
+        ],
+        "bounds32": [
+          31,
+          15,
+          1226,
+          1237
+        ],
+        "solidBorderPixels": 0
+      },
+      "proposedAnchorConfirmed": [
+        0.555,
+        0.903
+      ],
+      "anchorReason": "Pixel location approximately [696,1132] lies between the two grounded foot contacts on the 1254-square image.",
+      "widthFactorConfirmed": 6.0,
+      "runtimeRadiusProvidedByOwner": 17,
+      "requestedRenderWidthPixels": 102,
+      "mirrorSafe": true,
+      "limitations": [
+        "Top and bottom padding are only 15 and 17 pixels; full anatomy remains inside the frame but padding is tight.",
+        "The source presentation photographs carry Pending Approval text; they are licensed presentation references, not proof of final production or comic geometry.",
+        "The candidate is not certified 1:1, and cross-view anatomical agreement with provisional V145 dorsal remains unverified.",
+        "No generated pixels or production files changed during this independent review."
+      ],
+      "outputOriginalFile": "exec-3e32f52f-b397-4421-bdd7-2adbd376c6f7.png",
+      "selectedPath": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png"
+    },
+    "trilobite": {
+      "subjectId": "fr_trilobite",
+      "selectedOutputSha256": "c19eaa7dec88ab2b0c878c6278b6036af0b79ade95566b92f20654f417bb50dd",
+      "rootSelection": "Root inspected and selected attempt2 as review-pending candidate; attempt1 rejected QA without export.",
+      "independentReview": {
+        "reviewer": "/root/v148_dd_views",
+        "disposition": "ACCEPT_GENERATED_REVIEW_PENDING",
+        "sources": [
+          "prometheus-trilobite-engineer-2pk-1.jpg",
+          "prometheus-trilobite-engineer-2pk-action4.jpg",
+          "prometheus-trilobite-engineer-2pk-action7.jpg",
+          "prometheus-pro-140er-545-1052-galleryoverlay-desktop2.jpg"
+        ],
+        "inspectionMethod": "Local references inspected; generated output also inspected in real Canvas on light and dark backgrounds.",
+        "identity": "Compact central body and six large bifid tentacles are consistent with the selected references; no disqualifying defect observed.",
+        "limitations": [
+          "Dorsal tissue remains more bulbous and folded than the NECA model.",
+          "Ventral mouth is more exposed than a naturally low crawling pose likely would show.",
+          "Exact 35 degree camera elevation is not calibrated."
+        ],
+        "anchor": [
+          0.48,
+          0.65
+        ],
+        "anchorConfidence": "medium-low",
+        "anchorReason": "Estimated ground projection beneath the central mass; no rigid feet. Earlier [.52,.70] placed the pivot toward the forward right tentacle after the compact-body correction.",
+        "widthFactor": 5.9,
+        "scaleMeaning": "Preserves approximate nontransparent V145 sprite reach, not canonical film size.",
+        "localDiagnostic": {
+          "file": "trilobite_independent_diagnostic.png",
+          "published": false
+        }
+      },
+      "selectedConfiguration": {
+        "anchor": [
+          0.48,
+          0.65
+        ],
+        "widthFactor": 5.9,
+        "mirrorSafe": true,
+        "pose": "East-facing grounded crawling adaptation: compact central body raised over six long bifid tentacles, thin oral appendages visible at the anterior right edge.",
+        "limitations": [
+          "One east-facing static pose; west may be horizontally mirrored, other authored views and cycles remain absent.",
+          "Generated adaptation from licensed NECA photographs and Weta FX film reference, not an extracted production model or certified 1:1 match.",
+          "The corrected compact dorsal body resolves the rejected broad mantle, but detailed folds and exact proportions still require source approval.",
+          "Camera elevation of 35 degrees and ground anchor are visually reconstructed rather than recovered from a calibrated 3D model.",
+          "Ground locomotion pose is a gameplay adaptation.",
+          "Width factor preserves approximate nontransparent V145 sprite reach; it is not a canonical film measurement.",
+          "Dorsal tissue remains more bulbous and folded than the NECA model.",
+          "Ventral mouth is more exposed than a naturally low crawling pose likely would show.",
+          "Exact 35 degree camera elevation is not calibrated."
+        ],
+        "anchorConfidence": "medium-low",
+        "anchorReason": "Estimated ground projection beneath the central mass; no rigid feet. Earlier [.52,.70] placed the pivot toward the forward right tentacle after the compact-body correction."
+      },
+      "outputOriginalFile": "exec-cb848e03-7fd1-4947-aa98-bcd94cea57b6.png",
+      "selectedPath": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png"
+    }
+  },
+  "generationSafetyHistory": {
+    "hammerpede": "One initial call refused. No output and no retry. Full error recorded in data/generation-individual-sprites-v149.json.",
+    "trilobite": "First output rejected for oversized dorsal membrane. One explicitly authorized targeted correction succeeded. No further image generation."
+  },
+  "fidelityClaim": "No source-certified 1:1 fidelity claimed for either selected candidate."
+}

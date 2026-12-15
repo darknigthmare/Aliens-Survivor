@@ -1,0 +1,171 @@
+{
+  "version": 155,
+  "date": "2026-12-14",
+  "reviewer": "/root/v155_castes",
+  "independent": true,
+  "scope": "Read-only comparison of the selected Cheyenne and Space Jockey PNGs against inspected primary reference photographs. No generation, no image edits, no runtime code modifications.",
+  "decision": "KEEP_SELECTED_AS_GENERATED_REVIEW_PENDING",
+  "blockingFindings": [],
+  "claimsNotMade": [
+    "1:1 certification",
+    "Calibrated 35 degree camera",
+    "Canonical real-world dimensions from miniature dimensions",
+    "Complete vehicle flight or prop animation"
+  ],
+  "primaryPages": [
+    {
+      "url": "https://propstore.com/product/aliens-1986/drop-ship-model-miniature/",
+      "webRef": "turn801465108view0",
+      "stock": 73534,
+      "inspected": true,
+      "scope": "50 cm long-distance filming miniature; folded forward pod housings, retracted pads, dark brown/green weathered finish. Not the larger 1/12 filming miniature."
+    },
+    {
+      "url": "https://propstore.com/product/alien-1979/behind-the-scenes-photos-of-the-space-jockey/",
+      "webRef": "turn801465108view1",
+      "stock": 117642,
+      "inspected": true,
+      "scope": "Fourteen production photographs of the Space Jockey set-piece. The local collages include completed and construction-stage appearances."
+    },
+    {
+      "url": "https://www.sciencefictionarchives.com/en/collections/107/original-space-jockey-model-by-h-r-giger",
+      "webRef": "turn531965877view0",
+      "inspected": true,
+      "scope": "Original preproduction maquette; supporting reference for circular base topology only, not a substitute for the final filmed fossil."
+    }
+  ],
+  "assets": [
+    {
+      "subjectId": "vehicle_ud4l",
+      "entryId": "vehicle_ud4l__three_quarter_east",
+      "selected": {
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-3477b49e-01f0-40a0-b390-dca29b262752.png",
+        "sha256": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e",
+        "bytes": 1567888,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          55,
+          274,
+          1490,
+          759
+        ],
+        "edgeAlphaMax": 1,
+        "alphaCounts": {
+          "zero": 1186302,
+          "1to7": 28487,
+          "8to31": 1227,
+          "32to127": 1995,
+          "128to239": 3257,
+          "240to255": 351596
+        }
+      },
+      "runtimePath": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+      "inspectedReferenceFiles": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v155/ships/ud4l_propstore_hero.jpg",
+          "sha256": "19e8cb711fdc9fd09d89e7b046c06ba319a16ec6fa7f596a88b892204e13e668"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v155/ships/ud4l_propstore_01.jpg",
+          "sha256": "724bb51f65223bae2c5bd74c007b40c22cca88ac06f5c6bab93fb43c41f55604"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v155/ships/ud4l_propstore_03.jpg",
+          "sha256": "e5b760ccf43a01a2ec3d4324878d525179bcb8ce357113959c85f65fd42085f8"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v155/ships/ud4l_propstore_06.jpg",
+          "sha256": "82e70ec28cfbc0c98951c9991aeab54cdf87988fb8c2df837ff10d091548870a"
+        }
+      ],
+      "observations": [
+        "The long aft boom, canted paired vertical fins, horizontal tailplanes, broad deep central body, side nacelle and narrow projecting cockpit are recognizably derived from the inspected miniature.",
+        "The near-side folded rectangular forward housing, paired raised forward intakes, red markings and pale tailplane outlines remain consistent with the photographed folded configuration.",
+        "The selected view is right-facing and elevated, with side depth retained; it is not a measured orthographic camera calibration.",
+        "Surface panel lines, weathering and tiny markings are reconstructed. The lighting-dependent brown/green finish cannot be colour-certified from these photographs.",
+        "Full meaningful alpha silhouette is inside the canvas. Low-alpha residue extends beyond the ship, with edge alpha at most 1; the alpha >= 8 bounds already coincide with the alpha >= 32 bounds. No opaque background or meaningful clipped tip was found.",
+        "The supplied native-renderer proof was visually inspected: the new pose remains clear on a dark background, with no visible opaque rectangle. It is selected for airborne east-facing 3/4; the other illustrated states use the historical dorsal."
+      ],
+      "qaProofInspected": "/workspace/scratch/ef05ec11f48c/references_v155/ships/cheyenne-renderer-proof.png",
+      "limitations": [
+        "Only one static side was reviewed; unseen geometry and opposite-side decoration remain unverified.",
+        "The 25.2 x 10.4 m simulation envelope is unchanged gameplay metadata, not established by the miniature measurements.",
+        "The native-renderer proof is an agent-produced rendering inspected here, not an independently run full browser scenario."
+      ],
+      "decision": "KEEP_AS_GENERATED_REVIEW_PENDING",
+      "runtimeCopyMatchesSelected": true
+    },
+    {
+      "subjectId": "prop_space_jockey",
+      "entryId": "prop_space_jockey__three_quarter_east",
+      "selected": {
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-1e43bcf2-c6f0-4996-bef8-e57322c40874.png",
+        "sha256": "d20d9bd925aee32047551ac22aec3a70f52418265f2264b1cd470a38cad9772c",
+        "bytes": 2034449,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          49,
+          52,
+          1221,
+          1189
+        ],
+        "edgeAlphaMax": 0,
+        "alphaCounts": {
+          "zero": 771664,
+          "1to7": 13267,
+          "8to31": 1664,
+          "32to127": 2926,
+          "128to239": 4138,
+          "240to255": 778857
+        }
+      },
+      "runtimePath": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png",
+      "inspectedReferenceFiles": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v155/ships/jockey_production_01.jpg",
+          "sha256": "e9fa382cbbb6409df84fc2c7aff319a366570ba280d966681507980a9dacdd2f"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v155/ships/jockey_production_03.jpg",
+          "sha256": "dce7bb7ae37e514d46dd19ed46b2b9aa98a242876b4f1b39cddbdc473b212b52"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v155/ships/space_jockey_full.jpg",
+          "sha256": "ce373c9a39448f0f40170b2b0f30c8999ac0af1dc5880ee0155a7ea4063546bf"
+        }
+      ],
+      "observations": [
+        "The seated fossil, ribbed chair/back, inclined long instrument, heavy curved supports and circular radial base are all present and distinguish the object from a generic seated humanoid.",
+        "The selected correction has a broad flattened multi-aperture terminal face, consistent in concept with the lower-left production photograph in jockey_production_03.jpg; it is not the superseded narrow cylindrical terminal.",
+        "Terminal outline, aperture count and spacing, rib spacing, cranial cavities and cheek/trunk tubing remain reconstructed details. The selected asset does not support a claim of exact anatomical or mechanical equivalence.",
+        "The pale fossil and darker instrument/base contrast are readable, but the neutral finish differs from the varied lighting and construction materials in the supplied photographs.",
+        "The full instrument tip and circular platform fit within the canvas. All outermost alpha is zero and the meaningful silhouette has transparent margins; no opaque background or clipped base was found."
+      ],
+      "limitations": [
+        "Primary stills are collages with small individual frames, limiting detail inspection.",
+        "The platform uses preproduction maquette support; it does not certify every detail of the completed film set.",
+        "Ground-centre anchor and existing 3 x 3 collision/112 pixel width are presentation/gameplay choices.",
+        "Only the final corrected PNG was approved for continued review; the superseded output was not reselected."
+      ],
+      "decision": "KEEP_AS_GENERATED_REVIEW_PENDING",
+      "runtimeCopyMatchesSelected": true
+    }
+  ],
+  "reviewLimit": "This is independent visual/source and PNG QA. It is not final artistic acceptance, a source-geometry measurement, or an end-user browser performance assessment."
+}

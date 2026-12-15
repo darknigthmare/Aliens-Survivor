@@ -175,7 +175,7 @@
     {
       "id": "weapon_pistol",
       "name": "Service pistol (model TBC)",
-      "continuity": "EXT",
+      "continuity": "F86",
       "passive": "passive_precision",
       "base_max_level": 8,
       "evolution": {
@@ -263,7 +263,7 @@
     {
       "id": "weapon_mines",
       "name": "Proximity mine",
-      "continuity": "EXT",
+      "continuity": "ORI",
       "passive": "passive_magazine",
       "base_max_level": 8,
       "evolution": {

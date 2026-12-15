@@ -1,0 +1,57 @@
+{
+  "version": 156,
+  "renderer": "prototype/world-vehicles.mjs drawVehicle",
+  "backend": "@napi-rs/canvas native Canvas; not browser",
+  "scenes": [
+    {
+      "label": "APC historique · vue dorsale · cap est",
+      "view": "topdown",
+      "heading": 0,
+      "airborne": false,
+      "light": true
+    },
+    {
+      "label": "APC V156 · trois quarts · cap est",
+      "view": "three-quarter",
+      "heading": 0,
+      "airborne": false,
+      "light": false
+    },
+    {
+      "label": "APC V156 · même image sur sol clair",
+      "view": "three-quarter",
+      "heading": 0,
+      "airborne": false,
+      "light": true
+    },
+    {
+      "label": "APC · cap 30° · repli dorsal conservé",
+      "view": "three-quarter",
+      "heading": 0.5235987755982988,
+      "airborne": false,
+      "light": false
+    }
+  ],
+  "scale": 58,
+  "gameplayEnvelopeMetres": [
+    9.2,
+    3.65
+  ],
+  "asset": {
+    "id": "vehicle_m577__three_quarter_east",
+    "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+    "anchor": [
+      0.5,
+      0.7
+    ],
+    "opaqueWidthFraction": 0.95152198421646,
+    "headingWindow": 0.1308996938995747,
+    "visualStatus": "GENERATED_REVIEW_PENDING"
+  },
+  "flightAsset": null,
+  "limitations": [
+    "Static harness of actual renderer, not interactive playtest.",
+    "Visual scale preserves existing gameplay length; no new official dimension.",
+    "Generated images remain review-pending; not calibrated 3D or animation."
+  ]
+}

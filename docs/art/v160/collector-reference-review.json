@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-14",
+  "baselineCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+  "scope": "Audit et références des nouvelles identités NECA; aucune génération, modification de code ou commit par ce sous-agent.",
+  "enemyProjectionBaseline": {
+    "enemyIdentities": 93,
+    "withThreeQuarter": 33,
+    "missingThreeQuarter": 60,
+    "source": "docs/art/v159/runtime-audit-current.json"
+  },
+  "candidates": [
+    {
+      "proposedSubjectId": "fr_panther_neca_2022",
+      "exactIdentity": "Panther Alien — NECA Ultimate Kenner Tribute, réf. 51715, édition rouge/ivoire/cuivre-or",
+      "necaItemNumber": "51715",
+      "upc": "63448251715-4",
+      "primaryReleaseTable": "January 2022",
+      "primaryAnnouncementPublishedTime": "2021-08-26T21:59:46-05:00",
+      "classification": "licensed_collectible_variant_adapted_for_original_archives_simulation",
+      "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+      "runtimeExistsAtBaseline": false,
+      "preferredViews": [
+        "topdown_east",
+        "three_quarter_east"
+      ],
+      "screening": "Aucun refus local ou Alien_base de cette identité retrouvé; détails dans refusal-screening.json.",
+      "primarySources": [
+        {
+          "url": "https://necaonline.com/2021/08/aliens-7-scale-action-figure-kenner-tribute-panther-alien/",
+          "sha256": "a15f4d5d4ea647b69fea3e1888e9967bd5386b562c000f7b6e1af7642514b816",
+          "httpStatus": 200,
+          "retrieval": "urllib standard, sans contournement",
+          "reviewed": "texte et métadonnées lus; galerie inspectée séparément"
+        },
+        {
+          "url": "https://store.necaonline.com/products/aliens-7-scale-action-figure-ultimate-kenner-tribute-panther-alien",
+          "sha256": "c463ffa7639cd8593653ffc029a7af9d402c92337560985cb2206dd3fa68da9e",
+          "httpStatus": 200,
+          "retrieval": "urllib standard, sans contournement",
+          "reviewed": "texte et métadonnées lus; galerie inspectée séparément"
+        }
+      ],
+      "primaryFacts": [
+        "Le texte NECA présente une modernisation de Panther Alien de la gamme Kenner.",
+        "La figurine possède un drone détachable fixé magnétiquement au dos.",
+        "Le tableau produit indique January 2022, réf.51715 et UPC63448251715-4."
+      ],
+      "inspectedAnatomy": [
+        "Corps élancé en quatre appuis, bras antérieurs très longs, arrière-train fléchi et taille étroite.",
+        "Crâne lisse allongé rouge translucide, rebord arrière relevé et ailes/lèvres latérales; face et mâchoire ivoire/gris métallique.",
+        "Grandes arches fermées cuivre-or autour des épaules; thorax côtelé gris clair, plaques de membres cuivre-or et gris.",
+        "Petit drone rouge aplati attaché sur le haut du dos, puis colonne nervurée; pas de quatre tubes dorsaux verticaux.",
+        "Longue queue annelée gris/bronze avec large extrémité aplatie nervurée, or et rouge à sa base.",
+        "Doigts longs, griffes claires, pieds à orteils distincts; articulations du jouet à ne pas conserver comme axes."
+      ],
+      "recommendedReferenceImages": [
+        {
+          "id": "Panther2",
+          "url": "https://store.necaonline.com/cdn/shop/files/Panther2.jpg?v=1745615805&width=1500",
+          "scratchFilename": "Panther2.jpg",
+          "status": 200,
+          "bytes": 330952,
+          "sha256": "d36037a8b5c7656948c3ed0bbe9311de7181d62e255ffad27b1e440ba024780b",
+          "dimensions": [
+            1333,
+            1333
+          ],
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Corps complet en quatre appuis, dirigé à droite, trois quarts légèrement élevé; crâne, doigts, pieds, queue complète et proportions lisibles."
+        },
+        {
+          "id": "Panther6_639eaa29-12a2-4adb-973a-b791820be97f",
+          "url": "https://store.necaonline.com/cdn/shop/files/Panther6_639eaa29-12a2-4adb-973a-b791820be97f.jpg?v=1745615805&width=1500",
+          "scratchFilename": "Panther6_639eaa29-12a2-4adb-973a-b791820be97f.jpg",
+          "status": 200,
+          "bytes": 310037,
+          "sha256": "f2f13a15e151a2f70dac338172b6a84bfaa6b0a95c27e6c1aa4104f04c911f3d",
+          "dimensions": [
+            1500,
+            1000
+          ],
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Profil droit complet en quatre appuis; dos, plaque/drone rouge, dessous clair de la queue et forme des jambes bien lisibles."
+        },
+        {
+          "id": "Panther3",
+          "url": "https://store.necaonline.com/cdn/shop/files/Panther3.jpg?v=1734615133&width=3000",
+          "scratchFilename": "Panther3.jpg",
+          "status": 200,
+          "bytes": 812674,
+          "sha256": "d9c3f844f1b8343a1d12fbbc638f8cb639607392769d5c783f3b02313371cf28",
+          "dimensions": [
+            3000,
+            2000
+          ],
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Profil droit presque complet; longueur relative du tronc, bras, cuisses et queue, coloris rouge/ivoire/cuivre. Drone dorsal attaché."
+        },
+        {
+          "id": "Panther8",
+          "url": "https://store.necaonline.com/cdn/shop/files/Panther8.jpg?v=1745615805&width=3000",
+          "scratchFilename": "Panther8.jpg",
+          "status": 200,
+          "bytes": 502861,
+          "sha256": "ebcabcc18b3f857b4696ec1a35e5d0b9a4df3fc3854d445b42e2824d7f74b170",
+          "dimensions": [
+            2000,
+            1333
+          ],
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Trois quarts arrière gauche élevé, dos, drone rouge aplati, colonne vertébrale et queue complète; main avant éloignée partiellement occultée par le décor."
+        }
+      ],
+      "allInspectedImagesManifest": "scratch-reference/castes/panther-images.json",
+      "projectionNotes": "Panther2/3/6 donnent corps complet et deux côtés; Panther8 documente le dos et le drone. Le dos permet une reconstruction verticale plus solide que le simple profil. Pour le jeu garder le drone attaché, sans mécanique de détachement non validée.",
+      "variantExclusions": [
+        "Night Cougar noir/rouge",
+        "figurine Kenner vintage non modernisée",
+        "Runner du film Alien3",
+        "tout Panther de marque Eaglemoss non confirmé"
+      ],
+      "limitations": [
+        "Références de figurines NECA sous licence; aucune affirmation de caste cinématographique canonique.",
+        "Proportions internes de la sculpture vérifiées; aucune taille biologique déduite des dimensions commerciales de la figurine.",
+        "Projection verticale reconstruite depuis les vues obliques; pas de capture orthographique officielle.",
+        "Retirer les axes/joints mécaniques du jouet dans l’adaptation tout en conservant géométrie, anatomie et palette.",
+        "Les photographies restent en scratch comme références et ne doivent pas être redistribuées dans les assets du jeu.",
+        "Déplacement, stats, dimensions runtime et apparition dans simulationArchives sont des choix originaux de jeu; les sources ne les attestent pas."
+      ],
+      "currentDisposition": "inspection_only_after_projection_refusal",
+      "readinessAtInitialResearch": "Références suffisantes pour proposer les deux vues, sous réserve de QA des images générées. Aucune génération dans ce dossier.",
+      "readiness": "STOP: refusal of same identity in three-quarter. Existing overhead may be inspected; no roster or mission admission and no generation retry."
+    },
+    {
+      "proposedSubjectId": "fr_rhino_neca_2020",
+      "exactIdentity": "Rhino Alien — NECA Kenner Tribute, réf. 51692, édition originale orange/ambre translucide et brun-noir",
+      "necaItemNumber": "51692",
+      "upc": "63448251692-8",
+      "primaryReleaseTable": "April 2020",
+      "primaryAnnouncementPublishedTime": "2019-10-16T14:45:05-05:00",
+      "classification": "licensed_collectible_variant_adapted_for_original_archives_simulation",
+      "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+      "runtimeExistsAtBaseline": false,
+      "preferredViews": [
+        "topdown_east",
+        "three_quarter_east"
+      ],
+      "readiness": "Références suffisantes pour proposer les deux vues avec reconstruction dorsale explicitement limitée; QA impérative des tubes/crâne/queue. Aucune génération dans ce dossier.",
+      "screening": "Aucun refus local ou Alien_base de NECA Rhino 51692 retrouvé. Le mot rhinoceros en V147 appartient à un prompt fr_dd_crusher et exclut une autre version de Crusher; aucune équivalence avec ce jouet.",
+      "primarySources": [
+        {
+          "url": "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/",
+          "sha256": "d94edcd62aa8b6e4e235f6e5bcebb13d56d37befec639f8e90ca089ab8ea2dc1",
+          "httpStatus": 200,
+          "retrieval": "urllib standard, sans contournement",
+          "reviewed": "texte et métadonnées lus; galerie inspectée séparément"
+        }
+      ],
+      "primaryFacts": [
+        "Le texte NECA décrit le Rhino Alien comme une modernisation du modèle Kenner.",
+        "NECA mentionne explicitement la grosse corne de percussion.",
+        "Le tableau produit indique April 2020, réf.51692 et UPC63448251692-8."
+      ],
+      "inspectedAnatomy": [
+        "Voûte crânienne très haute et arquée, carénage brun-noir sur matière orange/ambre translucide.",
+        "Très grosse corne nasale centrale sombre pointant vers l’avant; reliefs osseux et mâchoire claire contrastés.",
+        "Trois paires de projections/tubes dorsaux, bien visibles de face; arche d’épaule épaisse autour de chaque articulation.",
+        "Deux bras antérieurs longs et deux jambes beaucoup plus épaisses; cuisses larges, hanches basses, pieds massifs et doigts griffus.",
+        "Queue courte, épaisse, dans le prolongement de la colonne, avec bout noir crochu; ne pas substituer une longue queue de Warrior.",
+        "Plaques et cannelures biomécaniques brun-noir sur volumes translucides ambre/orange; pas de décor de flamme ni émission lumineuse ajoutée."
+      ],
+      "recommendedReferenceImages": [
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516921.jpg",
+          "scratchFilename": "rhino_516921.jpg",
+          "status": 200,
+          "bytes": 484515,
+          "width": 1300,
+          "height": 867,
+          "sha256": "c1cf86b2beb30ff4d6d21526b82afd3ea6ec59c3ca2597f640c501f8c9679787",
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Profil gauche sur fond blanc, corps complet et queue courte; crâne voûté, corne, longs bras, cuisses massives et translucidité orange."
+        },
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516925.jpg",
+          "scratchFilename": "rhino_516925.jpg",
+          "status": 200,
+          "bytes": 864348,
+          "width": 1300,
+          "height": 867,
+          "sha256": "e0a175522e9b1890c0e587507e3237b61aff46266c815bdeddda6ef88ac087fa",
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Gros plan du côté gauche et du dessus crânien; jambes et queue coupées. Reliefs noirs sur ambre translucide, bases des tubes dorsaux."
+        },
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516924.jpg",
+          "scratchFilename": "rhino_516924.jpg",
+          "status": 200,
+          "bytes": 481308,
+          "width": 1300,
+          "height": 867,
+          "sha256": "a9f091b3a23ab5347a465319979c6d7eb58f6371fc36df14dd31c4ab0b200f05",
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Profil/trois quarts droit sur fond blanc, corps complet, queue courte et corne non masquées; côté opposé de 516921."
+        },
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516923.jpg",
+          "scratchFilename": "rhino_516923.jpg",
+          "status": 200,
+          "bytes": 391199,
+          "width": 1300,
+          "height": 867,
+          "sha256": "a78f46d3c2e01307897f2b0df7d03ee4f08b1caa693d46fdff1b356cf6c0ea60",
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Vue de face sur fond blanc, corps complet; trois paires de tubes dorsaux apparents autour de la voûte, corne raccourcie par perspective."
+        },
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516922.jpg",
+          "scratchFilename": "rhino_516922.jpg",
+          "status": 200,
+          "bytes": 428593,
+          "width": 1300,
+          "height": 867,
+          "sha256": "6f5f404a8e8a1f8d79e02f2dfd9a3670d22a78546884037bae7d74a8bb3a3ef2",
+          "inspected": true,
+          "inspectionMethod": "view_image, inspection visuelle directe",
+          "inspectedBy": "/root/v160_castes",
+          "inspectedOn": "2026-12-14",
+          "inspectionNotes": "Trois quarts avant gauche sur fond blanc, corps complet, un bras devant le thorax; utile pour profondeur du crâne et volumes épaules/hanches."
+        }
+      ],
+      "allInspectedImagesManifest": "scratch-reference/castes/rhino-images.json",
+      "projectionNotes": "Les deux côtés, face et trois quarts sont documentés. Aucune vraie vue arrière ou verticale dans ces huit photos; les structures dorsales sont visibles obliquement, leur projection au-dessus demeure reconstruite. La vue trois quarts doit garder la grande hauteur de la voûte et la queue courte.",
+      "variantExclusions": [
+        "Rhino Alien Version2 gris/vert",
+        "Kenner vintage Rhino non modernisé",
+        "Gorilla NECA2016 déjà refusé",
+        "Rhino/Gorilla des boss Infestation",
+        "Crusher ACM, Dark Descent ou Fireteam Elite"
+      ],
+      "limitations": [
+        "Références de figurines NECA sous licence; aucune affirmation de caste cinématographique canonique.",
+        "Proportions internes de la sculpture vérifiées; aucune taille biologique déduite des dimensions commerciales de la figurine.",
+        "Projection verticale reconstruite depuis les vues obliques; pas de capture orthographique officielle.",
+        "Retirer les axes/joints mécaniques du jouet dans l’adaptation tout en conservant géométrie, anatomie et palette.",
+        "Les photographies restent en scratch comme références et ne doivent pas être redistribuées dans les assets du jeu.",
+        "Déplacement, stats, dimensions runtime et apparition dans simulationArchives sont des choix originaux de jeu; les sources ne les attestent pas.",
+        "Pas de photographie arrière dédiée; vérifier le nombre, l’origine et le placement des six tubes/projections dans toute vue reconstruite."
+      ]
+    }
+  ],
+  "deferredExistingCreatures": [
+    {
+      "subjectId": "fr_fte_crusher",
+      "reason": "Pas de nouveau corps complet primaire attribuable à Fireteam Elite2021; antécédents V151–153 examinés. Ne pas substituer Crusher ACM/DD ni une variante non attribuée.",
+      "newInspectedReference": false
+    },
+    {
+      "subjectId": "fr_iso_facehugger",
+      "reason": "Pas de nouveau corps complet primaire explicitement rattaché à Isolation2014; sources403 historiques non retentées.",
+      "newInspectedReference": false
+    },
+    {
+      "subjectId": "fr_failed_clone",
+      "reason": "Piste studioADI de test Ripley7 repérée, mais vidéo/modèle non inspecté; aucune équivalence visuelle ni anatomie validée.",
+      "primaryLeadUrl": "https://www.youtube.com/watch?v=4zkuAoKI_V8",
+      "newInspectedReference": false
+    }
+  ],
+  "refusalScreening": "scratch-reference/castes/refusal-screening.json",
+  "accessLimitations": [
+    "BBCW Rhino et ActionFigureInsider Rhino ont répondu403 au téléchargement normal; aucune relance, aucun changement de route pour y accéder.",
+    "Les pages originales NECA ne passent pas par web open (Internal Error), mais téléchargement public standard HTTP200; aucun403 rencontré sur NECA.",
+    "Les annonces NECA et toutes les images recommandées ont été lues/inspectées localement."
+  ],
+  "historicalCatalogueNotes": [
+    "data/franchise/external-research.v1.json : lead.0236 Panther NECA et lead.0243 Ultimate Rhino NECA étaient des recherches cataloguées, non runtime, visuel non vérifié.",
+    "data/franchise/references/artist-galleries-v08.json : v08-20 Rhino original et v08-22 Panther étaient pending_image_review. Ces entrées ne constituent pas des refus.",
+    "Aucun nouveau mapping positif Alien_base n’est affirmé; seul son registre de refus a été vérifié par le parent."
+  ],
+  "postScreeningUpdates": [
+    {
+      "subjectId": "fr_panther_neca_2022",
+      "status": "inspection_only_after_same_batch_projection_refusal",
+      "blockedProjection": "three_quarter_east",
+      "outcome": "moderation_blocked",
+      "requestId": "c1a2cf29-d7fd-47ea-a0fe-3b6062250263",
+      "moderationStage": "output",
+      "category": "other",
+      "source": "Parent /root task update, 2026-12-14",
+      "parallelLaunchNote": "Topdown and three-quarter calls launched simultaneously before the refusal was returned. No retry occurred.",
+      "allowedDisposition": "Conserver le PNG overhead pour inspection/provenance uniquement. Aucune entrée roster, aucune mission, aucune relance de génération ni variante destinée à contourner le refus.",
+      "runtimeApproved": false,
+      "rosterApproved": false,
+      "newGenerationApproved": false
+    }
+  ]
+}

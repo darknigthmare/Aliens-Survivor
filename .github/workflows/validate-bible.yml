@@ -12,9 +12,30 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python for PNG validation
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install PNG validation dependency
+        run: |
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/requirements-art-validation.txt
+      - name: Validate V169 authored Apone, ship synthetic, colonist and Mantis views
+        run: python3 scripts/validate_individual_sprites_v169.py
+      - name: Preserve V168 Marine loadouts, service synthetic and collector flanks
+        run: python3 scripts/validate_individual_sprites_v168.py
+      - name: Preserve V167 original NPC flanks
+        run: python3 scripts/validate_individual_sprites_v167.py
+      - name: Preserve V166 floor shutter and freight validation
+        run: python3 scripts/validate_individual_sprites_v166.py
+      - name: Preserve V165 equipment and character validation
+        run: python3 scripts/validate_individual_sprites_v165.py
+      - name: Preserve V164 interactive prop and character validation
+        run: python3 scripts/validate_individual_sprites_v164.py
+      - name: Preserve V163 architectural-face validation
+        run: python3 scripts/validate_individual_sprites_v163.py
       - name: Validate initial bible and AI skills
         run: python3 scripts/validate_bible.py
       - name: Validate Alien_base bridge, expanded registries and KESTREL concepts
@@ -474,6 +495,8 @@ jobs:
         run: |
           python3 scripts/validate_capcom_replay_poses_v106.py
           python3 scripts/validate_hatchery_art.py
+      - name: Audit the current V169 runtime catalogue
+        run: node scripts/audit_individual_runtime_v169.mjs
       - name: Test simulation spike
         run: |
           node --check prototype/view.mjs
@@ -482,6 +505,7 @@ jobs:
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Accueil.html --entry accueil.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Marine.html --entry galerie-marine.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Creatures.html --entry galerie-creatures.html
+          python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Individuels.html --entry galerie-individuels.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor.html
           python3 scripts/build_standalone.py /tmp/aliens-survivor-offline/Aliens-Survivor-Expeditions.html --entry expedition.html
       - name: Build the public game
@@ -491,7 +515,21 @@ jobs:
           test -s dist/prototype/view.mjs
           test -s dist/prototype/galerie-guerrier.html
           test -s dist/prototype/galerie-marine.html
+          test -s dist/prototype/galerie-individuels.html
           test -s dist/prototype/expedition.html
+      - name: Verify V169 web and six standalone deliveries
+        run: |
+          python3 scripts/verify_art_builds_v169.py --build-dir /tmp/aliens-survivor-offline --web-dir dist
+          node --experimental-vm-modules scripts/check_bundled_navigation_v169.mjs --build-dir /tmp/aliens-survivor-offline --web-dir dist
+      - name: Archive current V169 runtime and delivery proofs
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-survivor-v169-runtime-and-build-proofs
+          path: |
+            docs/art/v169/runtime-audit-current.json
+            docs/art/v169/build-validation.json
+            docs/art/v169/navigation-bundled.json
+          if-no-files-found: error
       - name: Downloadable offline prototype
         uses: actions/upload-artifact@v4
         with:
@@ -578,3 +616,110 @@ jobs:
 
       - name: Validate v1.29 motion provenance and active performance evidence
         run: python3 scripts/validate_motion_performance_v129.py
+
+      - name: Validate v1.42 content registry (castes)
+        run: python3 scripts/validate_content_castes_v142.py
+
+      - name: Validate v1.42 content registry (armes)
+        run: python3 scripts/validate_content_armes_v142.py
+
+      - name: Validate v1.42 content registry (archetypes)
+        run: python3 scripts/validate_content_archetypes_v142.py
+
+      - name: Validate v1.42 content registry (cartes_fermees)
+        run: python3 scripts/validate_content_cartes_fermees_v142.py
+
+      - name: Validate v1.42 content registry (cartes_sans_fin)
+        run: python3 scripts/validate_content_cartes_sans_fin_v142.py
+
+      - name: Validate v1.42 content registry (campagne_apres)
+        run: python3 scripts/validate_content_campagne_apres_v142.py
+
+      - name: Validate v1.42 content registry (lot 2)
+        run: python3 scripts/validate_content_lot2_v142.py
+
+      - name: Validate v1.42 content registry (lot 3)
+        run: python3 scripts/validate_content_lot3_v142.py
+
+      - name: Validate v1.43 gameplay registry (evenements, ordres)
+        run: python3 scripts/validate_gameplay_evenements_v143.py
+
+      - name: Validate v1.43 gameplay registry (survie)
+        run: python3 scripts/validate_gameplay_survie_v143.py
+
+      - name: Validate v1.43 gameplay registry (montages)
+        run: python3 scripts/validate_gameplay_montages_v143.py
+
+      - name: Validate v1.43 gameplay registry (genre 2)
+        run: python3 scripts/validate_gameplay_genre2_v143.py
+
+      - name: Validate v1.43 content registry (lot 4)
+        run: python3 scripts/validate_content_lot4_v143.py
+
+      - name: Validate v1.43 dossier sheets
+        run: python3 scripts/validate_dossier_fiches_v143.py
+
+      - name: Validate v1.44 level registry (terrain)
+        run: python3 scripts/validate_level_terrain_v144.py
+
+      - name: Validate v1.44 level registry (quartiers)
+        run: python3 scripts/validate_level_quartiers_v144.py
+
+      - name: Validate v1.44 level registry (cartes fermees)
+        run: python3 scripts/validate_level_quartiers_cartes_v144.py
+
+      - name: Validate v1.44 level registry (survies de film)
+        run: python3 scripts/validate_level_quartiers_survies_v144.py
+
+      - name: Validate v1.44 level registry (mondes de campagne)
+        run: python3 scripts/validate_level_monde_quartiers_v144.py
+
+      - name: Validate v1.44 level registry (derelict)
+        run: python3 scripts/validate_level_quartiers_derelict_v144.py
+
+      - name: Validate v1.45 individual sprites and runtime registry
+        run: python3 scripts/validate_individual_sprites_v145.py
+
+      - name: Validate v1.46 additive creature sprites and preserved history
+        run: python3 scripts/validate_individual_sprites_v146.py
+
+      - name: Validate v1.47 camera variants, generation outcomes and aliases
+        run: python3 scripts/validate_individual_sprites_v147.py
+      - name: Validate V148 source-specific views and real generation outcomes
+        run: python3 scripts/validate_individual_sprites_v148.py
+      - name: Validate V149 additional views and generation outcomes
+        run: python3 scripts/validate_individual_sprites_v149.py
+      - name: Validate V150 film and Pathogen three-quarter views
+        run: python3 scripts/validate_individual_sprites_v150.py
+      - name: Validate V151 creature views and routing
+        run: python3 scripts/validate_individual_sprites_v151.py
+      - name: Validate V152 creature views and projected terrain
+        run: python3 scripts/validate_individual_sprites_v152.py
+      - name: Validate V153 synthetic views and extraction label
+        run: python3 scripts/validate_individual_sprites_v153.py
+      - name: Validate V154 character views and generator label
+        run: python3 scripts/validate_individual_sprites_v154.py
+      - name: Validate V155 castes, ships, environment and original audio
+        run: |
+          python3 scripts/validate_individual_sprites_v155.py
+          python3 scripts/test_v155_asset_contract.py
+      - name: Validate V156 state-specific vehicles, castes and original effects
+        run: |
+          python3 scripts/validate_individual_sprites_v156.py
+          python3 scripts/test_v156_asset_contract.py
+      - name: Validate V157 characters and opposite vehicle views
+        run: |
+          python3 scripts/validate_individual_sprites_v157.py
+      - name: Validate V158 costume continuity and shared bodies
+        run: |
+          python3 scripts/validate_individual_sprites_v158.py
+      - name: Validate V159 authored character directions
+        run: |
+          python3 scripts/validate_individual_sprites_v159.py
+      - name: Validate V160 collector scope and original character
+        run: |
+          python3 scripts/validate_individual_sprites_v160.py
+      - name: Validate V161 original generator views
+        run: python3 scripts/validate_individual_sprites_v161.py
+      - name: Validate V162 original character views
+        run: python3 scripts/validate_individual_sprites_v162.py

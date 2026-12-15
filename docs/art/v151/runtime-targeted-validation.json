@@ -1,0 +1,36 @@
+{
+  "version": 151,
+  "passed": true,
+  "commands": [
+    {
+      "command": "node --test prototype/runtime-views-v151.test.mjs prototype/individual-sprites-v145.test.mjs prototype/mission-projection-v147.test.mjs prototype/survival-samples.test.mjs",
+      "exitCode": 0,
+      "tests": 31,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node scripts/check_projection_gallery_v150.mjs",
+      "exitCode": 0,
+      "retained": 6,
+      "inspected": 12,
+      "unchangedHistoricalArtifacts": true,
+      "browserValidated": false
+    },
+    {
+      "command": "node --test prototype/runtime-views-v151.test.mjs",
+      "exitCode": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "purpose": "Independent review follow-up: exercise all six real archive providers and exact lot3/lot4 eligibility boundaries."
+    }
+  ],
+  "newRegressionTests": 5,
+  "limitations": [
+    "Full repository and Python gates delegated to root after V151 art integration.",
+    "No interactive browser playtest."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": 168,
+  "reviewer": "root",
+  "method": "Read final diff and native/source QA boards; independent collaborator code review confirmed the same contracts without further edits.",
+  "runtimeFindings": [
+    "Primary M41A shot provenance is transient and distinct from support weapons.",
+    "Cue position and firing flank are retained if the player subsequently moves or turns.",
+    "Matching body and baked/deployed weapon readiness share the same eligibility gates.",
+    "Overhead, other-kit and unavailable-image fallbacks remain explicit.",
+    "Repeated mission description removed only when route.note and presence.note are identical; access and URL logic unchanged."
+  ],
+  "visualFindings": [
+    "Six original human silhouettes have matching useful displayed stature and readable equipment sides.",
+    "Armorer flashes visibly meet the upper muzzle in east and west views.",
+    "Service NPC label and health bar remain above the body; saved/dead states use historical markers.",
+    "Snake and Rhino western silhouettes fit completely and align with their prior useful heights.",
+    "True alpha compositing shows no broad colored halo; PNG source bytes remain unchanged.",
+    "All eight gallery selections fit their native Canvas at 620 and 350 pixels; effective zoom adapts to the long Snake tail and wide Rhino. This is not a CSS/browser responsiveness claim."
+  ],
+  "limitations": [
+    "Static authored poses only; no complete locomotion, reload, shooting or death cycle.",
+    "M41A projectile trajectory remains on the existing ground plane below the raised muzzle; alignment at all headings remains future work.",
+    "All images have at least one requested padding/occupancy constraint unmet, without clipped extremities.",
+    "Source dimensions, anchors and target camera are not canonical 3D measurements or 1:1 certification.",
+    "Native scenes and DOM fixtures are prepared inspections, not a browser/device playthrough."
+  ],
+  "inspected": [
+    {
+      "path": "docs/art/v168/hero-technician-states.png",
+      "sha256": "cfcf949e2a7f749ad96c2dcfead1ccd9ea02e5ed816db01e2509b40c166c5a7b"
+    },
+    {
+      "path": "docs/art/v168/hero-armorer-states.png",
+      "sha256": "b2bdb19730cac3ebc75c74035730f3aae2f79410315b20ff6c7dfe6c4fbed142"
+    },
+    {
+      "path": "docs/art/v168/service-synth-states.png",
+      "sha256": "ed9e428f784f915cbb0f90a0df89b6261950501c1d1b6604cbf8c7b99eb14d79"
+    },
+    {
+      "path": "docs/art/v168/caste-west-states.png",
+      "sha256": "fb8ec0dea229b187f0c49c41915ad4ba025bba032a396b287052e688862a392f"
+    },
+    {
+      "path": "docs/art/v168/qa-human-six-alpha-composite.jpg",
+      "sha256": "104bdd5c4c660c095535847de4521d2be9ceae711c67ed30439824bf726c4cd4"
+    },
+    {
+      "path": "docs/art/v168/qa-snake-west-alpha-composite.jpg",
+      "sha256": "314a4af761a18af81fcc0d8d3ae27cd587725202a61d64a85bf5f9c748478f3f"
+    },
+    {
+      "path": "docs/art/v168/qa-rhino-west-alpha-composite.jpg",
+      "sha256": "2c7abc8e02ab34ef0c1c2344414ef838ca0cb9f0ac000f4c4bc9822716cc3605"
+    },
+    {
+      "path": "docs/art/v168/gallery-oblique.png",
+      "sha256": "2a9fc7a39e46ede181b990faddc9a8ef60835e7f38a48362e9d7b17eb9e18b33"
+    },
+    {
+      "path": "docs/art/v168/gallery-oblique-narrow.png",
+      "sha256": "9de35718c1374b390a6ec90456a30fa13c01b9ba06e5cd30aaf2ffdaf669620e"
+    }
+  ]
+}

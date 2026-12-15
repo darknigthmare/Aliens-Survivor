@@ -1,0 +1,1041 @@
+{
+  "version": 148,
+  "date": "2026-12-13",
+  "scope": "Source-specific missing models and authored view variants; a view is not a new caste.",
+  "referencePolicy": "Sources inspected locally. Public repository contains URLs and hashes, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_dd_drone",
+        "url": "https://tomycurti.artstation.com/projects/aoqlJ0",
+        "webRef": "turn327051101view0"
+      },
+      {
+        "subjectId": "fr_dd_runner",
+        "url": "https://tomycurti.artstation.com/projects/5vw3Vg",
+        "webRef": "turn327051101view1"
+      },
+      {
+        "subjectId": "fr_neomorph",
+        "url": "https://store.necaonline.com/blogs/news/massive-photo-gallery-alien-covenant-products-revealed-1",
+        "type": "licensed_manufacturer",
+        "verified": "Page names adult Neomorph separately from Covenant Xenomorph. Adult photos inspected."
+      },
+      {
+        "subjectId": "fr_neomorph",
+        "url": "https://www.mpcvfx.com/en/filmography/alien-covenant/",
+        "type": "production_vfx_primary",
+        "verified": "Page distinguishes Neomorph from Xenomorph. Linked NEOMORPH_LL02.1001.jpeg download yielded zero bytes, not used as image input."
+      },
+      {
+        "subjectId": "fr_resurrection_warrior",
+        "url": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-14-12-head-to-tail-godzilla-v2-1-4-scale-michael-myers-and-restocks-of-quarter-scale-baby-turtles-set-1",
+        "type": "licensed_manufacturer",
+        "verified": "Page explicitly identifies Series 14 as Alien Resurrection with Resurrection Warrior. Group photo inspected."
+      },
+      {
+        "subjectId": "fr_resurrection_warrior",
+        "url": "https://www.studioadi.com/view.php",
+        "type": "production_effects_primary",
+        "verified": "Read; its Alien Resurrection thumbnails mainly concern Newborn/clones, not yet used for warrior image inputs."
+      },
+      {
+        "subjectId": "fr_resurrection_warrior",
+        "url": "https://necaonline.com/2019/01/aliens-7-scale-action-figure-series-14-alien-resurrection-assortment/",
+        "type": "licensed_manufacturer_primary",
+        "verified": "Exact product page retrieved successfully with urllib, HTML contains its gallery on eadn-wc04-13179453.nxedge.io CDN. It identifies Resurrection Warrior and its Series 14 film provenance."
+      },
+      {
+        "subjectId": "fr_dd_guardian",
+        "url": "https://tomycurti.artstation.com/projects/PXvWG8",
+        "type": "creator_model_presentation"
+      },
+      {
+        "subjectId": "fr_dd_titan",
+        "url": "https://tomycurti.artstation.com/projects/BXPZEz",
+        "type": "creator_model_presentation"
+      },
+      {
+        "subjectId": "fr_dd_chestburster",
+        "url": "https://tomycurti.artstation.com/projects/zPLvr6",
+        "type": "primary_game_artist_portfolio"
+      },
+      {
+        "subjectId": "fr_dd_queen",
+        "url": "https://tomycurti.artstation.com/projects/49rKL1",
+        "type": "primary_game_artist_portfolio"
+      }
+    ],
+    "images": [
+      {
+        "filename": "drone_realtime_02.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/017/001/large/tamas-kerti-alien-drone-realtime-02.jpg?1706460728",
+        "sha256": "1329d6e257450c2563d0efa311ceeb52b1ed36f737f72acc694aad37d322558d",
+        "bytes": 243607,
+        "inspected": true
+      },
+      {
+        "filename": "drone_realtime_04.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/017/006/large/tamas-kerti-alien-drone-realtime-04.jpg?1706460736",
+        "sha256": "e7b1a4504495afd644ac7a81ee608537c07eeb087d5191e86a504e69a19107f6",
+        "bytes": 201464,
+        "inspected": true
+      },
+      {
+        "filename": "drone_realtime_05.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/017/008/large/tamas-kerti-alien-drone-realtime-05.jpg?1706460739",
+        "sha256": "844f7308984388a9e0b8ab0328f814c66a7cacba2dc908f48143cb0ee06ec105",
+        "bytes": 208290,
+        "inspected": true
+      },
+      {
+        "filename": "drone_realtime_06.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/017/011/large/tamas-kerti-alien-drone-realtime-06.jpg?1706460741",
+        "sha256": "e8adbf27bc023f4a607703816ea4c8847075c4abd5b9b20be287f13c1defdc59",
+        "bytes": 188931,
+        "inspected": true
+      },
+      {
+        "filename": "drone_realtime_09.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/017/021/large/tamas-kerti-alien-drone-realtime-09.jpg?1706460753",
+        "sha256": "787264d23a7dbcc8e72d9bedbf2cc1225fe8eb3113d5708af943c2fa806447fb",
+        "bytes": 303911,
+        "inspected": true
+      },
+      {
+        "filename": "runner_realtime_04.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/071/976/489/large/tamas-kerti-alien-runner-realtime-04.jpg?1706352249",
+        "sha256": "d865588f485a6a146b9ef14b369b30bd2bed1bed878cd21c2efc05f546d19164",
+        "bytes": 405161,
+        "inspected": true
+      },
+      {
+        "filename": "runner_realtime_01.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/071/976/478/large/tamas-kerti-alien-runner-realtime-01.jpg?1706352238",
+        "sha256": "6ec9c3c4745e741fe5e6d816084d6f511096e297a2568035f2002899982e9bc7",
+        "bytes": 346661,
+        "inspected": true
+      },
+      {
+        "filename": "runner_realtime_13.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/071/976/514/large/tamas-kerti-alien-runner-realtime-13.jpg?1706352281",
+        "sha256": "6e16f19c576ac1785ae78b0ad84e2529074352ee8a61b6026759dee8ff5749d5",
+        "bytes": 427826,
+        "inspected": true
+      },
+      {
+        "filename": "runner_realtime_02.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/071/976/482/large/tamas-kerti-alien-runner-realtime-02.jpg?1706352243",
+        "sha256": "fb630d16d9267a4964f50c230ea0fea4a8910613cb0f0af8015299e7c573b18a",
+        "bytes": 336301,
+        "inspected": true
+      },
+      {
+        "filename": "runner_realtime_08.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/071/976/503/large/tamas-kerti-alien-runner-realtime-08.jpg?1706352263",
+        "sha256": "856bca1ff02db3c4a2f7e447730646e590d09bea01b822fb0641aa4f30e2396d",
+        "bytes": 309513,
+        "inspected": true
+      },
+      {
+        "url": "https://necaonline.com/wp-content/uploads/2017/05/51659-Neomorph1.jpg",
+        "inspected": true,
+        "notes": "Adult full body front-left; baby accessory ignored. Long back-projecting skull, solid dorsal spines, slender arms/legs.",
+        "bytes": 249559,
+        "sha256": "772496fd65da048cfd01ba4593f545cb3824f72459edbb6eab9de99c6822bc7f",
+        "filename": "51659-Neomorph1.jpg"
+      },
+      {
+        "url": "https://necaonline.com/wp-content/uploads/2017/05/51659-Neomorph2.jpg",
+        "inspected": true,
+        "notes": "Adult front-right, complete tail; main proportion reference.",
+        "bytes": 241769,
+        "sha256": "0d5bd18d89628ca828f5fce610ca7fa9cc11e1416f91d62d28790084948325ca",
+        "filename": "51659-Neomorph2.jpg"
+      },
+      {
+        "url": "https://necaonline.com/wp-content/uploads/2017/05/51659-NeoMorph_3.jpg",
+        "inspected": true,
+        "notes": "Adult left profile in walking pose, skull rear wedge and solid spines clearly visible.",
+        "bytes": 695028,
+        "sha256": "d47aea253f35cd1dc5c657221950f1a21169e844744b27fcf0518a92ae5e8e3d",
+        "filename": "51659-NeoMorph_3.jpg"
+      },
+      {
+        "url": "https://necaonline.com/wp-content/uploads/2019/01/AliensS14Group590.jpg",
+        "inspected": true,
+        "notes": "Resurrection Warrior beside Ripley 8. Licensed front view, warm dark organic body, smooth dome, bent lower legs, broad ridged bladed tail.",
+        "bytes": 90869,
+        "sha256": "583d41c837ee16f263587d898219aaf264dbb7f3d98e1547ff1e863e1213967f",
+        "filename": "AliensS14Group590.jpg"
+      },
+      {
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/01/Warrior1.jpg",
+        "inspected": true,
+        "notes": "Front view, complete body and tail. Smooth dome, dark umber ribbed torso, narrow waist, paired dorsal appendages.",
+        "bytes": 360099,
+        "sha256": "6d39e13696a0539595cedb3ea8960f3486986fd0ebe5e223cecd13c2715dd76f",
+        "filename": "resurrection_Warrior1.jpg"
+      },
+      {
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/01/Warrior2.jpg",
+        "inspected": true,
+        "notes": "Exact right profile, full tail and hock geometry; authoritative whole-body proportions and tail curvature.",
+        "bytes": 390896,
+        "sha256": "692b5fb103a7a5063ea17208ba399d7154953e4ab212e414b379b6196f2d3a3d",
+        "filename": "resurrection_Warrior2.jpg"
+      },
+      {
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/01/Warrior3.jpg",
+        "inspected": true,
+        "notes": "Front three-quarter of same creature, anatomy across shoulders, torso, hips and feet.",
+        "bytes": 342818,
+        "sha256": "6af07713d3250871517c5efb5911634efdc2afe6fae0042f37e425704df61245",
+        "filename": "resurrection_Warrior3.jpg"
+      },
+      {
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/01/Warrior6.jpg",
+        "inspected": true,
+        "notes": "Close-up of same creature, translucent smooth dome, teeth and mouth tendons, shoulder ribs; warm light must not be copied as gold base colour.",
+        "bytes": 768937,
+        "sha256": "ed5878fe2774b1288e41bca224f57186766243b69eb74befc9313aca0514a774",
+        "filename": "resurrection_Warrior6.jpg"
+      },
+      {
+        "filename": "guardian01.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/898/200/large/tamas-kerti-alien-guardian-realtime01.jpg?1708453830",
+        "sha256": "b1e9f1e1e237e25b48d7ba741cf75f98308abd64fb88ccf607bf24a385f66b2b",
+        "bytes": 376963,
+        "inspected": true
+      },
+      {
+        "filename": "guardian06.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/898/216/large/tamas-kerti-alien-guardian-realtime06.jpg?1708453845",
+        "sha256": "31effe98d7a5a83803f616b333a6fa763d80796a166510b01c6674c9ef8dcade",
+        "bytes": 439196,
+        "inspected": true
+      },
+      {
+        "filename": "guardian18.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/898/244/large/tamas-kerti-alien-guardian-realtime18.jpg?1708453881",
+        "sha256": "ef81b2a446fc6b0c894d207b6b455ed7cd8e8b1665bf7e94d80a01ca67337d19",
+        "bytes": 474442,
+        "inspected": true
+      },
+      {
+        "filename": "titan01.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/964/934/large/tamas-kerti-alien-titan-realtime01.jpg?1708603039",
+        "sha256": "928b5ba82d7f945b12fbb8ba49d5ec3857b7e47b3b4757fd3850d03091bef189",
+        "bytes": 242715,
+        "inspected": true
+      },
+      {
+        "filename": "titan04.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/964/942/large/tamas-kerti-alien-titan-realtime04.jpg?1708603051",
+        "sha256": "2d5a6ba08e230e1bfc47deec129311d3b2574a4c30df9e4e9bc11a9a0f6bc6bf",
+        "bytes": 187422,
+        "inspected": true
+      },
+      {
+        "filename": "titan14.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/964/946/large/tamas-kerti-alien-titan-realtime14.jpg?1708603058",
+        "sha256": "bf63f7f459b866ad8949ee31bf1ef8e2ead88117670ef1575816b9c7d0d948c2",
+        "bytes": 324371,
+        "inspected": true
+      },
+      {
+        "filename": "titan21.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/964/958/large/tamas-kerti-alien-titan-realtime21.jpg?1708603071",
+        "sha256": "5954b3e9ec6e139820b68831cbaec7ce8098a39e6dd49e429cce551dcd72997d",
+        "bytes": 250075,
+        "inspected": true
+      },
+      {
+        "filename": "guardian02.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/898/202/large/tamas-kerti-alien-guardian-realtime02.jpg?1708453834",
+        "sha256": "82ac630f4cc2eb61a8baadad7e5135af15a1803249a44ffb0c3581f4e23e6dea",
+        "bytes": 369807,
+        "inspected": true
+      },
+      {
+        "filename": "guardian04.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/898/209/large/tamas-kerti-alien-guardian-realtime04.jpg?1708453838",
+        "sha256": "2f96b58c971b2e081eff918b85faef8672b160aac1be840235717be80e7d8ec9",
+        "bytes": 375701,
+        "inspected": true
+      },
+      {
+        "filename": "titan22.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/964/962/large/tamas-kerti-alien-titan-realtime22.jpg?1708603075",
+        "sha256": "f5707f9067551dbcbbdb737dba81a624d38336932ac1adfbc54d86e983b77418",
+        "bytes": 188503,
+        "inspected": true
+      },
+      {
+        "filename": "titanKeyshot03.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/964/979/large/tamas-kerti-alien-titan-xkeyshot03.jpg?1708603095",
+        "sha256": "1565571b62a52bf46a1f38c3ec4c51d35abac049fb6782262715762dbfd6e051",
+        "bytes": 244729,
+        "inspected": true
+      },
+      {
+        "filename": "titanKeyshot05.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/964/982/large/tamas-kerti-alien-titan-xkeyshot05.jpg?1708603103",
+        "sha256": "e1d85d7a5fc94a859edb06138c4209daf56dfe0a4b2ae294ea4132adf7c115fb",
+        "bytes": 223016,
+        "inspected": true
+      },
+      {
+        "filename": "titanKeyshot07.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/964/987/large/tamas-kerti-alien-titan-xkeyshot07.jpg?1708603111",
+        "sha256": "5b50ef7c63651d3e07cf7f87da760ec02961db24b6b479fe15690186a056da15",
+        "bytes": 272700,
+        "inspected": true
+      },
+      {
+        "filename": "titanKeyshot11.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/965/002/large/tamas-kerti-alien-titan-xkeyshot11.jpg?1708603123",
+        "sha256": "8a97931c6b360c90f26b1dc86c5420c4a47019e127931a23ec59392c75a3436a",
+        "bytes": 308237,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_realtime03.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/892/375/large/tamas-kerti-alien-chestburster-realtime03.jpg?1708445174",
+        "sha256": "1a2658f8cf910aeacdb945af60cbc0c3c5004361698812522e829eec26262560",
+        "bytes": 535291,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_realtime04.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/892/376/large/tamas-kerti-alien-chestburster-realtime04.jpg?1708445178",
+        "sha256": "14bd892d65fde5c4dcda2ed25ba779e6f8007dc7d8c346bab6957dae75c901d1",
+        "bytes": 564886,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_realtime05.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/892/377/large/tamas-kerti-alien-chestburster-realtime05.jpg?1708445181",
+        "sha256": "0b91dd867839c8968ab26ed3132fc3b110b7dbe2ca10cf3098e9f98ba0a4c6c1",
+        "bytes": 548169,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_realtime07.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/892/380/large/tamas-kerti-alien-chestburster-realtime07.jpg?1708445189",
+        "sha256": "2019ceb4b4509518e3db91a019dd291064a33cccb67ac43890496a89dd0112a6",
+        "bytes": 544607,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_realtime09.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/892/384/large/tamas-kerti-alien-chestburster-realtime09.jpg?1708445196",
+        "sha256": "06cd180b9b38d240123e0b29fed12bca1faf678e8fe1b880f16f232d5345a72b",
+        "bytes": 535125,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_realtime13.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/892/396/large/tamas-kerti-alien-chestburster-realtime13.jpg?1708445212",
+        "sha256": "a7e8e4506fbe2f418b357450f81e8f601728646b7f0079cec50be4dfc3d02ca9",
+        "bytes": 597818,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_keyshot01.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/892/353/large/tamas-kerti-alien-chestburster-keyshot01.jpg?1708445134",
+        "sha256": "c2550f27d972d375a7f1ff9eec0334617e935c941117e016cf1d3cf0bd4b548c",
+        "bytes": 315288,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_keyshot02.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/892/355/large/tamas-kerti-alien-chestburster-keyshot02.jpg?1708445137",
+        "sha256": "33a86a50abffb66a324c5286bd6003dc6891ac7b30e4ad1d27182b82c9c6c74a",
+        "bytes": 221865,
+        "inspected": true
+      },
+      {
+        "filename": "dd_chestburster_zbrush01.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/892/403/large/tamas-kerti-alien-chestburster-zbrusht01.jpg?1708445220",
+        "sha256": "78b08f011f045423fbf833447eea9c3fa1430711e4030ea7491dc8745097f17f",
+        "bytes": 160232,
+        "inspected": true
+      },
+      {
+        "filename": "dd_queen_realtime01.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/891/380/large/tamas-kerti-alien-queen-realtime-01.jpg?1708443519",
+        "sha256": "4337539b9e759e383d36d7a438a17170d1a9b5e66eaa446ee14a015b94d1eb4f",
+        "bytes": 359955,
+        "inspected": true
+      },
+      {
+        "filename": "dd_queen_realtime02.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/891/381/large/tamas-kerti-alien-queen-realtime-02.jpg?1708443524",
+        "sha256": "1a56ec29ea3b1bfe2b8bf8d32e34885dacaf9acac25caf38f6fea8853c7244f1",
+        "bytes": 346133,
+        "inspected": true
+      },
+      {
+        "filename": "dd_queen_realtime03.jpg",
+        "url": "https://cdnb.artstation.com/p/assets/images/images/072/891/383/large/tamas-kerti-alien-queen-realtime-03.jpg?1708443528",
+        "sha256": "17f1c39fc123107d6ff16541c74d4eb31484c56208df5cad73703b552a6e5b5e",
+        "bytes": 350500,
+        "inspected": true
+      },
+      {
+        "filename": "dd_queen_realtime04.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/072/891/386/large/tamas-kerti-alien-queen-realtime-04.jpg?1708443531",
+        "sha256": "cb73891cc23cd26ab720e2181257be0382974cf7503f3c51d7692bce6f0e5206",
+        "bytes": 373516,
+        "inspected": true
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "Creator presentation renders of cinematic models. The author says they are not game screenshots/cinematics, test animations are not in-game animations, and proportions were exaggerated for strategy-game readability. They establish source identity, not final metric 1:1 approval."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_dd_drone__three_quarter_east:1",
+      "targetId": "fr_dd_drone__three_quarter_east",
+      "subjectId": "fr_dd_drone",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: game sprite. Deliver ONE newly drawn individual static gameplay sprite of the Drone from Aliens: Dark Descent (2023), using the attached creator presentation renders by Tamás Kerti as the exact anatomy and material references. These attachments are multiple views of ONE model, not a layout to copy. Create the new camera view, do not rotate a flat existing sprite. CAMERA: orthographic three-quarter game camera, elevated exactly 35 DEGREES ABOVE THE HORIZONTAL GROUND PLANE, pitched downward 35 degrees. View from the creature's near front quarter so the FRONT of its jaws, the near FLANK, and the TOP of dome/shoulders/dorsal tubes are simultaneously visible. The creature's forward axis and mouth point screen RIGHT (east), tail trails LEFT. No camera roll, no overhead 90-degree view, no ground-level side profile, no fisheye, no perspective convergence. ANATOMY: Preserve this particular Dark Descent Drone, not a variant from another film or game. Very elongated smooth glossy domed black head, narrow toothed face under the leading dome, exposed ribbed lateral skull mechanics, raised rounded ribbed shoulder rings, lean deeply ribbed chest and pelvis, long sinewy arms with the creator model's long slender claws, jointed long humanoid hind legs, FOUR large swept upright dorsal tubes arranged as two bilateral pairs, spinal details and a LONG segmented vertebral tail with lateral triangular processes and a pointed blade tip. The head and limbs have the source's strategy-game readable proportions. Match the dark graphite/black chitin with subtle olive-brown variation and dull bone-colored tiny joint details from the reference; restrained neutral cool highlights on the glossy dome. Not uniformly bright silver and not blue neon. POSE: a tense BIPEDAL stalking idle with knees flexed, torso leaning slightly forward, both clawed feet solidly planted on one invisible ground plane, feet separated in depth, hands held forward and down without touching ground. The bent legs must clearly support the raised torso. Tail long and complete, gently curved behind toward the left with its blade visible and separated from the feet, not shortened to a stub. This is not a frog-sprawl and not a leaping pose. Both arms, both hind legs, all feet, four dorsal tubes, whole dome and entire tail inside the image. COMPOSITION: square canvas, the upright torso slightly right of center to allow the long tail to the left, comfortable transparent margin around every extremity. Ground-contact footprint in the lower part of the canvas; no drawn anchor marks. RENDER: richly detailed polished 2D hand-painted AAA strategy-game sprite, anatomically coherent volumes, crisp controlled edge texture, broad diffuse neutral studio light sufficient to read dark ribbing. Genuine transparent RGBA background, no scenery, ground plane, base, pedestal, floor, cast shadow, checkerboard painted into the pixels, labels, logo, watermark, title, caption, frame, UI, panels, duplicates, blood, or gore. Exactly ONE creature and ONE view. Do not copy the copyright text or logos in the reference photos.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "drone_realtime_04.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "drone_realtime_06.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "drone_realtime_09.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {
+        "status": "NO_OUTPUT",
+        "imageInspected": false,
+        "alphaVerified": false,
+        "dimensions": null,
+        "alphaBounds32": null,
+        "sha256": null,
+        "bytes": null,
+        "limitations": [
+          "No generated image returned by built-in image_gen.",
+          "Three-quarter representation remains missing; do not mark it generated, integrated or verified in game.",
+          "No directional or animation coverage added."
+        ]
+      },
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID db923a51-6e47-4eec-a83a-2f5de002127d.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "db923a51-6e47-4eec-a83a-2f5de002127d"
+    },
+    {
+      "attemptId": "fr_dd_runner__three_quarter_east:1",
+      "targetId": "fr_dd_runner__three_quarter_east",
+      "subjectId": "fr_dd_runner",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: a production game sprite. Draw exactly ONE isolated Runner from Aliens: Dark Descent (2023), faithful to the attached four presentation renders of Tamás Kerti's model. These are multiple reference angles of the same creature. Reconstruct a NEW three-quarter gameplay camera view rather than copying the composition, background, or logos. Orthographic camera at exactly 35 DEGREES ABOVE THE HORIZONTAL GROUND, looking downward by 35 degrees. View from the near front quarter, clearly showing the upper surface of the elongated dome and shoulders together with the near flank and the front of the mouth. The whole creature faces screen RIGHT, east; the tail trails screen LEFT. No camera roll. Readably elevated oblique view, not a pure side profile and not directly overhead. Preserve this specific Dark Descent Runner's anatomy: elongated glossy smooth charcoal-black dome with rounded backward sweep, narrow amber-brown mechanical jaw and small pale teeth, intricate grooved lateral skull, long narrow ribbed neck, thick rounded shoulder rings, slim amber-brown ribbed torso, long articulated sinewy arms with the reference's widely spaced long claw digits, strong slim folded hind legs and elongated feet. It has NO tall dorsal tubes. Its long jointed tail carries the source's coarse triangular vertebral processes and a long tapering terminal blade. Palette: warm tan, amber-brown and dark bronze organic chitin beneath the black dome, fine darker mottling in crevices, restrained neutral highlights, no arbitrary colored scene lighting. Do not substitute the anatomy or palette of an Alien film Runner, a Drone or another game's Runner. Pose: low alert quadrupedal stalking idle with the creature supported by both forefeet and both hindfeet on a single invisible ground plane, near and far limbs distinctly offset in depth and slightly staggered, elbows and knees flexed so they show the model's real long limb lengths. The rib cage is raised above the ground, not splayed flat like a frog. Both hands, both hind feet, complete head and whole long tail must be visible and anatomically connected. The tail sweeps gracefully back to the left in a loose S, with the entire blade separated from feet and inside the image. Keep the whole silhouette and every extremity inside a square canvas with comfortable transparent margins, torso slightly right of center to make room for the tail, ground support footprint below torso. Richly detailed hand-painted 2D AAA strategy-game sprite, coherent modeled volumes and crisp controlled edges, broad diffuse neutral studio illumination bright enough to read the brown ribbing. One character, one pose, no collage. Genuine transparent RGBA canvas. No background, environment, floor, pedestal, cast shadow, painted checkerboard, duplicate creature, words, letters, labels, logo, watermark, UI or border. Do not reproduce any footer or branding from the reference photographs.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "runner_realtime_08.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "runner_realtime_01.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "runner_realtime_13.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "runner_realtime_02.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {
+        "status": "NO_OUTPUT",
+        "imageInspected": false,
+        "alphaVerified": false,
+        "dimensions": null,
+        "alphaBounds32": null,
+        "sha256": null,
+        "bytes": null,
+        "limitations": [
+          "No generated image returned by built-in image_gen.",
+          "Three-quarter representation remains missing; do not mark it generated, integrated or verified in game.",
+          "No directional or animation coverage added."
+        ]
+      },
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID ed693511-2449-4da0-a93d-238ab2ecdede.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "ed693511-2449-4da0-a93d-238ab2ecdede"
+    },
+    {
+      "attemptId": "fr_neomorph__three_quarter_east:1",
+      "targetId": "fr_neomorph__three_quarter_east",
+      "subjectId": "fr_neomorph",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual high-definition 2D game enemy sprite for Aliens: Survivor, ID fr_neomorph__three_quarter_east.\nPrimary request: create a new, truly three-dimensional three-quarter view of the ADULT NEOMORPH from Alien: Covenant (2017), using the attached licensed NECA adult references to preserve its exact creature identity. This is a new camera reconstruction, not a rotated flat overhead image.\nInput images: image 1 (51659-Neomorph2.jpg) is the anatomy/proportion and frontal three-quarter reference; image 2 (51659-NeoMorph_3.jpg) is the adult side silhouette, backward cranial extension and dorsal-spine reference. Reconstruct the living film creature, excluding collectible articulation seams, display environment and photographic background.\nCamera and composition: orthographic camera elevated 35 DEGREES ABOVE THE GROUND, looking down obliquely; creature faces EAST / SCREEN RIGHT. We must simultaneously see the front/near side of the face at the right, the near flank and the TOP of its skull, shoulder blades and back. The lower camera angle reveals height in the chest, thighs and lower legs, with natural depth overlap between near and far limbs. Whole individual completely inside a square canvas, all fingers, toes, long tail and spine tips visible, generous 8% margin.\nPose: adult in a tense grounded stalking crouch, torso inclined forward to the right, both long feet clearly planted on the same invisible ground plane, knees bent, two extremely long slender arms reaching forward but separated from the torso; two hands, two feet, one head, one tail. The long tail flows rearward to the left in a readable open S curve without crossing the face or hiding the feet.\nIdentity details: pale ivory/grey living skin with subtle pink-grey veins and fine wrinkled texture; emaciated rib cage and very narrow waist; adult long arms, slim long legs, elongated fingers. Smooth eyeless bulbous forehead at the FRONT on the right, small recessed mouth below it, skull extending BACKWARD toward the left into its long tapered wedge as in the reference. Solid narrow tapering spines rising backward from the upper back, with longer upper processes and smaller lower processes; they are solid spines, not hollow xenomorph tubes. Long thin segmented fleshy tapering tail without a broad spear blade. Preserve the reference proportions and recognisable adult Neomorph silhouette.\nRendering: polished detailed hand-painted 2D HD science-fiction horror game art with realistic volume and restrained surface highlights, clear silhouette at gameplay scale, neutral diffuse overhead light and mild ambient occlusion confined to the body, clean sharp contour.\nScene/backdrop: truly transparent alpha everywhere outside the creature; no scenery, floor, contact-shadow blob, props, other creature, text, frame or watermark. Exactly one intact adult creature.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "51659-Neomorph2.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "51659-NeoMorph_3.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "bytes": 1143525,
+        "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31",
+        "projection": "three-quarter",
+        "cameraElevation": 35,
+        "cameraElevationReference": "degrees_above_ground_requested",
+        "facing": "east",
+        "anchorProposed": [
+          0.439,
+          0.897
+        ],
+        "anchorReason": "Approximate midpoint between visible support patches of both planted feet, tail and hands excluded. Requires in-engine check.",
+        "mirrorSafeProposed": true,
+        "mirrorReason": "Bilateral anatomy, no handed marking/accessory, neutral lighting. Static west mirrored adaptation only.",
+        "inspection": "True oblique view shows face, near flank and upper skull/back. Two arms, two legs, one continuous tail and dorsal spines. Adult Neomorph identity now more consistent with the three inspected licensed photos than the dorsal V145 candidate. All extremities contained; margin is tight at left/right edges.",
+        "limitations": [
+          "Generated reconstruction; no 1:1 conformity certification.",
+          "Requested 35 degree camera is qualitative, not recovered from a calibrated 3D model.",
+          "Single static east pose; complete direction set and motion/attack/damage cycles absent.",
+          "Normalized ground anchor estimated visually and must be checked at gameplay scale.",
+          "Canvas margin is narrower than prompt requested, although silhouette is not visibly cut off."
+        ],
+        "alphaBoundsOver32": [
+          7,
+          31,
+          1241,
+          1199
+        ],
+        "alphaBoundsThreshold": "alpha > 32; output metadata uses alpha >= 32"
+      },
+      "output": {
+        "originalFile": "exec-fed3ffd6-1bf6-4543-9615-b98d2ecff14f.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          7,
+          31,
+          1242,
+          1199
+        ],
+        "alphaCounts": {
+          "zero": 1127266,
+          "low1to31": 81225,
+          "atLeast32": 364025
+        },
+        "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31",
+        "bytes": 1143525,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_resurrection_warrior__three_quarter_east:1",
+      "targetId": "fr_resurrection_warrior__three_quarter_east",
+      "subjectId": "fr_resurrection_warrior",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE high-definition individual 2D game enemy sprite for Aliens: Survivor, ID fr_resurrection_warrior__three_quarter_east.\nPrimary request: create a genuine three-quarter camera reconstruction of the CLONED ALIEN WARRIOR from Alien Resurrection (1997), the Auriga creature. Match the precise anatomy in the attached licensed NECA Series 14 references.\nInput images: image 1 (resurrection_Warrior2.jpg) is the authoritative full-body profile, proportions, long tail, legs and dorsal appendages; image 2 (resurrection_Warrior3.jpg) is the front three-quarter body construction reference; image 3 (resurrection_Warrior6.jpg) is the skull dome, mouth, shoulder, ribs and skin-detail reference only. Reconstruct a living film creature, excluding action-figure joints, seams and toy materials. Use the dark neutral brown/charcoal colour of the full-body references; the close-up has warm photographic light which must not turn the entire creature gold.\nCamera: orthographic, elevated 35 DEGREES ABOVE THE GROUND, looking down obliquely. The creature faces EAST / SCREEN RIGHT with enough turn toward the viewer to show the near face beneath the right front of the dome. Simultaneously show the near flank and the TOP of the skull, shoulders and back. Meaningful height and depth between chest, pelvis and feet; natural overlap of far limbs; not an overhead silhouette rotated within its canvas, and not a flat eye-level profile.\nComposition: complete whole individual inside a square transparent canvas. Fit the entire subject including tail inside the central 82% of the image, leaving clear margins on all sides. Nothing cut off. One continuous long tail trails left in a broad open S curve, readable outside the legs, its whole terminal blade visible.\nPose: low deliberate stalking step, torso leaned forward, both distinct feet contacting the same invisible ground plane, powerful bent thighs, elongated lower legs with the distinctive rearward hock geometry shown in the side reference. Two arms, two hands with long slender claws extended forward, separated from torso; one head, two legs, one tail. This is a grounded terrestrial pose.\nCreature identity: long smooth translucent smoky brown dome with subdued internal forms, uninterrupted smooth crown, forward jaw beneath the right front, visible pale teeth and taut mouth tendons. Organically ribbed chest, narrow waist, elongated skeletal pelvis and thigh structures, fleshy biomechanical tendons with dark wet umber surfaces. Four slender backward-curving dorsal appendages, their lengths and taper matching the references, not oversized industrial exhaust cylinders. The tail has a substantial ridged base, long articulated length, a row of finlike spines in the later section and the recognizable spear-shaped terminal blade shown in image 1. Preserve total tail length and lower-leg proportions from the references.\nRendering: polished detailed hand-painted 2D HD science-fiction horror game sprite, realistic body volume, sharp silhouette and restrained neutral highlights, dark charcoal/umber with subtle bronze undertones; clearly readable at gameplay scale. Mild ambient occlusion on the creature itself, diffuse neutral overhead lighting.\nBackground: genuine transparent alpha around the entire creature. No floor, shadow blob, scene, water, other characters, props, text, frame or watermark. Exactly one intact creature.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "resurrection_Warrior2.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "resurrection_Warrior3.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "resurrection_Warrior6.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {
+        "available": false,
+        "reason": "Generation service rejected output; no image created and no retry attempted.",
+        "moderationStage": "output",
+        "moderationCategories": [
+          "other"
+        ],
+        "requestId": "73519bc3-9860-4383-b647-e638202e67d4",
+        "anchorProposed": null,
+        "mirrorSafeProposed": null
+      },
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 73519bc3-9860-4383-b647-e638202e67d4.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "73519bc3-9860-4383-b647-e638202e67d4"
+    },
+    {
+      "attemptId": "fr_dd_guardian__three_quarter_east:1",
+      "targetId": "fr_dd_guardian__three_quarter_east",
+      "subjectId": "fr_dd_guardian",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nCreate ONE individual full-body transparent game sprite for Aliens: Survivor: the Guardian model from Aliens: Dark Descent shown in these reference images by the model's creator Tamás Kerti. The references are an anatomical and equipment guide; draw a new illustration.\nCamera: orthographic three-quarter view, looking down from 35 degrees ABOVE THE GROUND PLANE, facing screen right/east, with the front of the torso, near side, top of bald head and shoulders all visibly readable. This must show upright body height, not a flattened overhead view or a profile cutout.\nIdentity: adult bald pale modified human, lean human build, normal human hands and two legs, glowing cyan eyes, black mechanical half-face respirator with ribbed hoses, metal neck harness, exposed upper torso with circular cyan glass equipment window at the sternum/upper abdomen, four cyan cylindrical canisters on a mechanical harness across the back in two upper/lower pairs. Preserve the reference's asymmetrical straps and fittings. Dark olive fitted trousers with ribbed front thigh panels, diagonal utility belt and dark worn lace-up boots. No xenomorph skull, tail, carapace or alien claws.\nPose: standing alert with weight on both boots, holding the exact red pick-head axe with its wooden shaft low across the hips using both hands as in reference 1. Hands must contact the shaft naturally. Keep weapon details, arm thickness, trouser seams, respirator silhouette and canister count consistent. Depict only the reference character in a neutral ready pose; no attack, no victim, no scene.\nThe whole head, boots, fingers, canisters and axe fit inside the frame with clear margins. Ground support midpoint under the hips around normalized (0.50,0.84). Detailed painted HD game art, controlled upper-left illumination, subdued realistic materials, cyan equipment glow contained within the silhouette. No letters, logo, border, ground, background plate or cast shadow. Genuine transparent alpha outside the isolated figure.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "guardian01.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "guardian02.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "guardian04.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "guardian18.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {},
+      "output": {
+        "originalFile": "exec-bc6c319f-a852-4404-a9be-811310aa4ba4.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          176,
+          19,
+          796,
+          1525
+        ],
+        "alphaCounts": {
+          "zero": 1102550,
+          "low1to31": 33084,
+          "atLeast32": 437230
+        },
+        "sha256": "75ad588dfd87be589710fb4cc988130cbcfcb56e1c0427ec8c1b7655c32f9428",
+        "bytes": 2022681,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_dd_guardian:1",
+      "targetId": "fr_dd_guardian",
+      "subjectId": "fr_dd_guardian",
+      "projection": "topdown",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nCreate ONE independent ZENITHAL overhead game sprite of the exact Guardian modified human model from Aliens: Dark Descent. The first four inputs are Tamás Kerti's source model front/side/rear/detail, and the final input is our existing oblique drawing only for rendering continuity.\nThe subject stands upright on an invisible ground plane and faces EAST, toward the right edge of the image. Camera is truly ORTHOGRAPHIC 90 DEGREES ABOVE THE GROUND, looking vertically straight down on the crown of the bald head, upper shoulders, back harness, hands, upper surfaces of the low-held axe and boot tips. The vertical torso and legs should be naturally foreshortened/occluded by the head and shoulders. This is a new top-down view, not a rotated side view, portrait, or illustration of a man lying prone.\nKeep the exact modified-human identity: pale bald head, black respirator and mechanical neck harness with hoses, four cyan back canisters in the two pairs shown on the rear reference, asymmetric shoulder straps/equipment, circular cyan chest equipment window only where physically visible from directly above, olive trousers, thigh ribbing, utility belts and dark boots. Two normal human arms and hands hold one red pick-head axe with wood shaft low across the hips, just in front of the body toward screen right. Use the actual reference shape and silhouette of this axe.\nNatural standing guard stance, both feet supporting weight, no attack scene. The skull crown, shoulder contour and back equipment must dominate this exact overhead perspective; never expose the entire front chest or long vertical legs as though the camera were low. Full subject including axe and boot tips within the frame, margin around all extremities. Detailed painted HD game art and neutral upper-left lighting coherent with the companion oblique view. Square composition. True transparent alpha outside the isolated figure, opaque body, no ground, no halo, no cast-shadow plate, no lettering, border or logo.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "guardian01.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "guardian02.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "guardian04.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "guardian18.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "exec-bc6c319f-a852-4404-a9be-811310aa4ba4.png",
+          "kind": "generated_view"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {},
+      "output": {
+        "originalFile": "exec-99e4c36f-5b3d-48b3-b8bc-26260235544c.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          87,
+          109,
+          1072,
+          1183
+        ],
+        "alphaCounts": {
+          "zero": 966593,
+          "low1to31": 25184,
+          "atLeast32": 580739
+        },
+        "sha256": "37603044ef0fee0d9fd05a393fb0a1f173cf6c712da900344bea96e3a52429de",
+        "bytes": 1581805,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v148/fr_dd_guardian.png"
+      }
+    },
+    {
+      "attemptId": "fr_dd_titan__three_quarter_east:1",
+      "targetId": "fr_dd_titan__three_quarter_east",
+      "subjectId": "fr_dd_titan",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nCreate ONE individual transparent full-body game sprite of the TITAN named creature from Aliens: Dark Descent, using these exact Tamás Kerti production-model presentations as anatomical references. Reconstruct the model as a new detailed painted illustration for Aliens: Survivor.\nCamera: orthographic three-quarter view looking down at 35 degrees ABOVE THE GROUND PLANE, facing screen right/east. Show the top, near flank and frontal face together, with actual body height above an invisible ground plane. Landscape composition with the entire tail and every limb visible inside generous transparent margins.\nPreserve the distinctive anatomy in the references: a very large elongated overhanging cranial mantle with two pointed rear extensions, a rounded translucent front dome nested below the ridged outer shell, dark navy/graphite outer carapace, paler grey brown biomechanical torso, large ringed shoulder joints, paired flattened ribbed dorsal vanes swept backwards, massive upper arms and folded slender forearms with long clawed hands. The lower body narrows into a long heavily segmented tail with large vertebral flanges and a tapered blade tip. The tiny bent hind limbs/claws below the pelvis remain small as in the full-body side reference; do not turn this into an upright Warrior or a conventional Queen with long walking legs.\nPose: low forward-leaning alert rest, shoulders elevated, long tail resting in a gentle open curve behind and to the left, both large arms separated enough to count, small pelvic appendages readable, mouth at rest with the extended inner proboscis retracted. Follow the broad source silhouette and all major body ratios; do not replace the creature with a generic xenomorph or invent new horns.\nUse the colored renders for material and palette, and the neutral grey sculpt views for topology and the full tail. Ground contact should be under the lower torso/pelvic supports, not at the tail tip. Upper-left neutral diffuse light and controlled speculars, sufficiently clear to read at game scale. One isolated creature, no scene, no human comparison, no graphic action, no floor, no shadow plate, no lettering or logos. Completely transparent pixels outside the creature; opaque body pixels.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "titan01.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "titan21.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "titanKeyshot03.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "titanKeyshot05.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "titanKeyshot11.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {},
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 741cd839-a557-49fd-b9d1-21661c2c62ba.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "741cd839-a557-49fd-b9d1-21661c2c62ba"
+    },
+    {
+      "attemptId": "fr_dd_chestburster__three_quarter_east:1",
+      "targetId": "fr_dd_chestburster__three_quarter_east",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual high-definition 2D game enemy sprite, fr_dd_chestburster__three_quarter_east.\nPrimary request: create a genuine three-quarter view of the CHESTBURSTER MODEL FROM ALIENS: DARK DESCENT (2023), precisely following the attached presentation renders by the game's artist Tamás Kerti. Preserve this game's particular anatomy and exaggerated strategy-game proportions.\nInput images: image 1 (dd_chestburster_keyshot01.jpg) is an anatomical reference sheet with THREE views of the SAME model; use its complete coiled silhouette and head-to-body proportions, but output only ONE creature. Image 2 (dd_chestburster_keyshot02.jpg) shows that same model's back and full tail; this is additional shape reference, not a second subject. Image 3 (dd_chestburster_realtime09.jpg) supplies the pale tan texture and right-side head detail. Image 4 (dd_chestburster_realtime05.jpg) supplies frontal mouth and dome shape. The neutral grey sheets are untextured sculpts, not the requested skin colour.\nCamera: orthographic, elevated 35 DEGREES ABOVE THE GROUND, looking down obliquely. The single animal faces EAST / SCREEN RIGHT. Its low head and neck rise slightly above the ground so the front/near side of its face, the lateral body folds and the TOP of its skull/back are all visible. Natural depth, not a rotated flat overhead silhouette.\nPose and frame: an uninterrupted serpentine body flowing rearward to the LEFT in a long open S curve. The belly and lower body rest on one invisible ground plane, with the head lifted modestly. Full body and fine terminal tail tip completely inside the central 82% of a square canvas; clear margin all around. Do not copy the vertically suspended circular presentation pose; adapt only the posture to grounded locomotion, preserving morphology and total body length.\nIdentity: broad smooth elongated eyeless dome, rounded bulbous front at the right, extended cap flowing down the back of the narrow neck. Small heavy-lipped toothed mouth under the front, as in the actual DD model. Pale tan/ivory translucent-looking skin with warm brown shallow folds and restrained pink undertones. Deep folded throat and belly, two tiny vestigial side buds below the head as shown in the sculpt, no developed arms, no legs. Thick folded upper body flows into the extremely long segmented tapering tail with broad rectangular plates and a fine pointed terminal piece. Preserve the reference model's proportions, one continuous body, one head, one tail.\nRendering: polished detailed hand-painted 2D HD science-fiction game art, realistic material volume and clear silhouette at gameplay scale. Neutral diffuse overhead lighting, subtle highlights and local body occlusion, clean surface state matching the unmarked tan reference.\nBackdrop: real transparent alpha around the whole creature, no floor or shadow blob, scene, presentation labels, logos, text, frame or watermark. Exactly ONE creature, not a contact sheet.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "dd_chestburster_keyshot01.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "dd_chestburster_keyshot02.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "dd_chestburster_realtime09.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "dd_chestburster_realtime05.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          86,
+          236,
+          1281,
+          1012
+        ],
+        "borderPixelsAlphaOver32": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "bytes": 935603,
+        "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3",
+        "projection": "three-quarter",
+        "cameraElevation": 35,
+        "cameraElevationReference": "degrees_above_ground_requested",
+        "facing": "east",
+        "anchorProposed": [
+          0.59,
+          0.82
+        ],
+        "anchorReason": "Estimated support point under the thick upper body resting on ground; raised skull and distant thin tail excluded. In-engine check needed.",
+        "mirrorSafeProposed": true,
+        "mirrorReason": "Bilateral body/paired side buds, no handed marking/accessory, neutral lighting; west mirror adaptation only.",
+        "inspection": "Single serpentine organism, one continuous segmented tapering tail, broad dorsal head cap with face visible, tiny side buds, no developed arms/legs. Full outline contained. True oblique head/body volume.",
+        "limitations": [
+          "Generated adaptation of artist model renders, not official game asset extraction or 1:1 certification.",
+          "Requested camera angle and ground anchor are qualitative/estimated.",
+          "One static east pose; complete directions and action cycles absent.",
+          "Ground locomotion posture reconstructed from artist suspended presentation pose."
+        ],
+        "widthFactorProposed": 6.0,
+        "scaleReason": "Recommended widthFactor 6.0 for the Archives swarm configuration with radius r6. This is a gameplay scale proposal, not a canonical physical measurement. The independent v148_dd_views art review retained this factor and anchor; final displayed size is governed by the runtime camera.",
+        "independentReview": {
+          "agent": "v148_dd_views",
+          "report": "docs/art/v148/independent-art-review.json",
+          "result": "Candidate coherent; alpha clean in Canvas; anchor [0.59,0.82] retained; widthFactor 6.0 recommended for r6."
+        }
+      },
+      "output": {
+        "originalFile": "exec-0a05fe48-3f07-47e8-bd4f-a21b7fadf162.png",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          86,
+          236,
+          1281,
+          1012
+        ],
+        "alphaCounts": {
+          "zero": 1087140,
+          "low1to31": 157588,
+          "atLeast32": 328360
+        },
+        "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3",
+        "bytes": 935603,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_dd_queen__three_quarter_east:1",
+      "targetId": "fr_dd_queen__three_quarter_east",
+      "subjectId": "fr_dd_queen",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual high-definition 2D game enemy sprite, fr_dd_queen__three_quarter_east.\nPrimary request: create a genuine three-quarter view of the MOBILE ALIEN QUEEN FROM ALIENS: DARK DESCENT (2023), following the exact model published by the game's artist Tamás Kerti in the attached reference renders. Preserve this game's elongated proportions, sculpted crown and limb arrangement.\nInput images: image 1 (dd_queen_realtime02.jpg) is the authoritative full-body front-left three-quarter anatomy and proportion reference. Image 2 (dd_queen_realtime03.jpg) shows the opposite front angle, crown structure and four arms. Image 3 (dd_queen_realtime04.jpg) is the right-side body, hind-leg, tail and dorsal-spine reference. All three are the SAME mobile Queen model, to be reconstructed as exactly ONE sprite.\nCamera: orthographic, elevated 35 DEGREES ABOVE THE GROUND, looking down obliquely. The Queen faces EAST / SCREEN RIGHT, with enough front turn to show the near face beneath the right front of the crown. Show the top surface of the cranial crest, shoulders and back at the same time as the near flank and face. Keep depth overlap between near and far limbs. This is a new oblique reconstruction, not a tilted flat silhouette or an eye-level side view.\nPose: mobile stalking stance, trunk inclined toward the right, two powerful bent hind legs and two distinct feet planted on the same invisible ground plane. Exactly FOUR ARMS: two large long shoulder arms reaching forward, plus two separate smaller forearms attached beneath the chest. All four hands must remain recognisable without fusing into the legs. One head and one long articulated tail. No attached egg sac.\nIdentity: broad elongated intricately sculpted cranial crown, long tapered front above the smaller toothed face, raised sculptural plates and the characteristic swept-back wide ridged lobes seen in the references. Broad ribbed chest and narrow pelvis. Very long armoured hind legs with rearward hocks and tall lower legs, long clawed toes; preserve these deliberately elongated game proportions. A fan of long thin tapering dorsal spines behind the shoulders, with natural near/far overlap as in the actual DD model. The extremely long tail has a substantial armoured base, repeated prominent vertebral plates, and the same long spear-like blade tip as the references. Tail curves rearward to the LEFT in an open readable S, separate from the feet, never hiding the face.\nComposition: entire Queen including every crown point, dorsal spine tip, hand, foot and tail blade inside the central 82% of a square canvas with clear transparent margins. Full silhouette, no cropping.\nRendering: polished detailed hand-painted 2D HD science-fiction game art, faithful realistic volume on the specific DD sculpt. Dark charcoal-blue chitin, subtle cool blue reflected highlights, deep but readable ribs, no bright neon. Neutral diffuse overhead lighting; mild local occlusion restricted to the body.\nBackground: genuine transparent alpha outside the creature; no ground plane, shadow blob, scene, water, other characters, props, studio logos, presentation labels, text, frame or watermark. Exactly ONE intact mobile Queen.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "dd_queen_realtime02.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "dd_queen_realtime03.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "dd_queen_realtime04.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {
+        "available": false,
+        "reason": "Generation service rejected output; no image created. No retry and no topdown request for this subject.",
+        "moderationStage": "output",
+        "moderationCategories": [
+          "other"
+        ],
+        "requestId": "34deaa8a-c5e7-446f-98ee-7786f704e278",
+        "anchorProposed": null,
+        "mirrorSafeProposed": null
+      },
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 34deaa8a-c5e7-446f-98ee-7786f704e278.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "34deaa8a-c5e7-446f-98ee-7786f704e278"
+    },
+    {
+      "attemptId": "fr_dd_chestburster:1",
+      "targetId": "fr_dd_chestburster",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "topdown",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual high-definition 2D game enemy sprite, fr_dd_chestburster, dorsal top-down east variant.\nPrimary request: create a strict overhead dorsal view of the CHESTBURSTER MODEL FROM ALIENS: DARK DESCENT (2023), preserving the anatomy of Tamás Kerti's source model and continuity with the attached accepted three-quarter candidate.\nInput images: image 1 is the generated three-quarter candidate (exec-0a05fe48-3f07-47e8-bd4f-a21b7fadf162.png), used for creature appearance and painted material continuity ONLY; change the camera and ground posture. Image 2 (dd_chestburster_keyshot01.jpg) is the authoritative multi-view full-body sculpt reference for the SAME model; image 3 (dd_chestburster_keyshot02.jpg) is its dorsal cap and rear-body shape reference; image 4 (dd_chestburster_realtime09.jpg) supplies the original pale tan material and head construction. Each source sheet shows multiple angles of one creature; output exactly ONE individual.\nCamera: orthographic STRICTLY 90 DEGREES ABOVE THE GROUND, looking straight down at the BACK of the creature. Its head points EAST / SCREEN RIGHT, tail trails WEST / SCREEN LEFT. This is a true dorsal overhead reconstruction, not the three-quarter picture rotated on the canvas. We see the top of the uninterrupted elongated cranial cap and dorsal body/tail surfaces; the mouth and underside are naturally hidden by the head. No eye-level side face and no ventral belly presented to camera.\nPose: low grounded serpentine locomotion pose. The whole creature lies approximately parallel to the invisible ground, body following one long open S curve. Broad upper body under the head transitions to the very long segmented tapering tail. No upright rearing neck. Preserve total length and proportion of the source model, one continuous body, one head, one fine terminal tail tip.\nIdentity: broad smooth elongated eyeless tan/ivory dome, rounded front at the right and long cap swept backward along the neck; warm brown shallow organic folds around the dorsal neck and upper body; two small vestigial lateral buds only, no developed arms, no legs. Thick folded upper body flows into the long tail with repeated broad rectangular segments, progressively tapering to the pointed terminal piece. Faithful source-specific DD construction and exaggerated strategy-game proportions.\nComposition: entire individual and all extremities contained inside the central 82% of a square canvas, clear alpha margins all around, no tail cropped or cut by the image edge.\nRendering: polished detailed hand-painted 2D HD science-fiction game art, realistic material volume, restrained diffuse neutral top lighting, subtle highlights. Keep the same pale tan/ivory palette, clean skin state and fine surface detail as image 1 and the original coloured reference.\nBackground: genuine transparent alpha around the whole body. No floor, shadow blob, scene, presentation labels, logos, text, frame or watermark. Exactly ONE creature.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-0a05fe48-3f07-47e8-bd4f-a21b7fadf162.png",
+          "kind": "generated_view"
+        },
+        {
+          "file": "dd_chestburster_keyshot01.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "dd_chestburster_keyshot02.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "dd_chestburster_realtime09.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "blocked",
+      "qa": {
+        "available": false,
+        "reason": "Generation service rejected output; no image created and no retry attempted.",
+        "moderationStage": "output",
+        "moderationCategories": [
+          "other"
+        ],
+        "requestId": "6e603577-bacb-4202-821e-12991113d77f",
+        "anchorProposed": null,
+        "mirrorSafeProposed": null
+      },
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 6e603577-bacb-4202-821e-12991113d77f.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "requestId": "6e603577-bacb-4202-821e-12991113d77f"
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_neomorph__three_quarter_east",
+      "subjectId": "fr_neomorph",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png"
+    },
+    {
+      "id": "fr_dd_drone__three_quarter_east",
+      "subjectId": "fr_dd_drone",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_runner__three_quarter_east",
+      "subjectId": "fr_dd_runner",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_resurrection_warrior__three_quarter_east",
+      "subjectId": "fr_resurrection_warrior",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_guardian__three_quarter_east",
+      "subjectId": "fr_dd_guardian",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png"
+    },
+    {
+      "id": "fr_dd_titan__three_quarter_east",
+      "subjectId": "fr_dd_titan",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_chestburster__three_quarter_east",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png"
+    },
+    {
+      "id": "fr_dd_queen__three_quarter_east",
+      "subjectId": "fr_dd_queen",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_guardian",
+      "subjectId": "fr_dd_guardian",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png"
+    },
+    {
+      "id": "fr_dd_titan",
+      "subjectId": "fr_dd_titan",
+      "projection": "topdown",
+      "status": "deferred_after_subject_refusal",
+      "path": null
+    },
+    {
+      "id": "fr_dd_chestburster",
+      "subjectId": "fr_dd_chestburster",
+      "projection": "topdown",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_dd_queen",
+      "subjectId": "fr_dd_queen",
+      "projection": "topdown",
+      "status": "deferred_after_subject_refusal",
+      "path": null
+    }
+  ],
+  "summary": {
+    "toolCalls": 10,
+    "generatedOutputs": 4,
+    "blockedOutputs": 6,
+    "selectedPngs": 4,
+    "supersededOutputs": 0,
+    "deferredViews": 2
+  }
+}

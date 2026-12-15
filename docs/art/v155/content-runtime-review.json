@@ -1,0 +1,501 @@
+{
+  "version": 155,
+  "method": "Actual drawFranchiseEnemy, drawIndividualScenery + dessinerCaseQuartier, and drawScene on @napi-rs/canvas. Native image/raster-cache origins are traced at real drawImage calls.",
+  "dimensions": [
+    1860,
+    2242
+  ],
+  "panels": 6,
+  "newV155Views": [
+    "fr_mantis_neca_2016",
+    "fr_mantis_neca_2016__three_quarter_east",
+    "prop_space_jockey__three_quarter_east",
+    "prop_hadley_uplink__topdown",
+    "prop_hadley_uplink__three_quarter"
+  ],
+  "historicalCounterparts": [
+    "prop_space_jockey"
+  ],
+  "checks": [
+    {
+      "subject": "fr_mantis_neca_2016",
+      "projection": "topdown",
+      "entry": "fr_mantis_neca_2016",
+      "fromV155": true,
+      "renderer": "drawFranchiseEnemy",
+      "radius": 10,
+      "zoom": 8,
+      "stagedState": "Archives fixture with the registered Mantis type; no simulation ticks advanced.",
+      "saveHash": "1090e42b383499038c8ec5273efb1a1e5f57293659ac8b5d99fa6d547735c3a8",
+      "saveUnchanged": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v155/fr_mantis_neca_2016.png",
+          "sourceSha256": "d025503a55d347b6e4b9bbe45f01b1a9fe2d9c3c140c3b4ee438ef8ba52ca5bf",
+          "rasterCache": false,
+          "raster": [
+            1774,
+            887
+          ],
+          "destination": [
+            -22.32,
+            -15.5,
+            62,
+            31
+          ],
+          "matrix": {
+            "a": 8,
+            "b": 0,
+            "c": 0,
+            "d": 8,
+            "e": 380.55999755859375,
+            "f": 310
+          },
+          "bounds": {
+            "left": 201.99999755859375,
+            "right": 697.9999975585938,
+            "top": 186,
+            "bottom": 434
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "fr_mantis_neca_2016",
+      "projection": "three-quarter",
+      "entry": "fr_mantis_neca_2016__three_quarter_east",
+      "fromV155": true,
+      "renderer": "drawFranchiseEnemy",
+      "radius": 10,
+      "zoom": 8,
+      "stagedState": "Archives fixture with the registered Mantis type; no simulation ticks advanced.",
+      "saveHash": "1090e42b383499038c8ec5273efb1a1e5f57293659ac8b5d99fa6d547735c3a8",
+      "saveUnchanged": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+          "sourceSha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d",
+          "rasterCache": false,
+          "raster": [
+            1291,
+            1218
+          ],
+          "destination": [
+            -25.6,
+            -58.26776142525174,
+            64,
+            60.38109992254066
+          ],
+          "matrix": {
+            "a": 8,
+            "b": 0,
+            "c": 0,
+            "d": 8,
+            "e": 398.79998779296875,
+            "f": 534.61767578125
+          },
+          "bounds": {
+            "left": 193.99998779296874,
+            "right": 705.9999877929688,
+            "top": 68.47558437923607,
+            "bottom": 551.5243837595614
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "prop_space_jockey",
+      "projection": "topdown",
+      "entry": "prop_space_jockey",
+      "fromV155": false,
+      "renderer": "drawIndividualScenery",
+      "terrainRenderer": "dessinerCaseQuartier",
+      "zoom": 3.6,
+      "camera": {
+        "x": 3539,
+        "y": 729.8888888888889,
+        "w": 250,
+        "h": 172.22222222222223
+      },
+      "origin": {
+        "x": 3664,
+        "y": 816
+      },
+      "solidSeat": [
+        113,
+        24,
+        3,
+        3
+      ],
+      "pilotRoomOpen": true,
+      "closedRoomDraws": false,
+      "stagedState": "begin contract seed426; abords/galeries/pilote explicitly opened before rendering; no simulation ticks advanced.",
+      "saveHash": "2d4ed537d42154a38d97745828a111d985cd1c60d753072ef2dd02cd27a4ec5e",
+      "saveUnchanged": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/props/individual_v145/prop_space_jockey.png",
+          "sourceSha256": "a12b5c7bb8a39d51d670439fb9472deda7876ce45fffdfebc0315d8c9ce30ba8",
+          "rasterCache": false,
+          "raster": [
+            1254,
+            1254
+          ],
+          "destination": [
+            -56,
+            -56,
+            112,
+            112
+          ],
+          "matrix": {
+            "a": 3.5999999046325684,
+            "b": 0,
+            "c": 0,
+            "d": 3.5999999046325684,
+            "e": 450,
+            "f": 310
+          },
+          "bounds": {
+            "left": 248.40000534057617,
+            "right": 651.5999946594238,
+            "top": 108.40000534057617,
+            "bottom": 511.5999946594238
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "prop_space_jockey",
+      "projection": "three-quarter",
+      "entry": "prop_space_jockey__three_quarter_east",
+      "fromV155": true,
+      "renderer": "drawIndividualScenery",
+      "terrainRenderer": "dessinerCaseQuartier",
+      "zoom": 3.6,
+      "camera": {
+        "x": 3541.8,
+        "y": 618.0296791941181,
+        "w": 250,
+        "h": 300.260281468078
+      },
+      "origin": {
+        "x": 3664,
+        "y": 816
+      },
+      "solidSeat": [
+        113,
+        24,
+        3,
+        3
+      ],
+      "pilotRoomOpen": true,
+      "closedRoomDraws": false,
+      "stagedState": "begin contract seed426; abords/galeries/pilote explicitly opened before rendering; no simulation ticks advanced.",
+      "saveHash": "2d4ed537d42154a38d97745828a111d985cd1c60d753072ef2dd02cd27a4ec5e",
+      "saveUnchanged": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png",
+          "sourceSha256": "d20d9bd925aee32047551ac22aec3a70f52418265f2264b1cd470a38cad9772c",
+          "rasterCache": false,
+          "raster": [
+            1254,
+            1254
+          ],
+          "destination": [
+            -53.199999999999996,
+            -83.44,
+            112,
+            112
+          ],
+          "matrix": {
+            "a": 3.5999999046325684,
+            "b": 0,
+            "c": 0,
+            "d": 3.5999999046325684,
+            "e": 439.919921875,
+            "f": 408.7840576171875
+          },
+          "bounds": {
+            "left": 248.39992694854737,
+            "right": 651.599916267395,
+            "top": 108.40006557464602,
+            "bottom": 511.6000548934937
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "prop_hadley_uplink",
+      "projection": "topdown",
+      "entry": "prop_hadley_uplink__topdown",
+      "fromV155": true,
+      "renderer": "drawScene",
+      "tower": {
+        "x": 943.5,
+        "y": 533,
+        "w": 21,
+        "h": 14
+      },
+      "layout": {
+        "entry": {
+          "id": "prop_hadley_uplink__topdown",
+          "name": "Tour de liaison d’Hadley’s Hope — vue de dessus",
+          "category": "prop",
+          "path": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png",
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "facing": "south",
+          "projection": "topdown",
+          "widthFactor": 6,
+          "drawWidth": 100,
+          "sourceWork": "Aliens (1986) production miniature",
+          "sourceUrls": [
+            "https://propstore.com/product/aliens-1986/lot-13-uplink-tower-model-miniature/",
+            "https://images.propstore.com/660940bd6ff9279bce0a991980fde734.jpg",
+            "https://images.propstore.com/db95f965f1add6f738a1f8c957f88ac9.jpg",
+            "https://images.propstore.com/355ea0b3ca4cdf4273b2faf2e9da5b66.jpg",
+            "https://images.propstore.com/f0bd2aee1422cd7b53cc4f6ce56ec003.jpg"
+          ],
+          "visualStatus": "GENERATED_REVIEW_PENDING",
+          "limitations": [
+            "Reconstruction fondée sur une maquette de tournage vieillie ; microdétails et usure interprétés.",
+            "Angle de caméra demandé, non calibré sur un modèle3D. Aucune référence zénithale directe pour le dessus.",
+            "Empreinte de collision conservée du plan de jeu ; hauteur et échelle diégétiques non certifiées.",
+            "Une pose statique par projection ; aucun pivot mécanique animé."
+          ],
+          "subjectId": "prop_hadley_uplink",
+          "cameraElevation": 90,
+          "cameraElevationReference": "degrees_above_ground_requested",
+          "mirrorSafe": false,
+          "directionCoverage": [
+            "fixed_south_authored"
+          ],
+          "pose": "static_uplink_tower",
+          "dimensions": [
+            1380,
+            1140
+          ],
+          "src": "file:///workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/environment/individual_v155/prop_hadley_uplink__topdown.png"
+        },
+        "width": 16.94736842105263,
+        "height": 13.999999999999998,
+        "x": 943.5,
+        "y": 533,
+        "bounds": {
+          "x": 935.0263157894736,
+          "y": 526,
+          "w": 16.94736842105263,
+          "h": 13.999999999999998
+        }
+      },
+      "player": {
+        "x": 948.5,
+        "y": 520
+      },
+      "playerBlocked": false,
+      "genericFootprintPaints": 0,
+      "solidCenterStillBlocked": true,
+      "stagedState": "beginWorld(hadley), player at tower.x+5 / tower.y-13; reduced effects for clear inspection; no simulation ticks advanced.",
+      "camera": {
+        "x": 916.3571428571429,
+        "y": 497.85714285714283,
+        "w": 64.28571428571429,
+        "h": 44.285714285714285,
+        "scale": 14,
+        "verticalScale": 1
+      },
+      "saveHash": "956869cf57a5623ea6add335ab75a2cb67a812c2e7454fcb48df0adcd511cfc7",
+      "saveUnchanged": true,
+      "result": {
+        "x": 916.3571428571429,
+        "y": 497.85714285714283,
+        "w": 64.28571428571429,
+        "h": 44.285714285714285,
+        "scale": 14,
+        "verticalScale": 1
+      },
+      "draws": [
+        {
+          "sourcePath": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png",
+          "sourceSha256": "a3deb9d749f6f2f78c998358496e3cb2d3eeaee957bdf23b9bfdf3ad7226b2a8",
+          "rasterCache": true,
+          "raster": [
+            256,
+            211
+          ],
+          "destination": [
+            -8.473684210526315,
+            -7,
+            16.94736842105263,
+            14
+          ],
+          "matrix": {
+            "a": 14,
+            "b": 0,
+            "c": 0,
+            "d": 14,
+            "e": 380,
+            "f": 492
+          },
+          "bounds": {
+            "left": 261.36842105263156,
+            "right": 498.63157894736844,
+            "top": 394,
+            "bottom": 590
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "prop_hadley_uplink",
+      "projection": "three-quarter",
+      "entry": "prop_hadley_uplink__three_quarter",
+      "fromV155": true,
+      "renderer": "drawScene",
+      "tower": {
+        "x": 943.5,
+        "y": 533,
+        "w": 21,
+        "h": 14
+      },
+      "layout": {
+        "entry": {
+          "id": "prop_hadley_uplink__three_quarter",
+          "name": "Tour de liaison d’Hadley’s Hope — trois quarts",
+          "category": "prop",
+          "path": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png",
+          "anchor": [
+            0.5,
+            0.86
+          ],
+          "facing": "south",
+          "projection": "three-quarter",
+          "widthFactor": 6,
+          "drawWidth": 100,
+          "sourceWork": "Aliens (1986) production miniature",
+          "sourceUrls": [
+            "https://propstore.com/product/aliens-1986/lot-13-uplink-tower-model-miniature/",
+            "https://images.propstore.com/660940bd6ff9279bce0a991980fde734.jpg",
+            "https://images.propstore.com/db95f965f1add6f738a1f8c957f88ac9.jpg",
+            "https://images.propstore.com/355ea0b3ca4cdf4273b2faf2e9da5b66.jpg",
+            "https://images.propstore.com/f0bd2aee1422cd7b53cc4f6ce56ec003.jpg"
+          ],
+          "visualStatus": "GENERATED_REVIEW_PENDING",
+          "limitations": [
+            "Reconstruction fondée sur une maquette de tournage vieillie ; microdétails et usure interprétés.",
+            "Angle de caméra demandé, non calibré sur un modèle3D. Aucune référence zénithale directe pour le dessus.",
+            "Empreinte de collision conservée du plan de jeu ; hauteur et échelle diégétiques non certifiées.",
+            "Une pose statique par projection ; aucun pivot mécanique animé."
+          ],
+          "subjectId": "prop_hadley_uplink",
+          "cameraElevation": 35,
+          "cameraElevationReference": "degrees_above_ground_requested",
+          "mirrorSafe": false,
+          "directionCoverage": [
+            "fixed_south_authored"
+          ],
+          "pose": "static_uplink_tower",
+          "dimensions": [
+            1141,
+            1378
+          ],
+          "src": "file:///workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png"
+        },
+        "width": 21,
+        "height": 25.36196319018405,
+        "x": 943.5,
+        "y": 533,
+        "bounds": {
+          "x": 933,
+          "y": 494.9731792290555,
+          "w": 21,
+          "h": 44.217233454586626
+        }
+      },
+      "player": {
+        "x": 948.5,
+        "y": 520
+      },
+      "playerBlocked": false,
+      "genericFootprintPaints": 0,
+      "solidCenterStillBlocked": true,
+      "stagedState": "beginWorld(hadley), player at tower.x+5 / tower.y-13; reduced effects for clear inspection; no simulation ticks advanced.",
+      "camera": {
+        "x": 916.3571428571429,
+        "y": 481.39510666839,
+        "w": 64.28571428571429,
+        "h": 77.20978666322006,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "saveHash": "4fd097294d50d6948ed4c12569be89cfe845d3542e49ea9382193a6c8d5a8259",
+      "saveUnchanged": true,
+      "result": {
+        "x": 916.3571428571429,
+        "y": 481.39510666839,
+        "w": 64.28571428571429,
+        "h": 77.20978666322006,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "draws": [
+        {
+          "sourcePath": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png",
+          "sourceSha256": "36848b88f57afb3bba98841a729ffb73365b64e59b726cddc9c174d4772a1514",
+          "rasterCache": false,
+          "raster": [
+            1141,
+            1378
+          ],
+          "destination": [
+            -10.5,
+            -21.81128834355828,
+            21,
+            25.36196319018405
+          ],
+          "matrix": {
+            "a": 14,
+            "b": 0,
+            "c": 0,
+            "d": 14.000000953674316,
+            "e": 380,
+            "f": 414.390869140625
+          },
+          "bounds": {
+            "left": 233,
+            "right": 527,
+            "top": 109.03281152994356,
+            "bottom": 464.10032037957313
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    }
+  ],
+  "passed": true,
+  "remainingV155View": "vehicle_ud4l__three_quarter_east is covered separately in weather-runtime.png / weather-runtime-review.json.",
+  "resolvedPresentationIssues": [
+    "The loaded three-quarter Space Jockey uses hull-floor art beneath its nine solid seat cells. Collision and the closed-room/loading fallback are preserved by the dedicated regression tests.",
+    "The loaded uplink view suppresses only its matching generic wall fill/outline in either projection. The real drawScene trace records zero such calls while the center remains blocked."
+  ],
+  "limits": [
+    "Native staged renderer evidence; not browser, mobile, gamepad or human gameplay validation.",
+    "Mantis combat/size are adaptations; this is a licensed collectible design restricted to Archives, not a film caste.",
+    "Historical Mantis oblique is reused unchanged and is not a calibrated 35-degree camera.",
+    "Historical Space Jockey topdown is a labelled comparison, not a new export or newly approved reference.",
+    "Other surrounding walls retain their historical or procedural art; this inspection does not certify their projection or film fidelity.",
+    "Full PNG canvas containment and unchanged saves are checked; no animation, 3D geometry or film fidelity certification is implied."
+  ]
+}

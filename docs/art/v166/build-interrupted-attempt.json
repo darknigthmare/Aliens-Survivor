@@ -1,0 +1,33 @@
+{
+  "version": 166,
+  "passed": false,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import importlib.util;from pathlib import Path;s=importlib.util.spec_from_file_location('web','scripts/build_web.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.OUT=Path('/tmp/aliens-survivor-v166-builds-2169bfb9f440/web');m.build()"
+      ],
+      "exitCode": 0,
+      "seconds": 3.75,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v166-builds-2169bfb9f440/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": -9,
+      "seconds": 2.35,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "failure": "The first standalone accueil child was killed with signal9 while other heavy jobs were running. No application assertion or stderr was emitted.",
+  "cause": "Memory pressure suspected; not confirmed through a kernel OOM event.",
+  "recovery": "Rebuilt the complete web tree and all six pages sequentially after Node stopped; all succeeded without source edits."
+}

@@ -1,0 +1,39 @@
+{
+  "sourceSha256": "70104ed139a6013cdb4179e3c3fe61dd013e15fc6085836808164796116ec5d3",
+  "files": [
+    {
+      "file": "Aliens-Survivor-Accueil.html",
+      "bytes": 294950886,
+      "sha256": "23ca1fb277f03337c455f6047b007f3a8f6c0a5e1ade41a2f62540d6e760a493"
+    },
+    {
+      "file": "Aliens-Survivor-Creatures.html",
+      "bytes": 6290004,
+      "sha256": "d3477102b3643927049a8566358c85309705a855454c69a6f1c7f7af02e33f2f"
+    },
+    {
+      "file": "Aliens-Survivor-Expeditions.html",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "Aliens-Survivor-Individuels.html",
+      "bytes": 282689466,
+      "sha256": "c91c9c53952d63d288e4cfec92453af25a77d34990c4974c411af495db625271"
+    },
+    {
+      "file": "Aliens-Survivor-Marine.html",
+      "bytes": 286707672,
+      "sha256": "6c602def151014136ad7912fb97d406c297f8722ee7edbeeb04094fb86c4954c"
+    },
+    {
+      "file": "Aliens-Survivor.html",
+      "bytes": 361175116,
+      "sha256": "a52234a13ccac315f729c5ce4abb1fd87a4a2b5dd0f960c262119ce7019c3451"
+    }
+  ],
+  "failedPage": "expedition.html",
+  "failedExitCode": -9,
+  "reasonObserved": "Process killed; existing builder retained assets JSON, full bundled string, substitution output and encoded HTML simultaneously.",
+  "causeAssessment": "Memory exhaustion inferred from SIGKILL and simultaneous full-size string copies; no cgroup memory counter was available."
+}

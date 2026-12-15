@@ -1,0 +1,31 @@
+{
+  "version": "1.56",
+  "baseCommit": "217334ac339461259d939fef7ba087f83c02a545",
+  "scope": "Bishop and Snake collector views, APC and referenced cooling structure; state-specific vehicle poses are selected explicitly; all historical assets retained.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v155.json",
+    "sha256": "0a40bceb3d5cc6fc315457d6adb01a1cab880abd30ac42f2a3a6607ce10f5196",
+    "totalPngCount": 760
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v156.json",
+    "sha256": "aadf9ba3f978a30d4da6bd17b08a72dc9547f5174fda2f4771c3492bd9b47bc8",
+    "entryCount": 6,
+    "uniquePathCount": 6
+  },
+  "newRuntimePngCount": 6,
+  "totalPngCount": 766,
+  "topdownExportCount": 1,
+  "threeQuarterExportCount": 5,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_bishop_copy",
+    "fr_snake_neca_2019",
+    "prop_aps_cooling_tower",
+    "vehicle_m577",
+    "vehicle_ud4l"
+  ],
+  "remainingPlannedExportIds": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

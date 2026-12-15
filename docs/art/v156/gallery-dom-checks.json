@@ -1,0 +1,182 @@
+{
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Retained V156 entries only: batch/view/category controls, same-subject switching when a paired view exists, safe mirror, coverage text, file links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "fr_snake_neca_2019",
+    "fr_snake_neca_2019__three_quarter_east",
+    "fr_bishop_copy__three_quarter_east",
+    "vehicle_m577__three_quarter_east",
+    "vehicle_ud4l__landed_three_quarter_east",
+    "prop_aps_cooling_tower__three_quarter"
+  ],
+  "catalog": "199 entrées · 188 fichiers · 168 sujets",
+  "boardDimensions": [
+    1280,
+    1504
+  ],
+  "results": [
+    {
+      "id": "fr_snake_neca_2019",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019.png",
+      "projection": "topdown",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.52"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.52"
+    },
+    {
+      "id": "fr_bishop_copy__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.62"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.79"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1984,
+        793
+      ],
+      "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.11"
+    },
+    {
+      "id": "prop_aps_cooling_tower__three_quarter",
+      "width": 620,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×2.33"
+    },
+    {
+      "id": "fr_snake_neca_2019",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019.png",
+      "projection": "topdown",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.99"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.99"
+    },
+    {
+      "id": "fr_bishop_copy__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.62"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.01"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1984,
+        793
+      ],
+      "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×0.63"
+    },
+    {
+      "id": "prop_aps_cooling_tower__three_quarter",
+      "width": 350,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.31"
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": {
+    "tested": true,
+    "subject": "fr_snake_neca_2019",
+    "from": "fr_snake_neca_2019",
+    "to": "fr_snake_neca_2019__three_quarter_east"
+  },
+  "missingView": {
+    "tested": true,
+    "subject": "vehicle_m577",
+    "text": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Est au sol, train sorti ; les autres orientations gardent le dorsal."
+  },
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "preview": "gallery-views.png",
+  "passed": true
+}

@@ -1,0 +1,1128 @@
+{
+  "schemaVersion": 1,
+  "version": 166,
+  "renderer": "@napi-rs/canvas, actual view.mjs mission pass",
+  "baselineCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "evidenceScript": {
+    "path": "scripts/render_environment_props_v166.mjs",
+    "sha256": "7ea863b1f7893f448563464adbaa3cf850ae356ae9ea277033187961a342254d"
+  },
+  "sourceHashes": {
+    "prototype/view.mjs": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9",
+    "prototype/containment.mjs": "fa669ff1b103cd427bc45632e3e2962a34b5b079e59814f99a6610ee3a9db023",
+    "prototype/outpost-fixtures.mjs": "f45d61041ba032cccc098902a115f937f57c2fe09ae0f8bf0959534fce05a7b6",
+    "prototype/environment-prop-art-v166.mjs": "d9d779987e5ddfecb75ab45ae5b033a7605f35c256c15d96631f56c48fbb9094"
+  },
+  "sourcePngs": [
+    {
+      "id": "prop_containment_vent__three_quarter_open",
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png",
+      "sha256": "778ee1e14164b5485cfbdc28d9e4ddb70f238ea3ac269a0ac18a2681dc704f9c"
+    },
+    {
+      "id": "prop_containment_vent__three_quarter_closed",
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png",
+      "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2"
+    },
+    {
+      "id": "prop_freight_stack__three_quarter_south",
+      "path": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+      "sha256": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f"
+    }
+  ],
+  "checks": [
+    {
+      "name": "containment-ready",
+      "mission": "mission_containment",
+      "state": "open",
+      "phase": "ready",
+      "sourceId": "prop_containment_vent__three_quarter_open",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_containment_vent__three_quarter_open",
+        "destination": [
+          -27.00543501915042,
+          -15.877894324512537,
+          53.58789334522981,
+          31.07251860637187
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 410,
+          "f": 206.77430725097656
+        },
+        "pivot": {
+          "x": 410,
+          "y": 206.77430725097656
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 150,
+        "oy": 231.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "id": "vent_hangar",
+        "x": 560,
+        "y": 592
+      },
+      "groundReach": {
+        "op": "containment-reach",
+        "args": [
+          560,
+          592,
+          42,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": -150,
+          "f": -132.78294372558594
+        }
+      },
+      "labels": [
+        {
+          "op": "fillText",
+          "args": [
+            "CLAPET OUVERT",
+            560,
+            544
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": -150,
+            "f": -364.75738525390625
+          }
+        },
+        {
+          "op": "fillText",
+          "args": [
+            "OUVRIR LE PLATEAU",
+            368,
+            658
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": -150,
+            "f": -413.36962890625
+          }
+        }
+      ],
+      "bodyBelowActors": true,
+      "stateUnchangedDuringRender": true,
+      "file": "environment-props-containment.png"
+    },
+    {
+      "name": "containment-fleeing",
+      "mission": "mission_containment",
+      "state": "closed",
+      "phase": "fleeing",
+      "sourceId": "prop_containment_vent__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_containment_vent__three_quarter_closed",
+        "destination": [
+          -27.00543501915042,
+          -15.877894324512537,
+          53.58789334522981,
+          31.07251860637187
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 410,
+          "f": 206.77430725097656
+        },
+        "pivot": {
+          "x": 410,
+          "y": 206.77430725097656
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 150,
+        "oy": 231.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "id": "vent_hangar",
+        "x": 560,
+        "y": 592
+      },
+      "groundReach": {
+        "op": "containment-reach",
+        "args": [
+          560,
+          592,
+          42,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": -150,
+          "f": -132.78294372558594
+        }
+      },
+      "labels": [
+        {
+          "op": "fillText",
+          "args": [
+            "CLAPET FERMÉ",
+            560,
+            544
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": -150,
+            "f": -364.75738525390625
+          }
+        }
+      ],
+      "bodyBelowActors": true,
+      "stateUnchangedDuringRender": true,
+      "file": "environment-props-containment.png"
+    },
+    {
+      "name": "containment-trapped",
+      "mission": "mission_containment",
+      "state": "closed",
+      "phase": "trapped",
+      "sourceId": "prop_containment_vent__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_containment_vent__three_quarter_closed",
+        "destination": [
+          -27.00543501915042,
+          -15.877894324512537,
+          53.58789334522981,
+          31.07251860637187
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 410,
+          "f": 206.77430725097656
+        },
+        "pivot": {
+          "x": 410,
+          "y": 206.77430725097656
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 150,
+        "oy": 231.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "id": "vent_hangar",
+        "x": 560,
+        "y": 592
+      },
+      "groundReach": {
+        "op": "containment-reach",
+        "args": [
+          560,
+          592,
+          42,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": -150,
+          "f": -132.78294372558594
+        }
+      },
+      "labels": [
+        {
+          "op": "fillText",
+          "args": [
+            "CLAPET FERMÉ",
+            560,
+            544
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": -150,
+            "f": -364.75738525390625
+          }
+        },
+        {
+          "op": "fillText",
+          "args": [
+            "RÉCUPÉRER",
+            560,
+            649
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": -150,
+            "f": -409.53179931640625
+          }
+        }
+      ],
+      "bodyBelowActors": true,
+      "stateUnchangedDuringRender": true,
+      "file": "environment-props-containment.png"
+    },
+    {
+      "name": "containment-secured",
+      "mission": "mission_containment",
+      "state": "closed",
+      "phase": "secured",
+      "sourceId": "prop_containment_vent__three_quarter_closed",
+      "body": {
+        "op": "drawImage",
+        "id": "prop_containment_vent__three_quarter_closed",
+        "destination": [
+          -27.00543501915042,
+          -15.877894324512537,
+          53.58789334522981,
+          31.07251860637187
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 410,
+          "f": 206.77430725097656
+        },
+        "pivot": {
+          "x": 410,
+          "y": 206.77430725097656
+        },
+        "rasterCache": true
+      },
+      "camera": {
+        "ox": 150,
+        "oy": 231.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "id": "vent_hangar",
+        "x": 560,
+        "y": 592
+      },
+      "groundReach": {
+        "op": "containment-reach",
+        "args": [
+          560,
+          592,
+          42,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 0.5735764503479004,
+          "e": -150,
+          "f": -132.78294372558594
+        }
+      },
+      "labels": [
+        {
+          "op": "fillText",
+          "args": [
+            "CLAPET FERMÉ",
+            560,
+            544
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": -150,
+            "f": -364.75738525390625
+          }
+        },
+        {
+          "op": "fillText",
+          "args": [
+            "EXTRACTION",
+            176,
+            648
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": -150,
+            "f": -409.10540771484375
+          }
+        }
+      ],
+      "bodyBelowActors": true,
+      "stateUnchangedDuringRender": true,
+      "file": "environment-props-containment.png"
+    },
+    {
+      "name": "mission_extract-freight",
+      "mission": "mission_extract",
+      "sourceId": "prop_freight_stack__three_quarter_south",
+      "bodies": [
+        {
+          "op": "drawImage",
+          "id": "prop_freight_stack__three_quarter_south",
+          "destination": [
+            -63.130434782608695,
+            -91.4782608695652,
+            125.91304347826087,
+            94.43478260869564
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 432,
+            "f": 179.2426300048828
+          },
+          "pivot": {
+            "x": 432,
+            "y": 179.2426300048828
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "prop_freight_stack__three_quarter_south",
+          "destination": [
+            -63.130434782608695,
+            -91.4782608695652,
+            125.91304347826087,
+            94.43478260869564
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 176,
+            "f": 197.5970916748047
+          },
+          "pivot": {
+            "x": 176,
+            "y": 197.5970916748047
+          },
+          "rasterCache": true
+        }
+      ],
+      "camera": {
+        "ox": 0,
+        "oy": 231.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 176,
+        "y": 504
+      },
+      "legacyUnderlayAbsent": true,
+      "order": [
+        "rear actor",
+        "freight",
+        "front actor"
+      ],
+      "stateUnchangedDuringRender": true,
+      "cameraPanVerified": true,
+      "file": "environment-props-freight.png"
+    },
+    {
+      "name": "mission_salvage-freight",
+      "mission": "mission_salvage",
+      "sourceId": "prop_freight_stack__three_quarter_south",
+      "bodies": [
+        {
+          "op": "drawImage",
+          "id": "prop_freight_stack__three_quarter_south",
+          "destination": [
+            -63.130434782608695,
+            -91.4782608695652,
+            125.91304347826087,
+            94.43478260869564
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 432,
+            "f": 179.2426300048828
+          },
+          "pivot": {
+            "x": 432,
+            "y": 179.2426300048828
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "prop_freight_stack__three_quarter_south",
+          "destination": [
+            -63.130434782608695,
+            -91.4782608695652,
+            125.91304347826087,
+            94.43478260869564
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 176,
+            "f": 197.5970916748047
+          },
+          "pivot": {
+            "x": 176,
+            "y": 197.5970916748047
+          },
+          "rasterCache": true
+        }
+      ],
+      "camera": {
+        "ox": 0,
+        "oy": 231.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 176,
+        "y": 504
+      },
+      "legacyUnderlayAbsent": true,
+      "order": [
+        "rear actor",
+        "freight",
+        "front actor"
+      ],
+      "stateUnchangedDuringRender": true,
+      "cameraPanVerified": true,
+      "file": "environment-props-freight.png"
+    },
+    {
+      "name": "mission_hangar_patrol-freight",
+      "mission": "mission_hangar_patrol",
+      "sourceId": "prop_freight_stack__three_quarter_south",
+      "bodies": [
+        {
+          "op": "drawImage",
+          "id": "prop_freight_stack__three_quarter_south",
+          "destination": [
+            -63.130434782608695,
+            -91.4782608695652,
+            125.91304347826087,
+            94.43478260869564
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 432,
+            "f": 179.2426300048828
+          },
+          "pivot": {
+            "x": 432,
+            "y": 179.2426300048828
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "prop_freight_stack__three_quarter_south",
+          "destination": [
+            -63.130434782608695,
+            -91.4782608695652,
+            125.91304347826087,
+            94.43478260869564
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 176,
+            "f": 197.5970916748047
+          },
+          "pivot": {
+            "x": 176,
+            "y": 197.5970916748047
+          },
+          "rasterCache": true
+        }
+      ],
+      "camera": {
+        "ox": 0,
+        "oy": 231.5,
+        "W": 900,
+        "H": 480,
+        "sy": 0.573576436351046
+      },
+      "focus": {
+        "x": 176,
+        "y": 504
+      },
+      "legacyUnderlayAbsent": true,
+      "order": [
+        "rear actor",
+        "freight",
+        "front actor"
+      ],
+      "stateUnchangedDuringRender": true,
+      "cameraPanVerified": true,
+      "file": "environment-props-freight.png"
+    },
+    {
+      "name": "current-survival-quartiers",
+      "mission": "mission_survival",
+      "quartiers": true,
+      "authoredBodies": 0,
+      "stateUnchangedDuringRender": true,
+      "file": "environment-props-quartiers.png"
+    }
+  ],
+  "interactions": [
+    {
+      "tick": 0,
+      "phase": "ready",
+      "shutterClosed": false
+    },
+    {
+      "tick": 82,
+      "phase": "fleeing",
+      "shutterClosed": true
+    },
+    {
+      "tick": 219,
+      "phase": "trapped",
+      "shutterClosed": true
+    },
+    {
+      "tick": 220,
+      "phase": "secured",
+      "shutterClosed": true
+    },
+    {
+      "tick": 219,
+      "phase": "escaped",
+      "shutterClosed": false,
+      "state": "dead"
+    }
+  ],
+  "shutterLandmarks": [
+    {
+      "name": "northWestScrew",
+      "points": [
+        {
+          "x": 391.1287321552925,
+          "y": 197.07837997904062
+        },
+        {
+          "x": 391.1287321552925,
+          "y": 197.07837997904062
+        }
+      ],
+      "delta": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "northEastScrew",
+      "points": [
+        {
+          "x": 428.25307113944984,
+          "y": 197.07837997904062
+        },
+        {
+          "x": 428.25307113944984,
+          "y": 197.07837997904062
+        }
+      ],
+      "delta": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "name": "southWestScrew",
+      "points": [
+        {
+          "x": 389.7296554012883,
+          "y": 215.59174446807265
+        },
+        {
+          "x": 389.7296554012883,
+          "y": 215.5592077993749
+        }
+      ],
+      "delta": {
+        "x": 0,
+        "y": -0.03253666869775884
+      }
+    },
+    {
+      "name": "southEastScrew",
+      "points": [
+        {
+          "x": 430.36795460480505,
+          "y": 215.59174446807265
+        },
+        {
+          "x": 430.36795460480505,
+          "y": 215.5592077993749
+        }
+      ],
+      "delta": {
+        "x": 0,
+        "y": -0.03253666869775884
+      }
+    },
+    {
+      "name": "amberLamp",
+      "points": [
+        {
+          "x": 395.0005957303273,
+          "y": 195.9721332433164
+        },
+        {
+          "x": 395.0005957303273,
+          "y": 195.93959657461863
+        }
+      ],
+      "delta": {
+        "x": 0,
+        "y": -0.03253666869775884
+      }
+    }
+  ],
+  "cacheTransitions": [
+    {
+      "name": "containment-ready",
+      "cameraUnchanged": true,
+      "pendingAuthored": 0,
+      "loadedAuthored": 3,
+      "readyLegacyFreight": 0,
+      "failedMatchesPending": true,
+      "stats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 9,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "name": "containment-fleeing",
+      "cameraUnchanged": true,
+      "pendingAuthored": 0,
+      "loadedAuthored": 3,
+      "readyLegacyFreight": 0,
+      "failedMatchesPending": true,
+      "stats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 9,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "name": "containment-trapped",
+      "cameraUnchanged": true,
+      "pendingAuthored": 0,
+      "loadedAuthored": 3,
+      "readyLegacyFreight": 0,
+      "failedMatchesPending": true,
+      "stats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 9,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "name": "containment-secured",
+      "cameraUnchanged": true,
+      "pendingAuthored": 0,
+      "loadedAuthored": 3,
+      "readyLegacyFreight": 0,
+      "failedMatchesPending": true,
+      "stats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 9,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "name": "mission_extract-freight",
+      "cameraUnchanged": true,
+      "pendingAuthored": 0,
+      "loadedAuthored": 2,
+      "readyLegacyFreight": 0,
+      "failedMatchesPending": true,
+      "stats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 9,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "name": "mission_salvage-freight",
+      "cameraUnchanged": true,
+      "pendingAuthored": 0,
+      "loadedAuthored": 2,
+      "readyLegacyFreight": 0,
+      "failedMatchesPending": true,
+      "stats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 9,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "name": "mission_hangar_patrol-freight",
+      "cameraUnchanged": true,
+      "pendingAuthored": 0,
+      "loadedAuthored": 2,
+      "readyLegacyFreight": 0,
+      "failedMatchesPending": true,
+      "stats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 9,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    }
+  ],
+  "historicalParity": [
+    {
+      "name": "containment-ready",
+      "mission": "mission_containment",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "c1d99fef7b711b6e27540c89675d9f104f7522d98152ecacf31db69cc9248304"
+    },
+    {
+      "name": "containment-ready",
+      "mission": "mission_containment",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "c1d99fef7b711b6e27540c89675d9f104f7522d98152ecacf31db69cc9248304"
+    },
+    {
+      "name": "containment-ready",
+      "mission": "mission_containment",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "c1d99fef7b711b6e27540c89675d9f104f7522d98152ecacf31db69cc9248304"
+    },
+    {
+      "name": "containment-ready",
+      "mission": "mission_containment",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "ee54651d654a9a8ef12cbcb912e4015c4bc41a1b44127abd46b68afd8d758bbe"
+    },
+    {
+      "name": "containment-fleeing",
+      "mission": "mission_containment",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "29bc6965b31a2f739b4b9c9ef412d2dcb535b637b23e1af8252206bcbdf3aaa8"
+    },
+    {
+      "name": "containment-fleeing",
+      "mission": "mission_containment",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "29bc6965b31a2f739b4b9c9ef412d2dcb535b637b23e1af8252206bcbdf3aaa8"
+    },
+    {
+      "name": "containment-fleeing",
+      "mission": "mission_containment",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "29bc6965b31a2f739b4b9c9ef412d2dcb535b637b23e1af8252206bcbdf3aaa8"
+    },
+    {
+      "name": "containment-fleeing",
+      "mission": "mission_containment",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "3d38ade555908fef14f6657d3041219311bc9ef4571ff6036f49814f58ce8f61"
+    },
+    {
+      "name": "containment-trapped",
+      "mission": "mission_containment",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "69b68daa2d6983916ba4eef5c71fd7fb24161387e0e0afd2917a41ddae62d93d"
+    },
+    {
+      "name": "containment-trapped",
+      "mission": "mission_containment",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "69b68daa2d6983916ba4eef5c71fd7fb24161387e0e0afd2917a41ddae62d93d"
+    },
+    {
+      "name": "containment-trapped",
+      "mission": "mission_containment",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "69b68daa2d6983916ba4eef5c71fd7fb24161387e0e0afd2917a41ddae62d93d"
+    },
+    {
+      "name": "containment-trapped",
+      "mission": "mission_containment",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "a2cac3d469b314ee9abd305c9cb26f134aa6909ba6637c62f7d9cf13f4a85920"
+    },
+    {
+      "name": "containment-secured",
+      "mission": "mission_containment",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8e2e895c3d8ec729994df6498018184922c78c38c7e277542e8f8775d38397d3"
+    },
+    {
+      "name": "containment-secured",
+      "mission": "mission_containment",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8e2e895c3d8ec729994df6498018184922c78c38c7e277542e8f8775d38397d3"
+    },
+    {
+      "name": "containment-secured",
+      "mission": "mission_containment",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "8e2e895c3d8ec729994df6498018184922c78c38c7e277542e8f8775d38397d3"
+    },
+    {
+      "name": "containment-secured",
+      "mission": "mission_containment",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "95d6e169a37033ead81997ec653c55f7546f420497e1d5f9b6df6dc07cc39d2a"
+    },
+    {
+      "name": "mission_extract-freight",
+      "mission": "mission_extract",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "6581b4e6b9cdd719502358fd0bcdb60a5acb73928de98821648eb15811d2044b"
+    },
+    {
+      "name": "mission_extract-freight",
+      "mission": "mission_extract",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "6581b4e6b9cdd719502358fd0bcdb60a5acb73928de98821648eb15811d2044b"
+    },
+    {
+      "name": "mission_extract-freight",
+      "mission": "mission_extract",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "6581b4e6b9cdd719502358fd0bcdb60a5acb73928de98821648eb15811d2044b"
+    },
+    {
+      "name": "mission_extract-freight",
+      "mission": "mission_extract",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "979836ad92dc76f5342a22121f8d06383128936c29acd2fcb9a938ef8938ce2a"
+    },
+    {
+      "name": "mission_salvage-freight",
+      "mission": "mission_salvage",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "e01b61969c500c5ece1a0238984f33df67c6879270ae21008af7158ed2ab13e9"
+    },
+    {
+      "name": "mission_salvage-freight",
+      "mission": "mission_salvage",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "e01b61969c500c5ece1a0238984f33df67c6879270ae21008af7158ed2ab13e9"
+    },
+    {
+      "name": "mission_salvage-freight",
+      "mission": "mission_salvage",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "e01b61969c500c5ece1a0238984f33df67c6879270ae21008af7158ed2ab13e9"
+    },
+    {
+      "name": "mission_salvage-freight",
+      "mission": "mission_salvage",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "1f5c52b33ac8d0fc0f9ade1039f933949480a9187d00c6a2ee6a0cd64a3a66dc"
+    },
+    {
+      "name": "mission_hangar_patrol-freight",
+      "mission": "mission_hangar_patrol",
+      "mode": "pending",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "48ffae33b02ce7379daca7b2c8b2e3e4a7cec6f0326c9ea00e26a603f8d14c73"
+    },
+    {
+      "name": "mission_hangar_patrol-freight",
+      "mission": "mission_hangar_patrol",
+      "mode": "failed",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "48ffae33b02ce7379daca7b2c8b2e3e4a7cec6f0326c9ea00e26a603f8d14c73"
+    },
+    {
+      "name": "mission_hangar_patrol-freight",
+      "mission": "mission_hangar_patrol",
+      "mode": "invalid",
+      "projection": "three-quarter",
+      "pixelsIdentical": true,
+      "sha256": "48ffae33b02ce7379daca7b2c8b2e3e4a7cec6f0326c9ea00e26a603f8d14c73"
+    },
+    {
+      "name": "mission_hangar_patrol-freight",
+      "mission": "mission_hangar_patrol",
+      "mode": "ready",
+      "projection": "topdown",
+      "pixelsIdentical": true,
+      "sha256": "986e86c4606ac3b5450a052a3a4889503d71c1eb26517cf0dd7aa9c7c840e1e8"
+    },
+    {
+      "name": "current-survival-quartiers",
+      "mission": "mission_survival",
+      "projection": "three-quarter",
+      "mode": "excluded_scene",
+      "pixelsIdentical": true,
+      "sha256": "cff30084e6a579a69fb6f582f5b0f589e7331f7cd562cd638ebc9f47de25d52a"
+    }
+  ],
+  "totals": {
+    "scenes": 8,
+    "interactionCheckpoints": 5,
+    "pixelParityComparisons": 29,
+    "stationaryCacheTransitions": 7
+  },
+  "files": [
+    "environment-props-containment.png",
+    "environment-props-freight.png",
+    "environment-props-quartiers.png",
+    "shutter-placement-pair.png",
+    "freight-alpha-native-probe.png",
+    "freight-placement-review.png"
+  ],
+  "proofHashes": {
+    "environment-props-containment.png": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930",
+    "environment-props-freight.png": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b",
+    "environment-props-quartiers.png": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125",
+    "shutter-placement-pair.png": "24b1048e586942dda4c5c8acbc56506414c612155d7396ac86f6cbc01ed5f00d",
+    "freight-alpha-native-probe.png": "4e26d7114f9c8c2717ac867ca80523072fa8b32c4756d14a3fd67a1feb7ded59",
+    "freight-placement-review.png": "ee1e92c29f600695aec1c84d23a7594e4c2248e5dc5381c29ddf987b71fdd109"
+  },
+  "alphaProbe": "freight-alpha-native-probe.json",
+  "limitations": [
+    "Scenes use genuine mission plans and interaction functions with positions staged for inspection; no browser, touch or phone validation is claimed.",
+    "Containment uses normal movement and existing interactions. The specimen and all capture rules are unchanged.",
+    "Two stable Bishop-copy fixtures inspect freight depth, not combat or difficulty balance.",
+    "The true oblique terrain path keeps the existing direct-render guard; cached topdown parity and a separate identity-matrix unit harness check the cache key transition.",
+    "Historical comparison uses the V165 view pass and historical containment/fixtures modules; other unchanged helpers remain current. It is not a full historical client comparison.",
+    "PNG ratios are preserved. Anchors are measured 2D references; neither photographic 1:1 fidelity nor exact camera calibration is certified."
+  ]
+}

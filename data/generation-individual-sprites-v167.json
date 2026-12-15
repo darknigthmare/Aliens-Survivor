@@ -1,0 +1,492 @@
+{
+  "version": 167,
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "baseTree": "9a2ab42b42b345efe224e92543df0fb66b3b6a5b",
+  "batchState": "complete",
+  "scope": "Four independently authored east/west views of two existing ORI NPCs: the neutral Company employee and the fixed supply-post armorer. Existing encounters, behavior, mission routes and gameplay identities are unchanged.",
+  "summary": {
+    "toolCalls": 6,
+    "generatedOutputs": 6,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 4,
+    "newRuntimePngs": 4,
+    "notSelectedAfterQa": 2,
+    "pendingReviewOutputs": 0
+  },
+  "references": "docs/art/v167/reference-provenance.json",
+  "refusalScreening": "docs/art/v167/source-screening.json",
+  "attempts": [
+    {
+      "attemptId": "v167-armorer-east-01",
+      "subjectId": "pnj_armurier_comptoir",
+      "targetId": "pnj_armurier_comptoir__three_quarter_east",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: game-character sprite. Produce ONE full-body independent sprite of the original workshop armorer NPC in IMAGE 1, now seen in a THREE-QUARTER elevated game view, facing EAST / screen right. IMAGE 1 is the identity, outfit and equipment master. IMAGE 2 is ONLY the camera, painted rendering style, full-body standing scale and grounded-foot guide, not the character or uniform to depict.\nPreserve the stocky adult man's short dark-brown hair, work-worn gray charcoal collared shirt with rolled forearm sleeves, charcoal work trousers, heavy scuffed gray-brown lace-up boots, worn brown leather bib apron with neck strap and waist ties, brown waist utility belt with small worn pouches and two slim metal maintenance canisters. He holds the SAME SMALL stiff-bristled maintenance brush in his anatomical LEFT hand, with the other hand relaxed near the apron. It is the little cleaning brush visible at the upper-right of image 1, not a firearm or knife. Preserve real leather wear, fabric seams and subdued palette. The previously hidden face and chest are a restrained original reconstruction, not a film actor's likeness.\nCamera: orthographic three-quarter game camera, about 35 degrees above horizontal, matching image 2's view of the front and anatomical right side. Nose, torso and boots face screen right. Natural upright relaxed idle posture, both whole boots grounded and separated, anatomically coherent adult proportions. Show head crown, face, entire apron, both legs and both complete shoes. Reconstruct the apron as one physically continuous garment with ties running to the back. Do not swap hands: brush stays in the anatomical LEFT hand, on the farther side for this east view. Neutral soft upper-left illumination, realistic restrained hand-painted 2D industrial game art with readable fine material wear. Center the entire silhouette, at least eight percent clear margin on all edges. True transparent background, one character, no floor, counter, pedestal, cast-shadow plane, scenery, caption, extra views or sprite sheet.",
+      "promptSha256": "61bd6f908fde78b262e8a5eea7c8fd6c5e1454dfb80df1160f66f2a679f8a845",
+      "referencedImages": [
+        {
+          "path": "assets/characters/individual_v145/pnj_armurier_comptoir.png",
+          "sha256": "489ff68eb33248fef972207b21bce4db252f6b87c6825a32ebd1eb7171a32553",
+          "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+          "sourceWork": "ORI",
+          "role": "Identity, costume, materials and asymmetric carried equipment; overhead view does not prove all hidden surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+          "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+          "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+          "sourceWork": "ORI",
+          "role": "Camera and height/ground-placement example only. The medic identity, costume and medical equipment must not transfer to the new NPC.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": true
+        }
+      ],
+      "startedAt": "2026-12-14T16:06:05.739Z",
+      "finishedAt": "2026-12-14T16:06:43.260Z",
+      "receiptFile": "v167-armorer-east-01.json",
+      "receiptSha256": "50cdd1dff4b288bc924089a63497a36354cb39627b5850bb424fee972742d6eb",
+      "outcome": "generated",
+      "output": {
+        "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+        "bytes": 881914,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          355,
+          58,
+          888,
+          1271
+        ],
+        "alphaCounts": {
+          "zero": 1226864,
+          "low1to31": 16671,
+          "atLeast32": 329553
+        },
+        "alphaBounds128": [
+          356,
+          59,
+          887,
+          1270
+        ],
+        "originalFile": "exec-589b20d5-aa1b-484f-88b0-e99adf451e82.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v167/selection-review.json",
+        "review": "Selected by root for integration with measured 2D placement; global artistic approval remains pending."
+      }
+    },
+    {
+      "attemptId": "v167-company-east-01",
+      "subjectId": "pnj_personnel_compagnie",
+      "targetId": "pnj_personnel_compagnie__three_quarter_east",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: game-character sprite. Produce ONE full-body independent sprite of the original civilian Company administrative employee in IMAGE 1, now seen in a THREE-QUARTER elevated game view, facing EAST / screen right. Image 1 is the exact identity, clothing and accessory master; image 2 is ONLY the camera, painted rendering style, standing scale and feet placement guide. Do not copy image 2's medic identity, uniform, medical equipment or markings.\nPreserve the employee's dark brown hair in a compact low bun, adult realistic human build, worn taupe-gray tailored jacket with lapels, pale blue-gray shirt collar and cuffs, charcoal trousers, brown leather lace-up shoes, dark belt, brown leather document pouch on the character's anatomical RIGHT hip and clipped rectangular ID badge beside it. Both hands hold the same thick gray-beige industrial document tablet/clipboard in front of her waist, with cream paper/display, small top clip, dark right-edge vents and corner guards. Keep the hardware design and all existing clothing colors. No armor or uniform insignia. The face and previously hidden front details should be a restrained original reconstruction, not a celebrity likeness.\nCamera: orthographic three-quarter game camera, about 35 degrees above the horizontal; match image 2's view of head, front and right side. Nose, torso and shoes point toward screen right. Upright relaxed standing idle posture with two separated grounded feet, natural adult proportions, shoulders and hips coherent. Show crown, face, full chest, both legs and complete shoes. Right-hip pouch is visible on the near side; keep its physical side fixed. Realistic restrained 2D hand-painted industrial science-fiction sprite, crisp fine worn material textures, soft neutral upper-left lighting. Entire silhouette centered with at least eight percent clear space on every edge. True transparent background; one character only, no floor, pedestal, cast-shadow plane, scenery, framing, caption, extra views or sheet.",
+      "promptSha256": "ef90d07c466a2c0e81a0793e5c79ae05ab3c3414c77c306196c7e0281565c460",
+      "referencedImages": [
+        {
+          "path": "assets/characters/individual_v145/pnj_personnel_compagnie.png",
+          "sha256": "0171ae0b2a310001cb38df5f1002fa686c46d12a81e3a88d60332fe16c2a80cf",
+          "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+          "sourceWork": "ORI",
+          "role": "Identity, costume, materials and asymmetric carried equipment; overhead view does not prove all hidden surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+          "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+          "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+          "sourceWork": "ORI",
+          "role": "Camera and height/ground-placement example only. The medic identity, costume and medical equipment must not transfer to the new NPC.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": true
+        }
+      ],
+      "startedAt": "2026-12-14T16:06:05.739Z",
+      "finishedAt": "2026-12-14T16:07:19.747Z",
+      "receiptFile": "v167-company-east-01.json",
+      "receiptSha256": "e474984e4ec52e1f2627f1662faa0ac318a42dd0d271081005f488bad2dded2d",
+      "outcome": "generated",
+      "output": {
+        "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+        "bytes": 806444,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          375,
+          21,
+          835,
+          1291
+        ],
+        "alphaCounts": {
+          "zero": 1246582,
+          "low1to31": 13848,
+          "atLeast32": 312658
+        },
+        "alphaBounds128": [
+          375,
+          22,
+          834,
+          1290
+        ],
+        "originalFile": "exec-f501f30e-e7e0-4b62-a56f-40b54cae6849.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v167/selection-review.json",
+        "review": "Selected by root for integration with measured 2D placement; global artistic approval remains pending."
+      }
+    },
+    {
+      "attemptId": "v167-armorer-west-01",
+      "subjectId": "pnj_armurier_comptoir",
+      "targetId": "pnj_armurier_comptoir__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: character turnaround. Draw ONE new opposite-side view of the EXACT original workshop armorer NPC in IMAGE 1. IMAGE 1 is the authority for his identity, adult face, short hair, outfit, apron, utility pouches and brush. IMAGE 2 is ONLY the camera and foot-placement guide for the WEST facing view. IMAGE 3 is the original dorsal outfit reference. Physically turn the same man to face WEST / screen left, under the same orthographic elevated game camera around 35 degrees above horizontal. The camera now sees his anatomical LEFT side and front. Nose, torso and boots face left. This must be an independently drawn opposite flank, not a mirrored east image.\nPreserve the same stocky adult proportions, dark-brown short haircut, charcoal-gray rolled-sleeve work shirt, gray trousers, scuffed work boots, worn brown leather bib apron with matching straps and waist ties, brown belt, small pouch and two thin metal maintenance canisters. Critical handedness: the small stiff-bristled cleaning brush remains in his anatomical LEFT hand, now the near hand clearly visible on the viewer side. The anatomical RIGHT hand is on the far side and rests relaxed. Keep the two slim canisters and utility pouch at their same physical belt positions rather than swapping them to the opposite hip. Apron remains one continuous garment. Do not copy the medic's body or equipment from image 2.\nNatural upright idle with two separate full grounded feet, faithful consistent materials and same soft upper-left light. Restrained realistic 2D hand-painted industrial science-fiction game art, fine readable cloth and leather wear. Entire silhouette centered with at least eight percent clear space on all edges. True transparent background. No floor, counter, pedestal, shadow plane, scenery, typography, alternate view or sprite sheet. One complete west-facing armorer only.",
+      "promptSha256": "0db22f3cd4ca98a4bb4c2dcdd1b15f894255530f7c469d2f301acd3c7042b7ac",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v167-armorer-east-01",
+          "sourceOutputFile": "exec-589b20d5-aa1b-484f-88b0-e99adf451e82.png",
+          "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "role": "Earlier actual output of the same original NPC; retain identity and correct the recorded opposite-side issue."
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+          "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a",
+          "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+          "sourceWork": "ORI",
+          "role": "Camera and height/ground-placement example only. The medic identity, costume and medical equipment must not transfer to the new NPC.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": true
+        },
+        {
+          "path": "assets/characters/individual_v145/pnj_armurier_comptoir.png",
+          "sha256": "489ff68eb33248fef972207b21bce4db252f6b87c6825a32ebd1eb7171a32553",
+          "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+          "sourceWork": "ORI",
+          "role": "Identity, costume, materials and asymmetric carried equipment; overhead view does not prove all hidden surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14T16:08:15.723Z",
+      "finishedAt": "2026-12-14T16:08:56.338Z",
+      "receiptFile": "v167-armorer-west-01.json",
+      "receiptSha256": "e5bcd79ff4825f623c1dbe751bed6983b8ca088a50279d43676f6bea8cc929a1",
+      "outcome": "generated",
+      "output": {
+        "sha256": "0a41c63e790d3e91f74637d73aa226b855157f3a154b814fccbb692c69e1871e",
+        "bytes": 851802,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          302,
+          56,
+          813,
+          1269
+        ],
+        "alphaCounts": {
+          "zero": 1226674,
+          "low1to31": 14767,
+          "atLeast32": 331647
+        },
+        "alphaBounds128": [
+          303,
+          57,
+          812,
+          1268
+        ],
+        "originalFile": "exec-b04fa260-a306-40db-b44c-bdec399ee9a1.png",
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v167/selection-review.json",
+        "review": "Brush hand and belt accessories changed anatomical sides; corrected in west-02."
+      }
+    },
+    {
+      "attemptId": "v167-company-west-01",
+      "subjectId": "pnj_personnel_compagnie",
+      "targetId": "pnj_personnel_compagnie__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: character turnaround. Draw ONE new opposite-side view of the EXACT original administrative employee in IMAGE 1. IMAGE 1 is the authority for identity, face, hair, clothing, document tablet, materials and scale. IMAGE 2 is ONLY the WEST-facing camera and upright foot-placement guide. IMAGE 3 is the historical dorsal costume/accessory reference. Draw her now facing WEST / screen left in a matching orthographic elevated three-quarter game view around 35 degrees above horizontal. Her nose, chest and shoes face left; the camera now sees her anatomical LEFT side and front. Physically turn the same person: this is a newly drawn opposite flank, never a horizontal mirror.\nPreserve the same adult face, compact dark brown low bun, taupe-gray lapelled jacket, pale blue-gray shirt/cuffs, charcoal trousers, brown shoes, belt and document tablet held at waist in BOTH hands. Critical asymmetric invariant: the brown paper-filled document pouch and clipped ID badge stay on her anatomical RIGHT hip. In this left-side view that right hip is the FAR hip; the pouch may be partially occluded behind the body, but must NOT be relocated onto the visible left hip. Keep tablet top clip, cream paper face, guarded corners and right-edge vents physically consistent as the tablet turns. No added uniform emblems or equipment.\nNatural upright idle, two separate complete grounded shoes, adult proportions and height matched to image 1. Same soft neutral upper-left lighting and restrained realistic hand-painted 2D game finish. Center the whole figure with at least eight percent clear margin on all four canvas edges. True transparent background; no floor, pedestal, projected shadow plane, scenery, text label, repeated figure or sheet. One complete west-facing employee only.",
+      "promptSha256": "6bc6e5153052f0d9fb5e47d8a99386921367c47d258292eeab4d812f56a7b1b7",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v167-company-east-01",
+          "sourceOutputFile": "exec-f501f30e-e7e0-4b62-a56f-40b54cae6849.png",
+          "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "role": "Earlier actual output of the same original NPC; retain identity and correct the recorded opposite-side issue."
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+          "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a",
+          "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+          "sourceWork": "ORI",
+          "role": "Camera and height/ground-placement example only. The medic identity, costume and medical equipment must not transfer to the new NPC.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": true
+        },
+        {
+          "path": "assets/characters/individual_v145/pnj_personnel_compagnie.png",
+          "sha256": "0171ae0b2a310001cb38df5f1002fa686c46d12a81e3a88d60332fe16c2a80cf",
+          "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+          "sourceWork": "ORI",
+          "role": "Identity, costume, materials and asymmetric carried equipment; overhead view does not prove all hidden surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14T16:08:15.723Z",
+      "finishedAt": "2026-12-14T16:09:31.916Z",
+      "receiptFile": "v167-company-west-01.json",
+      "receiptSha256": "e24fa49327e6c5a5a0a25a27a04239e3799bd67b10bd3727f8a142c6eeb1c15d",
+      "outcome": "generated",
+      "output": {
+        "sha256": "803c4f917962eeb97e49fb5dad35cd4982afc166d70b094dcb45123b44d65d0a",
+        "bytes": 734686,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          336,
+          24,
+          762,
+          1277
+        ],
+        "alphaCounts": {
+          "zero": 1267493,
+          "low1to31": 13212,
+          "atLeast32": 292383
+        },
+        "alphaBounds128": [
+          337,
+          24,
+          761,
+          1276
+        ],
+        "originalFile": "exec-0db229c4-b655-4cb9-84d0-009255909bf5.png",
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v167/selection-review.json",
+        "review": "Tablet vent grille and metal module appeared mirrored on near edge; corrected in west-02."
+      }
+    },
+    {
+      "attemptId": "v167-armorer-west-02",
+      "subjectId": "pnj_armurier_comptoir",
+      "targetId": "pnj_armurier_comptoir__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise character edit. Correct ONLY the anatomical handedness and belt accessory placement of the WEST-facing original workshop NPC in IMAGE 1. Preserve his face, hairstyle, west-facing torso/head/boots, camera, scale, outfit, apron, materials and lighting. IMAGE 2 shows the correct physical positions of these accessories on the SAME person in the east-facing view.\nIMAGE 1 incorrectly mirrors the hands and belt accessories. Required correction in its west-facing camera: the NEAR ARM, on the RIGHT-HAND SIDE OF THE PICTURE, is his anatomical LEFT arm. Bend THAT near arm forward and place the small cleaning BRUSH in THAT near hand, clearly in front of his apron. The FAR ARM, on the LEFT-HAND SIDE OF THE PICTURE, is his anatomical RIGHT arm: lower it relaxed and EMPTY, with natural fingers. There must be exactly ONE brush and it must be held by the near left hand. Keep two separate anatomically credible arms and hands; do not exchange the sleeves or turn the body.\nThe small brown tool pouch and two thin metal maintenance canisters belong to the anatomical RIGHT FRONT HIP as established in IMAGE 2. In IMAGE 1's west-facing view they must move around onto the FAR LEFT SIDE OF THE PICTURE, on the far hip and partially occluded by torso/apron/arm as physically appropriate. The NEAR HIP ON THE RIGHT SIDE OF THE PICTURE must have NO pouch or canisters; leave only the plain belt and apron waist tie there. Keep the apron front whole, with straps continuous. Preserve their original material and size; do not invent extra tools.\nOne corrected complete full-body west-facing sprite, same head and full boots, natural grounded stance. True transparent background, no scenery or floor, no shadow plane, no text or alternate view. Do not horizontally flip the image and do not change the viewing direction.",
+      "promptSha256": "8782d4317d478ab1db3a6e2de665a0d93146f0d6180d0645df0a974076acdfe9",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v167-armorer-west-01",
+          "sourceOutputFile": "exec-b04fa260-a306-40db-b44c-bdec399ee9a1.png",
+          "sha256": "0a41c63e790d3e91f74637d73aa226b855157f3a154b814fccbb692c69e1871e",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "role": "Earlier actual output of the same original NPC; retain identity and correct the recorded opposite-side issue."
+        },
+        {
+          "sourceAttemptId": "v167-armorer-east-01",
+          "sourceOutputFile": "exec-589b20d5-aa1b-484f-88b0-e99adf451e82.png",
+          "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "role": "Earlier actual output of the same original NPC; retain identity and correct the recorded opposite-side issue."
+        }
+      ],
+      "startedAt": "2026-12-14T16:10:46.393Z",
+      "finishedAt": "2026-12-14T16:11:22.035Z",
+      "receiptFile": "v167-armorer-west-02.json",
+      "receiptSha256": "d3d4b828b0ba2aff47fb49fbf1c753f90c1fe6e6d7c3bd9c28ce06b958235207",
+      "outcome": "generated",
+      "output": {
+        "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0",
+        "bytes": 904377,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          363,
+          55,
+          812,
+          1285
+        ],
+        "alphaCounts": {
+          "zero": 1209253,
+          "low1to31": 12231,
+          "atLeast32": 351604
+        },
+        "alphaBounds128": [
+          364,
+          56,
+          811,
+          1284
+        ],
+        "originalFile": "exec-56438adc-8d57-4a8f-be2e-de822fa5bc95.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v167/selection-review.json",
+        "review": "Selected by root for integration with measured 2D placement; global artistic approval remains pending."
+      },
+      "correctsAttemptId": "v167-armorer-west-01"
+    },
+    {
+      "attemptId": "v167-company-west-02",
+      "subjectId": "pnj_personnel_compagnie",
+      "targetId": "pnj_personnel_compagnie__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise accessory correction. Edit ONLY the document-tablet hardware in IMAGE 1. Preserve every feature of the west-facing woman's body, face, hair, taupe jacket, shirt, trousers, belt, far-side right-hip document pouch, grounded shoes, camera and lighting. Keep her facing screen left. IMAGE 2 shows the SAME tablet in her hands in the opposite east view and establishes the tablet's physical hardware positions.\nThe tablet in IMAGE 1 has mistakenly mirrored its asymmetric vent grille and silver side module. Correct those hardware positions by treating the tablet as a rigid real object carried with its owner as she turns 180 degrees. In IMAGE 2 the vent grille and silver module belong on the device's physical RIGHT LONG EDGE, next to her anatomical right hand. In this west view, her right hand is the FAR HAND at the UPPER EDGE OF THE TABLET in the picture. Place the vent grille and silver module along that FAR UPPER LONG EDGE, beside that far hand; let the hand partly occlude them if natural. The NEAR LOWER EDGE by her near anatomical LEFT hand must be plain gray casing without a vent grille or silver module. Move both features; do not duplicate them. Keep the same cream paper panel, top short-edge dark clip, four guards, proportions and thickness. The device is still held by both hands in the same comfortable idle position, and is not flipped upside down or turned back toward screen right. No added screen graphics or text.\nOnly the tablet hardware arrangement and minimal hand overlap needed to hold it may change. Everything else remains the identical full-body west-facing civilian. True transparent background, no scene, no floor, no shadow plane, no extra view, no caption.",
+      "promptSha256": "ea2e1933b917bb41fe0190a0fc4a7a5f2fe9bc1ebb045f2e34bbdd949509eff8",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v167-company-west-01",
+          "sourceOutputFile": "exec-0db229c4-b655-4cb9-84d0-009255909bf5.png",
+          "sha256": "803c4f917962eeb97e49fb5dad35cd4982afc166d70b094dcb45123b44d65d0a",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "role": "Earlier actual output of the same original NPC; retain identity and correct the recorded opposite-side issue."
+        },
+        {
+          "sourceAttemptId": "v167-company-east-01",
+          "sourceOutputFile": "exec-f501f30e-e7e0-4b62-a56f-40b54cae6849.png",
+          "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "role": "Earlier actual output of the same original NPC; retain identity and correct the recorded opposite-side issue."
+        }
+      ],
+      "startedAt": "2026-12-14T16:12:07.761Z",
+      "finishedAt": "2026-12-14T16:12:43.113Z",
+      "receiptFile": "v167-company-west-02.json",
+      "receiptSha256": "c555ce5086d65f0511f783fdc6e48570122e331a6051dde7ad8b06030fc9ad63",
+      "outcome": "generated",
+      "output": {
+        "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07",
+        "bytes": 727420,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          334,
+          23,
+          771,
+          1292
+        ],
+        "alphaCounts": {
+          "zero": 1255524,
+          "low1to31": 12589,
+          "atLeast32": 304975
+        },
+        "alphaBounds128": [
+          335,
+          24,
+          770,
+          1291
+        ],
+        "originalFile": "exec-91fbf004-d317-416f-8edc-fa41bff7bd4a.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v167/selection-review.json",
+        "review": "Selected by root for integration with measured 2D placement; global artistic approval remains pending."
+      },
+      "correctsAttemptId": "v167-company-west-01"
+    }
+  ],
+  "sourceCaveats": [
+    "No new canonical identity, weapon artwork or gameplay entity.",
+    "Identity references are original V145 project illustrations. V162 medic PNGs supply camera/style only.",
+    "Both initial west views were replaced after directional accessory QA; these are successful tool outputs, not service refusals.",
+    "Every selected output is copied byte for byte; narrow margins and faint alpha residue remain disclosed.",
+    "Future complete animation, artistic review and human browser verification remain separate."
+  ]
+}

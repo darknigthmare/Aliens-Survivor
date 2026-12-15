@@ -1,0 +1,632 @@
+{
+  "version": 152,
+  "date": "2026-12-13",
+  "scope": "Source-specific three-quarter views for existing Auriga, Romulus, Fireteam Elite and Isolation subjects; an explicit historical QA correction and a projected terrain-cache fix.",
+  "referencePolicy": "Source images inspected locally. Repository holds source URLs/hashes and exact prompts, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_f97_facehugger",
+        "url": "https://www.avpgalaxy.net/alien-movies/alien-life-cycle/facehugger/",
+        "type": "secondary_host_of_primary_production_image_and_film_frame"
+      },
+      {
+        "subjectId": "fr_f97_facehugger",
+        "url": "https://www.avpgalaxy.net/website/interviews/alec-gillis-tom-woodruff-2/",
+        "type": "primary_creator_interview"
+      },
+      {
+        "subjectId": "fr_facehugger_swarm",
+        "url": "https://www.wetaworkshop.com/projects/alien-romulus",
+        "type": "primary_practical_effects_creator",
+        "note": "Weta Workshop states it made the Romulus Facehuggers and identifies running, attack, comfort and other practical versions. These images document living puppets, not the rotten variant."
+      },
+      {
+        "subjectId": "fr_facehugger_swarm",
+        "url": "https://www.wetaworkshop.com/projects/alien-romulus/gallery",
+        "type": "primary_creator_gallery",
+        "note": "Direct Weta source for all inspected reference photographs; original JPG URLs extracted from observed gallery image attributes."
+      },
+      {
+        "subjectId": "fr_fte_synth_warden",
+        "url": "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "type": "released_game_screenshot_host",
+        "note": "The actual released-game frame labels the central subject SYNTH WARDEN. The screenshot, not secondary guide prose, is the visual authority. Its cap, pale chest/shin plates and rifle replace the tentative interpretation of the earlier promotional formation."
+      },
+      {
+        "subjectId": "fr_fte_synth_warden",
+        "url": "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+        "type": "relay_of_primary_official_promo",
+        "note": "Official Cold Iron 2021 formation inspected as context only. The third figure differs from the labeled released-game Warden. Not supplied to the generation call and not used to combine costumes."
+      },
+      {
+        "subjectId": "fr_fte_synth_warden",
+        "url": "https://www.avpcentral.com/combat-androids",
+        "type": "larger_copy_of_primary_official_promo",
+        "note": "Same formation, not an independent angle; visual evidence only."
+      }
+    ],
+    "images": [
+      {
+        "filename": "AlienRomulus_Manufacture_010.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/96913-d4116ca7/AlienRomulus_Manufacture_010.jpg",
+        "sha256": "d3154e8c6fe46b7bd2bba23f414c379546d2b3a027de1449378e7b6c8b03bc36",
+        "bytes": 185529,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": false,
+        "observation": "Primary frontal dorsal view of a comfort puppet wrapped around a performer. Supports dark dorsal relief and body surface, but limbs/tail partly occluded. Inspected; not supplied to the generation calls."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_003.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/96881-c9351ecd/AlienRomulus_Manufacture_003.jpg",
+        "sha256": "79a645b4fa4b71fd3ad06ffc8654374f1a64458276bbaa264d35e0ec6861d451",
+        "bytes": 140197,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": false,
+        "observation": "Inspected and excluded: performer holding F44AA rifle, not Facehugger anatomy."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_009.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/96899-b80f1447/AlienRomulus_Manufacture_009.jpg",
+        "sha256": "9127a018d0891022d832d954b6ae6c4e307f3eecd79fd206b161abf6c2e93595",
+        "bytes": 149336,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": false,
+        "observation": "Primary side view of an operated puppet near a performer, supporting colour transition, joint anatomy and tail segmentation. Some occlusion; black control rod is not anatomy. Inspected; not supplied to the generation calls."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_016.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/97398-f90c4007/AlienRomulus_Manufacture_016.jpg",
+        "sha256": "26f1138649d3b82248a24f9bae5740dfec05b3f96d2629de5d277a3fd4f65a67",
+        "bytes": 147624,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": true,
+        "observation": "Primary full-puppet ventral view with all eight limbs and entire straight tapering tail visible. Tail extends several times the compact central body length including the sacs. Puppeteers, controls and stand excluded. No metric camera calibration."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_001.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/96883-4b8a1089/AlienRomulus_Manufacture_001.jpg",
+        "sha256": "3eecf2bdab98b0c05036233b50fc5beacdcd7f1a52924c0a50619bbe12dcb31b",
+        "bytes": 132311,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": false,
+        "observation": "Inspected and excluded: F44AA rifle prop, not Facehugger anatomy."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_004.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/96885-71c94340/AlienRomulus_Manufacture_004.jpg",
+        "sha256": "e6a148476360c5083f998efab90fc92be3af2d3e9b25929b09c059dce834c7c6",
+        "bytes": 161409,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": false,
+        "observation": "Inspected and excluded: performer aiming F44AA rifle, not Facehugger anatomy."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_007.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/96879-99fc5e46/AlienRomulus_Manufacture_007.jpg",
+        "sha256": "955b9fa229aee1cf4cc91908adf071797cc5c5a7d998d4be691fe4a7e9d54a88",
+        "bytes": 111122,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": false,
+        "observation": "Inspected and excluded: F44AA rifle prop, not Facehugger anatomy."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_012.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/97009-617a4843/AlienRomulus_Manufacture_012.jpg",
+        "sha256": "f4df71935ec218da2b9347d2996308642552da50973f609048b24bed18625752",
+        "bytes": 165217,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": true,
+        "observation": "Primary underside view of an operated living puppet. Four distinct limb roots and four separate tips on each side (eight total), paired rear sacs, ventral structures and curled complete tail. Used for limb count and tail design only, not as the dorsal surface. Black control pole and wires excluded."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_011.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/96914-8ca42540/AlienRomulus_Manufacture_011.jpg",
+        "sha256": "d2717aa13c0f388b240494e18548822b75e9cd27412d21e4f9764eb04bf5bea2",
+        "bytes": 195581,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": true,
+        "observation": "Primary dorsal/side view of a living comfort puppet on a performer: dark olive-brown wrinkled dorsal surface, rounded segmented central ridge, thick roots, long dark-to-amber limbs and large taupe rear sac. Body relief visible; some legs and tail occluded by wrapping pose."
+      },
+      {
+        "filename": "AlienRomulus_Manufacture_008.jpg",
+        "url": "https://www.wetaworkshop.com/web/image/96900-f7186ded/AlienRomulus_Manufacture_008.jpg",
+        "sha256": "178752cd1e06ed7622afdac638af79230c9cb0671b009400845e23521d08ac28",
+        "bytes": 166888,
+        "inspected": true,
+        "subjectId": "fr_facehugger_swarm",
+        "selectedInGeneration": true,
+        "observation": "Primary side/oblique operated-puppet view, showing joint bends, side thickness, dark dorsal body transitioning to tan distal fingers and segmented tapering tail. Partly occluded; people and black control rod excluded."
+      },
+      {
+        "filename": "warden_game.jpg",
+        "url": "https://www.gamespot.com/a/uploads/original/1601/16018044/3872034-afesynths%282%29.jpg",
+        "sha256": "69dc75d62b0f78c971ae9200ebd68fd34b822e205e92f0ae484a78b78234b969",
+        "bytes": 90625,
+        "dimensions": [
+          1280,
+          720
+        ],
+        "inspected": true,
+        "subjectId": "fr_fte_synth_warden",
+        "selectedInGeneration": true,
+        "observation": "One full-length released-game Warden clearly identified by the SYNTH WARDEN HUD label. Dark baseball cap with small gold emblem, pale synthetic face, off-white chest and shin armor, dark gray padded suit and boots, rifle held across chest. Foreground player excluded. Weapon/chest partly obscured by firing effects; no calibrated side or rear view."
+      },
+      {
+        "filename": "fte_synth_formation.jpg",
+        "url": "https://www.avpcentral.com/images/combat-androids/aliens-fireteam-elite-security-synthetics.jpg",
+        "sha256": "69a1b512379114294e6bed3c571e6912322bdf669aca1704905bac78c22391b0",
+        "bytes": 109573,
+        "dimensions": [
+          1150,
+          750
+        ],
+        "inspected": true,
+        "subjectId": "fr_fte_synth_warden",
+        "selectedInGeneration": false,
+        "observation": "Official promotional formation. Third dark synth with raised compact weapon differs from the final-game labeled Warden; tentative role interpretation discarded before any generation."
+      },
+      {
+        "filename": "fte_synth_preview.webp",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2021/07/fireteam-preview-01-701x394.webp",
+        "sha256": "b9f3ed44cd85a43c7d17c084637108f84ecd26d50794d72cc0571e9f1df3abc8",
+        "bytes": 29362,
+        "dimensions": [
+          701,
+          394
+        ],
+        "inspected": true,
+        "subjectId": "fr_fte_synth_warden",
+        "selectedInGeneration": false,
+        "observation": "Same promotional composition with Cold Iron/20th Century attribution. Not a second independent view and not supplied to imagegen."
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "Les références anatomiques de la correction Auriga sont celles inspectées dans V151 ; seul le PNG historique rejeté a été fourni comme cible à l’outil V152.",
+    "La correction historique est tracée comme historical_generated_view et ne devient pas rétroactivement un export sélectionné V151.",
+    "La recherche Isolation n’a pas donné de nouvelle référence utilisable ; aucune génération pour cette cible.",
+    "Une seule nouvelle image a été générée dans cette branche de travail : Warden FTE. Crusher FTE et Working Joe Hazard sont différés faute de références, sans appel et sans refus.",
+    "Le Warden final de la capture identifiée en jeu a priorité sur la formation promotionnelle. Aucun prompt comportant le premier brouillon de costume sombre/tête nue n’a été envoyé.",
+    "Les photographies de référence restent dans scratch ; seuls leurs URLs, empreintes et observations peuvent être intégrés au dépôt.",
+    "La génération reste GENERATED_REVIEW_PENDING, sans validation artistique ni certification 1:1."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_f97_facehugger__three_quarter_east:1",
+      "targetId": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "kind": "targeted_correction_from_historical_qa_rejection",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one individual transparent game sprite for Aliens: Survivor, Alien Resurrection (1997) Auriga Facehugger, elevated orthographic three-quarter view facing screen right.\nInput image 1 is the edit target: the previously generated draft, not a film reference. Preserve its body, breathing sacs, dorsal folds, pale beige leathery material, closed upper/front surface, complete curled tail, lighting, image framing and overall camera angle.\n\nONE TARGETED ANATOMICAL CORRECTION: this draft currently has FOUR near-side legs below the body and THREE far-side legs above/right of the body. Add the MISSING FOURTH FAR-SIDE LEG so there are exactly EIGHT articulated finger-like legs in total, FOUR on each side, each individually traceable and ending in its own separate rounded fingertip. Retain the existing four near-side legs and three far-side legs.\nPlace the new rear far-side leg behind the leftmost existing far-side leg, rooted on the far-side thoracic rail just in front of the rear breathing sac. Let it arch into the unused transparent space above and slightly left of the body with a distinct bent knuckle and a separate visible fingertip. Do not join it to the tail or a breathing sac. Separate the four far-side limbs enough that none hides another and all four distal tips can be counted. Extend the transparent margin upward if necessary to keep this new leg completely in frame.\nFinal anatomy: four near legs plus four far legs plus ONE tail, no ninth leg, no duplicated tail, no detached parts. The underside opening stays concealed beneath the body. Preserve true transparent alpha; do not paint a checkerboard, a ground plane, a cast shadow, labels or numbers. This is a restrained correction of the supplied sprite, with no change of species or costume.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-c918a29c-e7ec-4e38-9422-180009bf1643.png",
+          "kind": "historical_generated_view",
+          "sourceJournal": "data/generation-individual-sprites-v151.json",
+          "originalFile": "exec-c918a29c-e7ec-4e38-9422-180009bf1643.png",
+          "sha256": "cefa819da3a6e677b00d16f26e9fff6fdf313c6fc140aef0462e3a57c3ca5c9f"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "subjectId": "fr_f97_facehugger",
+        "reviewer": "v152_audit",
+        "reviewType": "independent_visual_QA",
+        "sha256": "3ee6fdab6d874fa07102da514b94a2c1724d27c6170c9d3abe726e949c684079",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alpha32Bounds": [
+          19,
+          8,
+          1749,
+          847
+        ],
+        "countedLimbs": {
+          "nearSide": 4,
+          "farSide": 4,
+          "total": 8
+        },
+        "limbTraceObservations": [
+          "Near side: four separate legs can be followed from the lower body border to four distinct contact tips, at approximate pixel positions (463,690), (707,800), (1255,832), (1710,683).",
+          "Far side: four separate legs are visible above the body. The added far-rear leg emerges behind the rear dorsal area, bends up near (700,18), and ends near (562,177). Three other far-side tips appear near (1182,212), (1460,330) and (1717,464).",
+          "The two rightmost far-side legs overlap in projection around their middle segments, but their roots and four separate tips remain distinguishable; no branching into extra digits was observed."
+        ],
+        "tail": "Single continuous segmented tail curves to the left and returns toward a distinct tapered tip near (319,657), separate from legs. Tail base and terminal tip visible.",
+        "framing": {
+          "bodyAndTipsComplete": true,
+          "opaqueEdgePixelsAtAlpha32": 0,
+          "note": "The high far-rear knee has only 8 px of alpha>=32 top padding. Narrow margins, but no opaque body clipping was found. Sparse near-transparent output noise reaches the outer border."
+        },
+        "perspective": "Oblique dorsal-plus-near-flank view consistent with a three-quarter game sprite. Exact camera angle is not measurable from the raster.",
+        "transparency": "RGBA with alpha 0..255 and transparent external region; no floor/background panel. Subtle low-alpha edge noise is present, also seen in the initial generated image family.",
+        "decision": "usable_geometry_review_pending",
+        "artisticallyApproved": false,
+        "canonicalFidelityCertified": false,
+        "scopeLimit": "This review independently checks the requested anatomy correction, full framing, count and alpha. It does not certify 1:1 Auriga prop fidelity or a complete animation cycle.",
+        "proposedEntryConfiguration": {
+          "anchor": [
+            0.6,
+            0.6
+          ],
+          "widthFactor": 5.4,
+          "headingMode": "flip-x",
+          "anchorNote": "Approximate projected ground centre under the compact torso, at image pixel (1064,532). It lies within the eight-tip support polygon rather than on a leg or at the midpoint of the tail-inclusive image. Tail does not determine the contact pivot.",
+          "scaleNote": "Keep historical widthFactor 5.4. At enemy radius 6, full sprite width remains 32.4 game units; geometry still uses its native aspect ratio. This preserves functional scale without asserting a photogrammetric size calibration."
+        }
+      },
+      "output": {
+        "originalFile": "exec-aa9a96a1-accf-445f-8843-8b32c76c4c96.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          19,
+          8,
+          1749,
+          847
+        ],
+        "alphaCounts": {
+          "zero": 1080670,
+          "low1to31": 27146,
+          "atLeast32": 465722
+        },
+        "sha256": "3ee6fdab6d874fa07102da514b94a2c1724d27c6170c9d3abe726e949c684079",
+        "bytes": 1270380,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v152/fr_f97_facehugger__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_facehugger_swarm__three_quarter_east:1",
+      "targetId": "fr_facehugger_swarm__three_quarter_east",
+      "subjectId": "fr_facehugger_swarm",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent HD game sprite for Aliens: Survivor. Subject fr_facehugger_swarm, the living Facehugger made by Weta Workshop for Alien: Romulus (2024).\nPrimary request: produce a faithful reference-based reconstruction in one new grounded crawling pose, shown in a near-orthographic three-quarter game view from approximately 35 degrees above the ground, facing screen-right/east. The dorsal surface and near flank must both be visible. This is one creature only, isolated, whole body, not a scene or a character sheet.\nReference roles: image 1 (Manufacture_011) is authoritative for the dark olive-brown dorsal body, leathery wrinkles, rounded segmented central dorsal ridge, bulky limb roots, taupe-brown paired rear air sacs and amber-tan ends of the long fingerlike limbs. Image 2 (Manufacture_012) shows the underside: use it only to understand the four distinct limb attachments on each side, eight articulated legs in total, the paired rear sacs and tapering tail; do not put its ventral structures on the dorsal surface. Image 3 (Manufacture_016) establishes the very long thin tail relative to the compact body and the complete eight-limb silhouette. Image 4 (Manufacture_008) shows side thickness, joint bends, dorsal-to-ventral colour transition and tail segmentation. The people, support poles, wires, puppet controls and room are not part of the subject.\nAnatomy: match the Romulus practical puppet proportions rather than an adult xenomorph. Compact flattened body with the dark rounded dorsal ridge; two large soft oval air sacs beside the rear tail base. Exactly eight long articulated fingerlike legs: four independently attached legs on the near side and four independently attached legs on the far side. Each leg has its own continuous limb path, knuckles and one separate visible tapered fingertip. Arrange all four far legs and all four near legs so that all eight tips are individually countable; no fused or branching legs, no leg hidden behind another and no missing rear leg. Preserve the reference leg lengths and thick roots tapering to narrow amber-tan fingers. No eyes, human face, adult head, extra claws, wings, horns or invented armour. The underside is facing down toward the implied ground, with no ventral opening shown on top.\nPose: a natural low crawling ready stance, body held just above the ground by bent legs, near legs stepping slightly forward and far legs offset enough to be counted. Front end directed east. Keep the whole silhouette stable and readable. The long segmented tail begins centrally between the rear sacs, sweeps behind toward screen-left in one generous shallow S curve and tapers continuously to a fine intact tip. Keep the tail fully within the frame, separated from all eight legs and the body outline; maintain the reference tail length, several times the compact central body length. Do not shorten it or turn it into a thick adult xenomorph tail.\nRendering: highly detailed restrained 2D game illustration with realistic practical-creature materials and a clean silhouette, legible at small gameplay size. Muted dark olive, brown and tan palette from the photographs; subtle moist highlights, neutral diffuse light and readable joint shading. Maintain the reference body-to-leg and body-to-tail proportions. Single static pose only.\nComposition: wide landscape canvas, one creature occupying most of it with at least 6 percent clear padding around the entire tail and every limb tip. No clipping and no extreme foreshortening. Clear transparent gaps between adjacent limbs. Keep the body on the right half to leave room for the tail.\nBackground: fully transparent RGBA. No background colour, floor, platform, cast-shadow oval, people, props, other creatures, blood, text, logo, watermark, UI or effects.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "AlienRomulus_Manufacture_011.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "AlienRomulus_Manufacture_012.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "AlienRomulus_Manufacture_016.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "AlienRomulus_Manufacture_008.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "decision": "reject_qa_proportions",
+        "countedLimbs": {
+          "nearSide": 4,
+          "farSide": 4,
+          "total": 8
+        },
+        "observations": [
+          "Eight independent articulated legs, both sacs and clear dorsal relief present; no missing or fused limb.",
+          "Body framing and transparent background are usable, but the projected tail is visibly short relative to the compact body compared with Weta Manufacture_016.",
+          "One targeted tail-length correction requested; no moderation error occurred."
+        ],
+        "limitations": [
+          "Primary source photographs show practical Romulus puppets in different operation poses; the crawling three-quarter pose is reconstructed, not a directly photographed film-frame pose.",
+          "Eight legs and the complete corrected tail are visible, but exact body-to-limb metrics and camera elevation are not photogrammetrically calibrated.",
+          "The final tail is materially closer to the long whole-puppet reference; no 1:1 proportion certification is claimed.",
+          "Single static east-facing pose only. This supplements the three-quarter display; preserve the existing Romulus dorsal feel/pass/step cycle.",
+          "Generated interpretation remains GENERATED_REVIEW_PENDING; artisticallyApproved false."
+        ]
+      },
+      "output": {
+        "originalFile": "exec-8d7d08a7-a9fd-4597-b839-5373acee4e35.png",
+        "dimensions": [
+          1920,
+          819
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          37,
+          100,
+          1855,
+          762
+        ],
+        "alphaCounts": {
+          "zero": 1259180,
+          "low1to31": 35248,
+          "atLeast32": 278052
+        },
+        "sha256": "b16fe713584614e622d8a1460bc55e71b58eea6903a65a985847965cc9c61e6b",
+        "bytes": 850701,
+        "disposition": "rejected_qa_not_exported"
+      }
+    },
+    {
+      "attemptId": "fr_facehugger_swarm__three_quarter_east:2",
+      "targetId": "fr_facehugger_swarm__three_quarter_east",
+      "subjectId": "fr_facehugger_swarm",
+      "projection": "three-quarter",
+      "kind": "targeted_qa_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Edit image 1 only: it is the existing transparent three-quarter east-facing Romulus Facehugger game sprite. This is a targeted anatomy-proportion correction, not a new character or pose.\nPreserve the complete existing body, dorsal ridge, paired rear sacs, all eight legs, their eight separate tips, limb roots, joint bends, pose, east-facing orientation, approximately 35-degree elevated view, colours, texture and lighting. Keep exactly four near-side and four far-side legs. Do not add, remove, merge, move or redesign any leg.\nCorrect only the tail length and composition needed to fit it. The current tail is materially shorter relative to the body than the Weta Workshop whole-puppet reference in image 2 (Manufacture_016). The body in that reference includes the compact central torso plus its paired sacs; its narrow tail is several times that body length. Make the current tail about 1.7 times its current centreline length, preserving the existing thin tapered segmented Romulus tail design and its current tail-base attachment. Extend it farther behind to screen-left in a broad graceful shallow S curve; leave the distal tip fully visible and keep all of the tail separate from all eight legs. The final tail should have a centreline length around three to three-and-a-half times the central body length including the rear sacs, consistent with the source puppet. Do not make it thicker, add branches, put spikes on it or curl it over the body. The photographed stand, wires and people in image 2 are not anatomy.\nUse a wider landscape canvas, or uniformly reduce the preserved whole creature within the canvas if necessary, so the complete enlarged tail and all eight unchanged leg tips fit with at least 5 percent transparent padding on every edge. Do not crop or cut off any extremity. Preserve the existing high-quality realistic 2D game illustration and material treatment. One creature, one static pose. Fully transparent RGBA background, with no background, floor, shadow oval, props, text, frame or effects.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-8d7d08a7-a9fd-4597-b839-5373acee4e35.png",
+          "kind": "generated_view"
+        },
+        {
+          "file": "AlienRomulus_Manufacture_016.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "reviewStatus": "completed",
+        "decision": "select_review_pending",
+        "countedLimbs": {
+          "nearSide": 4,
+          "farSide": 4,
+          "total": 8
+        },
+        "observations": [
+          "Four near-side legs with separate tips and four far-side legs with separate tips remain traceable; no missing or branching limb observed.",
+          "Long thin tail now extends left in a complete shallow S and remains separate from the body and all legs. The selected source puppet has the same narrow annulated tail type.",
+          "Dark olive-brown dorsal ridge, bulky roots, amber-tan distal fingers and paired taupe rear sacs are retained. Underside structures are not drawn on the back.",
+          "RGBA alpha 0..255; alpha>=32 bounds [61,89,2110,663] lie fully inside the 2172x724 image. Clear margin is narrower than the requested 5 percent at left/right, but no anatomy is clipped.",
+          "Native Canvas light/dark diagnostic inspected: no opaque background panel and no coloured RGB halo in the actual alpha-composited image. Original PNG unchanged."
+        ],
+        "limitations": [
+          "Primary source photographs show practical Romulus puppets in different operation poses; the crawling three-quarter pose is reconstructed, not a directly photographed film-frame pose.",
+          "Eight legs and the complete corrected tail are visible, but exact body-to-limb metrics and camera elevation are not photogrammetrically calibrated.",
+          "The final tail is materially closer to the long whole-puppet reference; no 1:1 proportion certification is claimed.",
+          "Single static east-facing pose only. This supplements the three-quarter display; preserve the existing Romulus dorsal feel/pass/step cycle.",
+          "Generated interpretation remains GENERATED_REVIEW_PENDING; artisticallyApproved false."
+        ],
+        "diagnosticComposite": "/workspace/scratch/ef05ec11f48c/references_v152/audit/romulus_alpha_composite.png",
+        "artisticallyApproved": false
+      },
+      "output": {
+        "originalFile": "exec-e5e56c7d-c776-4479-a93e-5fb55aec7d38.png",
+        "dimensions": [
+          2172,
+          724
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          61,
+          89,
+          2110,
+          663
+        ],
+        "alphaCounts": {
+          "zero": 1314042,
+          "low1to31": 26799,
+          "atLeast32": 231687
+        },
+        "sha256": "8a1cf5bcbfcf710db995f898fc1f0ca1152087cae009670adeaa32fd809d30ac",
+        "bytes": 724744,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_fte_synth_warden__three_quarter_east:1",
+      "targetId": "fr_fte_synth_warden__three_quarter_east",
+      "subjectId": "fr_fte_synth_warden",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent HD painted 2D game enemy sprite for Aliens: Survivor.\n\nCreate one new full-body THREE-QUARTER gameplay sprite of the WARDEN SYNTHETIC from ALIENS: FIRETEAM ELITE (2021), faithful to its released-game appearance.\nInput image 1 is a primary VISUAL REFERENCE from the released game. The correct subject is the complete humanoid at the center-right beneath the in-game label \"SYNTH WARDEN\". Use ONLY that android as a design reference. Ignore the foreground player, UI, yellow targeting outline, bullets, smoke and background.\n\nIdentity and materials: pale blue-gray synthetic human face, impassive expression; dark olive-charcoal baseball CAP with a short curved visor and small gold W-shaped emblem, exactly as visible. Dark gray fitted industrial combat suit, dark shoulder armor, off-white/light-gray chest armor, broad dark utility belt, dark padded segmented thighs and knee protection, off-white angular shin guards and dark heavy boots. Preserve the source's realistic human proportions, modest industrial armor thickness, pale hands and restrained material colors. This is the cap-wearing Warden, without a helmet or exposed robot skull.\n\nWeapon: reproduce the light-gray and dark compact military RIFLE seen across the reference android's chest, with its utilitarian blocky body, open upper frame and short barrel. Hold it in a normal two-handed ready pose, right hand on trigger grip, left hand supporting the fore-end, muzzle directed toward screen RIGHT. Keep the weapon wholly visible. No firing, muzzle flash, smoke or impact effects; do not borrow the foreground player's weapon.\n\nCamera and pose: one complete standing character, facing screen RIGHT/east, body turned enough to show front and one side. Orthographic elevated three-quarter camera, approximately 35 degrees above the horizontal ground, visibly looking down over the top of the cap and shoulders. Two clearly separated feet grounded at the same level. Keep the upper and lower body in one coherent elevated perspective, not a frontal portrait and not a flat top-down silhouette. Do not copy the screenshot composition.\n\nStyle: clean detailed painted HD game sprite with restrained cinematic materials, subtle surface wear, soft neutral illumination and readable edges. Accurately retain the source design where visible. Do not add ornate equipment, extra armor, new insignia or imaginary weapons.\n\nComposition: one character only, full body and whole rifle centered in a tall portrait canvas, comfortable transparent margin around every extremity, feet near the bottom. Actual transparent background with clean alpha. No floor, no scenery, no cast shadow, no aura, no labels, no border, no watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "warden_game.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "subjectId": "fr_fte_synth_warden",
+        "reviewer": "v152_audit",
+        "reviewType": "independent_visual_QA",
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-746e8da5-273e-49ca-b098-1992b7bf9032.png",
+        "sha256": "d492c1296f73ac93e3431c6e39febb3615bc54c7b3316655f010995bad0e5cb2",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alpha32Bounds": [
+          175,
+          25,
+          930,
+          1522
+        ],
+        "inspectedSource": "/workspace/scratch/ef05ec11f48c/references_v152/sources/warden_game.jpg",
+        "diagnosticComposite": "/workspace/scratch/ef05ec11f48c/references_v152/audit/warden_alpha_composite.png",
+        "observations": [
+          "The supplied shipped-game screenshot is explicitly labelled SYNTH WARDEN and shows the cap, pale face, dark suit, light chest and shin plates, shoulder insignia and held rifle used by this reconstruction.",
+          "Generated figure retains the dark cap and gold W insignia, pale artificial face, light chest/forearm/shin plates, dark fabric trousers and boots. Two complete arms and legs, full muzzle and both boots remain inside the image.",
+          "Right hand holds the firing grip; left hand supports the rifle fore-end. Asymmetrical firearm handling and thigh gear mean horizontal mirroring is not appropriate.",
+          "Body is turned toward screen-right with front and near side visible; cap crown, shoulders and rifle top convey elevation. Exact 35-degree angle is not calibrated.",
+          "Native Canvas composites on light and dark backgrounds have clean transparency. The smoky raw RGB background is absent after alpha compositing."
+        ],
+        "limitations": [
+          "Single small released-game view with combat effects; seam patterns, face, insignia and rifle mechanical details remain reconstruction.",
+          "One static pose; no exact 1:1 approval and no complete animation cycle."
+        ],
+        "decision": "usable_geometry_review_pending",
+        "artisticallyApproved": false,
+        "reviewStatus": "completed",
+        "sourceAgentReview": "The full generated display was checked; numerical alpha confirmed transparent exterior; independent Native Canvas composite settles the apparent RGB halo.",
+        "actualToolCallsForSubject": 1,
+        "canonicalFidelityCertified": false
+      },
+      "output": {
+        "originalFile": "exec-746e8da5-273e-49ca-b098-1992b7bf9032.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          175,
+          25,
+          930,
+          1522
+        ],
+        "alphaCounts": {
+          "zero": 1082699,
+          "low1to31": 16974,
+          "atLeast32": 473191
+        },
+        "sha256": "d492c1296f73ac93e3431c6e39febb3615bc54c7b3316655f010995bad0e5cb2",
+        "bytes": 1793668,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v152/fr_fte_synth_warden__three_quarter_east.png"
+      }
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v152/fr_f97_facehugger__three_quarter_east.png"
+    },
+    {
+      "id": "fr_facehugger_swarm__three_quarter_east",
+      "subjectId": "fr_facehugger_swarm",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_synth_warden__three_quarter_east",
+      "subjectId": "fr_fte_synth_warden",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v152/fr_fte_synth_warden__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les quelques vérifications complémentaires n’ont pas apporté de nouvelle image primaire du Crusher FTE 2021 assez complète pour lever la lacune V151. Les résultats FTE2, ACM, Dark Descent et les ports/rendus de fans sont exclus ; la capture de jeu connue reste obstruée. Aucun appel de génération.",
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/",
+          "https://www.avpgalaxy.net/games/aliens-fireteam/gallery/screenshots/",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/632463031.jpg"
+        ],
+        "missingEvidence": [
+          "Vue primaire du Crusher du jeu FTE 2021 montrant le corps entier sans obstruction majeure.",
+          "Vue de profil ou oblique permettant de vérifier les proportions de la crête, du tronc, des membres et de la queue.",
+          "Identification sûre du modèle FTE 2021, distinct des versions ACM, Dark Descent et FTE2."
+        ]
+      }
+    },
+    {
+      "id": "fr_iso_facehugger__three_quarter_east",
+      "subjectId": "fr_iso_facehugger",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les pages de captures du jeu et la fiche source renvoient403 ; l’image publique de comparaison du labo examinée montre les instruments, pas un Facehugger entier. Le dorsal généré V145 ne suffit pas à valider une nouvelle géométrie3/4 spécifique au jeu.",
+        "sourceUrls": [
+          "https://www.mobygames.com/game/68903/alien-isolation/screenshots/windows/736097/",
+          "https://www.mobygames.com/game/69048/alien-isolation-crew-expendable/screenshots/windows/734878/",
+          "https://alienisolation.fandom.com/wiki/Facehugger",
+          "https://www.pcgamer.com/how-authentic-is-alien-isolation/"
+        ],
+        "missingEvidence": [
+          "Vue lisible du corps entier et de la queue du modèle final Isolation.",
+          "Au moins une vue du dessus ou oblique montrant les attaches et proportions des huit pattes."
+        ]
+      }
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Le portfolio primaire de Jack Perry attribue son travail sur les Working Joes à Alien: Isolation, mais ses images n’ont pas été accessibles dans cette recherche (HTTP403). Aucune planche primaire inspectée ne confirme le costume final de la variante de protection du registre. Le Joe standard ou celui de FTE ne peut pas remplacer cette identité. Aucun appel de génération.",
+        "sourceUrls": [
+          "https://sinhouse.artstation.com/projects/zlvVD",
+          "https://www.artstation.com/artwork/zlvVD",
+          "https://www.jeuxvideo.com/wikis-soluce-astuces/1155155/mission-13-consultation.htm"
+        ],
+        "missingEvidence": [
+          "Vue primaire lisible du corps entier de la variante Hazard/Hazmat de Working Joe dans Alien: Isolation.",
+          "Détails visuels confirmant sa tenue de protection, sa tête, ses mains et ses chaussures plutôt que ceux du Joe standard.",
+          "Une vue latérale ou oblique assez nette pour reconstruire le volume de cette variante sans mélanger les modèles."
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 4,
+    "generatedOutputs": 4,
+    "blockedOutputs": 0,
+    "selectedPngs": 3,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 1,
+    "deferredViews": 0,
+    "referenceDeferredViews": 3
+  }
+}

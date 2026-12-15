@@ -1,0 +1,47 @@
+{
+  "version": "1.64",
+  "baseCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "scope": "Four original V113 interactive prop state views, four authored G14 enemy flanks, and one corrected Joe dorsal; historical definitions, sources and gameplay roles preserved.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v163.json",
+    "sha256": "061485e7ac4ed043c0fc678a427075626087bfcf3b1e5f5b588b6cd831fe576e",
+    "totalPngCount": 790
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v164.json",
+    "sha256": "5da09fa4ea3322d0c1901b6df66744db41acc52abbf9536fa5bb48f215072f51",
+    "entryCount": 9,
+    "uniquePathCount": 9
+  },
+  "newPngCount": 9,
+  "newRuntimePngCount": 9,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 799,
+  "topdownExportCount": 1,
+  "threeQuarterExportCount": 8,
+  "aliasReuseCount": 0,
+  "interactivePropStateCount": 4,
+  "characterViewCount": 5,
+  "newCatalogueSubjects": [
+    "prop_archive_case",
+    "prop_colony_relay"
+  ],
+  "newGameplayIdentities": 0,
+  "subjectsInBatch": [
+    "fr_joe_hazard",
+    "fr_seegson_marshal",
+    "prop_archive_case",
+    "prop_colony_relay"
+  ],
+  "supersededDefaultViews": [
+    {
+      "subjectId": "fr_joe_hazard",
+      "projection": "topdown",
+      "oldId": "fr_joe_hazard",
+      "newId": "fr_joe_hazard__topdown_revised",
+      "historicalPngRetained": true
+    }
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

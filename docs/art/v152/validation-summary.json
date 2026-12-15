@@ -1,0 +1,116 @@
+{
+  "version": 152,
+  "date": "2026-12-13",
+  "baseCommit": "f4c05b5a1ab45709127a1d207bea44e1bbac8f45",
+  "scope": "Final local verification of V152 assets, terrain-cache correction, mission destinations and builds. GitHub CI is tracked on the published PR commit separately.",
+  "generation": {
+    "toolCalls": 4,
+    "generatedOutputs": 4,
+    "blockedOutputs": 0,
+    "selectedPngs": 3,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 1,
+    "deferredViews": 0,
+    "referenceDeferredViews": 3
+  },
+  "catalog": {
+    "entries": 182,
+    "uniquePaths": 171,
+    "subjects": 162,
+    "runtimeEligibleEntries": 175,
+    "inspectionEntries": 6,
+    "briefingEntries": 1,
+    "assetPngs": 749,
+    "usableThreeQuarterEnemies": 21,
+    "runtimeEnemySubjects": 91
+  },
+  "node": {
+    "files": 184,
+    "exitCode": 0,
+    "tests": 1762,
+    "pass": 1762,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "python": {
+    "passed": 11,
+    "failed": 0,
+    "scripts": [
+      "scripts/validate_bible.py",
+      "scripts/validate_expansion.py",
+      "scripts/validate_individual_sprites_v145.py",
+      "scripts/validate_individual_sprites_v146.py",
+      "scripts/validate_individual_sprites_v147.py",
+      "scripts/validate_individual_sprites_v148.py",
+      "scripts/validate_individual_sprites_v149.py",
+      "scripts/validate_individual_sprites_v150.py",
+      "scripts/validate_individual_sprites_v151.py",
+      "scripts/validate_individual_sprites_v152.py",
+      "scripts/validate_hatchery_art.py"
+    ]
+  },
+  "builds": {
+    "passed": true,
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 12
+  },
+  "bundledMissionNavigation": {
+    "passed": true,
+    "catalogEntries": 182,
+    "destinationChecks": 217,
+    "allDestinationFilesExist": true,
+    "selectedCameraRetained": true,
+    "lockedArchiveLinkRemoved": true,
+    "browserValidated": false
+  },
+  "nativeRendering": {
+    "rendererPassed": true,
+    "retainedPngs": 3,
+    "galleryPassed": true,
+    "gallerySelections": 6,
+    "nativeBoardsInspected": [
+      "projection-creatures.png",
+      "projection-world.png",
+      "gallery-oblique.png",
+      "ground-cache-comparison.png"
+    ],
+    "exactAssetUrlsTraced": true
+  },
+  "historicalContract": {
+    "passed": 25,
+    "failed": 0,
+    "historicalGeneratedJournalPinned": true
+  },
+  "limitations": [
+    "Generated poses remain artistically pending; no certified 1:1, calibrated camera angle, new full animation cycle or canonical metric scale.",
+    "Native Canvas and a DOM interface fixture do not constitute an interactive browser or mobile playtest.",
+    "Pixel comparison establishes correction of projected terrain placement, not pixel identity or performance improvement.",
+    "Three reference-deferred targets had no generation call. Historical refusals and assets remain intact.",
+    "This branch is the draft PR121 continuation; no merge or public deployment is attested."
+  ],
+  "reports": [
+    "node-validation.json",
+    "python-validation.json",
+    "build-validation.json",
+    "projection-renderer-checks.json",
+    "gallery-dom-checks.json",
+    "ground-cache-review.json",
+    "runtime-audit-current.json",
+    "inventory-audit.json",
+    "independent-art-review.json",
+    "code-review.json",
+    "contract-validation.json"
+  ],
+  "verifiedRuntimeFilesSha256": {
+    "prototype/world-render.mjs": "ec54ff4653a481a6154175c408f2d07e3b12c47293f7f132f275779c6b71e589",
+    "prototype/individual-sprite-registry-current.mjs": "499a8cb2c04e11d521f4b94a63cc4213230ef31a838dc416dba26b55fc1bede3",
+    "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+    "prototype/franchise-art.mjs": "5604f95ab5d187292c941ccaf3174e2787076270e56d7ba12073d80e2fd8449f",
+    "prototype/individual-sprite-missions-v151.mjs": "bba54dea24056d64b0fc73f115993b576f149b43246b854b533f75007684b837",
+    "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a"
+  }
+}

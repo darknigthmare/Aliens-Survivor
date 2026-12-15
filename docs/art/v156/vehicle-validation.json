@@ -1,0 +1,190 @@
+{
+  "version": 156,
+  "status": "PASS_WITH_DOCUMENTED_STATIC_VIEW_LIMITS",
+  "timestamp": "2026-12-14T01:46:04.906382+00:00",
+  "ownedCode": [
+    "prototype/world-vehicles.mjs",
+    "prototype/world-vehicles-view-v156.test.mjs"
+  ],
+  "selectedAssets": [
+    {
+      "id": "vehicle_m577__three_quarter_east",
+      "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "runtimeUse": "authored_vehicle_renderer",
+      "runtimeWindowDegrees": 7.5,
+      "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_east",
+      "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "runtimeUse": "authored_vehicle_renderer",
+      "runtimeWindowDegrees": 7.5,
+      "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab"
+    }
+  ],
+  "tests": {
+    "command": "node --test --test-reporter=tap prototype/world-vehicles-view-v156.test.mjs prototype/world-vehicles-view-v155.test.mjs prototype/world-vehicles.test.mjs",
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "names": [
+      "the authored east flight view preserves visible length and cancels only the camera squash",
+      "only the documented east window selects the authored flight pose, without mirroring",
+      "landing, dorsal camera, incomplete images and other vehicle kinds keep the historical artwork",
+      "ground shadow and engine lights stay below the upright hull while flashes follow the physical heading",
+      "the vehicle loader registers the new image alongside both historical textures",
+      "the APC east pose keeps the gameplay length, original aspect and ground-footprint pivot",
+      "the APC authored view is restricted to the east window and never mirrored for another flank",
+      "top-down, unavailable APC views and an invalid flying APC retain the historical renderer",
+      "the physical APC muzzle and V155 flight state remain independent of the new chassis image",
+      "the landed Cheyenne is selected explicitly by state, with a ground pivot and unchanged flight artwork",
+      "landed and flying Cheyenne views fall back independently while loading or outside the east view",
+      "the asset loader keeps the two historical textures and all three authored views available",
+      "the APC accelerates, stops, reverses and turns in the opposite direction in reverse",
+      "an APC nose cannot cross a thin wall or tunnel through a corner during a long frame",
+      "the Cheyenne lifts, overflies solids, rejects blocked landing, lands stopped and opens its rear ramp",
+      "airborne map bounds respect the whole craft and both platforms can fire after cooldown",
+      "vehicle art uses two distinct textures, metre-sized world rectangles and rotation"
+    ],
+    "tap": "vehicle-tests.tap",
+    "tapSha256": "f663ab155c53df22d69803ba44a0080fd8b889aa0a579f84a3a85b2b82ec95a1",
+    "registryState": "V156 registry materialized; tests rerun successfully",
+    "loaderFixRerun": "17/17 after literal vehicle URL fix"
+  },
+  "rendererProof": {
+    "script": "scripts/render_vehicles_v156.cjs",
+    "backend": "@napi-rs/canvas; actual drawVehicle and mission projection modules",
+    "artifacts": [
+      {
+        "file": "apc-renderer-proof.png",
+        "sha256": "83197c921a01957c793d77e65f9ff511e9ecb5759d81ea64f44681f902db243e",
+        "bytes": 885224
+      },
+      {
+        "file": "apc-renderer-proof.json",
+        "sha256": "7feda1efbed629338b9854f48e220267a2466075bf0188247b38285b4e850b58",
+        "bytes": 1495
+      },
+      {
+        "file": "cheyenne-renderer-proof.png",
+        "sha256": "7fd9bc3b160d569972d4851b2ee0f775bc184d93de2913cc844ffbbca38ec207",
+        "bytes": 771340
+      },
+      {
+        "file": "cheyenne-renderer-proof.json",
+        "sha256": "ccb12594f50ed0e2d5245dafd6e4101266738b7122e8ba959d3df31e69f2070d",
+        "bytes": 1804
+      }
+    ],
+    "inspection": [
+      "Both actual-renderer boards visually inspected on light and dark background.",
+      "APC keeps historical 9.2 m visible length and unchanged 9.2 × 3.65 gameplay envelope; new height is not camera-squashed again.",
+      "Landed Cheyenne keeps historical 25.2 m visible length and unchanged 25.2 × 10.4 gameplay envelope; separate ground pivot lies between the visible supports.",
+      "Flight panel still uses the V155 retracted-gear image; it retains its previous ground shadow and hover lights.",
+      "No material matte/background halo or clipped vehicle part detected; alpha 1–3 edge noise remains unedited."
+    ],
+    "scope": "Native static harness, not a browser playthrough or animation validation."
+  },
+  "sourceDecision": {
+    "APC": {
+      "source": "Propstore original photo-matched 1/12 filming miniature, stock 163215",
+      "page": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+      "inputFiles": [
+        "apc-primary-01.jpg",
+        "apc-primary-04.jpg",
+        "apc-primary-06.jpg",
+        "apc-primary-07.jpg",
+        "apc-primary-12.jpg"
+      ],
+      "decision": "Sufficient silhouette, asymmetric front, both sides, turret and tyre references for one static east pose; no correction needed."
+    },
+    "Cheyenne": {
+      "sources": [
+        "Propstore original large filming miniature stock 148115",
+        "Propstore original production photographs stock 117670",
+        "Propstore workshop Polaroids stock 117637 (corroborating research)"
+      ],
+      "pages": [
+        "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/"
+      ],
+      "gearEvidence": [
+        "cheyenne-bts-full-02.jpg: centre profile in middle row shows complete landing configuration.",
+        "cheyenne-bts-full-04.jpg and 05.jpg: two fully deployed forward supports under nacelles in hangar.",
+        "cheyenne-primary-full-22.jpg: rear central articulated support and long flat pad."
+      ],
+      "displayModelCaveat": "Restored display model front pads are replacements and shown near-retracted; production photos establish deployed configuration.",
+      "cameraDecision": "First model output was too shallow/profile-like; one targeted correction used the original dorsal miniature photo and frontal three-quarter plus deployed-gear production photos. The selected corrected output exposes more roof and near/far depth. No second correction attempted.",
+      "selectedAttemptId": "v156-cheyenne-landed-03",
+      "elevationCaveat": "Requested 35-degree orthographic elevation is an artistic reconstruction; cannot be certified from calibrated 3D geometry.",
+      "pivotCaveat": "[0.5,0.87] is a screen-derived ground point between the three visible supports, not an official centre-of-mass coordinate."
+    }
+  },
+  "attemptAccounting": {
+    "modelCallsWithImages": 3,
+    "selectedImages": 2,
+    "supersededImages": 1,
+    "technicalValidationErrors": 1,
+    "newRefusals": 0,
+    "technicalError": "Initial Cheyenne input had 6 referenced paths; API max is 5. Corrected to 5 before successful generation.",
+    "correctionsUsed": {
+      "vehicle_m577": 0,
+      "vehicle_ud4l": 1
+    }
+  },
+  "refusalScreening": {
+    "localBlocked": 58,
+    "centralBlocked": 15,
+    "matchesForSelectedIdentities": 0,
+    "file": "vehicle-refusal-screening.json"
+  },
+  "limits": [
+    "Both assets GENERATED_REVIEW_PENDING; no 1:1, eight-direction, wheel/turret, flight or landing-animation certification.",
+    "Static state changes switch images immediately; no interpolated gear deployment.",
+    "Existing vehicle dimensions are gameplay envelopes and remain unchanged."
+  ],
+  "standaloneLoaderFix": {
+    "report": "standalone-loader-fix.json",
+    "build": {
+      "command": "python3 scripts/build_standalone.py /workspace/scratch/ef05ec11f48c/references_v156/ships/accueil-standalone-v156.html --entry accueil.html",
+      "status": "passed",
+      "exitCode": 0,
+      "modules": 141,
+      "moduleResources": 211,
+      "output": "/workspace/scratch/ef05ec11f48c/references_v156/ships/accueil-standalone-v156.html",
+      "bytes": 248399924,
+      "sha256": "ccd1b07a14643228cc86d5fb6e6b2a8fdf0e6a5bb536f48a407c1521ab4ce7df",
+      "embeddedVehicleAssets": [
+        {
+          "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+          "sha256": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e",
+          "embeddedBytes": 1567888,
+          "matchesSource": true
+        },
+        {
+          "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+          "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+          "embeddedBytes": 1901737,
+          "matchesSource": true
+        },
+        {
+          "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+          "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+          "embeddedBytes": 1622029,
+          "matchesSource": true
+        }
+      ],
+      "packedWorldVehiclesHasNoImportMetaUrl": true,
+      "audioCoordination": "SFX agent independently replaced its WAV loader with literal URLs before this successful rerun."
+    }
+  }
+}

@@ -32,7 +32,7 @@ test("corrupt or incompatible save is rejected",()=>{const s=create();const d=JS
 
 test("each playable weapon and its recipe resolve against the base Bible or the Romulus supplement",()=>{
   const romulus=read("rain-carradine.v120");
-  const arsenal=read("franchise-arsenal.v125").weapons;
+  const arsenal=[...read("franchise-arsenal.v125").weapons,...read("content-armes.v142").weapons,...read("content-lot2.v142").armes.entries,...read("content-lot3.v142").armes.entries,...read("content-lot4.v143").armes.entries];
   const weapons=[...read("weapons").weapons,romulus.weapon,...arsenal];
   const skills=read("skills"),passives=[...skills.passives,romulus.passive],recipes=[...skills.evolutions,romulus.evolution,...arsenal.map(w=>w.evolution)];
   assert.deepEqual(new Set(Object.keys(WEAPON_DEFS)),new Set(weapons.map(w=>w.id)));

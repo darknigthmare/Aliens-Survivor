@@ -1,0 +1,33 @@
+{
+  "version": 154,
+  "scope": "Existing mission camera settings/save/navigation tests plus generator regression and existing campaign generator gameplay tests. These tests are part of the full Node suite; do not add them again to suite totals.",
+  "command": [
+    "node",
+    "--test",
+    "prototype/mission-projection-v147.test.mjs",
+    "prototype/runtime-views-v154.test.mjs",
+    "prototype/world-generator.test.mjs"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 2.019,
+  "counts": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "regressionBefore": {
+    "tests": 3,
+    "passed": 0,
+    "failed": 3,
+    "log": "references_v154/runtime/regression-before.log"
+  },
+  "regressionAfter": {
+    "tests": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "passed": true,
+  "browserValidated": false
+}

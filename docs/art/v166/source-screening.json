@@ -1,0 +1,252 @@
+{
+  "version": 166,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "baseTree": "d0cd480612714376b49e0db3ae459afc6ad09104",
+  "status": "THREE_ORI_PROP_VIEWS_APPROVED_FOR_GENERATION_NO_CHARACTER_CALLS",
+  "sourceFiles": [
+    {
+      "path": "data/sprite-production-gaps.v122.json",
+      "sha256": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e"
+    },
+    {
+      "path": "data/individual-sprite-coverage-v145.json",
+      "sha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c"
+    },
+    {
+      "path": "data/big-chap-art.v128.json",
+      "sha256": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a"
+    },
+    {
+      "path": "data/runner-art.v128.json",
+      "sha256": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89"
+    },
+    {
+      "path": "data/protomorph-art.v128.json",
+      "sha256": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca"
+    },
+    {
+      "path": "data/stompy-art.v128.json",
+      "sha256": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339"
+    },
+    {
+      "path": "data/generation-individual-sprites-v146.json",
+      "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222"
+    },
+    {
+      "path": "data/generation-individual-sprites-v147.json",
+      "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d"
+    },
+    {
+      "path": "data/generation-individual-sprites-v148.json",
+      "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793"
+    },
+    {
+      "path": "data/generation-individual-sprites-v149.json",
+      "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d"
+    },
+    {
+      "path": "data/generation-individual-sprites-v150.json",
+      "sha256": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8"
+    },
+    {
+      "path": "data/generation-individual-sprites-v151.json",
+      "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b"
+    },
+    {
+      "path": "data/generation-individual-sprites-v152.json",
+      "sha256": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a"
+    },
+    {
+      "path": "data/generation-individual-sprites-v153.json",
+      "sha256": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e"
+    },
+    {
+      "path": "data/generation-individual-sprites-v154.json",
+      "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc"
+    },
+    {
+      "path": "data/generation-individual-sprites-v155.json",
+      "sha256": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251"
+    },
+    {
+      "path": "data/generation-individual-sprites-v156.json",
+      "sha256": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127"
+    },
+    {
+      "path": "data/generation-individual-sprites-v157.json",
+      "sha256": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa"
+    },
+    {
+      "path": "data/generation-individual-sprites-v158.json",
+      "sha256": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf"
+    },
+    {
+      "path": "data/generation-individual-sprites-v159.json",
+      "sha256": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873"
+    },
+    {
+      "path": "data/generation-individual-sprites-v160.json",
+      "sha256": "06dacfca2d2c54a0a227c56841b3c26af92ddde3d4961aff786a6a0416038acd"
+    },
+    {
+      "path": "data/generation-individual-sprites-v161.json",
+      "sha256": "2e03e7434b91749f6d5316e8967a3a2d1e09453d0dcacff4b981ad1356c1b1ea"
+    },
+    {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a"
+    },
+    {
+      "path": "data/generation-individual-sprites-v162.json",
+      "sha256": "5997d513887864166b98068050d59e968d13fb2c4c19352b6eb26a9cac3588a0"
+    },
+    {
+      "path": "data/generation-individual-sprites-v163.json",
+      "sha256": "2b1a175021ede444e3d0230f5675aeb5526f1b1ad77f2579d4d4a6e994f2d528"
+    },
+    {
+      "path": "data/generation-individual-sprites-v164.json",
+      "sha256": "cf356d7f8fbf0d3ea29cc3fd4a978aff7662c828b26bd10eb64aad0fe279fa12"
+    },
+    {
+      "path": "data/generation-individual-sprites-v165.json",
+      "sha256": "b468f72c717bb190cc1751d0c73d0418991eef89d1f0cbdb5b0638558e0e9cab"
+    }
+  ],
+  "sourceFileCount": 27,
+  "localBlockedCount": 60,
+  "localBlockedSubjects": [
+    "fr_acm_facehugger",
+    "fr_acm_soldier",
+    "fr_big_chap",
+    "fr_boiler",
+    "fr_burster",
+    "fr_c17_chestburster",
+    "fr_c17_facehugger",
+    "fr_cloned_queen",
+    "fr_crusher",
+    "fr_dd_charger",
+    "fr_dd_chestburster",
+    "fr_dd_crusher",
+    "fr_dd_drone",
+    "fr_dd_facehugger",
+    "fr_dd_praetorian",
+    "fr_dd_queen",
+    "fr_dd_runner",
+    "fr_dd_titan",
+    "fr_dd_warrior",
+    "fr_deacon",
+    "fr_engineer",
+    "fr_f24_chestburster",
+    "fr_f79_chestburster",
+    "fr_f92_young_runner",
+    "fr_fte_drone",
+    "fr_fte_runner",
+    "fr_fte_spitter",
+    "fr_fte_warrior",
+    "fr_hammerpede",
+    "fr_isolation_drone",
+    "fr_lurker",
+    "fr_newborn",
+    "fr_panther_neca_2022",
+    "fr_praetorian",
+    "fr_protomorph",
+    "fr_prowler",
+    "fr_raven",
+    "fr_red_warrior",
+    "fr_resurrection_warrior",
+    "fr_romulus_warrior",
+    "fr_runner",
+    "fr_wy_combat_synth",
+    "weapon_88mod4",
+    "weapon_auriga_flamethrower",
+    "weapon_auriga_rifle",
+    "weapon_combat_knife",
+    "weapon_covenant_rifle",
+    "weapon_johner_gun",
+    "weapon_m240",
+    "weapon_m37a2",
+    "weapon_m42a",
+    "weapon_m42a3",
+    "weapon_m4ra",
+    "weapon_mk221",
+    "weapon_molotov",
+    "weapon_nostromo_incinerator",
+    "weapon_pipe_bomb",
+    "weapon_pistol",
+    "weapon_prometheus_flamethrower",
+    "weapon_sevastopol_shotgun"
+  ],
+  "centralPinned": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "version": "v10",
+    "asOf": "2026-12-05",
+    "count": 15,
+    "liveRefreshPerformed": false
+  },
+  "centralRefresh": "docs/art/v166/central-refresh-check.json",
+  "subjects": [
+    "prop_containment_vent",
+    "prop_freight_stack"
+  ],
+  "aliasReview": {
+    "prop_containment_vent": [
+      "prop_containment_vent",
+      "outpost_containment_vent",
+      "containment vent",
+      "containment shutter",
+      "clapet de confinement",
+      "clapet expérimental"
+    ],
+    "prop_freight_stack": [
+      "prop_freight_stack",
+      "freight_stack",
+      "freight stack",
+      "cargo stack",
+      "pile de fret",
+      "pile de caisses",
+      "outpost_fixtures_v114/freight_stack"
+    ]
+  },
+  "matches": {
+    "prop_containment_vent": [],
+    "prop_freight_stack": []
+  },
+  "method": "Read all 27 pinned local ledgers and manifests, screen exact subject IDs and declared aliases, then compare the current central default-main blocked list with the frozen V155 snapshot. Review visible equipment separately from character identity.",
+  "deferredCandidates": [
+    {
+      "subjectId": "fr_wy_heavy_pmc",
+      "reason": "Equipment overlap with the central M56 restored-prop refusal; final in-game costume and weapon not fully established. No composition submitted.",
+      "toolCalls": 0,
+      "newRefusals": 0
+    },
+    {
+      "subjectId": "fr_seegson_security",
+      "reason": "Visible Model 37-12 shotgun overlaps the local recorded weapon refusal. No composition submitted, hidden weapon or substitution.",
+      "toolCalls": 0,
+      "newRefusals": 0
+    },
+    {
+      "subjectId": "fr_sevastopol_survivor",
+      "reason": "Contact role is existing and unarmed, but the inspected final-game views do not establish the complete costume. No generation submitted.",
+      "toolCalls": 0,
+      "newRefusals": 0
+    }
+  ],
+  "newCharacterGenerationCalls": 0,
+  "newRefusalsFromScreening": 0,
+  "reviewerEvidence": [
+    "docs/art/v166/equipment-refusal-review.json",
+    "docs/art/v166/character-reference-review.json"
+  ],
+  "scopeDistinction": [
+    "The floor hatch is an original inanimate fixture. No organism appears in the new output or in the supplied generation references. Existing mission actors are not new generated subjects.",
+    "The freight arrangement is an original V114 game design. Its industrial-film influence is not a certified film-prop identity or metric reproduction.",
+    "Deferred candidates remain ordinary historical game identities, not newly blocked subjects. Only actual image-generation outcomes enter the journal."
+  ],
+  "limitations": [
+    "Central refresh covers the current default main branch and its recorded V10 snapshot, not unmerged branches or unrecorded service outcomes.",
+    "No recorded subject match is not a guarantee of future service acceptance or a claim of artistic certification."
+  ],
+  "centralPinnedMetadataScope": "The centralPinned object is retained exactly from the historical screening record. Its liveRefreshPerformed:false describes that inherited snapshot, not the new V166 read. The separate centralRefresh report records the actual read-only V166 refresh with liveRefreshPerformed:true and byte-for-byte equality."
+}

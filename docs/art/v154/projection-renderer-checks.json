@@ -1,0 +1,360 @@
+{
+  "method": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+  "scope": "Rendering and coordinate checks for retained V154 subjects only, with labelled historical counterparts. Staged scene is not a canonical mission or browser gameplay certification.",
+  "cameraElevationAboveGroundRequested": 35,
+  "selectedIds": [
+    "fr_andy_reprogrammed__three_quarter_east",
+    "fr_wy_commando__three_quarter_east",
+    "fr_walter_copy__three_quarter_east"
+  ],
+  "decodedIds": [
+    "fr_andy_reprogrammed",
+    "fr_andy_reprogrammed__three_quarter_east",
+    "fr_wy_commando",
+    "fr_wy_commando__three_quarter_east",
+    "fr_walter_copy",
+    "fr_walter_copy__three_quarter_east"
+  ],
+  "boardDimensions": [
+    1600,
+    1504
+  ],
+  "rowLayouts": [
+    {
+      "subject": "fr_andy_reprogrammed",
+      "above": 57.3,
+      "below": 30,
+      "side": 30,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_wy_commando",
+      "above": 61.275,
+      "below": 30,
+      "side": 30,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_walter_copy",
+      "above": 62.699999999999996,
+      "below": 33,
+      "side": 33,
+      "contentHeight": 360,
+      "height": 470
+    }
+  ],
+  "comparisons": [
+    {
+      "subject": "fr_andy_reprogrammed",
+      "projection": "topdown",
+      "radius": 10,
+      "entry": "fr_andy_reprogrammed",
+      "fromV154": false,
+      "path": "assets/characters/individual_v145/fr_andy_reprogrammed.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_andy_reprogrammed",
+      "projection": "three-quarter",
+      "radius": 10,
+      "entry": "fr_andy_reprogrammed__three_quarter_east",
+      "fromV154": true,
+      "path": "assets/enemies/individual_v154/fr_andy_reprogrammed__three_quarter_east.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.485,
+        0.955
+      ],
+      "widthFactor": 4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_wy_commando",
+      "projection": "topdown",
+      "radius": 10,
+      "entry": "fr_wy_commando",
+      "fromV154": false,
+      "path": "assets/characters/individual_v145/fr_wy_commando.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_wy_commando",
+      "projection": "three-quarter",
+      "radius": 10,
+      "entry": "fr_wy_commando__three_quarter_east",
+      "fromV154": true,
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.45,
+        0.95
+      ],
+      "widthFactor": 4.3,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_walter_copy",
+      "projection": "topdown",
+      "radius": 11,
+      "entry": "fr_walter_copy",
+      "fromV154": false,
+      "path": "assets/characters/individual_v145/walter.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_walter_copy",
+      "projection": "three-quarter",
+      "radius": 11,
+      "entry": "fr_walter_copy__three_quarter_east",
+      "fromV154": true,
+      "path": "assets/enemies/individual_v154/fr_walter_copy__three_quarter_east.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.48,
+        0.95
+      ],
+      "widthFactor": 4,
+      "draws": 1,
+      "fallback": false
+    }
+  ],
+  "worldDimensions": [
+    1860,
+    1460
+  ],
+  "worldChecks": [
+    {
+      "page": 1,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_andy_reprogrammed",
+        "fr_wy_commando"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_andy_reprogrammed",
+          "x": 11,
+          "y": 33,
+          "radius": 0.52
+        },
+        {
+          "subject": "fr_wy_commando",
+          "x": 22,
+          "y": 27,
+          "radius": 0.52
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 236,
+          "right": 314,
+          "top": 445.99999999999994,
+          "bottom": 524,
+          "entry": "fr_andy_reprogrammed"
+        },
+        {
+          "left": 511,
+          "right": 589,
+          "top": 296,
+          "bottom": 374,
+          "entry": "fr_wy_commando"
+        }
+      ],
+      "imageDraws": {
+        "fr_andy_reprogrammed": 1,
+        "fr_wy_commando": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 1,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_andy_reprogrammed",
+        "fr_wy_commando"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_andy_reprogrammed",
+          "x": 11,
+          "y": 33,
+          "radius": 0.52
+        },
+        {
+          "subject": "fr_wy_commando",
+          "x": 22,
+          "y": 27,
+          "radius": 0.52
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 249.78,
+          "right": 301.78000000000003,
+          "top": 335.88587636143296,
+          "bottom": 413.88587636143296,
+          "entry": "fr_andy_reprogrammed__three_quarter_east"
+        },
+        {
+          "left": 524.845,
+          "right": 580.745,
+          "top": 244.68191090877608,
+          "bottom": 328.53191090877607,
+          "entry": "fr_wy_commando__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_wy_commando__three_quarter_east": 1,
+        "fr_andy_reprogrammed__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 2,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_walter_copy"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_walter_copy",
+          "x": 22,
+          "y": 27,
+          "radius": 0.572
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 507.1,
+          "right": 592.9,
+          "top": 292.1,
+          "bottom": 377.9,
+          "entry": "fr_walter_copy"
+        }
+      ],
+      "imageDraws": {
+        "fr_walter_copy": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 2,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_walter_copy"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_walter_copy",
+          "x": 22,
+          "y": 27,
+          "radius": 0.572
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 522.544,
+          "right": 579.744,
+          "top": 242.82941090877608,
+          "bottom": 328.6294109087761,
+          "entry": "fr_walter_copy__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_walter_copy__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    }
+  ],
+  "limitations": [
+    "Three-quarter images are authored billboards; camera elevation in the generated PNG is requested, not calibrated.",
+    "East pose and explicit safe horizontal mirror do not provide north/south artwork or walk animation.",
+    "Historical scenery remains a cutaway ground footprint; no reconstructed 3D walls."
+  ],
+  "files": [
+    "projection-creatures.png",
+    "projection-world.png"
+  ],
+  "passed": true
+}

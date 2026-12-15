@@ -1,0 +1,1358 @@
+{
+  "version": 160,
+  "baselineCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+  "passed": true,
+  "method": "Actual drawFranchiseEnemy, decoded legacy PNGs, native Canvas, saved fixture state, traced source textures and matrices. No source image altered.",
+  "catalogueScope": "V159 classified these three individual-registry entries as inspection-only. The dedicated film renderer independently paints their existing oblique PNGs.",
+  "inspectedSubjects": 3,
+  "registeredInspectionEntries": 3,
+  "nativeViewCases": 12,
+  "activeCycleSamples": 12,
+  "newGeneratedPngs": 0,
+  "board": {
+    "filename": "legacy-film-renderers.png",
+    "dimensions": [
+      1400,
+      1904
+    ],
+    "sha256": "8aa56f3dfe65e7d905bc2c8b08de4dfe095709ea38793c0d871afda3717a39b6",
+    "panels": 6
+  },
+  "sources": [
+    {
+      "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+      "sha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089",
+      "bytes": 360804,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          10,
+          174,
+          735,
+          578
+        ],
+        "occupiedPixels": 118127
+      },
+      "legacySubject": "fr_runner",
+      "pose": "alert",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
+      "sha256": "8eb07aa5ead63fa64680520cf34160139611acb1ac50585cd20b8239980dc415",
+      "bytes": 357721,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          21,
+          169,
+          757,
+          569
+        ],
+        "occupiedPixels": 114123
+      },
+      "legacySubject": "fr_runner",
+      "pose": "stalk_a",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_runner/alien3_1992/passing.png",
+      "sha256": "88b81b21dd4c1f4233102c3dec92a4cdec7479fa6552874103780f06604b642a",
+      "bytes": 916762,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          33,
+          274,
+          1234,
+          930
+        ],
+        "occupiedPixels": 312151
+      },
+      "legacySubject": "fr_runner",
+      "pose": "passing",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_b.png",
+      "sha256": "b9d9360b6f3a3ad78b4b48c76bad4cc4289979d135c88dcb68625ca15fc414df",
+      "bytes": 881693,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          24,
+          277,
+          1235,
+          916
+        ],
+        "occupiedPixels": 295262
+      },
+      "legacySubject": "fr_runner",
+      "pose": "stalk_b",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+      "sha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+      "bytes": 327943,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          23,
+          59,
+          620,
+          649
+        ],
+        "occupiedPixels": 95553
+      },
+      "legacySubject": "fr_protomorph",
+      "pose": "alert",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+      "sha256": "a338454abfe11a5e0abb82f2672c571a20be64bf6524374d172c441f201869e2",
+      "bytes": 361769,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          25,
+          58,
+          706,
+          625
+        ],
+        "occupiedPixels": 107171
+      },
+      "legacySubject": "fr_protomorph",
+      "pose": "stalk_a",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+      "sha256": "0bc6c60faaf35c5ffb91e14eda5e9e115baf3f520b19267004d7a0ca11ae4bf8",
+      "bytes": 324095,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          25,
+          58,
+          634,
+          639
+        ],
+        "occupiedPixels": 95955
+      },
+      "legacySubject": "fr_protomorph",
+      "pose": "passing",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png",
+      "sha256": "b531f639d0fb94a3d950ef11895a1e6e6b2c64e5f20c79dd4490b3329b871221",
+      "bytes": 345819,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          24,
+          59,
+          692,
+          639
+        ],
+        "occupiedPixels": 105561
+      },
+      "legacySubject": "fr_protomorph",
+      "pose": "stalk_b",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+      "sha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197",
+      "bytes": 134036,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          163,
+          203,
+          544,
+          579
+        ],
+        "occupiedPixels": 36669
+      },
+      "legacySubject": "fr_isolation_drone",
+      "pose": "alert",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
+      "sha256": "316f59cf2b78de4dcdffebb50a8bbb878ae34664c90112051fb621b4cbe2ffbe",
+      "bytes": 150617,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          68,
+          201,
+          580,
+          561
+        ],
+        "occupiedPixels": 40263
+      },
+      "legacySubject": "fr_isolation_drone",
+      "pose": "stalk_a",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+      "sha256": "4bc4250bd12d665693c32d40dc5715267c03d2f576df643b4b9a958e8d656a27",
+      "bytes": 385245,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          123,
+          325,
+          929,
+          908
+        ],
+        "occupiedPixels": 105161
+      },
+      "legacySubject": "fr_isolation_drone",
+      "pose": "passing",
+      "sourceBatch": "existing_before_v160"
+    },
+    {
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_b.png",
+      "sha256": "35335c335829e258253d6d3a0c00a8844279baf65bcbd5d0a81483de1721edf7",
+      "bytes": 144272,
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          140,
+          201,
+          581,
+          567
+        ],
+        "occupiedPixels": 38345
+      },
+      "legacySubject": "fr_isolation_drone",
+      "pose": "stalk_b",
+      "sourceBatch": "existing_before_v160"
+    }
+  ],
+  "subjects": [
+    {
+      "subjectId": "fr_runner",
+      "creatureId": "runner",
+      "registryEntry": {
+        "id": "fr_runner",
+        "displayOnly": true,
+        "runtimeUse": "authored_film_renderer",
+        "projection": "high-oblique"
+      },
+      "routes": [
+        {
+          "id": "mission_survival_f92",
+          "kind": "mission",
+          "label": "Survie : Fiorina 161 (Alien 3, 1992)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "sourcePaths": [
+        "assets/enemies/xeno_runner/alien3_1992/alert.png",
+        "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
+        "assets/enemies/xeno_runner/alien3_1992/passing.png",
+        "assets/enemies/xeno_runner/alien3_1992/stalk_b.png"
+      ],
+      "renderer": "drawFranchiseEnemy → drawUpright → drawFilmCreature",
+      "genericIndividualRendererEligible": false,
+      "legacyDedicatedRendererAvailable": true,
+      "radius": 10,
+      "width": 70,
+      "authoredDirection": "east",
+      "westBehavior": "horizontal_mirror_of_east",
+      "northSouthBehavior": "same side pose, chosen by cos(heading), no authored north/south view",
+      "views": [
+        {
+          "subjectId": "fr_runner",
+          "projection": "topdown",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 10,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "8bcd30c6fad75990b12b76368ec11700919c0883cef194cab0b896a2242ad60f",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+              "sourceSha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089",
+              "destination": [
+                -25.2,
+                -51.8,
+                70,
+                70
+              ],
+              "matrix": {
+                "a": 4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": 16,
+              "fullCanvasBounds": {
+                "left": 239.2,
+                "right": 519.2,
+                "top": 157.8,
+                "bottom": 437.8
+              },
+              "projectedAlpha32Bounds": {
+                "left": 242.84583333333333,
+                "right": 507.16875,
+                "top": 221.2375,
+                "bottom": 368.5291666666667
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": false
+        },
+        {
+          "subjectId": "fr_runner",
+          "projection": "topdown",
+          "heading": 3.141592653589793,
+          "zoom": 4,
+          "radius": 10,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "43c4ffee6fb3678018d18b8144d7c078dfefbe684d6f3ae42191866a480792e6",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+              "sourceSha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089",
+              "destination": [
+                -25.2,
+                -51.8,
+                70,
+                70
+              ],
+              "matrix": {
+                "a": -4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": -16,
+              "fullCanvasBounds": {
+                "left": 160.8,
+                "right": 440.8,
+                "top": 157.8,
+                "bottom": 437.8
+              },
+              "projectedAlpha32Bounds": {
+                "left": 172.83125,
+                "right": 437.1541666666667,
+                "top": 221.2375,
+                "bottom": 368.5291666666667
+              }
+            }
+          ],
+          "scales": [
+            [
+              -1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": true
+        },
+        {
+          "subjectId": "fr_runner",
+          "projection": "three-quarter",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 10,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "5bbf52f3abf7d3ab7ea0f83e07c70edc6b21ddfceb1ef37696c23aeb50066690",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+              "sourceSha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089",
+              "destination": [
+                -25.2,
+                -51.8,
+                70,
+                70
+              ],
+              "matrix": {
+                "a": 4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": 16,
+              "fullCanvasBounds": {
+                "left": 239.2,
+                "right": 519.2,
+                "top": 157.8,
+                "bottom": 437.8
+              },
+              "projectedAlpha32Bounds": {
+                "left": 242.84583333333333,
+                "right": 507.16875,
+                "top": 221.2375,
+                "bottom": 368.5291666666667
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": false
+        },
+        {
+          "subjectId": "fr_runner",
+          "projection": "three-quarter",
+          "heading": 3.141592653589793,
+          "zoom": 4,
+          "radius": 10,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "233d208e6cb8c48c2ac596664169ed2508f781214b741c0f2ff382ce0cb7f870",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+              "sourceSha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089",
+              "destination": [
+                -25.2,
+                -51.8,
+                70,
+                70
+              ],
+              "matrix": {
+                "a": -4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": -16,
+              "fullCanvasBounds": {
+                "left": 160.8,
+                "right": 440.8,
+                "top": 157.8,
+                "bottom": 437.8
+              },
+              "projectedAlpha32Bounds": {
+                "left": 172.83125,
+                "right": 437.1541666666667,
+                "top": 221.2375,
+                "bottom": 368.5291666666667
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": true
+        }
+      ],
+      "motion": {
+        "cycle": [
+          "stalk_a",
+          "passing",
+          "stalk_b",
+          "passing"
+        ],
+        "excluded": [],
+        "status": "draft_contact_pair_review_pending",
+        "checks": [
+          {
+            "phase": 1,
+            "expectedPose": "passing",
+            "sourcePath": "assets/enemies/xeno_runner/alien3_1992/passing.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 2,
+            "expectedPose": "stalk_b",
+            "sourcePath": "assets/enemies/xeno_runner/alien3_1992/stalk_b.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 3,
+            "expectedPose": "passing",
+            "sourcePath": "assets/enemies/xeno_runner/alien3_1992/passing.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 4,
+            "expectedPose": "stalk_a",
+            "sourcePath": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
+            "saveUnchanged": true
+          }
+        ],
+        "method": "Prepared position increments, real render-distance sampler; no combat simulation or approved gait inferred."
+      },
+      "loading": {
+        "selectedPhaseUndecodedFallsBackToAlert": true,
+        "alertUndecodedFallsBackToTacticalBody": true,
+        "undecodedAlertProof": {
+          "subjectId": "fr_runner",
+          "projection": "three-quarter",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 10,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "5bbf52f3abf7d3ab7ea0f83e07c70edc6b21ddfceb1ef37696c23aeb50066690",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ]
+          ],
+          "rotations": [
+            0
+          ],
+          "fills": 3
+        },
+        "networkErrorMeasured": false
+      }
+    },
+    {
+      "subjectId": "fr_protomorph",
+      "creatureId": "protomorph",
+      "registryEntry": {
+        "id": "fr_protomorph",
+        "displayOnly": true,
+        "runtimeUse": "authored_film_renderer",
+        "projection": "high-oblique"
+      },
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 10 min 00.",
+          "from": 600,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "sourcePaths": [
+        "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+        "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+        "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+        "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png"
+      ],
+      "renderer": "drawFranchiseEnemy → drawUpright → drawFilmCreature",
+      "genericIndividualRendererEligible": false,
+      "legacyDedicatedRendererAvailable": true,
+      "radius": 12,
+      "width": 84,
+      "authoredDirection": "east",
+      "westBehavior": "horizontal_mirror_of_east",
+      "northSouthBehavior": "same side pose, chosen by cos(heading), no authored north/south view",
+      "views": [
+        {
+          "subjectId": "fr_protomorph",
+          "projection": "topdown",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "28aae878a66af0ed42646422111b06fd85416184c35842572b64feda40ca8873",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+              "sourceSha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+              "destination": [
+                -45.302635666942834,
+                -68.7421875,
+                84,
+                84
+              ],
+              "matrix": {
+                "a": 4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": 16,
+              "fullCanvasBounds": {
+                "left": 158.78945733222866,
+                "right": 494.78945733222866,
+                "top": 90.03125,
+                "bottom": 426.03125
+              },
+              "projectedAlpha32Bounds": {
+                "left": 168.85195733222866,
+                "right": 430.03945733222866,
+                "top": 115.84375,
+                "bottom": 373.96875
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": false
+        },
+        {
+          "subjectId": "fr_protomorph",
+          "projection": "topdown",
+          "heading": 3.141592653589793,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "a3d6ab31fc8350ac5a23185dd315cfdf047dcf31fd17c13603556e52509dc9d5",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+              "sourceSha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+              "destination": [
+                -45.302635666942834,
+                -68.7421875,
+                84,
+                84
+              ],
+              "matrix": {
+                "a": -4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": -16,
+              "fullCanvasBounds": {
+                "left": 185.21054266777134,
+                "right": 521.2105426677713,
+                "top": 90.03125,
+                "bottom": 426.03125
+              },
+              "projectedAlpha32Bounds": {
+                "left": 249.96054266777134,
+                "right": 511.14804266777134,
+                "top": 115.84375,
+                "bottom": 373.96875
+              }
+            }
+          ],
+          "scales": [
+            [
+              -1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": true
+        },
+        {
+          "subjectId": "fr_protomorph",
+          "projection": "three-quarter",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "c6d28c5ee15eecde790f2ca1fb9c7a36feea8f3a37022c724ab33c580314a202",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+              "sourceSha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+              "destination": [
+                -45.302635666942834,
+                -68.7421875,
+                84,
+                84
+              ],
+              "matrix": {
+                "a": 4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": 16,
+              "fullCanvasBounds": {
+                "left": 158.78945733222866,
+                "right": 494.78945733222866,
+                "top": 90.03125,
+                "bottom": 426.03125
+              },
+              "projectedAlpha32Bounds": {
+                "left": 168.85195733222866,
+                "right": 430.03945733222866,
+                "top": 115.84375,
+                "bottom": 373.96875
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": false
+        },
+        {
+          "subjectId": "fr_protomorph",
+          "projection": "three-quarter",
+          "heading": 3.141592653589793,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "7cd9dfeb8cb971d37e61ccd58c4780139f5269d03e3112c80b6d59f56103ec27",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+              "sourceSha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+              "destination": [
+                -45.302635666942834,
+                -68.7421875,
+                84,
+                84
+              ],
+              "matrix": {
+                "a": -4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": -16,
+              "fullCanvasBounds": {
+                "left": 185.21054266777134,
+                "right": 521.2105426677713,
+                "top": 90.03125,
+                "bottom": 426.03125
+              },
+              "projectedAlpha32Bounds": {
+                "left": 249.96054266777134,
+                "right": 511.14804266777134,
+                "top": 115.84375,
+                "bottom": 373.96875
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": true
+        }
+      ],
+      "motion": {
+        "cycle": [
+          "alert",
+          "passing",
+          "stalk_a",
+          "passing"
+        ],
+        "excluded": [
+          "stalk_b"
+        ],
+        "status": "draft_no_opposite_stride",
+        "checks": [
+          {
+            "phase": 1,
+            "expectedPose": "passing",
+            "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 2,
+            "expectedPose": "stalk_a",
+            "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 3,
+            "expectedPose": "passing",
+            "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 4,
+            "expectedPose": "alert",
+            "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+            "saveUnchanged": true
+          }
+        ],
+        "method": "Prepared position increments, real render-distance sampler; no combat simulation or approved gait inferred."
+      },
+      "loading": {
+        "selectedPhaseUndecodedFallsBackToAlert": true,
+        "alertUndecodedFallsBackToTacticalBody": true,
+        "undecodedAlertProof": {
+          "subjectId": "fr_protomorph",
+          "projection": "three-quarter",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "c6d28c5ee15eecde790f2ca1fb9c7a36feea8f3a37022c724ab33c580314a202",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ]
+          ],
+          "rotations": [
+            0
+          ],
+          "fills": 3
+        },
+        "networkErrorMeasured": false
+      }
+    },
+    {
+      "subjectId": "fr_isolation_drone",
+      "creatureId": "stompy",
+      "registryEntry": {
+        "id": "fr_isolation_drone",
+        "displayOnly": true,
+        "runtimeUse": "authored_film_renderer",
+        "projection": "high-oblique"
+      },
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "sourcePaths": [
+        "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+        "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
+        "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+        "assets/enemies/xeno_stompy/isolation_2014/stalk_b.png"
+      ],
+      "renderer": "drawFranchiseEnemy → drawUpright → drawFilmCreature",
+      "genericIndividualRendererEligible": false,
+      "legacyDedicatedRendererAvailable": true,
+      "radius": 12,
+      "width": 84,
+      "authoredDirection": "east",
+      "westBehavior": "horizontal_mirror_of_east",
+      "northSouthBehavior": "same side pose, chosen by cos(heading), no authored north/south view",
+      "views": [
+        {
+          "subjectId": "fr_isolation_drone",
+          "projection": "topdown",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "aacaf898901e718f317aced241e781f1a65169914831b83a35f4e6be640ef5cd",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+              "sourceSha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197",
+              "destination": [
+                -46.2,
+                -63,
+                84,
+                84
+              ],
+              "matrix": {
+                "a": 4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": 16,
+              "fullCanvasBounds": {
+                "left": 155.2,
+                "right": 491.2,
+                "top": 113,
+                "bottom": 449
+              },
+              "projectedAlpha32Bounds": {
+                "left": 226.5125,
+                "right": 393.2,
+                "top": 201.8125,
+                "bottom": 366.3125
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": false
+        },
+        {
+          "subjectId": "fr_isolation_drone",
+          "projection": "topdown",
+          "heading": 3.141592653589793,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "2b73837c9ff3ebd13c037c8489e0836bee7936a0b76f262b94ed49049f59114b",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+              "sourceSha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197",
+              "destination": [
+                -46.2,
+                -63,
+                84,
+                84
+              ],
+              "matrix": {
+                "a": -4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": -16,
+              "fullCanvasBounds": {
+                "left": 188.8,
+                "right": 524.8,
+                "top": 113,
+                "bottom": 449
+              },
+              "projectedAlpha32Bounds": {
+                "left": 286.8,
+                "right": 453.4875,
+                "top": 201.8125,
+                "bottom": 366.3125
+              }
+            }
+          ],
+          "scales": [
+            [
+              -1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": true
+        },
+        {
+          "subjectId": "fr_isolation_drone",
+          "projection": "three-quarter",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "b9708c3138b216f407397751cc1fb827576855944a6577d819e61c652eb68027",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+              "sourceSha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197",
+              "destination": [
+                -46.2,
+                -63,
+                84,
+                84
+              ],
+              "matrix": {
+                "a": 4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": 16,
+              "fullCanvasBounds": {
+                "left": 155.2,
+                "right": 491.2,
+                "top": 113,
+                "bottom": 449
+              },
+              "projectedAlpha32Bounds": {
+                "left": 226.5125,
+                "right": 393.2,
+                "top": 201.8125,
+                "bottom": 366.3125
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": false
+        },
+        {
+          "subjectId": "fr_isolation_drone",
+          "projection": "three-quarter",
+          "heading": 3.141592653589793,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "b28dd01bfdc9786266f05a33f828146102ab5fc534a4846a6ead8f6a6d548e6a",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [
+            {
+              "sourcePath": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+              "sourceSha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197",
+              "destination": [
+                -46.2,
+                -63,
+                84,
+                84
+              ],
+              "matrix": {
+                "a": -4,
+                "b": 0,
+                "c": 0,
+                "d": 4,
+                "e": 340,
+                "f": 365
+              },
+              "determinant": -16,
+              "fullCanvasBounds": {
+                "left": 188.8,
+                "right": 524.8,
+                "top": 113,
+                "bottom": 449
+              },
+              "projectedAlpha32Bounds": {
+                "left": 286.8,
+                "right": 453.4875,
+                "top": 201.8125,
+                "bottom": 366.3125
+              }
+            }
+          ],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "rotations": [],
+          "fills": 1,
+          "pivotErrorPixels": 0,
+          "mirrored": true
+        }
+      ],
+      "motion": {
+        "cycle": [
+          "alert",
+          "passing",
+          "stalk_a",
+          "passing"
+        ],
+        "excluded": [
+          "stalk_b"
+        ],
+        "status": "draft_no_opposite_stride",
+        "checks": [
+          {
+            "phase": 1,
+            "expectedPose": "passing",
+            "sourcePath": "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 2,
+            "expectedPose": "stalk_a",
+            "sourcePath": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 3,
+            "expectedPose": "passing",
+            "sourcePath": "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+            "saveUnchanged": true
+          },
+          {
+            "phase": 4,
+            "expectedPose": "alert",
+            "sourcePath": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+            "saveUnchanged": true
+          }
+        ],
+        "method": "Prepared position increments, real render-distance sampler; no combat simulation or approved gait inferred."
+      },
+      "loading": {
+        "selectedPhaseUndecodedFallsBackToAlert": true,
+        "alertUndecodedFallsBackToTacticalBody": true,
+        "undecodedAlertProof": {
+          "subjectId": "fr_isolation_drone",
+          "projection": "three-quarter",
+          "heading": 0,
+          "zoom": 4,
+          "radius": 12,
+          "groundPivot": {
+            "x": 340,
+            "y": 365
+          },
+          "saveSha256": "b9708c3138b216f407397751cc1fb827576855944a6577d819e61c652eb68027",
+          "saveUnchanged": true,
+          "result": true,
+          "draws": [],
+          "scales": [
+            [
+              1,
+              1.7434467956210982
+            ]
+          ],
+          "rotations": [
+            0
+          ],
+          "fills": 4
+        },
+        "networkErrorMeasured": false
+      }
+    }
+  ],
+  "modules": [
+    {
+      "path": "prototype/franchise-art.mjs",
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    {
+      "path": "prototype/film-creatures.mjs",
+      "sha256": "0dbb2bf11ff3cf8f7a099126e57997822c8724ef08a6e89e72cd8ac406837c3b"
+    },
+    {
+      "path": "prototype/film-creature-loader.mjs",
+      "sha256": "3eef950f7956d1c2961b85f9e95ad57255446be0f4847e70bf1580953ca4acc5"
+    },
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "465dd8d48a5eedf5393da5afc335cfb1eebe235c0d6d5d7ad98005027f523e52"
+    },
+    {
+      "path": "prototype/mission-projection.mjs",
+      "sha256": "a97897d66ee04dc82a1f7a3121bcefd52ac82d0274a09725a73b0df3d2f32ddd"
+    },
+    {
+      "path": "scripts/render_art_v160.mjs",
+      "sha256": "8da5e8b207c8ce27bcfbb6e05c88d4daf7decf62ef4d717deb81af3f055e8fe3"
+    }
+  ],
+  "limits": [
+    "Three existing subjects are checked separately from individual-catalogue coverage; no historical coverage report is rewritten.",
+    "The legacy renderer horizontally mirrors its single side view. These are not new drawings, eight directions, measured 35-degree cameras or complete approved animations.",
+    "The prepared movement probes only frame selection and source readiness. Loading failure is represented by an undecoded NativeImage, not an observed browser/network error.",
+    "Native rendering and unchanged valid saves do not certify browser layout, phone performance, collision gameplay, balance or visual 1:1 fidelity."
+  ]
+}

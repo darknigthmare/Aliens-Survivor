@@ -1,0 +1,80 @@
+{
+  "version": "1.55",
+  "scope": "One NECA Kenner Tribute collector identity, Archives simulation only",
+  "gameplayStatus": "ADAPTED_GAMEPLAY",
+  "productionReady": false,
+  "cameraAffectsSpawns": false,
+  "minimumExportMeaning": "Two static poses are available; no animation, metric scale or certified 1:1 fidelity is implied",
+  "presence": {
+    "mission": "mission_salvage",
+    "filmSurvivals": [],
+    "hadley": false,
+    "horde": {
+      "mission": "mission_salvage",
+      "from": 300,
+      "bandFrom": 0.36,
+      "bandTo": 0.38,
+      "configured": [
+        "fr_mantis_neca_2016"
+      ],
+      "active": [
+        "fr_mantis_neca_2016"
+      ],
+      "selection": "Existing two archive draws; local interval, no additional RNG"
+    }
+  },
+  "entries": [
+    {
+      "id": "fr_mantis_neca_2016",
+      "name": "Mantis Alien (NECA Kenner Tribute 2016)",
+      "family": "xeno",
+      "source": "EXT",
+      "work": "NECA Kenner Tribute Series 10 (2016)",
+      "canon": "licensed_collectible",
+      "sourceStatus": "manufacturer_photographs_inspected",
+      "identityKind": "licensed_collectible_design",
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+      "sourceIdentity": "Deux longs bras ravisseurs, deux jambes repliées, crâne incurvé à plaques ajourées, arceaux d'épaules ouverts, queue courte crochue ; vert translucide et gris os de la sculpture NECA.",
+      "identityBoundary": "Réinterprétation NECA Series 10 du Mantis Alien Kenner ; pas une apparition dans un film, pas une copie métrique du jouet Kenner original et pas une nouvelle caste biologique certifiée.",
+      "centralReference": {
+        "repository": "darknigthmare/alien_base",
+        "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+        "path": "data/research/aliens-survivor/2026-12-05/castes/mantis-alien/kenner-tribute-neca-series-10-2016/FIDELITE.v10.md"
+      },
+      "biologicalCasteClaim": false,
+      "filmAppearanceClaim": false,
+      "metricScaleCertified": false,
+      "officialCombatClaim": false,
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "balanceStatus": "not_measured_with_players",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "productionReady": false,
+      "art_ready": true,
+      "requiredExports": [
+        "topdown",
+        "three-quarter"
+      ],
+      "availableExports": [
+        "topdown",
+        "three-quarter"
+      ],
+      "exportProvenance": {
+        "topdown": "generated_v155",
+        "threeQuarter": "unchanged_alien_base_v10_reuse"
+      },
+      "archetype": "chaser",
+      "hp": 36,
+      "r": 10,
+      "speed": 74,
+      "damage": 8,
+      "xp": 3,
+      "look": {
+        "shape": "blk_diamond",
+        "body": "#3e5a36",
+        "accent": "#a4aa91",
+        "blockout": true
+      },
+      "behaviorNote": "Poursuite et contact de mêlée de l'archétype chaser existant. Sang acide générique hérité de la famille xeno : adaptation de simulation, sans attaque propre à la figurine ni reproduction de son mécanisme de jouet. Archives seulement ; aucun changement de combat selon la caméra."
+    }
+  ]
+}

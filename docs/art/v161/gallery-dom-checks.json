@@ -1,0 +1,205 @@
+{
+  "version": 161,
+  "passed": true,
+  "method": "Actual galerie-individuels.mjs, declared DOM fixture, native Canvas and original local PNG decoding",
+  "scope": "Every selected V161 entry at620/350px, ready source, headings and controls, paired original generator projections, preserved Auriga west selection and actual mission links",
+  "selectedIds": [
+    "prop_base_generator__three_quarter",
+    "prop_base_generator_destroyed__three_quarter"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 2,
+    "newUniquePngs": 2,
+    "aliasEntries": 0,
+    "runtimeEntries": 2,
+    "inspectionOnlyEntries": 0,
+    "newPaths": [
+      "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png"
+    ]
+  },
+  "catalog": "217 entrées · 204 fichiers · 170 sujets",
+  "results": [
+    {
+      "id": "prop_base_generator__three_quarter",
+      "width": 620,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.89",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Décor ou objet raccordé",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&campagne=1&vue=three-quarter",
+          "note": "Générateur principal à l’ouest de la plateforme ; l’état détruit dépend des dégâts subis. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_base_generator_destroyed__three_quarter",
+      "width": 620,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.89",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Décor ou objet raccordé",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&campagne=1&vue=three-quarter",
+          "note": "Générateur principal à l’ouest de la plateforme ; l’état détruit dépend des dégâts subis. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_base_generator__three_quarter",
+      "width": 350,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.89",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Décor ou objet raccordé",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&campagne=1&vue=three-quarter",
+          "note": "Générateur principal à l’ouest de la plateforme ; l’état détruit dépend des dégâts subis. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_base_generator_destroyed__three_quarter",
+      "width": 350,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "projection": "three-quarter",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.89",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Décor ou objet raccordé",
+      "missionDestinations": [
+        {
+          "kind": "world",
+          "destination": "hadley",
+          "href": "./expedition.html?monde=hadley&campagne=1&vue=three-quarter",
+          "note": "Générateur principal à l’ouest de la plateforme ; l’état détruit dépend des dégâts subis. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "161",
+      "projection": "topdown",
+      "selectedIds": []
+    },
+    {
+      "batch": "161",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "prop_base_generator__three_quarter",
+        "prop_base_generator_destroyed__three_quarter"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "enemy",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": [
+    {
+      "subjectId": "prop_base_generator",
+      "from": "prop_base_generator",
+      "to": "prop_base_generator__three_quarter",
+      "backTo": "prop_base_generator"
+    },
+    {
+      "subjectId": "prop_base_generator_destroyed",
+      "from": "prop_base_generator_destroyed",
+      "to": "prop_base_generator_destroyed__three_quarter",
+      "backTo": "prop_base_generator_destroyed"
+    }
+  ],
+  "inspectionCases": [],
+  "inheritedAurigaWestPreserved": true,
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture. No real profile accessed.",
+  "browserStatus": "NOT_RUN: these fixtures do not certify browser layout, CSS, HTTP, phone performance or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        564
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        564
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this report."
+}

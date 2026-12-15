@@ -1,0 +1,233 @@
+{
+  "method": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+  "scope": "Rendering and coordinate checks for retained V153 subjects only, with labelled historical counterparts. Staged scene is not a canonical mission or browser gameplay certification.",
+  "cameraElevationAboveGroundRequested": 35,
+  "selectedIds": [
+    "fr_fte_working_joe__three_quarter_east",
+    "fr_ash__three_quarter_east"
+  ],
+  "decodedIds": [
+    "fr_fte_working_joe",
+    "fr_fte_working_joe__three_quarter_east",
+    "fr_ash",
+    "fr_ash__three_quarter_east"
+  ],
+  "boardDimensions": [
+    1600,
+    1034
+  ],
+  "rowLayouts": [
+    {
+      "subject": "fr_fte_working_joe",
+      "above": 57.9,
+      "below": 30,
+      "side": 30,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_ash",
+      "above": 57,
+      "below": 30,
+      "side": 30,
+      "contentHeight": 360,
+      "height": 470
+    }
+  ],
+  "comparisons": [
+    {
+      "subject": "fr_fte_working_joe",
+      "projection": "topdown",
+      "radius": 10,
+      "entry": "fr_fte_working_joe",
+      "fromV153": false,
+      "path": "assets/characters/individual_v145/fr_fte_working_joe.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_working_joe",
+      "projection": "three-quarter",
+      "radius": 10,
+      "entry": "fr_fte_working_joe__three_quarter_east",
+      "fromV153": true,
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.455,
+        0.965
+      ],
+      "widthFactor": 4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_ash",
+      "projection": "topdown",
+      "radius": 10,
+      "entry": "fr_ash",
+      "fromV153": false,
+      "path": "assets/characters/individual_v145/fr_ash.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_ash",
+      "projection": "three-quarter",
+      "radius": 10,
+      "entry": "fr_ash__three_quarter_east",
+      "fromV153": true,
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.49,
+        0.95
+      ],
+      "widthFactor": 4,
+      "draws": 1,
+      "fallback": false
+    }
+  ],
+  "worldDimensions": [
+    1860,
+    780
+  ],
+  "worldChecks": [
+    {
+      "page": 1,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_fte_working_joe",
+        "fr_ash"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_working_joe",
+          "x": 11,
+          "y": 33,
+          "radius": 0.52
+        },
+        {
+          "subject": "fr_ash",
+          "x": 22,
+          "y": 27,
+          "radius": 0.52
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 236,
+          "right": 314,
+          "top": 445.99999999999994,
+          "bottom": 524,
+          "entry": "fr_fte_working_joe"
+        },
+        {
+          "left": 511,
+          "right": 589,
+          "top": 296,
+          "bottom": 374,
+          "entry": "fr_ash"
+        }
+      ],
+      "imageDraws": {
+        "fr_fte_working_joe": 1,
+        "fr_ash": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 1,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_fte_working_joe",
+        "fr_ash"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_working_joe",
+          "x": 11,
+          "y": 33,
+          "radius": 0.52
+        },
+        {
+          "subject": "fr_ash",
+          "x": 22,
+          "y": 27,
+          "radius": 0.52
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 251.34,
+          "right": 303.34,
+          "top": 335.10587636143293,
+          "bottom": 413.105876361433,
+          "entry": "fr_fte_working_joe__three_quarter_east"
+        },
+        {
+          "left": 524.52,
+          "right": 576.52,
+          "top": 250.23941090877608,
+          "bottom": 328.23941090877605,
+          "entry": "fr_ash__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_ash__three_quarter_east": 1,
+        "fr_fte_working_joe__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    }
+  ],
+  "limitations": [
+    "Three-quarter images are authored billboards; camera elevation in the generated PNG is requested, not calibrated.",
+    "East pose and explicit safe horizontal mirror do not provide north/south artwork or walk animation.",
+    "Historical scenery remains a cutaway ground footprint; no reconstructed 3D walls."
+  ],
+  "files": [
+    "projection-creatures.png",
+    "projection-world.png"
+  ],
+  "passed": true
+}

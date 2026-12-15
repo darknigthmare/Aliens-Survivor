@@ -1,0 +1,167 @@
+{
+  "version": 161,
+  "passed": 20,
+  "failed": 0,
+  "commands": [
+    {
+      "script": "scripts/validate_bible.py",
+      "exitCode": 0,
+      "seconds": 0.04,
+      "stdout": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED.\n",
+      "stderr": "",
+      "scriptSha256": "35f67f07bbf2cd2f08b9ca933569f8deb813d7b2f7441af98d06ecb1affb4aee"
+    },
+    {
+      "script": "scripts/validate_expansion.py",
+      "exitCode": 0,
+      "seconds": 0.03,
+      "stdout": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified.\n",
+      "stderr": "",
+      "scriptSha256": "d83580dba2db2dbef6cb5a85483ca1dcc288bebf9697d2e6d700563d71bb29e7"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v145.py",
+      "exitCode": 0,
+      "seconds": 0.26,
+      "stdout": "Individual sprites: 151 IDs, 141 unique PNGs; categories {'enemy': 62, 'hero': 25, 'npc': 16, 'prop': 9, 'weapon': 39}; paths, headers, alpha metadata, hashes and offline URLs OK.\n",
+      "stderr": "",
+      "scriptSha256": "16001b31ed9109f03a094db4f4cc3bcd7e18ec1a7cd2353fce0e3c4c091734aa"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v146.py",
+      "exitCode": 0,
+      "seconds": 0.07,
+      "stdout": "V146: 5 delivered creature PNGs verified; 1 planned IDs without a new export; four historical Big Chap film poses still absent. Artistic approval and full animation not assessed.\n",
+      "stderr": "",
+      "scriptSha256": "75acb2c793cd3a468ef94d785978d4b63fdf6939937ef38b3ddb39ba2dad6a98"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v147.py",
+      "exitCode": 0,
+      "seconds": 0.09,
+      "stdout": "V147: 7 PNGs (3 topdown + 4 three-quarter), 1 documented alias; 16 generator outcomes traced, 8 planned views still unavailable. No artistic 1:1 or animation-cycle certification.\n",
+      "stderr": "",
+      "scriptSha256": "e8839e8e5897e38a21e87c32117f12a3dd431a957b2093b219987d2a81df3600"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v148.py",
+      "exitCode": 0,
+      "seconds": 0.07,
+      "stdout": "V148: 4 original PNGs; 10 actual tool outcomes; no animation-cycle or 1:1 certification.\n",
+      "stderr": "",
+      "scriptSha256": "66f58f443bda8083ebf017282c6c7098c0998dd917f91385c7a8b58a68d51701"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v149.py",
+      "exitCode": 0,
+      "seconds": 0.07,
+      "stdout": "V149: 2 original PNGs; 7 actual tool outcomes; 4 safety refusals; 1 QA-rejected outputs; historical V145–V148 preserved.\n",
+      "stderr": "",
+      "scriptSha256": "4629f7fa73232bf23245518cff15fbd9bf4a8d44b8a2067859017642d8c3f8fd"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v150.py",
+      "exitCode": 0,
+      "seconds": 0.18,
+      "stdout": "V150: 6 original PNGs; 7 actual tool outcomes; 0 safety refusals; 1 QA-rejected outputs; historical V145–V149 preserved.\n",
+      "stderr": "",
+      "scriptSha256": "8bad580b5277dfe9ff4f36fd82fc90c169d62ee85c89c167199a8cd8dc06d957"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v151.py",
+      "exitCode": 0,
+      "seconds": 0.17,
+      "stdout": "V151: 3 original PNGs; 6 actual tool outcomes; 1 safety refusals; 2 QA-rejected outputs; 1 views deferred without generation for missing references; historical V145–V150 preserved.\n",
+      "stderr": "",
+      "scriptSha256": "05b841389aaff1a1a33ffc1209333e47f6c3a983b1fc709b29ab5298ed514743"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v152.py",
+      "exitCode": 0,
+      "seconds": 0.17,
+      "stdout": "V152: 3 original PNGs; 4 actual tool outcomes; 0 safety refusals; 1 QA-rejected outputs; 3 views deferred without generation for missing references; historical V145–V151 preserved.\n",
+      "stderr": "",
+      "scriptSha256": "91bb805cb76668f1cad842bf23e0c444e4fe7685f9419530344837f1a591f945"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v153.py",
+      "exitCode": 0,
+      "seconds": 0.23,
+      "stdout": "V153: 2 original PNGs; 2 actual tool outcomes; 0 safety refusals; 0 QA-rejected outputs; 5 views deferred without generation for missing references; historical V145–V152 preserved.\n",
+      "stderr": "",
+      "scriptSha256": "966d0fa1b04509a13e6cbe049fcaf50a54fdda23f79a46700dd412641ba7226e"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v154.py",
+      "exitCode": 0,
+      "seconds": 0.21,
+      "stdout": "V154: 3 original PNGs; 4 actual tool outcomes; 0 safety refusals; 0 QA-rejected outputs; 1 views deferred without generation for missing references; historical V145–V153 preserved.\n",
+      "stderr": "",
+      "scriptSha256": "c7ba59965c100f1f9f458428f6d61ce9bb35ae67ccf4a9438ecfba3ed73bccc8"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v155.py",
+      "exitCode": 0,
+      "seconds": 0.4,
+      "stdout": "V155: six PNGs (five new + one pinned historical reuse), seven real calls, three original WAV loops; ten historical art batches preserved; local and central refusals checked.\n",
+      "stderr": "",
+      "scriptSha256": "bda5af2595c1ee8d5b99cb094557832f2a12526529187ec5a3c814f5d4682a3f"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v156.py",
+      "exitCode": 0,
+      "seconds": 0.38,
+      "stdout": "V156: six new PNGs, eight returned images, two separate technical failures, three original WAVs; eleven historical batches and explicit landed-state selection preserved.\n",
+      "stderr": "",
+      "scriptSha256": "85d735e318e31c8c50effb1ef1c8728dc34333d332f585313dc4b3a6dc0eb23e"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v157.py",
+      "exitCode": 0,
+      "seconds": 0.32,
+      "stdout": "V157: five new PNGs, one unchanged reuse, six recorded calls, independent west vehicle states; 50 historical files unchanged.\n",
+      "stderr": "",
+      "scriptSha256": "2cc7bab55db92a9faee230e0b73e081d8e17a1907d6e011715da1e96f828e0f7"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v158.py",
+      "exitCode": 0,
+      "seconds": 0.19,
+      "stdout": "V158: three original PNGs, four entries, one same-batch alias, three explicit dorsal revisions; 57 historical files unchanged.\n",
+      "stderr": "",
+      "scriptSha256": "f2561b5c65c1712b959f7ae1c72e755bd173f50b2ccb3d09c2bed1efd3826023"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v159.py",
+      "exitCode": 0,
+      "seconds": 0.13,
+      "stdout": "V159: two original PNGs, one dorsal revision and one authored west flank; 63 historical files unchanged; two reference-only reports.\n",
+      "stderr": "",
+      "scriptSha256": "ee1a0c27d0f126705f3c91cb07ea0a387d2b13d1ff66245ce2ea445997d85d84"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v160.py",
+      "exitCode": 0,
+      "seconds": 0.27,
+      "stdout": "V160:4 original PNGs (3 runtime,1 inspection), genuine concurrent refusal and70 immutable historical files verified.\n",
+      "stderr": "",
+      "scriptSha256": "a6c9ce30c926693e469ce7b46706295c6176ba294c01cfff5a007708eb4b0acb"
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v161.py",
+      "exitCode": 0,
+      "seconds": 0.44,
+      "stdout": "V161: 2 unchanged generated PNGs, 3 recorded calls, original-source continuity and attachment geometry verified; 72 historical files unchanged.\n",
+      "stderr": "",
+      "scriptSha256": "1d83a511a1d5cc4c7e57b00522af4cad99b510450214d5296e00133d878ee30b"
+    },
+    {
+      "script": "scripts/validate_hatchery_art.py",
+      "exitCode": 0,
+      "seconds": 3.36,
+      "stdout": "582 historical PNGs unchanged + 137 v145 + 5 v146 + 7 v147 + 4 v148 + 2 v149 + 6 v150 + 3 v151 + 3 v152 + 2 v153 + 3 v154 + 6 v155 + 6 v156 + 5 v157 + 3 v158 + 2 v159 + 4 v160 + 2 v161 PNGs verified (782 total), including inspection-only art, retained historical images and explicit shared-file reuse.\n",
+      "stderr": "",
+      "scriptSha256": "58b1e9af6034f83a40d6ace7f46e43bb8f0ab1551af2c5cdf0020e218cf1c939"
+    }
+  ]
+}

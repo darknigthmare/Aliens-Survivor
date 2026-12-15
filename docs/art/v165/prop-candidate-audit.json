@@ -1,0 +1,222 @@
+{
+  "version": 165,
+  "baselineCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "status": "focused_audit_complete_scope_selected_by_root",
+  "generationCalls": 0,
+  "repositoryFilesModified": 0,
+  "references": [
+    {
+      "path": "assets/environment/colony_hangar/v113/evolution_chest.png",
+      "sha256": "45b496945744c5be5f8c6bc342f6c9bd45eb6427b8eec66ac3008bf0bf7924f1",
+      "visuallyInspected": true,
+      "sourceType": "existing_original_game_art_not_film_prop_measurement"
+    },
+    {
+      "path": "masters/hangar_v113/archive_case.png",
+      "sha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346",
+      "visuallyInspected": true,
+      "sourceType": "existing_original_game_art_not_film_prop_measurement"
+    },
+    {
+      "path": "assets/equipment/field_case/closed.png",
+      "sha256": "8257c71c7a97a91efb39edea9d3d17378161f5bb73e4e8e29f9e5735cb2178c8",
+      "visuallyInspected": true,
+      "sourceType": "existing_original_game_art_not_film_prop_measurement"
+    },
+    {
+      "path": "assets/equipment/field_case/open.png",
+      "sha256": "356124b8508985dd198b925662d26a7110acf5d5b9a4e114cf2cc400fd80778e",
+      "visuallyInspected": true,
+      "sourceType": "existing_original_game_art_not_film_prop_measurement"
+    },
+    {
+      "path": "masters/v120/field-case/states.webp",
+      "sha256": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97",
+      "visuallyInspected": true,
+      "sourceType": "existing_original_game_art_not_film_prop_measurement"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v122/door_frame.png",
+      "sha256": "cdb8f2fceb356c50f8e8027c1f8e8e156b34dd36e98151e1ccfcc10e6dd80b5e",
+      "visuallyInspected": true,
+      "sourceType": "existing_original_game_art_not_film_prop_measurement"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v122/door_leaf.png",
+      "sha256": "32554b5271b746cf7119a33a174b563ee230862f75c547903d175ce890a57052",
+      "visuallyInspected": true,
+      "sourceType": "existing_original_game_art_not_film_prop_measurement"
+    }
+  ],
+  "screeningReceipt": "refusal-screening.json",
+  "rendererEvidence": [
+    "probe-current-renderers.mjs",
+    "current-renderer-probe.json",
+    "current-renderer-probe.png"
+  ],
+  "findings": [
+    {
+      "id": "V165-F1",
+      "kind": "confirmed_visual_defect",
+      "subject": "prop_evolution_chest",
+      "code": [
+        "prototype/hangar-art.mjs:105",
+        "prototype/view.mjs:998",
+        "prototype/view.mjs:1075",
+        "prototype/view.mjs:1173"
+      ],
+      "finding": "The chest is painted before the actor depth queue, under the ground Y transform. Its entire PNG is flattened in three-quarter mode; actors behind its ground point are still painted on top. BOSS text uses the same flattening transform.",
+      "measuredGroundScale": 0.573576436351046,
+      "canvasDrawPx": [
+        44,
+        44
+      ],
+      "displayedCanvasHeightThreeQuarter": 25.237363199446026,
+      "minimalFix": "Explicit received three-quarter state art; body enters terrainActors at measured ground anchor, upright geometry with unchanged simulation. BOSS label uses a separate screen-upright overlay above the silhouette."
+    },
+    {
+      "id": "V165-F2",
+      "kind": "confirmed_visual_defect",
+      "subject": "prop_field_case",
+      "code": [
+        "prototype/field-case.mjs:79",
+        "prototype/view.mjs:1053",
+        "prototype/view.mjs:1065",
+        "prototype/view.mjs:1181"
+      ],
+      "finding": "Both medical-case states are drawn before the actor depth queue and under the ground Y transform. The treatment progress bar is flattened with the case. The circular reach indicator is a ground region and should retain its projected ellipse.",
+      "canvasDrawPx": [
+        36,
+        29
+      ],
+      "displayedCanvasHeightThreeQuarter": 16.633716654180336,
+      "minimalFix": "Keep reach ellipse in ground pass; queue only the actual selected body; place a screen-upright treatment gauge outside the measured silhouette; preserve historical fallback."
+    },
+    {
+      "id": "V165-F3",
+      "kind": "confirmed_presentation_constraint",
+      "subject": "prop_evolution_chest",
+      "code": [
+        "prototype/core.mjs:983",
+        "prototype/view.mjs:409",
+        "prototype/combat-console.css:97",
+        "prototype/combat-console.css:99",
+        "prototype/combat-console.css:178"
+      ],
+      "finding": "Opening immediately removes the chest from s.chests. Only real pendingChest retains x/y while state is upgrade. The centered opaque modal and dark blurred backdrop generally obscure a pending chest near the player.",
+      "minimalFix": "Draw opened state only from real pendingChest. Proposed extra small preview in existing choice heading, gated by pendingChest, awaits root decision; do not invent a persistent opened drop after immediate rewards."
+    }
+  ],
+  "selectedCandidates": [
+    {
+      "subjectId": "prop_evolution_chest",
+      "ids": [
+        "prop_evolution_chest__three_quarter_closed",
+        "prop_evolution_chest__three_quarter_open"
+      ],
+      "priority": 1,
+      "source": "assets/environment/colony_hangar/v113/evolution_chest.png",
+      "states": {
+        "closed": "Each existing s.chests member, including deferred chest after cancellation",
+        "open": "Only state upgrade with non-null pendingChest; no persistent open carcass after an instant reward"
+      },
+      "routes": [
+        {
+          "mission": "mission_extract",
+          "condition": "Existing elite/boss drops, explicit interact within reach and clear line"
+        },
+        {
+          "mission": "mission_salvage",
+          "condition": "Existing elite/boss drops, explicit interact within reach and clear line"
+        },
+        {
+          "mission": "mission_survival",
+          "condition": "Existing elite/boss drops; automatic contact opens unless deferred; cancellation restores the chest"
+        }
+      ],
+      "otherKnownUses": "Same generic chest renderer also serves film survivals, APC/endless, hunts and Betty/queen-operation chests where existing rules create them. No new encounter or simulation entity proposed.",
+      "visualIdentity": "Olive case, two ochre bands, two longitudinal reinforcing ribs, four metal corner plates, two front latches. Master archive-case interior/hinges may guide unseen structure; its blue bands must not replace the evolution identity.",
+      "currentUsefulWidthPx": 35.578125,
+      "targetUsefulWidthPx": 36,
+      "effort": "Low to medium: strict explicit state view, depth queue, BOSS overlay, pending display, gallery routes and safe fallbacks."
+    },
+    {
+      "subjectId": "prop_field_case",
+      "ids": [
+        "prop_field_case__three_quarter_closed",
+        "prop_field_case__three_quarter_open"
+      ],
+      "priority": 2,
+      "source": [
+        "assets/equipment/field_case/closed.png",
+        "assets/equipment/field_case/open.png"
+      ],
+      "states": {
+        "absent": "kit.site is null",
+        "closed": "kit.site exists and either reserve is zero or tick-openedAt<18",
+        "open": "kit.site exists, reserve>0 and tick-openedAt>=18"
+      },
+      "interaction": "H / medical input places and retrieves the same case. Existing healing consumes up to 4 reserve every 60 treatment ticks; no change proposed.",
+      "routes": [
+        {
+          "mission": "mission_extract",
+          "condition": "Case available from start, place with medical input"
+        },
+        {
+          "mission": "mission_salvage",
+          "condition": "Case available from start, place with medical input"
+        },
+        {
+          "mission": "mission_survival",
+          "condition": "Case available from start, place with medical input"
+        }
+      ],
+      "otherKnownUses": [
+        "mission_survival_derelict",
+        "mission_survival_apc",
+        "mission_survival_endless",
+        "mission_hunt_lv426",
+        "six film-survival missions via FILM_MISSIONS"
+      ],
+      "visualIdentity": "Olive worn hard shell, blue lid band and white cross, two latches, black front handle. Open: cyan tube in lid, six bandage rolls left, three silver packets center, two rolls right. Do not depict consumables disappearing unless that is an explicit new state; current reserve is numeric.",
+      "currentClosedUsefulWidthPx": 32.765625,
+      "targetUsefulWidthPx": 33,
+      "effort": "Low to medium: keep real state selector, separate ground reach ellipse/body/gauge, queue body only and preserve legacy draw on missing or invalid new artwork."
+    }
+  ],
+  "deferredCandidate": {
+    "subjectId": "prop_colony_bulkhead",
+    "scope": "Audited as third candidate only; not selected for V165",
+    "sources": [
+      "assets/environment/colony_hangar/v122/door_frame.png",
+      "assets/environment/colony_hangar/v122/door_leaf.png"
+    ],
+    "states": "Boolean s.doors[id]; real open/close via interactDoor/toggleDoor and existing door-pressure rupture",
+    "routes": [
+      "mission_extract",
+      "mission_salvage",
+      "mission_hangar_patrol"
+    ],
+    "reasonDeferred": "Higher effort: horizontal and vertical map axes, collision-consistent aperture, two independently aligned components, rendering currently baked into terrain cache. A single rotated elevation would create incorrect volume; requires a separate small project."
+  },
+  "notSelectedCommonCrates": {
+    "reason": "heal/magnet pickups are procedural 22×20 blockouts in drawCommonCrate; consumed immediately on eligible contact and have no existing independent ORI PNG pair. Adding an opened state would invent persistence."
+  },
+  "nextPlan": {
+    "beforeReceivedPng": "Scratch plan and probes only; no prototype state rendering implemented",
+    "afterReceivedPng": [
+      "Inspect each received PNG, measure alpha32 and real shell contacts, preserve full original bytes",
+      "Set per-state measured ground anchor and shared pair scale; do not assume equal anchors or metal-pixel identity",
+      "Test strict state/view/identity gates and loaded/error fallback with topdown parity",
+      "Verify real pending/cancel/instant-reward cases and medical 0/17/18 ticks, treatment, reserve exhaustion and retrieval without changing simulation",
+      "Render real mission scenes with front/rear actors, BOSS label, treatment gauge, absent and loading states; keep art review and in-browser claims distinct"
+    ]
+  },
+  "limitations": [
+    "Existing assets are original game designs, not film-prop 1:1 references",
+    "Only small direct renderer and state probes ran; no broad suite or browser playtest",
+    "No new central live blocked-subject snapshot requested",
+    "Open chest modal visibility identified from actual code/CSS; DOM preview scope awaits root"
+  ],
+  "provenanceNote": "Prepared before generation; its zero-call and zero-mutation counters describe that preliminary phase only."
+}

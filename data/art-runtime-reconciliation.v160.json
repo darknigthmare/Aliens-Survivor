@@ -1,0 +1,38 @@
+{
+  "version": "1.60",
+  "baseCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+  "scope": "Rhino NECA 2020 static dorsal/oblique pair in Archives and original colonial-agent oblique continuity; Panther dorsal inspection only after concurrent projection refusal. Catalogue coverage and three legacy film renderers audited separately.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v159.json",
+    "sha256": "6290661d762a524590877fdf08a3e5375b8c55827be7abff6eb2373b60d72f45",
+    "totalPngCount": 776
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v160.json",
+    "sha256": "2b6fb0c35a5eb1a96c474fe3afe76650f2434273edeab363ae9d10844fb08d84",
+    "entryCount": 4,
+    "uniquePathCount": 4
+  },
+  "newPngCount": 4,
+  "newRuntimePngCount": 3,
+  "newInspectionPngCount": 1,
+  "totalPngCount": 780,
+  "topdownExportCount": 2,
+  "threeQuarterExportCount": 2,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_colonial_agent",
+    "fr_panther_neca_2022",
+    "fr_rhino_neca_2020"
+  ],
+  "supersededDefaultViews": [],
+  "remainingPlannedExportIds": [
+    "fr_dd_cultist__three_quarter_east",
+    "fr_joe_hazard__three_quarter_east",
+    "fr_lethe_cult_gunner__three_quarter_east",
+    "fr_lethe_cultist__three_quarter_east",
+    "fr_panther_neca_2022__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

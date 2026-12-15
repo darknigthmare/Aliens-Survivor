@@ -14,13 +14,22 @@ export const CHAPTERS=Object.freeze([
   {id:"C17",label:"Planète 4",missionId:"mission_survival_c17"},
   {id:"F24",label:"Renaissance · Romulus",missionId:"mission_survival_f24"}
 ].map(Object.freeze));
-const CHAPTER_IDS=CHAPTERS.map(c=>c.id);
+// v1.44 (bible 181 §23, décisions 69 et 70) : chapitres libres, hors de la chaîne ci-dessus. Ils
+// s'enregistrent comme les Survies par film (15 min, victoire, victoire en Colonial Marine ou plus)
+// mais ne se débloquent par rien et n'ouvrent aucun chapitre de la chaîne. CHAPTERS reste inchangé
+// (ordre verrouillé par les registres v1.33) ; un profil sans ces identifiants reste valide.
+export const FREE_CHAPTERS=Object.freeze([
+  {id:"DER",label:"Derelict · LV-426",missionId:"mission_survival_derelict"}
+].map(Object.freeze));
+const LINKED_IDS=CHAPTERS.map(c=>c.id);
+const CHAPTER_IDS=[...LINKED_IDS,...FREE_CHAPTERS.map(c=>c.id)];
+const ALL_CHAPTERS=[...CHAPTERS,...FREE_CHAPTERS];
 const LEGACY_GRANTS=Object.freeze([
   ...CHAPTERS.slice(1).map(c=>"chapter:"+c.id),"mode:operations","mode:archives","world:hadley-horde",
   "weapon:weapon_sentry","crew:rain_carradine"
 ]);
 const OPERATION_IDS=new Set(["mission_queen_operation","mission_betty_route"]);
-const survivalChapterForMission=id=>id==="mission_survival_apc"?"F86":CHAPTERS.find(c=>c.missionId===id)?.id??null;
+const survivalChapterForMission=id=>id==="mission_survival_apc"?"F86":ALL_CHAPTERS.find(c=>c.missionId===id)?.id??null;
 export const chapterForMission=id=>id==="mission_queen_operation"?"F86":id==="mission_betty_route"?"F97":survivalChapterForMission(id);
 export const newProgression=(legacy=false)=>({version:1,grants:legacy?[...LEGACY_GRANTS]:[],survived15:[],wins:[],colonialWins:[]});
 const boundedIds=(values,ids)=>Array.isArray(values)&&values.length<=ids.length&&new Set(values).size===values.length&&values.every(id=>ids.includes(id));
@@ -40,12 +49,13 @@ export function isLegacyAccess(profile,id){
   if(id==="mode:operations")return !(profile?.progression?.survived15?.length);
   if(id==="mode:archives")return (profile?.progression?.wins?.length??0)<2;
   if(id==="world:hadley-horde")return !profile?.progression?.wins?.includes("F86");
-  const index=CHAPTER_IDS.indexOf(id.slice("chapter:".length));
-  return id.startsWith("chapter:")&&index>0&&!profile?.progression?.colonialWins?.includes(CHAPTER_IDS[index-1]);
+  const index=LINKED_IDS.indexOf(id.slice("chapter:".length));
+  return id.startsWith("chapter:")&&index>0&&!profile?.progression?.colonialWins?.includes(LINKED_IDS[index-1]);
 }
 export function chapterUnlocked(profile,id){
-  const index=CHAPTER_IDS.indexOf(id);
-  return index===0||index>0&&(hasGrant(profile,"chapter:"+id)||!!profile?.progression?.colonialWins?.includes(CHAPTER_IDS[index-1]));
+  if(FREE_CHAPTERS.some(c=>c.id===id))return true; // décision 69 : libre dès le départ
+  const index=LINKED_IDS.indexOf(id);
+  return index===0||index>0&&(hasGrant(profile,"chapter:"+id)||!!profile?.progression?.colonialWins?.includes(LINKED_IDS[index-1]));
 }
 export const rainUnlocked=profile=>!!profile?.unlocks?.includes("crew:rain_carradine")||chapterUnlocked(profile,"F24");
 const access=(allowed,reason="",legacyResume=false)=>({allowed,reason:allowed?"":reason,legacyResume});
@@ -59,7 +69,7 @@ export function missionAccess(profile,missionId,{run=null}={}){
   const chapter=chapterForMission(missionId);
   let reason="";
   if(chapter&&!chapterUnlocked(profile,chapter)){
-    const previous=CHAPTERS[CHAPTER_IDS.indexOf(chapter)-1];
+    const previous=CHAPTERS[LINKED_IDS.indexOf(chapter)-1];
     reason=`Gagner la Survie de ${previous.label} en Colonial Marine, Vétéran ou Cauchemar pour débloquer ce chapitre.`;
   }else if(missionId==="mission_salvage"&&!hasGrant(profile,"mode:archives")&&(profile?.progression?.wins?.length??0)<2){
     reason="Gagner une Survie dans deux chapitres différents pour débloquer les Archives.";

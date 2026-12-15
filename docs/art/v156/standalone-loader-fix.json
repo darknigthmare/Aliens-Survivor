@@ -1,0 +1,53 @@
+{
+  "version": 156,
+  "timestamp": "2026-12-14T01:46:04.906382+00:00",
+  "issue": "Standalone bundler did not recognize computed new URL(\"../\"+view.path,import.meta.url) in world-vehicles.mjs.",
+  "change": "Loader now uses three literal asset URLs with unchanged keys and exported view constants. Bundler not modified.",
+  "tests": {
+    "command": "node --test --test-reporter=tap prototype/world-vehicles-view-v156.test.mjs prototype/world-vehicles-view-v155.test.mjs prototype/world-vehicles.test.mjs",
+    "passed": 17,
+    "failed": 0,
+    "tapSha256": "f663ab155c53df22d69803ba44a0080fd8b889aa0a579f84a3a85b2b82ec95a1"
+  },
+  "build": {
+    "command": "python3 scripts/build_standalone.py /workspace/scratch/ef05ec11f48c/references_v156/ships/accueil-standalone-v156.html --entry accueil.html",
+    "status": "passed",
+    "exitCode": 0,
+    "modules": 141,
+    "moduleResources": 211,
+    "output": "/workspace/scratch/ef05ec11f48c/references_v156/ships/accueil-standalone-v156.html",
+    "bytes": 248399924,
+    "sha256": "ccd1b07a14643228cc86d5fb6e6b2a8fdf0e6a5bb536f48a407c1521ab4ce7df",
+    "embeddedVehicleAssets": [
+      {
+        "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+        "sha256": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e",
+        "embeddedBytes": 1567888,
+        "matchesSource": true
+      },
+      {
+        "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+        "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+        "embeddedBytes": 1901737,
+        "matchesSource": true
+      },
+      {
+        "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+        "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+        "embeddedBytes": 1622029,
+        "matchesSource": true
+      }
+    ],
+    "packedWorldVehiclesHasNoImportMetaUrl": true,
+    "audioCoordination": "SFX agent independently replaced its WAV loader with literal URLs before this successful rerun."
+  },
+  "buildHistory": [
+    {
+      "command": "python3 scripts/build_standalone.py /workspace/scratch/ef05ec11f48c/references_v156/ships/accueil-standalone-v156.html --entry accueil.html",
+      "status": "passed_world_vehicles_then_blocked_by_audio_module",
+      "error": "Unhandled relative URL in survivor/field-audio.mjs",
+      "coordination": "Root and SFX agent notified; no audio or bundler changes made by vehicle agent."
+    }
+  ],
+  "sourceHash": "3753e20f215178cb03dfcfca284452cfa8cb770eb0f328916174ea57ec109849"
+}

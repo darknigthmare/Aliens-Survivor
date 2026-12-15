@@ -1,0 +1,67 @@
+{
+  "scope": "Synthetic in-memory checks only; no generation calls or production files created.",
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "case": "historical pins, 176/165/162 baseline and 57 excluded identities",
+      "passed": true
+    },
+    {
+      "case": "all six refused; valid empty additive export batch",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral has no call, no PNG and its own counter",
+      "passed": true
+    },
+    {
+      "case": "a real generation attempt cannot be mislabeled as an unattempted reference deferral",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral requires reason",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral requires sourceUrls",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral requires missingEvidence",
+      "passed": true
+    },
+    {
+      "case": "reference-gap deferral must explicitly declare no attempt",
+      "passed": true
+    },
+    {
+      "case": "QA rejection has no export and is counted separately",
+      "passed": true
+    },
+    {
+      "case": "QA rejection followed by one blocked correction; no export",
+      "passed": true
+    },
+    {
+      "case": "a generation after a safety refusal is rejected",
+      "passed": true
+    },
+    {
+      "case": "invented outcome totals are rejected",
+      "passed": true
+    },
+    {
+      "case": "historical ID overwrite rejected by builder",
+      "passed": true
+    },
+    {
+      "case": "historical input hash checked against actual file and manifest",
+      "passed": true
+    },
+    {
+      "case": "generated reference requires an earlier returned image",
+      "passed": true
+    }
+  ]
+}

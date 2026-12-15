@@ -1,9 +1,14 @@
 import {MISSIONS,missionCount,canExtend,canContinue,SPECIALTY_XP,SPECIALTIES,careerReport} from "./world-career.mjs";
-import {frontierEnding,frontierMeter,frontierLog} from "./world-frontier.mjs";
+import {frontierMeter,frontierLog} from "./world-frontier.mjs";
 import {gridSummary} from "./world-grid.mjs";
 import {reliefSummary,transferDuration,convoyCount} from "./world-relief.mjs";
 import {roleName} from "./expedition-briefing.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
+import {interimReview,finalReview,endingTerminal} from "./world-ending.mjs";
+import {alertStatus} from "./world-alert.mjs";
+import {DEATH_MODES,CAMPAIGN_DIFFICULTIES,awaitingLaunch,campaignClosed,closureReason,progressionSummary} from "./world-progression.mjs";
+import {DEFAULT_DIFFICULTY} from "./difficulty.mjs";
+import {FREEPLAY_OFFER,canFreeplay,freeplayCard,freeplayPanel,freeplaySummary} from "./world-freeplay.mjs";
 
 const $=id=>document.getElementById("career-"+id);
 const element=(type,text)=>{
@@ -28,11 +33,20 @@ export function frontierHud(s){
 }
 
 function story(s){
-  const f=s.frontier,offer=canContinue(s),ending=frontierEnding(s);
+  const final=finalReview(s);
+  const f=s.frontier,offer=!final&&canContinue(s),ending=s.freeplay?null:interimReview(s);
   $("frontier").hidden=!offer;
-  $("story").hidden=!offer&&!f;
+  $("story").hidden=!offer&&!f&&!final;
   if($("story").hidden)return;
-  $("story-title").textContent=offer?"Appel du poste Est · 5 nouvelles sorties":ending?.title??"Relève · Canal 06";
+  if(final){
+    // BL-LORE-15 — état final : sort du matériel et raccord au film.
+    $("story-title").textContent="État final · "+final.cause;
+    $("story-line").textContent="La campagne est close. Ce bilan reste consultable.";
+    $("calls").hidden=true;
+    $("story-ledger").replaceChildren(...final.lines.map(line=>element("span",line)));
+    return;
+  }
+  $("story-title").textContent=offer?"Appel du poste Est · 5 nouvelles sorties":ending?ending.label+" · "+ending.title:"Relève · Canal 06";
   $("story-line").textContent=offer?"Sacha ne peut plus marcher. Le réseau de la colonie s’éteint secteur par secteur. Votre équipe peut encore intervenir.":ending?.text??f.message.text;
   $("calls").hidden=offer;
   $("story-ledger").replaceChildren();
@@ -75,7 +89,7 @@ export function careerConsole(onAction){
     $("cancel").hidden=$("confirm").hidden=!callback;
     $("base").disabled=!!callback;
     $("extend").disabled=!!callback;
-    $("frontier").disabled=!!callback;
+    $("frontier").disabled=$("free").disabled=!!callback;
     if(callback)$("cancel").focus();
   }
   function close(){
@@ -86,30 +100,58 @@ export function careerConsole(onAction){
   panel.oncancel=e=>{e.preventDefault();close();};
   $("close").onclick=$("cancel").onclick=close;
   $("confirm").onclick=()=>pending?.();
-  $("launch").onclick=()=>onAction("launch");
+  // BL-LORE-18 : mort du joueur et difficulté de la horde, choisies une fois au lancement.
+  const launch={death:"normal",difficulty:DEFAULT_DIFFICULTY};
+  function options(key,host,entries){
+    const buttons=entries.map(([id,text])=>{
+      const button=element("button",text);
+      button.type="button";button.dataset.value=id;
+      button.onclick=()=>{launch[key]=id;for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.value===id));};
+      return button;
+    });
+    $(host).replaceChildren(...buttons);
+    buttons.find(b=>b.dataset.value===launch[key]).onclick();
+  }
+  options("death","death-modes",Object.entries(DEATH_MODES).map(([id,mode])=>[id,mode.label+" · "+mode.effect]));
+  options("difficulty","difficulty-modes",CAMPAIGN_DIFFICULTIES.map(d=>[d.id,d.label]));
+  $("launch").onclick=()=>onAction("launch",launch.death,launch.difficulty);
   $("advance").onclick=()=>onAction("advance");
   $("frontier").onclick=()=>showChoice("Poursuivre la campagne avec cette équipe ? La sortie 6 remplacera le bilan du convoi dans la sauvegarde.",()=>onAction("frontier"));
   $("extend").onclick=()=>showChoice("Poursuivre avec cette équipe et sa base ? La sortie 4 remplacera ce bilan dans la sauvegarde.",()=>onAction("extend"));
+  // BL-LORE-27 : sortie libre depuis le bilan de la dixième sortie, puis à chaque retour.
+  $("free").onclick=()=>showChoice(FREEPLAY_OFFER.confirm,()=>onAction("free"));
   function paint(world,s,intro=false,notice=""){
     opening=intro;
-    const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=MISSIONS[c.stage];
-    $("extend").hidden=!canExtend(s);
+    const c=s.career,report=careerReport(world,s),records=report?.next??c,mission=freeplayCard(s)??MISSIONS[c.stage];
+    const final=finalReview(s),terminal=!final&&!intro&&endingTerminal(s).visible;
+    $("extend").hidden=!canExtend(s)||!!final;
     story(s);
     $("relief").hidden=!canExtend(s)&&!s.relief;
     $("relief").textContent=canExtend(s)?"Appel du quai · Deux sorties facultatives. Des civils sont bloqués dans le monte-charge. Dégagez-les, puis organisez un convoi médical. L’équipe, les pertes et les véhicules vous suivent.":reliefSummary(s);
     $("back").hidden=$("launch").hidden=!intro;
     $("close").hidden=intro;
-    $("base").hidden=!s.base||!!report;
-    $("base").textContent=intro?"Préparer à la base":"Consulter la base";
-    $("advance").hidden=!report||report.finished;
+    $("base").hidden=!s.base||!!final||!!report&&!terminal;
+    $("base").textContent=intro?"Préparer à la base":report?"Terminal de fin · Opérations":"Consulter la base";
+    const closed=!final&&campaignClosed(s);
+    $("death").hidden=!intro||!awaitingLaunch(s);
+    $("progress").textContent=[progressionSummary(s),alertStatus(s),s.frontier?freeplaySummary(s):""].filter(Boolean).join(" · ");
+    $("free").hidden=!canFreeplay(s)||!!final||closed;
+    $("free").textContent=s.freeplay?FREEPLAY_OFFER.next:FREEPLAY_OFFER.first;
+    $("advance").hidden=!report||report.finished||!!final||closed;
     $("advance").textContent=report?.log.won?"Déployer · "+MISSIONS[c.stage+1]?.title:"Repartir avec les survivants";
-    $("title").textContent=report?.finished?"Campagne accomplie":report?.log.won?"Extraction réussie":
+    $("title").textContent=final?final.title:report?.finished?(s.frontier?"Bilan intermédiaire · Dixième sortie":"Campagne accomplie"):report?.log.won?"Extraction réussie":
       report?"Liaison perdue":mission.title;
-    $("brief").textContent=report?
+    $("brief").textContent=final?final.text:report?
       plur(report.log.home,"équipier")+" à bord · "+plur(report.log.lost,"perte")+
         ((s.relief||s.frontier)&&!report.log.rescued?". ":" · "+plur(report.log.rescued,"civil")+" à l’abri sur cette sortie. ")+
-        (report.finished?(s.frontier?"Les dix sorties sont terminées. Le journal radio reste accessible ici.":s.relief?"Le poste médical a pris le relais. Les cinq sorties sont terminées.":"La transmission est passée. Le dossier reste consultable depuis le journal."):
+        (report.finished?(s.frontier?"Les dix sorties sont terminées. Ce bilan est intermédiaire : seul le terminal de fin, aux Opérations de la base, clôt la campagne. Le journal radio reste accessible ici.":s.relief?"Le poste médical a pris le relais. Les cinq sorties sont terminées.":"La transmission est passée. Le dossier reste consultable depuis le journal."):
           MISSIONS[records.stage].brief):mission.brief;
+    if(closed){
+      $("title").textContent="Campagne close · "+closureReason(s);
+      $("brief").textContent="Le dossier de cette équipe est clos et ne peut plus repartir. Il reste consultable. « Nouvelle campagne », dans le menu de pause, en ouvre un autre.";
+    }
+    const free=!final&&!closed&&freeplayPanel(s);
+    if(free){$("title").textContent=free.title;$("brief").textContent=free.brief;}
     $("risk").hidden=!!report;
     $("track").replaceChildren(...MISSIONS.slice(0,missionCount(s)).map((m,i)=>{
       const li=element("li",m.title);
@@ -122,8 +164,8 @@ export function careerConsole(onAction){
     $("roster").replaceChildren(...s.squad.members.map(m=>{
       const r=records.roster[m.id],row=element("article",""),main=element("div","");
       const result=report?.team.find(t=>t.id===m.id);
-      if(r.lost)row.className="casualty";
-      const status=r.lost?"Perte définitive":result?.status??(!m.recruited?"Disponible":m.hp?m.hp+" PV":"À terre");
+      if(r.lost||final)row.className="casualty";
+      const status=final?final.team[m.id]:r.lost?"Perte définitive":result?.status??(!m.recruited?"Disponible":m.hp?m.hp+" PV":"À terre");
       const specialty=r.specialty==="veteran"?SPECIALTIES[m.id]:SPECIALTIES[r.specialty];
       main.append(element("strong",m.name+" · "+roleName[m.id]),element("small",
         [status,r.injured?"Blessure persistante":"",r.xp+" XP"+(result?.gain?" (+"+result.gain+")":""),specialty].filter(Boolean).join(" · ")));
@@ -150,7 +192,7 @@ export function careerConsole(onAction){
     $("history").querySelector("ol").start=records.sorties-records.history.length+1;
     showChoice(notice);
     if(!panel.open){$("history").open=$("calls").open=false;panel.showModal();panel.querySelector(".career-sheet").scrollTop=0;}
-    (intro?$("launch"):canContinue(s)?$("frontier"):canExtend(s)?$("extend"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
+    (intro?$("launch"):final?$("close"):canContinue(s)?$("frontier"):canExtend(s)?$("extend"):!$("free").hidden?$("free"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
   }
   function steer(edges){
     if(edges.has("door")||edges.has("pause"))return close();

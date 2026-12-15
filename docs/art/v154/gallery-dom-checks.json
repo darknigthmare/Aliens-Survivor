@@ -1,0 +1,106 @@
+{
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Retained V154 entries only: batch/view/category controls, same-subject switching when a paired view exists, safe mirror, coverage text, file links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "fr_andy_reprogrammed__three_quarter_east",
+    "fr_wy_commando__three_quarter_east",
+    "fr_walter_copy__three_quarter_east"
+  ],
+  "catalog": "187 entrées · 176 fichiers · 162 sujets",
+  "boardDimensions": [
+    1280,
+    1034
+  ],
+  "results": [
+    {
+      "id": "fr_andy_reprogrammed__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v154/fr_andy_reprogrammed__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.65"
+    },
+    {
+      "id": "fr_wy_commando__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.28"
+    },
+    {
+      "id": "fr_walter_copy__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v154/fr_walter_copy__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.68"
+    },
+    {
+      "id": "fr_andy_reprogrammed__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v154/fr_andy_reprogrammed__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.65"
+    },
+    {
+      "id": "fr_wy_commando__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.28"
+    },
+    {
+      "id": "fr_walter_copy__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v154/fr_walter_copy__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.68"
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": {
+    "tested": true,
+    "subject": "fr_andy_reprogrammed",
+    "from": "fr_andy_reprogrammed",
+    "to": "fr_andy_reprogrammed__three_quarter_east"
+  },
+  "missingView": {
+    "tested": false,
+    "reason": "Every retained V154 subject has both runtime views; no unrelated subject substituted."
+  },
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "preview": "gallery-oblique.png",
+  "passed": true
+}

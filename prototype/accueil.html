@@ -52,6 +52,7 @@
         <p class="eyebrow"><i></i><span id="mission-place">LV-426 · Processeur atmosphérique</span></p>
         <h2 id="mission-title">La chambre de la Reine</h2>
         <p class="premise" id="mission-description">Le monte-charge est votre seule issue. Rappelez la cabine avant que la Reine ne se détache de la ponte.</p>
+        <label for="mission-view-launch">Vue de la mission</label><select id="mission-view-launch" data-mission-view aria-describedby="mission-view-launch-status"><option value="topdown">Zénithale</option><option value="three-quarter">Trois quarts</option></select><p id="mission-view-launch-status" data-view-status role="status"></p>
         <div class="launch">
           <a class="primary" id="deploy" href="./index.html?contrat=mission_queen_lv426"><i class="play" aria-hidden="true"></i><span>Lancer le contrat</span></a>
           <button class="secondary" id="replay"><span aria-hidden="true">▷</span> Voir l’introduction</button>
@@ -94,6 +95,8 @@
 </dialog>
 <dialog id="settings" aria-labelledby="settings-title" class="panel">
   <div class="panel-heading"><h2 id="settings-title">Réglages</h2><button class="close" aria-label="Fermer les réglages" data-close>×</button></div>
+  <label for="mission-view-menu">Vue de la mission</label><select id="mission-view-menu" data-mission-view aria-describedby="mission-view-menu-status"><option value="topdown">Zénithale</option><option value="three-quarter">Trois quarts</option></select>
+  <p id="mission-view-menu-status" data-view-status role="status"></p>
   <label class="setting" for="volume"><span>Volume des effets</span><output id="volume-value" for="volume">65 %</output></label>
   <input id="volume" type="range" min="0" max="100" step="5" value="65">
   <label class="check"><input type="checkbox" id="reduced"> Réduire les mouvements et les effets</label>
@@ -113,6 +116,11 @@
     <li><a data-campaign="auriga" href="./index.html?contrat=mission_betty_route"><span>USM Auriga · Opération (12 min)</span><small>Route de la Betty · hangar, soute et rampe sous la horde</small></a></li>
     <li><a data-campaign="sevastopol" href="./index.html?contrat=mission_seegson_lockdown"><span>Sévastopol · Opération</span><small>Transit de maintenance</small></a></li>
   </ul>
+  <h3 class="campaign-bonus">Campagne « Après »</h3>
+  <p class="campaign-note">Cadre « Après le film » : escouade originale, dans la période du jeu sous licence de 2013. Sorties enchaînées à Hadley en ruine, dans l’épave du Derelict et sur le Sulaco. Plans originaux non fidèles, rendu BLOCKOUT, valeurs provisoires.</p>
+  <ul class="destinations" id="campagne-apres">
+    <li><a data-apres="campagne" href="./expedition.html?monde=apres-1&amp;campagne=apres"><span>Campagne « Après » · quatre sorties · Hadley en ruine, Derelict, Sulaco</span><small>Après le film · difficulté et mode de mort choisis au lancement · niveau et équipe gardés d’une sortie à l’autre</small></a></li>
+  </ul>
   <h3 class="campaign-bonus">Survie par film</h3>
   <p class="campaign-note">Une Survie par film : seules les menaces, armes et héros de ce film (plus les créations originales). Ennemis dessinés en Canvas procédural, marqués prototype.</p>
   <ul class="destinations" id="film-survivals">
@@ -122,6 +130,33 @@
     <li><a data-film="mission_survival_p12" href="./index.html?contrat=mission_survival_p12"><span>Survie : LV-223 (Prometheus, 2012)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
     <li><a data-film="mission_survival_c17" href="./index.html?contrat=mission_survival_c17"><span>Survie : Planète 4 (Alien: Covenant, 2017)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
     <li><a data-film="mission_survival_f24" href="./index.html?contrat=mission_survival_f24"><span>Survie : Renaissance (Alien: Romulus, 2024)</span><small>30 min · horde du film, élite final à 24:00</small></a></li>
+  </ul>
+  <h3 class="campaign-bonus">Cartes sans fin</h3>
+  <p class="campaign-note">Chaque lieu des Survies par film, sans limite de temps : aucune extraction, la pression monte par paliers. Score seulement, meilleur score conservé par lieu sur cet appareil. Fin à la mort ou à l’abandon (menu Pause).</p>
+  <ul class="destinations" id="cartes-sans-fin">
+    <li><a data-sans-fin="sans_fin_f79" href="./index.html?contrat=mission_survival_f79&amp;sansfin=1"><span>Sans fin : Nostromo (Alien, 1979)</span><small>Durée illimitée · paliers de pression, score par lieu · prototype, valeurs provisoires</small></a></li>
+    <li><a data-sans-fin="sans_fin_f92" href="./index.html?contrat=mission_survival_f92&amp;sansfin=1"><span>Sans fin : Fiorina 161 (Alien 3, 1992)</span><small>Durée illimitée · paliers de pression, score par lieu · prototype, valeurs provisoires</small></a></li>
+    <li><a data-sans-fin="sans_fin_f97" href="./index.html?contrat=mission_survival_f97&amp;sansfin=1"><span>Sans fin : Auriga (Alien Resurrection, 1997)</span><small>Durée illimitée · paliers de pression, score par lieu · prototype, valeurs provisoires</small></a></li>
+    <li><a data-sans-fin="sans_fin_p12" href="./index.html?contrat=mission_survival_p12&amp;sansfin=1"><span>Sans fin : LV-223 (Prometheus, 2012)</span><small>Durée illimitée · paliers de pression, score par lieu · prototype, valeurs provisoires</small></a></li>
+    <li><a data-sans-fin="sans_fin_c17" href="./index.html?contrat=mission_survival_c17&amp;sansfin=1"><span>Sans fin : Planète 4 (Alien: Covenant, 2017)</span><small>Durée illimitée · paliers de pression, score par lieu · prototype, valeurs provisoires</small></a></li>
+    <li><a data-sans-fin="sans_fin_f24" href="./index.html?contrat=mission_survival_f24&amp;sansfin=1"><span>Sans fin : Renaissance (Alien: Romulus, 2024)</span><small>Durée illimitée · paliers de pression, score par lieu · prototype, valeurs provisoires</small></a></li>
+  </ul>
+  <h3 class="campaign-bonus">Derelict</h3>
+  <p class="campaign-note">Création du jeu, sous trois formes : la Survie de LV-426 sur un autre plan, un contrat distinct et une carte sans fin. Du point de pose à la soute de l’épave, cinq quartiers qui s’ouvrent ; des œufs attendent dans la soute. Plan original non fidèle, rendu BLOCKOUT, valeurs provisoires ; plan affiché en navigateur par constat automatisé, jamais joué par un joueur.</p>
+  <ul class="destinations" id="derelict">
+    <li><a data-lieu="derelict" href="./index.html?contrat=mission_survival&amp;lieu=derelict"><span>Survie : Derelict (LV-426)</span><small>30 min · horde de LV-426, épave éteinte, sans porte ni générateur · prototype</small></a></li>
+    <li><a data-lieu="derelict" data-forme="contrat" href="./index.html?contrat=mission_survival_derelict"><span>Survie du Derelict · contrat propre</span><small>30 min · œufs, parasites, guerriers, élites · briefing et meilleurs résultats propres · prototype, valeurs provisoires</small></a></li>
+    <li><a data-lieu="derelict" data-forme="sansfin" href="./index.html?contrat=mission_survival&amp;lieu=derelict&amp;sansfin=1"><span>Sans fin : Derelict (LV-426)</span><small>Durée illimitée · paliers de pression, score du lieu · prototype, valeurs provisoires</small></a></li>
+  </ul>
+  <h3 class="campaign-bonus">Cartes fermées</h3>
+  <p class="campaign-note">Un lieu borné, une partie, une extraction. Plans originaux non fidèles, rendu BLOCKOUT : trois objectifs à tenir, un chef, puis l’extraction.</p>
+  <ul class="destinations" id="cartes-fermees">
+    <li><a data-carte="mission_carte_sulaco" href="./index.html?contrat=mission_carte_sulaco"><span>Sulaco · pont du hangar (Aliens, 1986)</span><small>Environ 3 min · râtelier, élévateur, largage · horde de Guerriers</small></a></li>
+    <li><a data-carte="mission_carte_fonderie" href="./index.html?contrat=mission_carte_fonderie"><span>Fiorina 161 · fonderie (Alien 3, 1992)</span><small>Environ 3 min · piston, coulée, moule · horde de Runners</small></a></li>
+    <li><a data-carte="mission_carte_betty" href="./index.html?contrat=mission_carte_betty"><span>Betty · ponts du navire (Alien Resurrection, 1997)</span><small>Environ 3 min · attaches, moteurs, séparation · guerriers clonés</small></a></li>
+  </ul>
+  <ul class="destinations" id="cartes-fermees-lot2">
+    <li><a data-carte="mission_carte_navette" href="./index.html?contrat=mission_carte_navette"><span>Nostromo · coursives et navette (Alien, 1979)</span><small>Environ 3 min · alimentation, refroidissement, amarres · plan original non fidèle</small></a></li>
   </ul>
   <h3 class="campaign-bonus">Exploration libre · mode bonus</h3>
   <p class="campaign-note">Conduite, vol et visite des lieux, visée manuelle. Hors des modes classés : ni XP, ni crédits de réquisition, ni montée de niveau.</p>

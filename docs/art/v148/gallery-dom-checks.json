@@ -1,0 +1,93 @@
+{
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Batch/view/category controls, same-subject switching, safe mirror, coverage text, file links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "catalog": "168 entrées · 157 fichiers · 162 sujets",
+  "results": [
+    {
+      "id": "fr_neomorph__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_guardian__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_chestburster__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_guardian",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_neomorph__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_guardian__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_chestburster__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_guardian",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+      "projection": "topdown"
+    }
+  ],
+  "emptyFilterClearsOldLink": true,
+  "sameSubjectViewSwitch": true,
+  "missingViewClearlyMarked": true,
+  "browserStatus": "NOT_VALIDATED: cloud browser could not reach the local HTTP server (ERR_CONNECTION_REFUSED); error-tab inspection was denied by browser URL policy. No further browser workaround attempted.",
+  "preview": "gallery-oblique.png",
+  "passed": true
+}

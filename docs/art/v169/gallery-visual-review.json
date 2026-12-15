@@ -1,0 +1,26 @@
+{
+  "version": 169,
+  "status": "PASS_WITH_LIMITATIONS",
+  "method": "Direct view_image inspection of the two native Canvas gallery boards produced by the actual gallery module and its declared DOM fixture.",
+  "reviewedFiles": [
+    {
+      "path": "docs/art/v169/gallery-oblique.png",
+      "sha256": "384f9db9c47b280a083e83273c55d16fffd7b24bbb47868ff47de684a5f4cd73"
+    },
+    {
+      "path": "docs/art/v169/gallery-oblique-narrow.png",
+      "sha256": "77b25f041cc11b893eba781677f6c7989e3875b9bcc536eeec72e6e1dd6b31d7"
+    }
+  ],
+  "observations": [
+    "All seven selected V169 sprites are present on both boards; the transparent canvas checker remains visible around every silhouette.",
+    "Feet, Apone M41A muzzles, the synthetic prod tip, and the Mantis claws, scythes and tail remain inside the visible gallery canvas at 620 px and 350 px widths.",
+    "The three human pairs show distinct authored east and west poses; the synthetic hip box remains on the same anatomical side and becomes more visible in the west view.",
+    "The narrow gallery uses its fit clamp; preview scales can differ between poses because their silhouettes and pivots occupy different bounds. This preview scale is not a physical-size measurement."
+  ],
+  "limitations": [
+    "These boards inspect native Canvas output and controls only. Browser CSS layout, HTTP delivery, touch input, device performance and an interactive gameplay session are NOT ASSESSED.",
+    "Static generated poses do not establish full animation cycles, calibrated perspective, exact actor likeness or certified 1:1 fidelity.",
+    "No PNG source or runtime code was modified during this visual inspection."
+  ]
+}

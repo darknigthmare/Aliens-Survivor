@@ -1,0 +1,29 @@
+{
+  "version": 165,
+  "status": "VISUALLY_INSPECTED",
+  "scope": "Native gallery boards at 620 px and 350 px; ten retained views, twenty rendered cases.",
+  "images": [
+    {
+      "path": "docs/art/v165/gallery-oblique.png",
+      "sha256": "e5c6bb86be2084562dd805e5c78f239173cd9783b55529db7cf4b4b434673f80"
+    },
+    {
+      "path": "docs/art/v165/gallery-oblique-narrow.png",
+      "sha256": "1d309a58fca3bedd9cada9571b0a4466c5ede9bb5f6949d1680a96b116dd74db"
+    }
+  ],
+  "observations": [
+    "All ten original selected PNGs are visible inside their gallery cells, including raised lids, pickaxe extremities, gun silhouettes and feet.",
+    "Both south-facing prop pairs remain recognizable in closed/open state; the V113 ochre chest and V120 medical case are visually distinct.",
+    "The two enemy west views are independent authored files; gallery controls keep their drawn heading and do not mirror them.",
+    "Corrected dorsal views are inspectable independently, with full silhouettes and no new directional-animation claim.",
+    "No broad opaque background halo is visible in the selected PNGs on the native gallery checkerboard."
+  ],
+  "blockingFindings": [],
+  "artisticallyApproved": false,
+  "limitations": [
+    "Inspection of generated native Canvas boards is not a browser/CSS/device session.",
+    "Gallery fitting deliberately changes preview zoom for available space; mission scale is measured separately.",
+    "Fine costume fidelity, full turnarounds and complete animation cycles remain outside this technical acceptance."
+  ]
+}

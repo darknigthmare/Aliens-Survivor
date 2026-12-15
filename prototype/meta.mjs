@@ -6,12 +6,14 @@ import {cleanOperation} from "./operation-stats.mjs";
 import {SAS_DEFENSE} from "./success-stats.mjs";
 import {usesDoorPressure} from "./door-pressure.mjs";
 import {DEFAULT_DIFFICULTY,difficultyDefinition,difficultyOf} from "./difficulty.mjs";
+import {butinCredits} from "./survie-butin-v143.mjs";
 import {newProgression,validProgression,recordProgress,rainUnlocked,hasLegacyAccess} from "./progression.mjs";
-export {CHAPTERS,chapterForMission,chapterUnlocked,missionAccess,profileAccessReason,worldAccess,recordProgress,hasLegacyAccess,isLegacyAccess} from "./progression.mjs";
+export {CHAPTERS,FREE_CHAPTERS,chapterForMission,chapterUnlocked,missionAccess,profileAccessReason,worldAccess,recordProgress,hasLegacyAccess,isLegacyAccess} from "./progression.mjs";
 // Méta-progression du prototype v1.23 (bible 22, BL-COH-07).
 // Profil local : crédits de réquisition, réquisitions permanentes remboursables, déblocages par succès.
 // Aucun serveur, aucune monnaie premium. Les valeurs sont des réglages de prototype.
 
+import {ARCHETYPE_UNLOCKS,archetypeUnlocks,archetypeLockMission} from "./archetypes-v142.mjs";
 export const PROFILE_KEY = "aliens-survivor-profile-v1";
 export const PROFILE_BACKUP_KEY = PROFILE_KEY + ".backup";
 export const PROFILE_VERSION = 4;
@@ -20,7 +22,7 @@ import {DIRECTIVES, DIRECTIVE_IDS, MAX_DIRECTIVES, MAX_ALERT, ALERT} from "./rul
 // Missions recevant les réquisitions permanentes (22 §1–2). Infini ne rapporte que du score.
 // Archives reste une simulation sans récompense ; Opérations et Entraînement n'en reçoivent pas.
 // v1.25 : les Survies de film donnent aussi crédits et score (réquisitions appliquées).
-export const META_MISSIONS = new Set(["mission_survival", "mission_survival_apc", ENDLESS_MISSION, "mission_extract", ...FILM_MISSIONS]);
+export const META_MISSIONS = new Set(["mission_survival", "mission_survival_derelict", "mission_survival_apc", ENDLESS_MISSION, "mission_extract", ...FILM_MISSIONS]);
 
 // 22 §3. Les effets « puissance » sont réduits par rapport aux valeurs indicatives de 22 pour tenir le plafond
 // de +35 % (metaPower). Coût d'un rang r = base × r ; Second souffle : coût fixe.
@@ -66,19 +68,26 @@ export const UNLOCKS = Object.freeze([
   {id: "crew:robert_frost", label: "Robert Frost", condition: "Tuer 200 ennemis avec des explosifs en une partie"},
   {id: "crew:cpl_dietrich", label: "Caporale Dietrich", condition: "Soigner 300 PV avec la mallette ou la trousse en une partie"},
   {id: "crew:lieutenant_gorman", label: "Lieutenant Gorman", condition: "Ouvrir 3 caisses en une partie"},
-  {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Terminer la Route de la Betty"},
+  {id: "crew:cpl_ferro", label: "Caporale Ferro", condition: "Gagner la Survie : convoi APC"},
   {id: "crew:bishop", label: "Bishop", condition: "Terminer une Opération sans perdre de PV à l'acide"},
   {id: "crew:annalee_call", label: "Annalee Call", condition: "Gagner la Survie de l'Auriga (F97)"},
   {id: "crew:walter", label: "Walter", condition: "Gagner la Survie de Planète 4 (C17)"},
   {id: "crew:class_scout", label: "Éclaireur (classe)", condition: "Éliminer 1 500 contacts en une partie"},
   {id: "crew:class_tech", label: "Technicien (classe)", condition: "Porter une arme de soutien au rang 8"},
+  // BL-LORE-20 : conditions ORIGINALES (ORI) des quatre héros ajoutés ; aucune n'est un fait de film.
+  {id: "crew:carter_burke", label: "Carter Burke", condition: "Atteindre le niveau 30"},
+  {id: "crew:spunkmeyer", label: "Spunkmeyer", condition: "Ouvrir 5 caisses en une partie"},
+  {id: "crew:wierzbowski", label: "Wierzbowski", condition: "Survivre 15 min en Survie"},
+  {id: "crew:crowe", label: "Crowe", condition: "Détruire 25 œufs en une partie"},
+  // BL-LORE-22 : archétypes (archetypes-v142.mjs), conditions ORIGINALES.
+  ...ARCHETYPE_UNLOCKS,
   // v1.24 : directives (22 §5), débloquées par succès.
   ...DIRECTIVES.map(d => ({id: "directive:" + d.id, label: "Directive · " + d.label, condition: d.unlock}))
 ]);
 const UNLOCK_IDS = new Set(UNLOCKS.map(u => u.id));
 const START_UNLOCKS = UNLOCKS.filter(u => u.start).map(u => u.id);
 // Les verrous ne s'appliquent qu'au mode Survie (22 §1 : rang 1, mode de progression). Les autres contrats restent libres.
-export const LOCKED_MISSIONS = new Set(["mission_survival", "mission_survival_apc", ENDLESS_MISSION]);
+export const LOCKED_MISSIONS = new Set(["mission_survival", "mission_survival_derelict", "mission_survival_apc", ENDLESS_MISSION]);
 
 export function newProfile() {
   return {version: PROFILE_VERSION, credits: 0, earned: 0, ranks: Object.fromEntries(REQUISITIONS.map(r => [r.id, 0])),
@@ -196,6 +205,8 @@ export function runScore(s) {
   const score=(s.stats?.tier ?? s.kills) + objectives(s) * 500 + (s.state === "won" ? 2000 : 0) + Math.round(seconds(s) * 10 * (1 + ALERT.score * alertOf(s)));
   return Math.round(score*difficultyOf(s).score)+(s.chestRewards?.score??0);
 }
+import {ordresCredits} from "./survie-ordres-v143.mjs";
+import {largagePaye} from "./survie-largage-v143.mjs";import {courteActive,courteSolde} from "./survie-courte-v143.mjs";import {retourneeActive,retourneeSolde} from "./carte-retournee-v144.mjs"; // v1.43, second lot
 export function runCredits(s) {
   if(isEndless(s.missionId))return 0;
   // Le défi quotidien ne rapporte qu'un score (22 §1 : seed partagée, classement local).
@@ -204,7 +215,7 @@ export function runCredits(s) {
   // Convoi APC (v1.24) : crédits ×1,2 pour une partie de 40 min.
   const convoy = s.missionId === "mission_survival_apc" ? 1.2 : 1;
   const multiplier=(s.state==="won"?2:1)*convoy;
-  return Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy+dynamicCreditUnits(s)*ALERT.credits*multiplier)+(isHunt(s.missionId)&&s.state==="won"?HUNT.victoryCredits:0)+(s.chestRewards?.credits??0);
+  return ordresCredits(s,Math.floor((s.state === "won" ? base * 2 : base) * (1 + ALERT.credits * alertOf(s)) * convoy+dynamicCreditUnits(s)*ALERT.credits*multiplier)+(isHunt(s.missionId)&&s.state==="won"?HUNT.victoryCredits:0)+(s.chestRewards?.credits??0)+butinCredits(s)-largagePaye(s)); // v1.43 : ordres de la Compagnie, plaques d'identité
 }
 const hasWeapon = (s, id) => s.weaponId === id || s.supportWeapons?.some(w => w.weaponId === id);
 const weaponRank = (s, id) => s.weaponId === id ? s.p.rank : s.supportWeapons?.find(w => w.weaponId === id)?.rank ?? 0;
@@ -227,12 +238,20 @@ export function earnedUnlocks(s) {
   if ((s.stats?.explosive ?? 0) >= 200) got.push("crew:robert_frost");
   if ((s.stats?.healed ?? 0) >= 300) got.push("crew:cpl_dietrich");
   if ((s.stats?.crates ?? 0) >= 3) got.push("crew:lieutenant_gorman");
-  if (s.missionId === "mission_betty_route" && won) got.push("crew:cpl_ferro");
+  // BL-LORE-05 : Ferro (F86) se débloque par un contrat de la sphère d'Aliens (1986), plus par la Route de la
+  // Betty (Auriga, 2381). Un profil qui l'a déjà la conserve : l'identifiant ne change pas.
+  if (s.missionId === "mission_survival_apc" && won) got.push("crew:cpl_ferro");
   if (cleanOperation(s)) got.push("crew:bishop");
   if (s.missionId === "mission_survival_f97" && won) got.push("crew:annalee_call");
   if (s.missionId === "mission_survival_c17" && won) got.push("crew:walter");
   if (s.kills >= 1500) got.push("crew:class_scout");
   if ((s.supportWeapons ?? []).some(w => w.rank >= 8)) got.push("crew:class_tech");
+  // BL-LORE-20 (ORI).
+  if (s.p.level >= 30) got.push("crew:carter_burke");
+  if ((s.stats?.crates ?? 0) >= 5) got.push("crew:spunkmeyer");
+  if (metaRun && s.tick >= 900 * 60) got.push("crew:wierzbowski");
+  if ((s.stats?.eggs ?? 0) >= 25) got.push("crew:crowe");
+  got.push(...archetypeUnlocks(s)); // BL-LORE-22
   if (s.p.level >= 20) got.push("weapon:weapon_m56");
   if ((s.stats?.burnedEggs ?? 0) >= 30) got.push("weapon:weapon_m240");
   if (usesDoorPressure(s.missionId) && s.sasDefense?.bestTicks===SAS_DEFENSE.ticks) got.push("weapon:weapon_sentry");
@@ -241,7 +260,7 @@ export function earnedUnlocks(s) {
   if (got.includes("weapon:weapon_m240")) got.push("directive:flamme");
   if (got.includes("crew:dwayne_hicks")) got.push("directive:escouade");
   if ((s.stats?.eggs ?? 0) >= 50) got.push("directive:infestation");
-  if ((s.missionId === "mission_survival" || s.missionId === "mission_survival_apc") && s.state === "won") got.push("directive:panne");
+  if ((s.missionId === "mission_survival" || s.missionId === "mission_survival_derelict" || s.missionId === "mission_survival_apc") && s.state === "won") got.push("directive:panne");
   return [...new Set(got)];
 }
 // Dossiers (22 §2) : premières découvertes d'ennemi, d'arme, d'évolution et de lieu.
@@ -263,6 +282,7 @@ export function settleRun(profile, s) {
   const sig = runSignature(s);
   if (profile.lastRun === sig || ((s.difficulty??DEFAULT_DIFFICULTY)===DEFAULT_DIFFICULTY && profile.lastRun===legacyRunSignature(s))) return null;
   const credits = runCredits(s), score = runScore(s);
+  if(courteActive(s))return courteSolde(profile,s,sig,credits,score);if(retourneeActive(s))return retourneeSolde(profile,s,sig,credits,score); // v1.43 : la Survie de 15 minutes a son bilan à part
   // Infini grants only its local score, before any direct or chained progression.
   if(isEndless(s.missionId)){
     profile.runs++;profile.bestScore=Math.max(profile.bestScore,score);profile.lastRun=sig;
@@ -298,7 +318,7 @@ export function isUnlocked(profile, id) { return profile.unlocks.includes(id); }
 // et synthétiques ajoutés en v1.25 n'en ont pas encore et restent disponibles d'office (158 §5).
 export function crewLocked(profile, missionId, crewId) {
   if(crewId==="rain_carradine")return !rainUnlocked(profile);
-  return LOCKED_MISSIONS.has(missionId) && UNLOCK_IDS.has("crew:" + crewId) && !isUnlocked(profile, "crew:" + crewId);
+  return (LOCKED_MISSIONS.has(missionId) || archetypeLockMission(crewId, missionId)) && UNLOCK_IDS.has("crew:" + crewId) && !isUnlocked(profile, "crew:" + crewId);
 }
 export function weaponLocked(profile, missionId, weaponId) {
   const id = "weapon:" + weaponId;

@@ -47,6 +47,12 @@ const MISSION_PLACES = Object.freeze({
   mission_survival_f79: "F79", mission_survival_f92: "F92", mission_survival_f97: "F97", mission_survival_p12: "P12",
   mission_survival_c17: "C17", mission_survival_f24: "F24"
 });
+// v1.44 (bible 181 §22 et §23, décision 70) : fiche du lieu du contrat propre du Derelict. Classée
+// « Création du jeu » : le plan est inventé ; seule la fonction des lieux est reprise du sujet.
+export const DERELICT_PLACE_TEXT = "Création du jeu. Plan de Survie inventé pour le prototype sur le sujet de LV-426 et de l'épave extraterrestre posée sur la planète. "
+  + "Deux quartiers dehors, le plateau du point de pose et les abords rocheux, puis trois dans l'épave : des galeries, la salle du pilote et une soute où dorment des œufs. "
+  + "Ils s'ouvrent à heure fixe ou par une commande de sas. Seule la fonction de chaque lieu est reprise ; formes, dimensions, lumière et emplacements sont des choix de jeu, "
+  + "sans reproduction de décor. La horde, l'horloge et l'extraction sont celles de la Survie de Hadley's Hope.";
 // Mondes de l'Exploration libre (expedition.html) : identifiant de monde → source du lieu.
 export const WORLD_PLACES = Object.freeze({
   hadley: {name: "Hadley's Hope · LV-426", source: "F86"}, fury161: {name: "Fiorina « Fury » 161", source: "F92"},
@@ -87,6 +93,9 @@ function buildSheets() {
     if (w.evolution) add(sheet("evolution:" + id, w.evolution, "ORI", `Évolution de jeu de ${w.label} (rang 8 + passif associé). Mécanique originale, non canonique.`));
   }
   for (const [id, m] of Object.entries(MISSION_DEFS)) {
+    // v1.42 (BL-LORE-23) : pas encore de fiche de lieu pour les cartes fermées ; les décomptes de Dossiers
+    // des registres v1.26 à v1.31 sont verrouillés par empreinte.
+    if (id.startsWith("mission_carte_")) continue;
     if(isEndless(id))continue; // Infini grants score only; no unreachable Dossier sheet.
     const src = MISSION_PLACES[id] ?? "ORI";
     const text = id === "mission_betty_route"
@@ -94,6 +103,7 @@ function buildSheets() {
       : id === "mission_salvage"
         ? "Simulation Archives : contrat et carte originaux, avec mélange de continuités. Aucun film unique n'est la source de cette mission."
         : `Contrat de jeu original « ${m.label} », inspiré du cadre de ${SOURCE_LABELS[src] ?? src}. L'agencement, les objectifs et les règles de la mission sont des adaptations de jeu.`;
+    if (id === "mission_survival_derelict") { add(sheet("place:" + id, m.label, "ORI", DERELICT_PLACE_TEXT, {layout: "ori", frame: "creation", subject: "F79", sourceLabel: "Création du jeu · sujet : LV-426, " + SOURCE_LABELS.F79})); continue; }
     add(sheet("place:" + id, m.label, src, text, {layout: "ori", ...(id === "mission_betty_route" ? {encounterSource: "F86"} : {})}));
   }
   for (const [id, m] of Object.entries(SECTOR_MODULES))
@@ -123,4 +133,6 @@ const ORI_TYPES = Object.freeze(["ori_hatchling_cluster", "ori_pressure_hunter",
 let cache;
 export const DOSSIER_SHEETS = () => (cache ??= buildSheets());
 export const dossierSheet = id => DOSSIER_SHEETS().get(id) ?? null;
-export const reachableDossiers = () => [...DOSSIER_SHEETS().keys()];
+// v1.42 : les armes BLOCKOUT du lot BL-LORE-22 ont une fiche, mais restent hors de ce décompte, figé par les
+// registres v1.26 à v1.31 (scripts/validate_prototype_v121.py). À rouvrir avec un registre v1.42.
+export const reachableDossiers = () => [...DOSSIER_SHEETS().keys()].filter(id => WEAPON_DEFS[id.replace(/^(weapon|evolution):/, "")]?.visual !== "BLOCKOUT");

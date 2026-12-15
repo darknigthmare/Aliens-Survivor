@@ -1,0 +1,95 @@
+{
+  "passed": false,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import importlib.util;from pathlib import Path;s=importlib.util.spec_from_file_location('web','scripts/build_web.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.OUT=Path('/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/web');m.build()"
+      ],
+      "exitCode": 0,
+      "seconds": 2.58,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.35,
+      "stdout": "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Accueil.html — 157 modules, 257 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.07,
+      "stdout": "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Marine.html — 107 modules, 286 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.08,
+      "stdout": "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.23,
+      "stdout": "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Individuels.html — 66 modules, 234 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.0,
+      "stdout": "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor.html — 157 modules, 730 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v166-ci-fix-builds-2169bfb9f440/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": -9,
+      "seconds": 2.38,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "failure": "Expedition standalone child exited -9 with no stderr after the first five pages succeeded; no source mutation. The exact cause is unconfirmed."
+}

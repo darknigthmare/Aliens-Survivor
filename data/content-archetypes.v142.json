@@ -1,0 +1,871 @@
+{
+  "version": "1.42",
+  "ticket": "BL-LORE-22 (part archétypes et factions)",
+  "note": "Archétypes aux noms génériques ; aucun personnage nommé d'une œuvre. Sources, époques et rôles sont rappelés de mémoire et restent à vérifier sur l'œuvre. Passifs, capacités, statistiques, armes de départ et déblocages sont des règles originales du jeu. Non équilibré, non vérifié en partie complète ni en navigateur. Aucun visuel n'est déclaré fidèle.",
+  "statuses": {
+    "rules": [
+      "coded",
+      "tested"
+    ],
+    "visual": [
+      "BLOCKOUT"
+    ]
+  },
+  "classifications": [
+    "film",
+    "jeu sous licence",
+    "étendu",
+    "ORI"
+  ],
+  "sourceCodes": {
+    "existing": [
+      "F79",
+      "F86",
+      "F92",
+      "F97",
+      "P12",
+      "C17",
+      "F24",
+      "G13",
+      "G14",
+      "EXT",
+      "ORI"
+    ],
+    "added": {
+      "G23": "Aliens: Dark Descent (jeu sous licence, 2023)"
+    }
+  },
+  "module": "prototype/archetypes-v142.mjs",
+  "test": "prototype/archetypes-v142.test.mjs",
+  "encounter": {
+    "mode": "Archives (mission_salvage)",
+    "frame": "Simulation",
+    "rule": "tirage du registre avec second nombre ≥ 0,8 : une escouade de faction",
+    "from": 0.8
+  },
+  "playable": [
+    {
+      "id": "arch_apc_driver",
+      "name": "Conducteur de blindé",
+      "faction": "Colonial Marines",
+      "group": "marines",
+      "source": "F86",
+      "classification": "ORI",
+      "canon": "ori",
+      "sourceStatus": "original",
+      "era": 2179,
+      "role": "conducteur",
+      "classId": "conducteur",
+      "startingWeapon": "weapon_pistol",
+      "ability": {
+        "passive": "Habitué au blindage : −8 % de dégâts reçus.",
+        "passiveValues": {
+          "taken": 0.92
+        },
+        "activeId": "armored_push",
+        "label": "Percée",
+        "effect": "5 s : vitesse +30 % et −40 % de dégâts reçus.",
+        "cooldownSeconds": 50,
+        "durationSeconds": 5,
+        "mods": {
+          "speed": 1.3,
+          "taken": 0.6
+        }
+      },
+      "unlock": {
+        "mission": "mission_survival_apc",
+        "seconds": 1200,
+        "label": "Survivre 20 min dans la Survie : convoi APC"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_ship_armorer",
+      "name": "Armurier de bord",
+      "faction": "Colonial Marines",
+      "group": "marines",
+      "source": "F86",
+      "classification": "ORI",
+      "canon": "ori",
+      "sourceStatus": "original",
+      "era": 2179,
+      "role": "armurier",
+      "classId": "armurier",
+      "startingWeapon": "weapon_m41a",
+      "ability": {
+        "passive": "Râtelier d'armes : rechargement 10 % plus rapide.",
+        "passiveValues": {
+          "reload": 0.9
+        },
+        "activeId": "ammo_run",
+        "label": "Ravitaillement",
+        "effect": "6 s : toutes les armes tirent 25 % plus vite.",
+        "cooldownSeconds": 55,
+        "durationSeconds": 6,
+        "mods": {
+          "interval": 0.75
+        }
+      },
+      "unlock": {
+        "rank": 8,
+        "label": "Porter l'arme principale au rang 8"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_synth_2122",
+      "name": "Synthétique de bord (2122)",
+      "faction": "Synthétiques",
+      "group": "synthetiques",
+      "source": "F79",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2122,
+      "role": "synthetique_2122",
+      "classId": "synthetique_2122",
+      "startingWeapon": "weapon_cattle_prod",
+      "ability": {
+        "passive": "Châssis synthétique : −10 % de dégâts reçus.",
+        "passiveValues": {
+          "taken": 0.9
+        },
+        "activeId": "cold_analysis",
+        "label": "Analyse froide",
+        "effect": "6 s : détection à 900 px et +15 % de dégâts.",
+        "cooldownSeconds": 45,
+        "durationSeconds": 6,
+        "mods": {
+          "damage": 1.15
+        },
+        "instantEffect": "sweep"
+      },
+      "unlock": {
+        "mission": "mission_survival_f79",
+        "seconds": 600,
+        "label": "Survivre 10 min dans la Survie du Nostromo"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_synth_2093",
+      "name": "Synthétique d'expédition (2093)",
+      "faction": "Synthétiques",
+      "group": "synthetiques",
+      "source": "P12",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2093,
+      "role": "synthetique_2093",
+      "classId": "synthetique_2093",
+      "startingWeapon": "weapon_prometheus_flamethrower",
+      "ability": {
+        "passive": "Relevés continus : +6 % d'XP.",
+        "passiveValues": {
+          "xp": 1.06
+        },
+        "activeId": "survey_scan",
+        "label": "Relevé de terrain",
+        "effect": "8 s : détection à 900 px ; les ennemis à moins de 240 px sont ralentis de 40 %.",
+        "cooldownSeconds": 50,
+        "durationSeconds": 8,
+        "mods": {
+          "enemySpeed": 0.6
+        },
+        "radius": 240,
+        "instantEffect": "sweep"
+      },
+      "unlock": {
+        "mission": "mission_survival_p12",
+        "seconds": 600,
+        "label": "Survivre 10 min dans la Survie de LV-223"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_synth_2142",
+      "name": "Synthétique de station (2142)",
+      "faction": "Synthétiques",
+      "group": "synthetiques",
+      "source": "F24",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2142,
+      "role": "synthetique_2142",
+      "classId": "synthetique_2142",
+      "startingWeapon": "weapon_f44aa",
+      "ability": {
+        "passive": "Synthétique : insensible à l'acide au sol.",
+        "passiveValues": {
+          "acidImmune": true
+        },
+        "activeId": "directive_lock",
+        "label": "Directive prioritaire",
+        "effect": "5 s : −50 % de dégâts reçus.",
+        "cooldownSeconds": 55,
+        "durationSeconds": 5,
+        "mods": {
+          "taken": 0.5
+        }
+      },
+      "unlock": {
+        "mission": "mission_survival_f24",
+        "seconds": 600,
+        "label": "Survivre 10 min dans la Survie de Renaissance"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_inmate",
+      "name": "Détenu de la fonderie",
+      "faction": "Survivants",
+      "group": "survivants",
+      "source": "F92",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2179,
+      "role": "detenu",
+      "classId": "detenu",
+      "startingWeapon": "weapon_fiorina_lead",
+      "ability": {
+        "passive": "Coursives connues : vitesse de déplacement +6 %.",
+        "passiveValues": {
+          "speed": 1.06
+        },
+        "activeId": "bait_run",
+        "label": "Course d'appât",
+        "effect": "4 s : vitesse +50 %.",
+        "cooldownSeconds": 40,
+        "durationSeconds": 4,
+        "mods": {
+          "speed": 1.5
+        }
+      },
+      "unlock": {
+        "mission": "mission_survival_f92",
+        "seconds": 300,
+        "label": "Survivre 5 min dans la Survie de Fiorina 161"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_tug_crew",
+      "name": "Équipier de remorqueur",
+      "faction": "Survivants",
+      "group": "survivants",
+      "source": "F79",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2122,
+      "role": "equipage_remorqueur",
+      "classId": "equipage_remorqueur",
+      "startingWeapon": "weapon_nostromo_incinerator",
+      "ability": {
+        "passive": "Routine de bord : toutes les armes tirent 6 % plus vite.",
+        "passiveValues": {
+          "interval": 0.94
+        },
+        "activeId": "bulkhead_drill",
+        "label": "Procédure de cloison",
+        "effect": "6 s : les ennemis à moins de 220 px sont ralentis de 50 %.",
+        "cooldownSeconds": 50,
+        "durationSeconds": 6,
+        "mods": {
+          "enemySpeed": 0.5
+        },
+        "radius": 220
+      },
+      "unlock": {
+        "mission": "mission_survival_f79",
+        "seconds": 300,
+        "label": "Survivre 5 min dans la Survie du Nostromo"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_expedition_scientist",
+      "name": "Scientifique d'expédition",
+      "faction": "Survivants",
+      "group": "survivants",
+      "source": "P12",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2093,
+      "role": "scientifique",
+      "classId": "scientifique",
+      "startingWeapon": "weapon_prometheus_flamethrower",
+      "ability": {
+        "passive": "Carnet de terrain : +10 % d'XP.",
+        "passiveValues": {
+          "xp": 1.1
+        },
+        "activeId": "field_treatment",
+        "label": "Soins de terrain",
+        "effect": "Rend 40 PV et retire les effets de ralentissement.",
+        "cooldownSeconds": 55,
+        "durationSeconds": 0,
+        "mods": {},
+        "instantEffect": "medkit"
+      },
+      "unlock": {
+        "mission": "mission_survival_p12",
+        "seconds": 300,
+        "label": "Survivre 5 min dans la Survie de LV-223"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_scavenger",
+      "name": "Récupérateur de station",
+      "faction": "Survivants",
+      "group": "survivants",
+      "source": "F24",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2142,
+      "role": "recuperateur",
+      "classId": "recuperateur",
+      "startingWeapon": "weapon_f44aa",
+      "ability": {
+        "passive": "Œil du ferrailleur : portée des armes +10 %.",
+        "passiveValues": {
+          "range": 1.1
+        },
+        "activeId": "jury_rig",
+        "label": "Bricolage",
+        "effect": "5 s : +25 % de dégâts.",
+        "cooldownSeconds": 45,
+        "durationSeconds": 5,
+        "mods": {
+          "damage": 1.25
+        }
+      },
+      "unlock": {
+        "mission": "mission_survival_f24",
+        "seconds": 300,
+        "label": "Survivre 5 min dans la Survie de Renaissance"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_colonist",
+      "name": "Colon de l'expédition",
+      "faction": "Survivants",
+      "group": "survivants",
+      "source": "C17",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2104,
+      "role": "colon",
+      "classId": "colon",
+      "startingWeapon": "weapon_covenant_rifle",
+      "ability": {
+        "passive": "Endurance : régénère 1 PV toutes les 4 s.",
+        "passiveValues": {
+          "regenEvery": 240
+        },
+        "activeId": "camp_stand",
+        "label": "Tenir le campement",
+        "effect": "6 s : −30 % de dégâts reçus et +15 % de dégâts contre les ennemis à moins de 200 px.",
+        "cooldownSeconds": 50,
+        "durationSeconds": 6,
+        "mods": {
+          "taken": 0.7,
+          "damage": 1.15
+        },
+        "radius": 200
+      },
+      "unlock": {
+        "mission": "mission_survival_c17",
+        "seconds": 300,
+        "label": "Survivre 5 min dans la Survie de Planète 4"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "arch_company_scientist",
+      "name": "Scientifique de la Compagnie",
+      "faction": "Weyland-Yutani",
+      "group": "compagnie",
+      "source": "G13",
+      "classification": "jeu sous licence",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "era": 2179,
+      "role": "scientifique_compagnie",
+      "classId": "scientifique_compagnie",
+      "startingWeapon": "weapon_pistol",
+      "ability": {
+        "passive": "Prélèvements : +6 % de dégâts.",
+        "passiveValues": {
+          "damage": 1.06
+        },
+        "activeId": "containment_protocol",
+        "label": "Protocole de confinement",
+        "effect": "6 s : les ennemis à moins de 260 px sont ralentis de 45 % et subissent +10 % de dégâts.",
+        "cooldownSeconds": 50,
+        "durationSeconds": 6,
+        "mods": {
+          "enemySpeed": 0.55,
+          "damage": 1.1
+        },
+        "radius": 260
+      },
+      "unlock": {
+        "mission": "mission_salvage",
+        "won": true,
+        "label": "Réussir la Récupération des archives"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "dessin de Marine existant",
+      "verification": "à vérifier sur l'œuvre"
+    }
+  ],
+  "factions": [
+    {
+      "id": "fr_upp_officer",
+      "name": "Officier de l'UPP",
+      "faction": "upp",
+      "source": "EXT",
+      "classification": "étendu",
+      "canon": "extended",
+      "sourceStatus": "to_verify",
+      "era": 2179,
+      "role": "chef d'escouade",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 52,
+        "r": 10,
+        "speed": 62,
+        "damage": 6,
+        "xp": 6,
+        "shot": "kinetic",
+        "shotDamage": 8
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#3f4426",
+        "accent": "#d9463f"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_upp_gunner",
+      "name": "Mitrailleur de l'UPP",
+      "faction": "upp",
+      "source": "EXT",
+      "classification": "étendu",
+      "canon": "extended",
+      "sourceStatus": "to_verify",
+      "era": 2179,
+      "role": "tir de suppression",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 60,
+        "r": 11,
+        "speed": 54,
+        "damage": 6,
+        "xp": 5,
+        "shot": "kinetic",
+        "shotDamage": 5,
+        "burst": 3
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#555a30",
+        "accent": "#8f2b2f"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_wy_pmc_officer",
+      "name": "Officier de la force privée Weyland-Yutani",
+      "faction": "wy_pmc",
+      "source": "G13",
+      "classification": "jeu sous licence",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "era": 2179,
+      "role": "chef d'escouade",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 56,
+        "r": 10,
+        "speed": 64,
+        "damage": 6,
+        "xp": 6,
+        "shot": "kinetic",
+        "shotDamage": 8
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#1c1c1c",
+        "accent": "#f0c04a"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_wy_recovery_lead",
+      "name": "Chef d'équipe de récupération",
+      "faction": "wy_recovery",
+      "source": "F92",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2179,
+      "role": "chef d'escouade",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 48,
+        "r": 10,
+        "speed": 60,
+        "damage": 6,
+        "xp": 5,
+        "shot": "kinetic",
+        "shotDamage": 7
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#d8dcd6",
+        "accent": "#c9a23a"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_wy_recovery_tech",
+      "name": "Technicien d'équipe de récupération",
+      "faction": "wy_recovery",
+      "source": "F92",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2179,
+      "role": "soutien",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 34,
+        "r": 9,
+        "speed": 66,
+        "damage": 5,
+        "xp": 3,
+        "shot": "kinetic",
+        "shotDamage": 5
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#c3c9c2",
+        "accent": "#6f8f9a"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_seegson_security",
+      "name": "Agent de sécurité de Seegson",
+      "faction": "seegson",
+      "source": "G14",
+      "classification": "jeu sous licence",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "era": 2137,
+      "role": "garde",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 40,
+        "r": 10,
+        "speed": 60,
+        "damage": 6,
+        "xp": 4,
+        "shot": "kinetic",
+        "shotDamage": 7
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#2f4a52",
+        "accent": "#e8e2c8"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_merc_gunner",
+      "name": "Mercenaire indépendant (tireur)",
+      "faction": "mercenaires",
+      "source": "F97",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2381,
+      "role": "tireur",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 46,
+        "r": 10,
+        "speed": 68,
+        "damage": 6,
+        "xp": 5,
+        "shot": "kinetic",
+        "shotDamage": 6,
+        "burst": 2
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#5a4632",
+        "accent": "#b9783a"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_merc_smuggler",
+      "name": "Mercenaire indépendant (contrebandier)",
+      "faction": "mercenaires",
+      "source": "F97",
+      "classification": "film",
+      "canon": "canon_film",
+      "sourceStatus": "to_verify",
+      "era": 2381,
+      "role": "éclaireur",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 36,
+        "r": 9,
+        "speed": 76,
+        "damage": 5,
+        "xp": 4,
+        "shot": "kinetic",
+        "shotDamage": 8
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#4a3b46",
+        "accent": "#d6b48a"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_lethe_cult_gunner",
+      "name": "Adepte armé de la secte de Lethe",
+      "faction": "secte_lethe",
+      "source": "G23",
+      "classification": "jeu sous licence",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "era": 2198,
+      "role": "tireur",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 38,
+        "r": 10,
+        "speed": 62,
+        "damage": 6,
+        "xp": 4,
+        "shot": "kinetic",
+        "shotDamage": 6
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#3a2f3f",
+        "accent": "#9fb86a"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_lethe_cultist",
+      "name": "Adepte de la secte de Lethe",
+      "faction": "secte_lethe",
+      "source": "G23",
+      "classification": "jeu sous licence",
+      "canon": "licensed_game",
+      "sourceStatus": "to_verify",
+      "era": 2198,
+      "role": "assaut au contact",
+      "stance": "hostile_simulation",
+      "behaviour": "poursuite au contact",
+      "stats": {
+        "archetype": "chaser",
+        "hp": 30,
+        "r": 9,
+        "speed": 78,
+        "damage": 7,
+        "xp": 3
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#463848",
+        "accent": "#7f9a52"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    },
+    {
+      "id": "fr_colonial_agent",
+      "name": "Agent de l'administration coloniale",
+      "faction": "administration_coloniale",
+      "source": "ORI",
+      "classification": "ORI",
+      "canon": "ori",
+      "sourceStatus": "original",
+      "era": 2179,
+      "role": "garde",
+      "stance": "hostile_simulation",
+      "behaviour": "escouade humaine (human-squad.mjs)",
+      "stats": {
+        "archetype": "ranged",
+        "hp": 40,
+        "r": 10,
+        "speed": 60,
+        "damage": 6,
+        "xp": 4,
+        "shot": "kinetic",
+        "shotDamage": 6
+      },
+      "look": {
+        "shape": "humanoid",
+        "body": "#4b5560",
+        "accent": "#b9c4cc"
+      },
+      "rulesStatus": "tested",
+      "visualStatus": "BLOCKOUT",
+      "visual": "forme « humanoid » originale de franchise-art.mjs",
+      "verification": "à vérifier sur l'œuvre"
+    }
+  ],
+  "squads": {
+    "upp": {
+      "label": "Escouade de l'UPP",
+      "members": [
+        "fr_upp_officer",
+        "fr_upp_gunner",
+        "fr_upp_soldier"
+      ]
+    },
+    "wy_pmc": {
+      "label": "Force privée Weyland-Yutani",
+      "members": [
+        "fr_wy_pmc_officer",
+        "fr_wy_pmc",
+        "fr_wy_pmc"
+      ]
+    },
+    "wy_recovery": {
+      "label": "Équipe de récupération de la Compagnie",
+      "members": [
+        "fr_wy_recovery_lead",
+        "fr_wy_recovery_tech",
+        "fr_wy_commando"
+      ]
+    },
+    "seegson": {
+      "label": "Sécurité de Seegson",
+      "members": [
+        "fr_seegson_security",
+        "fr_seegson_security"
+      ]
+    },
+    "mercenaires": {
+      "label": "Mercenaires indépendants",
+      "members": [
+        "fr_merc_gunner",
+        "fr_merc_smuggler"
+      ]
+    },
+    "secte_lethe": {
+      "label": "Secte de Lethe",
+      "members": [
+        "fr_lethe_cult_gunner",
+        "fr_lethe_cultist",
+        "fr_lethe_cultist"
+      ]
+    },
+    "administration_coloniale": {
+      "label": "Administration coloniale",
+      "members": [
+        "fr_colonial_agent",
+        "fr_colonial_agent"
+      ]
+    }
+  }
+}

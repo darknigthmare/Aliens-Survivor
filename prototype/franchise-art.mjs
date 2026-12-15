@@ -1,10 +1,14 @@
 // Rendu Canvas procédural des ennemis de la franchise (prototype v1.25).
 // PROTOTYPE : silhouettes lisibles par forme (`look.shape`), couleurs de famille, aucune image, aucun
 // sprite de référence. Rien ici n'est une validation de fidélité visuelle (bible 03, 04).
-import {ROSTER_BY_ID} from "./franchise-roster.mjs";
+import {ROSTER_BY_ID,rosterUsesCamera} from "./franchise-roster.mjs";
+import {CASTE_SHAPES} from "./castes-v142.mjs"; // v1.42 : silhouettes géométriques BLOCKOUT
 import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
+import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
+import {drawReusedFranchiseSprite} from "./franchise-reused-sprites-v145.mjs";
+import {contextProjection, drawUpright} from "./mission-projection.mjs";
 
 const TAU = Math.PI * 2;
 
@@ -128,20 +132,40 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   ellipse(ctx, e.x, e.y + r * .35, r * 1.3, r * .5, 0, "#040b0d66");
   const creatureId = options.creatureId ?? filmCreatureForType(e.type);
   const frames = options.frames ?? (creatureId && loadFilmCreature(creatureId));
-  const painted = frames && drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()});
+  const spriteId = options.spriteId ?? e.type;
+  const projection = options.projection ?? contextProjection(ctx);
+  const individual = () => drawIndividualSprite(ctx,spriteId,{x:e.x,y:e.y,radius:r,heading:a,projection});
+  const film = () => frames && drawUpright(ctx,e.x,e.y,() => drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()}));
+  // Keep the historical topdown cycles ahead of their static registry previews.
+  // Explicit film frames still take priority. Oblique views never reuse a dorsal cycle.
+  const reused = () => projection === "topdown" && drawReusedFranchiseSprite(ctx,spriteId,e,tick,a,r);
+  const painted = options.frames ? film() || reused() : reused() || individual() || film();
   if (!painted) {
     ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
-    (SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);
+    (SHAPES[L.shape] ?? CASTE_SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);
   }
   ctx.restore();
   // Télégraphie : bond, charge ou tir (rWindup) ; ligne et anneau lisibles avant l'impact.
-  if (e.rWindup > 0) {
+  // V157 : le cadrage du technicien caméra n'annonce pas un tir et ne produit aucun flash.
+  if (e.rWindup > 0 && !rosterUsesCamera(e.type)) {
     ctx.save(); ctx.strokeStyle = e.archetype === "ranged" ? "#e8c35a" : "#ff9a6a"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
     ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + Math.cos(e.rAngle) * 170, e.y + Math.sin(e.rAngle) * 170); ctx.stroke();
     ctx.restore();
   }
   if (e.archetype === "exploder" || e.archetype === "pod") ellipse(ctx, e.x, e.y, r + 3 + Math.sin(tick * .3) * 2, r + 3 + Math.sin(tick * .3) * 2, 0, null, "#d9e06a");
   if (e.guard) { ctx.save(); ctx.strokeStyle = "#c9d3da"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, r + 4, a - .55, a + .55); ctx.stroke(); ctx.restore(); }
+  // Named final leaders use their own roster HP. The meter is drawn after the
+  // body's transform has been restored, upright in either mission projection.
+  const maximum = e.finalElite === true ? ROSTER_BY_ID[e.type]?.hp : null;
+  if (maximum > 0) {
+    ctx.save(); ctx.lineWidth = 2;
+    ellipse(ctx,e.x,e.y,r*1.6,r*1.6,0,null,"#c57c78");
+    drawUpright(ctx,e.x,e.y,() => {
+      ctx.fillStyle = "#24191c"; ctx.fillRect(e.x-24,e.y-r*2.2,48,4);
+      ctx.fillStyle = "#c57c78"; ctx.fillRect(e.x-24,e.y-r*2.2,48*Math.min(1,Math.max(0,e.hp/maximum)),4);
+    });
+    ctx.restore();
+  }
   return true;
 }
 
@@ -149,7 +173,7 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
 export function drawFranchiseElite(ctx, e, target, tick) {
   const L = look(e.skin);
   if (!L) return false;
-  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15, creatureId:filmCreatureForType(e.skin)});
+  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15, creatureId:filmCreatureForType(e.skin),spriteId:e.skin});
   ellipse(ctx, e.x, e.y, e.r * 1.6, e.r * 1.6, 0, null, e.enraged ? "#ff5a4a" : "#c57c78");
   return true;
 }

@@ -1,4 +1,5 @@
 import {validAimLock,smartgunTargetCount} from "./tactical-targeting.mjs";
+import {validMissionView} from "./mission-projection.mjs";
 import {newAlertState,validAlertState,supportsDynamicAlert,initialAlert,validEnemyBirthAlert} from "./dynamic-alert.mjs";
 import {newChestRewards,validChestRewards} from "./chest-choice.mjs";
 import {DEPLOYMENTS,SENTRY_CHANNELS,sentryCapacity} from "./deployment-evolutions.mjs";
@@ -20,7 +21,24 @@ import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDurati
 import {crewAllowed} from "./smartgun-crew.mjs";
 // v1.25 : armes perforantes de la franchise (goujon évolué : 3 + 2 cibles traversées).
 const PIERCE_MAX=5;
-import {ROSTER_IDS,ROSTER_STATS,ROSTER_LIMITS,isRoster,isFilmSurvival} from "./franchise-roster.mjs";
+import {ALL_ROSTER_IDS as ROSTER_IDS,ROSTER_STATS,ROSTER_LIMITS,isRoster,isFilmSurvival} from "./franchise-roster.mjs";
+import {FACTION_IDS} from "./archetypes-v142.mjs";
+import {LOT2_CASTE_IDS} from "./contenu-lot2-v142.mjs";
+import {montagesValides} from "./montages-v143.mjs";
+import {LOT3_CASTE_IDS,lot3PnjContract,lot3PnjAbsent,lot3PnjValid} from "./contenu-lot3-v142.mjs";
+import {LOT4_CASTE_IDS,lot4PosteContract,lot4PosteAbsent,lot4PosteValid} from "./contenu-lot4-v143.mjs";
+import {V148_IDS,isV148Titan,v148StateValid} from "./contenu-v148.mjs";
+import {V155_IDS,v155StateValid} from "./contenu-v155.mjs";
+import {V156_IDS,v156StateValid} from "./contenu-v156.mjs";
+import {V160_IDS,v160StateValid} from "./contenu-v160.mjs";
+import {v143Valide} from "./survie-evenements-v143.mjs";
+import {survieV143Valide,survieV143Reprise} from "./survie-butin-v143.mjs";
+import {genre2Valide} from "./survie-genre2-v143.mjs";import {retourneeValide} from "./carte-retournee-v144.mjs";
+import {terrainValide} from "./terrain-v144.mjs";
+import {grilleDe} from "./grille-v144.mjs";import {quartiersValide} from "./quartiers-v144.mjs";
+// Types d'ennemis éliminés gardés dans les statistiques : les 40 d'avant la franchise, plus tout le registre
+// (v1.25, castes, factions et second lot v1.42). L'ancienne borne de 40 refusait toute partie longue des Archives.
+const KIND_LIMIT=40+ROSTER_IDS.length+FACTION_IDS.length+LOT2_CASTE_IDS.length+LOT3_CASTE_IDS.length+LOT4_CASTE_IDS.length+V148_IDS.length+V155_IDS.length+V156_IDS.length+V160_IDS.length;
 import {crewAllowedIn,weaponAllowedIn} from "./survival.mjs";
 import {heroState,validHeroState} from "./heroes.mjs";
 import {SURVIVAL_MISSION,SURVIVAL_ELITE_TIMES,AMBUSH,CRATE,isSurvival,survivalEliteTimes} from "./survival.mjs";
@@ -28,6 +46,7 @@ import {validSector} from "./survival-sector.mjs";
 import {planOfSector} from "./film-sectors.mjs";
 import {validChamber} from "./queen-chamber.mjs";
 import {BETTY_MISSION,BETTY} from "./betty.mjs";
+import {validClosedState} from "./cartes-fermees-v142.mjs";
 import {layout,eligibleEvolutions,chestChoiceOptions,chestRewardOptions,canUseChestCredits,buildAtMaximum,enemyCap,levelTools,banishable,ARC_FLIGHT_MAX,ARC_BLAST_MAX} from "./core.mjs";
 import {META_MISSIONS,META_CAPS,emptyMeta,validRunMeta} from "./meta.mjs";
 import {emptyRules,validRules,rulesAllowKit} from "./rules.mjs";
@@ -46,7 +65,8 @@ const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const integer=v=>Number.isSafeInteger(v)&&v>=0;
 function require(ok,message){if(!ok)throw new Error("Sauvegarde invalide : "+message);}
 function point(v){return record(v)&&finite(v.x)&&finite(v.y);}
-const lootPoint=v=>point(v)&&v.x>=0&&v.x<COLS*TILE&&v.y>=0&&v.y<ROWS*TILE;
+let largeur=COLS,hauteur=ROWS; // v1.44 : taille de la grille de la sauvegarde en cours de contrôle (128 × 88 avec les quartiers)
+const lootPoint=v=>point(v)&&v.x>=0&&v.x<largeur*TILE&&v.y>=0&&v.y<hauteur*TILE;
 // Legacy saves can contain actors inside the two new cargo-blocker footprints.
 const overlapsFreight=(e,r)=>FREIGHT_STACKS.some(z=>
   e.x+r>z.x*TILE&&e.x-r<(z.x+z.w)*TILE&&
@@ -80,6 +100,9 @@ export function restoreRun(raw){
   const oldLayout=!Object.hasOwn(doc,"layoutRevision");
   require(oldLayout||doc.layoutRevision===LAYOUT_REVISION,"version du plan");
   const d=doc.run;
+  const savedView = d.viewProjection;
+  if (Object.hasOwn(d,"viewProjection")) require(validMissionView(savedView),"vue de mission");
+  delete d.viewProjection; // presentation metadata is not a simulation field
   const legacyAlert=!Object.hasOwn(d,"alertState");
   // Provenance of the deployment, retained across re-saves. Only the application uses it
   // for legacy continuation; decoding and simulation never depend on a local profile.
@@ -120,7 +143,7 @@ export function restoreRun(raw){
     if (record(d.stats) && !Object.hasOwn(d.stats,"burnedEggs")) d.stats.burnedEggs=0;
     require(record(d.stats)&&Object.keys(d.stats).sort().join()==="acid,burnedEggs,crates,eggs,elites,explosive,healed,kinds,tier"&&integer(d.stats.tier)&&integer(d.stats.elites)&&integer(d.stats.eggs)&&integer(d.stats.burnedEggs)&&d.stats.burnedEggs<=d.stats.eggs
       &&["explosive","crates"].every(k=>integer(d.stats[k]))&&["healed","acid"].every(k=>finite(d.stats[k])&&d.stats[k]>=0&&d.stats[k]<=Number.MAX_SAFE_INTEGER)&&d.stats.explosive<=d.kills
-      &&d.stats.elites+d.stats.eggs<=d.kills&&Array.isArray(d.stats.kinds)&&d.stats.kinds.length<=40&&new Set(d.stats.kinds).size===d.stats.kinds.length
+      &&d.stats.elites+d.stats.eggs<=d.kills&&Array.isArray(d.stats.kinds)&&d.stats.kinds.length<=KIND_LIMIT&&new Set(d.stats.kinds).size===d.stats.kinds.length
       &&d.stats.kinds.every(k=>typeof k==="string"&&k.length<=40),"statistiques de partie");
     // v1.24: directives, alert level, daily challenge. Older saves play without them.
     if (!Object.hasOwn(d,"rules")) d.rules=emptyRules();
@@ -174,13 +197,26 @@ export function restoreRun(raw){
   if(legacyAlert)d.alertState=newAlertState(d);
   require(validAcidShield(d),"protection anti-acide");
   if(!Object.hasOwn(d,"pendingChest"))d.pendingChest=d.state==="upgrade"&&Array.isArray(d.offers)&&d.offers.length&&d.offers.every(id=>typeof id==="string"&&id.startsWith("evolve:"))&&d.chests.length<100?{x:d.p.x,y:d.p.y,kind:"elite",type:"evolution",page:0}:null;
-  require(validChestRewards(d.chestRewards)&&(canUseChestCredits(d)||d.chestRewards.credits===0),"récompenses de coffres");
+  require(validChestRewards(d.chestRewards,isEndless(d.missionId))&&(canUseChestCredits(d)||d.chestRewards.credits===0),"récompenses de coffres");
   if(isSurvival(d.missionId)){
     if(!Object.hasOwn(d,"fatalHit"))d.fatalHit=null;
     require(validFatalHit(d),"origine du dernier coup");
   }
-  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
+  // Troisième lot : PNJ à secourir. Une sauvegarde antérieure reprend sans PNJ.
+  if(lot3PnjContract(d.missionId)&&!d.rules?.daily&&!Object.hasOwn(d,"pnj"))d.pnj=lot3PnjAbsent();
+  if(Object.hasOwn(d,"pnj"))require(lot3PnjValid(d.pnj,d.missionId,d),"PNJ");
+  if(lot4PosteContract(d.missionId)&&!d.rules?.daily&&!Object.hasOwn(d,"poste"))d.poste=lot4PosteAbsent(); // quatrième lot : une sauvegarde antérieure reprend sans poste
+  if(Object.hasOwn(d,"poste"))require(lot4PosteValid(d.poste,d.missionId,d),"poste de service");
+  if(!Object.hasOwn(d,"v143"))d.v143=null;require(v143Valide(d),"événements v1.43"); // sauvegarde antérieure : sans événements ni ordres
+  require(survieV143Valide(survieV143Reprise(d)),"butin ou purge de Survie"); // v1.43 : une ancienne sauvegarde reçoit un état vide
+  if(!Object.hasOwn(d,"quartiers"))d.quartiers=null;require(quartiersValide(d),"quartiers v1.44");({COLS:largeur,ROWS:hauteur}=grilleDe(d)); // sauvegarde antérieure : ancien plan
+  if(!Object.hasOwn(d,"genre2"))d.genre2=null;require(genre2Valide(d),"second lot de mécaniques v1.43");if(!Object.hasOwn(d,"retournee"))d.retournee=null;require(retourneeValide(d),"carte retournée v1.44"); // sauvegarde antérieure : sans lieux, largage ni Survie courte
+  if(!Object.hasOwn(d,"terrain"))d.terrain=null;require(terrainValide(d),"terrain utilisable v1.44"); // sauvegarde antérieure : sans terrain utilisable
+  // Montages de terrain v1.43 : champ présent seulement après un premier montage ; écarté le temps du contrôle des champs.
+  const montages=Object.hasOwn(d,"montages")?d.montages:null;if(montages!==null){require(montagesValides(d,weaponMagazine),"montages de terrain");delete d.montages;}
+  const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1,quartiers:d.quartiers!==null,quartiersCartes:d.quartiers!==null,quartiersSurvies:d.quartiers!==null,quartiersDerelict:d.quartiers?.lieu==="derelict"}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
+  if(montages!==null)d.montages=montages;
   require(validHeroState(d.hero,d.tick),"capacité du héros");
   if (isSurvival(d.missionId)) {
     const sc=d.sector;
@@ -201,6 +237,8 @@ export function restoreRun(raw){
       (b.holdUntil===0||(b.step<BETTY.objectives.length&&b.holdUntil>d.tick-1&&b.holdUntil<=d.tick+BETTY.objectives[b.step].hold))&&
       d.terminal.activated===(b.step>0||b.holdUntil>0)&&(d.state!=="won"||b.step===BETTY.objectives.length),"route de la Betty");
   } else require(d.betty===null,"route de la Betty");
+  // v1.42 (BL-LORE-23) : état propre aux cartes fermées, absent des autres contrats.
+  require(validClosedState(d),"carte fermée");
   require(Array.isArray(d.ventAlerts)&&d.ventAlerts.length<=AMBUSH.pending&&d.ventAlerts.every(a=>record(a)&&Object.keys(a).length===4&&point(a)&&
     integer(a.at)&&a.at>=d.tick-1&&a.at<=d.tick+AMBUSH.warning+awarenessTicks(d)&&integer(a.count)&&a.count>=1&&a.count<=8),"embuscades");
   require(Array.isArray(d.crates)&&d.crates.length<=CRATE.cap&&d.crates.every(c=>lootPoint(c)&&Object.keys(c).length===3&&["heal","magnet"].includes(c.kind)),"caisses");
@@ -249,6 +287,7 @@ export function restoreRun(raw){
   require(record(d.extraPassives)&&Object.entries(d.extraPassives).every(([id,n])=>PASSIVE_IDS.includes(id)&&id!=="passive_armor"&&id!==weaponDefinition(d.weaponId).passive&&integer(n)&&n>=1&&n<=5),"passifs");
   require(d.eliteMilestones.every(t=>milestoneTimes.includes(t))&&new Set(d.eliteMilestones).size===d.eliteMilestones.length,"élites");
   const equipped=new Set([d.weaponId]);for(const w of d.supportWeapons){require(record(w)&&Object.hasOwn(WEAPON_DEFS,w.weaponId)&&!equipped.has(w.weaponId),"arme secondaire");equipped.add(w.weaponId);require(w.mag===weaponMagazine(d,w.weaponId)&&integer(w.ammo)&&w.ammo<=w.mag&&integer(w.rank)&&w.rank>=1&&w.rank<=8&&integer(w.reload)&&integer(w.cooldown)&&finite(w.angle)&&typeof w.evolved==="boolean","stats arme secondaire");}
+  for(const w of d.montages??[])equipped.add(w.weaponId); // armes montées : tirent encore, hors emplacements
   for (const [id,slot] of [[d.weaponId,d.p],...d.supportWeapons.map(w=>[w.weaponId,w])]) {
     if (id==="weapon_f44aa") require(integer(slot.lockId) && slot.lockId<d.nextId,"contact du F44AA");
     else require(!Object.hasOwn(slot,"lockId"),"optique incompatible");
@@ -256,11 +295,11 @@ export function restoreRun(raw){
     if(Object.hasOwn(slot,"smartgunTarget"))require(id==="weapon_m56"&&smartgunTargetCount(slot===d.p?d.evolved:slot.evolved,passiveRank(d,"passive_stabilizer"))>1&&integer(slot.smartgunTarget)&&slot.smartgunTarget>0&&slot.smartgunTarget<d.nextId,"alternance M56");
     if(Object.hasOwn(slot,"counterfire"))require(id==="weapon_pistol"&&(slot===d.p?d.evolved:slot.evolved)&&d.state!=="dead"&&validCounterfire(slot.counterfire,d.tick,d.nextId)&&slot.counterfire.every(hit=>d.enemies.some(e=>e?.id===hit.enemyId&&!e.dead)),"riposte du pistolet");
   }
-  const s={...base,...d};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
+  const s={...base,...d,...(savedView === undefined ? {} : {viewProjection:savedView})};require(passiveSlots(s)<=SLOT_CAP,"limite passifs");
   if(d.pendingChest!==null){
     const c=d.pendingChest;
     require(record(c)&&Object.keys(c).sort().join()==="kind,page,type,x,y"&&point(c)&&["elite","boss"].includes(c.kind)&&["evolution","complete"].includes(c.type)&&integer(c.page)&&c.page<=1&&
-      c.x>=0&&c.x<COLS*TILE&&c.y>=0&&c.y<ROWS*TILE&&d.state==="upgrade"&&d.chests.length<100,"choix de coffre");
+      c.x>=0&&c.x<largeur*TILE&&c.y>=0&&c.y<hauteur*TILE&&d.state==="upgrade"&&d.chests.length<100,"choix de coffre");
     require((c.type==="evolution"?eligibleEvolutions(s).length>1:eligibleEvolutions(s).length===0&&c.page===0)&&
       JSON.stringify(d.offers)===JSON.stringify(chestChoiceOptions(s)),"page de coffre");
   }
@@ -335,7 +374,7 @@ export function restoreRun(raw){
     if(legacyAlert&&supportsDynamicAlert(d)&&record(enemy)&&!Object.hasOwn(enemy,"alertAtBirth"))enemy.alertAtBirth=initialAlert(d);
     require(record(enemy)&&validEnemyBirthAlert(d,enemy),"alerte de naissance de l’ennemi");
   }
-  for(const e of d.enemies){require(point(e)&&["working_joe","queen","drone","warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway",...ROSTER_IDS].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&(e.type==="queen" ? isQueenSite(d.missionId) && e.r===NEST.queenRadius && e.speed===84 && e.damage===19 && e.hp<=NEST.queenHp : e.r<=17)&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(isRoster(e.type)){const st=ROSTER_STATS[e.type];require(integer(e.rWindup)&&e.rWindup>=0&&e.rWindup<=ROSTER_LIMITS.windup&&integer(e.rTicks)&&e.rTicks>=0&&e.rTicks<=ROSTER_LIMITS.ticks&&finite(e.rAngle)&&integer(e.rReady)&&e.family===st.family&&e.archetype===st.archetype&&e.cloak===st.cloak&&e.guard===st.guard&&e.r===st.r&&e.speed===st.speed&&e.damage===st.damage&&e.hp<=st.hp,"ennemi de la franchise");}else require(["rWindup","rTicks","rAngle","rReady","family","archetype","cloak","guard"].every(k=>e[k]===undefined),"champs de la franchise");if(e.skin!==undefined)require(e.type==="elite"&&isFilmSurvival(d.missionId)&&isRoster(e.skin),"silhouette d'élite");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
+  for(const e of d.enemies){require(point(e)&&["working_joe","queen","drone","warrior","hugger","egg","chestburster","elite","spitter","security_synth","ori_hatchling_cluster","ori_pressure_hunter","ori_hive_sentinel","ori_resin_worker","ori_acid_ambusher","ori_brine_runner","ori_slag_bulwark","ori_coolant_stalker","ori_chamber_guardian","ori_ash_guard","ori_flood_warrior","ori_drain_skimmer","ori_thermal_scout","ori_freight_runner","ori_duct_stalker","ori_conduit_lurker","ori_tunnel_burster","ori_scaffold_crawler","ori_rail_climber","ori_vacuum_stowaway",...ROSTER_IDS,...FACTION_IDS,...LOT2_CASTE_IDS,...LOT3_CASTE_IDS,...LOT4_CASTE_IDS,...V148_IDS,...V155_IDS,...V156_IDS,...V160_IDS].includes(e.type)&&integer(e.id)&&e.id>0&&e.id<d.nextId&&!enemyIds.has(e.id)&&["hp","r","speed","damage","xp","nextHit","hatch"].every(k=>finite(e[k]))&&e.hp>0&&e.r>0&&(e.type==="queen" ? isQueenSite(d.missionId) && e.r===NEST.queenRadius && e.speed===84 && e.damage===19 && e.hp<=NEST.queenHp : e.r<=17)&&e.speed>=0&&fits(s.grid,e.x,e.y,e.r),"ennemi");if(["spitter","security_synth","ori_acid_ambusher"].includes(e.type))require(integer(e.windup)&&e.windup<=(e.type==="ori_acid_ambusher"?42:36)&&integer(e.spitReady)&&finite(e.aimAngle),"attaque à distance");if(isRoster(e.type)){const st=ROSTER_STATS[e.type];require(integer(e.rWindup)&&e.rWindup>=0&&e.rWindup<=ROSTER_LIMITS.windup&&integer(e.rTicks)&&e.rTicks>=0&&e.rTicks<=ROSTER_LIMITS.ticks&&finite(e.rAngle)&&integer(e.rReady)&&e.family===st.family&&e.archetype===st.archetype&&e.cloak===st.cloak&&e.guard===st.guard&&e.r===st.r&&e.speed===st.speed&&e.damage===st.damage&&e.hp<=st.hp,"ennemi de la franchise");}else require(["rWindup","rTicks","rAngle","rReady","family","archetype","cloak","guard"].every(k=>e[k]===undefined),"champs de la franchise");if(e.skin!==undefined)require(e.type==="elite"&&isFilmSurvival(d.missionId)&&isRoster(e.skin),"silhouette d'élite");if(e.type==="ori_pressure_hunter")require(integer(e.chargeWindup)&&e.chargeWindup<=30&&integer(e.chargeTicks)&&e.chargeTicks<=28&&finite(e.chargeAngle)&&integer(e.chargeReady)&&integer(e.staggerUntil),"charge KESTREL");
     if (e.type==="working_joe") {
       require(station && e.speed===57 && e.r===11 && e.damage===22 && e.xp===0 && e.hp===60,"androïde de maintenance");
       const m=e.motion, limits={idle:0,walk:0,reach:joeWindup,strike:12,recover:47,stunned:300};
@@ -399,17 +438,21 @@ export function restoreRun(raw){
     if(e.type==="ori_scaffold_crawler")require(finite(e.scaffoldAngle)&&integer(e.scaffoldWindup)&&e.scaffoldWindup<=29&&integer(e.scaffoldTicks)&&e.scaffoldTicks<=14&&integer(e.scaffoldReady),"grimpeur échafaudage");
     if(e.type==="ori_rail_climber")require(integer(e.railIndex)&&e.railIndex<RAIL_TRACKS.length&&[0,1].includes(e.railTarget)&&finite(e.railAngle)&&integer(e.railWindup)&&e.railWindup<=23&&integer(e.railTicks)&&e.railTicks<=15&&integer(e.railReady),"grimpeur de rails");
     if(e.type==="ori_vacuum_stowaway")require(finite(e.hatchAngle)&&integer(e.hatchWindup)&&e.hatchWindup<=40&&integer(e.hatchTicks)&&e.hatchTicks<=20&&integer(e.hatchReady),"intrus de soute");
-    if(e.finalElite!==undefined)require(e.type==="elite"&&typeof e.finalElite==="boolean","élite");if(e.enrageAt!==undefined||e.enraged!==undefined)require(e.type==="elite"&&isSurvival(d.missionId)&&integer(e.enrageAt)&&typeof e.enraged==="boolean","frénésie");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+    if(e.finalElite!==undefined)require((e.type==="elite"||isV148Titan(e.type))&&typeof e.finalElite==="boolean","élite");if(e.enrageAt!==undefined||e.enraged!==undefined)require(e.type==="elite"&&isSurvival(d.missionId)&&integer(e.enrageAt)&&typeof e.enraged==="boolean","frénésie");if(e.stunUntil!==undefined)require(integer(e.stunUntil),"étourdissement");enemyIds.add(e.id);}
+  require(v148StateValid(d),"profils Dark Descent des Archives");
+  require(v155StateValid(d),"variantes de collection des Archives");
+  require(v156StateValid(d),"Snake collector des Archives");
+  require(v160StateValid(d),"éditions NECA V160 des Archives");
   for(const e of d.enemies)if(e.sensorMotion!==undefined){
     const m=e.sensorMotion;
     require(record(m)&&Object.keys(m).sort().join()==="tick,vx,vy"&&integer(m.tick)&&m.tick<=d.tick&&
-      finite(m.vx)&&finite(m.vy)&&Math.abs(m.vx)<=COLS*TILE&&Math.abs(m.vy)<=ROWS*TILE,"mouvement du détecteur");
+      finite(m.vx)&&finite(m.vy)&&Math.abs(m.vx)<=largeur*TILE&&Math.abs(m.vy)<=hauteur*TILE,"mouvement du détecteur");
   }
   require(Array.isArray(s.warriorRemains) && s.warriorRemains.length<=Math.min(WARRIOR_REMAINS.cap,s.kills),"dépouilles du Guerrier");
   let previousWarriorTick=-1;
   for (const body of s.warriorRemains) {
     require(record(body) && Object.keys(body).sort().join()==="at,heading,id,x,y" && point(body) &&
-      body.x>=0 && body.y>=0 && body.x<COLS*TILE && body.y<ROWS*TILE &&
+      body.x>=0 && body.y>=0 && body.x<largeur*TILE && body.y<hauteur*TILE &&
       integer(body.id) && body.id>0 && body.id<s.nextId && !enemyIds.has(body.id) &&
       finite(body.heading) && Math.abs(body.heading)<=Math.PI && integer(body.at) &&
       body.at>=previousWarriorTick && body.at<=s.tick && s.tick-body.at<WARRIOR_REMAINS.lifetime,"dépouille du Guerrier");
@@ -421,7 +464,7 @@ export function restoreRun(raw){
     require(Array.isArray(bodies) && bodies.length<=Math.min(ARCHIVE_REMAINS.cap,s.kills),"dépouilles du dépôt");
     let previousTick=-1;
     for (const body of bodies) {
-      require(point(body) && body.x>=0 && body.y>=0 && body.x<COLS*TILE && body.y<ROWS*TILE &&
+      require(point(body) && body.x>=0 && body.y>=0 && body.x<largeur*TILE && body.y<hauteur*TILE &&
         integer(body.id) && body.id>0 && body.id<s.nextId && !enemyIds.has(body.id) &&
         finite(body.heading) && Math.abs(body.heading)<=Math.PI && integer(body.at) &&
         body.at>=previousTick && body.at<=s.tick && s.tick-body.at<ARCHIVE_REMAINS.lifetime,"dépouille du Drone");
@@ -468,7 +511,7 @@ export function restoreRun(raw){
   }
   require(d.enemies.filter(e => e.type==="hugger" &&
     (e.motion.phase==="coil" || e.motion.phase==="leap" || e.motion.phase==="attached")).length <= 1, "bonds simultanés");
-  const evolvedWeapon=id=>id===d.weaponId?d.evolved:d.supportWeapons.some(w=>w.weaponId===id&&w.evolved);
+  const evolvedWeapon=id=>id===d.weaponId?d.evolved:[...d.supportWeapons,...(d.montages??[])].some(w=>w.weaponId===id&&w.evolved);
   for(const b of d.bullets){
     if(b.sourceWeapon!==undefined){
       const id=b.sourceWeapon,source=WEAPON_DEFS[id];

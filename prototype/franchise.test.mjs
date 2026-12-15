@@ -5,12 +5,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {create, step, choose, addEnemy, equipWeapon, upgradeOffers, useHeroAbility, isEnemyConcealed, WEAPON_DEFS, MISSION_DEFS, TICK} from "./core.mjs";
 import {serializeRun, restoreRun} from "./save.mjs";
+import {FACTION_IDS} from "./archetypes-v142.mjs";
 import {ROSTER, ROSTER_IDS, ROSTER_STATS, FILM_SURVIVALS, FILM_MISSIONS, ARCHIVE_ROSTER, archiveRosterType, filmTypes, rosterHurtFactor} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS, WEAPON_SOURCES, CREW_SOURCES, FILM_STARTERS} from "./franchise-arsenal.mjs";
-import {HERO_DEFS, USCM_CLASSES, heroActive} from "./heroes.mjs";
+import {HERO_DEFS, USCM_CLASSES, heroActive, heroSpeedFactor, heroDamageTakenFactor, heroIntervalFactor, heroEnemySpeedFactor, heroDamageFactor, heroXpFactor, heroReloadFactor, heroBlastFactor} from "./heroes.mjs";
 import {COLONIAL_CREW, crewAllowed} from "./smartgun-crew.mjs";
+import {BATON_SOURCE} from "./seegson-contract.mjs";
 import {isSurvival, weaponAllowedIn, crewAllowedIn, starterWeapon, SURVIVAL, RUN_MISSIONS} from "./survival.mjs";
-import {META_MISSIONS, crewLocked, newProfile, UNLOCKS, earnedUnlocks} from "./meta.mjs";
+import {META_MISSIONS, crewLocked, newProfile, UNLOCKS, earnedUnlocks, saveProfile, loadProfile} from "./meta.mjs";
 
 const read = f => JSON.parse(fs.readFileSync(new URL("../data/" + f + ".json", import.meta.url), "utf8"));
 const CANON = new Set(["canon_film", "licensed_game", "extended", "ori"]);
@@ -183,6 +185,103 @@ test("héros : 10 classes et personnages, chacun avec une capacité qui agit", (
   }
 });
 
+// BL-LORE-06/07 (bible 175, LORE-07 et LORE-08).
+test("BL-LORE-06 : aucune entrée originale (ORI) ne porte le statut film_seen, dans le code comme dans data/", () => {
+  for (const r of ROSTER) if (r.source === "ORI" || r.canon === "ori") assert.equal(r.sourceStatus, "original", r.id);
+  const data = read("franchise-roster.v125").roster;
+  for (const r of data) {
+    const code = ROSTER.find(x => x.id === r.id);
+    assert.equal(r.sourceStatus, code.sourceStatus, r.id);
+    assert.equal(r.source, code.source, r.id);
+  }
+  for (const [id, w] of Object.entries(NEW_WEAPON_DEFS)) assert.ok(w.source !== "ORI" || w.sourceStatus !== "film_seen", id);
+});
+
+test("BL-LORE-07 : la source d'une arme est la même dans data/weapons.json et dans le code", () => {
+  const registry = Object.fromEntries(read("weapons").weapons.map(w => [w.id, w.continuity]));
+  const differing = Object.keys(WEAPON_SOURCES).filter(id => registry[id] && !WEAPON_SOURCES[id].includes(registry[id]));
+  // Écart restant, connu : la fusée éclairante (EXT au registre, ORI dans le code). La cible de la bible 25 est F86,
+  // mais passer le code en F86 retirerait l'arme des Survies de film et de leurs sauvegardes : décision à prendre.
+  assert.deepEqual(differing, ["weapon_flare"]);
+  assert.equal(registry.weapon_pistol, "F86");
+  assert.deepEqual(WEAPON_SOURCES.weapon_pistol, ["F86"]);
+  assert.equal(registry.weapon_mines, "ORI");
+  assert.deepEqual(WEAPON_SOURCES.weapon_mines, ["ORI"]);
+  assert.equal(BATON_SOURCE, "G14");
+});
+
+// BL-LORE-20 : même modèle que les dix héros v1.25. Capacités, armes et déblocages sont des règles ORI.
+test("BL-LORE-20 : Burke, Spunkmeyer, Wierzbowski et Crowe jouables, chacun avec une capacité qui agit", () => {
+  const fresh = ["carter_burke", "spunkmeyer", "wierzbowski", "crowe"];
+  for (const id of fresh) {
+    assert.ok(HERO_DEFS[id] && COLONIAL_CREW[id], id);
+    assert.equal(CREW_SOURCES[id], "F86", id);
+    assert.equal(HERO_DEFS[id].name, COLONIAL_CREW[id], id);
+    assert.ok(Object.values(USCM_CLASSES).some(c => c.heroes.includes(id)) && USCM_CLASSES[HERO_DEFS[id].classId].heroes.includes(id), id);
+  }
+  const ids = Object.values(HERO_DEFS).map(h => h.active.id);
+  assert.equal(new Set(ids).size, ids.length, "identifiants de capacité uniques");
+  const weapons = {carter_burke: "weapon_pistol", spunkmeyer: "weapon_pistol", wierzbowski: "weapon_m41a", crowe: "weapon_m41a"};
+  const active = {carter_burke: "calculated_retreat", spunkmeyer: "loadmaster", wierzbowski: "barrage", crowe: "vanguard"};
+  for (const id of fresh) {
+    assert.ok(crewAllowed(id, weapons[id]) && weaponAllowedIn("mission_survival", weapons[id]), id);
+    assert.ok(WEAPON_DEFS[weapons[id]].damage > 0, id + " : arme de départ létale");
+    for (const mission of ["mission_survival", "mission_extract", "mission_salvage"]) {
+      const s = create(6, weapons[id], mission, id);
+      assert.equal(s.crewId, id);
+      const e = near(s, "warrior", 120);
+      const before = {
+        speed: heroSpeedFactor(s), taken: heroDamageTakenFactor(s), interval: heroIntervalFactor(s, weapons[id]),
+        enemy: heroEnemySpeedFactor(s, e), damage: heroDamageFactor(s, e, s.p)
+      };
+      assert.ok(useHeroAbility(s), id);
+      assert.ok(heroActive(s, active[id]), id);
+      assert.equal(useHeroAbility(s), false, id + " : rechargement");
+      if (id === "carter_burke") assert.ok(heroSpeedFactor(s) > before.speed && heroDamageTakenFactor(s) < before.taken);
+      if (id === "spunkmeyer") assert.ok(heroIntervalFactor(s, weapons[id]) < before.interval);
+      if (id === "wierzbowski") assert.ok(heroEnemySpeedFactor(s, e) < before.enemy);
+      if (id === "crowe") assert.ok(heroDamageFactor(s, e, s.p) > before.damage);
+      for (let i = 0; i < 30; i++) step(s);
+      const text = serializeRun(s);
+      assert.equal(serializeRun(restoreRun(text)), text, id + " : sauvegarde " + mission);
+      s.tick = s.hero.until;
+      assert.ok(!heroActive(s, active[id]), id + " : fin de l'effet");
+    }
+  }
+  // Passifs permanents.
+  const idle = id => create(6, weapons[id], "mission_extract", id);
+  assert.equal(heroXpFactor(idle("carter_burke")), 1.08);
+  assert.equal(heroReloadFactor(idle("spunkmeyer")), .88);
+  assert.equal(heroDamageTakenFactor(idle("wierzbowski")), .9);
+  assert.equal(heroBlastFactor(idle("crowe")), 1.1);
+  // Hors de la sphère d'Aliens (1986) : refusés dans une Survie d'un autre film.
+  for (const id of fresh) assert.throws(() => create(6, weapons[id], "mission_survival_f79", id), id);
+});
+
+test("BL-LORE-20 : les quatre héros ont une condition de déblocage vérifiable (ORI)", () => {
+  const profile = newProfile();
+  const ids = ["carter_burke", "spunkmeyer", "wierzbowski", "crowe"];
+  for (const id of ids) {
+    assert.ok(UNLOCKS.some(u => u.id === "crew:" + id), id);
+    assert.ok(crewLocked(profile, "mission_survival", id), id);
+    assert.equal(crewLocked(profile, "mission_extract", id), false, id);
+    assert.ok(!profile.unlocks.includes("crew:" + id), id);
+  }
+  const st = extra => ({tier: 0, elites: 0, eggs: 0, kinds: [], explosive: 0, healed: 0, crates: 0, acid: 0, ...extra});
+  const got = (over = {}) => earnedUnlocks({missionId: "mission_survival", state: "dead", tick: 60, kills: 0, weaponId: "weapon_m41a",
+    supportWeapons: [], stats: st(), p: {level: 1, rank: 1, hp: 0, maxHp: 100}, ...over});
+  assert.deepEqual(got().filter(u => ids.includes(u.slice(5))), []);
+  assert.ok(got({p: {level: 30, rank: 1, hp: 0, maxHp: 100}}).includes("crew:carter_burke"));
+  assert.ok(!got({p: {level: 29, rank: 1, hp: 0, maxHp: 100}}).includes("crew:carter_burke"));
+  assert.ok(got({stats: st({crates: 5})}).includes("crew:spunkmeyer"));
+  assert.ok(!got({stats: st({crates: 4})}).includes("crew:spunkmeyer"));
+  assert.ok(got({tick: 900 * 60}).includes("crew:wierzbowski"));
+  assert.ok(!got({tick: 900 * 60 - 1}).includes("crew:wierzbowski"));
+  assert.ok(!got({missionId: "mission_betty_route", tick: 900 * 60}).includes("crew:wierzbowski"));
+  assert.ok(got({stats: st({eggs: 25})}).includes("crew:crowe"));
+  assert.ok(!got({stats: st({eggs: 24})}).includes("crew:crowe"));
+});
+
 test("sauvegarde : ennemis de la franchise restaurés, falsifications refusées", () => {
   const s = archive(21);
   for (const [k, id] of ["fr_praetorian", "fr_hammerpede", "fr_wy_pmc", "fr_spore_pod", "fr_lurker"].entries()) near(s, id, 140, -80 + k * 40);
@@ -215,7 +314,8 @@ test("Archives : la simulation mêle les ennemis de la franchise après 45 s, bo
     for (const e of s.enemies) if (e.type.startsWith("fr_")) seen.add(e.type);
   }
   assert.ok(seen.size >= 3, [...seen].join(","));
-  assert.ok([...seen].every(t => ROSTER_IDS.includes(t)));
+  // BL-LORE-22 : les Archives admettent aussi les factions humaines par rôle (archetypes-v142.mjs).
+  assert.ok([...seen].every(t => ROSTER_IDS.includes(t) || FACTION_IDS.includes(t)), [...seen].join(","));
   // Tirage lourd (boss de film) : 4 % des tirages de la simulation seulement.
   let heavy = 0;
   for (let i = 0; i < 2000; i++) if (!ARCHIVE_ROSTER.includes(archiveRosterType((i * 7919 % 2000) / 2000, (i * 104729 % 2000) / 2000))) heavy++;
@@ -243,7 +343,16 @@ test("méta v1.26 : les 10 héros v1.25 ont une condition de déblocage vérifia
   assert.ok(!got({stats: st({explosive: 199})}).includes("crew:robert_frost"));
   assert.ok(got({stats: st({healed: 300})}).includes("crew:cpl_dietrich"));
   assert.ok(got({stats: st({crates: 3})}).includes("crew:lieutenant_gorman"));
-  assert.ok(got({missionId: "mission_betty_route", state: "won"}).includes("crew:cpl_ferro"));
+  // BL-LORE-05 : contrat de la sphère d'Aliens (1986), et non plus la Route de la Betty.
+  assert.ok(got({missionId: "mission_survival_apc", state: "won"}).includes("crew:cpl_ferro"));
+  assert.ok(!got({missionId: "mission_survival_apc", state: "dead"}).includes("crew:cpl_ferro"));
+  assert.ok(!got({missionId: "mission_betty_route", state: "won"}).includes("crew:cpl_ferro"));
+  assert.match(UNLOCKS.find(u => u.id === "crew:cpl_ferro").condition, /convoi APC/);
+  // Un profil qui possède déjà Ferro reste valide et la conserve après une nouvelle partie.
+  const veteran = newProfile(); veteran.unlocks.push("crew:cpl_ferro");
+  const storage = {data: {}, getItem(k) { return this.data[k] ?? null; }, setItem(k, v) { this.data[k] = v; }};
+  assert.ok(saveProfile(storage, veteran));
+  assert.ok(loadProfile(storage).profile.unlocks.includes("crew:cpl_ferro"));
   assert.ok(got({missionId: "mission_queen_operation", state: "won", operationStats: {acid: 0, tracked: true}}).includes("crew:bishop"));
   assert.ok(got({missionId: "mission_survival_f97", state: "won"}).includes("crew:annalee_call"));
   assert.ok(got({missionId: "mission_survival_c17", state: "won"}).includes("crew:walter"));

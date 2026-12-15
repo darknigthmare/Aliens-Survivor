@@ -1,0 +1,43 @@
+{
+  "purpose": "Original constructed geometric projection reference for image generation; not a finished sprite, not a canonical measurement.",
+  "camera": {
+    "elevationDegrees": 35,
+    "yawDegrees": 0,
+    "projection": "orthographic",
+    "scale": 12
+  },
+  "formula": "screenX = originX + x * scale; screenY = originY + (y*sin(35deg)-z*cos(35deg))*scale",
+  "footprint": {
+    "width": 96,
+    "depth": 96,
+    "projectedDepth": 55.06333788970042,
+    "frontWorldY": 96,
+    "frontCenterPixel": [
+      768,
+      1080.7600546764052
+    ]
+  },
+  "palletHeight": 4,
+  "mainCaseHeight": 24,
+  "smallCaseHeight": 10,
+  "mainCaseFootprint": [
+    43.5,
+    43.5
+  ],
+  "smallCaseFootprint": [
+    33,
+    20
+  ],
+  "mainCases": 4,
+  "smallCases": 1,
+  "sourceImagesEdited": false,
+  "layout": "2 by 2 main cases, smaller case on northeast main case; two north-south straps",
+  "dimensions": [
+    1536,
+    1152
+  ],
+  "origin": [
+    192,
+    420
+  ]
+}

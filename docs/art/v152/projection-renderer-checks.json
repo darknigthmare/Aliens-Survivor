@@ -1,0 +1,360 @@
+{
+  "method": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+  "scope": "Rendering and coordinate checks for retained V152 subjects only, with labelled historical counterparts. Staged scene is not a canonical mission or browser gameplay certification.",
+  "cameraElevationAboveGroundRequested": 35,
+  "selectedIds": [
+    "fr_f97_facehugger__three_quarter_east",
+    "fr_facehugger_swarm__three_quarter_east",
+    "fr_fte_synth_warden__three_quarter_east"
+  ],
+  "decodedIds": [
+    "fr_f97_facehugger",
+    "fr_f97_facehugger__three_quarter_east",
+    "fr_facehugger_swarm",
+    "fr_facehugger_swarm__three_quarter_east",
+    "fr_fte_synth_warden",
+    "fr_fte_synth_warden__three_quarter_east"
+  ],
+  "boardDimensions": [
+    1600,
+    1517
+  ],
+  "rowLayouts": [
+    {
+      "subject": "fr_f97_facehugger",
+      "above": 16.200000000000003,
+      "below": 16.200000000000003,
+      "side": 19.44,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_facehugger_swarm",
+      "above": 12,
+      "below": 12,
+      "side": 22.8,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_fte_synth_warden",
+      "above": 66.96000000000001,
+      "below": 36,
+      "side": 36,
+      "contentHeight": 373,
+      "height": 483
+    }
+  ],
+  "comparisons": [
+    {
+      "subject": "fr_f97_facehugger",
+      "projection": "topdown",
+      "radius": 6,
+      "entry": "fr_f97_facehugger",
+      "fromV152": false,
+      "path": "assets/enemies/individual_v145/fr_f97_facehugger.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "radius": 6,
+      "entry": "fr_f97_facehugger__three_quarter_east",
+      "fromV152": true,
+      "path": "assets/enemies/individual_v152/fr_f97_facehugger__three_quarter_east.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.6,
+        0.6
+      ],
+      "widthFactor": 5.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_facehugger_swarm",
+      "projection": "topdown",
+      "radius": 6,
+      "entry": "fr_facehugger_swarm",
+      "fromV152": false,
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/feel.png",
+      "historicalCycle": "feel (idle), pass/step preserved",
+      "anchor": [
+        0.625,
+        0.5
+      ],
+      "widthFactor": 5,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_facehugger_swarm",
+      "projection": "three-quarter",
+      "radius": 6,
+      "entry": "fr_facehugger_swarm__three_quarter_east",
+      "fromV152": true,
+      "path": "assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.76,
+        0.55
+      ],
+      "widthFactor": 5,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_synth_warden",
+      "projection": "topdown",
+      "radius": 12,
+      "entry": "fr_fte_synth_warden",
+      "fromV152": false,
+      "path": "assets/characters/individual_v145/fr_fte_synth_warden.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_synth_warden",
+      "projection": "three-quarter",
+      "radius": 12,
+      "entry": "fr_fte_synth_warden__three_quarter_east",
+      "fromV152": true,
+      "path": "assets/enemies/individual_v152/fr_fte_synth_warden__three_quarter_east.png",
+      "historicalCycle": null,
+      "anchor": [
+        0.43,
+        0.93
+      ],
+      "widthFactor": 4,
+      "draws": 1,
+      "fallback": false
+    }
+  ],
+  "worldDimensions": [
+    1860,
+    1460
+  ],
+  "worldChecks": [
+    {
+      "page": 1,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_f97_facehugger",
+        "fr_facehugger_swarm"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_f97_facehugger",
+          "x": 9.5,
+          "y": 33.5,
+          "radius": 0.312
+        },
+        {
+          "subject": "fr_facehugger_swarm",
+          "x": 22,
+          "y": 27.5,
+          "radius": 0.312
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 216.44,
+          "right": 258.56,
+          "top": 476.43999999999994,
+          "bottom": 518.56,
+          "entry": "fr_f97_facehugger"
+        },
+        {
+          "left": 525.625,
+          "right": 564.625,
+          "top": 334.3375,
+          "bottom": 360.6625,
+          "entry": "fr_facehugger_swarm"
+        }
+      ],
+      "imageDraws": {
+        "fr_f97_facehugger": 1,
+        "fr_facehugger_swarm": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 1,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_f97_facehugger",
+        "fr_facehugger_swarm"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_f97_facehugger",
+          "x": 9.5,
+          "y": 33.5,
+          "radius": 0.312
+        },
+        {
+          "subject": "fr_facehugger_swarm",
+          "x": 22,
+          "y": 27.5,
+          "radius": 0.312
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 212.228,
+          "right": 254.348,
+          "top": 404.90958181582107,
+          "bottom": 425.9695818158211,
+          "entry": "fr_f97_facehugger__three_quarter_east"
+        },
+        {
+          "left": 520.36,
+          "right": 559.36,
+          "top": 324.35911636316416,
+          "bottom": 337.35911636316416,
+          "entry": "fr_facehugger_swarm__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_facehugger_swarm__three_quarter_east": 1,
+        "fr_f97_facehugger__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 2,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_fte_synth_warden"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_synth_warden",
+          "x": 22,
+          "y": 27,
+          "radius": 0.624
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 503.2,
+          "right": 596.8,
+          "top": 288.2,
+          "bottom": 381.8,
+          "entry": "fr_fte_synth_warden"
+        }
+      ],
+      "imageDraws": {
+        "fr_fte_synth_warden": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 2,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_fte_synth_warden"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_synth_warden",
+          "x": 22,
+          "y": 27,
+          "radius": 0.624
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 523.168,
+          "right": 585.568,
+          "top": 237.29141090877607,
+          "bottom": 330.89141090877604,
+          "entry": "fr_fte_synth_warden__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_fte_synth_warden__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    }
+  ],
+  "limitations": [
+    "Three-quarter images are authored billboards; camera elevation in the generated PNG is requested, not calibrated.",
+    "East pose and explicit safe horizontal mirror do not provide north/south artwork or walk animation.",
+    "Historical scenery remains a cutaway ground footprint; no reconstructed 3D walls."
+  ],
+  "files": [
+    "projection-creatures.png",
+    "projection-world.png"
+  ],
+  "passed": true
+}

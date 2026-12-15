@@ -1,0 +1,1201 @@
+{
+  "version": 159,
+  "baseCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+  "date": "2026-12-14",
+  "scope": "Corrected Auriga overhead costume and separately authored west three-quarter view; explicit asymmetric-character heading selection with retained east default and tactical loading fallback. Sniper FTE and Hazard Joe reference-only reviews remain deferred.",
+  "referencePolicy": "Source images inspected for reference only, never redistributed. Existing whole-character views are edited with explicit input roles. Deferred subjects receive no generation; historic standalone-weapon refusals are not retried.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "role": "ScreenUsed production-used matching jumpsuit and jacket for various actors; 3 costume photos and3 film frames inspected.",
+        "status": 200,
+        "observedOn": "2026-12-14"
+      },
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "role": "Primary mixed costume lot; only photographed central cap used, no sleeveless-vest substitution.",
+        "status": 200,
+        "observedOn": "2026-12-14"
+      },
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+        "role": "Propstore2020 lot40 USM Shock Rifle, PDFpage20/printedpage34; full prop photo and two details inspected. Length86.5cm stated in catalogue.",
+        "status": 200,
+        "bytes": 59522188,
+        "observedOn": "2026-12-14",
+        "sha256": "775f0bc29719b5ac35f3d1240d3293e75de479560b73a8c35745d24bbb3ec216"
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.aliensfireteamelite.com/en/",
+        "kind": "official_game_site",
+        "retrieval": "search_index",
+        "role": "Confirme le jeu original et la présence de synthétiques Weyland-Yutani. Aucune image spécifique Sniper inspectée depuis cette page.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "kind": "launch_guide",
+        "retrieval": "web_open",
+        "role": "Section Synth Sniper textuelle. Les deux photos de synthétiques exposées sont explicitement Warden et Heavy ; aucune photo dédiée du Sniper.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.avpcentral.com/combat-androids",
+        "kind": "secondary_host_of_promotional_render",
+        "retrieval": "web_open_and_public_image_download",
+        "role": "Formation promotionnelle de quatre synthétiques, même image déjà citée en V151. Figure centrale aux yeux rouges et tenue sombre réinspectée ; aucune attribution nominative individuelle ni fusil long lisible.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+        "kind": "secondary_forum",
+        "retrieval": "search_index_text; web_open_internal_error",
+        "role": "Description secondaire d’une tenue noire et d’yeux rouges. Aucune image acquise. Ouverture web échouée avant repérage de la mention HTTP403 du V153 dans le dossier Incinerator ; aucune relance ensuite.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+        "kind": "press_preview",
+        "retrieval": "search_index_text; web_open_internal_error",
+        "role": "Contexte de preview et rôle Sniper ; aucune nouvelle image acquise. Ouverture web échouée avant repérage de la mention HTTP403 du V153 dans le dossier Incinerator ; aucune relance ensuite.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+        "kind": "primary_art_vendor_portfolio",
+        "retrieval": "web_open",
+        "role": "La galerie nomme le L33 Pike parmi les armes produites. Aucun lien visible ne l’attribue au Synth Sniper. Aucun média d’arme téléchargé ni utilisé.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+        "kind": "secondary_discussion",
+        "retrieval": "search_index_text; web_open_internal_error",
+        "role": "Discussion non probante sur un modèle de fusil différent des armes joueur. Aucune capture inspectée ; ne valide aucune identification du fusil.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+        "kind": "walkthrough_with_original_game_captures_candidate",
+        "retrieval": "web_open_text; direct_public_page_http403",
+        "role": "Nouvelle piste : mission Contact de Giants in the Earth, passage décrivant un Sniper avec laser rouge. Les liens image exposés par le parseur ne sont pas accessibles ; téléchargement direct de la page HTTP403. Aucune image locale inspectée ; arrêt après refus.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.gamepro.de/artikel/aliens-fireteam-elite-test%2C3372789.html",
+        "kind": "review_image_candidate",
+        "retrieval": "image_search_only",
+        "role": "Capture de combat contre synthétiques proposée par recherche image. Média renvoie HTTP403 ; aucune image acquise ou utilisée, aucune relance.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official Sega concept-art page. Four publicly linked character boards inspected, none constrains the released Hazard Joe suit.",
+        "access": "HTTP200"
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough; four inspected linked captures show consoles, maps and a gas mask, not a readable android.",
+        "access": "HTTP200"
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original reactor walkthrough; four inspected linked images contain maps and distant/obstructed scenes, no detailed complete suit.",
+        "access": "HTTP200"
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://renote.net/en/articles/324676/page/7",
+        "role": "Secondary reposted in-game bust photographed during an electrical impact; useful visible front details only, capture origin not traced.",
+        "access": "Page and image inspected, image HTTP200"
+      },
+      {
+        "subjectId": "fr_joe_hazard",
+        "url": "https://www.trueachievements.com/game/Alien-Isolation/walkthrough/16?gameid=8424",
+        "role": "Walkthrough text naming Industrial Synthetics in orange jumpsuits; no complete costume image supplied by retrieved content.",
+        "access": "Search tool text inspected"
+      }
+    ],
+    "images": [
+      {
+        "filename": "costume-01.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_1.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "b76eccc7a4111bd34402b839ec34d40ca847c1de0387aae1c299c10523328c55",
+        "bytes": 58505,
+        "dimensions": [
+          477,
+          1000
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_costume_catalog_photo",
+        "role": "Production costume front: grey-green nylon jumpsuit and sleeved bomber jacket; burgundy zips, knit collar/cuffs/waist, asymmetric leg pockets. No cap or footwear."
+      },
+      {
+        "filename": "costume-02.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_2.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "379e2b50a06bed4fbf2b3e53c1259dd3a51216856b25d8dbb208b8d9236c5b65",
+        "bytes": 49991,
+        "dimensions": [
+          472,
+          1000
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_costume_catalog_photo",
+        "role": "Production costume back: plain rear panel and loose legs. No cap or footwear."
+      },
+      {
+        "filename": "costume-03.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_3.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "80ddcab4e5451a830fb2150edacedd267bb6fa442a101d58756eb4ceb7206c99",
+        "bytes": 144145,
+        "dimensions": [
+          610,
+          1000
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_costume_catalog_photo",
+        "role": "Actual left upper sleeve: AURIGA strip and USM shield, red central A/gold border. No matching right-side badge."
+      },
+      {
+        "filename": "hat-vest-2021-01.jpg",
+        "url": "https://images.propstore.com/b5db4d97d65efac5c4cd6d686fcd8030.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "9af8a12afcaf983b155349f7dfe54214dd2ff8c82df47e9b1a3600e4e14fbdf9",
+        "bytes": 641343,
+        "dimensions": [
+          1920,
+          1164
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_auction_gallery",
+        "role": "ONLY the central mannequin’s black Auriga cap and its circular USM badge are used. Sleeveless vest and other outfits excluded."
+      },
+      {
+        "filename": "catalog-2020-page-20-image-4.png",
+        "url": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+        "sourcePage": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+        "sha256": "abcf059e9339efc0cc960931201dcdb7459cf4f7707532ce4a4881a38afcc12a",
+        "bytes": 588739,
+        "dimensions": [
+          1172,
+          628
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_catalog_embedded_raster_extraction",
+        "role": "Independent production-prop catalogue inspected to compare the already-held equipment. Reference-only in V159; not an input and no standalone weapon generation.",
+        "extraction": {
+          "sourcePdfSha256": "775f0bc29719b5ac35f3d1240d3293e75de479560b73a8c35745d24bbb3ec216",
+          "pdfPage1Based": 20,
+          "printedPage": 34,
+          "lot": 40,
+          "xref": 282,
+          "method": "PyMuPDF embedded raster extraction to PNG; no visual editing",
+          "isGeneratedImage": false,
+          "rasterizedPageSha256": "b9e815885f1d2d95747ffc0c6f3c4772da8fe9351f807e0f37e893dcbcac1e92"
+        }
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "filename": "promo-formation.jpg",
+        "url": "https://www.avpcentral.com/images/combat-androids/aliens-fireteam-elite-security-synthetics.jpg",
+        "sourcePage": "https://www.avpcentral.com/combat-androids",
+        "referenceKind": "promotional_render_on_secondary_host",
+        "sha256": "69a1b512379114294e6bed3c571e6912322bdf669aca1704905bac78c22391b0",
+        "bytes": 109573,
+        "dimensions": [
+          1150,
+          750
+        ],
+        "inspected": true,
+        "selectedInGeneration": false,
+        "observation": "Quatre synthétiques en formation. Candidat central : visage pâle chauve, yeux rouges, col droit, torse et épaules foncés, pantalon sombre et bottes. Une partie du côté gauche et l’arme sont masquées ; le fusil précis du Sniper n’est pas montré lisiblement. Absence d’étiquette individuelle : attribution au Sniper plausible mais non certifiée. La source ne justifie pas les grandes plaques blanches de l’ancien dorsal."
+      },
+      {
+        "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara02_l.jpg",
+        "filename": "01chara02_l.jpg",
+        "sha256": "a6f0340bfb383350ccad571e0c388fac9baa41c4386ff4d82a667697641529f5",
+        "bytes": 481834,
+        "dimensions": [
+          1541,
+          848
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official early character-costume concepts: bearded human survivors with work jackets and tools. No released-game hooded Hazard Joe.",
+        "usedForGeneration": false,
+        "sourceClass": "official_preproduction_concept"
+      },
+      {
+        "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara03_l.jpg",
+        "filename": "01chara03_l.jpg",
+        "sha256": "a909bc0bc0b69086d6fc02f67ca10e2e6b147c627c5baa96ce4632cefbcedc57",
+        "bytes": 203380,
+        "dimensions": [
+          1479,
+          507
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official early costume palette lineup of human men in work clothes. No Hazard Joe suit.",
+        "usedForGeneration": false,
+        "sourceClass": "official_preproduction_concept"
+      },
+      {
+        "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara04_l.jpg",
+        "filename": "01chara04_l.jpg",
+        "sha256": "313814e9ac832c4a3b8a077c854e7c5475141d6e8b5f85f6b32f9554137b8822",
+        "bytes": 169300,
+        "dimensions": [
+          1541,
+          701
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official flat character concepts with spacesuits, a white-uniform bald figure and other crew. No orange hooded Hazard Joe; not final-model evidence for the requested variant.",
+        "usedForGeneration": false,
+        "sourceClass": "official_preproduction_concept"
+      },
+      {
+        "url": "https://alienisolation.sega.jp/img/sp/conceptart/01chara05_l.jpg",
+        "filename": "01chara05_l.jpg",
+        "sha256": "2798fa22de1c6d8c988860d0bbfc46c3edf0b7ae2c88ca1fe0b150adb31ab417",
+        "bytes": 233967,
+        "dimensions": [
+          1600,
+          646
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://alienisolation.sega.jp/special_conceptart.html",
+        "role": "Official monochrome crew costume line-up. No Hazard Joe protective suit.",
+        "usedForGeneration": false,
+        "sourceClass": "official_preproduction_concept"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030165439_3.jpg",
+        "filename": "20141030165439_3.jpg",
+        "sha256": "5a24e2c85b3ecac80d4152f07867eea795391feb71700769b5ba419aef9c94ae",
+        "bytes": 39856,
+        "dimensions": [
+          960,
+          272
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough composite: access-tuner console and ventilation doorway. No readable android body.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030165439_4.jpg",
+        "filename": "20141030165439_4.jpg",
+        "sha256": "e0894379a0db367ac2e42933d7b18b1277a258dbec3c4703c82378b334acbc93",
+        "bytes": 97399,
+        "dimensions": [
+          960,
+          630
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough map of Apollo servers and observation. Layout reference only; no character.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030165439_5.jpg",
+        "filename": "20141030165439_5.jpg",
+        "sha256": "c24a18ec770bf26c4754bf5b05c980018691f9249690d86b9275fb6dc783087a",
+        "bytes": 42365,
+        "dimensions": [
+          960,
+          272
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough composite: control room and gas mask on a desk. No Hazard Joe body.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030165439_6.jpg",
+        "filename": "20141030165439_6.jpg",
+        "sha256": "35bb36ba2c1d130414506bafb5e1f2fd1a1b0d00fdd46e27f206768f58d77f80",
+        "bytes": 26396,
+        "dimensions": [
+          960,
+          269
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+        "role": "Original walkthrough composite: control console and vent. No readable android costume.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030171138_3.jpg",
+        "filename": "20141030171138_3.jpg",
+        "sha256": "20643a66d35922c2a914fa3fb8cfd102f60a337c1458d85161014a7179e17d19",
+        "bytes": 72255,
+        "dimensions": [
+          960,
+          273
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original walkthrough composite: workshop and first-person bolt-gun pickup. No usable Hazard Joe body.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030171138_4.jpg",
+        "filename": "20141030171138_4.jpg",
+        "sha256": "c2fa5d67b4a0827245a7e00f357527f5773fd3b2d6dda8b81e33635d4f0ecb57",
+        "bytes": 65474,
+        "dimensions": [
+          960,
+          395
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original walkthrough map of Engineering central reactor. No character silhouette.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030171138_5.jpg",
+        "filename": "20141030171138_5.jpg",
+        "sha256": "7cf45189a980b715d04e17ebe2c0cd18ee7a0c9d5b89cf3d9a9beb8257c5675c",
+        "bytes": 31200,
+        "dimensions": [
+          960,
+          213
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original walkthrough composite: distant reactor and bridge. A small distant figure is visible amid electrical effects, insufficient for hands, footwear or suit construction.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://media.vandal.net/master/10-2014/20141030171138_8.jpg",
+        "filename": "20141030171138_8.jpg",
+        "sha256": "7aa50b701598763d58a18fbdb49751075f76182777a9e351b1d7ab56808d939d",
+        "bytes": 93710,
+        "dimensions": [
+          960,
+          668
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+        "role": "Original walkthrough composite: reactor map, computer screen and electrical purge. No readable complete Hazard Joe.",
+        "usedForGeneration": false,
+        "sourceClass": "original_walkthrough_game_capture"
+      },
+      {
+        "url": "https://renote.net/files/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6ODU4Mjc4MCwicHVyIjoiYmxvYl9pZCJ9fQ%3D%3D--2473bab8b88674325abcbdec54a1866fc0742996/ALIEN-17-3.jpg",
+        "filename": "renote-hazard.jpg",
+        "sha256": "6b70a611f19e6959231eb8ff2df17e527526c5a00ee8955d009ac7fc18c6d0c6",
+        "bytes": 82190,
+        "dimensions": [
+          1280,
+          720
+        ],
+        "status": 200,
+        "inspected": true,
+        "sourcePage": "https://renote.net/en/articles/324676/page/7",
+        "role": "Secondary repost of a game close-up: pale synthetic face, orange hood around head, black face-opening trim, central front zip, grey shoulder sections, white SEEGSON print at wearer right chest and circular fitting at wearer left chest. Electrical effect/player tool partially obscure chest; hands, hips, legs, boots and back outside frame. Original capture author and timecode not established.",
+        "usedForGeneration": false,
+        "sourceClass": "secondary_reposted_game_capture"
+      }
+    ],
+    "historicalComparisons": [
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "path": "assets/characters/individual_v145/fr_fte_synth_sniper.png",
+        "referenceKind": "historical_generated_view",
+        "sourceCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+        "sha256": "6cc0d940b246b1370bcc7cb13c118d9b8f673be7fe6acf4f14767de3933655f2",
+        "bytes": 526012,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "inspected": true,
+        "selectedInGeneration": false,
+        "observation": "Dorsal historique vers l’est : tête lisse pâle, plusieurs grandes plaques claires sur les épaules et le dos, vêtement sombre, long fusil clair à lunette. Illustration générée, non preuve du modèle de jeu. Construction du costume et identité de l’arme non résolues ; aucun réemploi comme autorité visuelle."
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "The already-held equipment is preserved within the existing Auriga character. The separately refused weapon_auriga_rifle and weapon_auriga_flamethrower subjects were not requested or relabelled; no standalone export was produced.",
+    "Une image promotionnelle sur un hôte secondaire a été téléchargée et inspectée ; elle ne fournit pas une identification nominative complète du Sniper ni son fusil de jeu.",
+    "Les descriptions textuelles du rôle et les images de Warden/Heavy ne remplacent pas une référence visuelle de cette variante.",
+    "L33 Pike non attribué au Sniper. M42A/M42A3 sont des sujets d’armes déjà refusés dans le journal local ; aucune génération de ces armes ni réinterprétation sous un nouvel ID.",
+    "Le dorsal V145 reste inchangé et non approuvé. Ses plaques blanches divergent du candidat promotionnel sombre ; aucune prétention de fidélité1:1.",
+    "Aucun appel image_gen, aucune sortie PNG, aucune retouche raster, aucun manifeste/code modifié et aucun commit/push pendant cette sous-tâche.",
+    "Le rayon runtime r=9 et les paramètres historiques widthFactor6/anchor[0.5,0.5] sont documentaires ; aucune nouvelle ancre/échelle trois quarts n’a été mesurée faute d’asset retenu.",
+    "Les références photographiques restent en scratch et ne doivent pas être redistribuées. Seuls URLs, observations, hashes et limites sont proposés pour le dossier de provenance.",
+    "Thirteen new publicly accessible reference images were inspected: four official Sega concept boards and eight original Vandal walkthrough images do not expose the complete final Hazard Joe costume; one secondary RENOTE close-up establishes visible hood/front-suit details but omits hands, hips, legs, boots and back. The original source of that close-up is untraced. No sufficiently documented full-body three-quarter reconstruction is generated.",
+    "No new generated PNG, no sprite integration and no claim of 1:1 conformity. Historical V145 source bytes and all game data remain unchanged.",
+    "The V145 dorsal was inspected for comparison only, not treated as an appearance authority.",
+    "The current runtime entry is a local heavy/brute adaptation (r11, HP95, speed54, contact damage16); stun resistance is explicitly not implemented in prototype/castes-v142.mjs. This reference research does not change it."
+  ],
+  "attempts": [
+    {
+      "attemptId": "v159-auriga-topdown-1",
+      "targetId": "fr_f97_auriga_soldier__topdown_v159",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "topdown",
+      "kind": "whole_character_camera_edit",
+      "tool": "image_gen.imagegen",
+      "prompt": "Edit the first attached whole-character game sprite to make ONE new strictly overhead view of the same anonymous USM Auriga soldier from Alien Resurrection (1997). This is an additive camera/costume view for an existing game character, not a separate equipment asset. Preserve the existing soldier's identity, cap, gloves, boots and held equipment as part of the complete character.\n\nREFERENCE ROLES IN ORDER:\n1. The existing V158 three-quarter soldier is the character continuity target. Preserve his plain grey-green bomber jacket over matching flight jumpsuit, burgundy zips, knit collar/cuffs/waist, black Auriga cap, gloves and boots. Preserve the held prop's established silhouette and two-handed low-ready pose without introducing new equipment.\n2. Production costume front photo: authority for the grey-green nylon fabric, jacket seams and burgundy zips. No camouflage, mottled printing, tactical armour, chest rig or webbing. The horizontal thigh pocket zip belongs on the wearer's right leg, the long vertical zip on his left.\n3. Production costume back photo: authority for the plain rear jacket panel, gathered knit waistband, loose trousers and natural folds. No backpack or invented harness.\n4. Production LEFT sleeve close-up: AURIGA strip and USM shield on the wearer's LEFT upper sleeve only. The right upper sleeve is plain. The shield is a textile patch, no bright light.\n5. Historical V145 overhead sprite: use ONLY its strictly vertical camera, general ground-plane arrangement and central composition. Its marbled uniform, extra straps, incorrect patches and compact equipment are not appearance references.\n\nCAMERA IS THE ESSENTIAL CHANGE: look straight down at 90 degrees above the horizontal ground, orthographic plan view. The soldier faces EAST, directly screen-right. See mostly the crown of the black cap, shoulder tops and upper back. The brim extends toward screen-right, face mostly hidden by the brim and crown; do not make a face-on portrait or an elevated three-quarter standing figure. Torso and legs must be naturally strongly foreshortened from directly above. The complete figure including both boots and the full held prop remains inside the frame. Natural adult anatomy, two arms and two legs, right hand at the existing grip, left hand supporting the fore-end, subtle alert stance. Maintain anatomical left/right through the change of camera, never horizontally mirror the body or markings.\n\nKeep the visible upper back grey-green and plain. No spurious marbling, extra shoulder straps or bag. Preserve restrained natural wear and fabric folds. Neutral diffuse light, realistic detailed game sprite, clean readable silhouette. Square canvas around 1254x1254, centered with generous transparent padding, complete outline. Genuine transparent RGBA background, no ground, no scene, no cast-shadow plane, no fog, no rim glow, no UI, no caption, no border, no watermark. Preserve the original transparency. This output is a reconstructed camera view, not a claim of exact 3D or canonical measurement.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "fr_f97_auriga_soldier__three_quarter_east.png",
+          "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+          "kind": "historical_generated_view",
+          "sourceCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+          "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e",
+          "bytes": 1081799,
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "role": "Existing V158 whole-character continuity; camera reconstructed, costume photographs remain the appearance authority.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-01.jpg",
+          "kind": "reference",
+          "sha256": "b76eccc7a4111bd34402b839ec34d40ca847c1de0387aae1c299c10523328c55",
+          "bytes": 58505,
+          "dimensions": [
+            477,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_1.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume front: grey-green nylon jumpsuit and sleeved bomber jacket; burgundy zips, knit collar/cuffs/waist, asymmetric leg pockets. No cap or footwear.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-02.jpg",
+          "kind": "reference",
+          "sha256": "379e2b50a06bed4fbf2b3e53c1259dd3a51216856b25d8dbb208b8d9236c5b65",
+          "bytes": 49991,
+          "dimensions": [
+            472,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_2.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume back: plain rear panel and loose legs. No cap or footwear.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-03.jpg",
+          "kind": "reference",
+          "sha256": "80ddcab4e5451a830fb2150edacedd267bb6fa442a101d58756eb4ceb7206c99",
+          "bytes": 144145,
+          "dimensions": [
+            610,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_3.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Actual left upper sleeve: AURIGA strip and USM shield, red central A/gold border. No matching right-side badge.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "fr_f97_auriga_soldier.png",
+          "path": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+          "kind": "historical_generated_view",
+          "sourceCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+          "sha256": "b09ab066ce2857ee0e2def1bd39d1ed1915921e9d07fb7a1bbec3328a951de64",
+          "bytes": 501115,
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "role": "Only overhead camera/composition; its marbling, straps, insignia and compact firearm are not appearance authorities.",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "outcome": "generated",
+      "requestId": null,
+      "requestIdNote": "Built-in response exposed original output file only; no separate service request id provided.",
+      "output": {
+        "originalFile": "exec-383a7313-351b-46b3-a676-abee93a0baab.png",
+        "sha256": "050d4cb804cd2109af6e37c3885bd93646de1f5600a4070a21d4ac1108e4879f",
+        "bytes": 1171146,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          43,
+          232,
+          1212,
+          1057
+        ],
+        "alphaBoundsNonzero": [
+          23,
+          32,
+          1220,
+          1254
+        ],
+        "alphaCounts": {
+          "zero": 1049874,
+          "low1to31": 15853,
+          "atLeast32": 506789
+        },
+        "frameMargins32": {
+          "left": 43,
+          "top": 232,
+          "right": 42,
+          "bottom": 197
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Not selected: supporting arm/hand could read as duplicated; targeted correction follows.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "registryIntegrationVerified": false,
+        "qaProofInspected": true,
+        "exactCameraAngleVerified": false
+      }
+    },
+    {
+      "attemptId": "v159-auriga-west-1",
+      "targetId": "fr_f97_auriga_soldier__three_quarter_west",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "kind": "whole_character_camera_edit",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create ONE separately authored WEST-facing three-quarter view of the existing anonymous USM Auriga soldier shown in attachment 1. This is the opposite-side camera view of the same complete game character, not a mirrored copy and not a separate equipment asset. Preserve his established costume, cap, gloves, boots, held equipment and anonymous adult male identity.\n\nREFERENCES IN ORDER:\n1. Existing V158 EAST-facing character sprite: target continuity for identity, grey-green bomber jacket and jumpsuit, black cap, dark gloves and boots, and already-held equipment. Preserve the same natural adult proportions and material treatment. Reconstruct the opposite flank rather than flipping pixels. Keep the existing held prop at low ready, right hand at its grip and left hand supporting its fore-end.\n2. Production costume front photo: actual grey-green nylon jacket with sleeves over a matching jumpsuit, burgundy centre zip, muted blue-grey knit collar/cuffs/waist. Horizontal burgundy pocket zip on the wearer's RIGHT thigh, vertical zip on the LEFT leg. No camouflage, no chest armour, no tactical webbing.\n3. Production costume rear: plain grey-green back panel, sleeve volume, gathered waistband and loose leg construction. No backpack or harness.\n4. Actual LEFT sleeve patch close-up: AURIGA strip and USM shield belong to the anatomical LEFT arm ONLY. In this NEW camera view the RIGHT arm is nearer the viewer and MUST BE PLAIN, with no shield and no duplicated insignia. The patched left arm is on the far side; allow the insignia to be partially or entirely hidden naturally. Do not move it to the near right sleeve just for visibility.\n5. Mixed costume photo: use ONLY the central mannequin's black cap and small circular red/gold badge. The sleeveless vest and other clothes are excluded.\n\nCAMERA AND DIRECTION: Orthographic-like game view, elevated about 35 degrees above the horizontal ground, viewing the soldier's FRONT-RIGHT quarter. Whole body, cap to both boot soles, faces WEST / screen-left. Head, torso, feet and held equipment all face left consistently. See the crown of the cap plus the front/right side of the jacket; plausible foreshortening. Neutral alert stance, knees slightly bent, feet apart, complete soles grounded. Natural anatomy: exactly two arms and two legs. Right hand remains at the grip and left hand at the fore-end; changing view never swaps anatomical hands. Both boots and the full held prop must remain comfortably inside frame.\n\nRENDER AND FRAME: Detailed realistic painted game sprite, neutral diffuse light and readable materials matching attachment 1. Plain grey-green fabric with modest wear and folds, no dramatic grime. Preserve genuine transparent RGBA background. A single whole figure only, no floor, scenery, smoke, cast-shadow plane, rim halo, extra items, caption, watermark or UI. IMPORTANT comfortable padding on all four sides: no boot touches the bottom, no cap touches the top, no clipping anywhere. Square canvas around 1254x1254, character occupies about 82 percent of canvas height, centered. The requested 35-degree view is a reconstructed drawing, not certified 3D geometry.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "fr_f97_auriga_soldier__three_quarter_east.png",
+          "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+          "kind": "historical_generated_view",
+          "sourceCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+          "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e",
+          "bytes": 1081799,
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "role": "Existing V158 whole-character continuity; camera reconstructed, costume photographs remain the appearance authority.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-01.jpg",
+          "kind": "reference",
+          "sha256": "b76eccc7a4111bd34402b839ec34d40ca847c1de0387aae1c299c10523328c55",
+          "bytes": 58505,
+          "dimensions": [
+            477,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_1.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume front: grey-green nylon jumpsuit and sleeved bomber jacket; burgundy zips, knit collar/cuffs/waist, asymmetric leg pockets. No cap or footwear.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-02.jpg",
+          "kind": "reference",
+          "sha256": "379e2b50a06bed4fbf2b3e53c1259dd3a51216856b25d8dbb208b8d9236c5b65",
+          "bytes": 49991,
+          "dimensions": [
+            472,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_2.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume back: plain rear panel and loose legs. No cap or footwear.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-03.jpg",
+          "kind": "reference",
+          "sha256": "80ddcab4e5451a830fb2150edacedd267bb6fa442a101d58756eb4ceb7206c99",
+          "bytes": 144145,
+          "dimensions": [
+            610,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_3.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Actual left upper sleeve: AURIGA strip and USM shield, red central A/gold border. No matching right-side badge.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "hat-vest-2021-01.jpg",
+          "kind": "reference",
+          "sha256": "9af8a12afcaf983b155349f7dfe54214dd2ff8c82df47e9b1a3600e4e14fbdf9",
+          "bytes": 641343,
+          "dimensions": [
+            1920,
+            1164
+          ],
+          "url": "https://images.propstore.com/b5db4d97d65efac5c4cd6d686fcd8030.jpg",
+          "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+          "role": "ONLY the central mannequin’s black Auriga cap and its circular USM badge are used. Sleeveless vest and other outfits excluded.",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "outcome": "generated",
+      "requestId": null,
+      "requestIdNote": "Built-in response exposed original output file only; no separate service request id provided.",
+      "output": {
+        "originalFile": "exec-8406418f-e863-4e2f-b531-2b9b834aa967.png",
+        "sha256": "a2f4239068619d301b5dcf13bb9a056b2aa051157d615bcf731860e59dda8310",
+        "bytes": 924508,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          343,
+          32,
+          1091,
+          1242
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          21,
+          1240,
+          1254
+        ],
+        "alphaCounts": {
+          "zero": 1175174,
+          "low1to31": 16513,
+          "atLeast32": 380829
+        },
+        "frameMargins32": {
+          "left": 343,
+          "top": 32,
+          "right": 163,
+          "bottom": 12
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Not selected: only head turned left; torso, feet and held prop still faced right.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "registryIntegrationVerified": false,
+        "qaProofInspected": true,
+        "exactCameraAngleVerified": false
+      }
+    },
+    {
+      "attemptId": "v159-auriga-west-2",
+      "targetId": "fr_f97_auriga_soldier__three_quarter_west",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "kind": "targeted_anatomy_or_orientation_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Correct the orientation of the attached game sprite. The current attempt is WRONG: only his head looks left while his torso, both feet and the held prop still point right. Redraw the ENTIRE BODY AND HELD PROP facing SCREEN-LEFT / WEST. This must be a true opposite-facing full-body stance. The muzzle must be on the LEFT side of the image, the buttstock on the RIGHT near the soldier's right shoulder; both boot toes must point toward the LEFT. Head, chest, hips, knees, boots and held prop must all agree on the left-facing direction.\n\nKeep the same anonymous Auriga soldier, same black cap, same grey-green jacket and jumpsuit, same burgundy zips, same gloves/boots and same already-held equipment. Rotate the pose in three dimensions; do not make a horizontal mirror. He remains right-handed: RIGHT hand on the grip, LEFT hand supporting the fore-end. Exactly two arms and two legs. The near side should show the soldier's anatomical RIGHT shoulder and sleeve, plain with NO insignia. The AURIGA and USM patches remain only on the far LEFT upper sleeve, naturally hidden if the body blocks them. Do not copy the insignia to the near sleeve. Horizontal zip stays on the right thigh, vertical zip stays on the left leg.\n\nUse the second photo for the actual costume front, the third for the actual plain back and the fourth for the anatomical LEFT sleeve insignia only. All other outfit, material, style, age and accessory details from the first sprite are preserved. No new equipment.\n\nThe camera stays an elevated orthographic-like THREE-QUARTER view about 35 degrees above ground, looking down at the FRONT-RIGHT side of the now LEFT-FACING soldier. Show the crown of the cap and the tops of the shoulders. Complete body with both boot soles, neutral low-ready stance, natural adult proportions. Frame him smaller with at least 7 percent transparent padding on every edge; no cropped foot or cap. Genuine RGBA transparency preserved. No background, floor, cast-shadow plane, halo, caption, watermark or UI. Output only ONE corrected complete left-facing soldier sprite.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-8406418f-e863-4e2f-b531-2b9b834aa967.png",
+          "kind": "edit_target",
+          "sha256": "a2f4239068619d301b5dcf13bb9a056b2aa051157d615bcf731860e59dda8310",
+          "bytes": 924508,
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "role": "Incorrect first west attempt; complete-body orientation correction.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-01.jpg",
+          "kind": "reference",
+          "sha256": "b76eccc7a4111bd34402b839ec34d40ca847c1de0387aae1c299c10523328c55",
+          "bytes": 58505,
+          "dimensions": [
+            477,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_1.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume front: grey-green nylon jumpsuit and sleeved bomber jacket; burgundy zips, knit collar/cuffs/waist, asymmetric leg pockets. No cap or footwear.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-02.jpg",
+          "kind": "reference",
+          "sha256": "379e2b50a06bed4fbf2b3e53c1259dd3a51216856b25d8dbb208b8d9236c5b65",
+          "bytes": 49991,
+          "dimensions": [
+            472,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_2.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume back: plain rear panel and loose legs. No cap or footwear.",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "file": "costume-03.jpg",
+          "kind": "reference",
+          "sha256": "80ddcab4e5451a830fb2150edacedd267bb6fa442a101d58756eb4ceb7206c99",
+          "bytes": 144145,
+          "dimensions": [
+            610,
+            1000
+          ],
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_3.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Actual left upper sleeve: AURIGA strip and USM shield, red central A/gold border. No matching right-side badge.",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "outcome": "generated",
+      "requestId": null,
+      "requestIdNote": "Built-in response exposed original output file only; no separate service request id provided.",
+      "output": {
+        "originalFile": "exec-ce91a858-f4be-43ec-bf96-ab7f36588826.png",
+        "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+        "bytes": 805846,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          215,
+          39,
+          903,
+          1222
+        ],
+        "alphaBoundsNonzero": [
+          39,
+          20,
+          1226,
+          1238
+        ],
+        "alphaCounts": {
+          "zero": 1228669,
+          "low1to31": 15165,
+          "atLeast32": 328682
+        },
+        "frameMargins32": {
+          "left": 215,
+          "top": 39,
+          "right": 351,
+          "bottom": 32
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png"
+      },
+      "qa": {
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Selected for review: torso, head, feet and prop face west; near right sleeve plain; two hands and complete soles.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "registryIntegrationVerified": false,
+        "qaProofInspected": true,
+        "exactCameraAngleVerified": false
+      }
+    },
+    {
+      "attemptId": "v159-auriga-topdown-2",
+      "targetId": "fr_f97_auriga_soldier__topdown_v159",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "topdown",
+      "kind": "targeted_anatomy_or_orientation_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Make a precise anatomy correction to this existing overhead Auriga soldier sprite. The current supporting LEFT hand appears duplicated: there is a glove-shaped hand lying on top of the upper barrel as well as a separate palm/fingers under the black fore-end. Correct that entire supporting forearm/hand area to show ONE coherent left arm ending in ONE left hand. Remove the extra glove lying along the top of the barrel. The left forearm must connect naturally and visibly to the single supporting hand around the black fore-end, with one thumb and four fingers, believable adult hand size. No disconnected glove, no third hand, no duplicated fingers. The RIGHT hand stays at the grip as currently drawn. Exactly two arms and two hands in total.\n\nPreserve everything else: same strictly vertical 90-degree overhead camera, soldier facing screen-right, same body proportions and alert stance, plain grey-green jacket and jumpsuit, black cap, anatomical LEFT sleeve insignia only, burgundy zips, gloves and boots, held prop silhouette, neutral illumination, framing and genuine RGBA transparent background. Do not shift to a three-quarter standing view. Keep the whole body and full equipment inside the frame. Only repair the support-arm anatomy; no new objects, effects, background, floor, shadow plane, labels or watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-383a7313-351b-46b3-a676-abee93a0baab.png",
+          "kind": "edit_target",
+          "sha256": "050d4cb804cd2109af6e37c3885bd93646de1f5600a4070a21d4ac1108e4879f",
+          "bytes": 1171146,
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "mode": "RGBA",
+          "role": "Correct supporting arm and hand; preserve overhead costume and composition.",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "outcome": "generated",
+      "requestId": null,
+      "requestIdNote": "Built-in response exposed original output file only; no separate service request id provided.",
+      "output": {
+        "originalFile": "exec-978d8f35-e65b-45e4-8676-5d1925954dfb.png",
+        "sha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5",
+        "bytes": 1146474,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          43,
+          229,
+          1213,
+          1058
+        ],
+        "alphaBoundsNonzero": [
+          41,
+          144,
+          1218,
+          1178
+        ],
+        "alphaCounts": {
+          "zero": 1046382,
+          "low1to31": 15652,
+          "atLeast32": 510482
+        },
+        "frameMargins32": {
+          "left": 43,
+          "top": 229,
+          "right": 41,
+          "bottom": 196
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png"
+      },
+      "qa": {
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Selected for review: one supporting wrist, thumb above and four fingers below fore-end; separate right trigger hand. Palm partly occluded, exact grip remains interpreted.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "registryIntegrationVerified": false,
+        "qaProofInspected": true,
+        "exactCameraAngleVerified": false
+      }
+    }
+  ],
+  "sameBatchReuses": [],
+  "plannedOutcomes": [
+    {
+      "id": "fr_f97_auriga_soldier__topdown_v159",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "attempted": true
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_west",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "attempted": true
+    },
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "sourceWork": "G21",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les recherches V159 n’apportent pas de vue du modèle final du Synth Sniper identifiée et assez complète. La formation promotionnelle inspectée montre une figure sombre aux yeux rouges, mais ne la nomme pas individuellement et ne fournit pas son fusil spécifique. Le dorsal généré V145 possède de grandes plaques blanches qui ne concordent pas avec ce candidat ; il ne peut servir d’autorité pour recréer le costume. La nouvelle piste de capture Contact reste non inspectable. Aucun appel image_gen n’est engagé.",
+        "missingEvidence": [
+          "Capture du jeu publié de 2021 ou planche finale d’un artiste de production, clairement nommée Synth Sniper, montrant le corps complet et le costume final. La seule formation promotionnelle ne suffit pas à attribuer chaque figure.",
+          "Vue nette du fusil porté par ce même Sniper : longueur relative, forme du corps, crosse, lunette, chargeur, canon et prises des deux mains. Ne pas substituer L33 Pike, M42A3 ni le fusil généré V145 sans preuve ; les armes refusées restent exclues.",
+          "Une vue latérale ou trois quarts permettant de lire épaule, flanc, col, ceinture, genoux, bottes et équipement dorsal ; les surfaces masquées ne peuvent pas être déduites d’un autre synthétique.",
+          "Concordance entre la silhouette sombre décrite pour le Sniper et la capture attribuée du modèle final avant de corriger les plaques blanches du dorsal V145.",
+          "Comparaison d’échelle avec un humanoïde de la même scène pour l’identité finale ; le rayon runtime r=9 est une statistique locale et ne prouve aucune taille canonique."
+        ],
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.avpcentral.com/combat-androids",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+          "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+          "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+          "https://www.gamepro.de/artikel/aliens-fireteam-elite-test%2C3372789.html"
+        ]
+      }
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "sourceWork": "G14",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Thirteen new publicly accessible reference images were inspected: four official Sega concept boards and eight original Vandal walkthrough images do not expose the complete final Hazard Joe costume; one secondary RENOTE close-up establishes visible hood/front-suit details but omits hands, hips, legs, boots and back. The original source of that close-up is untraced. No sufficiently documented full-body three-quarter reconstruction is generated.",
+        "missingEvidence": [
+          "A readable, identified primary released-game full-body Hazard/Industrial Working Joe image with complete orange hood, gloves and boots.",
+          "A side or oblique view confirming suit volume, glove cuffs, footwear and lower-body construction.",
+          "A back view or other direct evidence for rear equipment; the historical generated dorsal has unverified straps/pouches and an exposed crown, while the new partial game close-up shows the hood around the crown.",
+          "A reliable source capture attribution/timecode for the newly inspected front close-up, before promoting it from secondary supporting evidence."
+        ],
+        "sourceUrls": [
+          "https://alienisolation.sega.jp/special_conceptart.html",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+          "https://renote.net/en/articles/324676/page/7",
+          "https://www.trueachievements.com/game/Alien-Isolation/walkthrough/16?gameid=8424"
+        ]
+      }
+    }
+  ],
+  "deferredTargets": [
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "sourceWork": "G21",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les recherches V159 n’apportent pas de vue du modèle final du Synth Sniper identifiée et assez complète. La formation promotionnelle inspectée montre une figure sombre aux yeux rouges, mais ne la nomme pas individuellement et ne fournit pas son fusil spécifique. Le dorsal généré V145 possède de grandes plaques blanches qui ne concordent pas avec ce candidat ; il ne peut servir d’autorité pour recréer le costume. La nouvelle piste de capture Contact reste non inspectable. Aucun appel image_gen n’est engagé.",
+        "missingEvidence": [
+          "Capture du jeu publié de 2021 ou planche finale d’un artiste de production, clairement nommée Synth Sniper, montrant le corps complet et le costume final. La seule formation promotionnelle ne suffit pas à attribuer chaque figure.",
+          "Vue nette du fusil porté par ce même Sniper : longueur relative, forme du corps, crosse, lunette, chargeur, canon et prises des deux mains. Ne pas substituer L33 Pike, M42A3 ni le fusil généré V145 sans preuve ; les armes refusées restent exclues.",
+          "Une vue latérale ou trois quarts permettant de lire épaule, flanc, col, ceinture, genoux, bottes et équipement dorsal ; les surfaces masquées ne peuvent pas être déduites d’un autre synthétique.",
+          "Concordance entre la silhouette sombre décrite pour le Sniper et la capture attribuée du modèle final avant de corriger les plaques blanches du dorsal V145.",
+          "Comparaison d’échelle avec un humanoïde de la même scène pour l’identité finale ; le rayon runtime r=9 est une statistique locale et ne prouve aucune taille canonique."
+        ],
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.avpcentral.com/combat-androids",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+          "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+          "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+          "https://www.gamepro.de/artikel/aliens-fireteam-elite-test%2C3372789.html"
+        ]
+      }
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "sourceWork": "G14",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Thirteen new publicly accessible reference images were inspected: four official Sega concept boards and eight original Vandal walkthrough images do not expose the complete final Hazard Joe costume; one secondary RENOTE close-up establishes visible hood/front-suit details but omits hands, hips, legs, boots and back. The original source of that close-up is untraced. No sufficiently documented full-body three-quarter reconstruction is generated.",
+        "missingEvidence": [
+          "A readable, identified primary released-game full-body Hazard/Industrial Working Joe image with complete orange hood, gloves and boots.",
+          "A side or oblique view confirming suit volume, glove cuffs, footwear and lower-body construction.",
+          "A back view or other direct evidence for rear equipment; the historical generated dorsal has unverified straps/pouches and an exposed crown, while the new partial game close-up shows the hood around the crown.",
+          "A reliable source capture attribution/timecode for the newly inspected front close-up, before promoting it from secondary supporting evidence."
+        ],
+        "sourceUrls": [
+          "https://alienisolation.sega.jp/special_conceptart.html",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-13-consulta",
+          "https://vandal.elespanol.com/guias/guia-alien-isolation/mision-14-el-descenso",
+          "https://renote.net/en/articles/324676/page/7",
+          "https://www.trueachievements.com/game/Alien-Isolation/walkthrough/16?gameid=8424"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 4,
+    "generatedOutputs": 4,
+    "technicalFailures": 0,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 2,
+    "sameBatchAliasReuses": 0,
+    "catalogEntriesAdded": 2,
+    "notSelectedAfterQa": 2,
+    "deferredWithoutGeneration": 2
+  },
+  "retrievalLimitations": [
+    {
+      "url": "https://images.cgames.de/images/gsgp/226/aliens-fireteam-elite-shooter-passage_6150414.jpg",
+      "outcome": "HTTP403",
+      "downloaded": false,
+      "retriedAfterDenial": false
+    },
+    {
+      "url": "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+      "outcome": "Direct HTTP403 after successful text extraction through web tool",
+      "downloaded": false,
+      "retriedAfterDenial": false
+    },
+    {
+      "url": "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/631513656.jpg",
+      "outcome": "Web click Internal Error; no local image",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/631513703.jpg",
+      "outcome": "Web click Internal Error; no local image",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+      "outcome": "Web open Internal Error",
+      "historicalDenial": "V153 Incinerator referenceGap lists this candidate under AVPG HTTP403 resources.",
+      "auditNote": "The failed web open occurred before that V153 denial mention was found. No direct download or subsequent open was made.",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+      "outcome": "Web open Internal Error",
+      "historicalDenial": "V153 Incinerator referenceGap lists this candidate under AVPG HTTP403 resources.",
+      "auditNote": "The failed web open occurred before that V153 denial mention was found. No direct download or subsequent open was made.",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+      "outcome": "Web open Internal Error",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.uspto.report/company/20th-century-games-a-a-d-o-disney-online",
+      "outcome": "irrelevant_administrative_search_result_excluded",
+      "downloaded": false,
+      "visualEvidence": false,
+      "detail": "An administrative copyright-record index appeared in search results but supplies no inspectable model image. Excluded from the fidelity reference catalogue and all referenceGap sourceUrls; not retained as a useful visual lead."
+    },
+    {
+      "url": "https://www.artstation.com/artwork/zlvVD",
+      "kind": "prior_access_denial",
+      "detail": "V152 records HTTP403 for this portfolio and its sinhouse alias. Current search/open exposes attribution or login shell only; no image retrieval, alternate API, alias or authenticated route attempted after the historical denial was read."
+    },
+    {
+      "url": "https://www.jeuxvideo.com/wikis-soluce-astuces/1155155/mission-13-consultation.htm",
+      "kind": "http403",
+      "detail": "Search text and image links were returned; direct page fetch returned HTTP403. No subsequent image/CDN or browser workaround attempted."
+    },
+    {
+      "url": "https://www.gamepressure.com/alien/investigate-the-central-reactor/zb6a2b",
+      "kind": "http403",
+      "detail": "Direct public page request returned HTTP403. No alternate retrieval or linked-image route attempted."
+    },
+    {
+      "url": "https://www.gamepressure.com/alien/",
+      "kind": "http403",
+      "detail": "Independent guide-index request in the same initial batch returned HTTP403. No further Gamepressure request."
+    },
+    {
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1542830640",
+      "kind": "removed_source",
+      "detail": "Search-index image candidate was opened; source page reports removal from the community. No direct image download attempted."
+    },
+    {
+      "url": "https://www.pcgamer.com/alien-isolation-4k-gallery/",
+      "kind": "image_transfer_incomplete",
+      "detail": "Original screenshot gallery text inspected. Close-up image jSDCQQ9nH2XvPwBYKBSsxk.png transfer ended with IncompleteRead (3926408 bytes of 24891939); no image saved, inspected or used. The article does not identify this close-up as Hazard Joe."
+    },
+    {
+      "url": "https://avp.fandom.com/wiki/Working_Joe",
+      "kind": "prior_unavailable_not_retried",
+      "detail": "V153 records unavailable image access. Search summaries only; no current gallery fetch or alternate route."
+    },
+    {
+      "url": "https://www.supersoluce.com/soluce/alien-isolation/chapitre-13-consultation",
+      "kind": "prior_unavailable_not_retried",
+      "detail": "Previously unavailable source was not fetched again; search summaries do not establish a new inspected image."
+    }
+  ],
+  "referenceOnlyReviews": [
+    {
+      "subjectId": "fr_fte_synth_sniper",
+      "generatorCalls": 0,
+      "report": "docs/art/v159/sniper-reference-review.json",
+      "refusalAudit": "docs/art/v159/sniper-refusal-audit.json"
+    },
+    {
+      "subjectId": "fr_joe_hazard",
+      "generatorCalls": 0,
+      "report": "docs/art/v159/joe-reference-review.json",
+      "refusalAudit": "docs/art/v159/joe-refusal-audit.json"
+    }
+  ]
+}

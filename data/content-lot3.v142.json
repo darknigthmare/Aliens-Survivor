@@ -1,0 +1,910 @@
+{
+  "version": "1.42",
+  "tickets": [
+    "BL-LORE-22",
+    "BL-LORE-23"
+  ],
+  "lot": "troisième lot de contenu",
+  "notes": "Castes et armes encore absentes, premier registre de PNJ non hostiles. Noms, sources et époques rappelés de mémoire : à vérifier sur l'œuvre. Statistiques, comportements et motifs = adaptation de jeu. Visuel = formes géométriques originales BLOCKOUT ; aucune fidélité visuelle n'est déclarée.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "sources": {
+    "F79": "Alien (1979)",
+    "F86": "Aliens (1986)",
+    "F92": "Alien 3 (1992)",
+    "F97": "Alien Resurrection (1997)",
+    "C17": "Alien: Covenant (2017)",
+    "F24": "Alien: Romulus (2024)",
+    "G13": "Aliens: Colonial Marines (2013)",
+    "G14": "Alien: Isolation (2014)",
+    "G21": "Aliens: Fireteam Elite (2021)",
+    "G23": "Aliens: Dark Descent (2023)",
+    "ORI": "Création originale du projet"
+  },
+  "castes": {
+    "newArchetypes": {},
+    "reusedArchetypes": [
+      "chaser",
+      "swarm",
+      "charger"
+    ],
+    "presence": {
+      "filmSurvivals": {},
+      "archives": {
+        "mission": "mission_salvage",
+        "from": 300,
+        "bandFrom": 0.62,
+        "bandTo": 0.72
+      }
+    },
+    "entries": [
+      {
+        "id": "fr_f97_chestburster",
+        "name": "Chestburster de l'Auriga",
+        "family": "xeno",
+        "source": "F97",
+        "work": "Alien Resurrection",
+        "era": "2381",
+        "edition": "sortie cinéma",
+        "canon": "canon_film",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "swarm",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Nuée au contact (archétype existant). L'hostilité de ce stade est une adaptation de jeu."
+        },
+        "stats": {
+          "hp": 11,
+          "r": 6,
+          "speed": 102,
+          "damage": 3,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_triangle",
+          "body": "#a8927a",
+          "accent": "#4e3c30",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_c17_chestburster",
+        "name": "Stade naissant du Covenant",
+        "family": "xeno",
+        "source": "C17",
+        "work": "Alien: Covenant",
+        "era": "2104",
+        "edition": "sortie cinéma",
+        "canon": "canon_film",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "swarm",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Nuée au contact (archétype existant). L'hostilité de ce stade est une adaptation de jeu."
+        },
+        "stats": {
+          "hp": 10,
+          "r": 6,
+          "speed": 106,
+          "damage": 3,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_triangle",
+          "body": "#c2b8a6",
+          "accent": "#5a5248",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_f24_chestburster",
+        "name": "Chestburster de Renaissance",
+        "family": "xeno",
+        "source": "F24",
+        "work": "Alien: Romulus",
+        "era": "2142",
+        "edition": "sortie cinéma",
+        "canon": "canon_film",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "swarm",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Nuée au contact (archétype existant). L'hostilité de ce stade est une adaptation de jeu."
+        },
+        "stats": {
+          "hp": 10,
+          "r": 6,
+          "speed": 104,
+          "damage": 3,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_triangle",
+          "body": "#9c8a80",
+          "accent": "#3e3430",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_acm_soldier",
+        "name": "Soldat (Colonial Marines)",
+        "family": "xeno",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines",
+        "era": "2179",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "chaser",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise la poursuite existante."
+        },
+        "stats": {
+          "hp": 34,
+          "r": 10,
+          "speed": 88,
+          "damage": 8,
+          "xp": 3
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_chevron",
+          "body": "#20262c",
+          "accent": "#9fb4c4",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_iso_facehugger",
+        "name": "Facehugger de Sévastopol",
+        "family": "xeno",
+        "source": "G14",
+        "work": "Alien: Isolation",
+        "era": "2137",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "swarm",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Nuée au contact (archétype existant) ; la prise au visage du jeu n'est PAS codée pour cette entrée."
+        },
+        "stats": {
+          "hp": 8,
+          "r": 6,
+          "speed": 110,
+          "damage": 4,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_cluster",
+          "body": "#c9b99a",
+          "accent": "#6a5a44",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_fte_crusher",
+        "name": "Crusher (Fireteam Elite)",
+        "family": "xeno",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite",
+        "era": "2202",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "charger",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Réutilise la charge et la garde frontale existantes.",
+          "guard": true
+        },
+        "stats": {
+          "hp": 135,
+          "r": 15,
+          "speed": 54,
+          "damage": 16,
+          "xp": 9
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_hex",
+          "body": "#262a34",
+          "accent": "#c4cce0",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "fr_dd_facehugger",
+        "name": "Facehugger (Dark Descent)",
+        "family": "xeno",
+        "source": "G23",
+        "work": "Aliens: Dark Descent",
+        "era": "2198",
+        "edition": "jeu de base",
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "archetype": "swarm",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY",
+          "note": "Nuée au contact (archétype existant) ; la prise au visage du jeu n'est PAS codée pour cette entrée."
+        },
+        "stats": {
+          "hp": 8,
+          "r": 6,
+          "speed": 108,
+          "damage": 4,
+          "xp": 1
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "blk_cluster",
+          "body": "#b4c4b0",
+          "accent": "#4a5c4c",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    ]
+  },
+  "armes": {
+    "newPatterns": [],
+    "eraRule": {
+      "year": 2179,
+      "hadleySources": [
+        "F86",
+        "G13"
+      ]
+    },
+    "entries": [
+      {
+        "id": "weapon_m37a2",
+        "name": "Fusil à pompe M37A2",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines (2013)",
+        "era": 2179,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "spread",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 8,
+          "interval": 46,
+          "reload": 150,
+          "range": 210,
+          "damage": 8,
+          "bonus": 2,
+          "pellets": 5,
+          "arc": 0.5
+        },
+        "passive": "passive_magazine",
+        "passiveLabel": "Chargeur tactique",
+        "evolution": {
+          "weaponId": "weapon_m37a2",
+          "passiveId": "passive_magazine",
+          "name": "Décharge de coursive"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 16,
+          "epaisseur": 5,
+          "teinte": "#70785e"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_m4a3",
+        "name": "Pistolet de service M4A3",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines (2013)",
+        "era": 2179,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "pierce",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 12,
+          "interval": 19,
+          "reload": 66,
+          "range": 300,
+          "damage": 11,
+          "bonus": 3,
+          "pierce": 0
+        },
+        "passive": "passive_precision",
+        "passiveLabel": "Précision",
+        "evolution": {
+          "weaponId": "weapon_m4a3",
+          "passiveId": "passive_precision",
+          "name": "Riposte de ceinture"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 8,
+          "epaisseur": 4,
+          "teinte": "#8c9296"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_m41a_mk2",
+        "name": "Fusil à impulsion M41A MK2",
+        "source": "G13",
+        "work": "Aliens: Colonial Marines (2013)",
+        "era": 2179,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "burst",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 40,
+          "interval": 20,
+          "reload": 100,
+          "range": 380,
+          "damage": 6,
+          "bonus": 2,
+          "burst": 3
+        },
+        "passive": "passive_stabilizer",
+        "passiveLabel": "Stabilisateur",
+        "evolution": {
+          "weaponId": "weapon_m41a_mk2",
+          "passiveId": "passive_stabilizer",
+          "name": "Rafale réglementaire"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 18,
+          "epaisseur": 5,
+          "teinte": "#66705a"
+        },
+        "productionReady": false
+      },
+      {
+        "id": "weapon_m41a2",
+        "name": "Fusil à impulsion M41A2",
+        "source": "G21",
+        "work": "Aliens: Fireteam Elite (2021)",
+        "era": 2202,
+        "canon": "licensed_game",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "pattern": {
+          "id": "burst",
+          "new": false,
+          "status": "ADAPTED_GAMEPLAY"
+        },
+        "stats": {
+          "mag": 36,
+          "interval": 21,
+          "reload": 100,
+          "range": 370,
+          "damage": 6,
+          "bonus": 2,
+          "burst": 3
+        },
+        "passive": "passive_stabilizer",
+        "passiveLabel": "Stabilisateur",
+        "evolution": {
+          "weaponId": "weapon_m41a2",
+          "passiveId": "passive_stabilizer",
+          "name": "Rafale d'escouade"
+        },
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "blockout": {
+          "forme": "bloc",
+          "longueur": 18,
+          "epaisseur": 4,
+          "teinte": "#586470"
+        },
+        "productionReady": false
+      }
+    ]
+  },
+  "pnj": {
+    "mechanism": {
+      "new": true,
+      "module": "prototype/contenu-lot3-v142.mjs",
+      "status": "ORI_GAMEPLAY",
+      "note": "Un PNJ par partie, placé par la graine sans tirage aléatoire. Contact, suite, extraction, prime de score. Vulnérable dès qu'il suit : points de vie, une part des ennemis proches le vise, tout ennemi au contact le blesse ; mort, la prime est perdue et le bilan le dit. Tant qu'il attend le contact, il reste à l'abri. Valeurs provisoires."
+    },
+    "families": {
+      "survivant": "Survivants à secourir",
+      "allie_combattant": "Alliés combattants",
+      "service": "Personnel de service",
+      "neutre": "Humains neutres ou ambigus"
+    },
+    "behaviors": {
+      "suit": "Suit le joueur après le contact",
+      "se_cache": "Suit, mais reste immobile tant qu'un ennemi est proche : attire les ennemis de bien moins loin et encaisse moins",
+      "panique": "Suit, mais fuit l'ennemi proche, plus vite qu'il ne marche, et attire les ennemis de moins loin",
+      "soigne": "Suit et rend quelques points de vie au joueur à intervalle, à courte distance, tant qu'il vit",
+      "combat": "Suit et tire sur l'ennemi visible le plus proche, avec des dégâts modestes",
+      "repare": "Remettrait en état une sentinelle ou une porte, à poste fixe (non codé)",
+      "ravitaille": "Rendrait des munitions au joueur, à poste fixe (non codé)",
+      "ambigu": "Resterait neutre ou deviendrait hostile selon l'approche du joueur (non codé)"
+    },
+    "codedBehaviors": [
+      "suit",
+      "se_cache",
+      "panique",
+      "soigne",
+      "combat"
+    ],
+    "rules": {
+      "radius": 9,
+      "speed": 132,
+      "reach": 44,
+      "keep": 34,
+      "fear": 110,
+      "care": 70,
+      "period": 600,
+      "heal": 4,
+      "saveRange": 96,
+      "nearCells": 12,
+      "farCells": 40,
+      "hp": 60,
+      "hpCombat": 90,
+      "share": 3,
+      "aggro": 150,
+      "panicAggro": 100,
+      "hideAggro": 48,
+      "touch": 4,
+      "hitGap": 60,
+      "hurtFactor": 0.4,
+      "hurtMin": 2,
+      "hideFactor": 0.5,
+      "panicSpeed": 1.3,
+      "shotRange": 220,
+      "shotGap": 30,
+      "shotDamage": 4
+    },
+    "entries": [
+      {
+        "id": "pnj_colon_survivant",
+        "name": "Colon survivant",
+        "role": "Colon à secourir",
+        "family": "survivant",
+        "hostile": false,
+        "source": "F86",
+        "work": "Aliens",
+        "era": "2179",
+        "canon": "canon_film",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "suit",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_extract",
+          "mission_salvage"
+        ],
+        "bonusScore": 500,
+        "note": "Rôle de film (colons de la colonie) ; individu original.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "carre",
+          "body": "#c8b48a",
+          "accent": "#3c3424",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_equipage_civil",
+        "name": "Équipier civil de remorqueur",
+        "role": "Équipage civil à secourir",
+        "family": "survivant",
+        "hostile": false,
+        "source": "F79",
+        "work": "Alien",
+        "era": "2122",
+        "canon": "canon_film",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "se_cache",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_survival_f79",
+          "mission_salvage"
+        ],
+        "bonusScore": 500,
+        "note": "Rôle de film (équipage commercial) ; individu original.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "losange",
+          "body": "#b8a070",
+          "accent": "#4a3e28",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_survivant_sevastopol",
+        "name": "Survivant neutre de Sévastopol",
+        "role": "Habitant de station à secourir",
+        "family": "survivant",
+        "hostile": false,
+        "source": "G14",
+        "work": "Alien: Isolation",
+        "era": "2137",
+        "canon": "licensed_game",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "panique",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_salvage"
+        ],
+        "bonusScore": 450,
+        "note": "Rôle de jeu (habitants non hostiles de la station) ; individu original.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "cercle",
+          "body": "#7a6c5c",
+          "accent": "#d0c0a4",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_marine_isole",
+        "name": "Marine isolé",
+        "role": "Fusilier allié",
+        "family": "allie_combattant",
+        "hostile": false,
+        "source": "F86",
+        "work": "Aliens",
+        "era": "2179",
+        "canon": "canon_film",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "combat",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_extract",
+          "mission_salvage"
+        ],
+        "bonusScore": 300,
+        "note": "Rôle de film (section de Marines) ; individu original. Allié simple : suit et tire, sans ordre ni équipement.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "carre",
+          "body": "#6a7458",
+          "accent": "#d8dcc8",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_garde_colonie",
+        "name": "Garde armé de la colonie",
+        "role": "Colon armé allié",
+        "family": "allie_combattant",
+        "hostile": false,
+        "source": "ORI",
+        "work": "Création originale",
+        "era": "2179",
+        "canon": "ori",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "combat",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_salvage"
+        ],
+        "bonusScore": 300,
+        "note": "Rôle original. Même comportement d'allié simple que le Marine isolé.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "losange",
+          "body": "#8a7a58",
+          "accent": "#e0d4b0",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_medecin_colonie",
+        "name": "Médecin de colonie",
+        "role": "Personnel médical",
+        "family": "service",
+        "hostile": false,
+        "source": "ORI",
+        "work": "Création originale",
+        "era": "2179",
+        "canon": "ori",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "soigne",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_salvage"
+        ],
+        "bonusScore": 600,
+        "note": "Rôle original. Codé comme accompagnant qui soigne ; le poste fixe n'est PAS codé.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "croix",
+          "body": "#e6ece8",
+          "accent": "#b03a3a",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_synthetique_service",
+        "name": "Synthétique de service",
+        "role": "Synthétique d'entretien non armé",
+        "family": "service",
+        "hostile": false,
+        "source": "ORI",
+        "work": "Création originale",
+        "era": "2179",
+        "canon": "ori",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "suit",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_salvage"
+        ],
+        "bonusScore": 400,
+        "note": "Rôle original ; ne panique pas.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "cercle",
+          "body": "#aab4ba",
+          "accent": "#f0ead8",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_technicien_colonie",
+        "name": "Technicien de colonie",
+        "role": "Technicien de maintenance à poste fixe",
+        "family": "service",
+        "hostile": false,
+        "source": "ORI",
+        "work": "Création originale",
+        "era": "2179",
+        "canon": "ori",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "repare",
+          "coded": false,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [],
+        "bonusScore": 0,
+        "note": "Rôle original. Non codé : dans aucun contrat.",
+        "rules_status": "specified",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "carre",
+          "body": "#d0a040",
+          "accent": "#30281a",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_armurier_poste",
+        "name": "Armurier de poste",
+        "role": "Armurier à poste fixe",
+        "family": "service",
+        "hostile": false,
+        "source": "ORI",
+        "work": "Création originale",
+        "era": "2179",
+        "canon": "ori",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "ravitaille",
+          "coded": false,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [],
+        "bonusScore": 0,
+        "note": "Rôle original. Non codé : dans aucun contrat.",
+        "rules_status": "specified",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "croix",
+          "body": "#707a84",
+          "accent": "#e0c060",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_personnel_compagnie",
+        "name": "Employé de la Compagnie",
+        "role": "Personnel administratif neutre",
+        "family": "neutre",
+        "hostile": false,
+        "source": "ORI",
+        "work": "Création originale",
+        "era": "2179",
+        "canon": "ori",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "se_cache",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_salvage"
+        ],
+        "bonusScore": 450,
+        "note": "Rôle original ; neutre, non armé. L'ambiguïté envers le joueur n'est PAS codée.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "losange",
+          "body": "#5a6470",
+          "accent": "#d8b45a",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_detenu_fiorina",
+        "name": "Détenu de la fonderie",
+        "role": "Détenu non armé",
+        "family": "neutre",
+        "hostile": false,
+        "source": "F92",
+        "work": "Alien 3",
+        "era": "2179",
+        "canon": "canon_film",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "panique",
+          "coded": true,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [
+          "mission_survival_f92",
+          "mission_salvage"
+        ],
+        "bonusScore": 500,
+        "note": "Rôle de film (détenus du pénitencier) ; individu original.",
+        "rules_status": "tested",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "carre",
+          "body": "#8a6e52",
+          "accent": "#2e241c",
+          "blockout": true
+        },
+        "productionReady": false
+      },
+      {
+        "id": "pnj_pillard_neutre",
+        "name": "Pillard de station sur ses gardes",
+        "role": "Pillard neutre tant qu'il n'est pas menacé",
+        "family": "neutre",
+        "hostile": false,
+        "source": "G14",
+        "work": "Alien: Isolation",
+        "era": "2137",
+        "canon": "licensed_game",
+        "individual": "ori",
+        "sourceStatus": "to_verify",
+        "verification": "à vérifier sur l'œuvre",
+        "behavior": {
+          "id": "ambigu",
+          "coded": false,
+          "status": "ORI_GAMEPLAY"
+        },
+        "contracts": [],
+        "bonusScore": 0,
+        "note": "Rôle de jeu (groupes armés de la station) ; individu original. Non codé : dans aucun contrat.",
+        "rules_status": "specified",
+        "visual_status": "BLOCKOUT",
+        "look": {
+          "shape": "cercle",
+          "body": "#5c5048",
+          "accent": "#c0a078",
+          "blockout": true
+        },
+        "productionReady": false
+      }
+    ]
+  }
+}

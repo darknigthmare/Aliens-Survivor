@@ -1,0 +1,1125 @@
+{
+  "version": 154,
+  "date": "2026-12-14",
+  "scope": "Three-quarter views for existing Andy, Walter-copy and Alien3 commando identities; David cloak reference gap retained explicitly and base-generator label projection corrected.",
+  "referencePolicy": "Source images inspected locally. Repository holds source URLs/hashes and exact prompts, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_wy_commando",
+        "url": "https://www.propabilia.com/store/p20/ALIEN_3_Weyland_Yutani_Trooper_Costume_%5BSOLD%5D.html",
+        "role": "primary photographs of the production underlying costume; padding not included"
+      },
+      {
+        "subjectId": "fr_wy_commando",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/456/lot/171831",
+        "role": "primary seller documentation of Terry English replica helmet; tiny thumbnail inspected, not generation input"
+      },
+      {
+        "subjectId": "fr_wy_commando",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/456/lot/171824",
+        "role": "primary seller documentation of black Alien3 rifle casing; text inspected, not source image input"
+      },
+      {
+        "subjectId": "fr_wy_commando",
+        "url": "https://www.oafe.net/monkey/necaa3wyc.php",
+        "role": "original photographs of licensed NECA figure; secondary reconstruction reference for overlay and equipment"
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://www.20thcenturystudios.com/movies/alien-covenant",
+        "primaryVisualCandidate": true,
+        "observation": "Galerie studio : image51 nomme explicitement Michael Fassbender en David. Gros plan téléchargé et inspecté, mais il correspond à une autre phase de costume."
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://www.framestore.com/work/alien-covenant",
+        "primaryVisualCandidate": true,
+        "observation": "Photogramme Hall of Heads, image19 : cape dorsale capuchonnée de David, bas du corps occulté. Image téléchargée et inspectée."
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/456/lot/172257/456-David-s-Michael-Fassbender-Hat-and-Jacket-ALIEN-COVENANT-2017",
+        "primaryVisualCandidate": true,
+        "observation": "La notice attribue casquette et veste au déguisement final de David en Walter. Ce lien V145 ne prouve donc pas la cape du sprite dorsal V145. Aucune photo de ce lot utilisée."
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://www.dazeddigital.com/fashion/article/36032/1/craig-green-on-creating-costumes-for-alien-covenant-interview",
+        "primaryVisualCandidate": true,
+        "observation": "Entretien du costumier avec photos de production créditées. Deux photos inspectées ; équipage/Walter, pas David en cape. Exclues."
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+        "primaryVisualCandidate": false,
+        "observation": "Repérage de photogramme de bande-annonce frontal ; sa récupération à l’adresse de média exposée a renvoyéHTTP403. Aucun fichier accessible, aucune inspection locale ni entrée générateur."
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://www.avpgalaxy.net/alien-movies/alien-covenant/gallery/production-stills/",
+        "primaryVisualCandidate": false,
+        "observation": "Index de photogrammes de production repéré en recherche, ouverture indisponible et téléchargement publicHTTP403 ; aucune image utilisée."
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://medium.com/luwd-media/alien-covenant-s-david-walter-meeting-is-2017-s-most-compellingly-erotic-sequence-5f5ee03e9f80",
+        "primaryVisualCandidate": false,
+        "observation": "Photogramme frontal en cape identifié via recherche image ; le média exposé renvoieHTTP403 lors du téléchargement. Aucun fichier exploitable ni entrée générateur."
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/361/lot/106572/Lot-35-ALIEN-COVENANT-2017-Engineer-Cloaks",
+        "primaryVisualCandidate": true,
+        "observation": "Notice de deux capes d’Ingénieurs, pas une attribution à la cape portée par David. Ne permet pas de choisir ses mesures, sa fermeture ou son tombé exact."
+      },
+      {
+        "subjectId": "fr_david",
+        "url": "https://www.mpcvfx.com/en/filmography/alien-covenant/",
+        "primaryVisualCandidate": true,
+        "observation": "Images de production repérées. Média O_071_drd_0067 renvoyé vide(0octet) ; aucune inspection possible, aucun usage."
+      },
+      {
+        "subjectId": "fr_walter_copy",
+        "url": "https://www.dazeddigital.com/fashion/article/36032/1/craig-green-on-creating-costumes-for-alien-covenant-interview",
+        "primaryVisualCandidate": true,
+        "observation": "Photo de production Mark Rogers : Walter à gauche de Daniels au premier plan. Capuche/casquette sombres, veste gris-taupe/beige et empiècement sombre, gants, ceinture, pantalon sombre et bottes. Tenue utilisée pour Walter uniquement, pas pour David en cape."
+      },
+      {
+        "subjectId": "fr_walter_copy",
+        "url": "https://mubi.com/es/cl/films/alien-covenant-meet-walter",
+        "primaryVisualCandidate": true,
+        "observation": "Fiche du court officiel Meet Walter(2017), réalisateur Luke Scott. Photogramme de présentation téléchargé et inspecté, utilisé pour visage, expression et cheveux uniquement ; vêtement intérieur distinct exclu du costume extérieur."
+      },
+      {
+        "subjectId": "fr_walter_copy",
+        "url": "https://www.motionpictures.org/2017/03/michael-fassbenders-robot-takes-center-stage-new-alien-covenant-featurette/",
+        "primaryVisualCandidate": true,
+        "observation": "Photo Mark Rogers téléchargée : homme en blanc devant un piano, scène du prologue. Malgré une légende Walter, ce costume n’est pas celui d’expédition ; image exclue, aucune entrée générateur."
+      },
+      {
+        "subjectId": "fr_andy_reprogrammed",
+        "url": "https://www.20thcenturystudios.com/movies/alien-romulus",
+        "primaryVisualCandidate": true,
+        "observation": "Deux photogrammes officiels de la galerie (liens27 et31), téléchargés et inspectés : Andy derrière Rain et Andy seul dans le couloir."
+      },
+      {
+        "subjectId": "fr_andy_reprogrammed",
+        "url": "https://www.20thcenturystudios.com.au/movies/alien-romulus",
+        "primaryVisualCandidate": true,
+        "observation": "Galerie officielle régionale avec les mêmes images ; pas une référence visuelle indépendante supplémentaire."
+      },
+      {
+        "subjectId": "fr_andy_reprogrammed",
+        "url": "https://hollywoodmoviecostumesandprops.blogspot.com/2024/08/david-jonssons-alien-romulus-movie.html",
+        "primaryVisualCandidate": true,
+        "observation": "Photographies originales prises par Jason in Hollywood du costume attribué à Andy exposé à El Capitan le19août2024. Trois clichés inspectés ; deux fournis au générateur. Identification par l’auteur, sans authentification matérielle indépendante."
+      },
+      {
+        "subjectId": "fr_andy_reprogrammed",
+        "url": "https://www.motionpictures.org/2024/09/alien-romulus-costume-designer-carlos-rosarios-retro-vision-vintage-style-blends-part-one/",
+        "primaryVisualCandidate": true,
+        "observation": "Entretien direct du costumier Carlos Rosario : combinaison d’Andy inspirée des vêtements agricoles et fermetures industrielles. Contexte de conception, pas nouvelle image fournie."
+      },
+      {
+        "subjectId": "fr_andy_reprogrammed",
+        "url": "https://www.dazeddigital.com/fashion/article/64405/1/alien-romulus-costume-designer-carlos-rosario-fede-alvarez-cailee-spaeny",
+        "primaryVisualCandidate": true,
+        "observation": "Entretien direct de Carlos Rosario : pochette comme signe distinctif d’Andy ; recherche initiale mentionne baskets Crafted Society. Aucune image de marque ni supposition d’un modèle précis utilisée."
+      }
+    ],
+    "images": [
+      {
+        "filename": "costume_1.jpeg",
+        "url": "https://www.propabilia.com/uploads/1/0/7/0/107072671/s314755950329282733_p20_i1_w640.jpeg",
+        "bytes": 58289,
+        "sha256": "bbaf4ef3a9ecf20772c2015f8c1b8ccc18d072b30beaf2142c8ba7b9786c45ed",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Primary seller photograph of the production under-costume, full front. Ivory fabric, fleece collar, loose pants; padded commando overlay and boots absent. Supplied as fabric/cut reference only.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "costume_2.jpeg",
+        "url": "https://www.propabilia.com/uploads/1/0/7/0/107072671/s314755950329282733_p20_i2_w640.jpeg",
+        "bytes": 63678,
+        "sha256": "41bec323bc3251c6bb4ec704bd706f025fdc30615be884d52dfff591d41bb060",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Primary seller photograph of back of the underlying costume. Inspected; not supplied to generator.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "costume_3.jpeg",
+        "url": "https://www.propabilia.com/uploads/1/0/7/0/107072671/s314755950329282733_p20_i3_w580.jpeg",
+        "bytes": 89758,
+        "sha256": "175407450d7acf73dcb029fd38647be377bfb0d62ab3a3e1e5e004a595142f14",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Film still embedded by costume seller: cameraman wearing the shared underlying costume, without commando helmet or padding. Inspected; excluded from commando input.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "helmet_replica.jpg",
+        "url": "https://propstoreauction.com/images/lot/7403/740345_s.jpg?ts=1754683683",
+        "bytes": 1986,
+        "sha256": "a27a82e96a17a1198d8413977ab908a1f068c3d479696e5a02bd672442b76530",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Small 71x100 seller thumbnail of Terry English-made replica, not a screen-used original. Inspected for gross helmet silhouette only; too small for details, not supplied.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "neca_commando_1.jpg",
+        "url": "https://www.oafe.net/monkey/art/necaa3wyc1.jpg",
+        "bytes": 63741,
+        "sha256": "b8505da4984b5b7dd6bdf6e1197a8f3699b056ac16201e1081b39d44483ee09e",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Original review photograph of licensed NECA commando figure, front. Padded overlay, pale armor, asymmetric tan right/silver left gloves and black rifle. Secondary reconstruction reference, not a film frame.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "neca_commando_2.jpg",
+        "url": "https://www.oafe.net/monkey/art/necaa3wyc2.jpg",
+        "bytes": 45748,
+        "sha256": "7db0f8ba86ad7d6a63f72f49767c40c48307db570785ad142952dc947bdf8fc5",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Original review photograph of licensed figure side: pale rigid backpack, collar, tubing and ribbed padding. Secondary reconstruction reference.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "neca_commando_3.jpg",
+        "url": "https://www.oafe.net/monkey/art/necaa3wyc3.jpg",
+        "bytes": 39475,
+        "sha256": "1355965b9b28bb9c5c6294aacd974deff5cb6bc945d1b0e5217fcfee641a78da",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Original review close-up of licensed figure helmet with goggles lifted. Inspected; not supplied because requested lowered goggles.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "neca_commando_4.jpg",
+        "url": "https://www.oafe.net/monkey/art/necaa3wyc4.jpg",
+        "bytes": 49113,
+        "sha256": "dcb39fdb0604c5af0b596efba29a99025844a4851732aca37dc636af7ac41b4a",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Original review close-up of licensed figure shin guards and one sheathed knife. Inspected; supplied for the localized attempt2 correction.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "neca_commando_5.jpg",
+        "url": "https://www.oafe.net/monkey/art/necaa3wyc5.jpg",
+        "bytes": 58877,
+        "sha256": "a95f56415914258a1ac279048e9fe6dfa4cb017f72ed61ee12ea602c14279745",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Original review photograph of licensed full figure with goggles down. Shape reference for lowered narrow-slit goggles, padding and complete boots. Secondary reconstruction reference.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "neca_commando_6.jpg",
+        "url": "https://www.oafe.net/monkey/art/necaa3wyc6.jpg",
+        "bytes": 37778,
+        "sha256": "45d186781afba9137d68e79c7332ffe46e234c0af01947ba3c35c80ffa4ef991",
+        "subjectId": "fr_wy_commando",
+        "inspected": true,
+        "inspection": "Original review close-up of licensed black Alien3 rifle accessory and glove. Supplied for exterior silhouette only; blade excluded from held accessories.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "david_studio.jpeg",
+        "url": "https://lumiere-a.akamaihd.net/v1/images/image_5c093599.jpeg?region=0,0,1600,750",
+        "sha256": "43a653d6360e0e69afae1bf068da8e3bdbe3076bc37e0673a031c567e878f0c8",
+        "bytes": 194241,
+        "dimensions": [
+          1600,
+          750
+        ],
+        "inspected": true,
+        "subjectId": "fr_david",
+        "selectedInGeneration": false,
+        "referenceKind": "primary_film_still",
+        "observation": "Photogramme officiel studio, gros plan de David présenté sous son nom : visage, yeux, cheveux courts et pansements après le déguisement en Walter. Aucune cape ni jambe visible. À ne pas assembler avec la cape antérieure comme une tenue canonique unique."
+      },
+      {
+        "filename": "david_framestore_cloak.jpg",
+        "url": "https://www.framestore.com/sites/default/files/styles/full_width_688_x_variable_height/public/2022-07/alien%20covenant%20image%2010.jpg?itok=-yXtRayW",
+        "sha256": "b0237860230f75fb9dfa7170026ccea9079b8964f5573c9c9e946e225115d99e",
+        "bytes": 18279,
+        "dimensions": [
+          688,
+          387
+        ],
+        "inspected": true,
+        "subjectId": "fr_david",
+        "selectedInGeneration": false,
+        "referenceKind": "primary_vfx_vendor_film_still",
+        "observation": "Photogramme publié par Framestore, prestataire du film : David de dos au premier plan, capuche relevée et cape sombre tombant sur les épaules ; table masquant la moitié inférieure. Front, fermetures, longueur totale, bottes et visage invisibles."
+      },
+      {
+        "filename": "dazed_costumes.jpg",
+        "url": "https://images-prod.dazeddigital.com/786/azure/dazed-prod/1210/1/1211331.jpg",
+        "sha256": "e0e3bafb58e9e79cde87242ddb7d4d0608d2cfc7e2c46cb074dfaa72e163cb2a",
+        "bytes": 109108,
+        "dimensions": [
+          786,
+          523
+        ],
+        "inspected": true,
+        "subjectId": "fr_walter_copy",
+        "selectedInGeneration": true,
+        "referenceKind": "primary_production_photograph_secondary_host",
+        "observation": "Photo Mark Rogers : Walter à gauche de la femme au premier plan. Sa capuche et sa casquette sont sombres, veste d’expédition gris-taupe/beige à empiècement sombre, écusson pectoral, ceinture, gants, pantalon sombre et bottes. Référence principale de tenue pour Walter. Exclue pour David en cape.",
+        "auditedForSubjects": [
+          "fr_david",
+          "fr_walter_copy"
+        ]
+      },
+      {
+        "filename": "dazed_studio.jpg",
+        "url": "https://images-prod.dazeddigital.com/786/azure/dazed-prod/1210/1/1211332.jpg",
+        "sha256": "7ca9fb9399291d5ff499e72b453ef8d1beca115c733403be825bfa244e93e610",
+        "bytes": 66249,
+        "dimensions": [
+          786,
+          442
+        ],
+        "inspected": true,
+        "subjectId": "fr_david",
+        "selectedInGeneration": false,
+        "referenceKind": "primary_studio_still_secondary_host",
+        "observation": "Photogramme crédité Twentieth Century Fox : équipage réuni à table, Walter à droite en combinaison/tunique sombre. Aucun David en cape ; exclu comme référence pour cette cible."
+      },
+      {
+        "filename": "walter_viral_face.jpg",
+        "url": "https://images.mubicdn.net/images/film/213498/cache-364290-1534736470/image-w1280.jpg",
+        "sha256": "10f257d475e7973c720f2c15f6a1e337278072a8a2aa5d7553867751af88edc6",
+        "bytes": 117744,
+        "dimensions": [
+          1280,
+          720
+        ],
+        "inspected": true,
+        "subjectId": "fr_walter_copy",
+        "selectedInGeneration": true,
+        "referenceKind": "primary_promotional_short_frame_secondary_host",
+        "observation": "Gros plan du court officiel Meet Walter : visage anguleux pâle de Michael Fassbender, expression neutre, cheveux courts brun foncé, yeux bleu-gris ; utilisé pour visage/cheveux seulement, uniforme intérieur gris non repris."
+      },
+      {
+        "filename": "walter_mark_rogers.jpg",
+        "url": "https://www.motionpictures.org/wp-content/uploads/2017/03/alien-covenant-DF-21137_rgb.jpg",
+        "sha256": "3486f884ec60edb9f5621a3e766fc2c52243589269907798b6adce1edef42da9",
+        "bytes": 110633,
+        "dimensions": [
+          1100,
+          741
+        ],
+        "inspected": true,
+        "subjectId": "fr_walter_copy",
+        "selectedInGeneration": false,
+        "referenceKind": "primary_production_photograph_secondary_host",
+        "observation": "Homme en blanc assis au piano du prologue ; malgré la légende de la page, costume incompatible avec la tenue d’expédition sélectionnée. Image exclue et non fournie au générateur."
+      },
+      {
+        "filename": "andy_studio_rain.jpeg",
+        "url": "https://lumiere-a.akamaihd.net/v1/images/g_20cs_alienromulus_3216_1_b2caac4b.jpeg?region=1,0,1298,730",
+        "sha256": "decc4337516b4538c1fa89896f55fde91e200365c03a1f889efa6b0c98a29283",
+        "bytes": 157339,
+        "dimensions": [
+          1298,
+          730
+        ],
+        "inspected": true,
+        "subjectId": "fr_andy_reprogrammed",
+        "selectedInGeneration": true,
+        "referenceKind": "primary_film_still",
+        "observation": "Andy à droite derrière Rain : visage, cheveux très courts, col clair, capuche rabattue, manche longue et main nue. Bas du corps caché ; arme et équipement de Rain exclus."
+      },
+      {
+        "filename": "andy_studio_close.jpeg",
+        "url": "https://lumiere-a.akamaihd.net/v1/images/g_alienromulus_3216_3_8626172b.jpeg?region=1,0,1298,730",
+        "sha256": "c90f8755d6b1de4c67ed1fb9a26bdb8ef7a3456ef4413ab0f22699decf3df4bb",
+        "bytes": 179446,
+        "dimensions": [
+          1298,
+          730
+        ],
+        "inspected": true,
+        "subjectId": "fr_andy_reprogrammed",
+        "selectedInGeneration": true,
+        "referenceKind": "primary_film_still",
+        "observation": "Andy centré, corps visible jusqu’aux cuisses : combinaison grise, fermeture médiane, poches obliques, écusson WY poitrine gauche, ceinture et pochette devant gauche. Référence principale de latéralité ; les pieds sont hors cadre."
+      },
+      {
+        "filename": "andy_exhibit_full.jpeg",
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghskIE2ZzpsfUMJdQrs8JjgDQHC6-9H6eb0P2Jvd1P3NvO3FQNDRBY_PxdvbDZSQTQkJQJNo-udX6vb5toU9D6Layfcq9qq2wxsXMkg11cEbUyyk8EuMDIwBAnl7eJKksbJaETAyfk4CWKip7wdprDVnmRsRT3Zrlo4_k6_81rFTKexAMvb1H7d5p0wBo/s800/Alien%20Romulus%20Andy%20movie%20costume.jpeg",
+        "sha256": "4a3aba830c896e92886365c1126f0f85aae287a594c0c6f769c5782ce4faaeee",
+        "bytes": 104052,
+        "dimensions": [
+          533,
+          800
+        ],
+        "inspected": true,
+        "subjectId": "fr_andy_reprogrammed",
+        "selectedInGeneration": true,
+        "referenceKind": "primary_exhibit_photograph_reported_screen_worn",
+        "observation": "Photo originale du mannequin portant le costume attribué à Andy, exposé à El Capitan le 19 août 2024. Pantalon droit à revers et baskets visibles, couleur teintée de magenta par l’éclairage. Pochette déplacée par rapport au photogramme."
+      },
+      {
+        "filename": "andy_exhibit_detail.jpeg",
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhv9MMV6bRjUmCbYE1BnWb3wJS1SR6-mFylTx3F4mbrpQKM3R9KrjcIxORTCADqztqLc86P16TCT0uyDgr8Z_C5AB_sOlvS1LZ254c2QUvE33YXpigZJi9mN6rMIiwUA3Bo5rqYksHfUI6bb1pMAakf021Hze1M2Il8Dafv8p3730SADVituaHhIi0Qp4U/s800/Alien%20Romulus%20Andy%20movie%20costume%20detail.jpeg",
+        "sha256": "773ed2cc4b8df340ea8096e631489b3c38c4bec4b937594259b0b83b4b1101c4",
+        "bytes": 89840,
+        "dimensions": [
+          800,
+          534
+        ],
+        "inspected": true,
+        "subjectId": "fr_andy_reprogrammed",
+        "selectedInGeneration": false,
+        "referenceKind": "primary_exhibit_photograph_reported_screen_worn",
+        "observation": "Photo originale du détail ceinture et pochette zippée ; les plis, fermeture et poignets sont lisibles. Inspection seulement, non fournie au générateur."
+      },
+      {
+        "filename": "andy_exhibit_shoes.jpeg",
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1crz2E65Hp_pVPCRRA3rOY7m7VSMi0fOg6G2Ofx-8P_DdwRl9SJOXzNCWyK2ePPyUEcyPPeLu1A42sJoQ1n7HCaFAymHvqddlyu6vEyTNBU20cqS0hdJktV9VTw-LQeO5DO41pYTJslSl_FZ5TunVOV8vMvCBVGCtazaDP-SaR0oNSfUL03ysmOHXoY0/s800/Alien%20Romulus%20Andy%20costume%20sneakers.jpeg",
+        "sha256": "f9cdcfd977afd4a379d34ef97d115097ff85484220590cd8a91b5218a9862c22",
+        "bytes": 97033,
+        "dimensions": [
+          800,
+          534
+        ],
+        "inspected": true,
+        "subjectId": "fr_andy_reprogrammed",
+        "selectedInGeneration": true,
+        "referenceKind": "primary_exhibit_photograph_reported_screen_worn",
+        "observation": "Photo originale des baskets de l’exposition : lacets larges, empiècements gris clairs salis, semelles caoutchouc pâles, tige à la cheville. Teinte magenta d’éclairage exclue."
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "The production under-costume is verified by seller photographs and provenance; padding, boots, backpack and pose are reconstructed with licensed NECA figure photographs as secondary references.",
+    "The available Propstore helmet image is only a tiny replica thumbnail. Its details were not used as a high-resolution screen-used reference. The rifle listing corroborates the black Alien3 outer casing, not exact pixel geometry.",
+    "One adult commando, right-facing elevated three-quarter pose, complete boots and rifle. Requested 35-degree elevation is not measured from a 3D model.",
+    "Anatomical right glove is tan and left support glove is silver; equipment is asymmetric, so horizontal mirroring is disabled.",
+    "Historical V145 overhead pose was inspected but not supplied as canonical reference and remains unchanged. Its costume approximations are not validated by this new view.",
+    "A static guard pose does not provide firing, walking, recoil or turn animations. Original generated PNG remains unchanged; alpha, ground anchor and scale are checked separately in the actual renderer.",
+    "Attempt2 replaces the original paired shin knobs with one compact sheathed knife grip and flat pommel. Fine fasteners, helmet rivets, tubing and rifle microgeometry remain reconstructed; no exact pixel preservation or 1:1 approval claimed.",
+    "Aucune génération ni édition image effectuée pour David en V154 ; aucun fichier de production modifié.",
+    "Le dorsal V145 a été inspecté. Sa cape avec cheveux courts reste une interprétation historique ; elle ne sert pas de preuve source.",
+    "L’apparence du visage est référencée et la cape est visible de dos ; leur assemblage, la coupe frontale, le bas et la phase chronologique restent non validés.",
+    "La copie reprogrammée est un rôle original ORI du jeu ; le film sert uniquement à référencer l’apparence de Walter.",
+    "La tenue d’expédition est contrainte par une photo de production Mark Rogers ; le visage est contraint séparément par le court officiel Meet Walter. Aucun visage de David ni vêtement du prologue au piano utilisé.",
+    "Les faces cachées, coutures, micrographie du patch, détails de ceinture et de semelles sont reconstruits. Éclairage et palette non calibrés colorimétriquement ; fidélité1:1 non certifiée.",
+    "Le dorsal V145 est conservé sans modification. Sa tête nue et ses marques de bras interprétées diffèrent de cette tenue de référence avec capuche/casquette ; cohérence intégrale entre tenues/vues encore à traiter.",
+    "Caméra élevée3/4 demandée vers35degrés, angle non mesuré sur géométrie3D. Une seule pose statique, sans cycle complet.",
+    "Écusson frontal et accessoires/coutures latéralisés non certifiés symétriques : miroir horizontal désactivé ; direction Est seule dessinée.",
+    "Deux photogrammes officiels contraignent le visage, les cheveux, le haut de combinaison et la latéralité de la pochette ; des photographies originales du costume exposé complètent les jambes et les baskets. Le caractère porté à l’écran est celui rapporté par le photographe, sans authentification matérielle indépendante.",
+    "La pose debout trois quarts, les faces cachées, les coutures fines et la ressemblance exacte sont reconstruites ; cette image ne certifie pas une fidélité 1:1.",
+    "Le photogramme place la pochette au devant gauche ; le mannequin d’exposition la déplace. La latéralité du photogramme est privilégiée. Écusson WY sur poitrine gauche : miroir horizontal interdit.",
+    "La teinte gris neutre est reconstituée entre éclairage chaud du film et lumière magenta d’exposition ; pas de colorimétrie absolue.",
+    "Une seule pose statique et une direction Est ; aucun cycle complet, démembrement, changement de regard ou jeu physique certifié. GENERATED_REVIEW_PENDING, artisticallyApproved=false, completeAnimationCycle=false.",
+    "Le comportement ennemi de la variante reprogrammée relève de l’adaptation mécanique existante, pas d’une nouvelle scène canonique du film."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_wy_commando__three_quarter_east:1",
+      "targetId": "fr_wy_commando__three_quarter_east",
+      "subjectId": "fr_wy_commando",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create ONE isolated game character sprite of an Alien³ (1992) Weyland-Yutani commando, a single adult human in that specific film costume, full body with boots, calm standing guard pose, facing screen-right in a front three-quarter view. Orthographic camera at roughly 35 degrees above the horizontal ground, azimuth three-quarter rather than pure profile or front; show the top of the helmet and shoulders while keeping a readable upright body. Portrait canvas 1024 by 1536. Transparent alpha background, no floor, no shadow plane, no scenery, no labels, no border, no contact sheet. Entire figure, backpack, boots and rifle inside the canvas, small clear margins.\n\nUse the supplied references carefully. Reference 1 is the actual underlying production costume, establishing ivory textile, fleece-lined broad collar and loose trousers. Reference 2 is a licensed NECA figure photographed frontally; it establishes the commando's heavy padded overlay, equipment arrangement and black rifle. Reference 3 shows the side and rigid pale backpack. Reference 4 shows the full figure with the narrow goggles DOWN; use that lowered-goggle configuration. Reference 5 shows the black Alien³ M41A-shaped movie rifle accessory and hand placement. These toy photos are shape references: render natural human proportions and fabric, with NO toy joints or stand. Preserve the very distinctive silver-gray domed helmet, segmented metal lower-face guard with thin open cage bars, small dark narrow horizontal eye slits in the lowered goggles, fleece collar, ivory jacket and trousers, tan-brown ribbed padded arm and shin protection, pale armor/shoulder plates and compact rigid pale backpack. The nearer anatomical right glove is tan cloth/leather; the anatomical left support glove has a metallic silver finish. Keep that asymmetry. Dark metallic rounded boot toes with padded shin guards, no futuristic power armor, no Colonial Marine camouflage. Small cylinder details and pouches only where supported by the references. No invented slogans or names.\n\nThe character holds the black fictional movie pulse rifle low across the torso with both hands, right hand at the rear pistol grip and left supporting the front underside. Barrel points screen-right and slightly downward, stock close to the right shoulder/upper arm, finger resting straight alongside the guard. Match the recognizable carrying-handle cutout, short stock, compact body and vented lower front silhouette visible in reference 5, no extra optic or contemporary military attachments, no muzzle flash. The gun stays visually distinct from hands and jacket. Feet planted comfortably apart, both complete and visible, no running or combat action.\n\nProduce a high-detail painted realistic 2D game asset with restrained pale ivory, beige, graphite and silver materials, subtle wear, soft upper-left lighting and crisp readable silhouette. Keep believable adult anatomy and restrained costume thickness, no oversized head, no chibi, no glossy plastic. This is a new static view for an existing game character, not a poster or an exact measured reconstruction.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "costume_1.jpeg",
+          "kind": "reference"
+        },
+        {
+          "file": "neca_commando_1.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "neca_commando_2.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "neca_commando_5.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "neca_commando_6.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "rootInspected": true,
+        "disposition": "superseded_not_exported",
+        "notes": [
+          "The production under-costume is verified by seller photographs and provenance; padding, boots, backpack and pose are reconstructed with licensed NECA figure photographs as secondary references.",
+          "The available Propstore helmet image is only a tiny replica thumbnail. Its details were not used as a high-resolution screen-used reference. The rifle listing corroborates the black Alien3 outer casing, not exact pixel geometry.",
+          "One adult commando, right-facing elevated three-quarter pose, complete boots and rifle. Requested 35-degree elevation is not measured from a 3D model.",
+          "Anatomical right glove is tan and left support glove is silver; equipment is asymmetric, so horizontal mirroring is disabled.",
+          "Tiny shin fittings differ from the single knife in the figure photo; helmet rivets, tubing, armor seams and rifle microgeometry remain reconstructed. Not certified 1:1.",
+          "Historical V145 overhead pose was inspected but not supplied as canonical reference and remains unchanged. Its costume approximations are not validated by this new view.",
+          "A static guard pose does not provide firing, walking, recoil or turn animations. Original generated PNG remains unchanged; alpha, ground anchor and scale are checked separately in the actual renderer.",
+          "A localized shin knife-handle defect was confirmed independently. Superseded by attempt2, original preserved and not exported."
+        ],
+        "independentReview": "docs/art/v154/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-9ed5c540-8968-4380-b768-a4559db707e4.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          164,
+          19,
+          885,
+          1523
+        ],
+        "alphaCounts": {
+          "zero": 1027156,
+          "low1to31": 21934,
+          "atLeast32": 523774
+        },
+        "sha256": "eda7d21cda49972b99c86ebc2088ffd876916b5441d3fffc0d051dd423556688",
+        "bytes": 2162796,
+        "disposition": "superseded_not_exported"
+      }
+    },
+    {
+      "attemptId": "fr_wy_commando__three_quarter_east:2",
+      "targetId": "fr_wy_commando__three_quarter_east",
+      "subjectId": "fr_wy_commando",
+      "projection": "three-quarter",
+      "kind": "correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Edit the FIRST image, the complete transparent three-quarter Alien3 Weyland-Yutani commando game sprite. Make only one small localized accuracy correction: the exposed knife handle at the outside of the character's anatomical LEFT shin (on the viewer's RIGHT) is incorrectly shaped as two silver ball-like knobs. Replace those two knobs with ONE compact black/dark brown rectangular ribbed knife grip, a small flat metallic pommel and a single short metallic guard, tucked into the existing shin-guard sheath. The SECOND image is a close-up photograph of the licensed NECA figure's shin equipment: follow the single knife and sheath placement and compact proportions shown there. The blade is sheathed and invisible, only one handle projects above the shin straps. No second handle, no paired spheres, no oversized ornamental dagger. Preserve all other features of the first image as closely as possible: exact whole-body framing, camera angle, pose, face guard, lowered slit goggles, padded costume, backpack, right tan glove, left metallic glove, rifle silhouette and hand placement, colors, illumination, body proportions and both boots. Keep one full figure on the same portrait canvas with original transparent alpha background, no scenery, no floor, no shadow plane, no text or extra objects.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-9ed5c540-8968-4380-b768-a4559db707e4.png",
+          "kind": "generated_view"
+        },
+        {
+          "file": "neca_commando_4.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "rootInspected": true,
+        "disposition": "selected_review_pending",
+        "notes": [
+          "The production under-costume is verified by seller photographs and provenance; padding, boots, backpack and pose are reconstructed with licensed NECA figure photographs as secondary references.",
+          "The available Propstore helmet image is only a tiny replica thumbnail. Its details were not used as a high-resolution screen-used reference. The rifle listing corroborates the black Alien3 outer casing, not exact pixel geometry.",
+          "One adult commando, right-facing elevated three-quarter pose, complete boots and rifle. Requested 35-degree elevation is not measured from a 3D model.",
+          "Anatomical right glove is tan and left support glove is silver; equipment is asymmetric, so horizontal mirroring is disabled.",
+          "Historical V145 overhead pose was inspected but not supplied as canonical reference and remains unchanged. Its costume approximations are not validated by this new view.",
+          "A static guard pose does not provide firing, walking, recoil or turn animations. Original generated PNG remains unchanged; alpha, ground anchor and scale are checked separately in the actual renderer.",
+          "Attempt2 replaces the original paired shin knobs with one compact sheathed knife grip and flat pommel. Fine fasteners, helmet rivets, tubing and rifle microgeometry remain reconstructed; no exact pixel preservation or 1:1 approval claimed."
+        ],
+        "independentReview": "docs/art/v154/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-96c6cda3-fcc1-4946-9c7b-915484634a63.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          163,
+          19,
+          885,
+          1524
+        ],
+        "alphaCounts": {
+          "zero": 1028998,
+          "low1to31": 16861,
+          "atLeast32": 527005
+        },
+        "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c",
+        "bytes": 2117078,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_walter_copy__three_quarter_east:1",
+      "targetId": "fr_walter_copy__three_quarter_east",
+      "subjectId": "fr_walter_copy",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: ONE individual transparent HD painted 2D game character sprite for Aliens: Survivor.\n\nCreate one new full-body THREE-QUARTER gameplay sprite of WALTER, the intact synthetic portrayed by Michael Fassbender in ALIEN: COVENANT (2017), in his outdoor Covenant expedition clothing. This sprite serves the game's original reprogrammed-copy role, which is not an event or character trait from the film. His appearance remains Walter's, without new cybernetic additions or glowing eyes.\n\nInput image 1 is the PRIMARY PRODUCTION COSTUME REFERENCE, photographed by Mark Rogers and published with costume designer Craig Green's interview. Walter is the slender man LEFT OF THE CENTRAL FOREGROUND WOMAN: pale angular face, dark baseball cap inside a raised dark hood, light grey/taupe expedition jacket, utility belt, dark trousers and tall worn boots. Use ONLY this man as the clothing and body-proportion reference. Ignore the woman and all armed personnel; do not copy any of their weapons, tactical armor, harnesses or equipment.\nInput image 2 is a FILM FRAME from the official short MEET WALTER, hosted by MUBI, solely for Walter's face, calm expression and short neat dark-brown hair. It shows a different indoor garment: do not copy its shirt as his outer expedition costume.\n\nIdentity and materials: slender adult man, clean-shaven Michael Fassbender/Walter likeness, short dark brown hair under his plain dark cap, pale natural skin, blue-grey eyes, reserved neutral alert expression. Preserve the observed raised dark hood, weathered grey/taupe woven expedition jacket with dark shoulder yoke, restrained chest mission patch in the location seen in input1, practical dark utility belt, dark straight trousers, dark worn expedition boots and work gloves. Keep the patch design subtle at sprite scale rather than inventing lettering. No newly invented large shoulder insignia. Human cloth proportions and realistic restrained wear. Both arms, both gloved hands, both legs and both feet intact and visible. Empty hands, no weapon, no armor plates, no backpack, no damage, no exposed robot mechanisms.\n\nCamera and pose: full body upright, facing screen RIGHT/east in an elevated front three-quarter view. Orthographic camera about35degrees above the horizontal ground, visibly looking down over the top of the cap and shoulders and the tops of the boots. Front and one side of the torso visible. Calm standing alert pose, knees relaxed, arms naturally separated from the body, two distinct feet grounded with a slight stance separation. Natural human proportions rather than bulky musculature. One coherent elevated perspective, not a frontal portrait and not a flat top-down figure.\n\nStyle: detailed painted HD game sprite, fine readable cloth textures, neutral soft illumination, clean edges, restrained cinematic palette. Newly painted character, not a pasted film crop. Reconstruct unseen clothing surfaces conservatively, without adding visual equipment.\n\nComposition: exactly one isolated character on a portrait1024x1536 canvas. Whole head, boots and both soles within the frame with comfortable transparent margins on all sides. Actual transparent background with clean alpha. No floor, no scenery, no cast shadow, no aura, no labels, no border, no watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "dazed_costumes.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "walter_viral_face.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-d1dd53be-2309-4ca8-b827-964559402bc6.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "bytes": 1557821,
+        "sha256": "293c2abc639d5622714ba3f7c5e5b664605519475449074b4acfca56489d2c68",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alpha32Bounds": [
+          255,
+          36,
+          739,
+          1513
+        ],
+        "transparentPixels": 1140745,
+        "lowAlpha1to32Pixels": 18248,
+        "edgeAlphaMax": 0,
+        "samples": [
+          [
+            [
+              100,
+              600
+            ],
+            [
+              6,
+              6,
+              5,
+              0
+            ]
+          ],
+          [
+            [
+              190,
+              700
+            ],
+            [
+              36,
+              34,
+              31,
+              0
+            ]
+          ],
+          [
+            [
+              800,
+              700
+            ],
+            [
+              44,
+              41,
+              39,
+              0
+            ]
+          ],
+          [
+            [
+              800,
+              1400
+            ],
+            [
+              11,
+              10,
+              10,
+              0
+            ]
+          ],
+          [
+            [
+              500,
+              1500
+            ],
+            [
+              32,
+              31,
+              30,
+              0
+            ]
+          ]
+        ],
+        "decision": "usable_geometry_review_pending",
+        "artisticallyApproved": false,
+        "reviewStatus": "completed",
+        "sourceAgentReview": "Les deux références réellement fournies et la sortie image_gen ont été inspectées visuellement. Contrôle alpha/limites/sha exécuté. Rendu natif, revue indépendante et validation humaine restent au raccordement parent.",
+        "actualToolCallsForSubject": 1,
+        "canonicalFidelityCertified": false,
+        "completeAnimationCycle": false,
+        "observations": [
+          "Un seul personnage, tête entière, deux bras distincts, deux mains gantées, deux jambes et deux bottes complètes. Aucune fusion ou duplication manifeste.",
+          "Walter identifiable par visage anguleux et expression neutre ; ressemblance exacte reste reconstruite et à approuver.",
+          "Tenue gris-taupe/beige avec empiècement sombre, capuche noire et casquette sombre, ceinture, gants, pantalon et bottes sombres conforme aux grands éléments de la photo de production. Petits détails et patch reconstruits.",
+          "Vue frontale3/4 vers la droite, dessus des épaules/casquette et des bottes visible ; angle exact de caméra non mesuré.",
+          "Appuis décalés sur un plan oblique, deux semelles dans le cadre. BordPNG alpha0 ; aucune coupure corporelle détectée.",
+          "Halo de l’aperçu dansRGB caché : cinq points de fond échantillonnés alpha0. Présence de18248pixels alpha1..32 près des contours ; aucun détourage ou modificationPNG réalisé."
+        ],
+        "limitations": [
+          "La copie reprogrammée est un rôle original ORI du jeu ; le film sert uniquement à référencer l’apparence de Walter.",
+          "La tenue d’expédition est contrainte par une photo de production Mark Rogers ; le visage est contraint séparément par le court officiel Meet Walter. Aucun visage de David ni vêtement du prologue au piano utilisé.",
+          "Les faces cachées, coutures, micrographie du patch, détails de ceinture et de semelles sont reconstruits. Éclairage et palette non calibrés colorimétriquement ; fidélité1:1 non certifiée.",
+          "Le dorsal V145 est conservé sans modification. Sa tête nue et ses marques de bras interprétées diffèrent de cette tenue de référence avec capuche/casquette ; cohérence intégrale entre tenues/vues encore à traiter.",
+          "Caméra élevée3/4 demandée vers35degrés, angle non mesuré sur géométrie3D. Une seule pose statique, sans cycle complet.",
+          "Écusson frontal et accessoires/coutures latéralisés non certifiés symétriques : miroir horizontal désactivé ; direction Est seule dessinée."
+        ]
+      },
+      "output": {
+        "originalFile": "exec-d1dd53be-2309-4ca8-b827-964559402bc6.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          255,
+          36,
+          739,
+          1513
+        ],
+        "alphaCounts": {
+          "zero": 1140745,
+          "low1to31": 18207,
+          "atLeast32": 413912
+        },
+        "sha256": "293c2abc639d5622714ba3f7c5e5b664605519475449074b4acfca56489d2c68",
+        "bytes": 1557821,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v154/fr_walter_copy__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_andy_reprogrammed__three_quarter_east:1",
+      "targetId": "fr_andy_reprogrammed__three_quarter_east",
+      "subjectId": "fr_andy_reprogrammed",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent HD painted 2D game character sprite for Aliens: Survivor.\n\nCreate one full-body THREE-QUARTER gameplay sprite of ANDY, the intact synthetic portrayed by David Jonsson in ALIEN: ROMULUS (2024). This is an unarmed standing alert pose for the existing Andy reprogrammed game variant, wearing his actual grey work coveralls.\n\nINPUT REFERENCES:\nImage 1 is a primary film still from the official 20th Century Studios gallery. Andy is the dark-skinned young man at RIGHT behind Rain. Use his face, short closely cropped curly black hair, natural human proportions, hood, sleeves, muted grey-blue clothing and bare hands. Do not copy Rain, her weapon, lighting or scenery.\nImage 2 is another primary official film still: Andy stands alone in the corridor. This is the MAIN reference for his front costume, relaxed stance, silhouette, restrained serious expression, charcoal-grey hooded coveralls with two diagonal industrial zip pockets, central front closure, light grey high crew-neck undershirt, small WY badge on his anatomical LEFT chest, and narrow dark belt with the small rectangular zipped pouch on his anatomical LEFT front hip. Preserve those asymmetries. Do not copy the corridor or the warm lamp lighting.\nImage 3 is an original photograph of the screen-worn costume displayed at El Capitan Theatre, used ONLY to understand the full trouser cut, low cuff folds and clothes construction. The black plastic mannequin is not the character. The exhibition's purple light is not the costume color. The pouch is moved on the display mannequin: use its position from FILM IMAGE 2 instead.\nImage 4 is the same exhibit's footwear close-up: use the worn light grey lace-up sneakers with slightly higher ankle collars, broad laces and pale dirty rubber soles. Their magenta cast is exhibition lighting, not the actual palette. Do not invent heavy boots.\n\nSubject: one natural-proportioned adult man, recognizable Andy face and short hair from the film references, dark brown skin, no beard. Clean intact face, alert calm expression. Practical muted grey work coveralls, hood DOWN resting behind his neck and shoulders; realistic fabric creases, moderate wear, industrial diagonal pocket zippers and central front placket. Long sleeves end at his wrists. Both bare empty hands visible. Loose straight grey trouser legs taper to folded cuffs; worn pale grey sneakers as in the footwear reference. Retain the small left-chest WY emblem and the small dark left-front belt pouch, without adding other equipment or large lettering.\n\nCamera and pose: orthographic elevated THREE-QUARTER view approximately 35 degrees above the horizontal ground, facing screen RIGHT/east. Clearly see the top of the head, shoulders and shoes as well as front and one side of the torso. Natural upright relaxed alert stance, arms slightly separated from the body and feet planted slightly apart. All anatomy uses one coherent elevated perspective, never a flat front portrait or an overhead flat silhouette. Show one head, two complete arms and bare hands, two complete legs and shoes. No weapon, armor, helmet, backpack, blood, damage or extra accessories.\n\nStyle: detailed restrained painted HD 2D game sprite with cinematic fabric and skin materials, soft neutral illumination and clean readable edges. No toy joints or mannequin material. New pose and hidden costume surfaces are reconstructed from the supplied views, not an exact reproduction of a film shot.\n\nComposition: ONE character only, full body centered on a tall 1024x1536 portrait canvas with generous transparent margins around all extremities and both soles. True transparent background with clean alpha. No floor, no shadow, no aura, no scenery, no second person, no text labels, no border, no watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "andy_studio_rain.jpeg",
+          "kind": "reference"
+        },
+        {
+          "file": "andy_studio_close.jpeg",
+          "kind": "reference"
+        },
+        {
+          "file": "andy_exhibit_full.jpeg",
+          "kind": "reference"
+        },
+        {
+          "file": "andy_exhibit_shoes.jpeg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "schemaVersion": 1,
+        "version": 154,
+        "subjectId": "fr_andy_reprogrammed",
+        "targetId": "fr_andy_reprogrammed__three_quarter_east",
+        "reviewer": "v154_andy",
+        "selection": "review_pending",
+        "materialDefectFound": false,
+        "absoluteOneToOneCertified": false,
+        "asset": {
+          "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-fd3fd21a-1925-4ec8-9810-056a491f7797.png",
+          "sha256": "9f420185bb63fa432f2cc9ef483836280d805d444518981209446d1a145ac942",
+          "bytes": 1803626,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            254
+          ],
+          "alphaBounds32": [
+            242,
+            31,
+            748,
+            1529
+          ],
+          "transparentPixelCount": 1090176,
+          "lowAlpha1to32PixelCount": 24360,
+          "samples": [
+            {
+              "xy": [
+                100,
+                600
+              ],
+              "rgba": [
+                7,
+                7,
+                7,
+                0
+              ]
+            },
+            {
+              "xy": [
+                200,
+                1000
+              ],
+              "rgba": [
+                10,
+                8,
+                7,
+                0
+              ]
+            },
+            {
+              "xy": [
+                800,
+                700
+              ],
+              "rgba": [
+                44,
+                37,
+                35,
+                0
+              ]
+            },
+            {
+              "xy": [
+                800,
+                1200
+              ],
+              "rgba": [
+                2,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "xy": [
+                500,
+                1500
+              ],
+              "rgba": [
+                71,
+                62,
+                55,
+                0
+              ]
+            },
+            {
+              "xy": [
+                500,
+                1000
+              ],
+              "rgba": [
+                30,
+                27,
+                25,
+                253
+              ]
+            },
+            {
+              "xy": [
+                400,
+                1500
+              ],
+              "rgba": [
+                184,
+                171,
+                164,
+                253
+              ]
+            },
+            {
+              "xy": [
+                200,
+                1500
+              ],
+              "rgba": [
+                15,
+                13,
+                12,
+                0
+              ]
+            }
+          ]
+        },
+        "checks": {
+          "identity": {
+            "result": "visually_consistent_reconstructed_likeness",
+            "observed": "Visage adulte humain à peau brune et cheveux noirs très courts, proche des deux images officielles ; ressemblance exacte non certifiée."
+          },
+          "costume": {
+            "result": "consistent_broad_design",
+            "observed": "Combinaison grise à capuche rabattue, sous-col clair, deux poches obliques zippées, écusson poitrine gauche, pochette devant gauche, pantalon droit à revers et baskets pâles. Détails de couture et insigne interprétés."
+          },
+          "poseAndLimbs": {
+            "result": "pass",
+            "observed": "Un corps intact debout, deux bras/mains et deux jambes/pieds complets ; mains vides, sans fusion ni membre ajouté visible."
+          },
+          "perspective": {
+            "result": "pass_reconstructed_angle",
+            "observed": "Trois quarts élevé vers la droite, dessus des cheveux, épaules et chaussures visible. Angle de 35 degrés demandé, non mesuré sur géométrie 3D."
+          },
+          "contact": {
+            "result": "pass",
+            "observed": "Semelles entières ; appui proche plus bas dans l’image, cohérent avec le plan projeté. Bord bas du sujet à1529 sur1536 ; aucune coupe visible."
+          },
+          "patchSide": {
+            "result": "asymmetrical_no_mirroring",
+            "observed": "Écusson et pochette anatomiquement à gauche comme le photogramme principal. mirrorSafe false."
+          },
+          "alpha": {
+            "result": "pass_with_minor_low_alpha_residue",
+            "alphaExtrema": [
+              0,
+              254
+            ],
+            "boundsAlphaGreater32": [
+              242,
+              31,
+              748,
+              1529
+            ],
+            "transparentPixelCount": 1090176,
+            "lowAlpha1to32PixelCount": 24360,
+            "samples": [
+              {
+                "xy": [
+                  100,
+                  600
+                ],
+                "rgba": [
+                  7,
+                  7,
+                  7,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  200,
+                  1000
+                ],
+                "rgba": [
+                  10,
+                  8,
+                  7,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  800,
+                  700
+                ],
+                "rgba": [
+                  44,
+                  37,
+                  35,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  800,
+                  1200
+                ],
+                "rgba": [
+                  2,
+                  2,
+                  2,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  500,
+                  1500
+                ],
+                "rgba": [
+                  71,
+                  62,
+                  55,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  500,
+                  1000
+                ],
+                "rgba": [
+                  30,
+                  27,
+                  25,
+                  253
+                ]
+              },
+              {
+                "xy": [
+                  400,
+                  1500
+                ],
+                "rgba": [
+                  184,
+                  171,
+                  164,
+                  253
+                ]
+              },
+              {
+                "xy": [
+                  200,
+                  1500
+                ],
+                "rgba": [
+                  15,
+                  13,
+                  12,
+                  0
+                ]
+              }
+            ],
+            "compositedPreviewInspected": true,
+            "compositePath": "/workspace/scratch/ef05ec11f48c/references_v154/andy/qa-composite.png",
+            "observed": "Compositions natives Canvas sur fond clair et foncé inspectées : aucun panneau opaque, aucune aura persistante. Le dégradé du brut réside dans le RGB transparent ; quelques pixels alpha1–32 en bordure restent présents."
+          }
+        },
+        "proposedRuntime": {
+          "anchor": [
+            0.485,
+            0.955
+          ],
+          "widthFactor": 4,
+          "mirrorSafe": false,
+          "reason": "Appuis entiers et latéralité du badge/pochette à conserver. Validation de l’échelle réelle confiée au raccordement parent."
+        },
+        "limitations": [
+          "Deux photogrammes officiels contraignent le visage, les cheveux, le haut de combinaison et la latéralité de la pochette ; des photographies originales du costume exposé complètent les jambes et les baskets. Le caractère porté à l’écran est celui rapporté par le photographe, sans authentification matérielle indépendante.",
+          "La pose debout trois quarts, les faces cachées, les coutures fines et la ressemblance exacte sont reconstruites ; cette image ne certifie pas une fidélité 1:1.",
+          "Le photogramme place la pochette au devant gauche ; le mannequin d’exposition la déplace. La latéralité du photogramme est privilégiée. Écusson WY sur poitrine gauche : miroir horizontal interdit.",
+          "La teinte gris neutre est reconstituée entre éclairage chaud du film et lumière magenta d’exposition ; pas de colorimétrie absolue.",
+          "Une seule pose statique et une direction Est ; aucun cycle complet, démembrement, changement de regard ou jeu physique certifié. GENERATED_REVIEW_PENDING, artisticallyApproved=false, completeAnimationCycle=false.",
+          "Le comportement ennemi de la variante reprogrammée relève de l’adaptation mécanique existante, pas d’une nouvelle scène canonique du film."
+        ],
+        "artisticallyApproved": false,
+        "completeAnimationCycle": false
+      },
+      "output": {
+        "originalFile": "exec-fd3fd21a-1925-4ec8-9810-056a491f7797.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          242,
+          31,
+          748,
+          1529
+        ],
+        "alphaCounts": {
+          "zero": 1090176,
+          "low1to31": 24307,
+          "atLeast32": 458381
+        },
+        "sha256": "9f420185bb63fa432f2cc9ef483836280d805d444518981209446d1a145ac942",
+        "bytes": 1803626,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v154/fr_andy_reprogrammed__three_quarter_east.png"
+      }
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_andy_reprogrammed__three_quarter_east",
+      "subjectId": "fr_andy_reprogrammed",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v154/fr_andy_reprogrammed__three_quarter_east.png"
+    },
+    {
+      "id": "fr_wy_commando__three_quarter_east",
+      "subjectId": "fr_wy_commando",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png"
+    },
+    {
+      "id": "fr_walter_copy__three_quarter_east",
+      "subjectId": "fr_walter_copy",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v154/fr_walter_copy__three_quarter_east.png"
+    },
+    {
+      "id": "fr_david__three_quarter_east",
+      "subjectId": "fr_david",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les seules images localement inspectées montrent le visage officiel de David après changement de tenue et une cape seulement de dos occultée par une table. Les images frontales repérées sont indisponibles. Le lien Propstore historique décrit son déguisement en Walter, pas la cape ; aucun assemblage de ces variantes ne peut être présenté comme cohérent sans nouvelle référence.",
+        "sourceUrls": [
+          "https://www.20thcenturystudios.com/movies/alien-covenant",
+          "https://www.framestore.com/work/alien-covenant",
+          "https://propstoreauction.com/lot-details/index/catalog/456/lot/172257/456-David-s-Michael-Fassbender-Hat-and-Jacket-ALIEN-COVENANT-2017",
+          "https://www.dazeddigital.com/fashion/article/36032/1/craig-green-on-creating-costumes-for-alien-covenant-interview",
+          "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+          "https://www.avpgalaxy.net/alien-movies/alien-covenant/gallery/production-stills/",
+          "https://medium.com/luwd-media/alien-covenant-s-david-walter-meeting-is-2017-s-most-compellingly-erotic-sequence-5f5ee03e9f80",
+          "https://propstoreauction.com/lot-details/index/catalog/361/lot/106572/Lot-35-ALIEN-COVENANT-2017-Engineer-Cloaks",
+          "https://www.mpcvfx.com/en/filmography/alien-covenant/"
+        ],
+        "missingEvidence": [
+          "Photogramme net de David en cape montrant son ouverture/fermeture frontale et la jonction au col.",
+          "Vue de la cape entière et du vêtement inférieur, des jambes et des bottes dans la même phase du film.",
+          "Confirmation de la longueur et couleur des cheveux pour cette tenue, sans mélanger le déguisement final en Walter."
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 4,
+    "generatedOutputs": 4,
+    "blockedOutputs": 0,
+    "selectedPngs": 3,
+    "supersededOutputs": 1,
+    "rejectedQaOutputs": 0,
+    "deferredViews": 0,
+    "referenceDeferredViews": 1
+  },
+  "baseCommit": "97df3e1f6609fdccbede2d775bfd807ed9ea2f6f"
+}

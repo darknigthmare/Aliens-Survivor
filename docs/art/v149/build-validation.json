@@ -1,0 +1,155 @@
+{
+  "builds": {
+    "results": [
+      {
+        "command": [
+          "python",
+          "scripts/build_web.py"
+        ],
+        "exitCode": 0
+      },
+      {
+        "command": [
+          "python",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Accueil.html",
+          "--entry",
+          "accueil.html"
+        ],
+        "exitCode": 0
+      },
+      {
+        "command": [
+          "python",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Marine.html",
+          "--entry",
+          "galerie-marine.html"
+        ],
+        "exitCode": 0
+      },
+      {
+        "command": [
+          "python",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Creatures.html",
+          "--entry",
+          "galerie-creatures.html"
+        ],
+        "exitCode": 0
+      },
+      {
+        "command": [
+          "python",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Individuels.html",
+          "--entry",
+          "galerie-individuels.html"
+        ],
+        "exitCode": 0
+      },
+      {
+        "command": [
+          "python",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor.html",
+          "--entry",
+          "index.html"
+        ],
+        "exitCode": 0
+      },
+      {
+        "command": [
+          "python",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Expeditions.html",
+          "--entry",
+          "expedition.html"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "passed": true,
+    "files": [
+      {
+        "name": "Aliens-Survivor-Accueil.html",
+        "entry": "accueil.html",
+        "bytes": 181703296
+      },
+      {
+        "name": "Aliens-Survivor-Marine.html",
+        "entry": "galerie-marine.html",
+        "bytes": 175114803
+      },
+      {
+        "name": "Aliens-Survivor-Creatures.html",
+        "entry": "galerie-creatures.html",
+        "bytes": 6289732
+      },
+      {
+        "name": "Aliens-Survivor-Individuels.html",
+        "entry": "galerie-individuels.html",
+        "bytes": 170657222
+      },
+      {
+        "name": "Aliens-Survivor.html",
+        "entry": "index.html",
+        "bytes": 247930422
+      },
+      {
+        "name": "Aliens-Survivor-Expeditions.html",
+        "entry": "expedition.html",
+        "bytes": 222159083
+      }
+    ]
+  },
+  "assetIdentity": {
+    "passed": true,
+    "checks": [
+      {
+        "build": "web",
+        "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+        "sha256": "c19eaa7dec88ab2b0c878c6278b6036af0b79ade95566b92f20654f417bb50dd"
+      },
+      {
+        "build": "web",
+        "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+        "sha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52"
+      },
+      {
+        "build": "Aliens-Survivor.html",
+        "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+        "sha256": "c19eaa7dec88ab2b0c878c6278b6036af0b79ade95566b92f20654f417bb50dd"
+      },
+      {
+        "build": "Aliens-Survivor.html",
+        "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+        "sha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52"
+      },
+      {
+        "build": "Aliens-Survivor-Expeditions.html",
+        "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+        "sha256": "c19eaa7dec88ab2b0c878c6278b6036af0b79ade95566b92f20654f417bb50dd"
+      },
+      {
+        "build": "Aliens-Survivor-Expeditions.html",
+        "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+        "sha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52"
+      },
+      {
+        "build": "Aliens-Survivor-Individuels.html",
+        "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+        "sha256": "c19eaa7dec88ab2b0c878c6278b6036af0b79ade95566b92f20654f417bb50dd"
+      },
+      {
+        "build": "Aliens-Survivor-Individuels.html",
+        "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+        "sha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52"
+      }
+    ],
+    "pngs": 2,
+    "web": true,
+    "standalonePages": 3
+  },
+  "verificationNote": "All seven build commands returned zero. Initial identity helper searched for ../assets keys, whereas standalone maps intentionally use assets keys. Corrected lookup verified original bytes without rebuilding or modifying outputs."
+}

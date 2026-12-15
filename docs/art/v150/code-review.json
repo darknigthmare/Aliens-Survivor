@@ -1,0 +1,86 @@
+{
+  "version": 150,
+  "reviewedAt": "2026-12-13T19:26:59.086652+00:00",
+  "baseCommit": "1f3c228aaeb6bcf45ad38f04f455ee2707ccd3c9",
+  "scope": "Initial read-only targeted review; followed by parent-authorized correction of the V149 and V150 tests only. No global gates or runtime tests executed in this review.",
+  "filesReviewed": [
+    "prototype/individual-sprite-registry-current.mjs",
+    ".github/workflows/validate-bible.yml",
+    "scripts/validate_hatchery_art.py",
+    "scripts/build_individual_sprite_registry_v150.py",
+    "scripts/validate_individual_sprites_v150.py",
+    "prototype/individual-sprites-v150.test.mjs",
+    "prototype/individual-sprites-v149.test.mjs",
+    "prototype/contenu-lot2-v142.mjs",
+    "data/content-lot2.v142.json"
+  ],
+  "findings": [
+    {
+      "severity": "blocking_test_regression",
+      "file": "prototype/individual-sprites-v149.test.mjs",
+      "line": 41,
+      "title": "Historical V149 test assumes CURRENT ends at V149",
+      "evidence": "Object.keys(CURRENT).length is compared with historical.length + manifest.entries.length, fixed at 168 + 2 = 170. The current registry now adds V150. Any non-empty delivered V150 batch makes this assertion fail.",
+      "impact": "The workflow runs node --test prototype/*.test.mjs, so the final global test gate would fail despite correct additive assets.",
+      "minimalCorrection": "Keep the historical identity checks and change the CURRENT total assertion to the sum of all declared INDIVIDUAL_SPRITE_BATCHES, as the existing V146 test already does.",
+      "fixedInThisReview": true,
+      "resolution": "Both tests now compare CURRENT size with the sum of all declared batch sizes. Their subject-count assertion is scoped to the historical rows plus their own batch, allowing later batches to introduce other subjects. Exact historical counts and per-ID object identity checks remain unchanged."
+    }
+  ],
+  "confirmed": {
+    "historicalPinsChecked": 10,
+    "historicalPinMismatches": [],
+    "currentRegistry": "Imports and merges V145 through V150, rejects V150 ID collisions with all earlier batches, exposes batch 150.",
+    "workflow": "Adds one V150 Python validator call; existing Node test glob includes the new test file.",
+    "hatchery": "Pins the V149 reconciliation at 737 PNGs, requires disjoint V150 paths, checks each PNG, then compares total 737 + delivered distinct V150 paths against actual assets.",
+    "builder": "Compiles only delivered entries; preserves five historical batches and uses additive distinct-path reconciliation.",
+    "validator": "Requires final outcomes for all six audited subjects. Historical and same-batch safety refusals, references, selected/rejected outputs and actual counters are checked.",
+    "expectedInventoryForNSelectedPngs": {
+      "entries": "170 + N",
+      "uniquePaths": "159 + N",
+      "uniqueSubjects": 162,
+      "repositoryPngs": "737 + N",
+      "constraint": "0 <= N <= 6; each delivered entry is a distinct three-quarter view of an existing subject."
+    },
+    "metadataDiff": [
+      {
+        "path": "/castes/entries/9/edition",
+        "before": "jeu de base",
+        "after": "extension Pathogen (2022)"
+      }
+    ],
+    "runtimeStatisticsChanged": false,
+    "olderTests": "V146 already uses the dynamic CURRENT aggregate. V147 and V148 verify their own delivered entries and object identities without asserting a fixed global CURRENT count, so they do not have this regression and were not changed."
+  },
+  "testLimits": [
+    "The V150 Node renderer test uses the real renderer and a recorded canvas context with mock Image load state; it checks routing, dimensions, anchor, projection scale, mirroring and nonmutation, not browser pixel output or anatomical accuracy.",
+    "The saved-run test covers all six planned subjects, including unavailable views, and preserves ID, radius, HP, RNG and camera state through save/restore. It does not simulate movement/contact over multiple ticks.",
+    "Historical file identity and the two-line edition-only diff establish that this change does not alter runtime combat stats, spawn rules or simulation code.",
+    "Manifest, registry, reconciliation and final output selection are still pending root assembly; selected PNG totals are therefore not asserted as delivered in this review."
+  ],
+  "deferredValidation": [
+    "No global Node/Python gates executed by this agent; parent owns the final full-suite run."
+  ],
+  "followupCorrection": {
+    "authorizedBy": "parent task message",
+    "files": [
+      "prototype/individual-sprites-v149.test.mjs",
+      "prototype/individual-sprites-v150.test.mjs"
+    ],
+    "historicalCountsPreserved": {
+      "beforeV149": 168,
+      "beforeV150": 170
+    },
+    "currentCountFormula": "sum(Object.keys(batch).length for every declared INDIVIDUAL_SPRITE_BATCHES batch)",
+    "runtimeStatisticsChanged": false,
+    "historicalManifestsOrRegistriesChanged": false,
+    "executionPending": "Parent signal after real manifest/registry assembly."
+  },
+  "finalTargetedValidation": {
+    "report": "/workspace/scratch/ef05ec11f48c/references_v150/targeted-final-validation.json",
+    "nodeTestsPassed": 3,
+    "nodeTestsFailed": 0,
+    "pythonValidatorExitCode": 0,
+    "manifestAssembled": true
+  }
+}

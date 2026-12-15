@@ -1,0 +1,109 @@
+{
+  "version": "1.55",
+  "reviewedOn": "2026-12-14",
+  "reviewer": "/root/v155_castes",
+  "independentOfImplementation": true,
+  "mode": "read_only_code_review",
+  "decision": "PASS_NO_BLOCKING_DEFECT_FOUND",
+  "files": [
+    {
+      "path": "prototype/field-audio.mjs",
+      "sha256": "bc87a256b5af2c799ea596b95e01efaa70548dd66969c1e56b17e75223998e1d"
+    },
+    {
+      "path": "prototype/field-fx.mjs",
+      "sha256": "f4fdcb999fa16eaaead9a17990eda8b116307cb3daa9362b9eb63b966ed23165"
+    },
+    {
+      "path": "prototype/world-space-audio.mjs",
+      "sha256": "965ae3727496e38e6035fc56e9b3751bdb24b63e70f0b6572d10a6d18d4bd721"
+    },
+    {
+      "path": "prototype/world-storm-art.mjs",
+      "sha256": "56686b706b907d941ad2ad5f10208bf3e4ba630d417f4e7ac3fba05fd3df3faa"
+    },
+    {
+      "path": "prototype/world-view.mjs",
+      "sha256": "755d288686d3f7026609b712c13d42e91aa784282501f87b317007c2ce72090f"
+    },
+    {
+      "path": "prototype/world-render.mjs",
+      "sha256": "07d8d930f3e793bdb6a7accda0b3f34882cb693de085cd07286238fc175afd1b"
+    },
+    {
+      "path": "prototype/world-atmosphere.mjs",
+      "sha256": "d3ed15350b64b678b48bd01419348da5656a3d2b5c9c5d166c7fcc9338dbe384"
+    },
+    {
+      "path": "prototype/weather-audio-v155.mjs",
+      "sha256": "ca071b0bf0ac5f3dd920e23d43a93ff2306da4800c29b5d8e43c6d82bb3c5d14"
+    },
+    {
+      "path": "prototype/weather-v155.test.mjs",
+      "sha256": "8f98f04724af8449fd101d9e06b722c3a1115668807161e389dadcf0de6aab60"
+    },
+    {
+      "path": "prototype/weather-audio-v155.test.mjs",
+      "sha256": "d80967e06b1ad18d7fa636a74cb86db7d775e0d1a8f1df803ed7d24bdecc1b3d"
+    },
+    {
+      "path": "scripts/export_weather_audio_v155.mjs",
+      "sha256": "2e951b6d22629fc853629d993283c4444518e556933503ed0d0930bb82316398"
+    }
+  ],
+  "checks": [
+    {
+      "area": "Transitions audio rapides",
+      "finding": "Le mix conserve deux voix météo actives plus le lit de vent ; les voix sortantes sont arrêtées lors d’une réactivation, les callbacks vérifient leur identité avant de nettoyer les tables. Les fondus ne peuvent pas supprimer une nouvelle voix du même nom.",
+      "result": "PASS"
+    },
+    {
+      "area": "Chargement différé et pause",
+      "finding": "La fin de chargement vérifie à nouveau requestedBed, weatherRequest, contexte, visibilité et focus. Pause et changement d’ambiance arrêtent les couches et effacent la demande météo.",
+      "result": "PASS"
+    },
+    {
+      "area": "Mute, focus et onglet masqué",
+      "finding": "Les couches pluie/souffle sont arrêtées, le lit de vent reste sous master à volume nul, et quiet suspend le contexte. Un appel de rendu ne déverrouille pas de contexte sans le geste utilisateur existant.",
+      "result": "PASS"
+    },
+    {
+      "area": "Bus, ducking et proximité",
+      "finding": "Vent, pluie et souffle aboutissent au bus background puis au limiteur/master existants. Le souffle choisit le dropship aérien local le plus fort avec distance, visibilité et panoramique borné ; les zones intérieures sont sèches.",
+      "result": "PASS"
+    },
+    {
+      "area": "Pluie et vue trois quarts",
+      "finding": "drawHadleyRain annule le scale et verticalScale pour les traits aériens ; la hauteur du viewport et le déplacement caméra compensent verticalScale. Les ellipses d’impact conservent leur compression au sol.",
+      "result": "PASS"
+    },
+    {
+      "area": "Souffle au sol",
+      "finding": "Les effets restent sous les mêmes transformations de sol et de cap que le véhicule. Effets réduits conserve une ombre statique et supprime les particules/ondes animées.",
+      "result": "PASS"
+    },
+    {
+      "area": "Déterminisme et sauvegarde",
+      "finding": "weatherMix lit l’état sans le modifier ; génération audio pure à graines locales ; aucun RNG moteur ni champ de sauvegarde ajouté. Le raccord de lot est limité au site Hadley.",
+      "result": "PASS"
+    },
+    {
+      "area": "Fichiers audio",
+      "finding": "WAV mono PCM16 24kHz, six secondes par couche, recettes ORI reproductibles, niveaux bornés, raccord de boucle vérifié par les tests. Aucun son de film prétendu.",
+      "result": "PASS"
+    }
+  ],
+  "validation": {
+    "command": "node --test prototype/weather-v155.test.mjs prototype/weather-audio-v155.test.mjs prototype/mission-projection-v147.test.mjs",
+    "tests": 19,
+    "passed": 19,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "limits": [
+    "Cette revue ne remplace pas l’écoute sur enceintes/casque réels.",
+    "Les tests WebAudio emploient un contexte simulé ; aucun profilage navigateur matériel réalisé par cet agent.",
+    "Le rendu réel drawScene/nativeCanvas et les preuves intérieur/extérieur restent le chantier de l’agent météo.",
+    "Pas de certification visuelle/audio 1:1 avec un master de film."
+  ]
+}

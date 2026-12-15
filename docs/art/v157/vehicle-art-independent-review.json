@@ -1,0 +1,547 @@
+{
+  "version": 157,
+  "reviewType": "independent_static_vehicle_art_review",
+  "reviewer": "call_references_subagent_not_vehicle_generator",
+  "reviewDate": "2026-12-14",
+  "baseCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+  "scope": "Trois PNG véhicules orientés ouest: références visuelles locales, asymétries, train sol/vol, chiffres, cadrage et alpha composité.",
+  "verdict": "Aucun défaut bloquant identifié dans le périmètre de cette relecture statique. Conserver les trois dessins en review_pending, avec les écarts et limites ci-dessous.",
+  "oneToOneCertified": false,
+  "userApproved": false,
+  "canonApproved": false,
+  "blockingIssues": [],
+  "method": {
+    "originalsVisuallyInspected": true,
+    "referencesVisuallyInspected": true,
+    "referenceHashesRecomputed": true,
+    "assetHashesRecomputed": true,
+    "compositeEngine": "@napi-rs/canvas Canvas 2D drawImage over opaque filled backgrounds",
+    "compositeBackgrounds": [
+      "#7b8087",
+      "#23362d"
+    ],
+    "compositeSourceDrawWidthPixels": 960,
+    "compositeScriptLocalPath": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/render-independent-review.cjs",
+    "compositeScriptSha256": "f9e91a6fac8a1423abe9f73721cff661706546b0528ed53a773d15af26cbd310",
+    "rasterRetouchPerformed": false,
+    "imageGenerationPerformedDuringReview": false,
+    "newNetworkAccessPerformedDuringReview": false,
+    "note": "Les preuves Canvas sont des rendus de contrôle temporaires, pas des captures du jeu. Les PNG source sont composités sans changer leurs pixels. Pillow a servi uniquement aux mesures de métadonnées/alpha; aucun masque mesuré n’a été enregistré comme image."
+  },
+  "references": [
+    {
+      "file": "apc-primary-06.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/apc-primary-06.jpg",
+      "imageUrl": "https://images.propstore.com/fda6ba0c0b37bc03777995cae6093db2-1.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+      "sha256": "6de0dd9defee666544270286c25fa0981c79e6e270794b0da634a970a9c68708",
+      "bytes": 31064,
+      "dimensions": [
+        734,
+        734
+      ],
+      "visuallyInspected": true,
+      "role": "Vue trois quarts du flanc réel à deux grilles, trappe avant et deux évents circulaires; nez à gauche.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    },
+    {
+      "file": "apc-primary-07.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/apc-primary-07.jpg",
+      "imageUrl": "https://images.propstore.com/41a96c35326edec5146cb28e3466c738-1.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+      "sha256": "a19a2b24a490d854147fe3dd367af9abbc27e6f3b11c17b25065f9216800ee5f",
+      "bytes": 53604,
+      "dimensions": [
+        734,
+        734
+      ],
+      "visuallyInspected": true,
+      "role": "Tourelle arrière à deux canons, poignées et tubes latéraux de la miniature.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    },
+    {
+      "file": "apc-primary-04.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/apc-primary-04.jpg",
+      "imageUrl": "https://images.propstore.com/6be90801cba563ed9db3fe5942e6a1fe-1.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+      "sha256": "9cc5d0a633bb4e382d9877119875ab08c5bad0978e69e8b3a5326f11714bd0a8",
+      "bytes": 36727,
+      "dimensions": [
+        734,
+        734
+      ],
+      "visuallyInspected": true,
+      "role": "Vue frontale: emplacement asymétrique du canon circulaire avant et du vitrage conducteur.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    },
+    {
+      "file": "cheyenne-primary-02.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/cheyenne-primary-02.jpg",
+      "imageUrl": "https://images.propstore.com/3f60b94b6e50c566e2cd8968b9b4b4bb-1.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+      "sha256": "4636aa08e0c8c22462d1cc44dabf7cf96b600ab67a4118d9a5cd147101ed7a2c",
+      "bytes": 22250,
+      "dimensions": [
+        734,
+        734
+      ],
+      "visuallyInspected": true,
+      "role": "Trois quarts avant du flanc opposé, pods et ailes repliés; silhouette et nez.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    },
+    {
+      "file": "cheyenne-primary-03.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/cheyenne-primary-03.jpg",
+      "imageUrl": "https://images.propstore.com/ffdd07df4b56dfbcf5f1014b5d9015a2-1.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+      "sha256": "ce0fdf6e70cbd8291cf366ae6dcda21949ae34aa0674ddefa6867793382b085c",
+      "bytes": 21546,
+      "dimensions": [
+        734,
+        734
+      ],
+      "visuallyInspected": true,
+      "role": "Profil opposé; grand 01 sur la miniature, petits marquages et appendices inférieurs partiellement visibles.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    },
+    {
+      "file": "cheyenne-primary-full-23.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/cheyenne-primary-full-23.jpg",
+      "imageUrl": "https://images.propstore.com/4065dd2ece1f5e6eba984b785f15d73f.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+      "sha256": "cba1ea1e76c416227958b2e88a1d57f3f7bfa2db4d98a2226fb7afae2863976d",
+      "bytes": 629166,
+      "dimensions": [
+        1920,
+        946
+      ],
+      "visuallyInspected": true,
+      "role": "Vue du dessus: plan général, pods courts, moteurs et surfaces de queue.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    },
+    {
+      "file": "cheyenne-bts-full-05.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/cheyenne-bts-full-05.jpg",
+      "imageUrl": "https://images.propstore.com/b1a7f10476ac64f790069b4a406932d4.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+      "sha256": "3867431a6617fea11f18aed17ca0ce44b08865400b40308adc7a7d64dbb8f2f4",
+      "bytes": 104122,
+      "dimensions": [
+        1009,
+        714
+      ],
+      "visuallyInspected": true,
+      "role": "Planche de photos de production, notamment supports avant sous le Cheyenne du hangar.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    },
+    {
+      "file": "cheyenne-primary-08.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/cheyenne-primary-08.jpg",
+      "imageUrl": "https://images.propstore.com/98b7d98c434326875f3701836e942d16-1.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+      "sha256": "d471e98a40e08cdf5e7925613499a62a943325f96f899e0843c4af5a8ebeb1bb",
+      "bytes": 26926,
+      "dimensions": [
+        734,
+        734
+      ],
+      "visuallyInspected": true,
+      "role": "Détail du support arrière articulé et de son patin sur la miniature.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    },
+    {
+      "file": "cheyenne-bts-full-02.jpg",
+      "localPath": "/workspace/scratch/ef05ec11f48c/references_v156/ships/cheyenne-bts-full-02.jpg",
+      "imageUrl": "https://images.propstore.com/bf0c284d94386ab12bb19cd8c69fa20f.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+      "sha256": "690ee0d4013d7e1fde01745bb99a25aa0ec059456797fa6ae687926b08e15c33",
+      "bytes": 104204,
+      "dimensions": [
+        1009,
+        710
+      ],
+      "visuallyInspected": true,
+      "role": "Planche de photos de production avec supports déployés et configuration des armes variable.",
+      "access": "existing_local_copy_only_no_new_network_request"
+    }
+  ],
+  "generatedStyleInputs": [
+    {
+      "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+      "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+      "visuallyInspected": true,
+      "role": "Continuité artistique et comparaison du côté; dessin généré historique, pas référence primaire."
+    },
+    {
+      "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+      "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+      "visuallyInspected": true,
+      "role": "Continuité artistique et comparaison du côté; dessin généré historique, pas référence primaire."
+    }
+  ],
+  "requestAndResultLogs": [
+    {
+      "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/apc-request-1.json",
+      "sha256": "ae368882295ac441e065317821156c083e1ac61d931d07591926ca9f70271fcc"
+    },
+    {
+      "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/cheyenne-flight-request-1.json",
+      "sha256": "6345be96cc41bf230f450c37412765765f6bda9ea31b2d29814ca1eff11048d3"
+    },
+    {
+      "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/cheyenne-landed-request-1.json",
+      "sha256": "eafeef8b5c66a1aa0f7a377b5f337607e5471ed03cd68fc1d9cef59ebe9dbc44"
+    },
+    {
+      "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/apc-result-1.json",
+      "sha256": "8ecae64d8c3923e504aa90ed241182610dc97650cc36f66f3313038f4745a5a7"
+    },
+    {
+      "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/cheyenne-flight-result-1.json",
+      "sha256": "1b3db7078d89e180296b9b6dd0cf13d8312d8a7a1615b38f70d95a3315d21c55"
+    },
+    {
+      "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/cheyenne-landed-result-1.json",
+      "sha256": "d00c488b431187f96e2d6972c5416f8f07e2bea9770a57f38fc39b2c5a4638f0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "vehicle_m577__three_quarter_west",
+      "references": [
+        "apc-primary-06.jpg",
+        "apc-primary-07.jpg",
+        "apc-primary-04.jpg"
+      ],
+      "orientation": "Nez et deux tourelles vers la gauche; dessus et vrai flanc opposé visibles. Orientation ouest cohérente.",
+      "asymmetry": {
+        "result": "supported_by_visible_reference",
+        "observations": [
+          "Panneau central bas avec deux grilles carrées et petit verrou au centre, deux évents circulaires en dessous: conformes aux détails distinctifs visibles sur APC06.",
+          "Trappe angulaire avant placée devant la roue avant; absence de la grande porte passagers centrale du sprite est V156.",
+          "Canon avant circulaire situé du côté éloigné, vitrage conducteur du côté proche, en accord avec la vue frontale APC04 et le trois quarts APC06.",
+          "Deux grandes roues proches visibles; les roues éloignées sont occultées. Cette vue seule ne vérifie pas quatre contacts au sol.",
+          "Tourelle arrière à deux canons et groupe de trois tubes présents. Ce n’est pas une simple réflexion horizontale du sprite est."
+        ]
+      },
+      "state": {
+        "result": "coherent_static_ground_pose",
+        "observations": [
+          "Roues et châssis complets; pas de patin, pied additionnel, socle ni ombre de studio."
+        ]
+      },
+      "markings": {
+        "result": "no_mirrored_text_observed",
+        "observations": [
+          "Aucun grand chiffre ni texte asymétrique identifiable à certifier sur cette pose."
+        ]
+      },
+      "nonBlockingDeviations": [
+        "La tourelle, les canons et les volumes de roues sont accentués par rapport à APC06; les angles de prise de vue diffèrent, donc ce constat visuel ne constitue pas une mesure de proportion exacte.",
+        "Joints, poignées et usure sont reconstruits/simplifiés. Les matériaux restent cohérents avec la famille V156, mais ne reproduisent pas chaque défaut physique de la miniature."
+      ],
+      "framingObservation": "Toute la silhouette substantielle est contenue; marges alpha32 de 33 pixels ou plus. Aucun canon ni pneu coupé.",
+      "metrics": {
+        "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+        "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955",
+        "bytes": 1951075,
+        "dimensions": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          9,
+          1766,
+          887
+        ],
+        "alphaBounds32": [
+          42,
+          93,
+          1741,
+          840
+        ],
+        "alphaCounts": {
+          "zero": 632086,
+          "low1to31": 41075,
+          "atLeast32": 900377
+        },
+        "canvasRatio": 2.0,
+        "contentBoundsRatio32": 2.274431,
+        "margins32Pixels": {
+          "left": 42,
+          "top": 93,
+          "right": 33,
+          "bottom": 47
+        }
+      },
+      "assetStatus": "review_pending",
+      "independentReviewOutcome": "no_blocking_issue_identified_in_static_visual_scope",
+      "alphaReview": {
+        "result": "no_visible_background_or_broad_halo_in_actual_canvas_composites",
+        "proof": {
+          "source": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/vehicles/individual_v157/m577__three_quarter_west.png",
+          "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/m577__three_quarter_west-independent-canvas-proof.png",
+          "dimensions": [
+            2000,
+            540
+          ],
+          "sha256": "19e5dc66dff9b860698ffdacc9b2b6870882d43858afd064d8d59a5c38fa1f5f",
+          "backgrounds": [
+            "#7b8087",
+            "#23362d"
+          ],
+          "sourcePixelsModified": false
+        },
+        "observation": "Composition opaque Canvas sur gris et vert: fond uniforme jusqu’au contour utile; pas de rectangle résiduel, fumée extérieure, sol ni ombre de présentation perceptible à la taille de preuve.",
+        "limit": "Des valeurs alpha de 1 à 31 existent et peuvent atteindre un bord du canevas. Aucun seuil ou nettoyage raster appliqué; ce contrôle n’affirme pas que tous les pixels hors du contour sont mathématiquement alpha0."
+      },
+      "blockingIssues": []
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_west",
+      "references": [
+        "cheyenne-primary-02.jpg",
+        "cheyenne-primary-03.jpg",
+        "cheyenne-primary-full-23.jpg"
+      ],
+      "orientation": "Nez à gauche, queue à droite, axe de vol presque horizontal; dessus et flanc visibles. Ce n’est pas une vue verticale.",
+      "asymmetry": {
+        "result": "recognizable_west_adaptation_with_limits",
+        "observations": [
+          "Nez vitré allongé, pods avant compacts, ailes/armes repliées, moteurs supérieurs arrière et surfaces de queue correspondent à la configuration générale des références 02/03/23.",
+          "Deux éléments cuivrés et panneaux latéraux se lisent sur le flanc proche. Les petits détails de l’autre flanc restent partiellement reconstruits; leur symétrie n’est pas certifiée.",
+          "Les inscriptions importantes sont nouvellement lisibles dans le sens ouest; le résultat ne présente pas le 02 inversé qu’entraînerait un simple miroir."
+        ]
+      },
+      "state": {
+        "result": "flight_gear_stowed_visually_supported",
+        "observations": [
+          "Aucun des trois pieds, patins ou vérins de la pose au sol ne dépasse.",
+          "Dessous sans stand de présentation ni support arrière suspendu. Les baies fermées et petits appendices ventraux ne sont pas vérifiables en détail à partir des vues fournies."
+        ]
+      },
+      "markings": {
+        "result": "readable_unmirrored_02_with_declared_adaptation",
+        "observations": [
+          "Grand 02 latéral et petits 02 au nez et à la queue orientés normalement.",
+          "La miniature du flanc photographié porte un grand 01 sur Cheyenne03; le choix 02 sur les deux flancs du vaisseau de jeu est une adaptation de continuité explicitée dans la requête, pas une copie 1:1 de ce cliché.",
+          "Les avertissements et microtextes ne sont pas tous fidèlement lisibles; aucune certification des petites inscriptions."
+        ]
+      },
+      "nonBlockingDeviations": [
+        "Texture craquelée/ondulée et arêtes claires plus prononcées que sur les photos de la miniature. Certains panneaux et transitions de nacelles sont interprétés.",
+        "Disposition générale des surfaces arrière reconnaissable; leurs angles exacts et les surfaces occultées ne sont pas calibrés.",
+        "Configuration repliée retenue volontairement; les photos BTS02 montrant des armes ouvertes ne signifient pas que cet état de jeu doit les ouvrir."
+      ],
+      "framingObservation": "Nez, pods et extrémités de queue complets, marge alpha32 minimale de 26 pixels. La marge inférieure de 124 pixels laisse la place à l’état posé.",
+      "metrics": {
+        "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+        "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c",
+        "bytes": 1485618,
+        "dimensions": [
+          1983,
+          793
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBoundsNonzero": [
+          23,
+          9,
+          1959,
+          793
+        ],
+        "alphaBounds32": [
+          38,
+          26,
+          1952,
+          669
+        ],
+        "alphaCounts": {
+          "zero": 815920,
+          "low1to31": 22380,
+          "atLeast32": 734219
+        },
+        "canvasRatio": 2.500631,
+        "contentBoundsRatio32": 2.976672,
+        "margins32Pixels": {
+          "left": 38,
+          "top": 26,
+          "right": 31,
+          "bottom": 124
+        }
+      },
+      "assetStatus": "review_pending",
+      "independentReviewOutcome": "no_blocking_issue_identified_in_static_visual_scope",
+      "alphaReview": {
+        "result": "no_visible_background_or_broad_halo_in_actual_canvas_composites",
+        "proof": {
+          "source": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+          "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/ud4l__three_quarter_west-independent-canvas-proof.png",
+          "dimensions": [
+            2000,
+            444
+          ],
+          "sha256": "f2dd2dfd082d0c517a0ffc82914b3fd922e3cf128d7d9cb95229b188d56a09eb",
+          "backgrounds": [
+            "#7b8087",
+            "#23362d"
+          ],
+          "sourcePixelsModified": false
+        },
+        "observation": "Composition opaque Canvas sur gris et vert: fond uniforme jusqu’au contour utile; pas de rectangle résiduel, fumée extérieure, sol ni ombre de présentation perceptible à la taille de preuve.",
+        "limit": "Des valeurs alpha de 1 à 31 existent et peuvent atteindre un bord du canevas. Aucun seuil ou nettoyage raster appliqué; ce contrôle n’affirme pas que tous les pixels hors du contour sont mathématiquement alpha0."
+      },
+      "blockingIssues": []
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_west",
+      "references": [
+        "cheyenne-primary-02.jpg",
+        "cheyenne-primary-03.jpg",
+        "cheyenne-primary-full-23.jpg",
+        "cheyenne-bts-full-05.jpg",
+        "cheyenne-primary-08.jpg",
+        "cheyenne-bts-full-02.jpg"
+      ],
+      "orientation": "Même lecture générale ouest et même configuration de coque/armes que la vue de vol; les deux images ne sont pas identiques pixel pour pixel.",
+      "asymmetry": {
+        "result": "same_declared_west_adaptation_as_flight",
+        "observations": [
+          "Coque, panneaux majeurs et marquage 02 restent cohérents avec la vue de vol.",
+          "Pas de réflexion du texte ni de permutation évidente du cockpit et de la queue."
+        ]
+      },
+      "state": {
+        "result": "three_support_ground_pose_visually_supported",
+        "observations": [
+          "Deux supports avant et un seul support arrière visibles, soit trois patins; aucun quatrième pied ni socle central.",
+          "Support avant éloigné partiellement occulté sous l’ensemble avant; support avant proche complet sous le pod.",
+          "Support arrière incliné à articulations visibles et patin rectangulaire large, cohérent dans son principe avec Cheyenne08.",
+          "Les centres des patins éloigné, proche et arrière se lisent à des hauteurs d’image compatibles avec une projection sur un sol commun. Ce contrôle visuel n’est pas une calibration géométrique ou un test d’appui en jeu.",
+          "Les espaces entre les éléments mécaniques laissent voir les fonds de composition."
+        ]
+      },
+      "markings": {
+        "result": "readable_unmirrored_02_with_declared_adaptation",
+        "observations": [
+          "Grand 02 et petits 02 du fuselage lisibles dans le bon sens.",
+          "Même adaptation 01/02 que pour la vue de vol; microtextes et éventuel numéro sur le capot de jambe avant non certifiés."
+        ]
+      },
+      "nonBlockingDeviations": [
+        "Les patins sont plus larges/épais et le vérin arrière plus massif que le support fin visible sur Cheyenne08 et les photos de production. Le type et le nombre d’appuis sont cohérents; leur construction exacte reste interprétée.",
+        "Variation légère de coque, de queue, de texture et de vitrage par rapport à la vue de vol. La requête demandait un alignement exact, que le résultat ne permet pas de certifier.",
+        "Marge inférieure substantielle de 10 pixels seulement: suffisante pour ne pas couper le patin proche dans ce fichier, mais moins généreuse que demandé."
+      ],
+      "framingObservation": "Les trois patins sont entiers. Marge alpha32 minimale de 10 pixels sous le patin proche; pas de découpe substantielle visible. Rapport hauteur/largeur augmenté par les appuis, sans déformation de la coque imposée pour compenser.",
+      "metrics": {
+        "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+        "sha256": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2",
+        "bytes": 1616772,
+        "dimensions": [
+          1984,
+          793
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          7,
+          1980,
+          793
+        ],
+        "alphaBounds32": [
+          38,
+          20,
+          1965,
+          783
+        ],
+        "alphaCounts": {
+          "zero": 742603,
+          "low1to31": 21726,
+          "atLeast32": 808983
+        },
+        "canvasRatio": 2.501892,
+        "contentBoundsRatio32": 2.525557,
+        "margins32Pixels": {
+          "left": 38,
+          "top": 20,
+          "right": 19,
+          "bottom": 10
+        }
+      },
+      "assetStatus": "review_pending",
+      "independentReviewOutcome": "no_blocking_issue_identified_in_static_visual_scope",
+      "alphaReview": {
+        "result": "no_visible_background_or_broad_halo_in_actual_canvas_composites",
+        "proof": {
+          "source": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+          "path": "/workspace/scratch/ca3dacbe40a1/v157/vehicles/ud4l__landed_three_quarter_west-independent-canvas-proof.png",
+          "dimensions": [
+            2000,
+            444
+          ],
+          "sha256": "cc192d82d965a8317db9f8d9b2415ba584e63cc4bf3b14f2cdfafc047d2352fd",
+          "backgrounds": [
+            "#7b8087",
+            "#23362d"
+          ],
+          "sourcePixelsModified": false
+        },
+        "observation": "Composition opaque Canvas sur gris et vert: fond uniforme jusqu’au contour utile; pas de rectangle résiduel, fumée extérieure, sol ni ombre de présentation perceptible à la taille de preuve.",
+        "limit": "Des valeurs alpha de 1 à 31 existent et peuvent atteindre un bord du canevas. Aucun seuil ou nettoyage raster appliqué; ce contrôle n’affirme pas que tous les pixels hors du contour sont mathématiquement alpha0."
+      },
+      "blockingIssues": []
+    }
+  ],
+  "flightLandedComparison": {
+    "canvasDimensions": {
+      "flight": [
+        1983,
+        793
+      ],
+      "landed": [
+        1984,
+        793
+      ]
+    },
+    "contentWidth32Pixels": {
+      "flight": 1914,
+      "landed": 1927
+    },
+    "contentWidthDifferencePixels": 13,
+    "contentWidthDifferenceRelativeToFlight": 0.006792,
+    "leftBound32Pixels": {
+      "flight": 38,
+      "landed": 38
+    },
+    "topBound32Pixels": {
+      "flight": 26,
+      "landed": 20
+    },
+    "observation": "Coques très proches et axes cohérents, mais largeur utile +0,68 % et contour supérieur déplacé de 6 pixels. Ces mesures de silhouette ne prouvent pas un alignement exact des surfaces.",
+    "exactHullRegistrationClaimed": false,
+    "gearTransitionAnimationClaimed": false
+  },
+  "limitations": [
+    "Relecture artistique indépendante des fichiers disponibles; elle ne remplace ni la validation du propriétaire ni une approbation 1:1 du canon.",
+    "La caméra demandée à 35 degrés est appréciée visuellement, sans photogrammétrie, calibration ou vérification métrique de profondeur.",
+    "Des références montrent une miniature conservée et des configurations de tournage différentes; les surfaces occultées, le dessous et chaque petite inscription ne sont pas entièrement documentés.",
+    "Les variantes sol/vol sont des illustrations statiques distinctes; le déplacement, les collisions, les ancres au sol, les mètres du monde et la transition entre états ne sont pas testés ici.",
+    "Les métadonnées widthFactor, anchor et les fenêtres de direction sont du ressort de l’intégration runtime; ce rapport ne valide pas leur comportement en jeu.",
+    "Les preuves Canvas à 960 pixels de largeur de source vérifient la composition sur deux fonds fixes; elles ne couvrent pas tous les zooms, moteurs ou arrière-plans.",
+    "Les photographies de référence restent dans les copies locales déjà obtenues; aucune photographie tierce n’est ajoutée au dépôt par cette relecture."
+  ]
+}

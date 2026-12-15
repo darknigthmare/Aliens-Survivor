@@ -1,6 +1,7 @@
 // Sortie 3 de la campagne. Marche et défense par les commandes du jeu.
 // L’appelant fournit la partie de campagne déjà engagée avec ses recrues.
 import assert from "node:assert/strict";
+import {chooseHorde} from "../prototype/world-horde.mjs";
 import {getZone,interact,nearbyAction,stepWorld} from "../prototype/world-engine.mjs";
 import {commandSquad} from "../prototype/world-squad.mjs";
 import {atRally} from "../prototype/world-career.mjs";
@@ -14,6 +15,7 @@ export function runOperations(world,s,hz,fortify){
   const p=s.player;
   const tick=input=>{
     stepWorld(world,s,{fire:true,...input},1/hz);
+    while(s.horde?.offers.length)chooseHorde(s,0); // BL-LORE-18 : le pilote prend la première carte de niveau.
     assert.equal(s.result,"playing","Interruption du trajet dans "+s.zone);
   };
   function go(x,y){

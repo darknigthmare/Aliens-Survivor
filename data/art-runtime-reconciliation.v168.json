@@ -1,0 +1,37 @@
+{
+  "version": "1.68",
+  "baseCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+  "scope": "Authored static views for existing Marine loadouts and the original unarmed maintenance synthetic, plus missing west flanks of the existing Snake 2019 and Rhino 2020 collector identities. IDs, compatible equipment, mission routes and simulation rules remain unchanged.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v167.json",
+    "sha256": "8d039955860e9275deea71112e8a7230690d140c4a885ebc47673988090b4376",
+    "totalPngCount": 816
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v168.json",
+    "sha256": "b6e1fc53fbb533f3cd08894a5b48e2c9518b596ab6024a9caef7a69dadcab0ea",
+    "entryCount": 8,
+    "uniquePathCount": 8
+  },
+  "newPngCount": 8,
+  "newRuntimePngCount": 8,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 824,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 8,
+  "aliasReuseCount": 0,
+  "authoredEastExportCount": 3,
+  "authoredWestExportCount": 5,
+  "newCatalogueSubjects": [],
+  "newGameplayIdentities": 0,
+  "subjectsInBatch": [
+    "arch_ship_armorer",
+    "class_tech",
+    "fr_rhino_neca_2020",
+    "fr_snake_neca_2019",
+    "pnj_synthetique_service"
+  ],
+  "supersededDefaultViews": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

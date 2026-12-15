@@ -6,13 +6,14 @@ export const FILM_CREATURES = Object.freeze({
   runner: Object.freeze({label: "Runner · Alien³ (1992)", world: "fury161", type: "fr_runner", widthMetres: 4.1, pivot: frozenPoint(.36,.74)}),
   big_chap: Object.freeze({label: "Big Chap · Alien (1979)", world: "nostromo", type: "fr_big_chap", widthMetres: 3.55}),
   protomorph: Object.freeze({label: "Protomorphe · Covenant (2017)", world: "planet4", type: "fr_protomorph", widthMetres: 3.7, pivot: frozenPoint(.52,.81)}),
-  stompy: Object.freeze({label: "Xénomorphe · Isolation (2014)", world: "sevastopol", type: null, widthMetres: 5, pivot: frozenPoint(.55,.75)})
+  stompy: Object.freeze({label: "Xénomorphe · Isolation (2014)", world: "sevastopol", type: "fr_isolation_drone", widthMetres: 5, pivot: frozenPoint(.55,.75)})
 });
 
-// A production inspection list is not an animation approval. In particular neither
-// generated stalk_b establishes the opposite foot contact; keep it available for inspection.
+// A production inspection list is not an animation approval. The v145 sidecar adds
+// Runner contact/passing drafts and Isolation passing. The historical Protomorph and
+// Isolation stalk_b still lack an established opposite contact and stay inspection-only.
 export const FILM_CREATURE_MOTION=Object.freeze({
-  runner:Object.freeze({cycle:Object.freeze(["alert","stalk_a"]),excluded:Object.freeze([]),status:"draft_two_pose",pivots:Object.freeze({alert:FILM_CREATURES.runner.pivot,stalk_a:FILM_CREATURES.runner.pivot})}),
+  runner:Object.freeze({cycle:Object.freeze(["stalk_a","passing","stalk_b","passing"]),excluded:Object.freeze([]),status:"draft_contact_pair_review_pending",pivots:Object.freeze({alert:FILM_CREATURES.runner.pivot,stalk_a:FILM_CREATURES.runner.pivot,passing:FILM_CREATURES.runner.pivot,stalk_b:FILM_CREATURES.runner.pivot})}),
   big_chap:Object.freeze({cycle:Object.freeze([]),excluded:Object.freeze([]),status:"missing",pivots:Object.freeze({})}),
   protomorph:Object.freeze({cycle:Object.freeze(["alert","passing","stalk_a","passing"]),excluded:Object.freeze(["stalk_b"]),status:"draft_no_opposite_stride",pivots:Object.freeze({
     alert:frozenPoint(.539317091273129,.818359375),
@@ -20,7 +21,7 @@ export const FILM_CREATURE_MOTION=Object.freeze({
     passing:frozenPoint(.5136659678651866,.796875),
     stalk_b:frozenPoint(.4956764307191022,.8033854166666666)
   })}),
-  stompy:Object.freeze({cycle:Object.freeze(["alert","stalk_a"]),excluded:Object.freeze(["stalk_b"]),status:"draft_no_opposite_stride",pivots:Object.freeze({alert:FILM_CREATURES.stompy.pivot,stalk_a:FILM_CREATURES.stompy.pivot,stalk_b:FILM_CREATURES.stompy.pivot})})
+  stompy:Object.freeze({cycle:Object.freeze(["alert","passing","stalk_a","passing"]),excluded:Object.freeze(["stalk_b"]),status:"draft_no_opposite_stride",pivots:Object.freeze({alert:FILM_CREATURES.stompy.pivot,stalk_a:FILM_CREATURES.stompy.pivot,passing:FILM_CREATURES.stompy.pivot,stalk_b:FILM_CREATURES.stompy.pivot})})
 });
 const worldIds=Object.create(null),typeIds=Object.create(null);
 for (const [id,def] of Object.entries(FILM_CREATURES)) {

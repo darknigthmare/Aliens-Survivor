@@ -1,0 +1,48 @@
+{
+  "version": 166,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "status": "selection_complete",
+  "selected": [
+    {
+      "id": "prop_containment_vent__three_quarter_closed",
+      "attemptId": "v166-prop_containment_vent__three_quarter_closed",
+      "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2",
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png"
+    },
+    {
+      "id": "prop_containment_vent__three_quarter_open",
+      "attemptId": "v166-prop_containment_vent__three_quarter_open",
+      "sha256": "778ee1e14164b5485cfbdc28d9e4ddb70f238ea3ac269a0ac18a2681dc704f9c",
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png"
+    },
+    {
+      "id": "prop_freight_stack__three_quarter_south",
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__guided_projection",
+      "sha256": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f",
+      "path": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png"
+    }
+  ],
+  "notSelected": [
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "sha256": "cdf9cc57802aeeda6b5e66f532277125962f705267780bf126cd3d16e31047b3",
+      "reason": "Not selected: view too close to top-down; the four main case tops were too deep relative to their width."
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_correction",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "sha256": "206be71dce437a1507d11c8df32005bc26bb33d1487b912f23d4287666fe570c",
+      "reason": "Not selected: the camera correction became too low; native composition confirmed the alpha background itself was not a reason to reject."
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_refinement",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "sha256": "4c515212c5deb61ffc6c5545ca9d9cd86545a756a594e3a5bcfa23dbcf5c9471",
+      "reason": "Not selected: camera refinement returned to a view too close to top-down; replaced by a separately generated geometry-guided candidate."
+    }
+  ],
+  "artisticallyApproved": false,
+  "completeAnimationCyclesAdded": 0,
+  "measurementStatus": "All selected placement rows explicitly root-approved; native rendering and global artistic review remain separately scoped."
+}

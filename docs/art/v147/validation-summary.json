@@ -1,0 +1,660 @@
+{
+  "version": 147,
+  "date": "2026-12-13",
+  "baseCommit": "13eab81d4fd3263e7996b5a1880abb58d3623800",
+  "nodeFullSuite": {
+    "command": "node --test prototype/*.test.mjs",
+    "exitCode": 0,
+    "tests": 1721,
+    "pass": 1721,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 178936.706292,
+    "testFiles": 175
+  },
+  "resolvedValidationContracts": [
+    {
+      "check": "prototype/correctifs-v144k.test.mjs",
+      "initialFullSuite": {
+        "tests": 1721,
+        "pass": 1720,
+        "fail": 1
+      },
+      "resolution": "Existing HUD structural check extended to the new verticalScale argument and depth-sorted actors; preserved HUD exclusion and added both-camera text checks. Full suite rerun passed."
+    },
+    {
+      "check": "scripts/validate_level_terrain_v144.py",
+      "resolution": "Explicit additive V147 HUD hook recognized, historical V144 registry untouched; validator rerun passed."
+    }
+  ],
+  "pythonValidators": {
+    "count": 80,
+    "passed": 80,
+    "failed": 0,
+    "results": [
+      {
+        "script": "scripts/validate_alien_base_federation_v78.py",
+        "exitCode": 0,
+        "seconds": 0.24,
+        "output": "{\n  \"version\": \"v0.78\",\n  \"publicReferenceFilesVerifiedByGitBlob\": 96,\n  \"publicReferenceBytes\": 3593755,\n  \"privateArchiveOriginalFiles\": 175,\n  \"retroGameplayNewResearchRecords\": 52,\n  \"retroSourcePages\": 20,\n  \"retroUploaderChapterAnchors\": 42,\n  \"approvedFrames\": 0,\n  \"approvedSprites\": 0,\n  \"rightsCleared\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_all_media_v90.py",
+        "exitCode": 0,
+        "seconds": 0.388,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.90\",\n  \"historicalJsonWithExactSHA\": 97,\n  \"distinctHistoricalCanonicalNames\": \"not_inferred_from_4935_rows\",\n  \"mediaFamilies\": 19,\n  \"additionalDetailedResearchLeads\": 59,\n  \"additionalWorkorders\": 472,\n  \"legacyArtEntities\": 125,\n  \"certified1to1Sprites\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_all_media_v91.py",
+        "exitCode": 0,
+        "seconds": 0.264,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.91\",\n  \"workLabels\": 354,\n  \"sourceArchives\": 97,\n  \"reviewFacets\": 3540,\n  \"RPGSourceTopics\": 31,\n  \"conditionalWorkorders\": 3571,\n  \"oldArtEntities\": 125,\n  \"approvedSprites\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_bible.py",
+        "exitCode": 0,
+        "seconds": 0.064,
+        "output": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED.\n"
+      },
+      {
+        "script": "scripts/validate_capcom_replay_poses_v106.py",
+        "exitCode": 0,
+        "seconds": 0.088,
+        "output": "{\n  \"gitBlob\": \"9e7d6a974fc63096d7db966561a6959d1fbe59fd\",\n  \"rounds\": 7,\n  \"editions\": 2,\n  \"replayChapterLocators\": 14,\n  \"inspectedReplayThumbnails\": 42,\n  \"galleryFiles\": 16,\n  \"subjectRecords\": 7,\n  \"approvedOneToOneViews\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_career_v137.py",
+        "exitCode": 0,
+        "seconds": 13.777,
+        "output": "PASS prototype v1.37, 68 focused tests and two complete three-shift tours\n"
+      },
+      {
+        "script": "scripts/validate_caste_weapon_references.py",
+        "exitCode": 0,
+        "seconds": 0.129,
+        "output": "{'filmCastesWeaponsProps': 60, 'withNewSources': 52, 'stillUnderReferenced': 8, 'legacyUnverified': 367, 'weaponCandidates': 34, 'webSourcePages': 58}\n"
+      },
+      {
+        "script": "scripts/validate_caste_weapon_sources_v75.py",
+        "exitCode": 0,
+        "seconds": 0.12,
+        "output": "{\"bioformsEnriched\": 26, \"arsenalEnriched\": 32, \"researchEnriched\": 11, \"curatedDossiers\": 55, \"sourcePages\": 36, \"viewsCertified\": 0, \"rightsCleared\": 0}\n"
+      },
+      {
+        "script": "scripts/validate_classic_game_reference_v73.py",
+        "exitCode": 0,
+        "seconds": 0.063,
+        "output": "{\"total\": 130, \"sources\": 45, \"perGame\": {\"AVP99\": 29, \"AVP2MP\": 24, \"AVP2DEMO\": 9, \"AVP2GAME\": 4, \"ALIEN3SMS\": 14, \"ALIEN3GG\": 5, \"ALIEN3NES\": 4, \"ALIEN3GEN\": 6, \"ALIEN3SNES\": 8, \"ALIEN3GB\": 7, \"ALIEN3GUN93\": 9, \"UNLEASH03\": 11}, \"linked\": 16, \"verifiedViews\": 0}\n"
+      },
+      {
+        "script": "scripts/validate_command_v138.py",
+        "exitCode": 0,
+        "seconds": 12.956,
+        "output": "PASS prototype v1.38, 65 focused tests and two full campaigns with a six-person squad\n"
+      },
+      {
+        "script": "scripts/validate_content_archetypes_v142.py",
+        "exitCode": 0,
+        "seconds": 0.067,
+        "output": "PASS archétypes v1.42 : 11 archétypes jouables, 11 factions par rôle, 7 escouades ; règles codées et testées en Node, visuel BLOCKOUT, sources à vérifier sur l'œuvre.\n"
+      },
+      {
+        "script": "scripts/validate_content_armes_v142.py",
+        "exitCode": 0,
+        "seconds": 0.084,
+        "output": "PASS content-armes v1.42 : 20 armes, statuts séparés, source unique, identifiants présents dans le code. Aucune fidélité visuelle certifiée.\n"
+      },
+      {
+        "script": "scripts/validate_content_campagne_apres_v142.py",
+        "exitCode": 0,
+        "seconds": 0.177,
+        "output": "PASS content-campagne-apres v1.42 : 4 secteurs, 4 sorties à 4 objectifs, point à tenir, élite, bilan final, escouade originale, statuts et code concordants\n"
+      },
+      {
+        "script": "scripts/validate_content_cartes_fermees_v142.py",
+        "exitCode": 0,
+        "seconds": 0.324,
+        "output": "PASS cartes fermées v1.42 : 3 cartes (F86, F92, F97), toutes ADAPTED et BLOCKOUT, cadre ['simulation'], statuts ['tested'].\n"
+      },
+      {
+        "script": "scripts/validate_content_cartes_sans_fin_v142.py",
+        "exitCode": 0,
+        "seconds": 0.114,
+        "output": "PASS cartes sans fin v1.42 : 6 variantes, règle de montée et branchement vérifiés\n"
+      },
+      {
+        "script": "scripts/validate_content_castes_v142.py",
+        "exitCode": 0,
+        "seconds": 0.168,
+        "output": "PASS castes v1.42 : 16 entrées (EXT 2, F24 1, F97 2, G13 1, G14 1, G21 3, G23 5, P12 1), 2 comportements nouveaux, visuel BLOCKOUT, sources à vérifier sur l'œuvre.\n"
+      },
+      {
+        "script": "scripts/validate_content_lot2_v142.py",
+        "exitCode": 0,
+        "seconds": 0.068,
+        "output": "OK — second lot v1.42 : 12 castes, 7 armes, 1 carte fermée ; règles testées, visuel BLOCKOUT, tout à vérifier sur l'œuvre.\n"
+      },
+      {
+        "script": "scripts/validate_content_lot3_v142.py",
+        "exitCode": 0,
+        "seconds": 0.054,
+        "output": "OK — troisième lot v1.42 : 7 castes, 4 armes, 12 PNJ (9 testés, 3 inscrits sans code) ; visuel BLOCKOUT, tout à vérifier sur l'œuvre.\n"
+      },
+      {
+        "script": "scripts/validate_content_lot4_v143.py",
+        "exitCode": 0,
+        "seconds": 0.08,
+        "output": "OK — quatrième lot v1.43 : 6 castes, 3 armes, 3 PNJ à poste fixe (3 testés) ; visuel BLOCKOUT, tout à vérifier sur l'œuvre.\n"
+      },
+      {
+        "script": "scripts/validate_cut_sources_v93.py",
+        "exitCode": 0,
+        "seconds": 0.077,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.93\",\n  \"documentedConceptSourcePages\": 20,\n  \"sourceSpecificOrDeveloper\": 18,\n  \"contextOnly\": 2,\n  \"approvedSprites\": 0,\n  \"licensedArtCopied\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_dark_descent_creators_v95.py",
+        "exitCode": 0,
+        "seconds": 0.056,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.95\",\n  \"creatorSources\": 11,\n  \"sourceSubjects\": 13,\n  \"historicalArtTasks\": 125,\n  \"newProductionPNG\": 0,\n  \"newOfficialCastes\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_dossier_fiches_v143.py",
+        "exitCode": 0,
+        "seconds": 0.06,
+        "output": "OK — fiches de Dossier v1.43 : 131 fiches (caste 41, arme 34, archetype 13, faction 18, carte 10, pnj 15) ; BLOCKOUT, tout à vérifier sur l'œuvre ; décompte verrouillé intact.\n"
+      },
+      {
+        "script": "scripts/validate_evidence_batch_v58.py",
+        "exitCode": 0,
+        "seconds": 0.041,
+        "output": "{'referenceRows': 158, 'sourceIds': 46, 'retroPages': 20, 'directImageObservations': 3, 'productionAllowed': 0}\n"
+      },
+      {
+        "script": "scripts/validate_expansion.py",
+        "exitCode": 0,
+        "seconds": 0.041,
+        "output": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified.\n"
+      },
+      {
+        "script": "scripts/validate_expedition_v134.py",
+        "exitCode": 0,
+        "seconds": 6.304,
+        "output": "PASS prototype v1.34: 44 tests Node ciblés {'world-director': 4, 'world-rewards': 7, 'world-signals': 2, 'objective-targeting': 6, 'world-settlement': 3, 'world-extraction': 6, 'world-geometry': 1, 'horde-navigation': 4, 'world-audio': 4, 'arsenal-panel': 7}. Équilibrage humain et fidélité artistique non évalués.\n"
+      },
+      {
+        "script": "scripts/validate_fandom_p0_v96.py",
+        "exitCode": 0,
+        "seconds": 0.075,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.96\",\n  \"P0\": 11,\n  \"nonWikiSourceLinked\": 8,\n  \"wikiOnly\": 3,\n  \"sourceSpecificArtistOrManufacturer\": 2,\n  \"identityGuards\": 8,\n  \"spritesApproved\": 0,\n  \"sha\": \"4c349826eea2c8bc64e3382b0c075aa90ecf8ae4\"\n}\n"
+      },
+      {
+        "script": "scripts/validate_fandom_p1_v97.py",
+        "exitCode": 0,
+        "seconds": 0.1,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.97\",\n  \"P1\": 26,\n  \"manualMechanics\": 4,\n  \"CapcomNamedSheets\": 4,\n  \"sourceLinks\": 32,\n  \"approvedSprites\": 0,\n  \"GitBlob\": \"749ed8fd3b2aa441336a259c1741f19cd1b53a4f\"\n}\n"
+      },
+      {
+        "script": "scripts/validate_fandom_p2_source_v99.py",
+        "exitCode": 0,
+        "seconds": 0.079,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.99\",\n  \"reviewed\": 96,\n  \"wrongSourceCategory\": 44,\n  \"focused\": 25,\n  \"unresolved\": 71,\n  \"existingQAReferenced\": 576,\n  \"spriteApprovals\": 0,\n  \"sha\": \"19b87047659d9709962f905cc6ef5815e60b19b4\"\n}\n"
+      },
+      {
+        "script": "scripts/validate_fandom_p2_v100.py",
+        "exitCode": 0,
+        "seconds": 0.078,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v1.00\",\n  \"originalRecordsReviewed\": 11,\n  \"remaining\": 60,\n  \"approvedSprites\": 0,\n  \"GitBlob\": \"078510635917ba46a396884d7c0531855664698a\"\n}\n"
+      },
+      {
+        "script": "scripts/validate_fandom_p2_v101.py",
+        "exitCode": 0,
+        "seconds": 0.056,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v1.01\",\n  \"inspectedP2\": 60,\n  \"subjectSources\": 34,\n  \"categoryOnly\": 26,\n  \"creatorOrPublisherContext\": 8,\n  \"DBDOutfits\": 4,\n  \"SpritesApproved\": 0,\n  \"GitBlobs\": [\n    \"99c9977063043f17107ffbdba3fcbb910ded0927\",\n    \"893c9e19b0782a505faa77680db4efec187bee57\"\n  ]\n}\n"
+      },
+      {
+        "script": "scripts/validate_fandom_p2_v102.py",
+        "exitCode": 0,
+        "seconds": 0.065,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v1.02\",\n  \"workOrBrandAttributed\": 26,\n  \"stillVisualQA\": 26,\n  \"sourceDirectContext\": 9,\n  \"newProductionAssets\": 0,\n  \"GitBlob\": \"8592887d60fab3d6065dc9d370c9333f11e398e8\"\n}\n"
+      },
+      {
+        "script": "scripts/validate_fandom_p2_v98.py",
+        "exitCode": 0,
+        "seconds": 0.066,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.98\",\n  \"P2Leads\": 128,\n  \"focused\": 21,\n  \"bookTocMatches\": 11,\n  \"categoryOnly\": 96,\n  \"vehiclesCorrected\": 2,\n  \"approvedSprites\": 0,\n  \"GitBlob\": \"10e89e2ce441a556ec7ae9b53951cd337ce377e9\"\n}\n"
+      },
+      {
+        "script": "scripts/validate_fandom_rollup_v103.py",
+        "exitCode": 0,
+        "seconds": 0.078,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v1.03\",\n  \"candidates\": 214,\n  \"P0\": 11,\n  \"P1\": 26,\n  \"P2\": 128,\n  \"P3\": 49,\n  \"oldQA\": 1284,\n  \"approvedSprites\": 0,\n  \"GitBlob\": \"f9428a22d6ff6cdb19ffc5e06802a40a9c028603\"\n}\n"
+      },
+      {
+        "script": "scripts/validate_fandom_v92.py",
+        "exitCode": 0,
+        "seconds": 0.07,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.92\",\n  \"sourceNames\": 214,\n  \"historicJsonCrosscheck\": 97,\n  \"additionalAddendaCrosscheck\": 16,\n  \"newQAOrders\": 1284,\n  \"earthSpeciesLeadCount\": 5,\n  \"approvedSprites\": 0,\n  \"newOfficialCastes\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_film_creatures_v128.py",
+        "exitCode": 0,
+        "seconds": 0.116,
+        "output": "PASS: 9 unchanged v128 PNGs plus 3 v145 draft additions; 4 Big Chap poses missing; 1:1 and animation approval pending\n"
+      },
+      {
+        "script": "scripts/validate_film_multireferences.py",
+        "exitCode": 0,
+        "seconds": 0.076,
+        "output": "{'films': 9, 'records': 129, 'sourcePages': 58, 'observed': 11, 'byFilm': {'F79': 14, 'F86': 18, 'F92': 13, 'F97': 13, 'P12': 14, 'C17': 15, 'F24': 17, 'AVP04': 12, 'AVPR07': 13}}\n"
+      },
+      {
+        "script": "scripts/validate_franchise_catalog.py",
+        "exitCode": 0,
+        "seconds": 0.08,
+        "output": "PASS: 3419 documentary source rows; 233 work leads; 320 research leads; no runtime claims\n"
+      },
+      {
+        "script": "scripts/validate_frontier_v140.py",
+        "exitCode": 0,
+        "seconds": 23.626,
+        "output": "PASS prototype v1.40, 76 focused tests and eight paths to four endings\n30 6 shelter true dawn 3 23\n30 0 tower true echo 3 22\n30 3 shelter false refuge 4 22\n30 6 tower false passage 3 22\n60 6 shelter true dawn 4 23\n60 0 tower true echo 4 22\n60 3 shelter false refuge 4 22\n60 6 tower false passage 4 22\n"
+      },
+      {
+        "script": "scripts/validate_game_asset_evidence_v69.py",
+        "exitCode": 0,
+        "seconds": 0.058,
+        "output": "{'records': 98, 'sources': 51, 'imageObservations': 7, 'linkedV68': 26, 'newBranches': 9}\n"
+      },
+      {
+        "script": "scripts/validate_game_frame_evidence_v74.py",
+        "exitCode": 0,
+        "seconds": 0.07,
+        "output": "{\"repaired\": 87, \"newRecords\": 79, \"sources\": 29, \"thumbnailObservations\": 5, \"families\": {\"EXT03\": 15, \"TRILOGY96\": 16, \"KON90\": 18, \"ED86\": 13, \"ACT86US\": 6, \"MSX87\": 3, \"ACM02PS2\": 8}, \"certifiedAssets\": 0}\n"
+      },
+      {
+        "script": "scripts/validate_game_reference_gaps.py",
+        "exitCode": 0,
+        "seconds": 0.06,
+        "output": "{'games': 17, 'targets': 228, 'sources': 43, 'certified': 0}\n"
+      },
+      {
+        "script": "scripts/validate_game_release_v70.py",
+        "exitCode": 0,
+        "seconds": 0.052,
+        "output": "{\"releaseAdded\": \"Aliens: Fireteam Elite 2 (Aug 25 2026)\", \"total\": 83, \"byGame\": {\"AFE226\": 35, \"FTE21\": 11, \"PRIMAL02\": 11, \"AVP10\": 14, \"DARK23\": 12}, \"patch4Weapons\": 5, \"pathogenWeapons\": 8, \"rightsCleared\": 0}\n"
+      },
+      {
+        "script": "scripts/validate_game_specific_audit_v71.py",
+        "exitCode": 0,
+        "seconds": 0.043,
+        "output": "{\"records\": 87, \"sources\": 28, \"videos\": 14, \"byGame\": {\"ROGUE25\": 22, \"INF11\": 27, \"ACM13\": 22, \"DARK23\": 8, \"PRIMAL02\": 8}, \"verifiedViews\": 0}\n"
+      },
+      {
+        "script": "scripts/validate_gameplay_evenements_v143.py",
+        "exitCode": 0,
+        "seconds": 0.047,
+        "output": "OK gameplay-evenements v1.43 : 2 types d'événement, 5 fenêtres, 6 ordres, 3 moments, 3 régimes ; valeurs PROVISOIRES.\n"
+      },
+      {
+        "script": "scripts/validate_gameplay_gap_v77.py",
+        "exitCode": 0,
+        "seconds": 0.143,
+        "output": "ory-trailer-gameplay-details/;https://blog.fr.playstation.com/2024/10/28/prise-en-main-dalien-rogue-incursion-sur-ps-vr2/;https://alienrogueincursion.com/vr/\",\n      \"independentDomains\": 4,\n      \"sourceIds\": \"ROGUE24_FULL;ROGUE24_DEV;ROGUE24_HANDS;ROGUE24_VR_SITE\",\n      \"atomicParts\": \"body;appendages;attack_telegraph;phase_fx;impact_fx;death\",\n      \"viewsToCapture\": \"front;back;profile_left;profile_right;attack_pose;death_or_discharge\",\n      \"continuityFlags\": \"VR_2024\",\n      \"visualEvidence\": \"gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected\",\n      \"approvedFrames\": 0,\n      \"spriteProductionReady\": false,\n      \"rightsCleared\": false\n    },\n    {\n      \"id\": \"v77-277\",\n      \"gameCode\": \"ROGUE24\",\n      \"name\": \"Ovomorph hatch surface angle\",\n      \"parentName\": \"Ovomorph\",\n      \"kind\": \"spawner\",\n      \"edition\": \"Survios original PS VR2 retail 2024, different Evolved flat-screen 2025\",\n      \"priority\": \"P0_EDITION_OR_IDENTITY\",\n      \"videoAnchor\": \"\",\n      \"sourceUrls\": \"https://www.youtube.com/watch?v=6hz8E9lHGDY;https://blog.playstation.com/2024/11/18/alien-rogue-incursion-new-story-trailer-gameplay-details/;https://blog.fr.playstation.com/2024/10/28/prise-en-main-dalien-rogue-incursion-sur-ps-vr2/;https://alienrogueincursion.com/vr/\",\n      \"independentDomains\": 4,\n      \"sourceIds\": \"ROGUE24_FULL;ROGUE24_DEV;ROGUE24_HANDS;ROGUE24_VR_SITE\",\n      \"atomicParts\": \"idle;held;armed;used;broken\",\n      \"viewsToCapture\": \"front;back;profile_left;profile_right;attack_pose;death_or_discharge\",\n      \"continuityFlags\": \"VR_2024\",\n      \"visualEvidence\": \"gameplay_video_identified_and_text_crosschecked_not_video_frames_inspected\",\n      \"approvedFrames\": 0,\n      \"spriteProductionReady\": false,\n      \"rightsCleared\": false\n    }\n  ]\n}\n"
+      },
+      {
+        "script": "scripts/validate_gameplay_genre2_v143.py",
+        "exitCode": 0,
+        "seconds": 0.438,
+        "output": "PASS gameplay genre2 v1.43 : Survie de 15 minutes, 3 lieux nommés, largage à 40 crédits, toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; carte retournée non codée\n"
+      },
+      {
+        "script": "scripts/validate_gameplay_montages_v143.py",
+        "exitCode": 0,
+        "seconds": 0.299,
+        "output": "OK — montages de terrain v1.43 : 3 recettes, créations originales provisoires, sans visuel propre ni équilibrage mesuré.\n"
+      },
+      {
+        "script": "scripts/validate_gameplay_survie_v143.py",
+        "exitCode": 0,
+        "seconds": 0.215,
+        "output": "PASS gameplay survie v1.43 : 4 ramassages, 16 valeurs de butin, 4 valeurs de purge, toutes PROVISOIRES ; visuel BLOCKOUT\n"
+      },
+      {
+        "script": "scripts/validate_global_batch.py",
+        "exitCode": 0,
+        "seconds": 0.054,
+        "output": "{'sections': 7, 'referenceRows': 336, 'observedViews': 3, 'productionAllowed': 0}\n"
+      },
+      {
+        "script": "scripts/validate_hatchery_art.py",
+        "exitCode": 0,
+        "seconds": 2.663,
+        "output": "582 historical PNGs unchanged + 137 v145 + 5 v146 + 7 v147 PNGs verified (731 total), including superseded full-body Marines.\n"
+      },
+      {
+        "script": "scripts/validate_individual_sprites_v145.py",
+        "exitCode": 0,
+        "seconds": 0.358,
+        "output": "Individual sprites: 151 IDs, 141 unique PNGs; categories {'enemy': 62, 'hero': 25, 'npc': 16, 'prop': 9, 'weapon': 39}; paths, headers, alpha metadata, hashes and offline URLs OK.\n"
+      },
+      {
+        "script": "scripts/validate_individual_sprites_v146.py",
+        "exitCode": 0,
+        "seconds": 0.075,
+        "output": "V146: 5 delivered creature PNGs verified; 1 planned IDs without a new export; four historical Big Chap film poses still absent. Artistic approval and full animation not assessed.\n"
+      },
+      {
+        "script": "scripts/validate_individual_sprites_v147.py",
+        "exitCode": 0,
+        "seconds": 0.091,
+        "output": "V147: 7 PNGs (3 topdown + 4 three-quarter), 1 documented alias; 16 generator outcomes traced, 8 planned views still unavailable. No artistic 1:1 or animation-cycle certification.\n"
+      },
+      {
+        "script": "scripts/validate_isolation2_v94.py",
+        "exitCode": 0,
+        "seconds": 0.085,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.94\",\n  \"name\": \"Alien: Isolation 2\",\n  \"release\": \"TBD\",\n  \"subjects\": 38,\n  \"conditionalQA\": 304,\n  \"sourceUrls\": 9,\n  \"approvedSprites\": 0,\n  \"backlogOriginal\": 125\n}\n"
+      },
+      {
+        "script": "scripts/validate_kestrel_art_v89.py",
+        "exitCode": 0,
+        "seconds": 0.142,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.89\",\n  \"canonicalBlobSHA\": \"c0de18f91ed34878ab48b2d965e9f98f85421615\",\n  \"originalCharacters\": 20,\n  \"animationDirections\": 2016,\n  \"conditionalCreaturePartSlots\": 15456,\n  \"conditionalEnvironmentSlots\": 99,\n  \"totalConditionalSlots\": 15555,\n  \"artFilesProduced\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_konami_p0_v105.py",
+        "exitCode": 0,
+        "seconds": 0.042,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v1.05\",\n  \"historicalP0Refs\": 3,\n  \"plausibleAliases\": 2,\n  \"ambiguous\": 1,\n  \"approvedFrames\": 0,\n  \"GitBlob\": \"a6e2aba068f2305f9548d760d4b8c4c9650e44a0\"\n}\n"
+      },
+      {
+        "script": "scripts/validate_level_monde_quartiers_v144.py",
+        "exitCode": 0,
+        "seconds": 0.559,
+        "output": "PASS level monde quartiers v1.44 : 13 mondes, 78 zones avec grammaire et repères, 33 portes à sceller, 16 conduites de vapeur, flaques d'acide hors extérieur (hadley, hadley-horde, fury161, nostromo, sevastopol, auriga, renaissance), 21 zones éteintes, 7 tableaux, 13 accès verrouillés par objectif ; valeurs du registre de terrain converties, toutes PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur\n"
+      },
+      {
+        "script": "scripts/validate_level_quartiers_cartes_v144.py",
+        "exitCode": 0,
+        "seconds": 22.041,
+        "output": "PASS level quartiers cartes v1.44 : 4 cartes fermées en 3 quartiers (96 × 64, 104 × 70, 96 × 58, 88 × 58), ouverture par balise ou à 5:00, 10:00, 4000 plans valides (0 repli), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur\n"
+      },
+      {
+        "script": "scripts/validate_level_quartiers_derelict_v144.py",
+        "exitCode": 0,
+        "seconds": 20.93,
+        "output": "PASS level quartiers derelict v1.44 : Survie sur le Derelict en 5 quartiers (128 × 88), contrat mission_survival, ouverture à 4:00, 10:00, 16:00, 22:00 ou par commande de sas, 1000 plans valides (0 repli), ni porte ni générateur ni conduite, épave éteinte, 15 œufs dans la soute, trois formes (habillage, contrat distinct, carte sans fin hors de la liste à six), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur\n"
+      },
+      {
+        "script": "scripts/validate_level_quartiers_survies_v144.py",
+        "exitCode": 0,
+        "seconds": 36.87,
+        "output": "PASS level quartiers survies v1.44 : 6 Survies de film et cartes sans fin en 3 ou 4 quartiers (88 × 58, 104 × 70, 96 × 58, 112 × 64, 102 × 64, 116 × 64), ouverture à 4:00, 10:00, 16:00 ou par commande de sas, par paliers [2, 4, 6] en carte sans fin, 6000 plans valides (0 repli), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur\n"
+      },
+      {
+        "script": "scripts/validate_level_quartiers_v144.py",
+        "exitCode": 0,
+        "seconds": 28.545,
+        "output": "PASS level quartiers v1.44 : carte 128 × 88, 5 quartiers, 7 sas, ouverture à 4:00, 10:00, 16:00, 22:00, 1 000 graines valides (0 repli), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur\n"
+      },
+      {
+        "script": "scripts/validate_level_terrain_v144.py",
+        "exitCode": 0,
+        "seconds": 0.962,
+        "output": "PASS level terrain v1.44 : 8 éléments de terrain utilisable, touche T, toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur\n",
+        "initialRun": {
+          "exitCode": 1,
+          "output": "prototype/view.mjs : CROCHET ABSENT « dessinerTerrainEcran(ctx,s,ox,oy,W,H) »\n"
+        },
+        "correction": "Recognize the explicit V147 verticalScale argument on the existing HUD hook without rewriting the V144 data snapshot."
+      },
+      {
+        "script": "scripts/validate_media_asset_evidence_v91.py",
+        "exitCode": 0,
+        "seconds": 0.098,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.91\",\n  \"pinnedBlob\": \"e444e1910d42b14cd5a7429cde3a0d0db6d2c22b\",\n  \"historicalSourceStreams\": 13,\n  \"historicalAssetEvidenceRows\": 1200,\n  \"alreadyDocumentedV90Leads\": 59,\n  \"partiallyObservedThumbnails\": 11,\n  \"missingDirectSourceURLs\": 20,\n  \"certifiedSprites\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_media_originals_v81.py",
+        "exitCode": 0,
+        "seconds": 0.158,
+        "output": "{\n  \"ok\": true,\n  \"v\": \"v0.81\",\n  \"legacyArtTasks\": 125,\n  \"extraMediaArtTasks\": 18,\n  \"productionWorkorders\": 144,\n  \"gameMorphs\": 16,\n  \"weapons\": 2,\n  \"spritesReady\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_media_originals_v82.py",
+        "exitCode": 0,
+        "seconds": 0.187,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.82\",\n  \"prior\": 37,\n  \"v81\": 16,\n  \"v82\": 21,\n  \"effectBundles\": 6,\n  \"certifiedSprites\": 0,\n  \"blob\": \"69f59858301ad94eadb18c68d73483dc16c4dd41\",\n  \"v82Workorders\": 216\n}\n"
+      },
+      {
+        "script": "scripts/validate_mobile_psp_references_v72.py",
+        "exitCode": 0,
+        "seconds": 0.075,
+        "output": "{\"records\": 127, \"games\": 9, \"sourcePages\": 47, \"screens\": 21, \"stages\": 15, \"excludedPSP\": 4, \"productionReady\": 0, \"counts\": {\"PSP07\": 36, \"AVPRM07\": 18, \"UNLEASH03\": 14, \"AVP2DM04\": 10, \"AVPFIGHT04\": 6, \"AVP3DB06\": 10, \"LASTGB93\": 12, \"AVP2PC01\": 15, \"AVP99PC\": 6}}\n"
+      },
+      {
+        "script": "scripts/validate_motion_performance_v129.py",
+        "exitCode": 0,
+        "seconds": 0.045,
+        "output": "PASS: unchanged v129 evidence and exact archived sources; explicit v145 source replacements and PNG manifests; 20 historical A/B samples, gallery, culling and terrain evidence; no new performance or artistic certification\n"
+      },
+      {
+        "script": "scripts/validate_original_castes_v79.py",
+        "exitCode": 0,
+        "seconds": 0.053,
+        "output": "{\"ok\": true, \"mediaVariants\": 37, \"kestrelGameRoles\": 20, \"newCanonicalCastes\": 0, \"sourceGitBlob\": \"b00cc74245a7d688f5ef1e3ff7ff29cef45ed1c3\", \"spritesApproved\": 0}\n"
+      },
+      {
+        "script": "scripts/validate_original_castes_v80.py",
+        "exitCode": 0,
+        "seconds": 0.046,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.80\",\n  \"sourceSha\": \"0b04df6dbab99fe73a3c3d2392aec6bf41ff7e97\",\n  \"mediaResearchDossiers\": 18,\n  \"originalMorphologyBriefs\": 6,\n  \"updatedArtTasks\": 6,\n  \"totalArtTasks\": 125,\n  \"approvedViews\": 0,\n  \"finalSprites\": 0,\n  \"newOfficialCastes\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_production_design.py",
+        "exitCode": 0,
+        "seconds": 0.048,
+        "output": "PASS v0.3 metadata only; no runtime generation or visual/audio validation\n"
+      },
+      {
+        "script": "scripts/validate_production_systems.py",
+        "exitCode": 0,
+        "seconds": 0.043,
+        "output": "PASS production systems metadata only\n"
+      },
+      {
+        "script": "scripts/validate_prototype_v121.py",
+        "exitCode": 0,
+        "seconds": 120.431,
+        "output": ". Équilibrage humain et fidélité artistique non évalués.\nPASS prototype v1.35, 37 targeted tests for Survie and rendering\nPASS prototype v1.36, 47 targeted tests for solo expeditions, vehicles and freight\nPASS prototype v1.37, 68 focused tests and two complete three-shift tours\nPASS prototype v1.38, 65 focused tests and two full campaigns with a six-person squad\nPASS prototype v1.39, 67 focused tests and four complete five-shift campaigns\nPASS prototype v1.40, 76 focused tests and eight paths to four endings\nPASS prototype v1.41, 66 focused tests and 28 control scenarios at 30 and 60 Hz\n30 6 shelter true dawn 3 23\n30 0 tower true echo 3 22\n30 3 shelter false refuge 4 22\n30 6 tower false passage 3 22\n60 6 shelter true dawn 4 23\n60 0 tower true echo 4 22\n60 3 shelter false refuge 4 22\n60 6 tower false passage 4 22\nhadley 30 none 0 playing 64 [ 62, 0, 100 ]\nhadley 30 grid 0 playing 100 [ 31, 0, 62 ]\nhadley 30 loader 0 playing 100 [ 62, 0, 62 ]\nhadley 30 linked 0 playing 100 [ 31, 0, 30.5 ]\nhadley 30 winch 0 playing 100 [ 62, 0, 62 ]\nhadley 30 tour 6 playing 100 [ 62, 0, 62 ]\nhadley-horde 30 convoy 6 playing 100 undefined\nhadley-horde 30 loader 0 lost 0 undefined\nhadley-horde 30 loader 3 playing 100 [ 62, 0, 62 ]\nhadley-horde 30 winch 0 playing 100 [ 62, 0, 62 ]\n30 medical 0 68\n30 medical 6 100\nhadley 60 none 0 playing 55 [ 62, 0, 100 ]\nhadley 60 grid 0 playing 100 [ 31, 0, 62 ]\nhadley 60 loader 0 playing 100 [ 62, 0, 62 ]\nhadley 60 linked 0 playing 100 [ 31, 0, 30.5 ]\nhadley 60 winch 0 playing 100 [ 62, 0, 62 ]\nhadley 60 tour 6 playing 100 [ 62, 0, 62 ]\nhadley-horde 60 convoy 6 playing 100 undefined\nhadley-horde 60 loader 0 lost 0 undefined\nhadley-horde 60 loader 3 playing 100 [ 62, 0, 62 ]\nhadley-horde 60 winch 0 playing 100 [ 62, 0, 62 ]\n60 medical 0 68\n60 medical 6 100\n"
+      },
+      {
+        "script": "scripts/validate_relief_v139.py",
+        "exitCode": 0,
+        "seconds": 16.193,
+        "output": "PASS prototype v1.39, 67 focused tests and four complete five-shift campaigns\n"
+      },
+      {
+        "script": "scripts/validate_response_v141.py",
+        "exitCode": 0,
+        "seconds": 47.144,
+        "output": "PASS prototype v1.41, 66 focused tests and 28 control scenarios at 30 and 60 Hz\nhadley 30 none 0 playing 64 [ 62, 0, 100 ]\nhadley 30 grid 0 playing 100 [ 31, 0, 62 ]\nhadley 30 loader 0 playing 100 [ 62, 0, 62 ]\nhadley 30 linked 0 playing 100 [ 31, 0, 30.5 ]\nhadley 30 winch 0 playing 100 [ 62, 0, 62 ]\nhadley 30 tour 6 playing 100 [ 62, 0, 62 ]\nhadley-horde 30 convoy 6 playing 100 undefined\nhadley-horde 30 loader 0 lost 0 undefined\nhadley-horde 30 loader 3 playing 100 [ 62, 0, 62 ]\nhadley-horde 30 winch 0 playing 100 [ 62, 0, 62 ]\n30 medical 0 68\n30 medical 6 100\nhadley 60 none 0 playing 55 [ 62, 0, 100 ]\nhadley 60 grid 0 playing 100 [ 31, 0, 62 ]\nhadley 60 loader 0 playing 100 [ 62, 0, 62 ]\nhadley 60 linked 0 playing 100 [ 31, 0, 30.5 ]\nhadley 60 winch 0 playing 100 [ 62, 0, 62 ]\nhadley 60 tour 6 playing 100 [ 62, 0, 62 ]\nhadley-horde 60 convoy 6 playing 100 undefined\nhadley-horde 60 loader 0 lost 0 undefined\nhadley-horde 60 loader 3 playing 100 [ 62, 0, 62 ]\nhadley-horde 60 winch 0 playing 100 [ 62, 0, 62 ]\n60 medical 0 68\n60 medical 6 100\n"
+      },
+      {
+        "script": "scripts/validate_retro_source_v104.py",
+        "exitCode": 0,
+        "seconds": 0.061,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v1.04\",\n  \"CapcomNamedPages\": 22,\n  \"KonamiRegionLeads\": 12,\n  \"ApprovedPixels\": 0,\n  \"GitBlobs\": [\n    \"1898aae9cbde8ee63d8661999a2429a646a13764\",\n    \"9624467f76a968243468579445a82297881028ae\"\n  ]\n}\n"
+      },
+      {
+        "script": "scripts/validate_solo_v136.py",
+        "exitCode": 0,
+        "seconds": 4.418,
+        "output": "PASS prototype v1.36, 47 targeted tests for solo expeditions, vehicles and freight\n"
+      },
+      {
+        "script": "scripts/validate_survival_v135.py",
+        "exitCode": 0,
+        "seconds": 4.244,
+        "output": "PASS prototype v1.35, 37 targeted tests for Survie and rendering\n"
+      },
+      {
+        "script": "scripts/validate_survivor_v83.py",
+        "exitCode": 0,
+        "seconds": 0.347,
+        "output": "{\n  \"ok\": true,\n  \"v\": \"v0.83\",\n  \"originalRoleMorphs\": 20,\n  \"newOriginalBriefs\": 14,\n  \"atomicCombatDossiers\": 37,\n  \"atomicWorkorders\": 296,\n  \"v81Legacy\": 144,\n  \"v82Legacy\": 216,\n  \"approvedSprites\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_visual_provenance_v92.py",
+        "exitCode": 0,
+        "seconds": 0.094,
+        "output": "{\n  \"ok\": true,\n  \"version\": \"v0.92\",\n  \"sourceWorkorders\": 1200,\n  \"quarantined\": 194,\n  \"noDirectSource\": 20,\n  \"nameCollisions\": 166,\n  \"thumbnailOnly\": 11,\n  \"legacyArtEntities\": 125,\n  \"licensedSprites\": 0\n}\n"
+      },
+      {
+        "script": "scripts/validate_warrior_remains_v127.py",
+        "exitCode": 0,
+        "seconds": 0.062,
+        "output": "PASS: 3 distinct Warrior remains RGBA exports, masters and reference provenance; artistic review pending\n"
+      }
+    ]
+  },
+  "builds": [
+    {
+      "name": "web",
+      "command": [
+        "python3",
+        "scripts/build_web.py"
+      ],
+      "exitCode": 0,
+      "seconds": 4.893
+    },
+    {
+      "name": "accueil",
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 4.181
+    },
+    {
+      "name": "galerie-marine",
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "galerie-marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.749
+    },
+    {
+      "name": "galerie-creatures",
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "galerie-creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.313
+    },
+    {
+      "name": "galerie-individuels",
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "galerie-individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.339
+    },
+    {
+      "name": "index",
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "index.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 6.2
+    },
+    {
+      "name": "expedition",
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "expedition.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "seconds": 8.492
+    }
+  ],
+  "assetHashChecks": {
+    "webPngs": 7,
+    "offline": [
+      {
+        "page": "galerie-individuels.html",
+        "verifiedPngs": 7,
+        "resourceCount": 153
+      },
+      {
+        "page": "index.html",
+        "verifiedPngs": 7,
+        "resourceCount": 643
+      },
+      {
+        "page": "expedition.html",
+        "verifiedPngs": 7,
+        "resourceCount": 412
+      }
+    ],
+    "passed": true
+  },
+  "inventory": {
+    "runtimePngs": 731,
+    "newPngs": 7,
+    "topdown": 3,
+    "threeQuarter": 4,
+    "aliasReuses": 1
+  },
+  "nativeEvidence": {
+    "projection-renderer-checks.json": {
+      "passed": true,
+      "sha256": "bad1ccfe1f735a144657d4521aa37c33f4d338a5b4303a5923ecce13c8750229"
+    },
+    "gallery-dom-checks.json": {
+      "passed": true,
+      "sha256": "861f289ddaeab0ec7b4fd1a39dc26d5f83f7c00f9a56e1ecc428a2214fa3b686"
+    },
+    "projection-code-checks.json": {
+      "passed": true,
+      "sha256": "68fcafe2928245c8d56d5c01e1ba2a1cca46fce1eaf5438a7baea1f477a9d15f"
+    }
+  },
+  "browser": {
+    "status": "BLOCKED_ENVIRONMENT",
+    "reason": "Chromium executable absent; official Playwright Chromium headless-shell download returned HTTP 403. No alternative CDN used.",
+    "validated": false
+  },
+  "limitations": [
+    "Native Canvas renderer and DOM fixture checks are not a real browser, CSS, touch or network validation.",
+    "No complete authored animation cycle, eight-direction set, metric franchise size or 1:1 artistic certification.",
+    "Actual new three-quarter art covers four subjects; other views and historical scenery have explicit fallbacks."
+  ],
+  "passedLocalGates": true
+}

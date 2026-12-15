@@ -1,0 +1,299 @@
+{
+  "version": 166,
+  "passed": true,
+  "method": "Actual galerie-individuels.mjs, declared DOM fixture, native Canvas and original local PNG decoding",
+  "scope": "Every selected V166 entry at620/350px, ready source, headings and controls, explicit floor/obstacle prop states without generic camera defaults, preserved Auriga west selection and actual mission links",
+  "selectedIds": [
+    "prop_containment_vent__three_quarter_closed",
+    "prop_containment_vent__three_quarter_open",
+    "prop_freight_stack__three_quarter_south"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 3,
+    "newUniquePngs": 3,
+    "aliasEntries": 0,
+    "runtimeEntries": 3,
+    "inspectionOnlyEntries": 0,
+    "newPaths": [
+      "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png",
+      "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png",
+      "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png"
+    ]
+  },
+  "catalog": "247 entrées · 234 fichiers · 176 sujets",
+  "results": [
+    {
+      "id": "prop_containment_vent__three_quarter_closed",
+      "width": 620,
+      "dimensions": [
+        1647,
+        955
+      ],
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.68",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : clapet fermé dessiné depuis le sud, affleurant au sol sous les acteurs, sans miroir. L’interaction de confinement choisit son état. Zénithale : les dessins V109 restent utilisés en mission, sans nouvel export dorsal.",
+      "runtimeUse": "Clapet raccordé · au sol · état fermé",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_containment",
+          "href": "./index.html?contrat=mission_containment&vue=three-quarter",
+          "note": "Clapet affleurant du conduit : ouvert au départ, fermé par l’interaction de confinement. Son corps reste au sol sous les acteurs ; la vue zénithale garde les deux dessins V109. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_containment_vent__three_quarter_open",
+      "width": 620,
+      "dimensions": [
+        1647,
+        955
+      ],
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.68",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : clapet ouvert dessiné depuis le sud, affleurant au sol sous les acteurs, sans miroir. L’interaction de confinement choisit son état. Zénithale : les dessins V109 restent utilisés en mission, sans nouvel export dorsal.",
+      "runtimeUse": "Clapet raccordé · au sol · état ouvert",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_containment",
+          "href": "./index.html?contrat=mission_containment&vue=three-quarter",
+          "note": "Clapet affleurant du conduit : ouvert au départ, fermé par l’interaction de confinement. Son corps reste au sol sous les acteurs ; la vue zénithale garde les deux dessins V109. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_freight_stack__three_quarter_south",
+      "width": 620,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "path": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.54",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : pile fixe dessinée depuis le sud, sans miroir. La palette couvre son emprise existante de trois cases sur trois ; les acteurs passent devant ou derrière son volume. Zénithale : le dessin V114 reste utilisé en mission, sans nouvel export dorsal.",
+      "runtimeUse": "Fret raccordé · profondeur des acteurs",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Deux piles de fret fixes sur le quai. La palette reste dans son emprise bloquée de trois cases sur trois et son volume suit la profondeur des acteurs. La vue zénithale garde le dessin V114. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Deux piles de fret fixes sur le quai. La palette reste dans son emprise bloquée de trois cases sur trois et son volume suit la profondeur des acteurs. La vue zénithale garde le dessin V114. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_hangar_patrol",
+          "href": "./index.html?contrat=mission_hangar_patrol&vue=three-quarter",
+          "note": "Deux piles de fret fixes sur le quai. La palette reste dans son emprise bloquée de trois cases sur trois et son volume suit la profondeur des acteurs. La vue zénithale garde le dessin V114. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_containment_vent__three_quarter_closed",
+      "width": 350,
+      "dimensions": [
+        1647,
+        955
+      ],
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.68",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : clapet fermé dessiné depuis le sud, affleurant au sol sous les acteurs, sans miroir. L’interaction de confinement choisit son état. Zénithale : les dessins V109 restent utilisés en mission, sans nouvel export dorsal.",
+      "runtimeUse": "Clapet raccordé · au sol · état fermé",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_containment",
+          "href": "./index.html?contrat=mission_containment&vue=three-quarter",
+          "note": "Clapet affleurant du conduit : ouvert au départ, fermé par l’interaction de confinement. Son corps reste au sol sous les acteurs ; la vue zénithale garde les deux dessins V109. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_containment_vent__three_quarter_open",
+      "width": 350,
+      "dimensions": [
+        1647,
+        955
+      ],
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.68",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : clapet ouvert dessiné depuis le sud, affleurant au sol sous les acteurs, sans miroir. L’interaction de confinement choisit son état. Zénithale : les dessins V109 restent utilisés en mission, sans nouvel export dorsal.",
+      "runtimeUse": "Clapet raccordé · au sol · état ouvert",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_containment",
+          "href": "./index.html?contrat=mission_containment&vue=three-quarter",
+          "note": "Clapet affleurant du conduit : ouvert au départ, fermé par l’interaction de confinement. Son corps reste au sol sous les acteurs ; la vue zénithale garde les deux dessins V109. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_freight_stack__three_quarter_south",
+      "width": 350,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "path": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×2.08",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : pile fixe dessinée depuis le sud, sans miroir. La palette couvre son emprise existante de trois cases sur trois ; les acteurs passent devant ou derrière son volume. Zénithale : le dessin V114 reste utilisé en mission, sans nouvel export dorsal.",
+      "runtimeUse": "Fret raccordé · profondeur des acteurs",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_extract",
+          "href": "./index.html?contrat=mission_extract&vue=three-quarter",
+          "note": "Deux piles de fret fixes sur le quai. La palette reste dans son emprise bloquée de trois cases sur trois et son volume suit la profondeur des acteurs. La vue zénithale garde le dessin V114. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Deux piles de fret fixes sur le quai. La palette reste dans son emprise bloquée de trois cases sur trois et son volume suit la profondeur des acteurs. La vue zénithale garde le dessin V114. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_hangar_patrol",
+          "href": "./index.html?contrat=mission_hangar_patrol&vue=three-quarter",
+          "note": "Deux piles de fret fixes sur le quai. La palette reste dans son emprise bloquée de trois cases sur trois et son volume suit la profondeur des acteurs. La vue zénithale garde le dessin V114. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "166",
+      "projection": "topdown",
+      "selectedIds": []
+    },
+    {
+      "batch": "166",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "prop_containment_vent__three_quarter_closed",
+        "prop_containment_vent__three_quarter_open",
+        "prop_freight_stack__three_quarter_south"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "enemy",
+    "clearsOldLink": true
+  },
+  "propStates": [
+    {
+      "id": "prop_containment_vent__three_quarter_closed",
+      "propState": "closed",
+      "caption": "État fermé",
+      "legacyCatalogueAliasAdded": false
+    },
+    {
+      "id": "prop_containment_vent__three_quarter_open",
+      "propState": "open",
+      "caption": "État ouvert",
+      "legacyCatalogueAliasAdded": false
+    },
+    {
+      "id": "prop_freight_stack__three_quarter_south",
+      "propState": "fixed",
+      "caption": "Pile de fret · fixe",
+      "legacyCatalogueAliasAdded": false
+    }
+  ],
+  "inheritedAurigaWestPreserved": true,
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture. No real profile accessed.",
+  "browserStatus": "NOT_RUN: these fixtures do not certify browser layout, CSS, HTTP, phone performance or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        1034
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        1034
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this report."
+}

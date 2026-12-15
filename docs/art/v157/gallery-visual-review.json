@@ -1,0 +1,132 @@
+{
+  "version": 157,
+  "reviewDate": "2026-12-14",
+  "reviewer": "call_references_subagent",
+  "method": "Inspection visuelle des deux planches produites par le module galerie réel via interfaces DOM de test et Canvas natif.",
+  "result": "Aucun défaut de rendu bloquant observé dans les deux planches natives; aucune modification de prototype nécessaire.",
+  "previews": [
+    {
+      "path": "docs/art/v157/gallery-oblique.png",
+      "sha256": "b6a0bb525c7c259e52ac5ec5dcca9dfda300c0ef803e65cff0b703edde504a43",
+      "dimensions": [
+        1280,
+        1504
+      ],
+      "fixtureCanvasWidth": 620,
+      "visuallyInspected": true
+    },
+    {
+      "path": "docs/art/v157/gallery-oblique-narrow.png",
+      "sha256": "4c5865b9db500f066086b8c4669d7c16ce41658e692b0f8d1d4585ba5657f5f9",
+      "dimensions": [
+        740,
+        1504
+      ],
+      "fixtureCanvasWidth": 350,
+      "visuallyInspected": true
+    }
+  ],
+  "observations": [
+    {
+      "check": "cadrage_large",
+      "result": "observed",
+      "detail": "À 620 pixels, Call, le cadreur et le commando réemployé sont complets, y compris les pieds et accessoires. APC, nacelles, queues et trois patins du Cheyenne posé restent dans leur canevas."
+    },
+    {
+      "check": "cadrage_etroit",
+      "result": "observed",
+      "detail": "À 350 pixels, les six silhouettes restent entières. Les personnages sont limités par la hauteur disponible; les véhicules se réduisent avec la largeur sans étirement visible."
+    },
+    {
+      "check": "direction_et_etat",
+      "result": "observed",
+      "detail": "Les trois véhicules regardent à gauche/ouest. Le Cheyenne en vol n’a aucun pied sorti; la version posée conserve trois appuis. Les 02 se lisent normalement dans les planches."
+    },
+    {
+      "check": "alpha_composite",
+      "result": "observed",
+      "detail": "Le damier reste visible jusqu’aux contours utiles, entre les appuis et autour des accessoires. Aucun fond rectangulaire ni halo diffus évident dans ces rendus."
+    },
+    {
+      "check": "compte_et_reemploi",
+      "result": "verified",
+      "detail": "Les en-têtes indiquent six entrées, cinq nouveaux PNG et un réemploi. Le chef de récupération utilise le PNG V154 du commando dont les octets et le SHA restent inchangés."
+    },
+    {
+      "check": "repere_ancrage",
+      "result": "observed_with_limit",
+      "detail": "Les croix d’ancrage sont visibles; leur placement ne constitue pas une validation des contacts au sol ni des dimensions du monde en jeu."
+    }
+  ],
+  "automatedEvidence": {
+    "galleryReport": "docs/art/v157/gallery-dom-checks.json",
+    "gallerySelections": 12,
+    "fixtureWidths": [
+      620,
+      350
+    ],
+    "catalog": "205 entrées · 193 fichiers · 168 sujets",
+    "assetAccounting": {
+      "catalogEntriesAdded": 6,
+      "newPngs": 5,
+      "historicalReuses": 1,
+      "newPaths": [
+        "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+        "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+        "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+        "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+        "assets/vehicles/individual_v157/ud4l__three_quarter_west.png"
+      ],
+      "reuse": {
+        "id": "fr_wy_recovery_lead__three_quarter_east",
+        "reuseOf": "fr_wy_commando__three_quarter_east",
+        "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+        "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+      }
+    },
+    "vehicleLabels": "Ouest; secteur ±7,5°; APC au sol sans train d’atterrissage; Cheyenne vol ou au sol, train sorti.",
+    "galleryMissionLinks": "Les six entrées ont une destination réelle, avec vue=three-quarter. Les notes véhicule précisent cap ouest ±7,5° et le bon état.",
+    "bundledReport": "docs/art/v157/build-validation.json#bundledMissionNavigation",
+    "bundledDestinationChecks": 243,
+    "v157DestinationChecks": 6,
+    "standalonePagesPresent": 6,
+    "webAnchorsVerified": {
+      "mission-launch": "./index.html",
+      "world-launch": "./expedition.html"
+    },
+    "allSixSourceSpriteHashesUnchanged": true
+  },
+  "scripts": [
+    {
+      "path": "scripts/check_projection_gallery_v157.mjs",
+      "sha256": "5bcf3b792b688f96c676e27ff3672c2844e6b8c3083d186f4bc39a956597493e"
+    },
+    {
+      "path": "scripts/check_bundled_navigation_v157.mjs",
+      "sha256": "931e9e546b30714d89f6bbd57d0639520784e165a96a8ee4fb81802e43db6693"
+    }
+  ],
+  "historicalScripts": [
+    {
+      "path": "scripts/check_projection_gallery_v156.mjs",
+      "sha256": "399626d7ac4ccf9f8b3fe82928b4f9558da0758688b43da12c0b90afbbadc507",
+      "unchangedFromHead": true
+    },
+    {
+      "path": "scripts/check_bundled_navigation_v156.mjs",
+      "sha256": "d04f6da4f7ea5366908270fcadd8d27f4f779a4a0442af62a29b0975f5f6cd9d",
+      "unchangedFromHead": true
+    }
+  ],
+  "blockingIssues": [],
+  "browserValidated": false,
+  "userApproved": false,
+  "oneToOneCertified": false,
+  "limits": [
+    "Les images sont des rendus Canvas natifs, pas des captures de navigateur. Les interfaces DOM sont des objets de test; CSS, interactions navigateur et jeu complet n’ont pas été contrôlés par ces scripts.",
+    "Le test de liens utilise un profil synthétique valide avec sept chapitres gagnés, puis un profil verrouillé dans le contrôle de navigation. Aucune sauvegarde utilisateur n’est lue ou écrite.",
+    "Le contrôle web porte sur les ancres HTML réelles et la présence de leurs destinations. Le module de navigation exécuté est celui extrait du paquet autonome.",
+    "Les écarts artistiques de costume, de géométrie et de proportions restent ceux des audits de production; cette inspection de galerie ne les approuve pas en 1:1.",
+    "Les écritures de cette tâche sont limitées aux nouveaux scripts V157, aux preuves et rapports V157, et à la section bundledMissionNavigation du rapport de build existant. Aucun script historique ni prototype modifié."
+  ]
+}

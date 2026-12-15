@@ -1,0 +1,264 @@
+{
+  "version": 161,
+  "reviewedAtUtc": "2026-12-14T07:58:40.543877+00:00",
+  "reviewAgent": "/root/review_v160",
+  "scope": "Independent visual inspection of four source PNGs and pixel analysis only; no generation, retouch, runtime edit, browser playtest or V161 publication.",
+  "sourceWork": "ORI",
+  "sourceCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+  "verdict": "RETAIN_FOR_RUNTIME_REVIEW_PENDING",
+  "artisticallyApproved": false,
+  "certified1to1": false,
+  "mandatoryCorrections": [],
+  "files": {
+    "intact_dorsal": {
+      "path": "assets/props/individual_v145/prop_base_generator.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "c64b7661b2f0478d0a59a0b2bdf638f6196a548d6ce03149e313ecc16c1898b1",
+      "alphaBounds32": [
+        94,
+        96,
+        1159,
+        1141
+      ],
+      "alphaBounds1": [
+        0,
+        0,
+        1251,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaAtCanvasEdges": {
+        "countAtLeast32": 0,
+        "countNonzero": 540,
+        "maxAlpha": 2
+      },
+      "alphaCounts": {
+        "zero": 552541,
+        "low1to31": 30278,
+        "atLeast32": 989697
+      },
+      "silhouetteCentroid32": [
+        626.2672353255592,
+        617.5760894495992
+      ],
+      "saturatedLeftRegionAtAlpha32": 0
+    },
+    "destroyed_dorsal": {
+      "path": "assets/props/individual_v145/prop_base_generator_destroyed.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "a5b210cdfbc66e3c83c9f45e44c4042956e9a27e0b50a9fe534428b97813ad7b",
+      "alphaBounds32": [
+        93,
+        94,
+        1157,
+        1141
+      ],
+      "alphaBounds1": [
+        0,
+        15,
+        1236,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaAtCanvasEdges": {
+        "countAtLeast32": 0,
+        "countNonzero": 265,
+        "maxAlpha": 1
+      },
+      "alphaCounts": {
+        "zero": 557825,
+        "low1to31": 21839,
+        "atLeast32": 992852
+      },
+      "silhouetteCentroid32": [
+        625.8998138695395,
+        617.2967199542329
+      ],
+      "saturatedLeftRegionAtAlpha32": 0
+    },
+    "intact_oblique": {
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161",
+      "alphaBounds32": [
+        78,
+        178,
+        1231,
+        1038
+      ],
+      "alphaBounds1": [
+        0,
+        0,
+        1292,
+        1199
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaAtCanvasEdges": {
+        "countAtLeast32": 0,
+        "countNonzero": 87,
+        "maxAlpha": 1
+      },
+      "alphaCounts": {
+        "zero": 773378,
+        "low1to31": 14951,
+        "atLeast32": 784759
+      },
+      "silhouetteCentroid32": [
+        659.311187256215,
+        611.6698425886163
+      ],
+      "saturatedLeftRegionAtAlpha32": 0,
+      "marginsPixels32": {
+        "left": 78,
+        "right": 81,
+        "top": 178,
+        "bottom": 161
+      },
+      "marginFractions32": {
+        "left": 0.05945121951219512,
+        "right": 0.06173780487804878,
+        "top": 0.14845704753961636,
+        "bottom": 0.13427856547122602
+      }
+    },
+    "destroyed_oblique": {
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68",
+      "alphaBounds32": [
+        75,
+        177,
+        1232,
+        1036
+      ],
+      "alphaBounds1": [
+        31,
+        0,
+        1276,
+        1199
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaAtCanvasEdges": {
+        "countAtLeast32": 0,
+        "countNonzero": 56,
+        "maxAlpha": 1
+      },
+      "alphaCounts": {
+        "zero": 770699,
+        "low1to31": 14329,
+        "atLeast32": 788060
+      },
+      "silhouetteCentroid32": [
+        659.2084333680176,
+        609.0616095221176
+      ],
+      "saturatedLeftRegionAtAlpha32": 0,
+      "marginsPixels32": {
+        "left": 75,
+        "right": 80,
+        "top": 177,
+        "bottom": 163
+      },
+      "marginFractions32": {
+        "left": 0.057164634146341466,
+        "right": 0.06097560975609756,
+        "top": 0.14762301918265222,
+        "bottom": 0.1359466221851543
+      }
+    }
+  },
+  "stateRegistration": {
+    "sameCanvas": true,
+    "silhouetteIoU32": 0.9910512643934254,
+    "centroidDeltaDestroyedMinusIntactPixels32": [
+      -0.10275388819741238,
+      -2.6082330664987694
+    ],
+    "anchorPixels": [
+      656.0,
+      755.37
+    ]
+  },
+  "statusLight": {
+    "centerPixels": [
+      638.0,
+      492.0
+    ],
+    "radiusPixels": [
+      88.0,
+      46.0
+    ],
+    "centerRgbaIntact": [
+      133,
+      138,
+      110,
+      253
+    ],
+    "centerRgbaDestroyed": [
+      190,
+      187,
+      193,
+      253
+    ],
+    "visualFinding": "The declared centre lies within the central glass. The smaller ellipse fits inside the ring; the destroyed state must suppress live status light. Pixel-space placement is coherent, runtime overlay still depends on the renderer."
+  },
+  "visualChecks": [
+    {
+      "check": "original_design_identity",
+      "result": "PASS_WITH_LIMITS",
+      "finding": "Octagonal gray-green lid, central glass and bolted ring, four cardinal ring tabs, four lid clamps, four top service panels, four corner flexible hoses, three large cooling fins on each side, three slots in each opposed vent and two opposed yellow-black hazard bands are retained."
+    },
+    {
+      "check": "oblique_camera",
+      "result": "PASS_VISUAL_ONLY",
+      "finding": "The oblique render reveals the front and right vertical walls while compressing the circular window into an ellipse. It reads as three-quarter terrain artwork. The claimed 35-degree camera is not certified from a 2D generated image."
+    },
+    {
+      "check": "state_damage_continuity",
+      "result": "PASS_WITH_LIMITS",
+      "finding": "The destroyed state preserves camera and footprint, darkens and fractures the central glass, carries the two main diagonal hull fractures, bends the side fins and includes two exposed-wire openings corresponding to the historical destroyed design."
+    },
+    {
+      "check": "transparency",
+      "result": "PASS_WITH_LOW_ALPHA_RESIDUE",
+      "finding": "No alpha>=32 pixel reaches the canvas edge. The coloured fringe apparent in the raw image preview is confined to very low-alpha pixels; no strongly saturated contour pixels survive alpha>=32 in the left-edge region. Raw files retain faint alpha noise to some canvas edges. This is not a claim of mathematically empty full margins."
+    },
+    {
+      "check": "anchor_and_status_marker",
+      "result": "COHERENT_ESTIMATE",
+      "finding": "Shared anchor and canvas avoid a state-dependent placement jump. The anchor is an estimated footprint centre, not a 3D-calibrated ground point. The status ellipse is centred on the physical window."
+    }
+  ],
+  "limitations": [
+    "Vertical side-wall service panels are original reconstruction because the V145 references only show the top.",
+    "The corrected camera appears coherent but cannot certify orthographic projection or exact angle.",
+    "Side margins are about 5.7–6.2 percent and below the requested 8 percent; the useful silhouette is not clipped.",
+    "Low-alpha residues exist beyond the useful silhouette. Both selected V161 files have some canvas-edge pixels at alpha 1; assess only with proper alpha compositing.",
+    "One image per state; no authored turnaround, destruction animation or directional sequence.",
+    "The independent review inspects source files, not browser gameplay, CSS or device performance."
+  ]
+}

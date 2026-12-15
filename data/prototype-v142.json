@@ -1,0 +1,163 @@
+{
+  "version": "1.42",
+  "note": "Héros ajoutés en v1.42 (BL-LORE-20). Les noms viennent d'Aliens (1986) ; passifs et capacités sont des règles originales du jeu. Aucun dessin propre : le dessin de Marine existant est réutilisé. Non équilibré, non vérifié en partie complète.",
+  "heroAbilities": [
+    {
+      "crewId": "carter_burke",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "+8 % d'XP",
+      "activeId": "calculated_retreat",
+      "cooldownSeconds": 45,
+      "durationSeconds": 4,
+      "prototype_status": "prototype_coded"
+    },
+    {
+      "crewId": "spunkmeyer",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "rechargement 12 % plus rapide",
+      "activeId": "loadmaster",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded"
+    },
+    {
+      "crewId": "wierzbowski",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "−10 % de dégâts reçus",
+      "activeId": "barrage",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded"
+    },
+    {
+      "crewId": "crowe",
+      "canon": "film_character_gameplay_adaptation",
+      "passive": "rayon des explosions +10 %",
+      "activeId": "vanguard",
+      "cooldownSeconds": 45,
+      "durationSeconds": 5,
+      "prototype_status": "prototype_coded"
+    },
+    {
+      "crewId": "arch_apc_driver",
+      "canon": "original",
+      "passive": "−8 % de dégâts reçus",
+      "activeId": "armored_push",
+      "cooldownSeconds": 50,
+      "durationSeconds": 5,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_ship_armorer",
+      "canon": "original",
+      "passive": "rechargement 10 % plus rapide",
+      "activeId": "ammo_run",
+      "cooldownSeconds": 55,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_synth_2122",
+      "canon": "original",
+      "passive": "−10 % de dégâts reçus",
+      "activeId": "cold_analysis",
+      "cooldownSeconds": 45,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_synth_2093",
+      "canon": "original",
+      "passive": "+6 % d'XP",
+      "activeId": "survey_scan",
+      "cooldownSeconds": 50,
+      "durationSeconds": 8,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_synth_2142",
+      "canon": "original",
+      "passive": "insensible à l'acide au sol",
+      "activeId": "directive_lock",
+      "cooldownSeconds": 55,
+      "durationSeconds": 5,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_inmate",
+      "canon": "original",
+      "passive": "vitesse de déplacement +6 %",
+      "activeId": "bait_run",
+      "cooldownSeconds": 40,
+      "durationSeconds": 4,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_tug_crew",
+      "canon": "original",
+      "passive": "toutes les armes tirent 6 % plus vite",
+      "activeId": "bulkhead_drill",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_expedition_scientist",
+      "canon": "original",
+      "passive": "+10 % d'XP",
+      "activeId": "field_treatment",
+      "cooldownSeconds": 55,
+      "durationSeconds": 0,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_scavenger",
+      "canon": "original",
+      "passive": "portée des armes +10 %",
+      "activeId": "jury_rig",
+      "cooldownSeconds": 45,
+      "durationSeconds": 5,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_colonist",
+      "canon": "original",
+      "passive": "régénère 1 PV toutes les 4 s",
+      "activeId": "camp_stand",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    },
+    {
+      "crewId": "arch_company_scientist",
+      "canon": "original",
+      "passive": "+6 % de dégâts",
+      "activeId": "containment_protocol",
+      "cooldownSeconds": 50,
+      "durationSeconds": 6,
+      "prototype_status": "prototype_coded",
+      "lot": "BL-LORE-22",
+      "registry": "data/content-archetypes.v142.json"
+    }
+  ]
+}

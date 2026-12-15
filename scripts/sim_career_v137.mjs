@@ -6,6 +6,7 @@ import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 import {hadley as world} from "../prototype/world-hadley.mjs";
 import {stepWorld,boardOrLeave,interact,encodeWorld,decodeWorld,nextGoal} from "../prototype/world-engine.mjs";
+import {chooseHorde} from "../prototype/world-horde.mjs";
 import {commandSquad,squadSummary} from "../prototype/world-squad.mjs";
 import {stowedFreight,passageBlocked,heldCrate} from "../prototype/world-freight.mjs";
 import {careerReady,careerReport,startCareer,advanceCareer,trainMember} from "../prototype/world-career.mjs";
@@ -15,7 +16,8 @@ import {runOperations} from "./pilot_operations_v137.mjs";
 export function tour(hz,{crew=3,prepare,observe,fortify}={}){
   let s=startCareer(world),restores=0;
   const rows=[];
-  const tick=(input={},n=1)=>{for(let i=0;i<n;i++)stepWorld(world,s,input,1/hz);};
+  const tick=(input={},n=1)=>{for(let i=0;i<n;i++){stepWorld(world,s,input,1/hz);while(s.horde?.offers.length)chooseHorde(s,0); // BL-LORE-18 : le pilote prend la première carte de niveau.
+  }};
   function resume(){
     const saved=encodeWorld(s);
     s=decodeWorld(saved,world);

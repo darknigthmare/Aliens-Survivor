@@ -1,0 +1,225 @@
+{
+  "id": "gameplay-evenements.v143",
+  "version": "1.43",
+  "statut": "prototype_blockout",
+  "statut_valeurs": "PROVISOIRE",
+  "source": "docs/bible/179_ECART_GENRE_SURVIVOR.md §3 (événements de vague annoncés ; modificateurs gagnés en partie)",
+  "nature": "création originale du projet ; aucun nom, texte ou visuel repris d'un film ou d'un autre jeu",
+  "portee": {
+    "contrats": [
+      "mission_survival",
+      "Survies de film (franchise-roster.mjs)"
+    ],
+    "exclus": [
+      "défi quotidien",
+      "Survie convoi APC",
+      "Survie sans fin",
+      "Extraction"
+    ],
+    "activation": "option de création evenementsV143 (activée par la vue) ; sans elle la partie n'a ni événements ni ordres",
+    "generateur": "dérivé de la graine (étiquette survie-v143) ; le générateur du moteur n'est ni lu ni modifié"
+  },
+  "modules": [
+    "prototype/survie-evenements-v143.mjs",
+    "prototype/survie-ordres-v143.mjs",
+    "prototype/survie-v143-panel.mjs"
+  ],
+  "evenements": {
+    "preavis_secondes": 30,
+    "fenetres_minutes": [
+      [
+        4,
+        6
+      ],
+      [
+        8,
+        10,
+        12
+      ],
+      [
+        14,
+        16,
+        18
+      ],
+      [
+        20,
+        22
+      ],
+      [
+        26,
+        28
+      ]
+    ],
+    "palier_secondes": 300,
+    "reserve_sous_plafond": 1,
+    "caps": [
+      "est",
+      "sud-est",
+      "sud",
+      "sud-ouest",
+      "ouest",
+      "nord-ouest",
+      "nord",
+      "nord-est"
+    ],
+    "silence_radio": "sous la directive Silence radio, l'annonce ne donne ni type ni direction",
+    "types": [
+      {
+        "id": "encerclement",
+        "label": "Encerclement par les conduits",
+        "description": "Anneau de contacts tombés des conduits autour du Marine, avec une brèche annoncée par son cap.",
+        "type_ennemi": "warrior en Aliens (1986) ; base de la horde dans une Survie de film",
+        "valeurs": {
+          "base": 12,
+          "parPalier": 2,
+          "rayons": [
+            260,
+            300,
+            220,
+            340,
+            180
+          ],
+          "breche": 80
+        }
+      },
+      {
+        "id": "ruee",
+        "label": "Ruée de parasites",
+        "description": "Nuée rapide venue d'un seul côté, annoncée par son côté d'arrivée.",
+        "type_ennemi": "hugger si le contrat l'admet ; sinon base de la horde du film",
+        "valeurs": {
+          "base": 10,
+          "parPalier": 1,
+          "distances": [
+            320,
+            280,
+            360,
+            240,
+            400
+          ],
+          "largeur": 320
+        }
+      }
+    ]
+  },
+  "ordres": {
+    "moments_secondes": [
+      390,
+      810,
+      1230
+    ],
+    "choix_proposes": 2,
+    "cumul": "les ordres s'ajoutent aux directives choisies avant le départ ; facteurs multipliés entre eux",
+    "regimes": {
+      "liste": [
+        "libre",
+        "sanction",
+        "impose"
+      ],
+      "regle": "imposé si alerte courante >= alerteImpose ou rang >= rangImpose (troisième ordre) ; sinon sanction si alerte courante >= alerteSanction ou refus antérieurs >= refusSanction ; sinon libre",
+      "libre": "deux ordres proposés ; refus sans coût",
+      "sanction": "deux ordres proposés ; chaque refus multiplie les crédits de fin de partie par sanctionCredits",
+      "impose": "un seul ordre, appliqué après accusé de réception ; refus impossible",
+      "seuils": {
+        "alerteSanction": 2,
+        "refusSanction": 1,
+        "alerteImpose": 4,
+        "rangImpose": 2,
+        "sanctionCredits": 0.9
+      }
+    },
+    "effets": {
+      "multiplicatifs": [
+        "credits",
+        "apparitions",
+        "degats",
+        "recharge",
+        "soins",
+        "renfort"
+      ],
+      "additifs": [
+        "preavis",
+        "soinImmediat"
+      ]
+    },
+    "registre": [
+      {
+        "id": "ordre_prime_risque",
+        "label": "Prime de risque",
+        "avantage": "Crédits de fin de partie +20 %",
+        "cout": "Apparitions +15 %",
+        "texte": "Le site reste classé prioritaire. La prime est versée aux effectifs présents à l'extraction.",
+        "effets": {
+          "credits": 1.2,
+          "apparitions": 1.15
+        },
+        "statut": "PROVISOIRE"
+      },
+      {
+        "id": "ordre_dotation_renforcee",
+        "label": "Dotation renforcée",
+        "avantage": "Dégâts +15 %",
+        "cout": "Rechargement 25 % plus long",
+        "texte": "Munitions à charge majorée débloquées. Les incidents d'alimentation sont à la charge de l'opérateur.",
+        "effets": {
+          "degats": 1.15,
+          "recharge": 1.25
+        },
+        "statut": "PROVISOIRE"
+      },
+      {
+        "id": "ordre_rendement_prioritaire",
+        "label": "Rendement prioritaire",
+        "avantage": "Dégâts +12 %",
+        "cout": "Soins reçus −30 %",
+        "texte": "Les consommables médicaux sont réaffectés au maintien de la cadence opérationnelle.",
+        "effets": {
+          "degats": 1.12,
+          "soins": 0.7
+        },
+        "statut": "PROVISOIRE"
+      },
+      {
+        "id": "ordre_ravitaillement_conditionnel",
+        "label": "Ravitaillement conditionnel",
+        "avantage": "Soin immédiat de 40 PV",
+        "cout": "Apparitions +10 %",
+        "texte": "Largage médical autorisé. Le bruit du largage est considéré comme un risque accepté.",
+        "effets": {
+          "soinImmediat": 40,
+          "apparitions": 1.1
+        },
+        "statut": "PROVISOIRE"
+      },
+      {
+        "id": "ordre_ecoute_prolongee",
+        "label": "Écoute prolongée",
+        "avantage": "Préavis des événements +15 s",
+        "cout": "Dégâts −8 %",
+        "texte": "Une part de l'alimentation des armes est dérivée vers les capteurs du secteur.",
+        "effets": {
+          "preavis": 15,
+          "degats": 0.92
+        },
+        "statut": "PROVISOIRE"
+      },
+      {
+        "id": "ordre_secteur_concede",
+        "label": "Secteur concédé",
+        "avantage": "Crédits de fin de partie +15 %",
+        "cout": "Événements de vague renforcés de 40 %",
+        "texte": "Les conduits du secteur ne seront pas scellés. La perte du secteur est provisionnée.",
+        "effets": {
+          "credits": 1.15,
+          "renfort": 1.4
+        },
+        "statut": "PROVISOIRE"
+      }
+    ]
+  },
+  "limites": [
+    "valeurs non mesurées en partie réelle",
+    "présentation blockout : formes géométriques et texte",
+    "non vérifié en navigateur"
+  ]
+}

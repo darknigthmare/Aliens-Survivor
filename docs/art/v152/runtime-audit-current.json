@@ -1,0 +1,5196 @@
+{
+  "version": 152,
+  "date": "2026-12-13",
+  "baselineCommit": "f4c05b5a1ab45709127a1d207bea44e1bbac8f45",
+  "scope": "Current assembled V145–V152 individual catalogue. Dynamically imported spriteMissionPresence is evaluated for all 182 current entries. Every referenced PNG exists. The three V152 files match their manifest hashes and resolve as their subject's current three-quarter view. This is eligibility and navigation coverage, not a simultaneous-spawn or browser-readiness claim.",
+  "method": {
+    "registry": "prototype/individual-sprite-registry-current.mjs",
+    "presenceFunction": "spriteMissionPresence",
+    "presenceModule": "prototype/individual-sprite-missions-v151.mjs",
+    "projectionFunction": "individualSpriteForView",
+    "projectionModule": "prototype/individual-sprites-v145.mjs",
+    "batchEntryCounts": {
+      "145": 151,
+      "146": 5,
+      "147": 8,
+      "148": 4,
+      "149": 2,
+      "150": 6,
+      "151": 3,
+      "152": 3
+    },
+    "browserImageReadinessMeasured": false,
+    "newEntryHashesVerified": true
+  },
+  "totals": {
+    "entries": 182,
+    "distinctSubjects": 162,
+    "uniquePaths": 171,
+    "runtimeEligibleEntries": 175,
+    "inspectionOnlyEntries": 6,
+    "briefingEntries": 1,
+    "routedEntries": 182,
+    "unroutedEntries": 0
+  },
+  "categories": {
+    "hero": {
+      "entries": 25,
+      "runtimeEligibleEntries": 25,
+      "inspectionOnlyEntries": 0,
+      "briefingEntries": 0,
+      "unrouted": 0
+    },
+    "enemy": {
+      "entries": 93,
+      "runtimeEligibleEntries": 90,
+      "inspectionOnlyEntries": 3,
+      "briefingEntries": 0,
+      "unrouted": 0
+    },
+    "npc": {
+      "entries": 16,
+      "runtimeEligibleEntries": 16,
+      "inspectionOnlyEntries": 0,
+      "briefingEntries": 0,
+      "unrouted": 0
+    },
+    "prop": {
+      "entries": 9,
+      "runtimeEligibleEntries": 8,
+      "inspectionOnlyEntries": 0,
+      "briefingEntries": 1,
+      "unrouted": 0
+    },
+    "weapon": {
+      "entries": 39,
+      "runtimeEligibleEntries": 36,
+      "inspectionOnlyEntries": 3,
+      "briefingEntries": 0,
+      "unrouted": 0
+    }
+  },
+  "projections": {
+    "declaredEntryCounts": {
+      "topdown": 157,
+      "high-oblique": 3,
+      "three-quarter": 22
+    },
+    "runtimeEligibleThreeQuarterEntries": 21,
+    "note": "Three inspection-only historical high-oblique records and the oblique briefing exterior do not count as usable three-quarter gameplay poses."
+  },
+  "baselineComparison": {
+    "report": "docs/art/v151/runtime-audit-current.json",
+    "previousEntries": 179,
+    "addedEntries": 3,
+    "previousUniquePaths": 168,
+    "addedUniquePaths": 3,
+    "previousSubjects": 162,
+    "addedSubjects": 0,
+    "previousRuntimeEligibleEntries": 172,
+    "addedRuntimeEligibleEntries": 3
+  },
+  "distinctions": {
+    "runtimeEligibility": "runtime_pose means the registry permits a gameplay image, subject to readiness, camera, heading, actor state and renderer precedence. It does not mean 175 images are simultaneously visible or continuously selected.",
+    "inspectionOnly": {
+      "ids": [
+        "fr_isolation_drone",
+        "fr_protomorph",
+        "fr_runner",
+        "weapon_fiorina_lead",
+        "weapon_m56",
+        "weapon_power_loader"
+      ],
+      "rule": "A mission route identifies the subject's gameplay context. It does not replace the dedicated renderer with this display-only image."
+    },
+    "briefingOnly": {
+      "ids": [
+        "prop_derelict_exterior"
+      ],
+      "rule": "The Derelict exterior is attached to the briefing document; it is not an obstacle or a world-space body."
+    },
+    "loading": {
+      "requirements": [
+        "resource exists",
+        "resource.failed is false",
+        "image.complete is true",
+        "naturalWidth > 0",
+        "naturalHeight > 0"
+      ],
+      "unavailableBehavior": "A pending, failed or unavailable individual image returns false. Callers keep their existing film-cycle or procedural fallback; a catalogue entry is not proof of browser image readiness.",
+      "heroWeaponBehavior": "Layered hero/weapon replacements wait for both required images. The historical body/weapon renderer remains available while the pair is incomplete.",
+      "observation": "No live browser network or image-decoding state was measured by this audit."
+    },
+    "cyclePriority": {
+      "subjects": {
+        "fr_fte_spitter": {
+          "renderer": "prototype/franchise-reused-sprites-v145.mjs",
+          "projection": "topdown",
+          "poses": [
+            "contact_a",
+            "passing_a",
+            "contact_b",
+            "passing_b",
+            "brace",
+            "release",
+            "alert"
+          ],
+          "note": "The ready movement and shot cycle precedes its static registry preview. Its unavailable three-quarter view retains fallback."
+        },
+        "fr_facehugger_swarm": {
+          "renderer": "prototype/franchise-reused-sprites-v145.mjs",
+          "projection": "topdown",
+          "poses": [
+            "feel",
+            "pass",
+            "step"
+          ],
+          "note": "The ready Romulus dorsal cycle retains priority in topdown. V152 adds a separate static three-quarter pose, without replacing this cycle or borrowing it for Auriga."
+        }
+      },
+      "defaultTopdownOrder": [
+        "ready reused historical cycle where registered",
+        "ready individual pose",
+        "ready registered film cycle",
+        "procedural silhouette"
+      ],
+      "defaultThreeQuarterOrder": [
+        "ready authored individual pose for supported heading",
+        "ready registered film renderer where applicable",
+        "procedural silhouette"
+      ],
+      "explicitFilmFrames": "When the caller supplies frames explicitly, those film frames take priority; reused cycles remain restricted to topdown.",
+      "newRomulusView": "The V152 Romulus image is selected only as an authored three-quarter view. The dorsal feel/pass/step cycle is preserved; no three-quarter animation cycle was introduced.",
+      "evidence": [
+        "prototype/franchise-art.mjs",
+        "prototype/franchise-reused-sprites-v145.mjs",
+        "prototype/franchise-art-v149.test.mjs",
+        "prototype/individual-sprites-v152.test.mjs"
+      ]
+    },
+    "cameraAndDirection": "The 25 individual heroes and 36 admissible individual weapons remain topdown-only; their current three-quarter renderers retain the existing fallback. Warden is east-authored only and cannot be mirrored; the two Facehuggers permit mirroring. Ground textures remain projected ground surfaces, not new upright three-quarter bodies.",
+    "destinations": "Routes preserve actual film, Archives, rescue or scenery contexts and existing progression gates. Eligibility and a route do not guarantee an immediate spawn, unlock a subject, alter a spawn pool or modify a save.",
+    "proofScope": "The V152 creature, world and gallery PNGs are controlled native Canvas/module fixtures. They demonstrate selected render paths and visual placement, not a live browser session or new natural placements of these species in the depicted expedition room."
+  },
+  "conditionDefinitions": {
+    "image_ready": "The common image readiness guard must pass.",
+    "topdown_body_weapon_pair": "No authored oblique body/weapon pair exists in this catalogue; individual hero/weapon drawing returns false in three-quarter.",
+    "loadout_compatible": "The actual deployment menu and existing progression/equipment restrictions remain authoritative.",
+    "ground_texture": "The ready dorsal texture is sampled across ground cells under the camera transform; no upright oblique volume is implied.",
+    "matching_projection": "The renderer resolves the view matching the active mission projection.",
+    "authored_direction_only": "Unsupported west-facing headings retain fallback when mirrorSafe is false.",
+    "civilian_standing_state": "Downed civilian states use their existing dedicated rendering.",
+    "historical_cycle_first": "The relevant ready topdown movement/action cycle precedes the static preview.",
+    "dedicated_game_renderer": "Display-only individual PNG; gameplay keeps its dedicated renderer.",
+    "briefing_only": "Document illustration, outside world-space rendering."
+  },
+  "newV152Entries": [
+    "fr_f97_facehugger__three_quarter_east",
+    "fr_facehugger_swarm__three_quarter_east",
+    "fr_fte_synth_warden__three_quarter_east"
+  ],
+  "newV152EntryPresence": [
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v152/fr_f97_facehugger__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement.",
+      "resolvedThreeQuarterId": "fr_f97_facehugger__three_quarter_east",
+      "fileSha256": "3ee6fdab6d874fa07102da514b94a2c1724d27c6170c9d3abe726e949c684079",
+      "selectedAttemptId": "fr_f97_facehugger__three_quarter_east:1",
+      "mirrorSafe": true,
+      "anchor": [
+        0.6,
+        0.6
+      ],
+      "widthFactor": 5.4,
+      "visualStatus": "GENERATED_REVIEW_PENDING"
+    },
+    {
+      "id": "fr_facehugger_swarm__three_quarter_east",
+      "subjectId": "fr_facehugger_swarm",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f24",
+          "kind": "mission",
+          "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+          "note": "Horde : éligible dès 10 min 00.",
+          "from": 600,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement.",
+      "resolvedThreeQuarterId": "fr_facehugger_swarm__three_quarter_east",
+      "fileSha256": "8a1cf5bcbfcf710db995f898fc1f0ca1152087cae009670adeaa32fd809d30ac",
+      "selectedAttemptId": "fr_facehugger_swarm__three_quarter_east:2",
+      "mirrorSafe": true,
+      "anchor": [
+        0.76,
+        0.55
+      ],
+      "widthFactor": 5,
+      "visualStatus": "GENERATED_REVIEW_PENDING"
+    },
+    {
+      "id": "fr_fte_synth_warden__three_quarter_east",
+      "subjectId": "fr_fte_synth_warden",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v152/fr_fte_synth_warden__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "authored_direction_only"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement.",
+      "resolvedThreeQuarterId": "fr_fte_synth_warden__three_quarter_east",
+      "fileSha256": "d492c1296f73ac93e3431c6e39febb3615bc54c7b3316655f010995bad0e5cb2",
+      "selectedAttemptId": "fr_fte_synth_warden__three_quarter_east:1",
+      "mirrorSafe": false,
+      "anchor": [
+        0.43,
+        0.93
+      ],
+      "widthFactor": 4,
+      "visualStatus": "GENERATED_REVIEW_PENDING"
+    }
+  ],
+  "unavailableV152Views": [
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "note": "No new three-quarter image was produced. Existing identity, dorsal art, routes and fallback remain under their established conditions."
+    },
+    {
+      "id": "fr_iso_facehugger__three_quarter_east",
+      "subjectId": "fr_iso_facehugger",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "note": "No new three-quarter image was produced. Existing identity, dorsal art, routes and fallback remain under their established conditions."
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "note": "No new three-quarter image was produced. Existing identity, dorsal art, routes and fallback remain under their established conditions."
+    }
+  ],
+  "sources": [
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "499a8cb2c04e11d521f4b94a63cc4213230ef31a838dc416dba26b55fc1bede3"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v152.mjs",
+      "sha256": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20"
+    },
+    {
+      "path": "prototype/individual-sprite-missions-v151.mjs",
+      "sha256": "bba54dea24056d64b0fc73f115993b576f149b43246b854b533f75007684b837"
+    },
+    {
+      "path": "prototype/franchise-art.mjs",
+      "sha256": "5604f95ab5d187292c941ccaf3174e2787076270e56d7ba12073d80e2fd8449f"
+    },
+    {
+      "path": "prototype/franchise-reused-sprites-v145.mjs",
+      "sha256": "4186236dc59518ba4cf3046e999354cec407e03ebd2a0b331ac3fdfb27421543"
+    },
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "4ab64ee68bd0ecb68e38d54abca01a16ccfb847b4bb0167ee5c4baa26e8bcebd"
+    },
+    {
+      "path": "prototype/individual-scenery-v145.mjs",
+      "sha256": "a658792892fd863e9430573c6b2692e1a691fd3db89090bcd27ba1c9420c24f4"
+    },
+    {
+      "path": "prototype/world-render.mjs",
+      "sha256": "ec54ff4653a481a6154175c408f2d07e3b12c47293f7f132f275779c6b71e589"
+    },
+    {
+      "path": "prototype/mission-projection.mjs",
+      "sha256": "a97897d66ee04dc82a1f7a3121bcefd52ac82d0274a09725a73b0df3d2f32ddd"
+    },
+    {
+      "path": "prototype/progression.mjs",
+      "sha256": "f8006de2bc0017306c72a7a827f1af99be498604d76d3dfcefa10f8178947f18"
+    },
+    {
+      "path": "prototype/meta.mjs",
+      "sha256": "21b8faea238b3820956666d409fe69e905adcfe2883a81f97572241bae334d38"
+    },
+    {
+      "path": "data/individual-sprites-v152.json",
+      "sha256": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27"
+    }
+  ],
+  "evidenceReports": [
+    "docs/art/v152/code-review.json",
+    "docs/art/v152/runtime-targeted-validation.json",
+    "docs/art/v152/projection-renderer-checks.json",
+    "docs/art/v152/gallery-dom-checks.json",
+    "docs/art/v152/independent-art-review.json"
+  ],
+  "limitations": [
+    "No new browser, phone, balance or performance playtest is claimed by this report.",
+    "Generated static poses remain review-pending; no new complete animation cycle or 1:1 certification is implied."
+  ],
+  "entries": [
+    {
+      "id": "annalee_call",
+      "subjectId": "annalee_call",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_apc_driver",
+      "subjectId": "arch_apc_driver",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_apc_driver.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_colonist",
+      "subjectId": "arch_colonist",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_colonist.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_company_scientist",
+      "subjectId": "arch_company_scientist",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_company_scientist.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_expedition_scientist",
+      "subjectId": "arch_expedition_scientist",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_expedition_scientist.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_inmate",
+      "subjectId": "arch_inmate",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_inmate.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_scavenger",
+      "subjectId": "arch_scavenger",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_scavenger.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_ship_armorer",
+      "subjectId": "arch_ship_armorer",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_ship_armorer.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_synth_2093",
+      "subjectId": "arch_synth_2093",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_synth_2093.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_synth_2122",
+      "subjectId": "arch_synth_2122",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_synth_2122.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_synth_2142",
+      "subjectId": "arch_synth_2142",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_synth_2142.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "arch_tug_crew",
+      "subjectId": "arch_tug_crew",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_tug_crew.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "bishop",
+      "subjectId": "bishop",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/bishop.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "carter_burke",
+      "subjectId": "carter_burke",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/carter_burke.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "class_scout",
+      "subjectId": "class_scout",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/class_scout.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "class_tech",
+      "subjectId": "class_tech",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/class_tech.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "cpl_dietrich",
+      "subjectId": "cpl_dietrich",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/cpl_dietrich.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "cpl_ferro",
+      "subjectId": "cpl_ferro",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/cpl_ferro.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "crowe",
+      "subjectId": "crowe",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/crowe.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "fr_andy_reprogrammed",
+      "subjectId": "fr_andy_reprogrammed",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_andy_reprogrammed.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f24",
+          "kind": "mission",
+          "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+          "note": "Horde : éligible dès 10 min 00.",
+          "from": 600,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_ash",
+      "subjectId": "fr_ash",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_ash.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f79",
+          "kind": "mission",
+          "label": "Survie : Nostromo (Alien, 1979)",
+          "note": "Horde : éligible dès 10 min 00.",
+          "from": 600,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_bishop_copy",
+      "subjectId": "fr_bishop_copy",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/bishop.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_bloodburster",
+      "subjectId": "fr_bloodburster",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_bloodburster.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_call_copy",
+      "subjectId": "fr_call_copy",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_colonial_agent",
+      "subjectId": "fr_colonial_agent",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_colonial_agent.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_david",
+      "subjectId": "fr_david",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_david.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 20 min 00.",
+          "from": 1200,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_cultist",
+      "subjectId": "fr_dd_cultist",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_dd_cultist.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_drone",
+      "subjectId": "fr_dd_drone",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_dd_drone.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_runner",
+      "subjectId": "fr_dd_runner",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_dd_runner.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_f97_auriga_soldier",
+      "subjectId": "fr_f97_auriga_soldier",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_f97_chestburster",
+      "subjectId": "fr_f97_chestburster",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_f97_chestburster.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_f97_facehugger",
+      "subjectId": "fr_f97_facehugger",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_f97_facehugger.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_facehugger_swarm",
+      "subjectId": "fr_facehugger_swarm",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/feel.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "historical_cycle_first"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f24",
+          "kind": "mission",
+          "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+          "note": "Horde : éligible dès 10 min 00.",
+          "from": 600,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_failed_clone",
+      "subjectId": "fr_failed_clone",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_failed_clone.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_crusher",
+      "subjectId": "fr_fte_crusher",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_fte_crusher.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_pathogen_brute",
+      "subjectId": "fr_fte_pathogen_brute",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_brute.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_pathogen_popper",
+      "subjectId": "fr_fte_pathogen_popper",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_popper.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_pathogen_stalker",
+      "subjectId": "fr_fte_pathogen_stalker",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_stalker.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_spitter",
+      "subjectId": "fr_fte_spitter",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/alert/west_000.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "historical_cycle_first"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_synth_guardian",
+      "subjectId": "fr_fte_synth_guardian",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_fte_synth_guardian.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_synth_incinerator",
+      "subjectId": "fr_fte_synth_incinerator",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_fte_synth_incinerator.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_synth_sniper",
+      "subjectId": "fr_fte_synth_sniper",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_fte_synth_sniper.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_synth_warden",
+      "subjectId": "fr_fte_synth_warden",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_fte_synth_warden.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_working_joe",
+      "subjectId": "fr_fte_working_joe",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_fte_working_joe.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_hammerpede",
+      "subjectId": "fr_hammerpede",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_hammerpede.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_infected_fifield",
+      "subjectId": "fr_infected_fifield",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_infected_fifield.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Horde : éligible dès 8 min 00.",
+          "from": 480,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_iso_facehugger",
+      "subjectId": "fr_iso_facehugger",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_iso_facehugger.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_isolation_drone",
+      "subjectId": "fr_isolation_drone",
+      "category": "enemy",
+      "projection": "high-oblique",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+      "filePresent": true,
+      "artUse": "inspection_only",
+      "runtimeEligible": false,
+      "conditions": [
+        "dedicated_game_renderer"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Ce PNG reste un modèle d’inspection. La mission utilise son rendu dédié existant ; ouvrir la mission ne remplace pas ce rendu par l’image de l’atelier."
+    },
+    {
+      "id": "fr_joe_hazard",
+      "subjectId": "fr_joe_hazard",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_joe_hazard.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_lethe_cult_gunner",
+      "subjectId": "fr_lethe_cult_gunner",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_lethe_cult_gunner.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_lethe_cultist",
+      "subjectId": "fr_lethe_cultist",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_dd_cultist.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_merc_gunner",
+      "subjectId": "fr_merc_gunner",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_merc_gunner.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_merc_smuggler",
+      "subjectId": "fr_merc_smuggler",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_merc_smuggler.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_neomorph",
+      "subjectId": "fr_neomorph",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_neomorph.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_offspring",
+      "subjectId": "fr_offspring",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_offspring.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f24",
+          "kind": "mission",
+          "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+          "note": "Apparence du chef final à 24 min 00.",
+          "from": 1440,
+          "role": "boss_skin"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_praetorian",
+      "subjectId": "fr_praetorian",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_praetorian.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_protomorph",
+      "subjectId": "fr_protomorph",
+      "category": "enemy",
+      "projection": "high-oblique",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+      "filePresent": true,
+      "artUse": "inspection_only",
+      "runtimeEligible": false,
+      "conditions": [
+        "dedicated_game_renderer"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 10 min 00.",
+          "from": 600,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Ce PNG reste un modèle d’inspection. La mission utilise son rendu dédié existant ; ouvrir la mission ne remplace pas ce rendu par l’image de l’atelier."
+    },
+    {
+      "id": "fr_raven",
+      "subjectId": "fr_raven",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_raven.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_red_warrior",
+      "subjectId": "fr_red_warrior",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_red_warrior.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_resurrection_warrior",
+      "subjectId": "fr_resurrection_warrior",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_resurrection_warrior.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f97",
+          "kind": "mission",
+          "label": "Survie : Auriga (Alien Resurrection, 1997)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_rogue_king",
+      "subjectId": "fr_rogue_king",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_rogue_king.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_rook",
+      "subjectId": "fr_rook",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_rook.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f24",
+          "kind": "mission",
+          "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+          "note": "Horde : éligible dès 15 min 00.",
+          "from": 900,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_runner",
+      "subjectId": "fr_runner",
+      "category": "enemy",
+      "projection": "high-oblique",
+      "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+      "filePresent": true,
+      "artUse": "inspection_only",
+      "runtimeEligible": false,
+      "conditions": [
+        "dedicated_game_renderer"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f92",
+          "kind": "mission",
+          "label": "Survie : Fiorina 161 (Alien 3, 1992)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Ce PNG reste un modèle d’inspection. La mission utilise son rendu dédié existant ; ouvrir la mission ne remplace pas ce rendu par l’image de l’atelier."
+    },
+    {
+      "id": "fr_seegson_marshal",
+      "subjectId": "fr_seegson_marshal",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_seegson_marshal.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_seegson_security",
+      "subjectId": "fr_seegson_security",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_seegson_security.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_sevastopol_looter",
+      "subjectId": "fr_sevastopol_looter",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_sevastopol_looter.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_sevastopol_survivor",
+      "subjectId": "fr_sevastopol_survivor",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_sevastopol_survivor.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_spore_pod",
+      "subjectId": "fr_spore_pod",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_spore_pod.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 1 min 00.",
+          "from": 60,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_trilobite",
+      "subjectId": "fr_trilobite",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v145/fr_trilobite.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Apparence du chef final à 24 min 00.",
+          "from": 1440,
+          "role": "boss_skin"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_upp_gunner",
+      "subjectId": "fr_upp_gunner",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_upp_gunner.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_upp_officer",
+      "subjectId": "fr_upp_officer",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_upp_officer.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_upp_soldier",
+      "subjectId": "fr_upp_soldier",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_upp_soldier.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_walter_copy",
+      "subjectId": "fr_walter_copy",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/walter.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_wy_combat_synth",
+      "subjectId": "fr_wy_combat_synth",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_wy_commando",
+      "subjectId": "fr_wy_commando",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_wy_commando.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f92",
+          "kind": "mission",
+          "label": "Survie : Fiorina 161 (Alien 3, 1992)",
+          "note": "Horde : éligible dès 15 min 00.",
+          "from": 900,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_wy_heavy_pmc",
+      "subjectId": "fr_wy_heavy_pmc",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_wy_heavy_pmc.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_wy_pmc",
+      "subjectId": "fr_wy_pmc",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_wy_pmc.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_wy_pmc_officer",
+      "subjectId": "fr_wy_pmc_officer",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_wy_pmc_officer.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_wy_pmc_shotgunner",
+      "subjectId": "fr_wy_pmc_shotgunner",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_wy_pmc_shotgunner.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_wy_recovery_lead",
+      "subjectId": "fr_wy_recovery_lead",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_wy_commando.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_wy_recovery_tech",
+      "subjectId": "fr_wy_recovery_tech",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "lieutenant_gorman",
+      "subjectId": "lieutenant_gorman",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/lieutenant_gorman.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "pnj_armurier_comptoir",
+      "subjectId": "pnj_armurier_comptoir",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/pnj_armurier_comptoir.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_colon_survivant",
+      "subjectId": "pnj_colon_survivant",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/pnj_colon_survivant.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_extract",
+          "kind": "mission",
+          "label": "Extraction",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_detenu_fiorina",
+      "subjectId": "pnj_detenu_fiorina",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_inmate.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f92",
+          "kind": "mission",
+          "label": "Survie : Fiorina 161 (Alien 3, 1992)",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_equipage_civil",
+      "subjectId": "pnj_equipage_civil",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/arch_tug_crew.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f79",
+          "kind": "mission",
+          "label": "Survie : Nostromo (Alien, 1979)",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_garde_colonie",
+      "subjectId": "pnj_garde_colonie",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/pnj_garde_colonie.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_marine_isole",
+      "subjectId": "pnj_marine_isole",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_a/east_000.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_extract",
+          "kind": "mission",
+          "label": "Extraction",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_medecin_colonie",
+      "subjectId": "pnj_medecin_colonie",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_personnel_compagnie",
+      "subjectId": "pnj_personnel_compagnie",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/pnj_personnel_compagnie.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_pillard_guetteur",
+      "subjectId": "pnj_pillard_guetteur",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_sevastopol_looter.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_survivant_sevastopol",
+      "subjectId": "pnj_survivant_sevastopol",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/fr_sevastopol_survivor.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_synthetique_service",
+      "subjectId": "pnj_synthetique_service",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/pnj_synthetique_service.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "pnj_technicien_poste",
+      "subjectId": "pnj_technicien_poste",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/pnj_technicien_poste.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain.",
+          "role": "npc"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_base_generator",
+      "subjectId": "prop_base_generator",
+      "category": "prop",
+      "projection": "topdown",
+      "path": "assets/props/individual_v145/prop_base_generator.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "hadley",
+          "kind": "world",
+          "label": "Campagne · Hadley’s Hope",
+          "note": "Générateur principal à l’ouest de la plateforme ; l’état détruit dépend des dégâts subis.",
+          "campaign": true,
+          "role": "scenery"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_base_generator_destroyed",
+      "subjectId": "prop_base_generator_destroyed",
+      "category": "prop",
+      "projection": "topdown",
+      "path": "assets/props/individual_v145/prop_base_generator_destroyed.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "hadley",
+          "kind": "world",
+          "label": "Campagne · Hadley’s Hope",
+          "note": "Générateur principal à l’ouest de la plateforme ; l’état détruit dépend des dégâts subis.",
+          "campaign": true,
+          "role": "scenery"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_derelict_exterior",
+      "subjectId": "prop_derelict_exterior",
+      "category": "prop",
+      "projection": "three-quarter",
+      "path": "assets/props/individual_v145/prop_derelict_exterior.png",
+      "filePresent": true,
+      "artUse": "briefing",
+      "runtimeEligible": false,
+      "conditions": [
+        "briefing_only"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_derelict",
+          "kind": "mission",
+          "label": "Survie du Derelict",
+          "note": "Illustration du briefing du contrat ; ce PNG n’est pas un obstacle de terrain.",
+          "role": "briefing"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_derelict_floor",
+      "subjectId": "prop_derelict_floor",
+      "category": "prop",
+      "projection": "topdown",
+      "path": "assets/props/individual_v145/prop_derelict_floor.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "ground_texture"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_derelict",
+          "kind": "mission",
+          "label": "Survie du Derelict",
+          "note": "Sols et murs des galeries de l’épave, à mesure de leur ouverture.",
+          "role": "scenery"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_derelict_wall",
+      "subjectId": "prop_derelict_wall",
+      "category": "prop",
+      "projection": "topdown",
+      "path": "assets/props/individual_v145/prop_derelict_wall.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_derelict",
+          "kind": "mission",
+          "label": "Survie du Derelict",
+          "note": "Sols et murs des galeries de l’épave, à mesure de leur ouverture.",
+          "role": "scenery"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_engineer_floor",
+      "subjectId": "prop_engineer_floor",
+      "category": "prop",
+      "projection": "topdown",
+      "path": "assets/worlds/lv223/lv223_chamber.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "ground_texture"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture.",
+          "role": "scenery"
+        },
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture.",
+          "role": "scenery"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_engineer_niche",
+      "subjectId": "prop_engineer_niche",
+      "category": "prop",
+      "projection": "topdown",
+      "path": "assets/props/individual_v145/prop_engineer_niche.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture.",
+          "role": "scenery"
+        },
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture.",
+          "role": "scenery"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_engineer_pillar",
+      "subjectId": "prop_engineer_pillar",
+      "category": "prop",
+      "projection": "topdown",
+      "path": "assets/props/individual_v145/prop_engineer_pillar.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture.",
+          "role": "scenery"
+        },
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture.",
+          "role": "scenery"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "prop_space_jockey",
+      "subjectId": "prop_space_jockey",
+      "category": "prop",
+      "projection": "topdown",
+      "path": "assets/props/individual_v145/prop_space_jockey.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_derelict",
+          "kind": "mission",
+          "label": "Survie du Derelict",
+          "note": "Salle du pilote, après ouverture de son quartier.",
+          "role": "scenery"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "robert_frost",
+      "subjectId": "robert_frost",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/robert_frost.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "sergeant_apone",
+      "subjectId": "sergeant_apone",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/sergeant_apone.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "spunkmeyer",
+      "subjectId": "spunkmeyer",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/spunkmeyer.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "walter",
+      "subjectId": "walter",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/walter.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "weapon_ak4047",
+      "subjectId": "weapon_ak4047",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_ak4047.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_auriga_pistol",
+      "subjectId": "weapon_auriga_pistol",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_backup_pistol",
+      "subjectId": "weapon_backup_pistol",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_backup_pistol.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_bolt_gun",
+      "subjectId": "weapon_bolt_gun",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_bolt_gun.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_cattle_prod",
+      "subjectId": "weapon_cattle_prod",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_cattle_prod.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_christie_sleeve_guns",
+      "subjectId": "weapon_christie_sleeve_guns",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_christie_sleeve_guns.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_dt57_medved",
+      "subjectId": "weapon_dt57_medved",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_dt57_medved.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_f44aa",
+      "subjectId": "weapon_f44aa",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_f44aa.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_fiorina_axe",
+      "subjectId": "weapon_fiorina_axe",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_fiorina_axe.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_fiorina_lead",
+      "subjectId": "weapon_fiorina_lead",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_fiorina_lead.png",
+      "filePresent": true,
+      "artUse": "inspection_only",
+      "runtimeEligible": false,
+      "conditions": [
+        "dedicated_game_renderer"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Ce PNG reste un modèle d’inspection. La mission utilise son rendu dédié existant ; ouvrir la mission ne remplace pas ce rendu par l’image de l’atelier."
+    },
+    {
+      "id": "weapon_fiorina_torch",
+      "subjectId": "weapon_fiorina_torch",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_fiorina_torch.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_hand_welder",
+      "subjectId": "weapon_hand_welder",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_hand_welder.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_harpoon_gun",
+      "subjectId": "weapon_harpoon_gun",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_harpoon_gun.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_ion_torch",
+      "subjectId": "weapon_ion_torch",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_ion_torch.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_ithaca37",
+      "subjectId": "weapon_ithaca37",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_ithaca37.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_kramer_ar",
+      "subjectId": "weapon_kramer_ar",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_kramer_ar.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_kramer_magnum",
+      "subjectId": "weapon_kramer_magnum",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_kramer_magnum.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_l33_pike",
+      "subjectId": "weapon_l33_pike",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_l33_pike.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_m39_smg",
+      "subjectId": "weapon_m39_smg",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m39_smg.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_m41a",
+      "subjectId": "weapon_m41a",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m41a.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_m41a2",
+      "subjectId": "weapon_m41a2",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m41a2.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_m41a_mk2",
+      "subjectId": "weapon_m41a_mk2",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m41a_mk2.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_m41ae2",
+      "subjectId": "weapon_m41ae2",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m41ae2.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_m4a3",
+      "subjectId": "weapon_m4a3",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m4a3.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_m56",
+      "subjectId": "weapon_m56",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m56.png",
+      "filePresent": true,
+      "artUse": "inspection_only",
+      "runtimeEligible": false,
+      "conditions": [
+        "dedicated_game_renderer"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Ce PNG reste un modèle d’inspection. La mission utilise son rendu dédié existant ; ouvrir la mission ne remplace pas ce rendu par l’image de l’atelier."
+    },
+    {
+      "id": "weapon_m5_rpg",
+      "subjectId": "weapon_m5_rpg",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m5_rpg.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_m83_sadar",
+      "subjectId": "weapon_m83_sadar",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m83_sadar.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_maintenance_jack",
+      "subjectId": "weapon_maintenance_jack",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_maintenance_jack.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_motion_tracker",
+      "subjectId": "weapon_motion_tracker",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_motion_tracker.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_nsg23",
+      "subjectId": "weapon_nsg23",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_nsg23.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_ocap91_volcan",
+      "subjectId": "weapon_ocap91_volcan",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_ocap91_volcan.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_pistol",
+      "subjectId": "weapon_pistol",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_m4a3.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_power_loader",
+      "subjectId": "weapon_power_loader",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_power_loader.png",
+      "filePresent": true,
+      "artUse": "inspection_only",
+      "runtimeEligible": false,
+      "conditions": [
+        "dedicated_game_renderer"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Ce PNG reste un modèle d’inspection. La mission utilise son rendu dédié existant ; ouvrir la mission ne remplace pas ce rendu par l’image de l’atelier."
+    },
+    {
+      "id": "weapon_prometheus_carbine",
+      "subjectId": "weapon_prometheus_carbine",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_prometheus_carbine.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_seegson_revolver",
+      "subjectId": "weapon_seegson_revolver",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_seegson_revolver.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_sevastopol_flamethrower",
+      "subjectId": "weapon_sevastopol_flamethrower",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_sevastopol_flamethrower.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_type88_har",
+      "subjectId": "weapon_type88_har",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_type88_har.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_u1_launcher",
+      "subjectId": "weapon_u1_launcher",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_u1_launcher.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "weapon_xm99a",
+      "subjectId": "weapon_xm99a",
+      "category": "weapon",
+      "projection": "topdown",
+      "path": "assets/weapons/individual_v145/weapon_xm99a.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner cette arme. Les restrictions d’équipement et les déblocages restent appliqués."
+    },
+    {
+      "id": "wierzbowski",
+      "subjectId": "wierzbowski",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/wierzbowski.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "topdown_body_weapon_pair",
+        "loadout_compatible"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées.",
+          "role": "loadout"
+        }
+      ],
+      "presenceNote": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+    },
+    {
+      "id": "world_civilian_elio",
+      "subjectId": "world_civilian_elio",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/world_civilian_elio.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "civilian_standing_state"
+      ],
+      "routes": [
+        {
+          "id": "fury161",
+          "kind": "world",
+          "label": "Expédition · Fiorina 161",
+          "note": "Elio : piste des derricks, après lecture de sa balise.",
+          "role": "rescue"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "world_civilian_ivo",
+      "subjectId": "world_civilian_ivo",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/world_civilian_ivo.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "civilian_standing_state"
+      ],
+      "routes": [
+        {
+          "id": "hadley",
+          "kind": "world",
+          "label": "Expédition · Hadley’s Hope",
+          "note": "Ivo : tour de contrôle, après lecture de sa balise.",
+          "role": "rescue"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "world_civilian_mina",
+      "subjectId": "world_civilian_mina",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/world_civilian_mina.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "civilian_standing_state"
+      ],
+      "routes": [
+        {
+          "id": "hadley",
+          "kind": "world",
+          "label": "Expédition · Hadley’s Hope",
+          "note": "Mina : balise sur la piste, à l’est du point de départ.",
+          "role": "rescue"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "world_civilian_sora",
+      "subjectId": "world_civilian_sora",
+      "category": "npc",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v145/world_civilian_sora.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "civilian_standing_state"
+      ],
+      "routes": [
+        {
+          "id": "planet4",
+          "kind": "world",
+          "label": "Expédition · Planète 4",
+          "note": "Sora : près des blés, après lecture de sa balise.",
+          "role": "rescue"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_praetorian",
+      "subjectId": "fr_dd_praetorian",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v146/fr_dd_praetorian.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_warrior",
+      "subjectId": "fr_dd_warrior",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v146/fr_dd_warrior.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_deacon",
+      "subjectId": "fr_deacon",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v146/fr_deacon.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Horde : éligible dès 5 min 00.",
+          "from": 300,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_newborn",
+      "subjectId": "fr_newborn",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v146/fr_newborn.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f97",
+          "kind": "mission",
+          "label": "Survie : Auriga (Alien Resurrection, 1997)",
+          "note": "Apparence du chef final à 24 min 00.",
+          "from": 1440,
+          "role": "boss_skin"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_romulus_warrior",
+      "subjectId": "fr_romulus_warrior",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v146/fr_romulus_warrior.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f24",
+          "kind": "mission",
+          "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_burster",
+      "subjectId": "fr_burster",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v147/fr_burster.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_burster__three_quarter_east",
+      "subjectId": "fr_burster",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v147/fr_burster__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_charger",
+      "subjectId": "fr_dd_charger",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_crusher",
+      "subjectId": "fr_dd_crusher",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_facehugger",
+      "subjectId": "fr_dd_facehugger",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_facehugger__three_quarter_east",
+      "subjectId": "fr_dd_facehugger",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_deacon__three_quarter_east",
+      "subjectId": "fr_deacon",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v147/fr_deacon__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Horde : éligible dès 5 min 00.",
+          "from": 300,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_newborn__three_quarter_east",
+      "subjectId": "fr_newborn",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v147/fr_newborn__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f97",
+          "kind": "mission",
+          "label": "Survie : Auriga (Alien Resurrection, 1997)",
+          "note": "Apparence du chef final à 24 min 00.",
+          "from": 1440,
+          "role": "boss_skin"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_chestburster__three_quarter_east",
+      "subjectId": "fr_dd_chestburster",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_guardian",
+      "subjectId": "fr_dd_guardian",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_dd_guardian__three_quarter_east",
+      "subjectId": "fr_dd_guardian",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "authored_direction_only"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_neomorph__three_quarter_east",
+      "subjectId": "fr_neomorph",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_rogue_king__three_quarter_east",
+      "subjectId": "fr_rogue_king",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_trilobite__three_quarter_east",
+      "subjectId": "fr_trilobite",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Apparence du chef final à 24 min 00.",
+          "from": 1440,
+          "role": "boss_skin"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_pathogen_brute__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_brute",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_brute__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_pathogen_popper__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_popper",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_popper__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_pathogen_stalker__three_quarter_east",
+      "subjectId": "fr_fte_pathogen_stalker",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_stalker__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_infected_fifield__three_quarter_east",
+      "subjectId": "fr_infected_fifield",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v150/fr_infected_fifield__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "authored_direction_only"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_p12",
+          "kind": "mission",
+          "label": "Survie : LV-223 (Prometheus, 2012)",
+          "note": "Horde : éligible dès 8 min 00.",
+          "from": 480,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_offspring__three_quarter_east",
+      "subjectId": "fr_offspring",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v150/fr_offspring__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f24",
+          "kind": "mission",
+          "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+          "note": "Apparence du chef final à 24 min 00.",
+          "from": 1440,
+          "role": "boss_skin"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_spore_pod__three_quarter_east",
+      "subjectId": "fr_spore_pod",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v150/fr_spore_pod__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 1 min 00.",
+          "from": 60,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_bloodburster__three_quarter_east",
+      "subjectId": "fr_bloodburster",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v151/fr_bloodburster__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_c17",
+          "kind": "mission",
+          "label": "Survie : Planète 4 (Alien: Covenant, 2017)",
+          "note": "Horde : éligible dès 0 min 00.",
+          "from": 0,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_f97_chestburster__three_quarter_east",
+      "subjectId": "fr_f97_chestburster",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v151/fr_f97_chestburster__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_synth_guardian__three_quarter_east",
+      "subjectId": "fr_fte_synth_guardian",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v151/fr_fte_synth_guardian__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "authored_direction_only"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v152/fr_f97_facehugger__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_facehugger_swarm__three_quarter_east",
+      "subjectId": "fr_facehugger_swarm",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection"
+      ],
+      "routes": [
+        {
+          "id": "mission_survival_f24",
+          "kind": "mission",
+          "label": "Survie : Renaissance (Alien: Romulus, 2024)",
+          "note": "Horde : éligible dès 10 min 00.",
+          "from": 600,
+          "role": "horde"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "id": "fr_fte_synth_warden__three_quarter_east",
+      "subjectId": "fr_fte_synth_warden",
+      "category": "enemy",
+      "projection": "three-quarter",
+      "path": "assets/enemies/individual_v152/fr_fte_synth_warden__three_quarter_east.png",
+      "filePresent": true,
+      "artUse": "runtime_pose",
+      "runtimeEligible": true,
+      "conditions": [
+        "image_ready",
+        "matching_projection",
+        "authored_direction_only"
+      ],
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Rencontres aléatoires dès 5 min 00.",
+          "from": 300,
+          "role": "archive_pool"
+        }
+      ],
+      "presenceNote": "Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    }
+  ]
+}

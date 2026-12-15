@@ -1,0 +1,1790 @@
+{
+  "version": 167,
+  "passed": true,
+  "method": "Actual view.mjs Archives terrain, actor and annotation pass on @napi-rs/canvas, with decoded PNGs and traced native transforms.",
+  "reproduction": {
+    "command": "node scripts/render_npc_v167.mjs [output-directory]",
+    "defaultOutput": "docs/art/v167/",
+    "dependency": "@napi-rs/canvas",
+    "dependencyResolution": "CODEX_PRIMARY_RUNTIME_NODE_MODULES or normal Node resolution"
+  },
+  "inputs": {
+    "baselineCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+    "scenarios": [
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "seed": 7,
+        "field": "pnj"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "seed": 9,
+        "field": "poste"
+      }
+    ],
+    "runtimeSources": [
+      {
+        "path": "prototype/view.mjs",
+        "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+      },
+      {
+        "path": "prototype/npc-art-v162.mjs",
+        "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+      },
+      {
+        "path": "prototype/contenu-lot3-v142.mjs",
+        "sha256": "45d30872e0ce9a656613208e75adaf8dded66ba04d6058f47e12699cd247d155"
+      },
+      {
+        "path": "prototype/contenu-lot4-v143.mjs",
+        "sha256": "311bc8e4d91cd15e6ab2ea22e89a17a47ecca89c75a686dca75e8beba821d097"
+      },
+      {
+        "path": "prototype/individual-sprites-v145.mjs",
+        "sha256": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1"
+      },
+      {
+        "path": "scripts/npc_v167_fixtures.mjs",
+        "sha256": "a83b9386c3951a482c171bd046417e326782cbc0e109576d7524303cff395af4"
+      }
+    ]
+  },
+  "sourceAssets": [
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_east",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348"
+    },
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_west",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07"
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_east",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b"
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_west",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0"
+    }
+  ],
+  "stature": {
+    "reference": "fr_colonial_agent__three_quarter_east",
+    "referenceAlphaBounds32": [
+      218,
+      37,
+      1020,
+      1274
+    ],
+    "targetUsefulHeight": 62.92822966507178,
+    "note": "Display harmonization, not a physical or canonical height.",
+    "scales": [
+      {
+        "id": "pnj_personnel_compagnie__three_quarter_east",
+        "canvasWidth": 59.41019477828431,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 22.79290208341183,
+        "anchor": [
+          0.48748957464553794,
+          0.9230182926829268
+        ]
+      },
+      {
+        "id": "pnj_personnel_compagnie__three_quarter_west",
+        "canvasWidth": 59.45701132263284,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 21.670320223511716,
+        "anchor": [
+          0.4787322768974145,
+          0.9222560975609756
+        ]
+      },
+      {
+        "id": "pnj_armurier_comptoir__three_quarter_east",
+        "canvasWidth": 62.20193517594482,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 27.65106876461934,
+        "anchor": [
+          0.47206005004170143,
+          0.9176829268292683
+        ]
+      },
+      {
+        "id": "pnj_armurier_comptoir__three_quarter_west",
+        "canvasWidth": 61.34223363286266,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 22.97136188586767,
+        "anchor": [
+          0.5008340283569641,
+          0.9249237804878049
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "subjectId": "pnj_personnel_compagnie",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "stage": "waiting",
+      "facing": "east",
+      "camera": {
+        "ox": 690,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "seededInitial": {
+        "pnj": {
+          "type": "pnj_personnel_compagnie",
+          "x": 1040,
+          "y": 336,
+          "state": "attente",
+          "next": 0,
+          "hp": 60,
+          "hit": 0
+        },
+        "poste": {
+          "type": "pnj_pillard_guetteur",
+          "x": 80,
+          "y": 592,
+          "state": "attente",
+          "next": 0,
+          "uses": 0,
+          "shot": 0,
+          "armed": 0
+        }
+      },
+      "supportUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "1c379347a8e4406d102f948dfd6ac25fe4db66dee7f9a81d7134238095e8ae3d",
+      "resumedCameraUnchanged": true,
+      "playerPosition": {
+        "x": 1140,
+        "y": 336
+      },
+      "depthFixtures": [],
+      "crop": {
+        "x": 245,
+        "y": 73,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_personnel_compagnie__three_quarter_east",
+        "state": "attente",
+        "hp": 60,
+        "uses": null,
+        "support": {
+          "x": 350,
+          "y": 192.7216826139515
+        },
+        "bodyCount": 1,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_personnel_compagnie__three_quarter_east",
+          "destination": [
+            -28.961850582074376,
+            -60.00479222393853,
+            59.41019477828431,
+            65.00932072486157
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 192.7216796875
+          },
+          "pivot": {
+            "x": 350,
+            "y": 192.7216796875
+          },
+          "rasterCache": true
+        },
+        "silhouetteTop": 133.75743299345635,
+        "label": {
+          "op": "fillText",
+          "args": [
+            "À SECOURIR",
+            0,
+            -69.96424669404365
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 192.7216796875
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "gauge": null,
+        "outerReadoutGap": 8,
+        "groundRing": {
+          "op": "arc",
+          "args": [
+            0,
+            0,
+            44,
+            0,
+            6.283185307179586
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 350,
+            "f": 192.7216796875
+          },
+          "color": "#474f4c",
+          "lineWidth": 1
+        },
+        "order": null
+      },
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "npc-company-states.png"
+    },
+    {
+      "subjectId": "pnj_personnel_compagnie",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "stage": "following",
+      "facing": "east",
+      "camera": {
+        "ox": 690,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "seededInitial": {
+        "pnj": {
+          "type": "pnj_personnel_compagnie",
+          "x": 1040,
+          "y": 336,
+          "state": "attente",
+          "next": 0,
+          "hp": 60,
+          "hit": 0
+        },
+        "poste": {
+          "type": "pnj_pillard_guetteur",
+          "x": 80,
+          "y": 592,
+          "state": "attente",
+          "next": 0,
+          "uses": 0,
+          "shot": 0,
+          "armed": 0
+        }
+      },
+      "supportUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "8e309ac15ea39051ae128ed9af9917ecf9c017ac9973629a5d531e318ef1b626",
+      "resumedCameraUnchanged": true,
+      "playerPosition": {
+        "x": 1140,
+        "y": 336
+      },
+      "depthFixtures": [
+        {
+          "id": 1,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 1052,
+          "y": 354,
+          "r": 11
+        },
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 1052,
+          "y": 318,
+          "r": 11
+        }
+      ],
+      "crop": {
+        "x": 245,
+        "y": 73,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_personnel_compagnie__three_quarter_east",
+        "state": "suit",
+        "hp": 30,
+        "uses": null,
+        "support": {
+          "x": 350,
+          "y": 192.7216826139515
+        },
+        "bodyCount": 1,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_personnel_compagnie__three_quarter_east",
+          "destination": [
+            -28.961850582074376,
+            -60.00479222393853,
+            59.41019477828431,
+            65.00932072486157
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 192.7216796875
+          },
+          "pivot": {
+            "x": 350,
+            "y": 192.7216796875
+          },
+          "rasterCache": true
+        },
+        "silhouetteTop": 133.75743299345635,
+        "label": {
+          "op": "fillText",
+          "args": [
+            "PNJ",
+            0,
+            -82.96424669404365
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 192.7216796875
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "gauge": {
+          "op": "strokeRect",
+          "args": [
+            -18.5,
+            -75.46424669404365,
+            37,
+            8
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 192.7216796875
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "outerReadoutGap": 8,
+        "groundRing": null,
+        "order": [
+          "rear existing enemy",
+          "NPC",
+          "front existing enemy",
+          "readout"
+        ]
+      },
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "npc-company-states.png"
+    },
+    {
+      "subjectId": "pnj_personnel_compagnie",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "stage": "following",
+      "facing": "west",
+      "camera": {
+        "ox": 490,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "seededInitial": {
+        "pnj": {
+          "type": "pnj_personnel_compagnie",
+          "x": 1040,
+          "y": 336,
+          "state": "attente",
+          "next": 0,
+          "hp": 60,
+          "hit": 0
+        },
+        "poste": {
+          "type": "pnj_pillard_guetteur",
+          "x": 80,
+          "y": 592,
+          "state": "attente",
+          "next": 0,
+          "uses": 0,
+          "shot": 0,
+          "armed": 0
+        }
+      },
+      "supportUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "de6226f02ee50e05728b8a16cc6d9580fbc768ebd33802c307dc7ceec955dcf8",
+      "resumedCameraUnchanged": true,
+      "playerPosition": {
+        "x": 940,
+        "y": 336
+      },
+      "depthFixtures": [
+        {
+          "id": 1,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 1028,
+          "y": 354,
+          "r": 11
+        },
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 1028,
+          "y": 318,
+          "r": 11
+        }
+      ],
+      "crop": {
+        "x": 445,
+        "y": 73,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_personnel_compagnie__three_quarter_west",
+        "state": "suit",
+        "hp": 10,
+        "uses": null,
+        "support": {
+          "x": 550,
+          "y": 192.7216826139515
+        },
+        "bodyCount": 1,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_personnel_compagnie__three_quarter_west",
+          "destination": [
+            -28.463990407999372,
+            -60.00248849073039,
+            59.45701132263284,
+            65.06054950399857
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 192.7216796875
+          },
+          "pivot": {
+            "x": 550,
+            "y": 192.7216796875
+          },
+          "rasterCache": true
+        },
+        "silhouetteTop": 133.8597343664281,
+        "label": {
+          "op": "fillText",
+          "args": [
+            "PNJ",
+            0,
+            -82.86194532107189
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 192.7216796875
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "gauge": {
+          "op": "strokeRect",
+          "args": [
+            -18.5,
+            -75.36194532107189,
+            37,
+            8
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 192.7216796875
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "outerReadoutGap": 8,
+        "groundRing": null,
+        "order": [
+          "rear existing enemy",
+          "NPC",
+          "front existing enemy",
+          "readout"
+        ]
+      },
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "npc-company-states.png"
+    },
+    {
+      "subjectId": "pnj_personnel_compagnie",
+      "mission": "mission_salvage",
+      "seed": 7,
+      "stage": "dead",
+      "facing": "west",
+      "camera": {
+        "ox": 490,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "seededInitial": {
+        "pnj": {
+          "type": "pnj_personnel_compagnie",
+          "x": 1040,
+          "y": 336,
+          "state": "attente",
+          "next": 0,
+          "hp": 60,
+          "hit": 0
+        },
+        "poste": {
+          "type": "pnj_pillard_guetteur",
+          "x": 80,
+          "y": 592,
+          "state": "attente",
+          "next": 0,
+          "uses": 0,
+          "shot": 0,
+          "armed": 0
+        }
+      },
+      "supportUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "475225690cc859da3ab6ecb23d3ea1bc02214f28f092754b9e03767c740b046e",
+      "resumedCameraUnchanged": true,
+      "playerPosition": {
+        "x": 940,
+        "y": 336
+      },
+      "depthFixtures": [],
+      "crop": {
+        "x": 445,
+        "y": 73,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_personnel_compagnie__three_quarter_west",
+        "state": "mort",
+        "hp": 0,
+        "support": {
+          "x": 550,
+          "y": 192.7216826139515
+        },
+        "bodyCount": 0,
+        "label": {
+          "op": "fillText",
+          "args": [
+            "PERDU",
+            0,
+            -15
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 550,
+            "f": 192.7216796875
+          },
+          "color": "#8a9096",
+          "lineWidth": 2
+        },
+        "historicalCasualtyPreserved": true
+      },
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "npc-company-states.png"
+    },
+    {
+      "subjectId": "pnj_armurier_comptoir",
+      "mission": "mission_salvage",
+      "seed": 9,
+      "stage": "waiting",
+      "facing": "east",
+      "camera": {
+        "ox": 370,
+        "oy": 170.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "seededInitial": {
+        "pnj": {
+          "type": "pnj_colon_survivant",
+          "x": 1072,
+          "y": 368,
+          "state": "attente",
+          "next": 0,
+          "hp": 60,
+          "hit": 0
+        },
+        "poste": {
+          "type": "pnj_armurier_comptoir",
+          "x": 720,
+          "y": 624,
+          "state": "attente",
+          "next": 0,
+          "uses": 3,
+          "shot": 0,
+          "armed": 0
+        }
+      },
+      "supportUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "ce05942e1f9f15d286d1213a000d766156921819708900a555d5bd454a38801e",
+      "resumedCameraUnchanged": true,
+      "playerPosition": {
+        "x": 820,
+        "y": 624
+      },
+      "depthFixtures": [],
+      "crop": {
+        "x": 245,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_armurier_comptoir__three_quarter_east",
+        "state": "attente",
+        "hp": null,
+        "uses": 3,
+        "support": {
+          "x": 350,
+          "y": 260.1169138851994
+        },
+        "bodyCount": 1,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_armurier_comptoir__three_quarter_east",
+          "destination": [
+            -29.363048631847178,
+            -62.46132606491874,
+            62.20193517594482,
+            68.0641692667553
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 260.116943359375
+          },
+          "pivot": {
+            "x": 350,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "silhouetteTop": 200.6645516065537,
+        "label": {
+          "op": "fillText",
+          "args": [
+            "ARMURIER ×3",
+            0,
+            -70.45239175282131
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 260.116943359375
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "gauge": null,
+        "outerReadoutGap": 8,
+        "groundRing": {
+          "op": "arc",
+          "args": [
+            0,
+            0,
+            44,
+            0,
+            6.283185307179586
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 350,
+            "f": 260.116943359375
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "order": null
+      },
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "npc-armorer-states.png"
+    },
+    {
+      "subjectId": "pnj_armurier_comptoir",
+      "mission": "mission_salvage",
+      "seed": 9,
+      "stage": "service",
+      "facing": "east",
+      "camera": {
+        "ox": 370,
+        "oy": 170.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "seededInitial": {
+        "pnj": {
+          "type": "pnj_colon_survivant",
+          "x": 1072,
+          "y": 368,
+          "state": "attente",
+          "next": 0,
+          "hp": 60,
+          "hit": 0
+        },
+        "poste": {
+          "type": "pnj_armurier_comptoir",
+          "x": 720,
+          "y": 624,
+          "state": "attente",
+          "next": 0,
+          "uses": 3,
+          "shot": 0,
+          "armed": 0
+        }
+      },
+      "supportUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "5d6af46d7deda79b911b1ead18a1d48c56b3eb1abc9c8cc94e5bf0b53a521050",
+      "resumedCameraUnchanged": true,
+      "playerPosition": {
+        "x": 820,
+        "y": 624
+      },
+      "depthFixtures": [
+        {
+          "id": 1,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 732,
+          "y": 642,
+          "r": 11
+        },
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 732,
+          "y": 620,
+          "r": 11
+        }
+      ],
+      "crop": {
+        "x": 245,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_armurier_comptoir__three_quarter_east",
+        "state": "service",
+        "hp": null,
+        "uses": 2,
+        "support": {
+          "x": 350,
+          "y": 260.1169138851994
+        },
+        "bodyCount": 1,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_armurier_comptoir__three_quarter_east",
+          "destination": [
+            -29.363048631847178,
+            -62.46132606491874,
+            62.20193517594482,
+            68.0641692667553
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 260.116943359375
+          },
+          "pivot": {
+            "x": 350,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "silhouetteTop": 200.6645516065537,
+        "label": {
+          "op": "fillText",
+          "args": [
+            "ARMURIER ×2",
+            0,
+            -70.45239175282131
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 260.116943359375
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "gauge": null,
+        "outerReadoutGap": 8,
+        "groundRing": {
+          "op": "arc",
+          "args": [
+            0,
+            0,
+            44,
+            0,
+            6.283185307179586
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 350,
+            "f": 260.116943359375
+          },
+          "color": "#040b0d66",
+          "lineWidth": 1
+        },
+        "order": [
+          "rear existing enemy",
+          "NPC",
+          "front existing enemy",
+          "readout"
+        ]
+      },
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "npc-armorer-states.png"
+    },
+    {
+      "subjectId": "pnj_armurier_comptoir",
+      "mission": "mission_salvage",
+      "seed": 9,
+      "stage": "service",
+      "facing": "west",
+      "camera": {
+        "ox": 170,
+        "oy": 170.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "seededInitial": {
+        "pnj": {
+          "type": "pnj_colon_survivant",
+          "x": 1072,
+          "y": 368,
+          "state": "attente",
+          "next": 0,
+          "hp": 60,
+          "hit": 0
+        },
+        "poste": {
+          "type": "pnj_armurier_comptoir",
+          "x": 720,
+          "y": 624,
+          "state": "attente",
+          "next": 0,
+          "uses": 3,
+          "shot": 0,
+          "armed": 0
+        }
+      },
+      "supportUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "ecf0f89a8730e5f31b31605f419e74ce70688e5bc0f667f1adcc9c8b4f6e23c0",
+      "resumedCameraUnchanged": true,
+      "playerPosition": {
+        "x": 620,
+        "y": 624
+      },
+      "depthFixtures": [
+        {
+          "id": 1,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 708,
+          "y": 642,
+          "r": 11
+        },
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 708,
+          "y": 620,
+          "r": 11
+        }
+      ],
+      "crop": {
+        "x": 445,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_armurier_comptoir__three_quarter_west",
+        "state": "service",
+        "hp": null,
+        "uses": 2,
+        "support": {
+          "x": 550,
+          "y": 260.1169138851994
+        },
+        "bodyCount": 1,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_armurier_comptoir__three_quarter_west",
+          "destination": [
+            -30.722277978760655,
+            -62.08407048663789,
+            61.34223363286266,
+            67.12344497607657
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 260.116943359375
+          },
+          "pivot": {
+            "x": 550,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "silhouetteTop": 200.84673680085007,
+        "label": {
+          "op": "fillText",
+          "args": [
+            "ARMURIER ×2",
+            0,
+            -70.27020655852493
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 260.116943359375
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "gauge": null,
+        "outerReadoutGap": 8,
+        "groundRing": {
+          "op": "arc",
+          "args": [
+            0,
+            0,
+            44,
+            0,
+            6.283185307179586
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 0.5735764503479004,
+            "e": 550,
+            "f": 260.116943359375
+          },
+          "color": "#040b0d66",
+          "lineWidth": 1
+        },
+        "order": [
+          "rear existing enemy",
+          "NPC",
+          "front existing enemy",
+          "readout"
+        ]
+      },
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "npc-armorer-states.png"
+    },
+    {
+      "subjectId": "pnj_armurier_comptoir",
+      "mission": "mission_salvage",
+      "seed": 9,
+      "stage": "depleted",
+      "facing": "west",
+      "camera": {
+        "ox": 170,
+        "oy": 170.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "seededInitial": {
+        "pnj": {
+          "type": "pnj_colon_survivant",
+          "x": 1072,
+          "y": 368,
+          "state": "attente",
+          "next": 0,
+          "hp": 60,
+          "hit": 0
+        },
+        "poste": {
+          "type": "pnj_armurier_comptoir",
+          "x": 720,
+          "y": 624,
+          "state": "attente",
+          "next": 0,
+          "uses": 3,
+          "shot": 0,
+          "armed": 0
+        }
+      },
+      "supportUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "771d5a5227b9a2b7976b799b72be11b5957cab6f4ccfbcc05611c23044c1e8f3",
+      "resumedCameraUnchanged": true,
+      "playerPosition": {
+        "x": 620,
+        "y": 624
+      },
+      "depthFixtures": [],
+      "crop": {
+        "x": 445,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_armurier_comptoir__three_quarter_west",
+        "state": "epuise",
+        "hp": null,
+        "uses": 0,
+        "support": {
+          "x": 550,
+          "y": 260.1169138851994
+        },
+        "bodyCount": 1,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_armurier_comptoir__three_quarter_west",
+          "destination": [
+            -30.722277978760655,
+            -62.08407048663789,
+            61.34223363286266,
+            67.12344497607657
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 260.116943359375
+          },
+          "pivot": {
+            "x": 550,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "silhouetteTop": 200.84673680085007,
+        "label": {
+          "op": "fillText",
+          "args": [
+            "ARMURIER FERMÉ",
+            0,
+            -70.27020655852493
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 260.116943359375
+          },
+          "color": "#e8eef2",
+          "lineWidth": 1
+        },
+        "gauge": null,
+        "outerReadoutGap": 8,
+        "groundRing": null,
+        "order": null
+      },
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "npc-armorer-states.png"
+    }
+  ],
+  "parity": {
+    "baselineCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+    "pixelsIdentical": true,
+    "cases": [
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "waiting",
+        "facing": "east",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "24bf5869a1879d29961c230daf7c4c6de6ec02b341c0585c5a9805a222fb2446"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "waiting",
+        "facing": "east",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "219496d23da9169d84d0a56ec62f7532e8346eb4b755afb36daf6f6f23f7bafa"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "waiting",
+        "facing": "east",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "219496d23da9169d84d0a56ec62f7532e8346eb4b755afb36daf6f6f23f7bafa"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "waiting",
+        "facing": "west",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "e95da003c65bb1764097f3151f27bd8ff34cb1727a0428fdd760f66276cff823"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "waiting",
+        "facing": "west",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "219496d23da9169d84d0a56ec62f7532e8346eb4b755afb36daf6f6f23f7bafa"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "waiting",
+        "facing": "west",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "219496d23da9169d84d0a56ec62f7532e8346eb4b755afb36daf6f6f23f7bafa"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "following",
+        "facing": "east",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "c89a138f570bc096888852e5dc5179543fa54e0ba6f6781f8617f8c615a46bb7"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "following",
+        "facing": "east",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "33741640098f34947a7fadad524fb25deda32927efa07c3077017bb9a1b78905"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "following",
+        "facing": "east",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "33741640098f34947a7fadad524fb25deda32927efa07c3077017bb9a1b78905"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "following",
+        "facing": "west",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "a457d9737f9d35cb239682af624f6fc3a4d8fed9c2fead121633441454d84fad"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "following",
+        "facing": "west",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "33741640098f34947a7fadad524fb25deda32927efa07c3077017bb9a1b78905"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "following",
+        "facing": "west",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "33741640098f34947a7fadad524fb25deda32927efa07c3077017bb9a1b78905"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "dead",
+        "facing": "east",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "256ba2083706328153f8c520628ccf2a94dd1e381b3d831a0c6c044f7795ffdf"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "dead",
+        "facing": "east",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "519362437d677cb23d33f61590b5872c101d2f0a64a6fbc7c3dd7727578daa9e"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "dead",
+        "facing": "east",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "519362437d677cb23d33f61590b5872c101d2f0a64a6fbc7c3dd7727578daa9e"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "dead",
+        "facing": "west",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "256ba2083706328153f8c520628ccf2a94dd1e381b3d831a0c6c044f7795ffdf"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "dead",
+        "facing": "west",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "519362437d677cb23d33f61590b5872c101d2f0a64a6fbc7c3dd7727578daa9e"
+      },
+      {
+        "subjectId": "pnj_personnel_compagnie",
+        "stage": "dead",
+        "facing": "west",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "519362437d677cb23d33f61590b5872c101d2f0a64a6fbc7c3dd7727578daa9e"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "waiting",
+        "facing": "east",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "86e7984624d02746314f865101c5a209a1398db08efb95957d7b26de7830d896"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "waiting",
+        "facing": "east",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "2cf5b184dd94b9893aa666a0561c27644a9523a600e89aa75afb6c0c6409d45b"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "waiting",
+        "facing": "east",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "2cf5b184dd94b9893aa666a0561c27644a9523a600e89aa75afb6c0c6409d45b"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "waiting",
+        "facing": "west",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "5ded3ee5d7f3a3cdb87902dd46cebd749cbf8f2c43c2f330aca150bcbc908a07"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "waiting",
+        "facing": "west",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "2cf5b184dd94b9893aa666a0561c27644a9523a600e89aa75afb6c0c6409d45b"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "waiting",
+        "facing": "west",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "2cf5b184dd94b9893aa666a0561c27644a9523a600e89aa75afb6c0c6409d45b"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "service",
+        "facing": "east",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "b0bd6af8f3c9a6263087b5339f258413c56f44fcb436f1bdc66cff9ce563ddd0"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "service",
+        "facing": "east",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "30d24760a85d1e1c1f5ed8647bdaf7059ad8259cc98a9e49d257cb8a7eb546e1"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "service",
+        "facing": "east",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "30d24760a85d1e1c1f5ed8647bdaf7059ad8259cc98a9e49d257cb8a7eb546e1"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "service",
+        "facing": "west",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "2c6d70f3a55d7075ea8062d61dbc2bd7a4890c957457dfff9316cf4475405576"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "service",
+        "facing": "west",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "30d24760a85d1e1c1f5ed8647bdaf7059ad8259cc98a9e49d257cb8a7eb546e1"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "service",
+        "facing": "west",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "30d24760a85d1e1c1f5ed8647bdaf7059ad8259cc98a9e49d257cb8a7eb546e1"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "depleted",
+        "facing": "east",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "647a00098c6add04d60621875e98e497326883955b826ec5957381056b5d5145"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "depleted",
+        "facing": "east",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "75f6c96f3bf8dbdc52f6a739ff5f14387f47ece156ea638ea911a036975c422f"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "depleted",
+        "facing": "east",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "75f6c96f3bf8dbdc52f6a739ff5f14387f47ece156ea638ea911a036975c422f"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "depleted",
+        "facing": "west",
+        "mode": "overhead",
+        "pixelsIdentical": true,
+        "sha256": "c0e3e688899607108f1f67173b7d055208ed2b00b18be9634645705ce56544a1"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "depleted",
+        "facing": "west",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "75f6c96f3bf8dbdc52f6a739ff5f14387f47ece156ea638ea911a036975c422f"
+      },
+      {
+        "subjectId": "pnj_armurier_comptoir",
+        "stage": "depleted",
+        "facing": "west",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "75f6c96f3bf8dbdc52f6a739ff5f14387f47ece156ea638ea911a036975c422f"
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "subjectId": "pnj_personnel_compagnie",
+      "facing": "east",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "aa4642b32adddd4b96ad5c1d0a1cc0677b175ed19d7bd0cdefbc9272f76deb94",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 690,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "6adca227ef9c9b88ffc8834c150057b48472daeb4dbc44b786de4ec06130d647",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 690,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "aa4642b32adddd4b96ad5c1d0a1cc0677b175ed19d7bd0cdefbc9272f76deb94",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 690,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "6adca227ef9c9b88ffc8834c150057b48472daeb4dbc44b786de4ec06130d647",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 690,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 12,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "subjectId": "pnj_personnel_compagnie",
+      "facing": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "68cfa4f427d2aa6c9244c154e875eef17c8bc5ad726183bf88b7e484c8ee85eb",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 490,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "b9a7c0bd3d6df87c288dc546e947d68082beada2f75770a2758075e474223c3e",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 490,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "68cfa4f427d2aa6c9244c154e875eef17c8bc5ad726183bf88b7e484c8ee85eb",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 490,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "b9a7c0bd3d6df87c288dc546e947d68082beada2f75770a2758075e474223c3e",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 490,
+            "oy": 0,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 12,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "subjectId": "pnj_armurier_comptoir",
+      "facing": "east",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "ad3413d334363448171cd4bc673843a3299a9de5d09263495baad2e30cd7bf0e",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 370,
+            "oy": 170.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "a74228b3e46c7d1e774fee9e50d234cbfd7317f27b3c2ecc8fb6f2aa85cc37a6",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 370,
+            "oy": 170.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "ad3413d334363448171cd4bc673843a3299a9de5d09263495baad2e30cd7bf0e",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 370,
+            "oy": 170.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "a74228b3e46c7d1e774fee9e50d234cbfd7317f27b3c2ecc8fb6f2aa85cc37a6",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 370,
+            "oy": 170.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 12,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    },
+    {
+      "subjectId": "pnj_armurier_comptoir",
+      "facing": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "cd3c732165e21c7eb904f418f60f08183ad851d8f611e8dfbede71ddb4becc71",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 170,
+            "oy": 170.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "66ae7afc9a0b2e7a0cbf573bde8d4760631b4b31297f65f7de7c82ac28cdafdf",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 170,
+            "oy": 170.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "cd3c732165e21c7eb904f418f60f08183ad851d8f611e8dfbede71ddb4becc71",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 170,
+            "oy": 170.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "66ae7afc9a0b2e7a0cbf573bde8d4760631b4b31297f65f7de7c82ac28cdafdf",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 170,
+            "oy": 170.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 12,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "obliqueUsesDirectGuard": true
+    }
+  ],
+  "files": [
+    "npc-company-states.png",
+    "npc-armorer-states.png"
+  ],
+  "limits": [
+    "Native staged snapshots; no browser, network, mobile performance or human playtest.",
+    "The two selected NPCs cannot be chosen together by the current seed formulas. Seed 7 contains the Company employee and seed 9 the armorer; each keeps its actual counterpart, grid, props, doors and spawn coordinates.",
+    "Player positions choose camera and flank. Contact, supply consumption and death call the existing NPC mechanisms; health, clocks and nearby control enemies are staged inputs, not a recorded navigation session.",
+    "The two existing hazard Joes are deliberate collision-valid depth probes. They are inserted foreground first to test the real draw queue, without changing mission spawn rules.",
+    "The real pass uses direct real terrain and actor renderers. Unrelated effects, pickups, DOM HUD, darkness and input loop are not exercised. Oblique terrain uses the existing direct-render guard; cache bitmap reuse is not claimed.",
+    "Historical pixel parity imports pinned V166 drawing modules with current dependencies and compares only overhead and unavailable-oblique paths, not the whole prior application.",
+    "Two static authored flanks per NPC do not provide locomotion, interactions or eight-direction animation. Camera elevation and sole support remain visual estimates, not measured 3D or certified 1:1 film reconstruction."
+  ]
+}

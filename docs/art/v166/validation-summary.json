@@ -1,0 +1,261 @@
+{
+  "version": 166,
+  "passed": true,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "prototypeSha256": "3e2c397c88b6d83a03ccb23fce1c0412d2c134c389b6f95afa39fc7f4af54731",
+  "results": {
+    "nodeTests": 1951,
+    "nodeTestFiles": 224,
+    "nodeFailuresAfterRecovery": 0,
+    "nodeValidationMode": "complete_suite_with_targeted_recovery_of_one_SIGKILL_worker",
+    "nodeInitialExitCode": 1,
+    "nodeInitialCompletedPassingTests": 1936,
+    "nodeRecoveredTests": 15,
+    "pythonValidations": 25,
+    "pythonFailures": 0,
+    "finalDocumentationGatesRerun": 2,
+    "webBuilds": 1,
+    "standalonePages": 6,
+    "standaloneBytes": 1808925707,
+    "newAssetHashChecks": 12,
+    "webRuntimeModuleChecks": 10,
+    "webInterfaceSourceChecks": 2,
+    "gallerySelections": 6,
+    "bundledDestinationChecks": 302,
+    "preservedHistoricalDestinations": 297,
+    "newDestinations": 5,
+    "nativePropScenes": 8,
+    "nativeInteractionCheckpoints": 5,
+    "stationaryLoadingTransitions": 7,
+    "nativeFinalExitCode": 0,
+    "nativeProofBoards": 6,
+    "runtimeAuditPropCases": 19,
+    "runtimeAuditTransitions": 5,
+    "runtimeAuditRouteCases": 8,
+    "pixelComparisonsWithV165": 29,
+    "pixelComparisonsIdentical": true,
+    "historicalFileHashChecks": 163,
+    "originalImageAndPromptChecks": 6,
+    "orderedReferenceByteChecks": 9,
+    "independentSourceFilesReviewed": 14,
+    "independentReviewChecks": 13,
+    "documentsChecked": 7,
+    "localDocumentLinks": 583,
+    "missingDocumentTargets": 0
+  },
+  "generation": {
+    "toolCalls": 6,
+    "generatedOutputs": 6,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 3,
+    "newRuntimePngs": 3,
+    "notSelectedAfterQa": 3,
+    "pendingReviewOutputs": 0
+  },
+  "accounting": {
+    "newPngs": 3,
+    "newSubjects": 2,
+    "newGameplayIdentities": 0,
+    "catalogEntries": 247,
+    "catalogUniquePngs": 234,
+    "subjects": 176,
+    "runtimeEligibleEntries": 239,
+    "inspectionOnlyEntries": 7,
+    "briefingEntries": 1,
+    "routedEntries": 246,
+    "assetPngs": 812,
+    "hatchStates": 2,
+    "freightViews": 1,
+    "characterViews": 0,
+    "enemyIdentitiesWithIndividualThreeQuarter": 40,
+    "enemyIdentities": 94,
+    "enemyIdentitiesStillMissingIndividualThreeQuarter": 54
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v166/build-interrupted-attempt.json",
+      "sha256": "bd52b24ce9a25d2ec0453e3f13bfd02b455573c3cd5352a7001098224870ce8a"
+    },
+    {
+      "path": "docs/art/v166/build-validation.json",
+      "sha256": "ef2869ff98aad12283f5aef92fa6a18792ebf6cf4a723032a298d27a5c597a01"
+    },
+    {
+      "path": "docs/art/v166/central-refresh-check.json",
+      "sha256": "06bcefeab9208533c6e2f7fa0b6732bf7d5461d8dcb6f31719ba2f017471785d"
+    },
+    {
+      "path": "docs/art/v166/character-reference-review.json",
+      "sha256": "a7083473a98115ec921808809d0ef833b5911f5fd3116cfa66f87abc61ac66e9"
+    },
+    {
+      "path": "docs/art/v166/character-reference-review.md",
+      "sha256": "c15a3d4a506db3ea8f552d83b50960ff236fb5e199e64b9140bd9714ad82f483"
+    },
+    {
+      "path": "docs/art/v166/documentation-link-check.json",
+      "sha256": "594852cd41fc8b21656ecc26ca61e6c17e5e201ad1f3604d69f28303cdd717db"
+    },
+    {
+      "path": "docs/art/v166/environment-props-containment.png",
+      "sha256": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930"
+    },
+    {
+      "path": "docs/art/v166/environment-props-freight.png",
+      "sha256": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b"
+    },
+    {
+      "path": "docs/art/v166/environment-props-quartiers.png",
+      "sha256": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125"
+    },
+    {
+      "path": "docs/art/v166/environment-props-runtime-review.json",
+      "sha256": "3293a829d1900478e14f241a97ff01e69973e44d735c5bd17bff4afce70365f9"
+    },
+    {
+      "path": "docs/art/v166/environment-props-runtime-review.md",
+      "sha256": "aaba4e1300aa2a20aa9709e26280cc94afce16cd4a4dff02e8528c5b38d8ddb9"
+    },
+    {
+      "path": "docs/art/v166/equipment-refusal-review.json",
+      "sha256": "d62e2cb34f14d77536ee6b9b800072866f6f21136dec33e795f1ff835509631a"
+    },
+    {
+      "path": "docs/art/v166/freight-alpha-native-probe.json",
+      "sha256": "2ca13128d42cfaa5fa0d5a5a6f44730d56d31e51368202bec9d2b8d2decaa415"
+    },
+    {
+      "path": "docs/art/v166/freight-alpha-native-probe.png",
+      "sha256": "4e26d7114f9c8c2717ac867ca80523072fa8b32c4756d14a3fd67a1feb7ded59"
+    },
+    {
+      "path": "docs/art/v166/freight-camera-rejection.json",
+      "sha256": "c42c833b00edfc215e890431bac6c2d5230c5cb3db7d181aac980ffb36daad59"
+    },
+    {
+      "path": "docs/art/v166/freight-camera-rejection.png",
+      "sha256": "16f1069df093dd6923f51ed274b67c1a793a84a3b5e6282e27d129df11b408f0"
+    },
+    {
+      "path": "docs/art/v166/freight-placement-review.png",
+      "sha256": "ee1e92c29f600695aec1c84d23a7594e4c2248e5dc5381c29ddf987b71fdd109"
+    },
+    {
+      "path": "docs/art/v166/freight-projection-guide.json",
+      "sha256": "3960858a555f8adb21cef6783ba0e7ebe94b945f9858431e88df7a0ed51c5ed9"
+    },
+    {
+      "path": "docs/art/v166/freight-projection-guide.mjs",
+      "sha256": "8f6e96f751920fdeda34b2c895ef5e0f3c00ea6428290ca37d2be44565d1d040"
+    },
+    {
+      "path": "docs/art/v166/freight-projection-guide.png",
+      "sha256": "8103413bda23cbe5e8dcd9a8a650c871e30e5d894075141b36d1ef6caf2242c3"
+    },
+    {
+      "path": "docs/art/v166/gallery-dom-checks.json",
+      "sha256": "016ec5a7032ffd54db73ed0898a7dbbc65169bb1b8e31cdbdad8f6b03112a47b"
+    },
+    {
+      "path": "docs/art/v166/gallery-oblique-narrow.png",
+      "sha256": "b2aeec4ba179c72bd8ba1667c962d865b71e54fbd92c262b20757c3a7afb78fa"
+    },
+    {
+      "path": "docs/art/v166/gallery-oblique.png",
+      "sha256": "db1bd22c7f8dd1962d80e9841b51b525ca6c2febd021f41551e8eca0cdf71a70"
+    },
+    {
+      "path": "docs/art/v166/gallery-visual-review.json",
+      "sha256": "a5c9487de9f94970863cf1d0d26720b90c41cecf6fe8fbe84f8d317c18c3f144"
+    },
+    {
+      "path": "docs/art/v166/historical-pins.json",
+      "sha256": "c9c5b16868809526f9fd7384482d97ae6fe9074a8dc6f1fddceda7ea64f4308d"
+    },
+    {
+      "path": "docs/art/v166/independent-prop-art-review.json",
+      "sha256": "dd4c1d9834dee59778e341d4c974951252ccb01ac4d278d2509c73f6eb36983c"
+    },
+    {
+      "path": "docs/art/v166/independent-prop-art-review.md",
+      "sha256": "efd7d8eb56380197b76707d2c5eb74573f913399cfde2d7181af99a1107dd608"
+    },
+    {
+      "path": "docs/art/v166/navigation-bundled.json",
+      "sha256": "0c39800de9991bcfe20731359fc5d04978f1d0e4a80bc72d178a8c51d4aa8c58"
+    },
+    {
+      "path": "docs/art/v166/node-initial-run.json",
+      "sha256": "a9b39e3084da13e7d0da71c06f5c92dce16b2d457e51442c0a5114aac70894f4"
+    },
+    {
+      "path": "docs/art/v166/node-validation.json",
+      "sha256": "00cd8eabf202a2af2686484e81b0657c7801246c4fd46d02556faabf32c8c068"
+    },
+    {
+      "path": "docs/art/v166/prop-placements.json",
+      "sha256": "72a1e6a5bdd7f4f6d914c47af7e319d74a964453fb7f252a8b2840f253cd1956"
+    },
+    {
+      "path": "docs/art/v166/python-validation.json",
+      "sha256": "3b85332a06557f5d9b96d9f99960513a6cb64bfd3e0e800381cf63d9631f7b5e"
+    },
+    {
+      "path": "docs/art/v166/reference-provenance.json",
+      "sha256": "1fe748e8a2cf3fa6d5331ba3091da4b44503875319769fc7a0c83d1c8664f9fa"
+    },
+    {
+      "path": "docs/art/v166/root-final-visual-review.json",
+      "sha256": "0052f48355e544c8ac69240f578d58f4ad93d539778aa3fdd7493e74fe6b862f"
+    },
+    {
+      "path": "docs/art/v166/runtime-audit-current.json",
+      "sha256": "943b381cd1d36256d0a49303f9c70ec7c81dff8d792195c803598372a6809edb"
+    },
+    {
+      "path": "docs/art/v166/runtime-independent-review.json",
+      "sha256": "5c264f7e8e67acfd2d4532ec8cb02da509a8e51ce1237ddfa9729beb668ef151"
+    },
+    {
+      "path": "docs/art/v166/selection-review.json",
+      "sha256": "0c48de70e06b5f7ee2cf80ced84ae62921a2654993878bad78fa3ec1b93b65a5"
+    },
+    {
+      "path": "docs/art/v166/shutter-placement-pair.png",
+      "sha256": "24b1048e586942dda4c5c8acbc56506414c612155d7396ac86f6cbc01ed5f00d"
+    },
+    {
+      "path": "docs/art/v166/source-output-verification.json",
+      "sha256": "4a20b22be0d3aba7acfa657ea4585e15f5256eccf12ede379b025d9222e1c026"
+    },
+    {
+      "path": "docs/art/v166/source-screening.json",
+      "sha256": "cb87c5e06f48afdc7e01ff30a485dcd7f2d7fac5f5704b4c63fc0cfbc673b5d1"
+    },
+    {
+      "path": "data/individual-sprites-v166.json",
+      "sha256": "2e00ced1b15b19eaebae9c9051970f278e69f466ac6cf1e206ec70aa855df36c"
+    },
+    {
+      "path": "data/generation-individual-sprites-v166.json",
+      "sha256": "948ccf664082b817cfd13ff561d390b293a6438d4725264873a3957f2cd0637a"
+    },
+    {
+      "path": "data/art-runtime-reconciliation.v166.json",
+      "sha256": "c62ce90ee69bb53eb5eb3a4de3cd4e764654592d7489218c1003cd32333a18cb"
+    }
+  ],
+  "limits": [
+    "The first complete Node run exited1 because one whole worker received SIGKILL. The aggregate1951 consists of1936 completed passing initial tests plus15 passing tests from the isolated recovery of that worker, with unchanged sources; the initial process is not presented as successful.",
+    "An initial standalone build child exited-9 and an intermediate native-proof attempt exited137 during concurrent heavy jobs. Complete sequential build and native-proof retries passed. Memory pressure is suspected, not kernel-confirmed; these were not generation refusals or reported gameplay assertion failures.",
+    "Native Canvas and declared DOM fixtures were inspected; no browser/device playthrough, frame-timing benchmark or public-site deployment is attested.",
+    "Prepared native scenes use existing mission plans and controlled actor positions. The29 named comparisons cover selected historical rendering modules and fallback conditions, not every whole-game renderer or gameplay sequence.",
+    "The existing oblique non-identity-transform guard renders terrain directly; seven stationary readiness transitions do not claim oblique bitmap-cache hits.",
+    "Two static hatch states and one freight view add no complete animation cycle. The hatch is approximately1.68gamepx shallower than its legacy projected footprint; freight ground depth differs by roughly1–2gamepx and retains a small northeast reinforcement/highlight variation.",
+    "The numerical35-degree projection guide is exact for its constructed geometry only. Generated art is not calibrated3D geometry, a measured film-prop replica or globally approved1:1 artwork. All selected sprites remain GENERATED_REVIEW_PENDING with artisticallyApproved false.",
+    "The props adapt existing original game designs. No new enemy identity, collision footprint, mission, or third-party reference image is included. Three human candidates were deferred before generation because their references or previously recorded equipment outcomes were unresolved.",
+    "A read-only refresh checked alien_base main at the recorded immutable commit and found the existing V10 snapshot unchanged. Unmerged branches and unrecorded service outcomes are not covered.",
+    "Temporary web and standalone copies were deleted only after complete byte/hash and navigation verification. Sources, scripts and receipts remain; hosted CI and publication are verified separately after commit creation."
+  ]
+}

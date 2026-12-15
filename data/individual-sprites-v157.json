@@ -1,0 +1,642 @@
+{
+  "version": 157,
+  "baseCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+  "generatedDate": "2026-12-14",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json",
+    "data/individual-sprites-v152.json",
+    "data/individual-sprites-v153.json",
+    "data/individual-sprites-v154.json",
+    "data/individual-sprites-v155.json",
+    "data/individual-sprites-v156.json"
+  ],
+  "historicalSha256": {
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "data/art-runtime-reconciliation.v145.json": "67fd64fe698ad565bd3f56af59244d36f236585ba21d174d9fc2b5ba20e8e2c7",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "data/art-runtime-reconciliation.v146.json": "b3846e57dacd30c5821c0560f8d8d4519308d8b638771ef09df429997854b811",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "data/art-runtime-reconciliation.v147.json": "9fd4a71900c7d51d82d9f993f791e232d22fee67ed48cfc2f843cc4141792698",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "data/art-runtime-reconciliation.v148.json": "de0d08f5595f46ccc3e4700df5f8ee7a54e4983de74740b8b048ab6bddafe36d",
+    "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+    "data/art-runtime-reconciliation.v149.json": "dc71e934fe4a6283f2e1f5021298a56105df2f9a4ece9ebbcf25849aa3a8d9ea",
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "data/art-runtime-reconciliation.v150.json": "7b0e30b68e37153dfe5685dad85d2a48812315333df9ab82f76eab92787fcf07",
+    "data/individual-sprites-v151.json": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+    "prototype/individual-sprite-registry-v151.mjs": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11",
+    "data/art-runtime-reconciliation.v151.json": "0cca3a1592b6cc2e26eaad12c3b15ddec6cfaf78815e6b75dafd4d61be95276f",
+    "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+    "data/art-runtime-reconciliation.v152.json": "d9c7e2ecea8ca3735c74d226e0ec0b7a87a5de7030728ec202008329d7ef2d40",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "data/art-runtime-reconciliation.v153.json": "570ffd3e6288e5b0ce0beccdb2f0f72bf900a36fa44136dbe4832e3e53cdacd6",
+    "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+    "data/art-runtime-reconciliation.v154.json": "fc453faab0c92b93c8c1996eab4c92d835324e775659f4c0e2d6a3b21bf61fa8",
+    "data/individual-sprites-v155.json": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+    "prototype/individual-sprite-registry-v155.mjs": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37",
+    "data/art-runtime-reconciliation.v155.json": "0a40bceb3d5cc6fc315457d6adb01a1cab880abd30ac42f2a3a6607ce10f5196",
+    "data/individual-sprites-v156.json": "aadf9ba3f978a30d4da6bd17b08a72dc9547f5174fda2f4771c3492bd9b47bc8",
+    "prototype/individual-sprite-registry-v156.mjs": "62b382e99dc156f781fe9ddb731b4c64d94a00a5425299f86a4b3acd8c90fbe0",
+    "data/art-runtime-reconciliation.v156.json": "b399d593a3ceb850878c74f2c0b42ac2f7fd19884f48357fd35be6853b6bbef1",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+    "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+    "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+    "data/generation-individual-sprites-v151.json": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+    "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+    "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+    "data/generation-individual-sprites-v155.json": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+    "data/generation-individual-sprites-v156.json": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+    "assets/vehicles/individual_v156/m577__three_quarter_east.png": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+    "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+    "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+  },
+  "scope": "Call and camera operator three-quarter poses, reuse of the existing commando uniform for the recovery leader, three west vehicle views, corrected medical mounting/depth and camera operator ranged behavior.",
+  "subjects": {
+    "fr_call_copy": {
+      "name": "Copie de Call",
+      "category": "enemy",
+      "centralIdentity": [
+        "synthetics",
+        "call",
+        "alien-resurrection-1997"
+      ],
+      "identityStatus": "existing_simulation_identity_new_view"
+    },
+    "fr_wy_recovery_tech": {
+      "name": "Technicien d'équipe de récupération — trois quarts",
+      "category": "enemy",
+      "sourceWork": "Alien 3 (1992) — camera operator costume; hostile support role is a local simulation",
+      "identityStatus": "existing_simulation_role_with_film_costume",
+      "centralIdentity": [
+        "humans",
+        "weyland-yutani-camera-operator",
+        "alien3-1992"
+      ]
+    },
+    "fr_wy_recovery_lead": {
+      "name": "Chef de récupération",
+      "category": "enemy",
+      "centralIdentity": [
+        "humans",
+        "weyland-yutani-commando",
+        "alien3-1992"
+      ],
+      "identityStatus": "existing_simulation_role_reuses_same_commando_uniform"
+    },
+    "vehicle_m577": {
+      "name": "APC M577",
+      "category": "vehicle",
+      "sourceWork": "Aliens (1986) production miniature",
+      "centralIdentity": [
+        "vehicles",
+        "m577-apc",
+        "aliens-1986"
+      ],
+      "identityStatus": "existing_pilotable_vehicle"
+    },
+    "vehicle_ud4l": {
+      "name": "UD-4L Cheyenne",
+      "category": "vehicle",
+      "sourceWork": "Aliens (1986) production miniature and landing bay photographs",
+      "centralIdentity": [
+        "vehicles",
+        "ud4l-cheyenne",
+        "aliens-1986"
+      ],
+      "identityStatus": "existing_pilotable_vehicle_two_west_states"
+    }
+  },
+  "cameraContract": {
+    "threeQuarterElevationRequested": 35,
+    "measuredFrom3D": false
+  },
+  "centralRefusalSnapshot": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "repository": "darknigthmare/alien_base",
+    "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "sourcePath": "data/research/aliens-survivor/2026-12-05/provenance/v10/sync_v10/blocked_subjects.json"
+  },
+  "plannedExports": [
+    {
+      "id": "fr_call_copy__three_quarter_east",
+      "subjectId": "fr_call_copy",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_wy_recovery_tech__three_quarter_east",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_west",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "subjectId": "fr_wy_recovery_lead",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_call_copy__three_quarter_east",
+      "subjectId": "fr_call_copy",
+      "projection": "three-quarter",
+      "name": "Call copie — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        178,
+        12,
+        797,
+        1531
+      ],
+      "alphaCounts": {
+        "zero": 1131373,
+        "low1to31": 27634,
+        "atLeast32": 413857
+      },
+      "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+      "bytes": 1774862,
+      "anchor": [
+        0.47,
+        0.955
+      ],
+      "widthFactor": 4,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "call_walk_static",
+      "sourceWork": "Alien Resurrection (1997), production costume and film photograph references",
+      "sourceUrls": [
+        "https://propstoreauction.com/lot-details/index/catalog/496/lot/192064/13-Annalee-Call-s-Winona-Ryder-Distressed-Ensemble-ALIEN-RESURRECTION-1997",
+        "https://www.bridgemanimages.com/en-US/noartistknown/alien-resurrection-by-jean-pierre-jeunet-1997/film-still/asset/4044756",
+        "https://theartofcostume.com/2024/04/26/costuming-alien-resurrection-the-nightmare-reborn/",
+        "https://entertainment.ha.com/itm/movie-tv-memorabilia/costumes/alien-resurrection-tcf-1997-winona-ryder-annalee-call-signature-jumpsuit-ensemble/a/7433-38332.s"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One static pose; no complete locomotion, action or opposite-facing animation.",
+        "The requested 35-degree three-quarter angle is a generated reconstruction, not a calibrated measurement.",
+        "Boots were reconstructed from the Heritage costume description; its image gallery was not inspected. Footwear shape, grille microdetails and stripe colours remain unverified.",
+        "Historical V145 top-down Call keeps its different khaki vest with large pockets; it is not retroactively approved by this new source-informed view.",
+        "Full sleeves are selected from the production costume photograph. The supplementary behind-the-scenes view has rolled sleeves and is used only for fit and identity.",
+        "Face, fingers, seams, hidden back and size in game remain generated interpretations. No 1:1 certification or diegetic metric scale is claimed.",
+        "The hostile reprogrammed Call is an existing local simulation role; the film character is not represented as a canonical enemy."
+      ],
+      "selectedAttemptId": "fr_call_copy__three_quarter_east:1"
+    },
+    {
+      "id": "fr_wy_recovery_tech__three_quarter_east",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "three-quarter",
+      "name": "Technicien de récupération — caméra, trois quarts est",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        196,
+        19,
+        778,
+        1525
+      ],
+      "alphaCounts": {
+        "zero": 1054402,
+        "low1to31": 23907,
+        "atLeast32": 494555
+      },
+      "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8",
+      "bytes": 2033540,
+      "anchor": [
+        0.5,
+        0.93
+      ],
+      "widthFactor": 3.9,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "camera_operator_recording_static",
+      "sourceWork": "Alien 3 (1992) — camera operator costume; hostile support role is a local simulation",
+      "sourceUrls": [
+        "https://entertainment.ha.com/itm/movie-tv-memorabilia/weyland-yutani-camera-man-uniform-from-alien-3/a/997059-1505.s",
+        "https://www.imdb.com/title/tt0103644/mediaviewer/rm2892544768",
+        "https://aliens30anni.wordpress.com/2017/11/08/bishop-ii-luomo-creduto-androide/",
+        "https://dygtyjqp7pi0m.cloudfront.net/i/39836/34247475_1.jpg",
+        "https://images-na.ssl-images-amazon.com/images/M/MV5BMjI4NDUzMzAxN15BMl5BanBnXkFtZTcwNTc0MTI3NA@@._V1_SX1500_CR0,0,1500,999_AL_.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Static single pose; no walking, recording or attack animation cycle.",
+        "Requested 35-degree oblique view is a generated interpretation, not a calibrated measurement.",
+        "Display width and collision radius are local game readability choices; no diegetic metric scale or 1:1 certification.",
+        "Costume is tied to the production-used Camera Man ensemble and a film production photograph. Face, hidden seams, small camera controls and footwear details remain reconstructed.",
+        "The hostile recovery-technician role is a gameplay adaptation. V157 keeps its squad movement but suppresses new kinetic shots and weapon aiming telegraph; the film equipment is a video camera.",
+        "Historical V145 dorsal differs in cap, glove/boot colors and chest/shoulder badges. It was not used as an appearance authority and is preserved unchanged.",
+        "Camera, outfit closures and patch are asymmetric; horizontal mirroring is disabled."
+      ],
+      "selectedAttemptId": "fr_wy_recovery_tech__three_quarter_east:1"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_west",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter",
+      "name": "APC M577 — trois quarts ouest",
+      "category": "vehicle",
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        42,
+        93,
+        1741,
+        840
+      ],
+      "alphaCounts": {
+        "zero": 632086,
+        "low1to31": 41075,
+        "atLeast32": 900377
+      },
+      "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955",
+      "bytes": 1951075,
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "widthFactor": 6,
+      "drawWidth": 260,
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "grounded_west",
+      "runtimeUse": "authored_vehicle_renderer",
+      "runtimeWindowDegrees": 7.5,
+      "projectionDefault": false,
+      "sourceWork": "Aliens (1986), production miniature and landing-bay photographs",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+        "https://images.propstore.com/fda6ba0c0b37bc03777995cae6093db2-1.jpg",
+        "https://images.propstore.com/41a96c35326edec5146cb28e3466c738-1.jpg",
+        "https://images.propstore.com/6be90801cba563ed9db3fe5942e6a1fe-1.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One static authored west pose; no mirrored copy, eight-direction set, wheel/gear cycle or 1:1 certification.",
+        "Requested 35-degree elevation and local ground pivot are reconstructed, not a calibrated model measurement.",
+        "Runtime selects this image only in the matching vehicle state and within plus/minus7.5 degrees of west. Other headings keep the existing renderer.",
+        "Original generated PNG bytes retained; no raster resampling, background thresholding or repainting.",
+        "Opposite physical flank includes two grille service panels and front crew access door; no mirrored passenger door. Four-wheel chassis interpreted from visible two near wheels. Static pose and camera not calibrated.",
+        "Production miniature shows the opposite service flank with two grilles and a separate forward access panel. Restoration and fine hardware remain limitations of the reference. Existing9.2m game envelope is unchanged."
+      ],
+      "selectedAttemptId": "vehicle_m577__three_quarter_west:1",
+      "landedOnly": true
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "name": "Cheyenne — vol, trois quarts ouest",
+      "category": "vehicle",
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+      "dimensions": [
+        1983,
+        793
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        38,
+        26,
+        1952,
+        669
+      ],
+      "alphaCounts": {
+        "zero": 815920,
+        "low1to31": 22380,
+        "atLeast32": 734219
+      },
+      "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c",
+      "bytes": 1485618,
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "widthFactor": 6,
+      "drawWidth": 420,
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "airborne_gear_retracted_west",
+      "runtimeUse": "authored_vehicle_renderer",
+      "runtimeWindowDegrees": 7.5,
+      "projectionDefault": false,
+      "sourceWork": "Aliens (1986), production miniature and landing-bay photographs",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "https://images.propstore.com/4065dd2ece1f5e6eba984b785f15d73f.jpg",
+        "https://images.propstore.com/3f60b94b6e50c566e2cd8968b9b4b4bb-1.jpg",
+        "https://images.propstore.com/ffdd07df4b56dfbcf5f1014b5d9015a2-1.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One static authored west pose; no mirrored copy, eight-direction set, wheel/gear cycle or 1:1 certification.",
+        "Requested 35-degree elevation and local ground pivot are reconstructed, not a calibrated model measurement.",
+        "Runtime selects this image only in the matching vehicle state and within plus/minus7.5 degrees of west. Other headings keep the existing renderer.",
+        "Original generated PNG bytes retained; no raster resampling, background thresholding or repainting.",
+        "West pose has independent readable 02 number, no deployed landing feet, folded pod state. Primary miniature has mixed 01/02 numbers; local craft keeps 02 for continuity. Hidden flank details and requested camera remain interpreted.",
+        "The production miniature has01 and02 dressing on opposite flanks; this game pose keeps02 to match the established landed craft. Marking consistency is an explicit reconstruction choice.",
+        "Existing25.2m visible hull length is retained. The source flight and landed images differ slightly; equal ground pivots and alpha-width compensation limit state displacement, but no pixel-perfect hull or animated gear transition is claimed."
+      ],
+      "selectedAttemptId": "vehicle_ud4l__three_quarter_west:1",
+      "airborneOnly": true
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "name": "Cheyenne — posé, trois quarts ouest",
+      "category": "vehicle",
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "dimensions": [
+        1984,
+        793
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        38,
+        20,
+        1965,
+        783
+      ],
+      "alphaCounts": {
+        "zero": 742603,
+        "low1to31": 21726,
+        "atLeast32": 808983
+      },
+      "sha256": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2",
+      "bytes": 1616772,
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "widthFactor": 6,
+      "drawWidth": 420,
+      "facing": "west",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "west_authored"
+      ],
+      "pose": "landed_gear_extended_west",
+      "runtimeUse": "authored_vehicle_renderer",
+      "runtimeWindowDegrees": 7.5,
+      "projectionDefault": false,
+      "sourceWork": "Aliens (1986), production miniature and landing-bay photographs",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "https://images.propstore.com/b1a7f10476ac64f790069b4a406932d4.jpg",
+        "https://images.propstore.com/98b7d98c434326875f3701836e942d16-1.jpg",
+        "https://images.propstore.com/bf0c284d94386ab12bb19cd8c69fa20f.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One static authored west pose; no mirrored copy, eight-direction set, wheel/gear cycle or 1:1 certification.",
+        "Requested 35-degree elevation and local ground pivot are reconstructed, not a calibrated model measurement.",
+        "Runtime selects this image only in the matching vehicle state and within plus/minus7.5 degrees of west. Other headings keep the existing renderer.",
+        "Original generated PNG bytes retained; no raster resampling, background thresholding or repainting.",
+        "Matched west hull with two front supports and one articulated rear support. Camera/framing constrained to the flight asset. Minor hull pixels/proportions differ; no exact pixel identity, gear animation or calibrated geometry claimed.",
+        "The production miniature has01 and02 dressing on opposite flanks; this game pose keeps02 to match the established landed craft. Marking consistency is an explicit reconstruction choice.",
+        "Existing25.2m visible hull length is retained. The source flight and landed images differ slightly; equal ground pivots and alpha-width compensation limit state displacement, but no pixel-perfect hull or animated gear transition is claimed."
+      ],
+      "selectedAttemptId": "vehicle_ud4l__landed_three_quarter_west:1",
+      "landedOnly": true
+    },
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "subjectId": "fr_wy_recovery_lead",
+      "projection": "three-quarter",
+      "name": "Chef de récupération — tenue commando, trois quarts est",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        163,
+        19,
+        885,
+        1524
+      ],
+      "alphaCounts": {
+        "zero": 1028998,
+        "low1to31": 16861,
+        "atLeast32": 527005
+      },
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c",
+      "bytes": 2117078,
+      "anchor": [
+        0.45,
+        0.95
+      ],
+      "widthFactor": 4.3,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "standing_low_ready",
+      "sourceWork": "Alien 3 (1992) — reused commando uniform for the existing simulated leader role",
+      "sourceUrls": [
+        "https://www.propabilia.com/store/p20/ALIEN_3_Weyland_Yutani_Trooper_Costume_%5BSOLD%5D.html",
+        "https://propstoreauction.com/lot-details/index/catalog/456/lot/171831",
+        "https://propstoreauction.com/lot-details/index/catalog/456/lot/171824",
+        "https://www.oafe.net/monkey/necaa3wyc.php",
+        "https://www.oafe.net/monkey/art/necaa3wyc4.jpg"
+      ],
+      "visualStatus": "REUSED_SOURCE_REVIEW_PENDING",
+      "generationMethod": "same_identity_reuse",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "The production under-costume is verified by seller photographs and provenance; padding, boots, backpack and pose are reconstructed with licensed NECA figure photographs as secondary references.",
+        "The available Propstore helmet image is only a tiny replica thumbnail. Its details were not used as a high-resolution screen-used reference. The rifle listing corroborates the black Alien3 outer casing, not exact pixel geometry.",
+        "One adult commando, right-facing elevated three-quarter pose, complete boots and rifle. Requested 35-degree elevation is not measured from a 3D model.",
+        "Anatomical right glove is tan and left support glove is silver; equipment is asymmetric, so horizontal mirroring is disabled.",
+        "Historical V145 overhead pose was inspected but not supplied as canonical reference and remains unchanged. Its costume approximations are not validated by this new view.",
+        "A static guard pose does not provide firing, walking, recoil or turn animations. Original generated PNG remains unchanged; alpha, ground anchor and scale are checked separately in the actual renderer.",
+        "Attempt2 replaces the original paired shin knobs with one compact sheathed knife grip and flat pommel. Fine fasteners, helmet rivets, tubing and rifle microgeometry remain reconstructed; no exact pixel preservation or 1:1 approval claimed.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles.",
+        "Leader designation is a local gameplay role, not a separately verified film character/costume."
+      ],
+      "reuseOf": "fr_wy_commando__three_quarter_east",
+      "reusedFromManifest": "data/individual-sprites-v154.json"
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_call_copy__three_quarter_east",
+      "subjectId": "fr_call_copy",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png"
+    },
+    {
+      "id": "fr_wy_recovery_tech__three_quarter_east",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_west",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_west",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png"
+    },
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "subjectId": "fr_wy_recovery_lead",
+      "projection": "three-quarter",
+      "status": "reused_source_review_pending",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png"
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v157.json",
+  "aliasReuses": [
+    {
+      "id": "fr_wy_recovery_lead__three_quarter_east",
+      "subjectId": "fr_wy_recovery_lead",
+      "sourceEntryId": "fr_wy_commando__three_quarter_east",
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c",
+      "basis": "data/individual-sprites-v145.json explicitly uses reuseOf fr_wy_commando for fr_wy_recovery_lead, unchanged byte-identical dorsal. Same source costume applicable to the role; no rank badge or different character identity is claimed."
+    }
+  ],
+  "deferredTargets": [],
+  "resolvedReferenceGaps": [
+    {
+      "subjectId": "fr_call_copy",
+      "resolution": "Production costume and film photographs inspected before retrieval restrictions; footwear remains text-supported reconstruction."
+    }
+  ],
+  "limitations": [
+    "Five new selected PNGs and one byte-identical historical reuse; no new biological caste or new enemy identity.",
+    "Two enemy poses and all vehicle poses remain generated review pending; complete animation and calibrated1:1 conformity remain open.",
+    "A generated Call alpha correction was not selected after native composition showed no visible halo in the first image.",
+    "Historical dossiers remain unchanged; current delivery is tracked in PR121, not an attested public deployment."
+  ]
+}

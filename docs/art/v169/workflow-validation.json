@@ -1,0 +1,15 @@
+{
+  "version": 169,
+  "passed": true,
+  "workflow": ".github/workflows/validate-bible.yml",
+  "workflowSha256": "d9947acbe814bb85d3be9a3c3b6cf04826530bc3315bad7efd4f5c96246b0f78",
+  "validation": "PyYAML safe_load plus semantic assertions executed locally. This is not a GitHub Actions run.",
+  "checks": [
+    "All 25 individual validators V145 through V169 are present.",
+    "Exactly one web build and six standalone builds remain.",
+    "Only the current V169 runtime audit is invoked; V167 and V168 historical audits are not rerun.",
+    "V169 build payload and bundled navigation proofs each run once after the existing builds.",
+    "The current runtime and build proof reports are uploaded as a separate artifact."
+  ],
+  "githubActionsExecutionStatus": "NOT_RUN"
+}

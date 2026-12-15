@@ -1,0 +1,102 @@
+{
+  "version": 151,
+  "date": "2026-12-13",
+  "scope": "Eleven authorized Python gates on the assembled V151 working tree, after synchronizing the FTE synthetic guard display name in the runtime and dossier data.",
+  "gateCount": 11,
+  "passed": 11,
+  "failed": 0,
+  "durationSeconds": 1.130878,
+  "execution": "Four independent read-only validator subprocesses at most; output and duration captured separately for every gate.",
+  "commands": [
+    {
+      "command": "python3 scripts/validate_bible.py",
+      "exitCode": 0,
+      "durationSeconds": 0.037031,
+      "stdout": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_expansion.py",
+      "exitCode": 0,
+      "durationSeconds": 0.041013,
+      "stdout": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v145.py",
+      "exitCode": 0,
+      "durationSeconds": 0.159487,
+      "stdout": "Individual sprites: 151 IDs, 141 unique PNGs; categories {'enemy': 62, 'hero': 25, 'npc': 16, 'prop': 9, 'weapon': 39}; paths, headers, alpha metadata, hashes and offline URLs OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v146.py",
+      "exitCode": 0,
+      "durationSeconds": 0.051336,
+      "stdout": "V146: 5 delivered creature PNGs verified; 1 planned IDs without a new export; four historical Big Chap film poses still absent. Artistic approval and full animation not assessed.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v147.py",
+      "exitCode": 0,
+      "durationSeconds": 0.052252,
+      "stdout": "V147: 7 PNGs (3 topdown + 4 three-quarter), 1 documented alias; 16 generator outcomes traced, 8 planned views still unavailable. No artistic 1:1 or animation-cycle certification.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v148.py",
+      "exitCode": 0,
+      "durationSeconds": 0.055881,
+      "stdout": "V148: 4 original PNGs; 10 actual tool outcomes; no animation-cycle or 1:1 certification.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v149.py",
+      "exitCode": 0,
+      "durationSeconds": 0.058365,
+      "stdout": "V149: 2 original PNGs; 7 actual tool outcomes; 4 safety refusals; 1 QA-rejected outputs; historical V145–V148 preserved.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v150.py",
+      "exitCode": 0,
+      "durationSeconds": 0.067009,
+      "stdout": "V150: 6 original PNGs; 7 actual tool outcomes; 0 safety refusals; 1 QA-rejected outputs; historical V145–V149 preserved.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v151.py",
+      "exitCode": 0,
+      "durationSeconds": 0.058114,
+      "stdout": "V151: 3 original PNGs; 6 actual tool outcomes; 1 safety refusals; 2 QA-rejected outputs; 1 views deferred without generation for missing references; historical V145–V150 preserved.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_hatchery_art.py",
+      "exitCode": 0,
+      "durationSeconds": 1.018944,
+      "stdout": "582 historical PNGs unchanged + 137 v145 + 5 v146 + 7 v147 + 4 v148 + 2 v149 + 6 v150 + 3 v151 PNGs verified (746 total), including superseded full-body Marines.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/validate_content_lot4_v143.py",
+      "exitCode": 0,
+      "durationSeconds": 0.028191,
+      "stdout": "OK — quatrième lot v1.43 : 6 castes, 3 armes, 3 PNJ à poste fixe (3 testés) ; visuel BLOCKOUT, tout à vérifier sur l'œuvre.\n",
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "These validators do not certify visual fidelity, a browser playtest or a published deployment."
+  ],
+  "finalBibleRerunAfterResultsSection": {
+    "command": [
+      "python",
+      "scripts/validate_bible.py"
+    ],
+    "exitCode": 0,
+    "stdout": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED.\n",
+    "stderr": "",
+    "seconds": 0.04
+  }
+}

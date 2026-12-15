@@ -1,0 +1,244 @@
+{
+  "version": 168,
+  "baseCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+  "baseTree": "194af3b7d099538b20f6505e5cd4c289f3528b04",
+  "scope": "Original project identities, existing collector creatures, camera references and primary reference photographs actually supplied to the recorded calls.",
+  "protectedReferenceImagesPublished": false,
+  "references": [
+    {
+      "referenceId": "assets:characters:individual_v145:pnj_synthetique_service.png",
+      "kind": "existing_project_sprite",
+      "path": "assets/characters/individual_v145/pnj_synthetique_service.png",
+      "sha256": "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+      "sourceWork": "ORI",
+      "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "assets:characters:individual_v162:pnj_technicien_poste__three_quarter_east.png",
+      "kind": "existing_project_sprite",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+      "sourceWork": "ORI",
+      "role": "Camera and painted material-style example only; do not copy this other subject identity or costume.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": true
+    },
+    {
+      "referenceId": "assets:characters:individual_v145:class_tech.png",
+      "kind": "existing_project_sprite",
+      "path": "assets/characters/individual_v145/class_tech.png",
+      "sha256": "771a052286ae55ffdf438036a58023c56c5e80420f6aff84fc0090d09442a474",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+      "sourceWork": "Création originale · Colonial Marines 2179",
+      "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "assets:characters:individual_v145:arch_ship_armorer.png",
+      "kind": "existing_project_sprite",
+      "path": "assets/characters/individual_v145/arch_ship_armorer.png",
+      "sha256": "0d6344429c19eaf6d541f743586dd5c40b72072d5c9ef5b1b28b70bd3aaa6967",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+      "sourceWork": "Création originale · Colonial Marines 2179",
+      "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "m41a_propstore_01.jpg",
+      "kind": "auction_production_prop_photograph_reference_only",
+      "file": "m41a_propstore_01.jpg",
+      "sha256": "f137dc0f500905b78718dbf2240e2068993a8fddf7036971ac325fbcaa489d3c",
+      "sourceWork": "Aliens (1986)",
+      "sourceUrl": "https://images.propstore.com/0296213c140392b955639fa57dd35bb5.jpg",
+      "sourceReview": "docs/art/v168/m41a-reference-review.json",
+      "role": "Three-quarter right-facing prop; supplied to east generation.",
+      "inspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "m41a_neca_arsenal.jpg",
+      "kind": "manufacturer_product_photograph_reference_only",
+      "file": "m41a_neca_arsenal.jpg",
+      "sha256": "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519",
+      "sourceWork": "NECA Aliens Colonial Marines Arsenal Pack (2017)",
+      "sourceUrl": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg",
+      "sourceReview": "docs/art/v168/m41a-reference-review.json",
+      "role": "Upper-left M41A miniature only: intact retractable stock, general silhouette; every other weapon, effect, accessory and background excluded from generation instructions.",
+      "inspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected the full manufacturer photograph before v168-armorer-east-01; inventory reviewer separately inspected it after generation.",
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "m41a_propstore_02.jpg",
+      "kind": "auction_production_prop_photograph_reference_only",
+      "file": "m41a_propstore_02.jpg",
+      "sha256": "a8e24aee45af1c391dd65353a63a86371d0b9c097aab0612974a1c64f11a4dcc",
+      "sourceWork": "Aliens (1986)",
+      "sourceUrl": "https://images.propstore.com/6d3ec20a79491d8c4ceca52316d9ad88.jpg",
+      "sourceReview": "docs/art/v168/m41a-reference-review.json",
+      "role": "Three-quarter left-facing prop; supplied to west generation.",
+      "inspectedBeforeGeneration": true,
+      "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "Snake-Alien1.jpg",
+      "kind": "manufacturer_product_photograph_reference_only",
+      "file": "Snake-Alien1.jpg",
+      "sha256": "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien1.jpg",
+      "sourceReview": "docs/art/v168/caste-reference-review.json",
+      "role": "Complete frontal product photograph: Expanded skeletal fan; dark green-black ventral surfaces; paired pale tusks; complete articulated serpentine body and terminal tail blade.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "Snake-Alien2.jpg",
+      "kind": "manufacturer_product_photograph_reference_only",
+      "file": "Snake-Alien2.jpg",
+      "sha256": "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien2.jpg",
+      "sourceReview": "docs/art/v168/caste-reference-review.json",
+      "role": "Complete front/side three-quarter product photograph: Cranial length, copper bony dorsal crest, open rib spaces, fan depth and a curved tail toward the camera.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "Snake-Alien3.jpg",
+      "kind": "manufacturer_product_photograph_reference_only",
+      "file": "Snake-Alien3.jpg",
+      "sha256": "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien3.jpg",
+      "sourceReview": "docs/art/v168/caste-reference-review.json",
+      "role": "Complete rear product photograph: Copper-brown rear fan and spine, dark membranes, copper rib highlights, full segmented tail and terminal blade.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "assets:enemies:individual_v156:fr_snake_neca_2019__three_quarter_east.png",
+      "kind": "existing_project_sprite",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+      "sha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "role": "Existing generated view of the same collector identity; preserve previously established color, anatomical identity and in-game proportions alongside manufacturer photographs.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "rhino_516922.jpg",
+      "kind": "manufacturer_product_photograph_reference_only",
+      "file": "rhino_516922.jpg",
+      "sha256": "6f5f404a8e8a1f8d79e02f2dfd9a3670d22a78546884037bae7d74a8bb3a3ef2",
+      "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516922.jpg",
+      "sourceReview": "docs/art/v168/caste-reference-review.json",
+      "role": "Complete three-quarter view with head pointing left: Broad arched cranial vault; forward nasal horn; shoulder/rib depth; orange-amber translucent body; four limbs; short rear tail ending in a blade.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "rhino_516923.jpg",
+      "kind": "manufacturer_product_photograph_reference_only",
+      "file": "rhino_516923.jpg",
+      "sha256": "a78f46d3c2e01307897f2b0df7d03ee4f08b1caa693d46fdff1b356cf6c0ea60",
+      "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516923.jpg",
+      "sourceReview": "docs/art/v168/caste-reference-review.json",
+      "role": "Complete frontal product photograph: Three pairs of dorsal tubes around the cranial vault, four limbs, deep frontal head shield, exterior and inner jaws, original orange-amber material.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "rhino_516924.jpg",
+      "kind": "manufacturer_product_photograph_reference_only",
+      "file": "rhino_516924.jpg",
+      "sha256": "a9f091b3a23ab5347a465319979c6d7eb58f6371fc36df14dd31c4ab0b200f05",
+      "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516924.jpg",
+      "sourceReview": "docs/art/v168/caste-reference-review.json",
+      "role": "Complete opposite side/three-quarter view with head pointing right: Long cranial arch, nasal horn, short tail and blade, shoulder/hip proportions and four distinct limbs.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": true,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "assets:enemies:individual_v160:fr_rhino_neca_2020__three_quarter_east.png",
+      "kind": "existing_project_sprite",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+      "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+      "role": "Existing generated view of the same collector identity; preserve previously established color, anatomical identity and in-game proportions alongside manufacturer photographs.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": false
+    }
+  ],
+  "definitionSources": [
+    {
+      "path": "prototype/heroes.mjs",
+      "sha256": "8af58f3221800574255f022601b1c38f00a4ee36d3f660b249bd4e2230e611b4",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab"
+    },
+    {
+      "path": "prototype/archetypes-v142.mjs",
+      "sha256": "291a02e8a07f7981a9dec2ed729004af03379d348f56828bc65c5f44ee23e02e",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab"
+    },
+    {
+      "path": "prototype/smartgun-crew.mjs",
+      "sha256": "432c55f066abd674d79c580e62be911e22aab6359cc3e847e0a6d69a455e5d12",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab"
+    },
+    {
+      "path": "data/content-lot3.v142.json",
+      "sha256": "10e361e60cbfafaf79b1003d3b53804ac6e4617d4d598fa0c515fd39ba8e4871",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab"
+    },
+    {
+      "path": "data/individual-sprites-v145.json",
+      "sha256": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab"
+    },
+    {
+      "path": "data/content-castes-v156.json",
+      "sha256": "20c4d2426e7e10c637644aef033889136d700990b39a9ee802605c90140b12ce",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab"
+    },
+    {
+      "path": "data/content-castes-v160.json",
+      "sha256": "4cab2649faabf331f36a82bb3507384508f582fce22b29a1ee0b2d1b29a67e0f",
+      "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab"
+    }
+  ],
+  "anatomicalConvention": "For an east-facing dorsal, the lower-image hip is the wearer right side. Keep tool belts and equipment on the same anatomical side in both authored flanks; no runtime horizontal mirror.",
+  "limitations": [
+    "Original project illustrations are not photographic costume evidence.",
+    "35 degrees is a requested camera target, not a measured optical calibration.",
+    "Hidden face/front surfaces are original reconstruction."
+  ]
+}

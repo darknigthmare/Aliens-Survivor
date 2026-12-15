@@ -1,0 +1,105 @@
+{
+  "version": "1.48",
+  "date": "2026-12-13",
+  "baseCommit": "30a2abfb0142010920b55c176a2d86b0f7b5c714",
+  "status": "passed_locally",
+  "scope": "Candidate visual exports, deterministic gameplay integration, source provenance and local builds; no public-site deployment or artistic certification",
+  "node": {
+    "command": "node --test prototype/*.test.mjs",
+    "fileCount": 177,
+    "seconds": 100.832,
+    "exitCode": 0,
+    "tests": 1739,
+    "pass": 1739,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "python": {
+    "workflowCommands": 76,
+    "passedCommands": 76,
+    "directScripts": 73,
+    "nestedScripts": 8,
+    "distinctValidators": 81,
+    "totalInvocations": 84,
+    "failed": 0,
+    "seconds": 115.020987,
+    "details": "docs/art/v148/python-validation.json"
+  },
+  "builds": {
+    "webPassed": true,
+    "standalonePages": 6,
+    "passed": true,
+    "byteIdenticalAssetChecks": 16,
+    "details": "docs/art/v148/build-validation.json"
+  },
+  "assets": {
+    "newPngs": 4,
+    "runtimePngTotal": 735,
+    "registryEntries": 168,
+    "distinctRegistryFiles": 157,
+    "subjectIdentities": 162,
+    "newThreeQuarterViews": 3,
+    "newTopdownViews": 1,
+    "completeAnimationCyclesAdded": 0,
+    "certified1to1Assets": 0
+  },
+  "generation": {
+    "toolCalls": 10,
+    "generatedOutputs": 4,
+    "blockedOutputs": 6,
+    "selectedPngs": 4,
+    "supersededOutputs": 0,
+    "deferredViews": 2
+  },
+  "runtime": {
+    "activeNewProfiles": [
+      "fr_dd_guardian",
+      "fr_dd_chestburster"
+    ],
+    "mission": "mission_salvage",
+    "fromSeconds": 300,
+    "cameraAffectsSpawns": false,
+    "titanActive": false,
+    "titanExportAvailable": false,
+    "chestbursterTopdownAvailable": false,
+    "newProfilesInFilmSurvivalOrHadley": false
+  },
+  "gallery": {
+    "selectionsChecked": 8,
+    "widths": [
+      620,
+      350
+    ],
+    "method": "Shipped module against DOM interface fixtures and native Canvas",
+    "details": "docs/art/v148/gallery-dom-checks.json"
+  },
+  "rendering": {
+    "method": "Shipped Survie and Expédition renderers on native Canvas",
+    "evidence": [
+      "docs/art/v148/projection-creatures.png",
+      "docs/art/v148/projection-world.png",
+      "docs/art/v148/gallery-oblique.png"
+    ],
+    "stagedSceneIsNaturalSpawnProof": false
+  },
+  "reviewCorrections": [
+    "Added explicit local filenames to film reference catalog and checked one-to-one mapping for generation inputs.",
+    "Disambiguated alpha > 32 from alpha >= 32 in the Neomorph QA metadata.",
+    "Disabled horizontal mirror and used tactical fallback for the asymmetric Guardian west half-plane."
+  ],
+  "browser": {
+    "validated": false,
+    "reason": "Cloud browser could not reach local HTTP server; its error page could not be inspected under URL policy. No further browser workaround attempted."
+  },
+  "notValidated": [
+    "Full interactive browser session",
+    "Phone layout and real-device performance",
+    "Human balance playtests",
+    "Certified 1:1 anatomy, metric scale or calibrated camera angle",
+    "Full directional/action animation coverage",
+    "Public production deployment"
+  ],
+  "gitHubChecks": "Tracked separately for the actually published commit; not included in local test counts"
+}

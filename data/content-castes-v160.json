@@ -1,0 +1,90 @@
+{
+  "version": "1.60",
+  "scope": "One NECA Kenner Tribute Rhino edition, Archives simulation only; Panther remains outside the combat roster",
+  "gameplayStatus": "ADAPTED_GAMEPLAY",
+  "productionReady": false,
+  "cameraAffectsSpawns": false,
+  "minimumExportMeaning": "Both static projections must be delivered before activation; no complete animation, measured camera, canonical scale or certified1:1 fidelity is implied",
+  "presence": {
+    "mission": "mission_salvage",
+    "filmSurvivals": [],
+    "hadley": false,
+    "horde": {
+      "mission": "mission_salvage",
+      "from": 300,
+      "bands": [
+        {
+          "id": "fr_rhino_neca_2020",
+          "bandFrom": 0.4,
+          "bandTo": 0.42
+        }
+      ],
+      "configured": [
+        "fr_rhino_neca_2020"
+      ],
+      "active": [
+        "fr_rhino_neca_2020"
+      ],
+      "selection": "Existing two archive draws, one disjoint local band, no extra RNG"
+    }
+  },
+  "entries": [
+    {
+      "family": "xeno",
+      "source": "EXT",
+      "canon": "licensed_collectible",
+      "identityKind": "licensed_collectible_design",
+      "sourceStatus": "manufacturer_photographs_inspected",
+      "centralReference": null,
+      "centralMatchStatus": "not_matched",
+      "biologicalCasteClaim": false,
+      "filmAppearanceClaim": false,
+      "metricScaleCertified": false,
+      "officialCombatClaim": false,
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "balanceStatus": "not_measured_with_players",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "productionReady": false,
+      "requiredExports": [
+        "topdown",
+        "three-quarter"
+      ],
+      "id": "fr_rhino_neca_2020",
+      "name": "Rhino Alien (NECA Kenner Tribute 2020)",
+      "work": "NECA Kenner Tribute Rhino Alien, original amber release (2020)",
+      "manufacturerItem": "51692",
+      "manufacturerRelease": "2020-04",
+      "sourceUrl": "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/",
+      "sourceIdentity": "Voûte crânienne arquée très haute, grosse corne nasale sombre, trois paires de tubes dorsaux, longs bras, cuisses massives et queue courte à crochet sombre ; matière ambre-orange translucide à reliefs brun-noir.",
+      "identityBoundary": "Édition NECA originale ambre-orange de 2020, distincte de la variante grise et du jouet Kenner. Aucune apparition de ce design dans un film, aucune nouvelle caste biologique certifiée, aucune taille diégétique déduite du jouet.",
+      "art_ready": true,
+      "availableExports": [
+        "topdown",
+        "three-quarter"
+      ],
+      "exportProvenance": {
+        "topdown": "generated_v160",
+        "threeQuarter": "generated_v160"
+      },
+      "exportSha256": {
+        "topdown": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5",
+        "threeQuarter": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698"
+      },
+      "archetype": "brute",
+      "hp": 160,
+      "r": 15,
+      "speed": 50,
+      "damage": 16,
+      "xp": 12,
+      "look": {
+        "shape": "quadruped",
+        "body": "#a05a23",
+        "accent": "#c29b61",
+        "plate": true,
+        "blockout": true
+      },
+      "balanceReference": "Existing local brute profile (same hp/radius/speed/contact/xp numbers as fr_newborn); no canonical equivalence implied.",
+      "behaviorNote": "Poursuite lourde et recul du Marine au contact de l'archétype brute existant ; vitesse inférieure et rayon supérieur aux chasseurs ordinaires. Sang acide générique de la famille xeno. Archives seulement ; aucune charge spécifique, cuirasse invulnérable ou attaque officielle de jouet inventée."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 168,
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=2",
+    "prototype/*.test.mjs"
+  ],
+  "files": 229,
+  "tests": 1975,
+  "pass": 1974,
+  "fail": 1,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "durationMs": 177434.673191,
+  "summaryReporter": "spec",
+  "wrapperExitCode": 1,
+  "nodeExitCode": null,
+  "nodeExitCodeReason": "The wrapper expected TAP summary lines and failed while parsing the completed spec-format report; the child return code was not persisted. Actual Node summary is retained.",
+  "summaryLines": [
+    "ℹ tests 1975",
+    "ℹ suites 0",
+    "ℹ pass 1974",
+    "ℹ fail 1",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 177434.673191"
+  ],
+  "failedTest": "every playable V160 PNG is selected by the real enemy renderer at its gameplay radius, with pending/error and absent-heading fallback",
+  "failureFile": "prototype/individual-sprites-v160.test.mjs",
+  "failureLine": 90,
+  "failureReason": "Historical V160 assertion queried the current catalogue and expected Rhino west to be absent; V168 now provides that authored view.",
+  "logSha256": "6dbd8d192d803159b82e521df7e3b0fd0a0cee01f1ec9a6e3a10dc8c3c55156c",
+  "finalRerunRequired": true
+}

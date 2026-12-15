@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "version": "V164",
+  "reviewer": "independent runtime/art reviewer",
+  "status": "accepted_with_documented_limits",
+  "scope": "Visual review of four unmodified ORI prop outputs against established V113 references, followed by actual mission-pass native rendering.",
+  "referenceStatus": "Original game designs, not claimed 1:1 film props.",
+  "references": [
+    {
+      "path": "assets/environment/colony_hangar/v113/relay_standby.png",
+      "sha256": "1e9bd5d98acbfaf6cb4cccb8ea0250af3529db5e4e74f8d1fb5ad942fbd31639",
+      "inspected": true
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/relay_online.png",
+      "sha256": "c94ea72a598a00c488c10c99b47855c3ca2070ec4295deea2537254697eac050",
+      "inspected": true
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/archive_sealed.png",
+      "sha256": "ef58e1db8a4afb0aad05744403d090120c2951e1966e98088e0b72e59f057e80",
+      "inspected": true
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/archive_open.png",
+      "sha256": "49d306816c9e97ef8a0997f31693fb4c5cc4552484bceb1ca010440570df446c",
+      "inspected": true
+    }
+  ],
+  "entries": [
+    {
+      "id": "prop_colony_relay__three_quarter_standby",
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png",
+      "sha256": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906",
+      "bytes": 1995146,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        56,
+        143,
+        1193,
+        1111
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaCounts": {
+        "zero": 503153,
+        "low1to31": 16235,
+        "atLeast32": 1053128
+      },
+      "canvasEdgeAlphaMax": 1,
+      "outsideExpandedBoundsAlphaMax": 2,
+      "anchorPx": [
+        630,
+        1010
+      ],
+      "anchor": [
+        0.5023923444976076,
+        0.8054226475279107
+      ],
+      "drawWidth": 45.21899736147757,
+      "frontShellContactPx": [
+        [
+          100,
+          1110
+        ],
+        [
+          1040,
+          1109
+        ]
+      ],
+      "frontShellContactsAtRenderScale": [
+        [
+          -19.11169744942832,
+          3.605980650835532
+        ],
+        [
+          14.78452066842568,
+          3.5699208443271764
+        ]
+      ],
+      "usefulDrawSize": [
+        41.0,
+        34.905892700087946
+      ]
+    },
+    {
+      "id": "prop_colony_relay__three_quarter_online",
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+      "sha256": "c9ccda0523f22d81a523ea3e7ce2e97f39ab67407368927aa840eeb6ef7531b0",
+      "bytes": 1831102,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        54,
+        141,
+        1195,
+        1111
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaCounts": {
+        "zero": 498006,
+        "low1to31": 16063,
+        "atLeast32": 1058447
+      },
+      "canvasEdgeAlphaMax": 1,
+      "outsideExpandedBoundsAlphaMax": 2,
+      "anchorPx": [
+        630,
+        1010
+      ],
+      "anchor": [
+        0.5023923444976076,
+        0.8054226475279107
+      ],
+      "drawWidth": 45.21899736147757,
+      "frontShellContactPx": [
+        [
+          100,
+          1110
+        ],
+        [
+          1040,
+          1109
+        ]
+      ],
+      "frontShellContactsAtRenderScale": [
+        [
+          -19.11169744942832,
+          3.605980650835532
+        ],
+        [
+          14.78452066842568,
+          3.5699208443271764
+        ]
+      ],
+      "usefulDrawSize": [
+        41.14423922603342,
+        34.97801231310466
+      ]
+    },
+    {
+      "id": "prop_archive_case__three_quarter_sealed",
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+      "sha256": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071",
+      "bytes": 1160447,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        159,
+        578,
+        1093,
+        1190
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaCounts": {
+        "zero": 1059693,
+        "low1to31": 10623,
+        "atLeast32": 502200
+      },
+      "canvasEdgeAlphaMax": 1,
+      "outsideExpandedBoundsAlphaMax": 1,
+      "anchorPx": [
+        625,
+        1040
+      ],
+      "anchor": [
+        0.4984051036682616,
+        0.8293460925039873
+      ],
+      "drawWidth": 52.36188436830835,
+      "frontShellContactPx": [
+        [
+          250,
+          1189
+        ],
+        [
+          925,
+          1189
+        ]
+      ],
+      "frontShellContactsAtRenderScale": [
+        [
+          -15.65845824411135,
+          6.221627408993577
+        ],
+        [
+          12.52676659528908,
+          6.221627408993577
+        ]
+      ],
+      "usefulDrawSize": [
+        39.0,
+        25.554603854389722
+      ]
+    },
+    {
+      "id": "prop_archive_case__three_quarter_open",
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+      "sha256": "1a352f08a786e671700e220cf281749022295ba8b5db21683c201014a7eafe5f",
+      "bytes": 2030738,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        159,
+        44,
+        1079,
+        1210
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaCounts": {
+        "zero": 634317,
+        "low1to31": 18184,
+        "atLeast32": 920015
+      },
+      "canvasEdgeAlphaMax": 1,
+      "outsideExpandedBoundsAlphaMax": 2,
+      "anchorPx": [
+        625,
+        1024.5
+      ],
+      "anchor": [
+        0.4984051036682616,
+        0.8169856459330144
+      ],
+      "drawWidth": 52.36188436830835,
+      "frontShellContactPx": [
+        [
+          250,
+          1173
+        ],
+        [
+          925,
+          1174
+        ]
+      ],
+      "frontShellContactsAtRenderScale": [
+        [
+          -15.65845824411135,
+          6.200749464668094
+        ],
+        [
+          12.52676659528908,
+          6.242505353319058
+        ]
+      ],
+      "usefulDrawSize": [
+        38.41541755888651,
+        48.687366167023555
+      ]
+    }
+  ],
+  "placement": {
+    "anchorMeaning": "Estimated centre of ground footprint from front shell support plus visible side depth. Not calibrated 3D geometry.",
+    "relayUsefulWidthTarget": 41,
+    "archiveUsefulWidthTarget": 39,
+    "sameScaleWithinStatePair": true,
+    "archiveOpenAnchorAdjustmentPx": [
+      0,
+      -15.5
+    ],
+    "archiveContactAlignmentToleranceGamePx": 0.1,
+    "archiveContactMeasurementToleranceSourcePx": 3,
+    "latchesExcludedFromGroundContact": true
+  },
+  "observations": {
+    "relay": [
+      "Large plain bolted upper cover, olive-grey worn housing and rounded CRT retained.",
+      "Three stepped traces, one round indicator and a three-column/four-row keypad retained.",
+      "Online state changes glass emission to green; small generated material/contour differences remain, so the two metal surfaces are not pixel-identical."
+    ],
+    "archive": [
+      "Two blue bands, two strengthening ribs, four corner reinforcements and two front latches retained in sealed view.",
+      "Opened view preserves two rear hinges, two foam wells and the familiar reinforced lid; dangling latches are below the shell.",
+      "Two front shell contacts are 15–16 source pixels higher in open view; the state-specific anchor compensates this small shift."
+    ],
+    "camera": [
+      "Top, front and modest right side are readable, in the intended approximately 35-degree presentation.",
+      "No camera calibration or rigid 3D rotation is claimed."
+    ],
+    "alpha": [
+      "No clipped opaque pixels on the canvas perimeter.",
+      "Perimeter alpha reaches 1/255; exterior pixels beyond expanded useful bounds reach 1–2/255. These traces are measured, not described as an opaque halo."
+    ]
+  },
+  "requiredImageCorrections": [],
+  "limitations": [
+    "Static state images; no lid-motion or activation animation.",
+    "Original ORI machine and case rather than a verified film prop reproduction.",
+    "The two states are generated reinterpretations, not identical geometry at every pixel.",
+    "Ground-footprint centre and contact marks are visual 2D placement estimates.",
+    "Useful lateral or lower margins can be less than the requested 8%, but complete silhouettes remain inside the canvas.",
+    "No human browser or phone playtest has been performed by this review.",
+    "The fixed BALISE overlay can cross an actor torso immediately behind the relay in the staged stress scene; the prop silhouette and text remain readable."
+  ],
+  "pngBytesModified": false,
+  "nativeProofPending": false,
+  "nativeProof": "docs/art/v164/interactive-props-runtime-review.json",
+  "nativeProofResults": {
+    "scenes": 10,
+    "realInteractions": 5,
+    "historicalPixelParities": 20,
+    "maximumMeasuredShellContactDeltaGamePx": 0.0208779443254818,
+    "labelGapFromPropPx": 8
+  }
+}

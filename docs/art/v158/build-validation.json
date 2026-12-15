@@ -1,0 +1,188 @@
+{
+  "initialAttempt": {
+    "failedPage": "accueil.html",
+    "reason": "OSError ENOSPC while writing the first standalone HTML after web build succeeded",
+    "resolution": "Removed only reproducible six-page scratch builds from V156 and V157, then rebuilt the complete batch",
+    "sourceAssetsDeleted": false
+  },
+  "version": 158,
+  "passed": true,
+  "web": true,
+  "standalonePages": 6,
+  "assetHashChecks": 16,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_web.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.74,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 5.89,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Accueil.html — 143 modules, 219 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.18,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Marine.html — 93 modules, 248 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.09,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.02,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Individuels.html — 56 modules, 196 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.36,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor.html — 142 modules, 692 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.43,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v158/builds/Aliens-Survivor-Expeditions.html — 196 modules, 461 ressources de module\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "sha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "sha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "sha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "sha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e"
+    }
+  ],
+  "limitations": [
+    "Standalone files built and image bytes verified; no interactive browser playtest performed."
+  ]
+}

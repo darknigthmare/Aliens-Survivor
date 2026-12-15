@@ -13,6 +13,7 @@ import {ENDLESS_MISSION,ENDLESS,isEndless,endlessDue,advanceEndlessCycle,boundEn
 import {usesExtractionHold,stepExtractionHold,insideExtractionPad} from "./extraction-hold.mjs";
 import {usesDoorPressure,newDoorPressure,pressingDoor,stepDoorPressure,doorApproachField} from "./door-pressure.mjs";
 import {BETTY_MISSION,BETTY,bettyGrid,bettyState,bettyPack,bettyInterval,bettyReady} from "./betty.mjs";
+import {CLOSED_MISSION_DEFS,isClosedMap,closedMap,closedDef,closedGrid,closedState,closedCanExtract,closedHoldPoint,stepClosedMap} from "./cartes-fermees-v142.mjs";
 import {generateChamber,chamberGrid,chamberMouths} from "./queen-chamber.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,operationPack,operationInterval,NEST,queenEscapeTicks,broodGrid,broodState,queenBody} from "./queen-site.mjs";
 import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationInitial,
@@ -20,7 +21,7 @@ import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationI
 import {crewAllowed,defaultCrew} from "./smartgun-crew.mjs";
 import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,replenishFieldCase} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
-import {signalField} from "./field-cues.mjs";
+import {signalField,rememberPrimaryMeleeEffect} from "./field-cues.mjs";
 import {UTILITY_EVOLUTIONS,isEmpTarget,isAcidShot,acidShieldActive,expireUtilityState,empChain,addUtilityEffect} from "./utility-evolutions.mjs";
 import {GENERAL_PASSIVES,GENERAL_PASSIVE_IDS,generalRank,generalDamageFactor,mentorshipFactor,pickupFactor,awarenessTicks,composureFactor,mobilityFactor,generalIntervalFactor,healingAmount,tacticalCharges,logisticsReloadFactor,logisticsCrateFactor,ricochetChance,initialPassiveState,recoveryPerTick,defensiveTerrainFactor,precisionRangeFactor,precisionPierce,stabilizerSpreadFactor} from "./passives.mjs";
 import {SENSING,sensorDetects,sensingRange,beginSensorTick,finishSensorTick} from "./sensing.mjs";
@@ -31,6 +32,7 @@ import {isOperation,newOperationStats} from "./operation-stats.mjs";
 import {emptyRules,validRules,rulesAllowKit,has as hasDirective,initialXpFactor,newDropXpFactor,spawnFactor,damageFactor,reloadFactor,eggCapFactor,INCENDIARY,TRACKERS} from "./rules.mjs";
 import {heroState,heroDefinition,triggerHero,heroDamageFactor,heroIntervalFactor,heroSpeedFactor,heroEnemySpeedFactor,heroRadar,heroDamageTakenFactor,heroAcidImmune,heroBlastFactor,heroRangeFactor,heroReloadFactor,heroXpFactor,heroRegen,heroActive} from "./heroes.mjs";
 import {SURVIVAL_APC_MISSION,isSurvival,survivalTimeline,survivalEliteTimes} from "./survival.mjs";
+import {v143Creer,v143Step} from "./survie-evenements-v143.mjs";import {ordreEnAttente,ordreFacteur} from "./survie-ordres-v143.mjs"; // v1.43 : événements annoncés, ordres de la Compagnie
 import {survivalOffers} from "./survival-offers.mjs";
 import {SURVIVAL_MISSION,SURVIVAL,SURVIVAL_ELITE_TIMES,RUN_MISSIONS,singleContinuity,survivalNeeded,survivalSpawnInterval,survivalDropXp,f86Type,survivalPackSize,survivalEliteCount,AMBUSH,NEST_FROM,ENRAGE,CRATE,SURVIVAL_ENEMY_CAP,eggCap} from "./survival.mjs";
 import {generateSector,buildSector,moduleSpawnPoints,moduleVents,nestRooms} from "./survival-sector.mjs";
@@ -38,7 +40,21 @@ import {sectorPlanFor,planOfSector} from "./film-sectors.mjs";
 import {filmLayoutFor,filmLayoutGrid} from "./film-layouts.mjs";
 import {ROSTER_STATS,isRoster,rosterRuntime,rosterConcealed,rosterHurtFactor,stepRoster,FILM_SURVIVALS,isFilmSurvival,filmType,filmBase,archiveRosterType,ROSTER_PREFIX} from "./franchise-roster.mjs";
 import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
+import {ARMES_V142_DEFS} from "./armes-v142.mjs";
+import {LOT2_ARMES_DEFS,lot2ArchiveType} from "./contenu-lot2-v142.mjs";
+import {montageTient,montagesTenus,appliquerMontage} from "./montages-v143.mjs"; // montages de terrain v1.43
+import {LOT3_ARMES_DEFS,lot3ArchiveType,lot3PnjCreate,lot3PnjStep,lot3PnjExtract,lot3PnjLure} from "./contenu-lot3-v142.mjs";
+import {LOT4_ARMES_DEFS,lot4ArchiveType,lot4PosteCreate,lot4PosteStep} from "./contenu-lot4-v143.mjs";
+import {isV148Titan,v148ArchiveType,v148BossType,v148CanSpawn} from "./contenu-v148.mjs";
+import {v155ArchiveType,v155CanSpawn} from "./contenu-v155.mjs";
+import {v156ArchiveType,v156CanSpawn} from "./contenu-v156.mjs";
+import {v160ArchiveType,v160CanSpawn} from "./contenu-v160.mjs";
+import {survieV143Creer,butinImpact,survieV143Step} from "./survie-butin-v143.mjs"; // v1.43 : casiers à butin, purge létale, mitraillage
+import {genre2Creer,genre2Step,genre2Choix} from "./survie-genre2-v143.mjs";import {courteHorloge,courteTick,courteHeure} from "./survie-courte-v143.mjs"; import {retourneeCreer} from "./carte-retournee-v144.mjs"; // v1.43, second lot : Survie de 15 minutes, lieux nommés, largage payant ; v1.44 : carte retournée
+import {terrainCreer,terrainMurs,terrainApproche,terrainMort,terrainImpact,terrainStep,boucheSoudee} from "./terrain-v144.mjs"; // v1.44 : terrain utilisable (bible 181 §5)
+import {factionSquadFor,spawnFactionSquad} from "./archetypes-v142.mjs";
 import {crewAllowedIn,weaponAllowedIn,starterWeapon} from "./survival.mjs";
+import {colonnesDe} from "./grille-v144.mjs";import {quartiersCreer,quartiersGrille,quartiersScene,quartiersApparitions,quartiersInstaller,quartiersStep,quartiersTerrain} from "./quartiers-v144.mjs";import "./quartiers-cartes-v144.mjs";import "./quartiers-survies-v144.mjs";import "./quartiers-derelict-v144.mjs"; // v1.44 : plan de Hadley en quartiers (bible 181) ; grille de 128 × 88 cases
 export const EGG_HATCH_TICKS = 75;
 export const HUGGER_MOTION = Object.freeze({
   coil: 30, leap: 14, recover: 30, attached:HUGGER_GRAB.ticks, leapStep: 6, readyDistance: 82, strideTicks: 16
@@ -86,7 +102,12 @@ export const WEAPON_DEFS=Object.freeze({
   weapon_acid_neutralizer:{label:"Neutralisant acide",mag:2,interval:180,reload:240,range:100,damage:0,bonus:0,passive:"passive_filter",passiveLabel:"Filtre anticorrosion",evolution:"Voile anti-corrosion"},
   weapon_f44aa:{label:"F44AA",mag:40,interval:12,reload:105,range:360,damage:7,bonus:3,passive:"passive_acquisition",passiveLabel:"Optique de poursuite",evolution:"Poursuite continue"},
   // v1.25 : armes manquantes des films et des jeux licenciés (franchise-arsenal.mjs).
-  ...NEW_WEAPON_DEFS
+  ...NEW_WEAPON_DEFS,
+  // v1.42 : lot « Armes » (BL-LORE-22, armes-v142.mjs). Visuel BLOCKOUT.
+  ...ARMES_V142_DEFS,
+  ...LOT2_ARMES_DEFS, // second lot (contenu-lot2-v142.mjs). Visuel BLOCKOUT.
+  ...LOT3_ARMES_DEFS, // troisième lot (contenu-lot3-v142.mjs). Visuel BLOCKOUT.
+  ...LOT4_ARMES_DEFS // quatrième lot (contenu-lot4-v143.mjs). Visuel BLOCKOUT.
 });
 const batonDefinition=Object.freeze({label:"Matraque électrique",mag:0});
 export const weaponDefinition=id=>id===BATON ? batonDefinition : WEAPON_DEFS[id];
@@ -101,6 +122,7 @@ export const MISSION_DEFS=Object.freeze({
   [HUNT_MISSION]:{label:"Chasse : Reine de LV-426",requiredCaches:0,starter:"weapon_m41a"},
   [BETTY_MISSION]:{label:"Opération : Route de la Betty",requiredCaches:0,starter:"weapon_m41a"},
   [SURVIVAL_MISSION]:{label:"Survie (30 min)",requiredCaches:0},
+  mission_survival_derelict:{label:"Survie du Derelict (30 min)",requiredCaches:0}, // v1.44, décision 65 : Survie de LV-426 sur le plan du Derelict
   [SURVIVAL_APC_MISSION]:{label:"Survie : convoi APC (40 min)",requiredCaches:0},
   [ENDLESS_MISSION]:{label:"Infini : Hadley’s Hope",requiredCaches:0},
   ...Object.fromEntries(Object.entries(FILM_SURVIVALS).map(([id,f])=>[id,{label:f.label,requiredCaches:0}])),
@@ -110,7 +132,8 @@ export const MISSION_DEFS=Object.freeze({
   mission_egg_drill:{label:"Exercice d’éclosion",requiredCaches:0,starter:"weapon_motion_tracker"},
   mission_sentry_drill:{label:"Défense du hangar",requiredCaches:0,starter:"weapon_motion_tracker"},
   mission_warrior_drill:{label:"Esquive du Guerrier",requiredCaches:0,starter:"weapon_motion_tracker"},
-  mission_containment:{label:"Confinement du Chestburster",requiredCaches:0,starter:"weapon_motion_tracker"}
+  mission_containment:{label:"Confinement du Chestburster",requiredCaches:0,starter:"weapon_motion_tracker"},
+  ...CLOSED_MISSION_DEFS // v1.42 (BL-LORE-23) : cartes fermées, cartes-fermees-v142.mjs.
 });
 export const PASSIVE_IDS=Object.freeze([...new Set([...Object.values(WEAPON_DEFS).map(w=>w.passive),"passive_armor",...GENERAL_PASSIVE_IDS])]);
 export const PASSIVE_LABELS=Object.freeze({...Object.fromEntries(Object.values(WEAPON_DEFS).map(w=>[w.passive,w.passiveLabel])),passive_armor:"Blindage",...Object.fromEntries(GENERAL_PASSIVES.map(d=>[d.id,d.label]))});
@@ -209,19 +232,22 @@ const OUTPOST_SCENE=Object.freeze({rooms:ROOMS,doors:DOOR_DEFS,vents:VENT_NODES,
   scaffolds:SCAFFOLD_POSTS,rails:RAIL_TRACKS,hatch:HULL_HATCH,caches:CACHE_DEFS,
   flood:FLOODED_ZONES,coolant:COOLANT_BANKS,heat:HEAT_ZONES,freight:FREIGHT_STACKS});
 // Derived from the saved sector revision; no duplicated mutable geometry is stored in a run.
-export const sceneOf=s=>filmLayoutFor(s?.missionId,s?.sector)??OUTPOST_SCENE;
+export const sceneOf=s=>quartiersScene(s)??filmLayoutFor(s?.missionId,s?.sector)??OUTPOST_SCENE;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const cell=(x,y)=>Math.floor(y/TILE)*COLS+Math.floor(x/TILE);
+// v1.44 : la largeur vient de la grille (64 colonnes, ou 128 pour le plan en quartiers).
+const cell=(x,y,grid)=>Math.floor(y/TILE)*(grid?colonnesDe(grid):COLS)+Math.floor(x/TILE);
 export function floor(grid,x,y){
-  return x>=0&&y>=0&&x<COLS*TILE&&y<ROWS*TILE&&grid[cell(x,y)]===1;
+  const cols=colonnesDe(grid);
+  return x>=0&&y>=0&&x<cols*TILE&&y<grid.length/cols*TILE&&grid[Math.floor(y/TILE)*cols+Math.floor(x/TILE)]===1;
 }
 export function fits(grid,x,y,r=9){
   if(!floor(grid,x,y))return false;
   const left=x-r,right=x+r,top=y-r,bottom=y+r;
-  if(!(left>=0&&right>=0&&top>=0&&bottom>=0&&left<COLS*TILE&&right<COLS*TILE&&top<ROWS*TILE&&bottom<ROWS*TILE))return false;
+  const cols=colonnesDe(grid),width=cols*TILE,height=grid.length/cols*TILE;
+  if(!(left>=0&&right>=0&&top>=0&&bottom>=0&&left<width&&right<width&&top<height&&bottom<height))return false;
   // Four corners share two columns and two rows. Preserve the same cell tests while
   // avoiding duplicate floor/index calculations in pathClear's hottest inner loop.
-  const a=Math.floor(left/TILE),b=Math.floor(right/TILE),c=Math.floor(top/TILE)*COLS,d=Math.floor(bottom/TILE)*COLS;
+  const a=Math.floor(left/TILE),b=Math.floor(right/TILE),c=Math.floor(top/TILE)*cols,d=Math.floor(bottom/TILE)*cols;
   return grid[c+a]===1&&grid[c+b]===1&&grid[d+a]===1&&grid[d+b]===1;
 }
 export function move(grid,e,dx,dy){
@@ -233,13 +259,13 @@ export function clearLine(grid,a,b){
   for(let i=0;i<=n;i++)if(!floor(grid,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;
   return true;
 }
-const adjacent=i=>[i%COLS>0?i-1:-1,i%COLS<COLS-1?i+1:-1,i>=COLS?i-COLS:-1,i<COLS*(ROWS-1)?i+COLS:-1];
+const adjacent=(i,cols=COLS,size=COLS*ROWS)=>[i%cols>0?i-1:-1,i%cols<cols-1?i+1:-1,i>=cols?i-cols:-1,i<size-cols?i+cols:-1];
 export function field(grid,origin,radius=0){
-  const d=new Int16Array(grid.length).fill(-1),q=[origin];
-  const pass=i=>{if(!grid[i])return false;if(!radius)return true;const c=center(i%COLS,Math.floor(i/COLS));return fits(grid,c.x,c.y,radius);};
+  const d=new Int16Array(grid.length).fill(-1),q=[origin],cols=colonnesDe(grid);
+  const pass=i=>{if(!grid[i])return false;if(!radius)return true;const c=center(i%cols,Math.floor(i/cols));return fits(grid,c.x,c.y,radius);};
   if(!pass(origin))return d;
   d[origin]=0;
-  for(let head=0;head<q.length;head++)for(const n of adjacent(q[head]))if(n>=0&&d[n]<0&&pass(n)){d[n]=d[q[head]]+1;q.push(n);}
+  for(let head=0;head<q.length;head++)for(const n of adjacent(q[head],cols,grid.length))if(n>=0&&d[n]<0&&pass(n)){d[n]=d[q[head]]+1;q.push(n);}
   return d;
 }
 export function pathClear(grid,a,b,radius){
@@ -260,17 +286,23 @@ export function restoreGrid(s){
     rebuildNav(s);
     return;
   }
+  if (isClosedMap(s.missionId)) {
+    s.grid=closedGrid(s.missionId,s.closed.step,s);
+    rebuildNav(s);
+    return;
+  }
   if (isQueenSite(s.missionId)) {
     s.grid=s.chamber ? chamberGrid(s.chamber,s.queen.phase==="escape") : broodGrid(COLS,ROWS,s.queen.phase==="escape");
     rebuildNav(s);
     return;
   }
-  s.grid=s.sector ? buildSector(layout(),s.sector.modules,s.sector.barricades,planOfSector(s.missionId,s.sector)) : layout();
+  s.grid=s.quartiers ? quartiersGrille(s) : s.sector ? buildSector(layout(),s.sector.modules,s.sector.barricades,planOfSector(s.missionId,s.sector)) : layout();
   for(const def of sceneOf(s).doors)if(!s.doors[def.id])for(const i of doorTiles(def))s.grid[i]=0;
   rebuildNav(s);
 }
 export function rebuildNav(s){
-  const origin=cell(s.p.x,s.p.y);
+  if(s.terrain)terrainMurs(s); // v1.44 : une porte scellée est un mur
+  const origin=cell(s.p.x,s.p.y,s.grid),COLS=colonnesDe(s.grid);
   s.nav=field(s.grid,origin);
   // The elite is wider than a tile. Find its nearest traversable goal in the player's connected component.
   const largeRadius = isQueenSite(s.missionId) ? NEST.queenRadius : 17;
@@ -283,7 +315,7 @@ function overlapsDoor(e,def){
   const r=e.r??12;return e.x+r>def.x*TILE&&e.x-r<(def.x+def.w)*TILE&&e.y+r>def.y*TILE&&e.y-r<(def.y+def.h)*TILE;
 }
 export function toggleDoor(s,id){
-  if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION || s.missionId===BETTY_MISSION) return false;
+  if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION || s.missionId===BETTY_MISSION || isClosedMap(s.missionId)) return false;
   const def=sceneOf(s).doors.find(d=>d.id===id);
   if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
   // A closed bulkhead always remains locally reopenable from either side.
@@ -304,13 +336,14 @@ export const cacheCount=s=>s.cacheTerminals.filter(c=>c.claimed).length;
 export function canExtract(s){
   if (s.missionId===SEEGSON_MISSION) return s.terminal.activated;
   if (s.missionId===BETTY_MISSION) return bettyReady(s);
+  if (isClosedMap(s.missionId)) return closedCanExtract(s);
   if (isQueenSite(s.missionId)) return s.queen.phase==="escape" && s.queen.freed && s.tick<s.queen.deadline && (!isHunt(s.missionId)||s.bossDefeated);
   if (s.missionId === "mission_hangar_patrol") return s.terminal.activated && s.enemies.length === 0;
   if (s.missionId === "mission_warrior_drill") return s.warriorDrill !== "engaged";
   if (s.missionId === "mission_containment") return s.containment.phase === "secured";
   if (s.missionId === "mission_sentry_drill") return s.drillWave === 2 && s.enemies.length === 0;
   if (s.missionId === "mission_egg_drill") return !s.enemies.some(enemy => enemy.type === "egg");
-  if (isSurvival(s.missionId)) return s.tick>=survivalTimeline(s.missionId).extractAt*TICK&&s.bossDefeated&&s.terminal.activated;
+  if (isSurvival(s.missionId)) return s.tick>=courteTick(s,survivalTimeline(s.missionId).extractAt)&&s.bossDefeated&&s.terminal.activated;
   return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
     cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
 }
@@ -339,10 +372,10 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if(!difficultyDefinition(selectedDifficulty))throw new Error("Difficulté invalide");
   const difficulty=difficultySupported(missionId)&&!options.rules?.daily?selectedDifficulty:DEFAULT_DIFFICULTY;
   const w=weaponDefinition(weaponId),plan=isSurvival(missionId)?sectorPlanFor(missionId,options.sectorRevision):null;
-  const site=plan?.site;
-  const grid=site?filmLayoutGrid(site):layout(),p={...(site?.start??center(7,21)),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
+  const qz=quartiersCreer(seed,missionId,options),site=qz?.site??plan?.site; // v1.44 : null sans l'option `quartiers`
+  const grid=qz?qz.grille:site?filmLayoutGrid(site):layout(),p={...(site?.start??center(7,21)),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,crewId,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,difficulty,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
-  s.accessVersion=ACCESS_VERSION;
+  s.accessVersion=ACCESS_VERSION;s.quartiers=qz?.etat??null;
   s.chestRewards=newChestRewards();s.pendingChest=null;
   s.acidShieldUntil=0;
   if(site){s.exit={...site.exit};s.terminal={...site.terminal,activated:false};s.doors=Object.fromEntries(site.doors.map(d=>[d.id,true]));s.cacheTerminals=site.caches.map(c=>({...c,claimed:false}));}
@@ -399,6 +432,16 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     Object.assign(p,BETTY.start);
     s.cacheTerminals=[];
   }
+  if (isClosedMap(missionId)) {
+    // v1.42 (BL-LORE-23) : carte fermée ; l'état propre n'existe que sur ces contrats.
+    const card=closedDef(s); // v1.44 : la carte du plan en quartiers si la partie le porte
+    s.closed=closedState();
+    if(!qz)s.grid=closedGrid(missionId,0);
+    s.exit={...card.exit};
+    Object.assign(s.terminal,card.objectives[0].point);
+    Object.assign(p,card.start);
+    s.cacheTerminals=[];
+  }
   if (missionId === "mission_hangar_patrol") {
     Object.assign(s.terminal, center(15,21));
     s.exit = center(5,21);
@@ -435,9 +478,9 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   if (isSurvival(missionId)) {
     s.fatalHit=null;
     // v1.26 (BL-COH-35) : une Survie de film tire ses modules dans le catalogue de son film.
-    const {version,modules,barricades}=generateSector(s.grid,s.seed,plan);
+    const {version,modules,barricades}=qz?{version:2,modules:[],barricades:[]}:generateSector(s.grid,s.seed,plan); // quartiers : ni module ni barricade
     s.sector={revision:version,modules,barricades};
-    s.grid=buildSector(s.grid,modules,barricades,plan);
+    if(!qz)s.grid=buildSector(s.grid,modules,barricades,plan);
   }
   // v1.24: the APC convoy starts with the APC support already on the field (rank 1).
   if (missionId===SURVIVAL_APC_MISSION) equipWeapon(s,"weapon_apc_support");
@@ -456,13 +499,21 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
     (crewId==="william_hudson" || crewId==="bishop" || isSurvival(missionId))) {
     // v1.24 (BL-COH-29): the backup starts at rank 3. At rank 1 Hudson took 5–10× the damage of the other heroes.
     // v1.26 : dans une Survie de film, l'arme de secours est l'arme de départ du film (continuité, AGENTS.md).
-    const backup=weaponAllowedIn(missionId,"weapon_m41a")?"weapon_m41a":starterWeapon(missionId);
+    // BL-LORE-17 (bible 175, LORE-10) : le film ne montre jamais Bishop armé ; son soutien de départ est la
+    // sentinelle automatique. Hudson garde le M41A. Une partie sauvegardée avant ce changement garde son équipement.
+    const wanted=crewId==="bishop"?BISHOP_BACKUP:"weapon_m41a";
+    const backup=weaponAllowedIn(missionId,wanted)?wanted:starterWeapon(missionId);
     if(backup!==weaponId && equipWeapon(s,backup)) s.supportWeapons.find(w=>w.weaponId===backup).rank=BACKUP_RANK;
   }
   if (s.rules?.directives.includes("escouade")) placeSentry(s,0);
-  rebuildNav(s);return s;
+  s.v143=v143Creer(s,options); // v1.43 : null sans l'option evenementsV143
+  rebuildNav(s);lot3PnjCreate(s,fits);lot4PosteCreate(s,fits);survieV143Creer(s,fits);s.genre2=genre2Creer(s,options,fits);s.retournee=retourneeCreer(s,options);quartiersInstaller(s);
+  // v1.44 : null sans l'option terrain. Sur le plan en quartiers, le descripteur est celui du plan ; ailleurs, il est dérivé de la carte.
+  s.terrain=terrainCreer(s,options,()=>({bouches:[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])],sas:sceneOf(s).doors}),s.quartiers?quartiersTerrain:null);
+  return s; // troisième lot : PNJ à secourir, placé sans tirage aléatoire
 }
 export const BACKUP_RANK=3;
+export const BISHOP_BACKUP="weapon_sentry";
 // v1.26 : bornes des projectiles en cloche (grenades, roquettes de la franchise), partagées avec la sauvegarde.
 // SADAR : portée 420 px à 260 px/s = 97 ticks ; souffle 78 + 8×3 + 24 = 126.
 export const ARC_FLIGHT_MAX=120, ARC_BLAST_MAX=130;
@@ -477,6 +528,10 @@ export function initialSpitterMotion(enemy,player) {
   return {heading:Math.atan2(player.y-enemy.y,player.x-enemy.x),stride:0,lastStep:-1};
 }
 export function addEnemy(s,type,x,y){
+  if (!v148CanSpawn(s,type)) return null;
+  if (!v155CanSpawn(s,type)) return null;
+  if (!v156CanSpawn(s,type)) return null;
+  if (!v160CanSpawn(s,type)) return null;
   if (type==="drone" && s.missionId!=="mission_salvage") return null;
   if ((type==="working_joe") !== (s.missionId===SEEGSON_MISSION)) return null;
   if (type==="queen" && (!isQueenSite(s.missionId) || s.bossSpawned)) return null;
@@ -512,7 +567,8 @@ export function addEnemy(s,type,x,y){
     e.railIndex=proximity[0].i;
     e.railTarget=dist(e,RAIL_TRACKS[e.railIndex].from)<dist(e,RAIL_TRACKS[e.railIndex].to)?0:1;
   }
-  if (type==="queen") s.bossSpawned=true;
+  if (type==="queen" || isV148Titan(type)) s.bossSpawned=true;
+  if (isV148Titan(type)) e.finalElite=true;
   if(supportsDynamicAlert(s))e.alertAtBirth=enemyBirthAlert(s);
   s.enemies.push(e);return e;
 }
@@ -528,6 +584,7 @@ export function addHatchlingCluster(s,x,y){
 }
 function event(s,text){s.events.push({tick:s.tick,text});if(s.events.length>8)s.events.shift();}
 function spawnCandidates(s){
+  if(s.quartiers)return quartiersApparitions(s); // v1.44 : points des quartiers ouverts
   const rooms=sceneOf(s).rooms.flatMap(([x,y,w,h])=>[center(x+2,y+2),center(x+w-3,y+h-3),center(x+w-3,y+2)]);
   return s.sector ? [...rooms,...moduleSpawnPoints(s.sector.modules,planOfSector(s.missionId,s.sector))] : rooms;
 }
@@ -535,33 +592,45 @@ function spawnCandidates(s){
 function spawnPack(s,type,count,origin=null,extra={}){
   let v=origin;
   if(!v){
-    const safe=spawnCandidates(s).filter(c=>dist(c,s.p)>330&&fits(s.grid,c.x,c.y,stats[type].r)&&s.nav[cell(c.x,c.y)]>=0);
+    const safe=spawnCandidates(s).filter(c=>dist(c,s.p)>330&&fits(s.grid,c.x,c.y,stats[type].r)&&s.nav[cell(c.x,c.y,s.grid)]>=0);
     if(!safe.length)return 0;
     v=safe[Math.floor(random(s)*safe.length)];
   }
   let placed=0;
   for(let k=0;k<count*3&&placed<count&&s.enemies.length<enemyCap(s.missionId)-1;k++){
     const a=k*2.399,r=k?14+7*Math.sqrt(k):0,x=v.x+Math.cos(a)*r,y=v.y+Math.sin(a)*r;
-    if(!fits(s.grid,x,y,stats[type].r)||s.nav[cell(x,y)]<0)continue;
+    if(!fits(s.grid,x,y,stats[type].r)||s.nav[cell(x,y,s.grid)]<0)continue;
     const e=addEnemy(s,type,x,y);if(!e)continue;Object.assign(e,extra);placed++;
   }
   return placed;
 }
 function freeSlotForBoss(s){
   let far=-1,best=-1;
-  for(let i=0;i<s.enemies.length;i++){const e=s.enemies[i];if(e.type==="elite"||e.type==="egg"||e.type==="queen")continue;const d=dist(e,s.p);if(d>best){best=d;far=i;}}
+  for(let i=0;i<s.enemies.length;i++){const e=s.enemies[i];if(e.type==="elite"||e.type==="egg"||e.type==="queen"||isV148Titan(e.type))continue;const d=dist(e,s.p);if(d>best){best=d;far=i;}}
   if(far>=0)s.enemies.splice(far,1);
 }
 function spawn(s,type,extra={}){
   const candidates=spawnCandidates(s);
-  let safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"||stats[type].r>16?s.navLarge:s.nav)[cell(v.x,v.y)]>=0);
+  let safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r)&&(type==="elite"||stats[type].r>16?s.navLarge:s.nav)[cell(v.x,v.y,s.grid)]>=0);
   // v1.26 : Marine dans une poche que les grands contacts ne peuvent pas rejoindre (passage de 2 cases) :
   // l'élite apparaît quand même à son heure, sur un point valide hors de vue, et attend à l'entrée de la poche.
-  if(!safe.length&&type==="elite")safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r));
+  if(!safe.length&&(type==="elite"||isV148Titan(type)))safe=candidates.filter(v=>dist(v,s.p)>330&&fits(s.grid,v.x,v.y,stats[type].r));
   if(!safe.length)return false;
   const v=safe[Math.floor(random(s)*safe.length)];
   if(type==="ori_hatchling_cluster")return addHatchlingCluster(s,v.x,v.y).length===3;
   const e=addEnemy(s,type,v.x,v.y);if(!e)return false;Object.assign(e,extra);return true;
+}
+// BL-LORE-22 : le chef naît sur un point de horde, ses équipiers à 30 px de lui, en vue directe.
+function spawnSquad(s,squadId){
+  return spawnFactionSquad(squadId,
+    type=>spawn(s,type)&&s.enemies.at(-1)?.type===type?s.enemies.at(-1):null,
+    (type,leader,k)=>{
+      for(let j=0;j<8;j++){
+        const q=(k*3+j)*Math.PI/4,x=leader.x+Math.cos(q)*30,y=leader.y+Math.sin(q)*30;
+        if(s.enemies.length<enemyCap(s.missionId)-1&&fits(s.grid,x,y,stats[type].r)&&clearLine(s.grid,leader,{x,y}))return !!addEnemy(s,type,x,y);
+      }
+      return false;
+    });
 }
 export const needed=p=>8+6*(p.level-1)+Math.max(0,p.level-3)*4;
 export const longCurve=missionId=>isHunt(missionId)||isSurvival(missionId)||missionId===QUEEN_OPERATION||missionId===BETTY_MISSION;
@@ -578,12 +647,12 @@ export const weaponMagazine=(s,id)=>{
 };
 export function syncWeaponMagazines(s){
   s.p.mag=weaponMagazine(s,s.weaponId);s.p.ammo=Math.min(s.p.ammo,s.p.mag);
-  for(const item of s.supportWeapons){item.mag=weaponMagazine(s,item.weaponId);item.ammo=Math.min(item.ammo,item.mag);}
+  for(const item of [...s.supportWeapons,...montagesTenus(s)]){item.mag=weaponMagazine(s,item.weaponId);item.ammo=Math.min(item.ammo,item.mag);}
 }
 export function healPlayer(s,amount,record=false){
   if(s.p.hp<=0||!Number.isFinite(amount)||amount<=0)return 0;
   const before=s.p.hp;
-  s.p.hp=Math.min(s.p.maxHp,s.p.hp+healingAmount(s,amount));
+  s.p.hp=Math.min(s.p.maxHp,s.p.hp+healingAmount(s,amount)*ordreFacteur(s,"soins"));
   const received=s.p.hp-before;
   if(record&&s.stats)s.stats.healed+=received;
   return received;
@@ -611,7 +680,7 @@ export function tryRicochet(s,b,previousX,previousY){
 export function equipWeapon(s,id){
   if (s.missionId===SEEGSON_MISSION) return false;
   if(s.state!=="run"&&s.state!=="upgrade")return false;
-  if(!Object.hasOwn(WEAPON_DEFS,id)||id===s.weaponId||s.supportWeapons.some(w=>w.weaponId===id)||1+s.supportWeapons.length>=SLOT_CAP)return false;
+  if(!Object.hasOwn(WEAPON_DEFS,id)||id===s.weaponId||s.supportWeapons.some(w=>w.weaponId===id)||montageTient(s,id)||1+s.supportWeapons.length>=SLOT_CAP)return false;
   const mag=weaponMagazine(s,id);s.supportWeapons.push({weaponId:id,rank:1,mag,ammo:mag,reload:0,cooldown:0,angle:0,evolved:false,...(id==="weapon_f44aa" ? {lockId:0} : {})});return true;
 }
 export function raisePassive(s,id){
@@ -633,7 +702,7 @@ export function upgradeOffers(s,previous=[]){
   if (s.missionId===SEEGSON_MISSION) return Object.keys(SEEGSON_UPGRADES);
   if(buildAtMaximum(s))return chestRewardOptions(s);
   const primary=WEAPON_DEFS[s.weaponId].passive,others=[];
-  for(const id of Object.keys(WEAPON_DEFS))if(id!==s.weaponId&&weaponAllowedIn(s.missionId,id)){
+  for(const id of Object.keys(WEAPON_DEFS))if(id!==s.weaponId&&!montageTient(s,id)&&weaponAllowedIn(s.missionId,id)){
     const item=s.supportWeapons.find(w=>w.weaponId===id);
     if(item){if(item.rank<8)others.push("rank:"+id);}
     else if(s.supportWeapons.length+1<SLOT_CAP)others.push("equip:"+id);
@@ -771,7 +840,7 @@ const acousticFields=new WeakMap();
 function acousticNavigation(s,device) {
   const cached=acousticFields.get(s);
   if (cached?.grid===s.grid && cached.device===device) return cached.nav;
-  const nav=field(s.grid,cell(device.x,device.y));
+  const nav=field(s.grid,cell(device.x,device.y,s.grid));
   acousticFields.set(s,{grid:s.grid,device,nav});
   return nav;
 }
@@ -835,7 +904,7 @@ function survivalSpawn(s,kind,seconds){
   const size=kind==="egg"?1:survivalPackSize(seconds,survivalTimeline(s.missionId));
   if(seconds>=AMBUSH.from&&kind===ambushType(s)&&s.ventAlerts.length<AMBUSH.pending&&random(s)<AMBUSH.chance*difficultyOf(s).ambush){
     const vents=[...sceneOf(s).vents,...(s.sector?moduleVents(s.sector.modules,planOfSector(s.missionId,s.sector)):[])].filter(v=>{
-      const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y);});
+      const d=dist(v,s.p);return d>=AMBUSH.minDistance&&d<=AMBUSH.maxDistance&&s.nav[cell(v.x,v.y,s.grid)]>=0&&!s.ventAlerts.some(a=>a.x===v.x&&a.y===v.y)&&!(s.terrain&&boucheSoudee(s,v));});
     if(vents.length){
       const v=vents[Math.floor(random(s)*vents.length)];
       s.ventAlerts.push({x:v.x,y:v.y,at:s.tick+AMBUSH.warning+awarenessTicks(s),count:Math.max(2,size)});
@@ -850,6 +919,7 @@ function stepSurvivalSector(s){
   const p=s.p;
   s.ventAlerts=s.ventAlerts.filter(a=>{
     if(s.tick<a.at)return true;
+    if(s.terrain&&boucheSoudee(s,a)){event(s,"Conduit soudé : l’embuscade ne passe pas.");return false;} // v1.44
     if(spawnPack(s,ambushType(s),a.count,a))event(s,"Conduit : "+a.count+" contacts au plafond.");
     return false;
   });
@@ -882,7 +952,7 @@ function applyEvolution(s,id){
 // Bible 11 §5: an elite chest grants an eligible evolution, a choice when several qualify
 // (BL-COH-19), otherwise one to three weapon ranks.
 export const canUseChestCredits=s=>!isEndless(s.missionId)&&!s.rules?.daily&&(META_MISSIONS.has(s.missionId)||isHunt(s.missionId));
-export const chestRewardOptions=s=>completeBuildRewards(s.chestRewards,canUseChestCredits(s));
+export const chestRewardOptions=s=>completeBuildRewards(s.chestRewards,canUseChestCredits(s),isEndless(s.missionId));
 export const buildAtMaximum=s=>s.p.rank===8&&s.supportWeapons.length===SLOT_CAP-1&&s.supportWeapons.every(w=>w.rank===8)&&
   passiveSlots(s)===SLOT_CAP&&PASSIVE_IDS.filter(id=>passiveRank(s,id)>0).every(id=>passiveRank(s,id)===5);
 export function chestChoiceOptions(s){
@@ -914,6 +984,7 @@ export function openSurvivalChest(s,i){
   if(!Number.isInteger(i)||dist(s.p,chest)>=48||!clearLine(s.grid,s.p,chest))return false;
   const ids=eligibleEvolutions(s),box={x:chest.x,y:chest.y,kind:chest.kind??"elite"};
   s.chests.splice(i,1);
+  if(!ids.length&&appliquerMontage(s,event)){finishChest(s,box);return true;} // montage de terrain : après les évolutions, avant les rangs
   if(ids.length===1){const evolved=applyEvolution(s,ids[0]);if(evolved)finishChest(s,box);return evolved;}
   if(ids.length>1){s.pendingChest={...box,type:"evolution",page:0};s.state="upgrade";s.offers=chestChoiceOptions(s);event(s,"Coffre : choisissez une évolution.");return true;}
   const hasRoom=s.p.rank<8||s.supportWeapons.some(w=>w.rank<8);
@@ -932,7 +1003,7 @@ function kill(s,e,sourceWeapon=null){
     if (s.warriorRemains.length>=WARRIOR_REMAINS.cap) s.warriorRemains.shift();
     s.warriorRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick});
   }
-  if (s.stats) {s.stats.tier+=e.xp;if(e.type==="elite")s.stats.elites++;if(e.type==="egg"){s.stats.eggs++;if(isIncendiarySource(sourceWeapon))s.stats.burnedEggs++;}if(!s.stats.kinds.includes(e.type))s.stats.kinds.push(e.type);}
+  if (s.stats) {s.stats.tier+=e.xp;if(e.type==="elite"||isV148Titan(e.type))s.stats.elites++;if(e.type==="egg"){s.stats.eggs++;if(isIncendiarySource(sourceWeapon))s.stats.burnedEggs++;}if(!s.stats.kinds.includes(e.type))s.stats.kinds.push(e.type);}
   if (e.type==="drone" && s.archiveRemains) {
     if (s.archiveRemains.length>=ARCHIVE_REMAINS.cap) s.archiveRemains.shift();
     s.archiveRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick});
@@ -956,8 +1027,8 @@ function kill(s,e,sourceWeapon=null){
   if(isSurvival(s.missionId)&&e.type!=="egg"&&s.crates.length<CRATE.cap&&random(s)<CRATE.chance*logisticsCrateFactor(passiveRank(s,"passive_logistics")))
     s.crates.push({x:e.x,y:e.y,kind:random(s)<.5?"magnet":"heal"});
   // v1.25 : seuls les xénomorphes ont le sang acide ; synthétiques, humains et pathogène n'en laissent pas.
-  if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth"&&(!isRoster(e.type)||e.family==="xeno"))s.acid.push({x:e.x,y:e.y,r:e.type==="elite"?35:23,until:s.tick+240});
-  if(e.type==="elite"){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y,kind:e.finalElite===false?"elite":"boss"});event(s,e.finalElite===false?"Élite intermédiaire neutralisée. Coffre disponible.":"Chef neutralisé. Coffre disponible.");}
+  if(e.type!=="egg"&&e.type!=="hugger"&&e.type!=="security_synth"&&(!isRoster(e.type)||e.family==="xeno")){s.acid.push({x:e.x,y:e.y,r:e.type==="elite"||isV148Titan(e.type)?35:23,until:s.tick+240});if(s.terrain)terrainMort(s,e,sceneOf(s).doors);} // v1.44 : flaque durable
+  if(e.type==="elite"||isV148Titan(e.type)){if(e.finalElite!==false)s.bossDefeated=true;s.chests.push({x:e.x,y:e.y,kind:e.finalElite===false?"elite":"boss"});event(s,isV148Titan(e.type)?"Titan neutralisé. Coffre disponible.":e.finalElite===false?"Élite intermédiaire neutralisée. Coffre disponible.":"Chef neutralisé. Coffre disponible.");}
 }
 // The acid-gland reaction is triggered by DAMAGE DURING WINDUP, never by mere proximity.
 // v1.24 (BL-COH-29) « Marquage » : une cible révélée par le balayage du détecteur prend plus de dégâts.
@@ -1084,6 +1155,7 @@ export const reloadTicks=(s,w,id=s.weaponId)=>Math.max(1,Math.round(w.reload*rel
 function defendedPoint(s){
   if(s.extractionHold>=0&&insideExtractionPad(s)&&canExtract(s))return s.exit;
   if(s.betty?.holdUntil>s.tick)return BETTY.objectives[s.betty.step].point;
+  if(s.closed)return closedHoldPoint(s);
   if(!s.sasDefense?.ticks)return null;
   const door=sceneOf(s).doors.find(d=>d.id===s.sasDefense.doorId);
   if(!door)return null;
@@ -1182,7 +1254,8 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
     const power=w.damage+(state.rank-1)*w.bonus,a=state.angle;
     // v1.26 (BL-COH-39) : armes de la franchise sans échantillon : repère synthétisé par motif de tir.
     const shotCue=weaponCues[id]??(w.pattern?"pat_"+w.pattern:null);
-    if (shotCue) signalField(s,shotCue,p.x,p.y,a);
+    if (shotCue) signalField(s,shotCue,p.x,p.y,a,state===p&&id==="weapon_m41a"
+      ?{kind:"player_primary",crewId:s.crewId,weaponId:id}:undefined);
     if(id==="weapon_sentry"){
       for(const point of network??[p])placeSentry(s,Math.atan2(target.y-point.y,target.x-point.x),{x:point.x,y:point.y,expires:s.tick+1800,damage:power,interval:evolved?12:18,range:300+rank*10+(evolved?50:0)});
     }else if(id==="weapon_mines"){
@@ -1215,7 +1288,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
       if(evolved)launchFlareOrbit(s,power,rank,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
       else s.zones.push({x:target.x,y:target.y,r:36,damage:power,until:s.tick+180+rank*30,nextTick:s.tick+1,kind:"flare",lightRadius:100});
     }else if(w.pattern){
-      firePattern(s,w,target,power,a,range,rank,evolved,id);
+      firePattern(s,w,target,power,a,range,rank,evolved,id,state===p);
     }else{
       const offsets=id==="weapon_m41a"&&evolved?[-.12,0,.12]:[0];
       const spread=id==="weapon_m56"?(random(s)-.5)*.18*stabilizerSpreadFactor(rank):0;
@@ -1226,7 +1299,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
   if(!state.ammo&&!state.reload)state.reload=reloadTicks(s,w,id);
 }
 // v1.25 : motifs de tir des armes de la franchise (franchise-arsenal.mjs). Adaptation de gameplay.
-function firePattern(s,w,target,power,a,range,rank,evolved,id){
+function firePattern(s,w,target,power,a,range,rank,evolved,id,isPrimary=false){
   const p=s.p,precision=w.passive==="passive_precision"?precisionPierce(rank):0;
   const shot=(q,speed,extra={})=>{
     const pierce=(extra.pierce??0)+precision;
@@ -1251,11 +1324,15 @@ function firePattern(s,w,target,power,a,range,rank,evolved,id){
     if(evolved&&s.zones.length<300)s.zones.push({x:target.x,y:target.y,r:30,damage:Math.ceil(power/2),until:s.tick+90,nextTick:s.tick+1,sourceWeapon:id});
   }else if(w.pattern==="melee"){
     const half=w.half+(evolved?.6:0),reach=range+(evolved?24:0);
-    if(s.effects.length<300)s.effects.push({x:p.x,y:p.y,angle:a,range:reach,half,until:s.tick+10,kind:"prod"});
+    if(s.effects.length<300){
+      const effect={x:p.x,y:p.y,angle:a,range:reach,half,until:s.tick+10,kind:"prod"};
+      s.effects.push(effect);
+      if(isPrimary&&id==="weapon_cattle_prod")rememberPrimaryMeleeEffect(s,effect,id);
+    }
     for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));
       if(e.dead||dist(p,e)>reach+e.r||Math.abs(delta)>half||!clearLine(s.grid,p,e))continue;
       hurtEnemy(s,e,power,p);
-      if(!e.dead&&e.type!=="elite"&&e.type!=="queen"){e.stunUntil=s.tick+w.stun;if(isRoster(e.type)){e.rWindup=0;e.rTicks=0;}}}
+      if(!e.dead&&e.type!=="elite"&&e.type!=="queen"&&e.finalElite!==true){e.stunUntil=s.tick+w.stun;if(isRoster(e.type)){e.rWindup=0;e.rTicks=0;}}}
   }else if(w.pattern==="zone"){
     if(s.zones.length<300)s.zones.push({x:target.x,y:target.y,r:w.zoneR+(evolved?20:0),damage:power,until:s.tick+w.zoneTicks+rank*10,nextTick:s.tick+1,sourceWeapon:id});
   }
@@ -1588,6 +1665,9 @@ function stepBetty(s,interact) {
     addEnemy(s,type,mouth.x+Math.cos(a)*r,mouth.y+Math.sin(a)*r);
   }
 }
+// v1.42 (BL-LORE-23) : outils prêtés au directeur des cartes fermées (cartes-fermees-v142.mjs).
+const CLOSED_API=Object.freeze({floor,dist,clearLine,random,roll:s=>difficultyRoll(s,random(s)),reachable:(s,m)=>s.nav[cell(m.x,m.y)]>=0,
+  addEnemy,event,signal:signalField,restoreGrid,evolve,eliteTimes:s=>difficultyEliteTimes(s,ELITE_TIMES),spawnFactor:s=>difficultyOf(s).spawn});
 function operationMouth(s) {
   const options=[...OPERATION.mouths,...(s.chamber?chamberMouths(s.chamber):[])].filter(m=>floor(s.grid,m.x,m.y) && dist(m,s.p)>=OPERATION.minDistance && s.nav[cell(m.x,m.y)]>=0);
   return options.length ? options[Math.floor(random(s)*options.length)] : null;
@@ -1697,7 +1777,7 @@ function finishChestStep(s){
   stepExtractionHold(s,canExtract(s));
 }
 export function step(s,input={}){
-  if(s.state!=="run"||s.paused)return;
+  if(s.state!=="run"||s.paused||ordreEnAttente(s))return; // v1.43 : un ordre en attente fige le moteur
   // Reopening a deferred choice is a UI action, before advancing any timers.
   if(input.interact){
     const chest=deferredChest(s);
@@ -1738,7 +1818,7 @@ export function step(s,input={}){
     const before=s.p.hp;treatAtCase(s,visible);if(s.p.hp>before){const dose=s.p.hp-before;s.p.hp=before;healPlayer(s,dose,true);}
   }
   if (input.noisemaker) throwNoisemaker(s);
-  if(s.navOrigin!==cell(p.x,p.y)||s.tick%60===1)rebuildNav(s);
+  if(s.navOrigin!==cell(p.x,p.y,s.grid)||s.tick%60===1)rebuildNav(s);
   if(input.door)interactDoor(s);
   const closedBulkhead=usesDoorPressure(s.missionId)&&bulkheadDefs.some(d=>!s.doors[d.id]);
   const bulkheadVisible=closedBulkhead?(a,b)=>clearLine(s.grid,a,b):null;
@@ -1748,20 +1828,24 @@ export function step(s,input={}){
     if (s.state==="dead") {finishDeadStep(s);return;}
   }
   if (s.missionId===BETTY_MISSION && s.state==="run") stepBetty(s,input.interact);
+  if (s.closed && s.state==="run") stepClosedMap(s,input.interact,CLOSED_API);
+  if (s.pnj) lot3PnjStep(s,{move,event,heal:healPlayer,hurt:hurtEnemy,clear:clearLine}); // troisième lot : PNJ à secourir, vulnérable
+  if (s.poste && s.state==="run") lot4PosteStep(s,{event,spawn:addEnemy}); // quatrième lot : PNJ à poste fixe
   if(s.state==="upgrade"){finishChestStep(s);return;}
   const station=s.missionId===SEEGSON_MISSION;
   if (station) stationStep(s,input,clearLine,restoreGrid);
   const lureNav=stepNoisemaker(s);
-  const seconds=s.tick/TICK;
+  if(s.v143)v143Step(s,{addEnemy,plafond:enemyCap(s.missionId),libre:(x,y,type)=>fits(s.grid,x,y,stats[type].r)&&s.nav[cell(x,y,s.grid)]>=0}); // v1.43
+  const seconds=courteHorloge(s,s.tick/TICK); // v1.43 : horloge du directeur (doublée en Survie de 15 minutes)
   const eggDrill = s.missionId === "mission_egg_drill";
   const sentryDrill = s.missionId === "mission_sentry_drill";
   const containment = s.missionId === "mission_containment";
   const survival = s.missionId === "mission_extract" || s.missionId === "mission_salvage" || isSurvival(s.missionId);
   const longRun = isSurvival(s.missionId);
-  const timeline = survivalTimeline(s.missionId), clock = sec => String(sec/60).padStart(2,"0")+":00";
+  const timeline = survivalTimeline(s.missionId), clock = sec => courteHeure(s,sec);
   const apc = s.missionId === SURVIVAL_APC_MISSION;
-  if (longRun && s.tick===timeline.extractAt*TICK) event(s,clock(timeline.extractAt)+(apc?" — l’APC rejoint le pad : embarquez si le chef est neutralisé.":" — fenêtre d’extraction ouverte si le chef est neutralisé."));
-  if (longRun && !isEndless(s.missionId) && s.tick===timeline.duration*TICK) event(s,clock(timeline.duration)+" — PURGE : la colonie est perdue. Évacuez.");
+  if (longRun && s.tick===courteTick(s,timeline.extractAt)) event(s,clock(timeline.extractAt)+(apc?" — l’APC rejoint le pad : embarquez si le chef est neutralisé.":" — fenêtre d’extraction ouverte si le chef est neutralisé."));
+  if (longRun && !isEndless(s.missionId) && s.tick===courteTick(s,timeline.duration)) event(s,clock(timeline.duration)+" — PURGE : la colonie est perdue. Évacuez.");
   if (s.missionId === "mission_hangar_patrol" && input.interact && !s.terminal.activated &&
       dist(p,s.terminal) < 48 && clearLine(s.grid,p,s.terminal)) {
     s.terminal.activated = true;
@@ -1808,10 +1892,15 @@ export function step(s,input={}){
     const eggsLive=Math.floor(s.enemies.filter(e=>e.type==="egg"&&!e.dead).length/eggCapFactor(s));
     // v1.25 : Survie de film = horde du film ; Archives = simulation mixte avec le registre de la franchise.
     const archiveRoll=s.missionId==="mission_salvage"&&seconds>45?difficultyRoll(s,random(s)):1;
+    let archiveRolls=null;
     const kind=isFilmSurvival(s.missionId)?filmType(s.missionId,seconds,roll,eggsLive,eggCap(seconds,longRun)):
       singleContinuity(s.missionId)?f86Type(seconds,roll,eggsLive,alarm,longRun):
-      archiveRoll<.3?archiveRosterType(random(s),random(s)):type;
+      archiveRoll<.3?v148ArchiveType(s.missionId,...(archiveRolls=[random(s),random(s)]),seconds)??v155ArchiveType(s.missionId,...archiveRolls,seconds)??v156ArchiveType(s.missionId,...archiveRolls,seconds)??v160ArchiveType(s.missionId,...archiveRolls,seconds)??lot2ArchiveType(s.missionId,...archiveRolls,seconds)??lot3ArchiveType(s.missionId,...archiveRolls,seconds)??lot4ArchiveType(s.missionId,...archiveRolls,seconds)??archiveRosterType(...archiveRolls,seconds):type; // named profiles and later lots reuse the same two draws
+    // BL-LORE-22 : dans les Archives (cadre « Simulation »), une part des tirages du registre fait naître une
+    // escouade de faction humaine (archetypes-v142.mjs). Mêmes deux tirages : la suite aléatoire est inchangée.
+    const squad=archiveRolls?factionSquadFor(s.missionId,archiveRolls[0],archiveRolls[1]):null;
     if(s.enemies.length>=enemyCap(s.missionId)-1){}
+    else if(squad)spawnSquad(s,squad);
     else if(!longRun)spawn(s,kind);
     else survivalSpawn(s,kind,seconds);
     const interval=Math.max(1,Math.round((longRun?survivalSpawnInterval(seconds,timeline):Math.max(22,100-Math.floor(seconds/4)))/(spawnFactor(s)*difficultyOf(s).spawn)));
@@ -1823,7 +1912,7 @@ export function step(s,input={}){
   // v1.26 : l'élite final est un jalon fixe (24:00). Horde au plafond : le contact ordinaire le plus éloigné
   // du Marine est retiré (sans élimination comptée) pour lui libérer une place, sans dépasser le plafond sauvegardé.
   if(survival && seconds>=bossAt&&!s.bossSpawned&&s.enemies.length>=enemyCap(s.missionId))freeSlotForBoss(s);
-  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,"elite",longRun?{finalElite:true,hp:timeline.bossHp,enrageAt:Math.round(timeline.bossHp*ENRAGE.ratio),enraged:false,...(eliteSkin(s.missionId,true)?{skin:eliteSkin(s.missionId,true)}:{})}:{finalElite:true})){s.bossSpawned=true;event(s,"ALERTE : chef détecté.");}
+  if(survival && seconds>=bossAt&&!s.bossSpawned&&spawn(s,v148BossType(s.missionId),longRun?{finalElite:true,hp:timeline.bossHp,enrageAt:Math.round(timeline.bossHp*ENRAGE.ratio),enraged:false,...(eliteSkin(s.missionId,true)?{skin:eliteSkin(s.missionId,true)}:{})}:{finalElite:true})){s.bossSpawned=true;event(s,isV148Titan(v148BossType(s.missionId))?"ALERTE : Titan détecté — simulation des Archives.":"ALERTE : chef détecté.");}
   else if(survival && seconds<bossAt){const due=eliteTimes.find(t=>seconds>=t&&!s.eliteMilestones.includes(t));if(due!==undefined){
     const hp=Math.round(100+due/3),count=longRun?survivalEliteCount(due):1;
     let placed=0;for(let k=0;k<count;k++)if(spawn(s,"elite",longRun?{finalElite:false,hp,enrageAt:Math.round(hp*ENRAGE.ratio),enraged:false,...(eliteSkin(s.missionId,false)?{skin:eliteSkin(s.missionId,false)}:{})}:{finalElite:false,hp:100+due/3}))placed++;
@@ -1837,6 +1926,7 @@ export function step(s,input={}){
   syncFlareOrbits(s,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
   if (!station) fireWeapon(s,s.weaponId,p,s.evolved,!!input.reload);
   for(const item of s.supportWeapons)fireWeapon(s,item.weaponId,item,item.evolved);
+  for(const item of montagesTenus(s))fireWeapon(s,item.weaponId,item,item.evolved); // armes montées : tirent sans occuper d'emplacement
   if(corrodeSentries(s,passiveRank(s,"passive_circuits"),(a,b)=>clearLine(s.grid,a,b)))event(s,"Une sentinelle a cédé sous l’acide.");
   s.sentries=s.sentries.filter(t=>t.ammo>0&&t.expires>s.tick);
   for (const turret of s.sentries) trackAndFireSentry(s, turret);
@@ -1844,6 +1934,8 @@ export function step(s,input={}){
   for(let bi=0;bi<projectileCount;bi++){const b=s.bullets[bi];if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){signalField(s,"metal",px,py,Math.atan2(b.vy,b.vx));if(tryRicochet(s,b,px,py))continue;b.life=0;continue;}
+    if(s.butin)butinImpact(s,b,event); // v1.43 : un projectile entame un casier sans être arrêté
+    if(s.terrain)terrainImpact(s,b); // v1.44 : conduite percée, cuve allumée
     for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy},b.sourceWeapon);if(b.kind==="fragment"&&e.dead&&s.stats)s.stats.explosive++;if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
@@ -1877,7 +1969,7 @@ export function step(s,input={}){
     const e=s.enemies[actingIndex];
     if(e.dead)continue;
     const d=dist(e,p);
-    const soundSteps=lureNav?.[cell(e.x,e.y)] ?? -1;
+    const soundSteps=lureNav?.[cell(e.x,e.y,s.grid)] ?? -1;
     const investigates=soundSteps>=0 && soundSteps<=8 &&
       investigatesLure(e,d<=64 && clearLine(s.grid,e,p));
     if (investigates && e.type==="working_joe" && !e.motion.awake) {
@@ -2226,12 +2318,14 @@ export function step(s,input={}){
       }
     }
     if(closedBulkhead&&e.type==="warrior"&&pressingDoor(s,e,bulkheadDefs,bulkheadVisible)&&!clearLine(s.grid,e,dest))dest=e;
+    if(s.pnj){const lure=lot3PnjLure(s,e);if(lure&&pathClear(s.grid,e,lure,e.r))dest=lure;} // PNJ vulnérable : une part des ennemis proches le vise
     if(!pathClear(s.grid,e,dest,e.r)){
-      const i=cell(e.x,e.y);
+      const i=cell(e.x,e.y,s.grid),COLS=colonnesDe(s.grid);
       let nav=investigates?lureNav:e.r>16?s.navLarge:s.nav;
       if(closedBulkhead&&!investigates&&e.type==="warrior"&&nav[i]<0)nav=doorApproachField(s,e,bulkheadDefs,field)??nav;
+      if(s.terrain&&!investigates&&nav[i]<0)nav=terrainApproche(s)??nav; // v1.44 : vers la porte scellée
       const here=center(i%COLS,Math.floor(i/COLS));
-      const valid=adjacent(i).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
+      const valid=adjacent(i,COLS,s.grid.length).filter(n=>n>=0&&nav[n]>=0&&(nav[i]<0||nav[n]<nav[i]));
       valid.sort((a,b)=>nav[a]-nav[b]);
       dest=e;
       // Prefer a forward traversable waypoint; only recenter if no forward step is safe.
@@ -2324,6 +2418,10 @@ export function step(s,input={}){
   if(s.tick%20===0&&!heroAcidImmune(s)&&!acidShieldActive(s)&&s.acid.some(a=>dist(a,p)<a.r+p.r&&clearLine(s.grid,a,p))){
     recordAcidTaken(s,damage(s,Math.max(1,3-Math.floor(passiveRank(s,"passive_filter")/2)),"acid"));
   }
+  if(s.butin)survieV143Step(s,{event,heal:healPlayer,hurt:hurtEnemy,clearLine,sync:syncCounterfire}); // v1.43 : ramassages, mitraillage, onde de purge
+  if(s.genre2)genre2Step(s,{event,clearLine,passif:raisePassive,passifs:s=>[WEAPON_DEFS[s.weaponId].passive,"passive_armor"]}); // v1.43, second lot : lieux nommés, largage, purge courte
+  if(s.terrain)terrainStep(s,input,{event,hurt:hurtEnemy,blesser:(n,source)=>damage(s,n,source),acide:n=>{if(!heroAcidImmune(s)&&!acidShieldActive(s))recordAcidTaken(s,damage(s,n,"acid"));},pousser:(e,x,y)=>move(s.grid,e,x,y),clearLine,sync:syncCounterfire,tirer:trackAndFireSentry}); // v1.44 : terrain utilisable
+  if(s.quartiers)quartiersStep(s,{event,clearLine,restoreGrid,addEnemy}); // v1.44 : ouverture des quartiers
   if(s.drops.length)collectSamples(s,SAMPLE.reach*(1+permanentBonus(s,"magnet"))*pickupFactor(s),longRun,TICK,clearLine);
   if(s.state==="dead"){finishDeadStep(s);return;}
   stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));
@@ -2333,8 +2431,9 @@ export function step(s,input={}){
   if(s.pendingChest)return;
   if(extraction==="started")event(s,"Extraction engagée : restez 30 secondes dans le pad.");
   if(extraction==="cancelled")event(s,"Extraction interrompue : retournez dans le pad et relancez-la.");
-  if(extraction==="complete"||(!usesExtractionHold(s.missionId)&&canExtract(s)&&dist(p,s.exit)<40&&input.interact)){releaseHuggerGrab(s);s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
+  if(extraction==="complete"||(!usesExtractionHold(s.missionId)&&canExtract(s)&&dist(p,s.exit)<40&&input.interact)){releaseHuggerGrab(s);lot3PnjExtract(s,event);s.state="won";signalField(s,"extract",s.exit.x,s.exit.y);event(s,"Extraction réussie.");return;}
   // v1.26 : un coffre qui ouvre un choix d'évolution ce tick-ci passe avant ; la montée de niveau suit au tick suivant.
+  if(s.genre2)genre2Choix(s,upgradeOffers,event); // v1.43, second lot : la caisse du largage ouvre un choix de trois améliorations
   if(s.state!=="upgrade"&&p.xp>=xpNeeded(s)){p.xp-=xpNeeded(s);p.level++;
     s.offers=upgradeOffers(s);
     signalField(s,"rankUp",p.x,p.y);

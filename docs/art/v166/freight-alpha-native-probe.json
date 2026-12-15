@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "version": 166,
+  "source": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+  "sourceSha256": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f",
+  "sourcePixelsEdited": false,
+  "renderer": "@napi-rs/canvas",
+  "status": "technical_placement_approved",
+  "dimensions": [
+    1448,
+    1086
+  ],
+  "alphaBounds4": [
+    171,
+    81,
+    1283,
+    1056
+  ],
+  "alphaBounds32": [
+    173,
+    83,
+    1279,
+    1054
+  ],
+  "drawWidth": 125.91304347826087,
+  "drawHeight": 94.43478260869564,
+  "anchorPx": [
+    726,
+    1052
+  ],
+  "groundFootprintWorld": [
+    96,
+    96
+  ],
+  "groundFootprintScreen": [
+    96,
+    55.06333788970042
+  ],
+  "alphaMetrics": [
+    {
+      "theme": "Damier",
+      "zoom": 1,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 101127,
+        "changedPixels": 28,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol clair",
+      "zoom": 1,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 101127,
+        "changedPixels": 28,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol sombre",
+      "zoom": 1,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 101127,
+        "changedPixels": 0,
+        "maxRGBChannelDelta": 0
+      }
+    },
+    {
+      "theme": "Damier",
+      "zoom": 3,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 34988,
+        "changedPixels": 451,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol clair",
+      "zoom": 3,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 34988,
+        "changedPixels": 451,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol sombre",
+      "zoom": 3,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 34988,
+        "changedPixels": 2,
+        "maxRGBChannelDelta": 1
+      }
+    }
+  ],
+  "topPlaneReferencePx": {
+    "backY": [
+      139,
+      145
+    ],
+    "frontY": [
+      789,
+      800
+    ],
+    "envelopeWidth": 1104,
+    "ratioRange": [
+      0.5833333333333334,
+      0.5987318840579711
+    ],
+    "inferredProjectedDepthGamePx": [
+      56,
+      57.47826086956522
+    ],
+    "targetGroundDepthGamePx": 55.06333788970042,
+    "status": "visual 2D estimate; no exact orthographic or 3D calibration"
+  },
+  "images": [
+    "freight-alpha-native-probe.png",
+    "freight-placement-review.png"
+  ],
+  "limitations": [
+    "RGB-only previews do not show the actual transparent composition.",
+    "The approximate top-plane landmarks are 2D visual estimates, not a certified camera angle.",
+    "The source PNG is unchanged; native resampling and annotations are evidence, not sprite retouch, warp or an image-generation output."
+  ]
+}

@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {pathToFileURL} from "node:url";
 import assert from "node:assert/strict";
 import {hadley as world} from "../prototype/world-hadley.mjs";
+import {chooseHorde} from "../prototype/world-horde.mjs";
 import {decodeWorld,encodeWorld,interact,nearbyAction,stepWorld,boardOrLeave} from "../prototype/world-engine.mjs";
 import {advanceCareer,careerReady,careerFinished,careerReport,canContinue} from "../prototype/world-career.mjs";
 import {frontierEnding,RADIO_SITES,holdDuration,frequencyWindow} from "../prototype/world-frontier.mjs";
@@ -38,6 +39,7 @@ export function frontierTour(hz,terminal,{crew=6,first="shelter",both=true,obser
     for(let i=0;i<n;i++){
       const len=s.pack.enemies.length;
       stepWorld(world,s,input,1/hz);
+      while(s.horde?.offers.length)chooseHorde(s,0); // BL-LORE-18 : le pilote prend la première carte de niveau.
       if(s.pack.enemies.length>len)route.arrivals++;
       assert.equal(s.result,"playing","Failed at "+s.time);
     }

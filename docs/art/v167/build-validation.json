@@ -1,0 +1,345 @@
+{
+  "version": 167,
+  "passed": true,
+  "web": true,
+  "standalonePages": 6,
+  "assetHashChecks": 16,
+  "uniqueFileAndBuildHashChecks": 16,
+  "checks": [
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0"
+    }
+  ],
+  "pages": [
+    {
+      "entry": "accueil.html",
+      "file": "Aliens-Survivor-Accueil.html",
+      "bytes": 347725752,
+      "sha256": "64d371493dcba49256a71274414be3b0bf505530acd388bdb59e2e6aa383f2ca",
+      "entryModule": "survivor/accueil.mjs",
+      "modules": 158
+    },
+    {
+      "entry": "galerie-marine.html",
+      "file": "Aliens-Survivor-Marine.html",
+      "bytes": 339482538,
+      "sha256": "8a2077185d30e3a678cfeebc7fc1a41bbfc601f316bb812560da7dbe4ede9776",
+      "entryModule": "survivor/galerie-marine.mjs",
+      "modules": 108
+    },
+    {
+      "entry": "galerie-creatures.html",
+      "file": "Aliens-Survivor-Creatures.html",
+      "bytes": 6290004,
+      "sha256": "d3477102b3643927049a8566358c85309705a855454c69a6f1c7f7af02e33f2f",
+      "entryModule": "survivor/galerie-creatures.mjs",
+      "modules": 6
+    },
+    {
+      "entry": "galerie-individuels.html",
+      "file": "Aliens-Survivor-Individuels.html",
+      "bytes": 335459272,
+      "sha256": "838be5bc3e7798947931687830d2acb06543f76e6f01e69ab9b1042be9d84e1c",
+      "entryModule": "survivor/galerie-individuels.mjs",
+      "modules": 67
+    },
+    {
+      "entry": "index.html",
+      "file": "Aliens-Survivor.html",
+      "bytes": 413959583,
+      "sha256": "2d811035613290a559b26aac0d06513cc2ffaadbd417f94576bb21abc2f27637",
+      "entryModule": "survivor/view.mjs",
+      "modules": 158
+    },
+    {
+      "entry": "expedition.html",
+      "file": "Aliens-Survivor-Expeditions.html",
+      "bytes": 388201428,
+      "sha256": "299cafb4d071aa68b1637757046fc1b20fe2fce41852b4df908c029c620ebf9a",
+      "entryModule": "survivor/world-view.mjs",
+      "modules": 211
+    }
+  ],
+  "webRuntimeModuleChecks": [
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "c766c1c7ae7387cd705a266caf00005860d2284276c074be9a3d1c3e5c90604f"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v167.mjs",
+      "sha256": "32a719571bd717da111bc4583151f4a06ab0ab980806c7948deb9da9ffff8233"
+    },
+    {
+      "path": "prototype/npc-art-v162.mjs",
+      "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+    },
+    {
+      "path": "prototype/contenu-lot3-v142.mjs",
+      "sha256": "45d30872e0ce9a656613208e75adaf8dded66ba04d6058f47e12699cd247d155"
+    },
+    {
+      "path": "prototype/contenu-lot4-v143.mjs",
+      "sha256": "311bc8e4d91cd15e6ab2ea22e89a17a47ecca89c75a686dca75e8beba821d097"
+    },
+    {
+      "path": "prototype/core.mjs",
+      "sha256": "b94fa94c9b322ac699cce76491d6c35b402ceedb1f1512d2d99fd3b22b4f4d68"
+    },
+    {
+      "path": "prototype/view.mjs",
+      "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+    },
+    {
+      "path": "prototype/individual-sprite-missions-v151.mjs",
+      "sha256": "68fc1a77cc994f54c82ca54cd467017837843095a65988a902f2718ff6c06c70"
+    },
+    {
+      "path": "prototype/galerie-individuels.mjs",
+      "sha256": "809359bc795b6645f899fd55fde6e5071a9b7ac53304cb9ffac4dc33ac141337"
+    }
+  ],
+  "webInterfaceSourceChecks": [
+    {
+      "path": "prototype/index.html",
+      "sha256": "cf76fba5b426ab318fd64ba20b395ef4eaf06531d73e694067a39ff6e77dbbff"
+    },
+    {
+      "path": "prototype/combat-console.css",
+      "sha256": "3f17917a19ebb0ccfe0f7d9a8e843de2ec79f9f611741c7574dd774442699a5d"
+    }
+  ],
+  "webEvidence": {
+    "verifiedBeforeTemporaryAssetCleanup": true,
+    "manifestSha256": "0a8120dad989bdd4c8b59f8a3b5a78d161fe53a6a92e2c3f765747ec85b432b3"
+  },
+  "streamingPackaging": {
+    "builder": "scripts/build_standalone.py",
+    "builderSha256": "8dbef733512f191acf457a9814a3aab9f10ae7f120372b176dfc10a48f463b92",
+    "expeditionComplete": {
+      "entry": "expedition.html",
+      "file": "Aliens-Survivor-Expeditions.html",
+      "bytes": 388201428,
+      "sha256": "299cafb4d071aa68b1637757046fc1b20fe2fce41852b4df908c029c620ebf9a",
+      "entryModule": "survivor/world-view.mjs",
+      "modules": 211
+    },
+    "historicalWriterParityEvidence": "docs/art/v163/build-validation.json",
+    "historicalParityRerunInV167": false
+  },
+  "verification": {
+    "script": "scripts/verify_art_builds_v167.py",
+    "scriptSha256": "77ee445f78c23184ab5a0f585878127b841f97d09aaf0dadec812d9bfc4d1f14",
+    "boundedPayloadReads": true
+  },
+  "limitations": [
+    "Complete standalone pages and exact embedded PNG bytes verified; no interactive browser or device playtest.",
+    "V163 already verified byte equality of the progressive writer; V167 verifies current sources, complete pages and embedded assets without repeating that old-writer experiment."
+  ],
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import importlib.util;from pathlib import Path;s=importlib.util.spec_from_file_location('web','scripts/build_web.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.OUT=Path('/tmp/aliens-survivor-v167-builds-2169bfb9f440/web');m.build()"
+      ],
+      "exitCode": 0,
+      "seconds": 1.81,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.79,
+      "stdout": "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Expeditions.html — 211 modules, 503 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.07,
+      "stdout": "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor.html — 158 modules, 734 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.18,
+      "stdout": "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Individuels.html — 67 modules, 238 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.12,
+      "stdout": "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 1.3,
+      "stdout": "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Marine.html — 108 modules, 290 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 1.92,
+      "stdout": "/tmp/aliens-survivor-v167-builds-2169bfb9f440/Aliens-Survivor-Accueil.html — 158 modules, 261 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--experimental-vm-modules",
+        "scripts/check_bundled_navigation_v167.mjs",
+        "--build-dir",
+        "/tmp/aliens-survivor-v167-builds-2169bfb9f440",
+        "--web-dir",
+        "/tmp/aliens-survivor-v167-builds-2169bfb9f440/web"
+      ],
+      "exitCode": 0,
+      "seconds": 0.46,
+      "stdout": "{\"version\":167,\"passed\":true,\"catalogEntries\":251,\"destinationChecks\":306,\"historicalDestinationChecks\":302,\"newBatchDestinations\":4,\"unroutedInspectionEntries\":1,\"browserValidated\":false}\n",
+      "stderr": "(node:12) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ],
+  "prototypeSha256Before": "42115bf6ced54d70e5d96a9bd1d9864430b1f3220ce0814c72b9a662e44c0af5",
+  "prototypeSha256After": "42115bf6ced54d70e5d96a9bd1d9864430b1f3220ce0814c72b9a662e44c0af5",
+  "sourcesStable": true,
+  "interfaceSha256Before": {
+    "prototype/index.html": "cf76fba5b426ab318fd64ba20b395ef4eaf06531d73e694067a39ff6e77dbbff",
+    "prototype/combat-console.css": "3f17917a19ebb0ccfe0f7d9a8e843de2ec79f9f611741c7574dd774442699a5d"
+  },
+  "interfaceSha256After": {
+    "prototype/index.html": "cf76fba5b426ab318fd64ba20b395ef4eaf06531d73e694067a39ff6e77dbbff",
+    "prototype/combat-console.css": "3f17917a19ebb0ccfe0f7d9a8e843de2ec79f9f611741c7574dd774442699a5d"
+  },
+  "temporaryWebCopies": {
+    "outputOverriddenInMemory": true,
+    "originalBuilderUnmodified": true,
+    "builderSha256": "1579e213839a78975bb07bf4f1044dd691cf3be7d8640b3c92cec55a47ba16b7",
+    "assetCopiesVerifiedThenReleased": 852,
+    "bytesReleased": 327116544,
+    "completeWebTreeVerifiedBeforeRelease": true
+  },
+  "buildDirectory": "/tmp/aliens-survivor-v167-builds-2169bfb9f440"
+}

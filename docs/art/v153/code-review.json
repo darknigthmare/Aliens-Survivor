@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "version": 153,
+  "reviewer": "v153_synthetics",
+  "reviewType": "independent_code_and_provenance_review",
+  "date": "2026-12-13",
+  "baseCommit": "6e3bda5b148c92f16dc982c5b607467e2b2706c8",
+  "reviewedHead": "6e3bda5b148c92f16dc982c5b607467e2b2706c8",
+  "decision": "pass_no_material_issue_found",
+  "materialFindings": [],
+  "scope": "Read-only inspection of current tracked diff and V153 additions, focused on extraction-label projection, immutable gameplay coordinates, additive sprite selection, west-facing Ash guard and actual image/reference provenance.",
+  "independence": "Reviewer did not author the runtime or validator changes. Reviewer did produce the Ash image earlier; this report is a code/provenance review, not a second independent artistic approval.",
+  "reviewedFileSha256": {
+    "prototype/world-signals.mjs": "546335d8e5f79bf92c8fbe692ec6cf5e5f7bb34359645cb650999d2fff793b8f",
+    "prototype/runtime-views-v153.test.mjs": "87392a5587c443cc59e2c36341c7b944602f7334a982374ad797d7a97c67152a",
+    "prototype/individual-sprite-registry-current.mjs": "07e624ae5dd00288d28cedf1408179c67d78f357a8305db7b9f30e000b480615",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "prototype/individual-sprites-v153.test.mjs": "86942a38320fc4b3f4f323a4e05ae91d0a5c966d6afcc682bb02300d748fb550",
+    "scripts/build_individual_sprite_registry_v153.py": "7d28ff03c25c689c665ca644ff6b01a618485f61a2c438b6e554fe192a49688e",
+    "scripts/validate_individual_sprites_v153.py": "966d0fa1b04509a13e6cbe049fcaf50a54fdda23f79a46700dd412641ba7226e",
+    "scripts/validate_hatchery_art.py": "d4a509aa97bb51c048d6a953a085c5b7a5e6e2f4c29c877070c28cc962ce4c42",
+    ".github/workflows/validate-bible.yml": "681568fd81a65a7128b5c1b0026814e4424f4bb784b9db6242b5bd5d504f8bc9",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+    "data/art-runtime-reconciliation.v153.json": "570ffd3e6288e5b0ce0beccdb2f0f72bf900a36fa44136dbe4832e3e53cdacd6",
+    "prototype/individual-sprites-v145.mjs": "4ab64ee68bd0ecb68e38d54abca01a16ccfb847b4bb0167ee5c4baa26e8bcebd",
+    "prototype/franchise-art.mjs": "5604f95ab5d187292c941ccaf3174e2787076270e56d7ba12073d80e2fd8449f",
+    "prototype/world-render.mjs": "ec54ff4653a481a6154175c408f2d07e3b12c47293f7f132f275779c6b71e589",
+    "prototype/world-horde.mjs": "54fa5df727d912886c68fc55a31b9ad85aab5286a459822214c0e3061970b10e"
+  },
+  "trackedChangesAtReview": [
+    ".github/workflows/validate-bible.yml",
+    "prototype/individual-sprite-registry-current.mjs",
+    "prototype/world-signals.mjs",
+    "scripts/validate_hatchery_art.py"
+  ],
+  "observations": [
+    {
+      "id": "extraction-label-transform",
+      "status": "pass",
+      "files": [
+        "prototype/world-signals.mjs",
+        "prototype/runtime-views-v153.test.mjs",
+        "prototype/world-render.mjs"
+      ],
+      "finding": "The label nests an inverse vertical scale inside balanced save/restore calls. Its 11px font, 20px panel and 20px separation remain screen-sized. The range ring is outside that nested inverse and retains the projected ground ellipse. Pad world coordinates and the extraction radius are read without reassignment. The vertical culling margin converts the fixed screen gap back into world units."
+    },
+    {
+      "id": "state-and-collision-isolation",
+      "status": "pass",
+      "files": [
+        "prototype/world-signals.mjs",
+        "prototype/world-horde.mjs",
+        "prototype/runtime-views-v153.test.mjs"
+      ],
+      "finding": "Changed drawing code writes only Canvas state. Player coordinates, pad coordinates, hold time and zone are read only. hordeReady is a pure elapsed-time comparison. Extraction eligibility, collision distance and serialization modules are not changed by the diff. Targeted tests compare encodeWorld before/after both the signal function and the real drawScene path."
+    },
+    {
+      "id": "additive-identities",
+      "status": "pass",
+      "files": [
+        "prototype/individual-sprite-registry-current.mjs",
+        "prototype/individual-sprite-registry-v153.mjs",
+        "scripts/build_individual_sprite_registry_v153.py",
+        "prototype/individual-sprites-v153.test.mjs"
+      ],
+      "finding": "Only two new view IDs are appended. Collision guards reject any ID already present in V145–V152; the compiler also checks historical IDs. Existing registry objects remain the same imported objects. New views map to existing fr_ash and fr_fte_working_joe subjects and are not added as new gameplay enemy identities."
+    },
+    {
+      "id": "ash-west-direction",
+      "status": "pass",
+      "files": [
+        "prototype/individual-sprite-registry-v153.mjs",
+        "prototype/individual-sprites-v145.mjs",
+        "prototype/franchise-art.mjs",
+        "prototype/individual-sprites-v153.test.mjs"
+      ],
+      "finding": "Ash declares mirrorSafe=false and only east_authored coverage. The shared renderer refuses west-facing headings for that asymmetric view, then drawFranchiseEnemy uses the existing tactical fallback. Geometry never returns a negative mirror for Ash. The V153 test exercises the actual renderer westward and asserts no PNG draw. Joe alone permits the declared unarmed mirrored west view."
+    },
+    {
+      "id": "save-and-existing-radii",
+      "status": "pass",
+      "files": [
+        "prototype/individual-sprites-v153.test.mjs",
+        "data/individual-sprites-v153.json"
+      ],
+      "finding": "Both new views use widthFactor 4 with existing subject radii; no gameplay radius or HP is edited. Tests round-trip all seven planned subjects, preserve their IDs, radii, HP, RNG and saved viewProjection, and resolve the same available view or fallback after restoring."
+    },
+    {
+      "id": "immutable-history",
+      "status": "pass",
+      "files": [
+        "scripts/validate_individual_sprites_v153.py",
+        "scripts/validate_hatchery_art.py"
+      ],
+      "finding": "The V153 validator passes all pinned historical manifest/registry checks and records 182 prior entries, 171 prior paths and162 prior subjects. No historical PNG, historical manifest, historical generation journal, roster, collision or save file appears in the tracked diff against the base. The hatchery addition retains the 749-file V152 checkpoint and appends exactly the two distinct V153 paths."
+    },
+    {
+      "id": "actual-delivered-pngs",
+      "status": "pass",
+      "files": [
+        "data/individual-sprites-v153.json",
+        "data/generation-individual-sprites-v153.json"
+      ],
+      "finding": "Both selected production PNGs are byte-identical to their named original generated_images outputs. RGBA dimensions, real alpha extrema, alpha>=32 bounds and all three alpha pixel-count bins were independently recomputed with Pillow and match the journal/manifest metadata."
+    },
+    {
+      "id": "references-and-prompts",
+      "status": "pass",
+      "files": [
+        "data/generation-individual-sprites-v153.json"
+      ],
+      "finding": "All 14 catalogued reference-image filenames have scratch files matching both their SHA256 and byte count. Both prompts exactly match their source normalized journals. Ash input 3 is correctly tagged historical_export with the actual V145 PNG hash; it is not misrepresented as a film reference. The secondary NECA photograph remains labeled secondary_licensed_figure."
+    },
+    {
+      "id": "outcomes-and-gates",
+      "status": "pass",
+      "files": [
+        "scripts/validate_individual_sprites_v153.py",
+        "data/generation-individual-sprites-v153.json",
+        ".github/workflows/validate-bible.yml"
+      ],
+      "finding": "Two real generated outputs and two selected PNGs are recorded, with zero refused/rejected outputs. All five visual-evidence gaps remain unattempted and absent from the registry. The validator checks selected-output lineage and exclusion of historically blocked identities. CI adds the V153 validator without removing prior gates."
+    }
+  ],
+  "validation": [
+    {
+      "command": "node --test prototype/runtime-views-v153.test.mjs prototype/individual-sprites-v153.test.mjs prototype/world-signals.test.mjs",
+      "exitCode": 0,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Independent targeted run; no full-suite rerun."
+    },
+    {
+      "command": "python scripts/validate_individual_sprites_v153.py",
+      "exitCode": 0,
+      "result": "2 original PNGs ; 2 tool outcomes ; 0 refusals ; 0 QA rejections ; 5 reference deferrals; historical V145–V152 checks passed."
+    },
+    {
+      "command": "python scripts/build_individual_sprite_registry_v153.py --check",
+      "exitCode": 0,
+      "result": "2 entries, 2 distinct PNGs; compiled registry and reconciliation match without writing."
+    },
+    {
+      "command": "Read-only Pillow/hash comparison of actual outputs, selected assets, 14 local reference images and normalized prompts",
+      "exitCode": 0,
+      "result": "2/2 outputs byte-identical and alpha metadata exact ; 14/14 reference hashes and sizes match ; 2/2 exact prompts match."
+    }
+  ],
+  "verifiedOutputs": [
+    {
+      "subjectId": "fr_ash",
+      "originalFile": "exec-2fd8394b-e220-451f-9109-a3e39caf56de.png",
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png",
+      "sha256": "acad858f37881323c8d2bc864a38903a75998aa21c7819c5eb50ab612f0daf44",
+      "originalBytesPreserved": true,
+      "alphaMetadataRecomputed": true
+    },
+    {
+      "subjectId": "fr_fte_working_joe",
+      "originalFile": "exec-602fed17-0b8d-4e80-801b-33fe2c712cf6.png",
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png",
+      "sha256": "5c69578854e0a68352554daf7ddc9470a29e62540e3a5cf4072b4992b08a120a",
+      "originalBytesPreserved": true,
+      "alphaMetadataRecomputed": true
+    }
+  ],
+  "limitations": [
+    "Review covers the recorded file hashes. Later source changes require review of their diff; generated documentation changes alone do not invalidate runtime conclusions.",
+    "No browser, mobile playtest, performance benchmark or full suite was run by this reviewer. Native scene/gallery proof and full CI remain separate parent tasks.",
+    "The runtime test uses an affine Canvas spy for transform/state assertions. It does not certify raster appearance or font rendering in every browser.",
+    "The persistent validator checks declared alpha consistency and pinned PNG bytes; this review separately decoded the actual alpha to verify those declarations. Source photographs stay outside production, so their byte comparison is local evidence and cannot be reproduced in CI from the public repository alone.",
+    "No independent 1:1 likeness, exact 35-degree metric calibration, complete directional set or animation-cycle approval is claimed.",
+    "Existing sprite selection may retain a tactical fallback for unavailable directions; this is intentional for the asymmetric Ash view and is verified rather than hidden."
+  ],
+  "productionFilesChangedByReviewer": false,
+  "reviewArtifact": "docs/art/v153/code-review.json"
+}

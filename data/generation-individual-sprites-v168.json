@@ -1,0 +1,969 @@
+{
+  "version": 168,
+  "baseCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+  "baseTree": "194af3b7d099538b20f6505e5cd4c289f3528b04",
+  "batchState": "complete",
+  "scope": "Authored static views for existing Marine loadouts and the original unarmed maintenance synthetic, plus missing west flanks of the existing Snake 2019 and Rhino 2020 collector identities. IDs, compatible equipment, mission routes and simulation rules remain unchanged.",
+  "summary": {
+    "toolCalls": 11,
+    "generatedOutputs": 11,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 8,
+    "newRuntimePngs": 8,
+    "notSelectedAfterQa": 3,
+    "pendingReviewOutputs": 0
+  },
+  "references": "docs/art/v168/reference-provenance.json",
+  "refusalScreening": "docs/art/v168/source-screening.json",
+  "attempts": [
+    {
+      "attemptId": "v168-service-east-01",
+      "subjectId": "pnj_synthetique_service",
+      "targetId": "pnj_synthetique_service__three_quarter_east",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD 2D game sprite for Aliens: Survivor. Input image 1 is the ORIGINAL service synthetic character to preserve; it is an overhead identity and costume reference, not the output camera. Input image 2 is ONLY the established game camera and painted material style guide; do not copy that second person's face, clothing, device or hair. Create a new view of image 1: the same unarmed maintenance synthetic, full body standing calmly, facing screen RIGHT/east, orthographic three-quarter game view seen from above at a target elevation around 35 degrees. Camera sees his anatomical RIGHT flank and some front. Keep brown short neatly combed hair, regular non-celebrity adult male face with a restrained neutral expression, subtly artificial thin seam at neck, dusty beige-grey fabric utility coveralls, narrow ochre-orange trims across upper sleeves and collar, brown boots, belt. The small tool pouch containing a wrench and a screwdriver stays on his anatomical RIGHT hip (near camera in this view). Both hands are EMPTY, slightly relaxed/bent in front, with no handheld device. Natural human proportions, complete head, hands and both boots. Show the crown, top shoulder planes, belt and top of shoes consistently with the elevated camera; do not use eye-level side view or flat overhead. Match the first image's costume construction and muted materials faithfully. Front surfaces not seen in reference are a restrained continuation of that existing ORIGINAL design. Crisp detailed painted 2D realism, soft neutral illumination matching reference 2. Exactly one person and one pose, no floor, no shadow plane, no UI, no lettering or labels, no border, no scene. Entire silhouette with at least 8 percent clear transparent margin on every side. Genuine transparent RGBA background. No additional accessories, armor or equipment.",
+      "promptSha256": "92fd7e9d9254755d6f6ac87448c4a4f20bd7e586e2fa0f209879ae232bfe7a14",
+      "referencedImages": [
+        {
+          "path": "assets/characters/individual_v145/pnj_synthetique_service.png",
+          "sha256": "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "ORI",
+          "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+          "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "ORI",
+          "role": "Camera and painted material-style example only; do not copy this other subject identity or costume.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": true
+        }
+      ],
+      "startedAt": "2026-12-14 19:04:43 UTC",
+      "requestReceiptFile": "v168-service-east-01.request.json",
+      "requestReceiptSha256": "0feb3fcd8c44cfa10760ea2a118268c2b6240b68ed6affe36b5ef8acb81c2846",
+      "resultReceiptFile": "v168-service-east-01.result.json",
+      "resultReceiptSha256": "eb6028cb1d7cec8265ca73a921ae126755d831ecee5bfae7568c33f5c549d414",
+      "outcome": "generated",
+      "output": {
+        "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+        "bytes": 716654,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          384,
+          59,
+          787,
+          1269
+        ],
+        "alphaBounds128": [
+          385,
+          59,
+          787,
+          1269
+        ],
+        "alphaCounts": {
+          "zero": 1290914,
+          "low1to31": 13679,
+          "atLeast32": 268495
+        },
+        "originalFile": "exec-500b7079-bc55-49ff-8b06-0f97dfcf2135.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Empty hands; anatomical right hip tool pouch and neckline seam preserved. New ORI face/front, not canonical. Margin less than requested; not cropped."
+      }
+    },
+    {
+      "attemptId": "v168-service-west-01",
+      "subjectId": "pnj_synthetique_service",
+      "targetId": "pnj_synthetique_service__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD 2D game sprite. Image 1 is the chosen EAST view of an ORIGINAL unarmed service synthetic. Image 2 is its original overhead identity and costume reference. Draw the complementary WEST view of exactly this same character, with the same face, short brown hair, beige-grey fabric coveralls, narrow ochre-orange trims, thin artificial neck seam, brown belt and brown boots. The character faces screen LEFT and the elevated orthographic game camera now sees the anatomical LEFT flank plus some front. Same target elevation around35 degrees, same full-body scale, natural proportions and calm stance as image1. Preserve all costume panels and proportions; reconstruct the real opposite side, do NOT horizontally mirror the original. CRITICAL anatomical asymmetry: his only small tool pouch, with a wrench and orange-handled screwdriver, is on his anatomical RIGHT hip. In this west view it is on the FAR side, largely occluded behind the body; it must NOT appear on the near LEFT hip. Both hands remain EMPTY and lightly bent in front, with no device. No armor or added accessories. Consistent crown/shoulder/shoe top planes, detailed painted 2D realism and neutral illumination. Complete head, fingers and both boots. Exactly one isolated person, one pose, no floor, no shadow plane, no UI, lettering, border or background scene. At least8percent clear margin around the entire silhouette, genuine transparent RGBA background.",
+      "promptSha256": "bc3db7dee0a03e8aed5883bb70a76be00c8f484e570ad5bde96d70b49857b9a6",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v168-service-east-01",
+          "sourceOutputFile": "exec-500b7079-bc55-49ff-8b06-0f97dfcf2135.png",
+          "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+          "sourceWork": "ORI",
+          "role": "Earlier generated view of the same original subject; preserve identity and asymmetric equipment while authoring the opposite flank.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/characters/individual_v145/pnj_synthetique_service.png",
+          "sha256": "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "ORI",
+          "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:06:56 UTC",
+      "requestReceiptFile": "v168-service-west-01.request.json",
+      "requestReceiptSha256": "e86867d3332db8d36f2baf9c9aa4f845f0e1c8ac8c0c120c1c9d3c74e31e88b9",
+      "resultReceiptFile": "v168-service-west-01.result.json",
+      "resultReceiptSha256": "2adf8f2c1516da5493b76bc83e635c65e116b57b6136feca8d9c740b659ba7e3",
+      "outcome": "generated",
+      "output": {
+        "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c",
+        "bytes": 722079,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          384,
+          61,
+          778,
+          1271
+        ],
+        "alphaBounds128": [
+          384,
+          63,
+          778,
+          1270
+        ],
+        "alphaCounts": {
+          "zero": 1294437,
+          "low1to31": 12125,
+          "atLeast32": 266526
+        },
+        "originalFile": "exec-792ac6b0-2f41-498e-af93-c1a2279d0cac.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Empty hands; near anatomical left hip is free of the right-side pouch; far pouch fully occluded. Original face/collar seam/costume retained; static view, angle unmeasured, narrow vertical margin."
+      }
+    },
+    {
+      "attemptId": "v168-tech-east-01",
+      "subjectId": "class_tech",
+      "targetId": "class_tech__three_quarter_east",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game sprite of the ORIGINAL Colonial Marine technician class. Input image1 is the precise existing overhead identity/costume reference to preserve. Image2 is ONLY the established elevated orthographic game camera, body scale and material rendering guide: do not copy that person's face, hair, jumpsuit or handheld equipment. Create a complementary full-body EAST view of image1, facing screenRIGHT. Camera target35degrees above floor, sees his anatomicalRIGHT flank and some front. Same sturdy adult male technician, short dark brown hair under an olive padded communications cap with round ear cups, coiled lead and small boom microphone. Preserve worn olive utilitarian clothing, rolled sleeves, fingerless dark work gloves, separate worn olive-metal shoulder/chest/back protection, kneepads and heavy black boots. Do not invent a standard combat helmet. All visible tool rig from image1 remains on anatomicalRIGHT near hip: large khaki pouch, small yellow electronic tester, metal open wrench and yellow-handled pliers/screwdriver. Keep asymmetric yellow marking on the anatomicalRIGHT shoulder plate. Both hands EMPTY in a relaxed ready stance at chest/waist level; this is the existing unarmed body pose, no object in either hand. A new original non-celebrity face and unseen front surfaces are a restrained continuation of image1's design. Readable full silhouette, crown/shoulders/boot tops visible with consistent foreshortening. Neutral soft light, dusty realistic fabric and scratched metal, crisp HD hand-painted realism like both images. Exactlyone person, one pose, no floor or cast shadow plane, no UI/text/labels/scenery/border. Complete boots/fingers/head with at least8percent transparent margin on every side. Genuine transparent RGBA background. Keep existing equipment and proportions without additional weapons, bags, armor ornament or effects.",
+      "promptSha256": "f663db64a87c994d92de49ba4a627235f521ed231d4ff348f0af18716553b346",
+      "referencedImages": [
+        {
+          "path": "assets/characters/individual_v145/class_tech.png",
+          "sha256": "771a052286ae55ffdf438036a58023c56c5e80420f6aff84fc0090d09442a474",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "Création originale · Colonial Marines 2179",
+          "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+          "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "ORI",
+          "role": "Camera and painted material-style example only; do not copy this other subject identity or costume.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": true
+        }
+      ],
+      "startedAt": "2026-12-14 19:08:31 UTC",
+      "requestReceiptFile": "v168-tech-east-01.request.json",
+      "requestReceiptSha256": "6ab0804c73b0a269015e8ce12b3c3e1a6775eeb5389fd04e6320e0ee7d26b0f4",
+      "resultReceiptFile": "v168-tech-east-01.result.json",
+      "resultReceiptSha256": "434c673b1e9888fece73de9f0ba01a89bdc4fe7c678474b47cf1db61659bb7d6",
+      "outcome": "generated",
+      "output": {
+        "sha256": "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee",
+        "bytes": 890007,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          306,
+          49,
+          839,
+          1271
+        ],
+        "alphaBounds128": [
+          307,
+          50,
+          839,
+          1270
+        ],
+        "alphaCounts": {
+          "zero": 1221510,
+          "low1to31": 16079,
+          "atLeast32": 335499
+        },
+        "originalFile": "exec-55b64458-3179-4d36-86b9-20a79c6256ec.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v168/class_tech__three_quarter_east.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Empty hands; padded cap/earcup/boom microphone, yellow tools at right hip, right shoulder marking and knee pads preserved. Front/face reconstruction ORI; margin narrow and angle unmeasured."
+      }
+    },
+    {
+      "attemptId": "v168-tech-west-01",
+      "subjectId": "class_tech",
+      "targetId": "class_tech__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game sprite. Image1 is the chosen EAST view of the existing ORIGINAL Colonial Marine technician class. Image2 is its original overhead identity/costume design. Draw the opposite WEST view of exactly the same man and outfit, now facing screenLEFT, elevated orthographic game camera looking down around35degrees and seeing the anatomicalLEFT flank and some front. Same sturdy adult male, original face, dark brown hair, olive padded communications cap with ear cups, olive worn body armor/shoulder plates, rolled sleeves, fingerless work gloves, kneepads and black boots. Preserve original pose and full-body proportions; do NOT mirror asymmetric gear. CRITICAL: the only large pouch, yellow electronic tester, metal wrench, yellow screwdriver/pliers and small yellow marking are on the anatomicalRIGHT hip/shoulder, so those remain on the FAR side in this west view. Near anatomicalLEFT hip is a plain belt/cloth trousers, no duplicate tool rack; near LEFT shoulder plate has no yellow marking. The boom microphone remains physically connected to its original RIGHT ear cup and may curve toward the mouth from the far side; do not move its mount to the near ear. Both hands EMPTY in a lightly bent ready stance, no handheld weapon or equipment. Match crown/shoulder/boot top planes and detailed neutral painted2D materials from image1. One person, one full pose, true transparent RGBA background, no scenery/floor/shadow plane/text/labels/UI/border. Complete head, fingers and boots; at least8percent clear margin on all sides. Unseen opposite surfaces are a restrained continuation of this same original design, no added accessories.",
+      "promptSha256": "87cf91756f8eb3b4f03e733842abaf6fecab407684ddd70fb1055d94cdcf7a60",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v168-tech-east-01",
+          "sourceOutputFile": "exec-55b64458-3179-4d36-86b9-20a79c6256ec.png",
+          "sha256": "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee",
+          "sourceWork": "ORI",
+          "role": "Earlier generated view of the same original subject; preserve identity and asymmetric equipment while authoring the opposite flank.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/characters/individual_v145/class_tech.png",
+          "sha256": "771a052286ae55ffdf438036a58023c56c5e80420f6aff84fc0090d09442a474",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "Création originale · Colonial Marines 2179",
+          "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:09:57 UTC",
+      "requestReceiptFile": "v168-tech-west-01.request.json",
+      "requestReceiptSha256": "85cae3c87d8de18c959dbddb701de7abbf7914199b9c95879593b039dcbad635",
+      "resultReceiptFile": "v168-tech-west-01.result.json",
+      "resultReceiptSha256": "2bc7026f747e79fa20689c02b022b076609122195dd0645eecd2c4b3ad5eabf4",
+      "outcome": "generated",
+      "output": {
+        "sha256": "8c83b3951790049b66b2647ed6c068f2c5450bb0fab8f3dcc876c53c4f9a2b83",
+        "bytes": 822740,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          339,
+          48,
+          832,
+          1268
+        ],
+        "alphaBounds128": [
+          339,
+          49,
+          831,
+          1268
+        ],
+        "alphaCounts": {
+          "zero": 1250256,
+          "low1to31": 13072,
+          "atLeast32": 309760
+        },
+        "originalFile": "exec-04ab581b-6fd4-45c4-8c4c-2bd80e655200.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v168/class_tech__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Empty hands; left near shoulder has no yellow marking, tool rack stays far/right and occluded. Mouth mic appears from far side, no cable attached to near ear; face/cap/knee protection consistent; static pose and angle unmeasured."
+      }
+    },
+    {
+      "attemptId": "v168-armorer-east-01",
+      "subjectId": "arch_ship_armorer",
+      "targetId": "arch_ship_armorer__three_quarter_east",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted2D game sprite for Aliens: Survivor. Image1 is the ORIGINAL ship armorer character/costume to preserve; it is a dorsal overhead reference, not the desired camera. Image2 is ONLY the established elevated orthographic camera/style guide, not this character. Image3 shows the actual Aliens1986 M41A prop geometry; image4 is an official licensed miniature reference, use ONLY its upper-left M41A rifle and ignore every other object, effect and the white background. Create a full-body EAST view of image1, facing screenRIGHT, elevated orthographic game camera looking down about35degrees, anatomicalRIGHT flank plus some front visible. This same original adult male armorer has short curly chestnut hair, clear protective goggles, rolled olive work-shirt sleeves, bare forearms and bare hands, worn dark brown utility work vest, olive cargo trousers with knee protection, heavy dark boots. Keep the tool storage on the vest BACK, not copied onto the chest; small screwdrivers, pliers and wrench may be partly hidden from this angle. Preserve brown belt pouches and the hanging roll of dark repair tape on his anatomicalRIGHT hip, near camera. Equip him with one faithfully proportioned M41A pulse rifle of Aliens1986, held across the chest in a calm ready stance pointing screenRIGHT: right hand on the rear pistol grip, left hand supporting the ribbed black forward grip, stock lightly at right shoulder. Retain the rifle's distinctive olive-brown shroud with long carry-handle opening, black barrel uppermost, lower grenade-launcher cage, integrated magazine well and retractable stock. Use full standard stock from the miniature, not the damage to the auction prop. No muzzle flash, no sling necessary, no extra weapons. Rifle size about40percent of the standing person's height, believable hands contacting both grips, forearms correctly foreshortened. Original face is reconstructed conservatively from image1, not copied from the camera guide. Crisp realistic painted2D detail, consistent crown/shoulder/boot top planes and soft neutral lighting. Exactlyone person and one integrated carried rifle in one full-body pose; no floor, background, shadow plane, UI, text, watermark, label or border. Complete silhouette including barrel/head/fingers/bothboots, with at least8percent clear transparent margin all around. Genuine transparent RGBA background.",
+      "promptSha256": "efc9e98f27088e6eebd37bca21fb7c32b6dc78398ade520b51e097cf45f359f0",
+      "referencedImages": [
+        {
+          "path": "assets/characters/individual_v145/arch_ship_armorer.png",
+          "sha256": "0d6344429c19eaf6d541f743586dd5c40b72072d5c9ef5b1b28b70bd3aaa6967",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "Création originale · Colonial Marines 2179",
+          "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+          "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "ORI",
+          "role": "Camera and painted material-style example only; do not copy this other subject identity or costume.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": true
+        },
+        {
+          "file": "m41a_propstore_01.jpg",
+          "sha256": "f137dc0f500905b78718dbf2240e2068993a8fddf7036971ac325fbcaa489d3c",
+          "sourceWork": "Aliens (1986)",
+          "sourceUrl": "https://images.propstore.com/0296213c140392b955639fa57dd35bb5.jpg",
+          "sourceReview": "docs/art/v168/m41a-reference-review.json",
+          "role": "Three-quarter right-facing prop; supplied to east generation.",
+          "inspectedBeforeGeneration": true,
+          "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "file": "m41a_neca_arsenal.jpg",
+          "sha256": "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519",
+          "sourceWork": "NECA Aliens Colonial Marines Arsenal Pack (2017)",
+          "sourceUrl": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg",
+          "sourceReview": "docs/art/v168/m41a-reference-review.json",
+          "role": "Upper-left M41A miniature only: intact retractable stock, general silhouette; every other weapon, effect, accessory and background excluded from generation instructions.",
+          "inspectedBeforeGeneration": true,
+          "inspectionEvidence": "Root visually inspected the full manufacturer photograph before v168-armorer-east-01; inventory reviewer separately inspected it after generation.",
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:12:56 UTC",
+      "requestReceiptFile": "v168-armorer-east-01.request.json",
+      "requestReceiptSha256": "e03839d01218c2bf69918c7fbaf918fb52b0e9f4a5ea44e10071df05b47f370b",
+      "resultReceiptFile": "v168-armorer-east-01.result.json",
+      "resultReceiptSha256": "7e2aeb1a85b70547a1806acafc9ff4950ddeb903b735cf2e6eeffec2af2366fb",
+      "outcome": "generated",
+      "output": {
+        "sha256": "d8b33e56b773bfd7a6b008d1d4b489fe756c206015ae6577b920e9c624c0ca7d",
+        "bytes": 1073525,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          208,
+          54,
+          1084,
+          1281
+        ],
+        "alphaBounds128": [
+          209,
+          55,
+          1084,
+          1280
+        ],
+        "alphaCounts": {
+          "zero": 1117066,
+          "low1to31": 14851,
+          "atLeast32": 441171
+        },
+        "originalFile": "exec-b7582aa2-127f-49eb-8ca5-359122fbc4d6.png",
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Provisional QA nonselection: costume/right-side tape/back toolkit and grip anatomy convincing, but rifle reproduces auction prop's damaged short stock despite request for intact NECA stock. A targeted stock correction is planned; no generation refusal."
+      }
+    },
+    {
+      "attemptId": "v168-armorer-east-02",
+      "subjectId": "arch_ship_armorer",
+      "targetId": "arch_ship_armorer__three_quarter_east",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Asset type: corrected transparent game sprite. Image1 is the edit target. Keep the ENTIRE original ship armorer character unchanged: same face and goggles, curly hair, clothing and tool vest, hands/arms, pose, anatomy, all tool locations, camera, scale, lighting, background transparency and boots. Make ONLY a focused correction to the rear shoulder stock of his M41A rifle. Image2 is an official licensed miniature reference: use ONLY the upper-left M41A rifle, ignoring all other objects. The target currently copied a damaged solid auction-prop stock stub. Replace that stub with the M41A's intact black retractable skeletal stock: narrow parallel metal rails emerging from the olive rear housing, ending at a narrow vertical buttplate against his right shoulder, with open space between the rails. Preserve the existing olive shroud, carry handle opening, barrel assembly, grip, magazine, forward support hand and their current size/positions. A slightly retracted stock is fine so it fits the existing shoulder/hand geometry; do not extend the arm or move the torso. It must look like an intact production M41A stock, not a solid block, AR15 buffer tube or added rifle. Do not copy the muzzle effect from image2, add no muzzle flash. Exactlyone complete person with one rifle, true transparent RGBA background, no text/labels/border/scenery. Keep all other pixels as close to image1 as possible; do not mirror or crop.",
+      "promptSha256": "bcb0b3db2714b7e981cf1c48e431c293dfca1fd6c201e22b702fecfb27ab4dc3",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v168-armorer-east-01",
+          "sourceOutputFile": "exec-b7582aa2-127f-49eb-8ca5-359122fbc4d6.png",
+          "sha256": "d8b33e56b773bfd7a6b008d1d4b489fe756c206015ae6577b920e9c624c0ca7d",
+          "sourceWork": "ORI",
+          "role": "Earlier generated view of the same original subject; preserve identity and asymmetric equipment while authoring the opposite flank.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "file": "m41a_neca_arsenal.jpg",
+          "sha256": "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519",
+          "sourceWork": "NECA Aliens Colonial Marines Arsenal Pack (2017)",
+          "sourceUrl": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg",
+          "sourceReview": "docs/art/v168/m41a-reference-review.json",
+          "role": "Upper-left M41A miniature only: intact retractable stock, general silhouette; every other weapon, effect, accessory and background excluded from generation instructions.",
+          "inspectedBeforeGeneration": true,
+          "inspectionEvidence": "Root visually inspected the full manufacturer photograph before v168-armorer-east-01; inventory reviewer separately inspected it after generation.",
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:15:01 UTC",
+      "requestReceiptFile": "v168-armorer-east-02.request.json",
+      "requestReceiptSha256": "5ecfa47cce190b52dcef568c9de981f26b6cd94f8f348116eff302420b8abebe",
+      "resultReceiptFile": "v168-armorer-east-02.result.json",
+      "resultReceiptSha256": "cd693e321f4cd78c250ef67fc3b2adb89c9de81f82f94b325aecdcbf80e89a5a",
+      "outcome": "generated",
+      "output": {
+        "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e",
+        "bytes": 1118813,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          203,
+          52,
+          1088,
+          1297
+        ],
+        "alphaBounds128": [
+          203,
+          53,
+          1087,
+          1296
+        ],
+        "alphaCounts": {
+          "zero": 1100550,
+          "low1to31": 17317,
+          "atLeast32": 455221
+        },
+        "originalFile": "exec-aba43848-718d-48a1-9158-742cbc85eaf5.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Targeted correction produced intact skeletal retractable stock. Correct right-hand rear grip/left support, right tape and dorsal toolkit. One baked rifle pose with original character, not modular weapon art. Slight whole-image generative drift, raw bytes/alpha retained."
+      }
+    },
+    {
+      "attemptId": "v168-armorer-west-01",
+      "subjectId": "arch_ship_armorer",
+      "targetId": "arch_ship_armorer__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted2D game sprite. Image1 is the chosen EAST view of an ORIGINAL Colonial Marine ship armorer with his M41A. Image2 is his original dorsal costume identity. Image3 is a real opposite-side M41A prop geometry reference (do not copy the damaged stock); image4 is an official licensed miniature reference, use ONLY the upper-left M41A for intact skeletal stock, ignore all other items and effects. Draw the same character now facing screenLEFT/WEST, elevated orthographic game camera looking down around35degrees and seeing his anatomicalLEFT flank and some front. Same curly chestnut hair, original face, clear goggles, rolled olive work shirt, dark brown work/tool vest, olive cargo trousers, worn knee protection and heavy dark boots. Keep the tool storage on the vest BACK; do not transfer it to front. The hanging repair tape roll is on anatomicalRIGHT hip, now the FAR side and largely hidden; near LEFT hip has no duplicate tape roll or dorsal tool rack. This is a newly drawn opposite side, NOT a horizontal mirror. CRITICAL rifle handling remains right-handed: RIGHT hand on rear pistol grip (far hand), LEFT hand under forward ribbed grip (near arm reaching forward), stock against RIGHT shoulder. M41A points screenLEFT, olive-brown shroud with long carry-handle opening, black upper barrel, lower grenade-launcher cage, integrated magazine well, intact black narrow skeletal sliding stock with parallel rails and narrow buttplate matching image1's corrected stock. Preserve rifle proportions, hardware and scale from image1. Do not mirror the rifle side details or swap hands. Use calm ready stance and same believable elevated anatomy, soft neutral illumination and detailed painted2D materials. Exactlyone person and one integrated carried rifle in a full-body pose, no muzzle flash/sling/additional objects, no floor/shadow plane/background/text/UI/labels/border. Complete head, fingers, barrel and bothboots with generous transparent margin at least8percent. Genuine transparent RGBA background.",
+      "promptSha256": "d50a17d42f7d9842f087aa6b9a1f4be8aa2af9fa0c6b526d155a291282447739",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v168-armorer-east-02",
+          "sourceOutputFile": "exec-aba43848-718d-48a1-9158-742cbc85eaf5.png",
+          "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e",
+          "sourceWork": "ORI",
+          "role": "Earlier generated view of the same original subject; preserve identity and asymmetric equipment while authoring the opposite flank.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/characters/individual_v145/arch_ship_armorer.png",
+          "sha256": "0d6344429c19eaf6d541f743586dd5c40b72072d5c9ef5b1b28b70bd3aaa6967",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "Création originale · Colonial Marines 2179",
+          "role": "Existing original subject identity, costume, tools and materials. The overhead view does not establish hidden front surfaces.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        },
+        {
+          "file": "m41a_propstore_02.jpg",
+          "sha256": "a8e24aee45af1c391dd65353a63a86371d0b9c097aab0612974a1c64f11a4dcc",
+          "sourceWork": "Aliens (1986)",
+          "sourceUrl": "https://images.propstore.com/6d3ec20a79491d8c4ceca52316d9ad88.jpg",
+          "sourceReview": "docs/art/v168/m41a-reference-review.json",
+          "role": "Three-quarter left-facing prop; supplied to west generation.",
+          "inspectedBeforeGeneration": true,
+          "inspectionEvidence": "Root visually inspected all five photographs in m41a-contact.jpg before v168-armorer-east-01; inventory reviewer separately inspected the same contact sheet after generation.",
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "file": "m41a_neca_arsenal.jpg",
+          "sha256": "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519",
+          "sourceWork": "NECA Aliens Colonial Marines Arsenal Pack (2017)",
+          "sourceUrl": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg",
+          "sourceReview": "docs/art/v168/m41a-reference-review.json",
+          "role": "Upper-left M41A miniature only: intact retractable stock, general silhouette; every other weapon, effect, accessory and background excluded from generation instructions.",
+          "inspectedBeforeGeneration": true,
+          "inspectionEvidence": "Root visually inspected the full manufacturer photograph before v168-armorer-east-01; inventory reviewer separately inspected it after generation.",
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:16:39 UTC",
+      "requestReceiptFile": "v168-armorer-west-01.request.json",
+      "requestReceiptSha256": "0ecc18d2c12c97f40ef6a615a83f86e1a15fa5b4f2c0442966c1891a42f1ee6f",
+      "resultReceiptFile": "v168-armorer-west-01.result.json",
+      "resultReceiptSha256": "8246c4aca887cce3c6aa961bc9048745af387dae2f1af1f1efadc74f5eeb8e27",
+      "outcome": "generated",
+      "output": {
+        "sha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4",
+        "bytes": 1192987,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          88,
+          45,
+          992,
+          1282
+        ],
+        "alphaBounds128": [
+          89,
+          46,
+          992,
+          1282
+        ],
+        "alphaCounts": {
+          "zero": 1089158,
+          "low1to31": 17376,
+          "atLeast32": 466554
+        },
+        "originalFile": "exec-3ab56dad-0f09-4301-95cb-0f5225d09f53.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Complementary west view: left arm near supports fore-end, right hand rear grip, intact skeletal stock, no duplicated tape/tool rack near left hip. Static baked loadout; prop-derived upper barrel remains short; no modular or 8-direction claim."
+      }
+    },
+    {
+      "attemptId": "v168-snake-west-01",
+      "subjectId": "fr_snake_neca_2019",
+      "targetId": "fr_snake_neca_2019__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted2D enemy sprite for the game's Archives. Subject: the exact NECA Kenner Tribute Series13 Snake Alien (2019), not a new film variant. Images1,2,3 are PRIMARY manufacturer photographs controlling anatomy, sculpture and colors: front, oblique, back. Image4 is the game's existing EAST view and establishes overall coiled pose, drawing detail and raised height; do NOT inherit its colored halo/background haze. Draw the complementary WEST-facing view, muzzle facing screenLEFT, long trailing tail extending to screenRIGHT, elevated orthographic game camera looking down around35degrees. Same creature and the same open rib-fan/cobra stance: elongated copper-brown ridged cranial hood, dark biomechanical mouth with visible silver teeth and long ivory tusk-like side fangs, black/green ventral rib fan with its reference hooked bony extensions, copper-brown dorsal ridges, long segmented serpentine body ending in the full pointed blade tail. Reconstruct the genuine opposite side, preserve asymmetries and sculpture from the three photographs rather than digitally mirroring. The front/underside of the fan remains black with green grooves; the back/ridge surfaces are copper-brown as the rear photo. Raised head and open fan above the ground-bearing lower coil; no human arms, no legs, no wings. Retain the figure's proportions and long complete tail. Crisp detailed painted2D realism, restrained neutral lighting, no glow. One creature/one pose only. Entire head, all hooked ribs and tail tip visible with generous8percent clear margin on all sides. Genuine transparent RGBA background, opaque physical materials with only antialiased edge alpha; absolutely NO colored halo, blur cloud, mist, floor, cast shadow plane, scenery, lettering, packaging, pedestal, label, border or UI.",
+      "promptSha256": "dccd608d5cd77edc10816c7846f4251b25c9455014997d4163ad7c760b01d2bb",
+      "referencedImages": [
+        {
+          "file": "Snake-Alien1.jpg",
+          "sha256": "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien1.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete frontal product photograph: Expanded skeletal fan; dark green-black ventral surfaces; paired pale tusks; complete articulated serpentine body and terminal tail blade.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "file": "Snake-Alien2.jpg",
+          "sha256": "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien2.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete front/side three-quarter product photograph: Cranial length, copper bony dorsal crest, open rib spaces, fan depth and a curved tail toward the camera.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "file": "Snake-Alien3.jpg",
+          "sha256": "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien3.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete rear product photograph: Copper-brown rear fan and spine, dark membranes, copper rib highlights, full segmented tail and terminal blade.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+          "sha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "role": "Existing generated view of the same collector identity; preserve previously established color, anatomical identity and in-game proportions alongside manufacturer photographs.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:18:56 UTC",
+      "requestReceiptFile": "v168-snake-west-01.request.json",
+      "requestReceiptSha256": "da83183f7fc4f5a0aa96e38491e97b818fceab6ea0eabafd9cfdb28f00ae7a39",
+      "resultReceiptFile": "v168-snake-west-01.result.json",
+      "resultReceiptSha256": "182e21da689780ff510c3411c6a217ee6c41272707bea3253cf382762aec7c2d",
+      "outcome": "generated",
+      "output": {
+        "sha256": "545034dcf2b7ea0b4c8944cf3380fd3d2b10666870546bdf38fcdf82c747464d",
+        "bytes": 1773413,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          104,
+          20,
+          1459,
+          975
+        ],
+        "alphaBounds128": [
+          104,
+          20,
+          1458,
+          974
+        ],
+        "alphaCounts": {
+          "zero": 1226886,
+          "low1to31": 41560,
+          "atLeast32": 304418
+        },
+        "originalFile": "exec-73a3258d-8d88-4832-8bca-f9fa191634ad.png",
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Initial raw-preview halo suspicion was re-evaluated by alpha-aware compositing. Broad halo RGB values are largely at alpha 0 and do not render as haze. This prior alternative remains unselected pending comparative sculpture review; not a tool refusal and not proof of an alpha defect.",
+        "initialPreviewReview": "Creature pose/anatomical silhouette usable but broad colored semitransparent halo inherited from historical east art despite no-halo prompt. Not exported; targeted background extraction correction planned. This is QA nonselection, not a tool refusal.",
+        "reevaluationEvidence": "v168/snake-west-03-on-blue.jpg and direct RGBA pixel samples; independent review covers all three alternatives.",
+        "finalComparativeReview": "Alpha-aware independent review inspected W01/W02/W03 and historical V156 east on a blue background: no broad rendered halo observed. W03 selected for closer manufacturer-like broad fan surfaces, large tail segments and restrained green. W01/W02 remain alternatives, not alpha-defective exports."
+      }
+    },
+    {
+      "attemptId": "v168-snake-west-02",
+      "subjectId": "fr_snake_neca_2019",
+      "targetId": "fr_snake_neca_2019__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: background-extraction. Edit ONLY the background of this game sprite. Remove the entire broad blurred colored halo, brown haze, green haze, black backdrop and any soft glow around the Snake Alien. Replace ALL surrounding empty air, including between every hooked rib, under the neck, between tail coils and inside empty openings, with clean genuine alpha0 transparency. The original source includes an unwanted diffuse colored cloud: that cloud is background and must be completely gone. Preserve the actual physical creature exactly: same west-facing copper cranial hood, tusks, black-and-green rib fan, hooked ribs, segmented torso, complete long tail, its sculpture, colors, pose, proportions, position, camera and sharp details. Physical body pixels should remain opaque with normal narrow antialiased edge transparency. Do not recolor the creature or remove real green grooves or copper ridges. Do not replace the haze with white/black/checkerboard, floor, shadow, smoke, vignette, blur, outline or any new background. Deliver one identical whole creature on a completely transparent RGBA canvas, no crop, no labels, no border.",
+      "promptSha256": "f62e99e60e5215ef98235ac028472b4a56c8a7509869d710ded9ddc33fd58331",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v168-snake-west-01",
+          "sourceOutputFile": "exec-73a3258d-8d88-4832-8bca-f9fa191634ad.png",
+          "sha256": "545034dcf2b7ea0b4c8944cf3380fd3d2b10666870546bdf38fcdf82c747464d",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "role": "Earlier generated view of the same original subject; preserve identity and asymmetric equipment while authoring the opposite flank.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:20:30 UTC",
+      "requestReceiptFile": "v168-snake-west-02.request.json",
+      "requestReceiptSha256": "9df25b23512c3fee1d3ed1b489980858d0b0f555f66001784cf32180af1d7798",
+      "resultReceiptFile": "v168-snake-west-02.result.json",
+      "resultReceiptSha256": "2f3aadf9763f55cf2c0ae4149044f7130d7d0f80b3f0a4df186095bba5d8cfdb",
+      "outcome": "generated",
+      "output": {
+        "sha256": "3b80f55380e29b4a51209efcbaecdad50f229e31d2597001e2e4eb66ef793dd1",
+        "bytes": 1863179,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          101,
+          17,
+          1461,
+          976
+        ],
+        "alphaBounds128": [
+          102,
+          18,
+          1460,
+          976
+        ],
+        "alphaCounts": {
+          "zero": 1215352,
+          "low1to31": 45324,
+          "atLeast32": 312188
+        },
+        "originalFile": "exec-be590d1d-a953-4d02-b971-ec7d7bfac47e.png",
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Initial raw-preview halo suspicion was re-evaluated by alpha-aware compositing. Broad halo RGB values are largely at alpha 0 and do not render as haze. This prior alternative remains unselected pending comparative sculpture review; not a tool refusal and not proof of an alpha defect.",
+        "initialPreviewReview": "Background-extraction correction did not remove the broad colored halo and brightened physical greens. QA nonselection, no export, no refusal. Next attempt uses only clean manufacturer photos rather than old game image.",
+        "reevaluationEvidence": "v168/snake-west-03-on-blue.jpg and direct RGBA pixel samples; independent review covers all three alternatives.",
+        "finalComparativeReview": "Alpha-aware independent review inspected W01/W02/W03 and historical V156 east on a blue background: no broad rendered halo observed. W03 selected for closer manufacturer-like broad fan surfaces, large tail segments and restrained green. W01/W02 remain alternatives, not alpha-defective exports."
+      }
+    },
+    {
+      "attemptId": "v168-snake-west-03",
+      "subjectId": "fr_snake_neca_2019",
+      "targetId": "fr_snake_neca_2019__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: stylized-concept. Asset type: a clean transparent individual HD2D sprite of the NECA Snake Alien (Kenner Tribute Series13,2019) for a top-down three-quarter game. The three supplied images are the manufacturer's actual front, side and rear photographs; use these as the ONLY visual references. Create a newly painted full creature facing screenLEFT, orthographic elevated camera looking down around35degrees. The creature has no legs and no human arms: it stands on the lower bend of a long segmented snake body, with its hooked open rib fan and elongated xenomorph head raised; its complete trailing tail curves out to screenRIGHT across the bottom and ends in a blade tip. Preserve the exact licensed sculpture features: copper-brown ridged cranial hood; silver teeth and paired long pale fangs; black/green ventral rib fan with its hooked bony spurs; copper-brown dorsal ridges seen in the rear photo; dark biomechanical segmented body. Front ribs are predominantly dark with restrained green grooves, not neon. Do not copy the white photographic backdrop or toy display pose; reconstruct the west-facing game view. Detailed neutral painted2D materials, consistent upper planes of head and fan visible. Full tail and every hook must fit comfortably in a landscape canvas with at least8percent clear margin. ISOLATED CUTOUT: physical creature only with opaque material pixels and a genuine fully transparent alpha0 background. No floor, shadow, smoke, haze, glow, atmospheric lighting, halo, blur, vignette, aura, color splash, backdrop, pedestal, display stand, lettering, label, border or UI. Crisp clean narrow antialiased edge. One creature and one static pose.",
+      "promptSha256": "6ae943f13e68bc6d841535e6e40357d327a8afdd693fe70636de5cc5e4206fb6",
+      "referencedImages": [
+        {
+          "file": "Snake-Alien1.jpg",
+          "sha256": "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien1.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete frontal product photograph: Expanded skeletal fan; dark green-black ventral surfaces; paired pale tusks; complete articulated serpentine body and terminal tail blade.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "file": "Snake-Alien2.jpg",
+          "sha256": "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien2.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete front/side three-quarter product photograph: Cranial length, copper bony dorsal crest, open rib spaces, fan depth and a curved tail toward the camera.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "file": "Snake-Alien3.jpg",
+          "sha256": "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien3.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete rear product photograph: Copper-brown rear fan and spine, dark membranes, copper rib highlights, full segmented tail and terminal blade.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:21:48 UTC",
+      "requestReceiptFile": "v168-snake-west-03.request.json",
+      "requestReceiptSha256": "b2ad83acb4a960643c6624675213ab27a9b1a5213f806a7a1a24b3bae938aef7",
+      "resultReceiptFile": "v168-snake-west-03.result.json",
+      "resultReceiptSha256": "1cdece82c980f567c73227c66a4aedbd19727dd20e9d95e46784ebc8c338553e",
+      "outcome": "generated",
+      "output": {
+        "sha256": "2f49bebe40bc90c7f53495764343dd2ecfe7176f9b0711cb854d790ec446ddab",
+        "bytes": 1796384,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          118,
+          17,
+          1430,
+          1008
+        ],
+        "alphaBounds128": [
+          119,
+          18,
+          1429,
+          1008
+        ],
+        "alphaCounts": {
+          "zero": 1172967,
+          "low1to31": 46810,
+          "atLeast32": 353087
+        },
+        "originalFile": "exec-6f17d401-3282-494c-82e2-0957f7a6b202.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Provisional selection from three manufacturer photographs only. Alpha-aware composition confirms clean broad background: apparent broad RGB halo in the raw preview is stored largely under alpha0, not a rendered haze. Full fan, hood, fangs and tail; artist review pending.",
+        "finalComparativeReview": "Alpha-aware independent review inspected W01/W02/W03 and historical V156 east on a blue background: no broad rendered halo observed. W03 selected for closer manufacturer-like broad fan surfaces, large tail segments and restrained green. W01/W02 remain alternatives, not alpha-defective exports."
+      }
+    },
+    {
+      "attemptId": "v168-rhino-west-01",
+      "subjectId": "fr_rhino_neca_2020",
+      "targetId": "fr_rhino_neca_2020__three_quarter_west",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted2D enemy sprite for the game's Archives. Subject: original amber-orange NECA Kenner Tribute Rhino Alien, product51692 released2020. Images1,2,3 are PRIMARY manufacturer photographs controlling anatomy, edition, sculpture and color. Image4 is the game's existing EAST view, to match the local rendering style and limb/overall scale, not a mirrored target. Create the complementary WEST view with head and horn pointing screenLEFT and short tail toward screenRIGHT. Elevated orthographic game camera looking down around35degrees; upper skull vault, back and feet top planes should agree. Preserve the stocky biomechanical body, enormous high arched dark cranial vault over the shoulders, forward nasal horn, long dark jaw with pale teeth, dark wine-brown and black ribbed exoskeleton with orange/amber recessed material. Preserve FOUR limbs, the large forward clawed arms and two bent hind legs, the reference heavy low posture and the SHORT segmented tail ending in a pointed blade. Anatomy has exactly THREE PAIRS of dorsal tubes positioned as in the manufacturer front and opposite-side photographs; nearer tubes can overlap farther tubes naturally, do not add a crown of extra spikes. Preserve the amber-orange original edition, not grey/green Version2 and not a different Crusher design. This must be a newly reconstructed opposite side from the reference photographs, not a horizontal mirror. No added armor, wings, extra limbs, dripping effects or fire; the orange is the creature's material, not flames. Detailed painted2D realism, restrained neutral lighting, no glow. One complete creature, one static stance, full horn/tubes/claws/tail tip visible and centered, occupy at most80percent of the canvas width and height so all sides have real transparent padding. Genuine transparent RGBA background, no white photo background, floor, cast-shadow plane, haze, smoke, vignette, text, label, pedestal, packaging, UI or border.",
+      "promptSha256": "4686be29877f00a7fa411809e2a1b416cdbfbefd55bc51a1d3dcc1082481d8c7",
+      "referencedImages": [
+        {
+          "file": "rhino_516922.jpg",
+          "sha256": "6f5f404a8e8a1f8d79e02f2dfd9a3670d22a78546884037bae7d74a8bb3a3ef2",
+          "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516922.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete three-quarter view with head pointing left: Broad arched cranial vault; forward nasal horn; shoulder/rib depth; orange-amber translucent body; four limbs; short rear tail ending in a blade.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "file": "rhino_516923.jpg",
+          "sha256": "a78f46d3c2e01307897f2b0df7d03ee4f08b1caa693d46fdff1b356cf6c0ea60",
+          "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516923.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete frontal product photograph: Three pairs of dorsal tubes around the cranial vault, four limbs, deep frontal head shield, exterior and inner jaws, original orange-amber material.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "file": "rhino_516924.jpg",
+          "sha256": "a9f091b3a23ab5347a465319979c6d7eb58f6371fc36df14dd31c4ab0b200f05",
+          "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516924.jpg",
+          "sourceReview": "docs/art/v168/caste-reference-review.json",
+          "role": "Complete opposite side/three-quarter view with head pointing right: Long cranial arch, nasal horn, short tail and blade, shoulder/hip proportions and four distinct limbs.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": true,
+          "cameraOnly": false
+        },
+        {
+          "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+          "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698",
+          "sourceCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+          "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+          "role": "Existing generated view of the same collector identity; preserve previously established color, anatomical identity and in-game proportions alongside manufacturer photographs.",
+          "inspectedBeforeGeneration": true,
+          "isPhotographicReference": false,
+          "cameraOnly": false
+        }
+      ],
+      "startedAt": "2026-12-14 19:24:04 UTC",
+      "requestReceiptFile": "v168-rhino-west-01.request.json",
+      "requestReceiptSha256": "8bac5c9d462df67fcc5b9fc0b0b2e54a3f6b150a91cc90cf6b3bf224839b2898",
+      "resultReceiptFile": "v168-rhino-west-01.result.json",
+      "resultReceiptSha256": "cb4a7e86739e32e69c2686429441dccdf4d57bb390ced1ef39c7d0198b89d36e",
+      "outcome": "generated",
+      "output": {
+        "sha256": "3f90708747816350a38d8658eea43fe1f8e38004db1beaa916686d58bb60fe6b",
+        "bytes": 1524276,
+        "dimensions": [
+          1402,
+          1122
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          131,
+          43,
+          1252,
+          1083
+        ],
+        "alphaBounds128": [
+          132,
+          44,
+          1251,
+          1082
+        ],
+        "alphaCounts": {
+          "zero": 1008414,
+          "low1to31": 38930,
+          "atLeast32": 525700
+        },
+        "originalFile": "exec-92e0a47a-3d48-41c8-a13c-eb0eebc44ab8.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v168/selection-review.json",
+        "review": "Provisional west selection: amber-orange edition, vault/horn/teeth, four limbs and complete short blade tail. Dorsal tube visibility and alpha composition to receive independent review. Static opposite-side reconstruction; margins still narrower than requested."
+      }
+    }
+  ],
+  "sourceCaveats": [
+    "No new character identity or weapon mechanic.",
+    "Original V145 bodies establish costume and tools, while V162 references establish camera/style only.",
+    "The armorer loadout includes the compatible M41A visibly; the technician retains empty hands for existing ground-deployed mines.",
+    "Collector creatures already have east views and simulation identities; these west views add no new caste or enemy identity.",
+    "Manufacturer photographs are inspected reference inputs and remain outside the repository.",
+    "Every selected output is copied byte for byte; narrow margins and faint alpha residue remain disclosed.",
+    "Two authored directions, software integration and a generated face do not certify a complete animation set or artistic 1:1 approval."
+  ]
+}

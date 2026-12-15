@@ -6,6 +6,7 @@ import {freightCount} from "./world-freight.mjs";
 import {signalField} from "./field-cues.mjs";
 import {restMorale} from "./world-morale.mjs";
 import {restoreSides} from "./world-recovery.mjs";
+import {triggerEnding} from "./world-ending.mjs";
 
 export const ROOMS=Object.freeze({ops:"Opérations",clinic:"Infirmerie",hangar:"Hangar",quarters:"Dortoirs"});
 export const PACKAGES=Object.freeze({supply:"Fortification",medevac:"Secours",logistics:"Dépannage"});
@@ -106,6 +107,7 @@ export function baseOptions(world,s,room){
 }
 
 export function baseAction(world,s,room,id){
+  if(room==="ops"&&id==="ending")return s.base?triggerEnding(s,atBase(world,s)):null;
   const opt=baseOptions(world,s,room).find(o=>o.id===id);
   if(!opt||opt.locked)return null;
   const b=s.base;

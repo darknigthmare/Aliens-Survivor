@@ -1,0 +1,65 @@
+{
+  "version": 154,
+  "scope": "Code review of mission view settings/save/navigation and existing targeted tests. No browser playtest.",
+  "cameraSettings": {
+    "status": "reviewed_existing_behavior",
+    "files": [
+      "prototype/mission-view-ui.mjs",
+      "prototype/mission-projection.mjs",
+      "prototype/view.mjs",
+      "prototype/world-view.mjs",
+      "prototype/accueil.mjs",
+      "prototype/display-mode.mjs",
+      "prototype/mission-projection-v147.test.mjs"
+    ],
+    "findings": [
+      "Mission view available at menu, deployment and pause.",
+      "Valid saved run view wins over URL and menu preference; legacy save keeps topdown.",
+      "New launch URL carries chosen view through display-mode launchFromMenu; both codecs retain viewProjection.",
+      "New campaign stages carry the previous view; world view changes reset camera and persist."
+    ],
+    "changesRequired": false
+  },
+  "generatorFix": {
+    "file": "prototype/world-generator-art.mjs",
+    "reason": "Label and health gauge canceled zoom but inherited ground vertical compression at35degrees.",
+    "nominalFontPx": 11,
+    "oldObliqueNominalPx": 6.309340799861506,
+    "newObliqueNominalPx": 11,
+    "gaugeHeightPx": 3,
+    "culling": "Conservative screen-label margins preserve partly visible label at distant vehicle zoom.",
+    "scope": "Presentation only; unchanged serialized campaign state in direct and actual drawScene tests."
+  },
+  "remainingProjectionFindings": [
+    {
+      "file": "prototype/world-civilian-art.mjs",
+      "finding": "Shelter label, civilian/beacon icons cancel zoom only and inherit ground vertical compression.",
+      "evidence": "read_only_code_inspection",
+      "changed": false
+    },
+    {
+      "file": "prototype/world-grid-art.mjs",
+      "finding": "Floating action sign helper cancels zoom only; intentional painted deck text should remain on the ground plane.",
+      "evidence": "read_only_code_inspection",
+      "changed": false
+    },
+    {
+      "file": "prototype/world-incident-art.mjs",
+      "finding": "Floating rescue action sign helper cancels zoom only.",
+      "evidence": "read_only_code_inspection",
+      "changed": false
+    },
+    {
+      "file": "prototype/view.mjs",
+      "finding": "BOSS chest and RUPTURE door-pressure text are inside projected ground drawing without local upright compensation.",
+      "evidence": "read_only_code_inspection",
+      "changed": false
+    }
+  ],
+  "limitations": [
+    "No full projection certification for every HUD/cartouche.",
+    "No performance benchmark or user-device browser validation.",
+    "27targeted tests overlap with the eventual full Node suite and must not be added to its total."
+  ],
+  "passed": true
+}

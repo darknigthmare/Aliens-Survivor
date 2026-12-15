@@ -1,6 +1,6 @@
 # 09 — Bestiaire, adversaires et boss : conception avancée
 
-**Statut : planifié, non implémenté**, sauf le directeur de Survie v1.22 (meutes, embuscades par conduits télégraphiées, élites groupées et frénésie, grappes d'œufs) décrit dans [155 §3](155_SECTEUR_HORDE_V122.md). Sources film / licences étendues et variantes originales doivent rester séparées.
+**Statut v1.42 (12 décembre 2026).** Les sections de conception ci-dessous restent des cibles. L'état réel du prototype v1.41 est en fin de chapitre (« Registre réel »). Le directeur de Survie (meutes, embuscades par conduits télégraphiées, élites groupées et frénésie, grappes d'œufs) est décrit dans [155 §3](155_SECTEUR_HORDE_V122.md). Écologie par œuvre : [28](28_HIVE_ECOLOGY.md). Écarts de lore : [175](175_AUDIT_LORE_CONCEPT_V141.md). Sources film / licences étendues et variantes originales doivent rester séparées.
 
 ## Taxonomie et cycles
 
@@ -74,5 +74,54 @@ Chaque attaque possède : `attackId, sourceMedia, startPose, windupMs, activeMs,
 - Test boss 5 minutes sans softlock, vitesse et phases reproductibles par seed.
 - Conformité visuelle conditionnée à un contrôle des références autorisées **sur chaque variante**.
 
-## Prototype v1.25 : ennemis de la franchise
-- 36 ennemis `fr_` en 9 archétypes (poursuite, nuée, bond, traqueur, charge, brute, tir, éclatement, invocation, spores) et boss de film en élite finale des Survies par film ([158 §3](158_V125_FRANCHISE.md)). Comportements testés en Node ; ni équilibrage, ni fidélité visuelle mesurés.
+## Registre réel du prototype v1.41
+
+Sources : `core.mjs:472-483`, `dossier-sheets.mjs:29-38`, `franchise-roster.mjs:38-112`. « Comportement » désigne un archétype de jeu, toujours ADAPTED_GAMEPLAY. Aucun sprite n'est validé ; plusieurs silhouettes sont procédurales.
+
+### Types de base
+
+| Type | Source | Contrats |
+| --- | --- | --- |
+| Guerrier | F86 | Tous les contrats de la sphère d'*Aliens*, Opérations, Chasse, Archives |
+| Facehugger, Ovomorphe | F79 (première apparition) | Sphère d'*Aliens*, Survies de film qui les montrent, Archives |
+| Drone | F86 dans le Dossier ; la silhouette à crâne lisse évoque F79 : source à trancher | Archives |
+| Chestburster | F79 | Exercice de confinement seulement |
+| Reine | F86 | Chambre de la Reine, Opération, Chasse |
+| Élite | ORI | Élites intermédiaires et finale de tous les contrats à horde |
+| Cracheur | G13 | Archives |
+| Working Joe | G14 | Transit de maintenance |
+| Synthétique de sécurité | ORI | Archives |
+| 20 rôles KESTREL (`ori_*`) | ORI | Archives ; sans nom affiché |
+
+### Créatures et adversaires par œuvre (`fr_`)
+
+| Source | Entrées | Où | Remarque de lore |
+| --- | --- | --- | --- |
+| F79 | Adulte du Nostromo (« Big Chap »), Ash | Survie F79 | L'adulte est unique dans le film : horde = simulation |
+| F92 | Runner, commando Weyland-Yutani | Survie F92 | Runner unique dans le film ; les commandos n'arrivent qu'à la fin |
+| F97 | Guerrier cloné, Newborn | Survie F97 | Newborn unique |
+| P12 | Hammerpede, Fifield muté, Deacon, Trilobite | Survie P12 | Deacon et Trilobite uniques ; aucun Xénomorphe classique |
+| C17 | Néomorphe, Bloodburster, sac de spores, Xénomorphe de *Covenant*, David | Survie C17 | « Protomorphe » est un nom EXT ; « Protomorphe alpha » est ORI |
+| F24 | Xénomorphe de Renaissance, Offspring, Rook, Andy reprogrammé | Survie F24 | Rook et Andy : personnages du film, comportement de tireur ADAPTED (LORE-12) |
+| G13 | Crusher, Boiler, Lurker, Raven, mercenaire Weyland-Yutani | Archives | Castes de jeu, jamais attribuées au film |
+| G21 | Prétorien, Prowler, Burster, Runner de *Fireteam Elite* | Archives | Idem |
+| G14 | Xénomorphe de Sévastopol, marshal, survivant hostile | Archives | — |
+| EXT | Soldat de l'UPP | Archives | Source à ficher |
+| ORI | Synthétique de combat Weyland-Yutani, copies de Bishop, Call et Walter | Archives | Statut `film_seen` erroné dans le code (LORE-07) |
+
+### Boss
+
+Chaque Survie de film se termine par une **élite à 900 PV qui porte la silhouette** du boss (`core.mjs:829`). Ce n'est pas encore un boss à phases. Seule la Reine de LV-426 a une séquence propre (défense, fuite, monte-charge). Les fiches de phases ci-dessus restent des cibles.
+
+| Survie | Silhouette de l'élite finale | Nom affiché | Statut du nom |
+| --- | --- | --- | --- |
+| F79 | Adulte du Nostromo | Big Chap | Surnom de production (EXT) |
+| F92 | Runner | Dragon | Nom employé dans le film |
+| F97 | Newborn | Newborn | Production |
+| P12 | Trilobite | Trilobite | Production |
+| C17 | Xénomorphe de *Covenant* | Protomorphe alpha | ORI |
+| F24 | Offspring | Offspring | Production |
+
+### Corrections attendues
+
+Statuts des quatre ORI, source du Drone, champ de comportement séparé du statut de source : BL-LORE-06. Seuil de frénésie affiché (50 %) différent du code (40 %) : BL-LORE-10.

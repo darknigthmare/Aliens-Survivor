@@ -1,0 +1,31 @@
+{
+  "version": "1.57",
+  "baseCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+  "scope": "Two new enemy poses, one unchanged commando reuse and three dedicated west vehicle states; existing roster and historical exports retained.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v156.json",
+    "sha256": "b399d593a3ceb850878c74f2c0b42ac2f7fd19884f48357fd35be6853b6bbef1",
+    "totalPngCount": 766
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v157.json",
+    "sha256": "1d89a03dfeaba621cc06358ec8ba36a3d7a5df84d6725f417efaae6d271e4124",
+    "entryCount": 6,
+    "uniquePathCount": 6
+  },
+  "newRuntimePngCount": 5,
+  "totalPngCount": 771,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 5,
+  "aliasReuseCount": 1,
+  "subjectsInBatch": [
+    "fr_call_copy",
+    "fr_wy_recovery_lead",
+    "fr_wy_recovery_tech",
+    "vehicle_m577",
+    "vehicle_ud4l"
+  ],
+  "remainingPlannedExportIds": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

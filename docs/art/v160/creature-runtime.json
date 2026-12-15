@@ -1,0 +1,563 @@
+{
+  "version": 160,
+  "baselineCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+  "passed": true,
+  "method": "Playable PNGs use actual drawFranchiseEnemy, cached texture origins, real roster radius and saved prepared fixtures. Inspection-only art uses direct gallery-resource rendering without constructing gameplay state.",
+  "board": {
+    "filename": "creature-runtime.png",
+    "dimensions": [
+      1400,
+      1328
+    ],
+    "sha256": "3c8b676c32cd904a6add317167da2e6421fe60143f160c9bb8a35440abf8e664",
+    "panels": 4
+  },
+  "newEntryCount": 4,
+  "newUniquePngs": 4,
+  "runtimeEntries": 3,
+  "inspectionEntries": 1,
+  "checks": [
+    {
+      "entryId": "fr_panther_neca_2022",
+      "subjectId": "fr_panther_neca_2022",
+      "projection": "topdown",
+      "source": {
+        "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+        "sha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca",
+        "bytes": 1707266,
+        "dimensions": [
+          1983,
+          793
+        ],
+        "alpha": {
+          "threshold": 32,
+          "bounds": [
+            90,
+            43,
+            1888,
+            728
+          ],
+          "occupiedPixels": 529756
+        },
+        "fromV160": true,
+        "entryId": "fr_panther_neca_2022"
+      },
+      "inspectionOnly": true,
+      "ready": {
+        "subjectId": "fr_panther_neca_2022",
+        "projection": "topdown",
+        "heading": 0,
+        "zoom": 4,
+        "radius": null,
+        "groundPivot": {
+          "x": 340,
+          "y": 184
+        },
+        "inspectionOnly": true,
+        "runtimeEligible": false,
+        "gameplayStateConstructed": false,
+        "widthBasis": "Gallery inspection width, not a gameplay radius or biological dimension",
+        "result": true,
+        "draws": [
+          {
+            "sourcePath": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+            "sourceSha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca",
+            "destination": [
+              -32,
+              -12.796772566817953,
+              64,
+              25.593545133635907
+            ],
+            "matrix": {
+              "a": 4,
+              "b": 0,
+              "c": 0,
+              "d": 4,
+              "e": 340,
+              "f": 184
+            },
+            "determinant": 16,
+            "fullCanvasBounds": {
+              "left": 212,
+              "right": 468,
+              "top": 132.8129097327282,
+              "bottom": 235.1870902672718
+            },
+            "projectedAlpha32Bounds": {
+              "left": 223.61875945537065,
+              "right": 455.73575390821986,
+              "top": 138.36409480584973,
+              "bottom": 226.79576399394858
+            }
+          }
+        ],
+        "scales": [],
+        "rotations": [
+          0
+        ],
+        "fills": 0,
+        "pivotErrorPixels": 0,
+        "mirrored": false
+      },
+      "pending": {
+        "subjectId": "fr_panther_neca_2022",
+        "projection": "topdown",
+        "heading": 0,
+        "zoom": 4,
+        "radius": null,
+        "groundPivot": {
+          "x": 340,
+          "y": 184
+        },
+        "inspectionOnly": true,
+        "runtimeEligible": false,
+        "gameplayStateConstructed": false,
+        "widthBasis": "Gallery inspection width, not a gameplay radius or biological dimension",
+        "result": false,
+        "draws": [],
+        "scales": [],
+        "rotations": [],
+        "fills": 0
+      },
+      "opposite": null,
+      "artStatus": "GENERATED_REVIEW_PENDING"
+    },
+    {
+      "entryId": "fr_colonial_agent__three_quarter_east",
+      "subjectId": "fr_colonial_agent",
+      "projection": "three-quarter",
+      "source": {
+        "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+        "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+        "bytes": 987329,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha": {
+          "threshold": 32,
+          "bounds": [
+            218,
+            37,
+            1020,
+            1274
+          ],
+          "occupiedPixels": 403386
+        },
+        "fromV160": true,
+        "entryId": "fr_colonial_agent__three_quarter_east"
+      },
+      "inspectionOnly": false,
+      "ready": {
+        "subjectId": "fr_colonial_agent",
+        "projection": "three-quarter",
+        "heading": 0,
+        "zoom": 4,
+        "radius": 10,
+        "groundPivot": {
+          "x": 340,
+          "y": 289.5106563469009
+        },
+        "saveSha256": "45ae16e08a9847d048ad27a3acc9c8a8bd10334de9deb4b04ef9262a450f1a87",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [
+          {
+            "sourcePath": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+            "sourceSha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+            "destination": [
+              -30.497553503808028,
+              -62.377664086725225,
+              60.995107007616056,
+              66.7436033311028
+            ],
+            "matrix": {
+              "a": 4,
+              "b": 0,
+              "c": 0,
+              "d": 4,
+              "e": 340,
+              "f": 289.5106201171875
+            },
+            "determinant": 16,
+            "fullCanvasBounds": {
+              "left": 218.0097859847679,
+              "right": 461.99021401523214,
+              "top": 39.9999637702866,
+              "bottom": 306.97437709469784
+            },
+            "projectedAlpha32Bounds": {
+              "left": 262.3698638084887,
+              "right": 425.56611341685584,
+              "top": 47.528967804587836,
+              "bottom": 299.24188646487494
+            }
+          }
+        ],
+        "scales": [
+          [
+            1,
+            1.7434467956210982
+          ]
+        ],
+        "rotations": [],
+        "fills": 1,
+        "pivotErrorPixels": 0.00003622971337335912,
+        "mirrored": false
+      },
+      "pending": {
+        "subjectId": "fr_colonial_agent",
+        "projection": "three-quarter",
+        "heading": 0,
+        "zoom": 4,
+        "radius": 10,
+        "groundPivot": {
+          "x": 340,
+          "y": 289.5106563469009
+        },
+        "saveSha256": "45ae16e08a9847d048ad27a3acc9c8a8bd10334de9deb4b04ef9262a450f1a87",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [],
+        "scales": [],
+        "rotations": [
+          0
+        ],
+        "fills": 3
+      },
+      "opposite": {
+        "subjectId": "fr_colonial_agent",
+        "projection": "three-quarter",
+        "heading": 3.141592653589793,
+        "zoom": 4,
+        "radius": 10,
+        "groundPivot": {
+          "x": 340,
+          "y": 289.5106563469009
+        },
+        "saveSha256": "498ac879aacd2908d2c994315a6de20e9a49f37dc814539bcc3e5a1b9081b8ee",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [],
+        "scales": [],
+        "rotations": [
+          3.141592653589793
+        ],
+        "fills": 3
+      },
+      "artStatus": "GENERATED_REVIEW_PENDING"
+    },
+    {
+      "entryId": "fr_rhino_neca_2020",
+      "subjectId": "fr_rhino_neca_2020",
+      "projection": "topdown",
+      "source": {
+        "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+        "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5",
+        "bytes": 1985479,
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alpha": {
+          "threshold": 32,
+          "bounds": [
+            69,
+            70,
+            1708,
+            799
+          ],
+          "occupiedPixels": 676435
+        },
+        "fromV160": true,
+        "entryId": "fr_rhino_neca_2020"
+      },
+      "inspectionOnly": false,
+      "ready": {
+        "subjectId": "fr_rhino_neca_2020",
+        "projection": "topdown",
+        "heading": 0,
+        "zoom": 4,
+        "radius": 15,
+        "groundPivot": {
+          "x": 340,
+          "y": 184
+        },
+        "saveSha256": "4151ebca169738db5f1c4c05e47a149c19ca81e9a57b118d7ee8745ec6872c15",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [
+          {
+            "sourcePath": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+            "sourceSha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5",
+            "destination": [
+              -53.04,
+              -25.5,
+              102,
+              51
+            ],
+            "matrix": {
+              "a": 4,
+              "b": 0,
+              "c": 0,
+              "d": 4,
+              "e": 340,
+              "f": 184
+            },
+            "determinant": 16,
+            "fullCanvasBounds": {
+              "left": 127.84,
+              "right": 535.84,
+              "top": 82,
+              "bottom": 286
+            },
+            "projectedAlpha32Bounds": {
+              "left": 143.70922209695604,
+              "right": 520.6607440811725,
+              "top": 98.09921082299887,
+              "bottom": 265.76099210822997
+            }
+          }
+        ],
+        "scales": [],
+        "rotations": [
+          0
+        ],
+        "fills": 1,
+        "pivotErrorPixels": 0,
+        "mirrored": false
+      },
+      "pending": {
+        "subjectId": "fr_rhino_neca_2020",
+        "projection": "topdown",
+        "heading": 0,
+        "zoom": 4,
+        "radius": 15,
+        "groundPivot": {
+          "x": 340,
+          "y": 184
+        },
+        "saveSha256": "4151ebca169738db5f1c4c05e47a149c19ca81e9a57b118d7ee8745ec6872c15",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [],
+        "scales": [],
+        "rotations": [
+          0
+        ],
+        "fills": 4
+      },
+      "opposite": {
+        "subjectId": "fr_rhino_neca_2020",
+        "projection": "topdown",
+        "heading": 3.141592653589793,
+        "zoom": 4,
+        "radius": 15,
+        "groundPivot": {
+          "x": 340,
+          "y": 184
+        },
+        "saveSha256": "175def10bdc8ed09a496a833eeefb0f4c65008dd76ec00e45d9812f1cec2d476",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [
+          {
+            "sourcePath": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+            "sourceSha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5",
+            "destination": [
+              -53.04,
+              -25.5,
+              102,
+              51
+            ],
+            "matrix": {
+              "a": -4,
+              "b": 0,
+              "c": 0,
+              "d": -4,
+              "e": 340,
+              "f": 184
+            },
+            "determinant": 16,
+            "fullCanvasBounds": {
+              "left": 144.16,
+              "right": 552.16,
+              "top": 82,
+              "bottom": 286
+            },
+            "projectedAlpha32Bounds": {
+              "left": 159.3392559188275,
+              "right": 536.2907779030439,
+              "top": 102.23900789177,
+              "bottom": 269.9007891770011
+            }
+          }
+        ],
+        "scales": [],
+        "rotations": [
+          3.141592653589793
+        ],
+        "fills": 1
+      },
+      "artStatus": "GENERATED_REVIEW_PENDING"
+    },
+    {
+      "entryId": "fr_rhino_neca_2020__three_quarter_east",
+      "subjectId": "fr_rhino_neca_2020",
+      "projection": "three-quarter",
+      "source": {
+        "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+        "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698",
+        "bytes": 1680757,
+        "dimensions": [
+          1402,
+          1122
+        ],
+        "alpha": {
+          "threshold": 32,
+          "bounds": [
+            150,
+            9,
+            1310,
+            1111
+          ],
+          "occupiedPixels": 560118
+        },
+        "fromV160": true,
+        "entryId": "fr_rhino_neca_2020__three_quarter_east"
+      },
+      "inspectionOnly": false,
+      "ready": {
+        "subjectId": "fr_rhino_neca_2020",
+        "projection": "three-quarter",
+        "heading": 0,
+        "zoom": 4,
+        "radius": 15,
+        "groundPivot": {
+          "x": 340,
+          "y": 366.5022630623746
+        },
+        "saveSha256": "076d2968b2ed5a51171ce15efce3510cd7bea926ef5acd9a41668ee70c9c7fab",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [
+          {
+            "sourcePath": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+            "sourceSha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698",
+            "destination": [
+              -52.679036948914096,
+              -81.62556576559365,
+              112.08305733811511,
+              89.69842391823478
+            ],
+            "matrix": {
+              "a": 4,
+              "b": 0,
+              "c": 0,
+              "d": 4,
+              "e": 340,
+              "f": 366.502197265625
+            },
+            "determinant": 16,
+            "fullCanvasBounds": {
+              "left": 129.28385220434362,
+              "right": 577.616081556804,
+              "top": 39.999934203250405,
+              "bottom": 398.7936298761895
+            },
+            "projectedAlpha32Bounds": {
+              "left": 177.2509238183729,
+              "right": 548.1962776335328,
+              "top": 42.87795850009218,
+              "bottom": 395.27604462449403
+            }
+          }
+        ],
+        "scales": [
+          [
+            1,
+            1.7434467956210982
+          ]
+        ],
+        "rotations": [],
+        "fills": 1,
+        "pivotErrorPixels": 0.00006579674959539261,
+        "mirrored": false
+      },
+      "pending": {
+        "subjectId": "fr_rhino_neca_2020",
+        "projection": "three-quarter",
+        "heading": 0,
+        "zoom": 4,
+        "radius": 15,
+        "groundPivot": {
+          "x": 340,
+          "y": 366.5022630623746
+        },
+        "saveSha256": "076d2968b2ed5a51171ce15efce3510cd7bea926ef5acd9a41668ee70c9c7fab",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [],
+        "scales": [],
+        "rotations": [
+          0
+        ],
+        "fills": 4
+      },
+      "opposite": {
+        "subjectId": "fr_rhino_neca_2020",
+        "projection": "three-quarter",
+        "heading": 3.141592653589793,
+        "zoom": 4,
+        "radius": 15,
+        "groundPivot": {
+          "x": 340,
+          "y": 366.5022630623746
+        },
+        "saveSha256": "b8a346f08021bdca493dc65173b770e421c5618b7727ec92e07f4382be486b99",
+        "saveUnchanged": true,
+        "result": true,
+        "draws": [],
+        "scales": [],
+        "rotations": [
+          3.141592653589793
+        ],
+        "fills": 4
+      },
+      "artStatus": "GENERATED_REVIEW_PENDING"
+    }
+  ],
+  "legacyProof": "legacy-film-renderers.json",
+  "modules": [
+    {
+      "path": "prototype/franchise-art.mjs",
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "465dd8d48a5eedf5393da5afc335cfb1eebe235c0d6d5d7ad98005027f523e52"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "a3c14601275ec61cff5b142ca7e428b040ce711fbf64543d3b32f0ed4a7dbcdd"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v160.mjs",
+      "sha256": "3d99265c716ee3becb017dfa2cc341ab2b5e156e4f6a729c90cfa4143c5a71b4"
+    },
+    {
+      "path": "prototype/mission-projection.mjs",
+      "sha256": "a97897d66ee04dc82a1f7a3121bcefd52ac82d0274a09725a73b0df3d2f32ddd"
+    },
+    {
+      "path": "scripts/render_art_v160.mjs",
+      "sha256": "8da5e8b207c8ce27bcfbb6e05c88d4daf7decf62ef4d717deb81af3f055e8fe3"
+    }
+  ],
+  "limits": [
+    "Prepared native renderer fixtures, not a browser or mobile playtest.",
+    "A source matching the manifest and appearing at the intended pivot does not certify canonical scale, calibrated perspective, anatomy or1:1 fidelity.",
+    "Panther is an inspection-only partial export, with no combat roster, mission route, runtime radius or authored three-quarter view.",
+    "New poses remain static, with direction limits explicit in the manifest. Historical film-renderer images are accounted for separately."
+  ]
+}

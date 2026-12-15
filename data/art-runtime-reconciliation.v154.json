@@ -1,0 +1,31 @@
+{
+  "version": "1.54",
+  "baseCommit": "97df3e1f6609fdccbede2d775bfd807ed9ea2f6f",
+  "scope": "New authored views of existing gameplay identities; refused, QA-rejected and reference-deferred targets have no replacement PNG.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v153.json",
+    "sha256": "570ffd3e6288e5b0ce0beccdb2f0f72bf900a36fa44136dbe4832e3e53cdacd6",
+    "totalPngCount": 751
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v154.json",
+    "sha256": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "entryCount": 3,
+    "uniquePathCount": 3
+  },
+  "newRuntimePngCount": 3,
+  "totalPngCount": 754,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 3,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_andy_reprogrammed",
+    "fr_walter_copy",
+    "fr_wy_commando"
+  ],
+  "remainingPlannedExportIds": [
+    "fr_david__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

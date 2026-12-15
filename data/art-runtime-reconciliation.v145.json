@@ -1,0 +1,49 @@
+{
+  "version": "1.45",
+  "date": "2026-12-13",
+  "scope": "Explicit additions to the historical PNG inventory and source replacements; historical art and performance evidence stays unchanged.",
+  "integrationBaseCommit": "181c5f8ded0d8acb6cb16754fd8f89518cef06df",
+  "historicalPngCount": 582,
+  "historicalPngInventorySha256": "d8321d4484d6c816a268279c3ac737882ecaeb15f7b957f4eb4469000611129e",
+  "individualManifest": {
+    "path": "data/individual-sprites-v145.json",
+    "sha256": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "entryCount": 151,
+    "uniquePathCount": 141
+  },
+  "filmAdditionsManifest": {
+    "path": "data/film-creature-additions.v145.json",
+    "sha256": "fffbacfc89b35bec77c29fedcf59c8d8da6b462609a40e87b1b90dec2b79c020"
+  },
+  "historicalMotionManifest": {
+    "path": "data/film-creature-motion.v129.json",
+    "sha256": "eae251417106104e108b4429156b3c7a5ffb0995f45462e394ccaf801d647b67"
+  },
+  "newIndividualPngCount": 134,
+  "newFilmPoseCount": 3,
+  "newRuntimePngCount": 137,
+  "totalPngCount": 719,
+  "sourceReplacements": [
+    {
+      "key": "module",
+      "path": "prototype/film-creatures.mjs",
+      "historicalSha256": "ced0a7d3fcfc2db63f1513cd661a864461d955533626a5e2ff755543a757fa11",
+      "historicalSnapshot": "docs/art/evidence/v145/historical/film-creatures.mjs.v129.txt",
+      "currentSha256": "0dbb2bf11ff3cf8f7a099126e57997822c8724ef08a6e89e72cd8ac406837c3b",
+      "reason": "Connect the Isolation roster ID and the three explicit v145 draft poses; preserve existing excluded poses and missing Big Chap."
+    },
+    {
+      "key": "loader",
+      "path": "prototype/film-creature-loader.mjs",
+      "historicalSha256": "513baafc6d1025c5577d9ec39a9dc07fa0499ad4a6d43800f56a3fec7897addf",
+      "historicalSnapshot": "docs/art/evidence/v145/historical/film-creature-loader.mjs.v129.txt",
+      "currentSha256": "3eef950f7956d1c2961b85f9e95ad57255446be0f4847e70bf1580953ca4acc5",
+      "reason": "Load only Runner passing/stalk_b and Isolation passing in addition to the nine historical PNGs."
+    }
+  ],
+  "limitations": [
+    "The v129 performance measurements describe the archived v129 sources; they are not new v145 measurements.",
+    "The three new poses and individual exports remain review pending; neither animation nor 1:1 anatomy is certified.",
+    "Only files explicitly listed by these pinned manifests extend the historical PNG inventory."
+  ]
+}

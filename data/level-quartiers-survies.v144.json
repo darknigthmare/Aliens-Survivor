@@ -1,0 +1,1026 @@
+{
+  "version": "1.44",
+  "bible": "docs/bible/181_LEVEL_DESIGN_QUARTIERS.md",
+  "decisions": [
+    "57 : une carte est un assemblage de quartiers",
+    "58 : les zones s'ouvrent",
+    "59 : terrain utilisable (descripteur fourni par ce module ; règles dans terrain-v144.mjs)",
+    "60 : toutes les cartes, ici les Survies de film et les cartes sans fin"
+  ],
+  "notes": "Les six Survies de film (Nostromo, Fiorina 161, Auriga, LV-223, Planète 4, Renaissance) et les six cartes sans fin, qui enrobent les mêmes contrats, reçoivent un plan en trois ou quatre quartiers. Plans ORIGINAUX : ils suivent la fonction des lieux, pas un plan publié, un décor ni un site ; toute correspondance précise avec une œuvre reste à vérifier. Nostromo, Fiorina 161 et Auriga reprennent le plan de la carte fermée du même lieu. Aucun contrat ne se déroule dans le Derelict : la grammaire « epave » n'est pas utilisée et aucun plan d'épave n'est inventé. Toutes les valeurs sont PROVISOIRES : jamais jouées, jamais mesurées. Visuel = aplats, cadres et libellés BLOCKOUT. Habillage (dessin seul, champ art des fiches) : les structures des Ingénieurs (galeries, chambre du dôme et crypte de LV-223 ; citadelle, atelier et nécropole de Planète 4) portent l'habillage « ingenieur » : pierre sombre, grandes dalles, piliers et niches, aucun mobilier humain ; formes originales BLOCKOUT.",
+  "status": "PROVISOIRE",
+  "visual_status": "BLOCKOUT",
+  "rules_status": "tested",
+  "balance_status": "not_measured_with_players",
+  "performance_status": "not_measured",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "missions": {
+    "rule": "les six Survies de film, hors défi quotidien ; les six cartes sans fin sont ces mêmes contrats enrobés par cartes-sans-fin-v142.mjs",
+    "list": [
+      "mission_survival_f79",
+      "mission_survival_f92",
+      "mission_survival_f97",
+      "mission_survival_p12",
+      "mission_survival_c17",
+      "mission_survival_f24"
+    ],
+    "sans_fin": [
+      "sans_fin_f79",
+      "sans_fin_f92",
+      "sans_fin_f97",
+      "sans_fin_p12",
+      "sans_fin_c17",
+      "sans_fin_f24"
+    ],
+    "derelict": "aucun contrat ne s'y déroule : grammaire « epave » non utilisée",
+    "unchanged": [
+      "registres data/*.v1xx.json antérieurs et data/prototype-v1xx.json",
+      "parties de référence",
+      "défi quotidien",
+      "convoi (mission_survival_apc)",
+      "mode Infini (mission_survival_endless) : ancien plan",
+      "Survie de Hadley (data/level-quartiers.v144.json)",
+      "cartes fermées (data/level-quartiers-cartes.v144.json)"
+    ]
+  },
+  "modules": [
+    "prototype/quartiers-survies-v144.mjs",
+    "prototype/quartiers-cartes-v144.mjs",
+    "prototype/quartiers-v144.mjs",
+    "prototype/grille-v144.mjs"
+  ],
+  "tests": [
+    "prototype/quartiers-survies-v144.test.mjs"
+  ],
+  "activation": "Option de création `quartiersSurvies` (true ou false), activée par la vue (activerQuartiersSurviesVue) ; `&plan=ancien` dans l'adresse garde l'ancien plan. Sans elle, s.quartiers vaut null et aucun crochet n'agit : parties de référence, défi quotidien, convoi, mode Infini et registres antérieurs ne changent pas. Les options `quartiers` (Hadley) et `quartiersCartes` (cartes fermées) n'activent pas les Survies de film, et inversement. Carte sans fin : ouvrirSansFin appelle quartiersSansFin(run), sans effet sur l'ancien plan.",
+  "generalisation": "etendreQuartiers (quartiers-v144.mjs) chaîne désormais plusieurs inscriptions : cartes fermées, puis Survies de film ; la première qui admet le contrat répond. FORMES (ouvert, bloc, dedale) est exporté par quartiers-cartes-v144.mjs. grille-v144.mjs porte GRILLES_SURVIES. Le plan de Hadley et ceux des cartes fermées ne changent pas.",
+  "hooks": {
+    "prototype/core.mjs": [
+      "import \"./quartiers-survies-v144.mjs\""
+    ],
+    "prototype/save.mjs": [
+      "quartiersSurvies:d.quartiers!==null"
+    ],
+    "prototype/view.mjs": [
+      "activerQuartiersSurviesVue()",
+      "ancienPlan=!s.quartiers",
+      "const filmDef=ancienPlan&&s.sector"
+    ],
+    "prototype/cartes-sans-fin-v142.mjs": [
+      "quartiersSansFin(run)"
+    ],
+    "prototype/quartiers-v144.mjs": [
+      "export const etendreQuartiers = e => { const p = extension;",
+      "p.creer(...a) ?? e.creer(...a)"
+    ],
+    "prototype/quartiers-cartes-v144.mjs": [
+      "export const FORMES = {"
+    ],
+    "prototype/grille-v144.mjs": [
+      "GRILLES_SURVIES"
+    ]
+  },
+  "determinism": "Le plan vient d'un générateur dérivé de la graine et du lieu, propre au module ; aucun tirage dans le générateur de la partie. Seize essais validés au plus, puis repli déterministe (plan régulier construit sans tirage). Le plan n'est pas sauvegardé : il se reconstruit de la graine et de la révision. Départ, relais, extraction, sas et commandes ne dépendent pas de la graine.",
+  "save": {
+    "fields": [
+      "quartiers"
+    ],
+    "shape": {
+      "survie": {
+        "revision": 1,
+        "ouverts": "un booléen par quartier hors noyau",
+        "tenue": "un compte de ticks par quartier hors noyau"
+      },
+      "sans_fin": {
+        "revision": 1,
+        "ouverts": "un booléen par quartier hors noyau",
+        "sansFin": true
+      }
+    },
+    "legacy": "Une sauvegarde antérieure reçoit quartiers = null et reprend sur l'ancien plan ; save.mjs recrée la partie de contrôle avec l'option quartiersSurvies quand l'état existe. La vue ne sauvegarde pas une carte sans fin en cours ; son état reste néanmoins sérialisable."
+  },
+  "values": {
+    "revision": 1,
+    "tile": 32,
+    "minutes": [
+      4,
+      10,
+      16,
+      22
+    ],
+    "annonceSecondes": 30,
+    "commandeSecondes": 3,
+    "commandePortee": 56,
+    "sansFinPalierSecondes": 120,
+    "sansFinPaliers": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "essais": 16,
+    "casiers": 12,
+    "largeurPorte": 3,
+    "culDeSac": 8
+  },
+  "lieux": [
+    {
+      "id": "mission_survival_f79",
+      "lieu": "Nostromo",
+      "film": "F79",
+      "reprend": "mission_carte_navette",
+      "cols": 88,
+      "rows": 58,
+      "depart": [
+        15,
+        18
+      ],
+      "relais": [
+        17,
+        25
+      ],
+      "sortie": [
+        14,
+        4
+      ],
+      "sortieQuartier": "pont_mess",
+      "quartiers": [
+        {
+          "id": "pont_mess",
+          "nom": "Pont et mess",
+          "grammaire": "bloc",
+          "cases": [
+            3,
+            3,
+            25,
+            51
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "coursives",
+          "nom": "Coursives et conduits",
+          "grammaire": "dedale",
+          "cases": [
+            31,
+            3,
+            27,
+            51
+          ],
+          "forme": "dedale",
+          "eteint": false
+        },
+        {
+          "id": "machines",
+          "nom": "Salle des machines",
+          "grammaire": "exterieur",
+          "cases": [
+            61,
+            3,
+            24,
+            51
+          ],
+          "forme": "ouvert",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "coursives",
+          "cases": [
+            28,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            26,
+            16
+          ]
+        },
+        {
+          "ouvre": "coursives",
+          "cases": [
+            28,
+            39,
+            3,
+            3
+          ],
+          "commande": [
+            26,
+            40
+          ]
+        },
+        {
+          "ouvre": "machines",
+          "cases": [
+            58,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            56,
+            16
+          ]
+        },
+        {
+          "ouvre": "machines",
+          "cases": [
+            58,
+            39,
+            3,
+            3
+          ],
+          "commande": [
+            56,
+            40
+          ]
+        }
+      ],
+      "ouvertures": {
+        "survieMinutes": [
+          4,
+          10
+        ],
+        "sansFinSecondes": [
+          240,
+          480
+        ]
+      },
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "mission_survival_f92",
+      "lieu": "Fiorina 161",
+      "film": "F92",
+      "reprend": "mission_carte_fonderie",
+      "cols": 104,
+      "rows": 70,
+      "depart": [
+        16,
+        31
+      ],
+      "relais": [
+        20,
+        16
+      ],
+      "sortie": [
+        99,
+        10
+      ],
+      "sortieQuartier": "fonderie",
+      "quartiers": [
+        {
+          "id": "refectoire",
+          "nom": "Réfectoire",
+          "grammaire": "bloc",
+          "cases": [
+            3,
+            3,
+            30,
+            63
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "quartiers",
+          "nom": "Quartiers et infirmerie",
+          "grammaire": "bloc",
+          "cases": [
+            36,
+            3,
+            29,
+            63
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "fonderie",
+          "nom": "Fonderie",
+          "grammaire": "dedale",
+          "cases": [
+            68,
+            3,
+            33,
+            63
+          ],
+          "forme": "dedale",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "quartiers",
+          "cases": [
+            33,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            31,
+            16
+          ]
+        },
+        {
+          "ouvre": "quartiers",
+          "cases": [
+            33,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            31,
+            46
+          ]
+        },
+        {
+          "ouvre": "fonderie",
+          "cases": [
+            65,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            63,
+            16
+          ]
+        },
+        {
+          "ouvre": "fonderie",
+          "cases": [
+            65,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            63,
+            46
+          ]
+        }
+      ],
+      "ouvertures": {
+        "survieMinutes": [
+          4,
+          10
+        ],
+        "sansFinSecondes": [
+          240,
+          480
+        ]
+      },
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "mission_survival_f97",
+      "lieu": "Auriga",
+      "film": "F97",
+      "reprend": "mission_carte_betty",
+      "cols": 96,
+      "rows": 58,
+      "depart": [
+        14,
+        25
+      ],
+      "relais": [
+        17,
+        13
+      ],
+      "sortie": [
+        14,
+        4
+      ],
+      "sortieQuartier": "pont_betty",
+      "quartiers": [
+        {
+          "id": "pont_betty",
+          "nom": "Pont de la Betty",
+          "grammaire": "bloc",
+          "cases": [
+            3,
+            3,
+            24,
+            51
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "soute",
+          "nom": "Soute",
+          "grammaire": "exterieur",
+          "cases": [
+            30,
+            3,
+            27,
+            51
+          ],
+          "forme": "ouvert",
+          "eteint": false
+        },
+        {
+          "id": "auriga",
+          "nom": "Coursives de l’Auriga",
+          "grammaire": "dedale",
+          "cases": [
+            60,
+            3,
+            33,
+            51
+          ],
+          "forme": "dedale",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "soute",
+          "cases": [
+            27,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            25,
+            16
+          ]
+        },
+        {
+          "ouvre": "soute",
+          "cases": [
+            27,
+            39,
+            3,
+            3
+          ],
+          "commande": [
+            25,
+            40
+          ]
+        },
+        {
+          "ouvre": "auriga",
+          "cases": [
+            57,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            55,
+            16
+          ]
+        },
+        {
+          "ouvre": "auriga",
+          "cases": [
+            57,
+            39,
+            3,
+            3
+          ],
+          "commande": [
+            55,
+            40
+          ]
+        }
+      ],
+      "ouvertures": {
+        "survieMinutes": [
+          4,
+          10
+        ],
+        "sansFinSecondes": [
+          240,
+          480
+        ]
+      },
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "mission_survival_p12",
+      "lieu": "LV-223",
+      "film": "P12",
+      "reprend": null,
+      "cols": 112,
+      "rows": 64,
+      "depart": [
+        15,
+        31
+      ],
+      "relais": [
+        9,
+        12
+      ],
+      "sortie": [
+        19,
+        8
+      ],
+      "sortieQuartier": "rampe",
+      "quartiers": [
+        {
+          "id": "rampe",
+          "nom": "Rampe d’accès et campement",
+          "grammaire": "exterieur",
+          "cases": [
+            3,
+            3,
+            25,
+            57
+          ],
+          "forme": "ouvert",
+          "eteint": false
+        },
+        {
+          "id": "galeries",
+          "nom": "Galeries",
+          "grammaire": "dedale",
+          "art": "ingenieur",
+          "cases": [
+            31,
+            3,
+            27,
+            57
+          ],
+          "forme": "dedale",
+          "eteint": false
+        },
+        {
+          "id": "dome",
+          "nom": "Chambre du dôme",
+          "grammaire": "exterieur",
+          "art": "ingenieur",
+          "cases": [
+            61,
+            3,
+            22,
+            57
+          ],
+          "forme": "ouvert",
+          "eteint": false
+        },
+        {
+          "id": "crypte",
+          "nom": "Crypte",
+          "grammaire": "bloc",
+          "art": "ingenieur",
+          "cases": [
+            86,
+            3,
+            23,
+            57
+          ],
+          "forme": "bloc",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "galeries",
+          "cases": [
+            28,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            26,
+            16
+          ]
+        },
+        {
+          "ouvre": "galeries",
+          "cases": [
+            28,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            26,
+            46
+          ]
+        },
+        {
+          "ouvre": "dome",
+          "cases": [
+            58,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            56,
+            16
+          ]
+        },
+        {
+          "ouvre": "dome",
+          "cases": [
+            58,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            56,
+            46
+          ]
+        },
+        {
+          "ouvre": "crypte",
+          "cases": [
+            83,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            81,
+            16
+          ]
+        },
+        {
+          "ouvre": "crypte",
+          "cases": [
+            83,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            81,
+            46
+          ]
+        }
+      ],
+      "ouvertures": {
+        "survieMinutes": [
+          4,
+          10,
+          16
+        ],
+        "sansFinSecondes": [
+          240,
+          480,
+          720
+        ]
+      },
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "mission_survival_c17",
+      "lieu": "Planète 4",
+      "film": "C17",
+      "reprend": null,
+      "cols": 102,
+      "rows": 64,
+      "depart": [
+        15,
+        31
+      ],
+      "relais": [
+        9,
+        12
+      ],
+      "sortie": [
+        20,
+        8
+      ],
+      "sortieQuartier": "atterrissage",
+      "quartiers": [
+        {
+          "id": "atterrissage",
+          "nom": "Site d’atterrissage",
+          "grammaire": "exterieur",
+          "cases": [
+            3,
+            3,
+            30,
+            57
+          ],
+          "forme": "ouvert",
+          "eteint": false
+        },
+        {
+          "id": "citadelle",
+          "nom": "Citadelle",
+          "grammaire": "bloc",
+          "art": "ingenieur",
+          "cases": [
+            36,
+            3,
+            27,
+            57
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "atelier",
+          "nom": "Atelier et nécropole",
+          "grammaire": "dedale",
+          "art": "ingenieur",
+          "cases": [
+            66,
+            3,
+            33,
+            57
+          ],
+          "forme": "dedale",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "citadelle",
+          "cases": [
+            33,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            31,
+            16
+          ]
+        },
+        {
+          "ouvre": "citadelle",
+          "cases": [
+            33,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            31,
+            46
+          ]
+        },
+        {
+          "ouvre": "atelier",
+          "cases": [
+            63,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            61,
+            16
+          ]
+        },
+        {
+          "ouvre": "atelier",
+          "cases": [
+            63,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            61,
+            46
+          ]
+        }
+      ],
+      "ouvertures": {
+        "survieMinutes": [
+          4,
+          10
+        ],
+        "sansFinSecondes": [
+          240,
+          480
+        ]
+      },
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "mission_survival_f24",
+      "lieu": "Renaissance",
+      "film": "F24",
+      "reprend": null,
+      "cols": 116,
+      "rows": 64,
+      "depart": [
+        14,
+        31
+      ],
+      "relais": [
+        8,
+        12
+      ],
+      "sortie": [
+        18,
+        8
+      ],
+      "sortieQuartier": "quai",
+      "quartiers": [
+        {
+          "id": "quai",
+          "nom": "Quai d’amarrage",
+          "grammaire": "exterieur",
+          "cases": [
+            3,
+            3,
+            24,
+            57
+          ],
+          "forme": "ouvert",
+          "eteint": false
+        },
+        {
+          "id": "controle",
+          "nom": "Contrôle et médical",
+          "grammaire": "bloc",
+          "cases": [
+            30,
+            3,
+            27,
+            57
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "maintenance",
+          "nom": "Coursives de maintenance",
+          "grammaire": "dedale",
+          "cases": [
+            60,
+            3,
+            27,
+            57
+          ],
+          "forme": "dedale",
+          "eteint": false
+        },
+        {
+          "id": "laboratoires",
+          "nom": "Laboratoires",
+          "grammaire": "bloc",
+          "cases": [
+            90,
+            3,
+            23,
+            57
+          ],
+          "forme": "bloc",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "controle",
+          "cases": [
+            27,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            25,
+            16
+          ]
+        },
+        {
+          "ouvre": "controle",
+          "cases": [
+            27,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            25,
+            46
+          ]
+        },
+        {
+          "ouvre": "maintenance",
+          "cases": [
+            57,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            55,
+            16
+          ]
+        },
+        {
+          "ouvre": "maintenance",
+          "cases": [
+            57,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            55,
+            46
+          ]
+        },
+        {
+          "ouvre": "laboratoires",
+          "cases": [
+            87,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            85,
+            16
+          ]
+        },
+        {
+          "ouvre": "laboratoires",
+          "cases": [
+            87,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            85,
+            46
+          ]
+        }
+      ],
+      "ouvertures": {
+        "survieMinutes": [
+          4,
+          10,
+          16
+        ],
+        "sansFinSecondes": [
+          240,
+          480,
+          720
+        ]
+      },
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    }
+  ],
+  "opening": {
+    "survie": "Chaque quartier hors noyau est muré, sas compris, tant qu'il est fermé. Il s'ouvre à sa minute (4:00, 10:00, 16:00 dans l'ordre des quartiers ; moitié en Survie de quinze minutes), annoncée 30 s avant dans le journal, ou plus tôt si le joueur reste 3 s à 56 px d'une de ses deux commandes de sas. Les commandes d'un quartier sont dans le quartier précédent, deux cases à l'ouest du sas : l'ordre est imposé. À l'ouverture : grille et navigation recalculées, bouches du quartier disponibles, terrain du quartier actif. Aucun quartier ne se referme.",
+    "sans_fin": "Même plan que la Survie du lieu. Les quartiers s'ouvrent par paliers de la règle sans fin (120 s par palier) : palier 2 (4:00), palier 4 (8:00), palier 6 (12:00), annoncés 30 s avant ; pas de commande de sas. Le mode Infini (mission_survival_endless) garde l'ancien plan.",
+    "extraction": "Nostromo et Auriga : dans le noyau ; Fiorina 161 : dans la fonderie (dernier quartier) ; LV-223, Planète 4, Renaissance : dans le noyau."
+  },
+  "terrain": {
+    "consumer": "prototype/terrain-v144.mjs : le moteur lui passe quartiersTerrain à la création (option terrain) ; le pas appelle terrainOuvrirQuartier(s, id) à chaque ouverture",
+    "shape": "{quartiers:[{id,grammaire,cases,eteint,ouvert}], portes:[{x,y,axe,quartier,largeur}], bouches:[{x,y,quartier}], cuves:[{x,y,quartier}], conduites:[{x,y,dx,dy,quartier}], generateurs:[{x,y,quartier}], appuis:[{id,nom,x,y,w,h,socle,quartier}]}",
+    "admission": "terrain-v144.mjs admet une partie hors Survie quand elle porte un plan en quartiers (création et sauvegarde)",
+    "status": "descripteur fourni et accepté par terrainDescripteurRefus sur mille graines par plan ; création, ouverture d'un quartier, deux minutes de partie et reprise testées avec l'option terrain ; règles de terrain non rejouées sur ces plans"
+  },
+  "validation": {
+    "rule": "bible 181 §7",
+    "seeds": 1000,
+    "fallbacks_in_1000": {
+      "mission_survival_f79": 0,
+      "mission_survival_f92": 0,
+      "mission_survival_f97": 0,
+      "mission_survival_p12": 0,
+      "mission_survival_c17": 0,
+      "mission_survival_f24": 0
+    },
+    "checks": [
+      "connexité de tout le sol depuis le départ, pour chaque état d'ouverture atteignable",
+      "aucune poche où un grand corps tient sans être relié",
+      "toute salle de plus de 6 × 6 cases a deux sorties ; tout point d'appui aussi",
+      "aucun cul-de-sac de plus de huit cases en bloc de vie",
+      "chemin du noyau à l'extraction quel que soit l'état des portes scellées",
+      "descripteur accepté par le terrain utilisable ; portes de trois cases ; conduites en dédale seulement ; deux bouches au moins par quartier",
+      "règles propres : trois à cinq quartiers ; deux sas par quartier fermé ; commande de sas sur le sol du quartier précédent ; générateur dans tout quartier éteint ; un point d'appui au moins ; conduites dans un dédale ; cuves dans un espace ouvert ; douze casiers sur le sol de leur quartier"
+    ]
+  },
+  "limits": [
+    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée ; aucun coût mesuré (grilles de 88 × 58 à 116 × 64 cases).",
+    "Nostromo, Fiorina 161 et Auriga reprennent le plan de la carte fermée du même lieu : même graine, même plan dans les deux contrats ; le noyau de l'Auriga est le pont de la Betty.",
+    "LV-223, Planète 4, Renaissance : rampe, site d'atterrissage, quai et chambre du dôme prennent la grammaire « exterieur » ; galeries et atelier prennent « dedale », donc des conduites de vapeur, et la crypte un générateur : choix du code, à confirmer (une grammaire propre aux installations des Ingénieurs n'existe pas).",
+    "Minutes et paliers d'ouverture, tailles, nombre d'obstacles, de bouches, de cuves et de casiers : choisis sans test de jeu. Les paliers 2, 4, 6 de la carte sans fin ne sont pas liés à la montée de pression.",
+    "Le plan n'a ni modules de secteur, ni barricades, ni archives (cacheTerminals vide), ni le décor, la palette et les accessoires du film : la vue ne dessine plus l'ancien décor sur le nouveau plan.",
+    "Seuls les lieux nommés « infirmerie » (Fiorina 161, Renaissance) et « atelier » (Planète 4) sont des lieux à objet de la v1.43 ; les autres points d'appui n'en donnent pas.",
+    "Carte sans fin : la pose d'élites de cartes-sans-fin-v142.mjs lit la navigation avec la largeur de 64 cases ; sur le nouveau plan elle retombe sur tout point libre éloigné du joueur. Non corrigé.",
+    "Une bouche soudée n'arrête pas la horde ordinaire ; l'extraction de Fiorina 161 est injoignable avant l'ouverture de la fonderie (10:00 ou commande)."
+  ]
+}

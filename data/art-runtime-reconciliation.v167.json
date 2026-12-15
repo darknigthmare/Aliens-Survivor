@@ -1,0 +1,34 @@
+{
+  "version": "1.67",
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "scope": "Four independently authored east/west views of two existing ORI NPCs: the neutral Company employee and the fixed supply-post armorer. Existing encounters, behavior, mission routes and gameplay identities are unchanged.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v166.json",
+    "sha256": "c62ce90ee69bb53eb5eb3a4de3cd4e764654592d7489218c1003cd32333a18cb",
+    "totalPngCount": 812
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v167.json",
+    "sha256": "0a8120dad989bdd4c8b59f8a3b5a78d161fe53a6a92e2c3f765747ec85b432b3",
+    "entryCount": 4,
+    "uniquePathCount": 4
+  },
+  "newPngCount": 4,
+  "newRuntimePngCount": 4,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 816,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 4,
+  "aliasReuseCount": 0,
+  "authoredEastExportCount": 2,
+  "authoredWestExportCount": 2,
+  "newCatalogueSubjects": [],
+  "newGameplayIdentities": 0,
+  "subjectsInBatch": [
+    "pnj_armurier_comptoir",
+    "pnj_personnel_compagnie"
+  ],
+  "supersededDefaultViews": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

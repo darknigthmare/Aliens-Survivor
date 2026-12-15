@@ -1,0 +1,1535 @@
+{
+  "version": 168,
+  "passed": true,
+  "method": "Actual view.mjs Extraction terrain/actor/weapon/field-FX pass on @napi-rs/canvas, with decoded PNGs and traced native transforms.",
+  "selectedSubjects": [
+    "class_tech",
+    "arch_ship_armorer"
+  ],
+  "completeHeroScope": true,
+  "reproduction": {
+    "command": "node scripts/render_heroes_v168.mjs [output-directory] [subject-id]",
+    "dependency": "@napi-rs/canvas",
+    "dependencyResolution": "CODEX_PRIMARY_RUNTIME_NODE_MODULES or normal Node resolution"
+  },
+  "inputs": {
+    "baselineCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+    "runtimeSources": [
+      {
+        "path": "prototype/view.mjs",
+        "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+      },
+      {
+        "path": "prototype/core.mjs",
+        "sha256": "a5b8286e9d431c0905a7c77f4ab93d37845181082f1d2a5d2832907066d6133b"
+      },
+      {
+        "path": "prototype/field-cues.mjs",
+        "sha256": "6db33c0b3b1f679a60b58113adfb7a458c86e4c1e6e5544775e06ec169cff2e1"
+      },
+      {
+        "path": "prototype/hero-art-v168.mjs",
+        "sha256": "8dbaafd16ff54e696fd476d68aa60e8214fe2eee7bc1e69138c9120bc32e0c7e"
+      },
+      {
+        "path": "prototype/marine.mjs",
+        "sha256": "80efab3b87627b026bb7d63ecae3873b17aa3daa1a024b0312678d049a10f6d6"
+      },
+      {
+        "path": "prototype/individual-sprites-v145.mjs",
+        "sha256": "900640ee446ed37da8d0c35aad9ca5edf44af48bdd995a611ac0408790dab3db"
+      },
+      {
+        "path": "prototype/field-fx.mjs",
+        "sha256": "1f791a0266b3619fe32ebc6a2dcb8fbd9ab9bccecd7791dc006b21155c9693df"
+      },
+      {
+        "path": "scripts/hero_v168_fixtures.mjs",
+        "sha256": "fec58822adfab17296eb26dae18afbdf8cabcfbf34f934136edaf3d0975eb27c"
+      },
+      {
+        "path": "scripts/render_heroes_v168.mjs",
+        "sha256": "8471bf0c26c7d3c85622edc6a19564161bfcf9d5cee911516eb0b30124a7614d"
+      }
+    ]
+  },
+  "sourceAssets": [
+    {
+      "id": "class_tech__three_quarter_east",
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "sha256": "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee"
+    },
+    {
+      "id": "class_tech__three_quarter_west",
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "sha256": "8c83b3951790049b66b2647ed6c068f2c5450bb0fab8f3dcc876c53c4f9a2b83"
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_east",
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e"
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_west",
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "sha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4"
+    }
+  ],
+  "usefulDisplayHeight": 62.92822966507178,
+  "checks": [
+    {
+      "subjectId": "class_tech",
+      "weaponId": "weapon_mines",
+      "mission": "mission_extract",
+      "seed": 168,
+      "phase": "idle",
+      "side": "east",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "idle",
+        "side": "east",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [],
+        "enemies": [],
+        "removedAfterState": []
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "559443afbd56abf093c401ac4d4a90a4d239a54e8582f9ff8c30e2f438d44133",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "class_tech__three_quarter_east",
+        "phase": "idle",
+        "state": "run",
+        "hp": 100,
+        "ammo": 2,
+        "reload": 0,
+        "shot": 0,
+        "mines": 0,
+        "bullets": 0,
+        "support": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "class_tech__three_quarter_east",
+          "destination": [
+            -28.580333440355844,
+            -61.666575305993014,
+            61.74381945042641,
+            67.56287833107544
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": null,
+        "flashes": [],
+        "groundMines": [],
+        "staticPose": true
+      },
+      "file": "hero-technician-states.png"
+    },
+    {
+      "subjectId": "class_tech",
+      "weaponId": "weapon_mines",
+      "mission": "mission_extract",
+      "seed": 168,
+      "phase": "moving",
+      "side": "west",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "moving",
+        "side": "west",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [
+          {
+            "x": -1
+          },
+          {
+            "x": -1
+          },
+          {
+            "x": -1
+          }
+        ],
+        "enemies": [],
+        "removedAfterState": []
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "a5095bcecb9a025bf661a7d88e2caad41d697f06f0b0730031f770005de01186",
+      "crop": {
+        "x": 126,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "class_tech__three_quarter_west",
+        "phase": "moving",
+        "state": "run",
+        "hp": 100,
+        "ammo": 2,
+        "reload": 0,
+        "shot": 0,
+        "mines": 0,
+        "bullets": 0,
+        "support": {
+          "x": 231,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "class_tech__three_quarter_west",
+          "destination": [
+            -30.406714252098208,
+            -61.35502392344499,
+            61.845038826574644,
+            67.67363714801162
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 231,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 231,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": null,
+        "flashes": [],
+        "groundMines": [],
+        "staticPose": true
+      },
+      "file": "hero-technician-states.png"
+    },
+    {
+      "subjectId": "class_tech",
+      "weaponId": "weapon_mines",
+      "mission": "mission_extract",
+      "seed": 168,
+      "phase": "deployed",
+      "side": "east",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "deployed",
+        "side": "east",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 330,
+            "y": 688,
+            "role": "actual auto-fire target"
+          }
+        ],
+        "removedAfterState": []
+      },
+      "depthFixtures": [
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 250,
+          "y": 700,
+          "r": 11
+        },
+        {
+          "id": 3,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 250,
+          "y": 676,
+          "r": 11
+        }
+      ],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "ee0b93d14fce8bb8587bf57ced7bc738a4190e847673ccd9ac3bedee0e91d544",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "class_tech__three_quarter_east",
+        "phase": "deployed",
+        "state": "run",
+        "hp": 100,
+        "ammo": 1,
+        "reload": 0,
+        "shot": 1,
+        "mines": 1,
+        "bullets": 0,
+        "support": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "class_tech__three_quarter_east",
+          "destination": [
+            -28.580333440355844,
+            -61.666575305993014,
+            61.74381945042641,
+            67.56287833107544
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": [
+          "rear existing enemy",
+          "hero",
+          "front existing enemy"
+        ],
+        "flashes": [],
+        "groundMines": [
+          {
+            "op": "drawImage",
+            "id": "existing-mine:arming",
+            "destination": [
+              229,
+              677,
+              22,
+              22
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 0.5735764503479004,
+              "e": 0,
+              "f": -134.50367736816406
+            },
+            "alpha": 1,
+            "pivot": {
+              "x": 240,
+              "y": 260.1169204711914
+            },
+            "rasterCache": false
+          }
+        ],
+        "staticPose": true
+      },
+      "file": "hero-technician-states.png"
+    },
+    {
+      "subjectId": "class_tech",
+      "weaponId": "weapon_mines",
+      "mission": "mission_extract",
+      "seed": 168,
+      "phase": "damaged",
+      "side": "west",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "damaged",
+        "side": "west",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 238,
+            "y": 688,
+            "role": "contact damage fixture"
+          }
+        ],
+        "removedAfterState": [
+          1
+        ],
+        "healthBefore": 100
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "b4915de88e171e54bb26db1130e700f43ab6a433b5f69c02a4d7003a4aeb371b",
+      "crop": {
+        "x": 157,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "class_tech__three_quarter_west",
+        "phase": "damaged",
+        "state": "run",
+        "hp": 84,
+        "ammo": 1,
+        "reload": 0,
+        "shot": 1,
+        "mines": 1,
+        "bullets": 0,
+        "support": {
+          "x": 262,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "class_tech__three_quarter_west",
+          "destination": [
+            -30.406714252098208,
+            -61.35502392344499,
+            61.845038826574644,
+            67.67363714801162
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 262,
+            "f": 260.116943359375
+          },
+          "alpha": 0.5490196078431373,
+          "pivot": {
+            "x": 262,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": null,
+        "flashes": [],
+        "groundMines": [
+          {
+            "op": "drawImage",
+            "id": "existing-mine:arming",
+            "destination": [
+              229,
+              677,
+              22,
+              22
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 0.5735764503479004,
+              "e": 0,
+              "f": -134.50367736816406
+            },
+            "alpha": 1,
+            "pivot": {
+              "x": 240,
+              "y": 260.1169204711914
+            },
+            "rasterCache": false
+          }
+        ],
+        "staticPose": true
+      },
+      "file": "hero-technician-states.png"
+    },
+    {
+      "subjectId": "class_tech",
+      "weaponId": "weapon_mines",
+      "mission": "mission_extract",
+      "seed": 168,
+      "phase": "dead",
+      "side": "east",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "dead",
+        "side": "east",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 242,
+            "y": 688,
+            "role": "contact damage fixture"
+          }
+        ],
+        "removedAfterState": [
+          1
+        ],
+        "healthBefore": 1
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "f520ee3c37357026f211981a33afb2e6546008ba093a5cb99d3ad27c18c9f335",
+      "crop": {
+        "x": 113,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "class_tech__three_quarter_east",
+        "phase": "dead",
+        "state": "dead",
+        "hp": 0,
+        "ammo": 1,
+        "reload": 0,
+        "shot": 1,
+        "mines": 1,
+        "bullets": 0,
+        "support": {
+          "x": 218,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "class_tech__three_quarter_east",
+          "destination": [
+            -28.580333440355844,
+            -61.666575305993014,
+            61.74381945042641,
+            67.56287833107544
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 218,
+            "f": 260.116943359375
+          },
+          "alpha": 0.5490196078431373,
+          "pivot": {
+            "x": 218,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": null,
+        "flashes": [],
+        "groundMines": [
+          {
+            "op": "drawImage",
+            "id": "existing-mine:arming",
+            "destination": [
+              229,
+              677,
+              22,
+              22
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 0.5735764503479004,
+              "e": 0,
+              "f": -134.50367736816406
+            },
+            "alpha": 1,
+            "pivot": {
+              "x": 240,
+              "y": 260.1169204711914
+            },
+            "rasterCache": false
+          }
+        ],
+        "staticPose": true
+      },
+      "file": "hero-technician-states.png"
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "weaponId": "weapon_m41a",
+      "mission": "mission_extract",
+      "seed": 169,
+      "phase": "idle",
+      "side": "east",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "idle",
+        "side": "east",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [],
+        "enemies": [],
+        "removedAfterState": []
+      },
+      "depthFixtures": [
+        {
+          "id": 1,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 250,
+          "y": 700,
+          "r": 11
+        },
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 250,
+          "y": 676,
+          "r": 11
+        }
+      ],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "f67e9c804cffcc237c8bd6d3cf1875765cb6a949671a45ae0fdfbd306b59304e",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_ship_armorer__three_quarter_east",
+        "phase": "idle",
+        "state": "run",
+        "hp": 100,
+        "ammo": 30,
+        "reload": 0,
+        "shot": 0,
+        "mines": 0,
+        "bullets": 0,
+        "support": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_ship_armorer__three_quarter_east",
+          "destination": [
+            -25.727284256643806,
+            -60.8053496281778,
+            60.603170577045034,
+            66.31472877154553
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": [
+          "rear existing enemy",
+          "hero",
+          "front existing enemy"
+        ],
+        "flashes": [],
+        "groundMines": [],
+        "staticPose": true
+      },
+      "file": "hero-armorer-states.png"
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "weaponId": "weapon_m41a",
+      "mission": "mission_extract",
+      "seed": 169,
+      "phase": "firing",
+      "side": "east",
+      "reducedEffects": false,
+      "staged": {
+        "phase": "firing",
+        "side": "east",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 330,
+            "y": 688,
+            "role": "actual auto-fire target"
+          }
+        ],
+        "removedAfterState": []
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "d9a50c2fb3c3ef546b6d027f7f5e35b8a9842f32fc51d675a23f6d07a435930d",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_ship_armorer__three_quarter_east",
+        "phase": "firing",
+        "state": "run",
+        "hp": 100,
+        "ammo": 29,
+        "reload": 0,
+        "shot": 1,
+        "mines": 0,
+        "bullets": 1,
+        "support": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_ship_armorer__three_quarter_east",
+          "destination": [
+            -25.727284256643806,
+            -60.8053496281778,
+            60.603170577045034,
+            66.31472877154553
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": null,
+        "flashes": [
+          {
+            "op": "muzzle-core",
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 268.4061584472656,
+              "f": 217.15390014648438
+            },
+            "alpha": 1
+          }
+        ],
+        "groundMines": [],
+        "staticPose": true
+      },
+      "file": "hero-armorer-states.png"
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "weaponId": "weapon_m41a",
+      "mission": "mission_extract",
+      "seed": 169,
+      "phase": "firing",
+      "side": "west",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "firing",
+        "side": "west",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 150,
+            "y": 688,
+            "role": "actual auto-fire target"
+          }
+        ],
+        "removedAfterState": []
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "fed413b3a6a2e37f4c719fc4d12cc4fefa7e7f67bd6ee931455f2136644e0a02",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_ship_armorer__three_quarter_west",
+        "phase": "firing",
+        "state": "run",
+        "hp": 100,
+        "ammo": 29,
+        "reload": 0,
+        "shot": 1,
+        "mines": 0,
+        "bullets": 1,
+        "support": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_ship_armorer__three_quarter_west",
+          "destination": [
+            -34.847079483083405,
+            -60.46095469437172,
+            60.99510700761606,
+            66.74360333110282
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": null,
+        "flashes": [
+          {
+            "op": "muzzle-core",
+            "matrix": {
+              "a": -1,
+              "b": 0,
+              "c": 0,
+              "d": -1,
+              "e": 210.189208984375,
+              "f": 216.697998046875
+            },
+            "alpha": 1
+          }
+        ],
+        "groundMines": [],
+        "staticPose": true
+      },
+      "file": "hero-armorer-states.png"
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "weaponId": "weapon_m41a",
+      "mission": "mission_extract",
+      "seed": 169,
+      "phase": "reload",
+      "side": "west",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "reload",
+        "side": "west",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [
+          {
+            "reload": true
+          }
+        ],
+        "enemies": [],
+        "removedAfterState": [],
+        "magazineBefore": 0
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "12663b385e62f5e0b13ab824830a74e07568d10b99d4e4f0a354163902eab061",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_ship_armorer__three_quarter_west",
+        "phase": "reload",
+        "state": "run",
+        "hp": 100,
+        "ammo": 0,
+        "reload": 81,
+        "shot": 0,
+        "mines": 0,
+        "bullets": 0,
+        "support": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_ship_armorer__three_quarter_west",
+          "destination": [
+            -34.847079483083405,
+            -60.46095469437172,
+            60.99510700761606,
+            66.74360333110282
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": null,
+        "flashes": [],
+        "groundMines": [],
+        "staticPose": true
+      },
+      "file": "hero-armorer-states.png"
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "weaponId": "weapon_m41a",
+      "mission": "mission_extract",
+      "seed": 169,
+      "phase": "dead",
+      "side": "west",
+      "reducedEffects": true,
+      "staged": {
+        "phase": "dead",
+        "side": "west",
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 238,
+            "y": 688,
+            "role": "contact damage fixture"
+          }
+        ],
+        "removedAfterState": [
+          1
+        ],
+        "healthBefore": 1
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "27dbfbcba61008b10b1fa6ec6fb1929ac754785a397f5d42b2627e9dac339020",
+      "crop": {
+        "x": 157,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_ship_armorer__three_quarter_west",
+        "phase": "dead",
+        "state": "dead",
+        "hp": 0,
+        "ammo": 29,
+        "reload": 0,
+        "shot": 1,
+        "mines": 0,
+        "bullets": 0,
+        "support": {
+          "x": 262,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_ship_armorer__three_quarter_west",
+          "destination": [
+            -34.847079483083405,
+            -60.46095469437172,
+            60.99510700761606,
+            66.74360333110282
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 262,
+            "f": 260.116943359375
+          },
+          "alpha": 0.5490196078431373,
+          "pivot": {
+            "x": 262,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "order": null,
+        "flashes": [
+          {
+            "op": "muzzle-core",
+            "matrix": {
+              "a": -1,
+              "b": 0,
+              "c": 0,
+              "d": -1,
+              "e": 210.189208984375,
+              "f": 216.697998046875
+            },
+            "alpha": 1
+          }
+        ],
+        "groundMines": [],
+        "staticPose": true
+      },
+      "file": "hero-armorer-states.png"
+    }
+  ],
+  "parity": {
+    "baselineCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+    "pixelsIdentical": true,
+    "cases": [
+      {
+        "subjectId": "class_tech",
+        "side": "east",
+        "mode": "overhead",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "8df198ca14c7b3e004660847c2c42b709b41cd3d4bc514b65b2093bb92c958e1"
+      },
+      {
+        "subjectId": "class_tech",
+        "side": "east",
+        "mode": "pending",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "53e4c2426384c848a39a3164024d11c4f7a17c7fb9f399c3f03f023c8c95bac3"
+      },
+      {
+        "subjectId": "class_tech",
+        "side": "east",
+        "mode": "failed",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "53e4c2426384c848a39a3164024d11c4f7a17c7fb9f399c3f03f023c8c95bac3"
+      },
+      {
+        "subjectId": "class_tech",
+        "side": "west",
+        "mode": "overhead",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "9b6ce5ead62d2806977e9c9318ee816e2469e0899fc987784babd58ef2e74199"
+      },
+      {
+        "subjectId": "class_tech",
+        "side": "west",
+        "mode": "pending",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "2ec67dbdf3721b68972bb7d6eaf98854f82096826702e616a5bb2e47eb9d4b7d"
+      },
+      {
+        "subjectId": "class_tech",
+        "side": "west",
+        "mode": "failed",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "2ec67dbdf3721b68972bb7d6eaf98854f82096826702e616a5bb2e47eb9d4b7d"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "east",
+        "mode": "overhead",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "38d49a77c7c54823146f2c43e26302e04b3d820195b0a84807d618ab78040c28"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "east",
+        "mode": "overhead",
+        "muzzleCue": true,
+        "pixelsIdentical": true,
+        "sha256": "af845b22900c044d8580840f1ff350551311e44bd3a0c3235a08e3be65f7ca65"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "east",
+        "mode": "pending",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "5b5ece1202aae16a503c12c7fb33c22a1892304a049a7ef1edbc07b542f94a37"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "east",
+        "mode": "pending",
+        "muzzleCue": true,
+        "pixelsIdentical": true,
+        "sha256": "d3ed057ea7371d81c042299355d2c72d9c4611b868bee32af8fe98884ab3aafd"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "east",
+        "mode": "failed",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "5b5ece1202aae16a503c12c7fb33c22a1892304a049a7ef1edbc07b542f94a37"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "east",
+        "mode": "failed",
+        "muzzleCue": true,
+        "pixelsIdentical": true,
+        "sha256": "d3ed057ea7371d81c042299355d2c72d9c4611b868bee32af8fe98884ab3aafd"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "west",
+        "mode": "overhead",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "519dce8bb803c15e47d0893135c40a167bdb63cd6a96eaf064583056ad4f87ac"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "west",
+        "mode": "overhead",
+        "muzzleCue": true,
+        "pixelsIdentical": true,
+        "sha256": "0ecaae6ed6a523abeeb21d9759cc6609aa79f41ffb26c6d0f8e4a0400b239149"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "west",
+        "mode": "pending",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "9d4839507ed2a8cc2c742c70adb8bfe0a63eec5daa097807ace82d10d29367c2"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "west",
+        "mode": "pending",
+        "muzzleCue": true,
+        "pixelsIdentical": true,
+        "sha256": "380d39d3f92780191bc92e8bba8b9f2bbab8fac8f8674d682aa9339f5ac68916"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "west",
+        "mode": "failed",
+        "muzzleCue": false,
+        "pixelsIdentical": true,
+        "sha256": "9d4839507ed2a8cc2c742c70adb8bfe0a63eec5daa097807ace82d10d29367c2"
+      },
+      {
+        "subjectId": "arch_ship_armorer",
+        "side": "west",
+        "mode": "failed",
+        "muzzleCue": true,
+        "pixelsIdentical": true,
+        "sha256": "380d39d3f92780191bc92e8bba8b9f2bbab8fac8f8674d682aa9339f5ac68916"
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "subjectId": "class_tech",
+      "side": "east",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "d2ed5e359964ad44f2e0403f9b4bd2fc11e3a7cb94d63bd165bbe2fe48b7fc18",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "e31258312eb92797dbabcbc4ce2b313baeffa3726f2459e6f7c22af74b01f058",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "d2ed5e359964ad44f2e0403f9b4bd2fc11e3a7cb94d63bd165bbe2fe48b7fc18",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "e31258312eb92797dbabcbc4ce2b313baeffa3726f2459e6f7c22af74b01f058",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "class_tech",
+      "side": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "18ce3cc0b7def8451d967295411068c74194568b6b12ddc4dca93e8f88ef635c",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "60e96b5e8b59a9dac3d19d4792331881470abcba4170987c74ddba4a6006194d",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "18ce3cc0b7def8451d967295411068c74194568b6b12ddc4dca93e8f88ef635c",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "60e96b5e8b59a9dac3d19d4792331881470abcba4170987c74ddba4a6006194d",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "side": "east",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "52ac141aac47df795e5810c3d4beb2acfe3e7e231a3669241ce8cbd052a19b0c",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "d87d52d70ebe84fda47d78ba0ea91052e087cabecc54616b3065f80e7f797cae",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "52ac141aac47df795e5810c3d4beb2acfe3e7e231a3669241ce8cbd052a19b0c",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "d87d52d70ebe84fda47d78ba0ea91052e087cabecc54616b3065f80e7f797cae",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "side": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "ebeaebe0c4e79d43a9e28b47cb5802fb0c3d0b6b2b582366babddc7b7b4a4049",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "c8d7a0673b2399fc151824d9cac95092e6d1864150363b9e08dd19211819ac52",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "ebeaebe0c4e79d43a9e28b47cb5802fb0c3d0b6b2b582366babddc7b7b4a4049",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "c8d7a0673b2399fc151824d9cac95092e6d1864150363b9e08dd19211819ac52",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    }
+  ],
+  "files": [
+    "hero-technician-states.png",
+    "hero-armorer-states.png"
+  ],
+  "limits": [
+    "Native staged snapshots; no browser, network, mobile performance or human playtest.",
+    "The two original heroes retain their existing kits and mission rules. Body selection is restricted to class_tech with Mines and arch_ship_armorer with M41A; other kits keep their historical renderer.",
+    "Starting coordinates are native. Headings, empty magazine, one-hit health and two nearby depth probes are declared fixture inputs. Mine deployment, automatic fire, reload and damage/death transitions call core.step.",
+    "The contact probe is removed after a damage/death transition solely to make the final player pose visible. The final standing pose matches the previous render contract; no death or reload animation is claimed.",
+    "The M41A is baked into each static body; it is not a modular gun. Its visual flash is attached to the measured muzzle while projectiles, aiming and collision remain on their historical ground-plane trajectories.",
+    "Two authored flanks do not provide eight aiming directions or locomotion. An explicitly attributed primary cue keeps its emission point and flank while the living player may move or turn. Other emitters retain their old sockets; exact ballistic-to-barrel alignment at all headings is not certified.",
+    "Unrelated HUD, darkness, pickups, shoulder lamp, sentries and input loop are not exercised. Historical pixel parity compares the named rendering modules with current dependencies, not the entire prior application.",
+    "Requested camera elevation, display stature and foot contacts are visual estimates, not measured 3D or canonical dimensions."
+  ]
+}

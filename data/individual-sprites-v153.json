@@ -1,0 +1,330 @@
+{
+  "version": 153,
+  "baseCommit": "6e3bda5b148c92f16dc982c5b607467e2b2706c8",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json",
+    "data/individual-sprites-v152.json"
+  ],
+  "generatedDate": "2026-12-13",
+  "scope": "Source-specific three-quarter views for existing synthetic identities; source gaps retained explicitly and evacuation-label projection corrected.",
+  "cameraContract": {
+    "threeQuarterElevation": 35,
+    "elevationReference": "degrees_above_ground_requested",
+    "overheadElevation": 90,
+    "orthographic": true,
+    "measuredFrom3D": false
+  },
+  "plannedExports": [
+    {
+      "id": "fr_fte_working_joe__three_quarter_east",
+      "subjectId": "fr_fte_working_joe",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_ash__three_quarter_east",
+      "subjectId": "fr_ash",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_fte_synth_incinerator__three_quarter_east",
+      "subjectId": "fr_fte_synth_incinerator",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_iso_facehugger__three_quarter_east",
+      "subjectId": "fr_iso_facehugger",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_fte_working_joe__three_quarter_east",
+      "subjectId": "fr_fte_working_joe",
+      "projection": "three-quarter",
+      "name": "Working Joe — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        246,
+        13,
+        731,
+        1528
+      ],
+      "alphaCounts": {
+        "zero": 1114443,
+        "low1to31": 18961,
+        "atLeast32": 439460
+      },
+      "sha256": "5c69578854e0a68352554daf7ddc9470a29e62540e3a5cf4072b4992b08a120a",
+      "bytes": 1560052,
+      "anchor": [
+        0.455,
+        0.965
+      ],
+      "widthFactor": 4.0,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "unarmed_maintenance_standby",
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://www.focus-entmt.com/fr/games/aliens-fireteam-elite",
+        "https://arstechnica.com/gaming/2021/08/aliens-fireteam-elite-review-finally-co-op-action-worthy-of-this-franchise/",
+        "https://www.aliensfireteamelite.com/en/",
+        "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "https://cdn.focus-home.com/fhi-fastforward-admin/resources/games/aliens-fireteam/images/17032021_92f92ee9f38c4bc78440ee274664eb73.png",
+        "https://cdn.arstechnica.net/wp-content/uploads/2021/08/20210816113650_1-2048x1152.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_fte_working_joe__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Primary publisher screenshot and original game capture constrain the orange hood, pale hairless face and dark utility bib; tiny facial and costume details remain reconstructed.",
+        "The sources partly conceal the legs, boots, back and sides. Generated seams, shoulder fabric reinforcements, trousers and footwear are conservative estimates, not measured game geometry.",
+        "Historical V145 dorsal includes heavy shoulder pieces, a large S marking and an interpreted tool. It was inspected for comparison but deliberately not used as a canonical image input; cross-view costume agreement remains open.",
+        "Static unarmed maintenance standby pose follows the docking reference. It does not depict a wrench attack or provide a complete movement cycle.",
+        "Three-quarter view facing right and slightly toward camera; 35 degrees above ground was requested, not geometrically measured from a 3D model.",
+        "Full silhouette is inside the canvas, with tight 13px top and 8px bottom alpha>=32 margins. Background RGB is hidden by alpha0; original PNG is not retouched.",
+        "Ground anchor and width factor4 are visual game presentation estimates. Horizontal mirror is allowed for this unarmed pose without a readable asymmetric insignia.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_ash__three_quarter_east",
+      "subjectId": "fr_ash",
+      "projection": "three-quarter",
+      "name": "Ash — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        221,
+        25,
+        761,
+        1520
+      ],
+      "alphaCounts": {
+        "zero": 1078518,
+        "low1to31": 20577,
+        "atLeast32": 473769
+      },
+      "sha256": "acad858f37881323c8d2bc864a38903a75998aa21c7819c5eb50ab612f0daf44",
+      "bytes": 1781981,
+      "anchor": [
+        0.49,
+        0.95
+      ],
+      "widthFactor": 4,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "standing_unarmed_alert",
+      "sourceWork": "Alien (1979)",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/alien",
+        "https://www.oafe.net/yo/necaalash.php",
+        "https://propstoreauction.com/lot-details/index/catalog/347/lot/112698",
+        "https://lumiere-a.akamaihd.net/v1/images/ac-0406_22df78d6.jpeg?region=1,0,1298,730",
+        "https://www.oafe.net/yo/art/necaalash1.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_ash__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Deux photogrammes officiels contraignent le visage et le haut du costume ; les jambes et chaussures sont complétées d’après une figurine NECA secondaire, non d’après un photogramme entier.",
+        "La pose debout trois quarts et les faces cachées du vêtement sont reconstruites ; les coutures, écussons fins et ressemblance exacte ne sont pas certifiés.",
+        "Le dorsal V145 n’est fourni que pour la continuité de palette et de matériaux ; ce dessin généré historique n’est pas une source canonique.",
+        "Caméra à 35 degrés au-dessus du sol demandée mais non mesurée sur un modèle 3D. Corps, mains et semelles entiers.",
+        "Écusson Nostromo latéralisé au bras droit : miroir horizontal interdit ; seule la direction Est est dessinée.",
+        "Une pose statique générée, sans cycle complet ni certification 1:1, reste GENERATED_REVIEW_PENDING.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_fte_working_joe__three_quarter_east",
+      "subjectId": "fr_fte_working_joe",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png"
+    },
+    {
+      "id": "fr_ash__three_quarter_east",
+      "subjectId": "fr_ash",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Le nom et le rôle du Sniper sont établis dans les guides du jeu de 2021, mais aucune capture primaire suffisamment lisible et identifiée du corps et de son fusil spécifique n’a été inspectée pendant cette passe. La silhouette promotionnelle sombre à yeux rouges ne suffit pas à verrouiller l’identité ni l’arme finale.",
+        "sourceUrls": [
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+          "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+          "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/"
+        ],
+        "missingEvidence": [
+          "Capture du jeu publié identifiant le Synth Sniper et montrant le corps complet.",
+          "Détails du fusil effectivement utilisé par le Sniper ; le L33 Pike de la galerie Art Bully n’est pas assimilé à cette arme sans preuve.",
+          "Au moins une vue permettant de reconstruire les côtés et l’équipement caché en trois quarts.",
+          "La base centrale alien_base au commit b7aad70211333c4d71859cd3adf5756eae706e8f ne fournit pas de capture dédiée supplémentaire pour cette variante."
+        ]
+      }
+    },
+    {
+      "id": "fr_fte_synth_incinerator__three_quarter_east",
+      "subjectId": "fr_fte_synth_incinerator",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les textes du guide de lancement et de la mission Evacuate établissent la variante Incinerator, mais la photographie GameSpot est légendée Synth Heavy et aucune capture inspectée ne montre l’Incinerator complet avec son lance-flammes et ses réservoirs. Les pages candidates Neoseeker/AVPG n’étaient pas accessibles au téléchargement (HTTP403).",
+        "sourceUrls": [
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.neoseeker.com/aliens-fireteam-elite/walkthrough/Evacuate",
+          "https://www.neoseeker.com/aliens-fireteam-elite/walkthrough/Breach",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/"
+        ],
+        "missingEvidence": [
+          "Capture primaire identifiée de l’Incinerator de Fireteam Elite 2021, sans confusion avec Heavy ou Fireteam Elite 2.",
+          "Armure, casque, lance-flammes et attaches des réservoirs visibles.",
+          "Vue arrière ou latérale des réservoirs pour leur reconstruction et le choix d’un miroir éventuel.",
+          "La base centrale alien_base au commit b7aad70211333c4d71859cd3adf5756eae706e8f ne fournit pas de capture dédiée supplémentaire pour cette variante."
+        ]
+      }
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "A new primary official patch note confirms the original-game Crusher identity, but the new walkthrough image source could not be inspected (Neoseeker HTTP403). The existing Gamepressure screenshot remains the previously reviewed obstructed view. No new complete primary visual resolves the body, crest, limbs and tail.",
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/releasenotes/",
+          "https://www.neoseeker.com/aliens-fireteam-elite/walkthrough/Recon",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/search/zdf32b"
+        ],
+        "missingEvidence": [
+          "Complete readable primary image of the released FTE2021 Crusher.",
+          "Side or three-quarter anatomy with head crest, torso, all four limbs and tail sufficiently visible."
+        ]
+      }
+    },
+    {
+      "id": "fr_iso_facehugger__three_quarter_east",
+      "subjectId": "fr_iso_facehugger",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "The new location guide supplies encounter descriptions but no inspectable full-body Facehugger image in its retrieved content; its original Steam page reports the item removed. The previously inaccessible MobyGames and Isolation Wiki images were not retried. Search results still primarily expose the same egg-emergence screenshot and unrelated film/fan models. No new inspected complete game image.",
+        "sourceUrls": [
+          "https://steamsolo.com/guide/facehugger-locations-alien-isolation/",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=3537301769",
+          "https://blog.playstation.com/archive/2014/10/07/creative-assembly-brought-iconic-monster-life-alien-isolation"
+        ],
+        "missingEvidence": [
+          "Readable complete final-game Isolation Facehugger body and tail.",
+          "Overhead or oblique view showing the eight limb roots and proportions."
+        ]
+      }
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "The new original Chordian playthrough screenshot was downloaded and inspected, but shows the reactor structure and no usable view of a Hazard Joe. SuperSoluce chapter13 and the Xenopedia gallery could not be inspected through available public retrieval. The Jack Perry portfolio was not retried after its prior403. Costume, hood, hands and footwear remain insufficiently constrained.",
+        "sourceUrls": [
+          "https://blog.chordian.net/2016/01/12/alien-isolation/",
+          "https://www.supersoluce.com/soluce/alien-isolation/chapitre-13-consultation",
+          "https://avp.fandom.com/wiki/Working_Joe",
+          "https://sinhouse.artstation.com/projects/zlvVD"
+        ],
+        "missingEvidence": [
+          "Complete primary released-game Hazard/Industrial Joe costume, including hood, gloves and boots.",
+          "Readable side or three-quarter volume of this exact variant, not standard Joe or FTE Working Joe."
+        ]
+      }
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v153.json",
+  "aliasReuses": [],
+  "limitations": [
+    "Sept sujets déjà présents examinés ; deux vues de synthétiques livrées et cinq cibles différées pour référence visuelle manquante. Aucun nouveau sujet ajouté par un changement de vue.",
+    "Chaque appel et chaque décision de revue sont conservés sans réécrire les refus historiques.",
+    "Les anciens dorsaux gardent leurs propres écarts de costume et de perspective ; aucun remplacement silencieux.",
+    "Les sujets différés faute de références de volume n’ont pas fait l’objet d’un appel ; ce n’est pas un refus du générateur.",
+    "Poses statiques à revoir, aucune certification 1:1 ni animation complète."
+  ]
+}

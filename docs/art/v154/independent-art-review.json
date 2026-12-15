@@ -1,0 +1,355 @@
+{
+  "version": 154,
+  "date": "2026-12-14",
+  "rootIndependentSubjectReviews": [
+    {
+      "reviewer": "root",
+      "subjectId": "fr_andy_reprogrammed",
+      "selectedPath": "assets/enemies/individual_v154/fr_andy_reprogrammed__three_quarter_east.png",
+      "sha256": "9f420185bb63fa432f2cc9ef483836280d805d444518981209446d1a145ac942",
+      "sourceImagesInspected": [
+        "andy_studio_close.jpeg",
+        "andy_studio_rain.jpeg",
+        "andy_exhibit_full.jpeg",
+        "andy_exhibit_shoes.jpeg"
+      ],
+      "observations": "Root independently inspected both official stills, original costume exhibition photos and the resulting Andy PNG. Broad costume, left patch/pouch, complete limbs, elevated right-facing view and footwear consistent; likeness, microdetails and color reconstruction remain review-pending.",
+      "materialDefectFound": false,
+      "disposition": "selected_review_pending",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    },
+    {
+      "reviewer": "root",
+      "subjectId": "fr_walter_copy",
+      "selectedPath": "assets/enemies/individual_v154/fr_walter_copy__three_quarter_east.png",
+      "sha256": "293c2abc639d5622714ba3f7c5e5b664605519475449074b4acfca56489d2c68",
+      "sourceImagesInspected": [
+        "dazed_costumes.jpg",
+        "walter_viral_face.jpg"
+      ],
+      "observations": "Root independently inspected the Mark Rogers expedition photo, Meet Walter face still and resulting Walter PNG. Full adult body, both gloved hands and boots, cap/hood, taupe jacket and dark trousers coherent with selected costume. Small straps, seams, patch lettering and hidden faces remain reconstructed. Original reprogrammed role is not a canonical film event.",
+      "materialDefectFound": false,
+      "disposition": "selected_review_pending",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    }
+  ],
+  "commandoInitialReview": {
+    "schemaVersion": 1,
+    "version": 154,
+    "subjectId": "fr_wy_commando",
+    "targetId": "fr_wy_commando__three_quarter_east",
+    "reviewer": "v154_andy",
+    "reviewType": "independent_visual_inspection",
+    "selection": "review_pending",
+    "materialDefectFound": false,
+    "absoluteOneToOneCertified": false,
+    "artisticallyApproved": false,
+    "completeAnimationCycle": false,
+    "asset": {
+      "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-9ed5c540-8968-4380-b768-a4559db707e4.png",
+      "sha256": "eda7d21cda49972b99c86ebc2088ffd876916b5441d3fffc0d051dd423556688",
+      "bytes": 2162796,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA"
+    },
+    "references": [
+      {
+        "path": "/workspace/scratch/ef05ec11f48c/references_v154/root/costume_1.jpeg",
+        "sha256": "bbaf4ef3a9ecf20772c2015f8c1b8ccc18d072b30beaf2142c8ba7b9786c45ed",
+        "visuallyInspected": true,
+        "role": "Production costume photograph supplied by parent; ivory underlayer and collar"
+      },
+      {
+        "path": "/workspace/scratch/ef05ec11f48c/references_v154/root/neca_commando_1.jpg",
+        "sha256": "b8505da4984b5b7dd6bdf6e1197a8f3699b056ac16201e1081b39d44483ee09e",
+        "visuallyInspected": true,
+        "role": "Secondary licensed NECA figure photograph supplied by parent; armor/equipment shape guide, not direct film geometry"
+      },
+      {
+        "path": "/workspace/scratch/ef05ec11f48c/references_v154/root/neca_commando_2.jpg",
+        "sha256": "7db0f8ba86ad7d6a63f72f49767c40c48307db570785ad142952dc947bdf8fc5",
+        "visuallyInspected": true,
+        "role": "Secondary licensed NECA figure photograph supplied by parent; armor/equipment shape guide, not direct film geometry"
+      },
+      {
+        "path": "/workspace/scratch/ef05ec11f48c/references_v154/root/neca_commando_5.jpg",
+        "sha256": "a95f56415914258a1ac279048e9fe6dfa4cb017f72ed61ee12ea602c14279745",
+        "visuallyInspected": true,
+        "role": "Secondary licensed NECA figure photograph supplied by parent; armor/equipment shape guide, not direct film geometry"
+      },
+      {
+        "path": "/workspace/scratch/ef05ec11f48c/references_v154/root/neca_commando_6.jpg",
+        "sha256": "45d186781afba9137d68e79c7332ffe46e234c0af01947ba3c35c80ffa4ef991",
+        "visuallyInspected": true,
+        "role": "Secondary licensed NECA figure photograph supplied by parent; armor/equipment shape guide, not direct film geometry"
+      }
+    ],
+    "checks": {
+      "identityAndSilhouette": {
+        "result": "consistent_broad_design",
+        "observed": "Casque argenté à lunettes abaissées et masque grillagé, col doublé de laine, textile ivoire, rembourrages nervurés beige-brun, épaulières et sac rigide pâles : silhouette reconnaissable du modèle fourni. Ce constat est une comparaison aux références jointes, non une homologation du costume film complet."
+      },
+      "proportions": {
+        "result": "pass_with_reconstruction_limits",
+        "observed": "Volume de casque et col massif mais corps adulte lisible, bras atteignant la prise basse du fusil, jambes assez longues et chaussures complètes. Aucun raccourcissement ou hypertrophie anatomique matériel observé. Épaisseur des rembourrages et sac héritée surtout de la figurine, sans métrique du costume porté."
+      },
+      "perspective": {
+        "result": "pass_reconstructed_angle",
+        "observed": "Trois quarts élevé vers la droite. Sommet du casque, col et arme visibles ; proximité du pied anatomique droit en bas-gauche, pied gauche plus haut à droite compatible avec le sol projeté. 35 degrés est une intention de prompt, pas une mesure."
+      },
+      "weaponAndHands": {
+        "result": "pass_broad_shape_and_laterality",
+        "observed": "Fusil noir fictif orienté vers la droite, crosse près du bras droit, poignée de transport ouverte et avant inférieur nervuré proches des photos NECA. Main droite beige en prise arrière, index étendu le long du boîtier ; main gauche métallique soutient le garde-main. Pas d’inversion apparente des mains, pas d’optique ou accessoire moderne ajouté visible. Géométrie fine de l’arme et cinq doigts ne sont pas certifiés au pixel."
+      },
+      "gloves": {
+        "result": "pass_asymmetry_preserved",
+        "observed": "Gant anatomique droit beige/textile, gant gauche argenté/métallique comme les photos de figurine. Miroir horizontal interdit."
+      },
+      "shinAccessory": {
+        "result": "localized_fidelity_defect_nonblocking_for_draft",
+        "severity": "minor_for_runtime_reconstruction_requires_correction_before_art_approval",
+        "observed": "Sur le côté externe du tibia anatomique gauche, le résultat dessine deux petits renflements sphériques argentés reliés par une courte tige sombre. Les références montrent un seul couteau dans sa gaine, avec poignée et garde plus structurées. La génération simplifie déforme ce détail en une forme de double pommeau ; la lecture n’établit pas deux couteaux séparés.",
+        "decision": "Conserver comme brouillon explicitement signalé : le défaut reste local, ne change ni l’identité, ni la silhouette principale, ni le maniement du fusil. Interdire toute revendication1:1 et marquer le couteau/gaine à corriger avant approbation artistique. Aucune nouvelle génération faite par ce reviewer."
+      },
+      "alpha": {
+        "result": "pass_with_low_alpha_edge_residue",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "boundsAlphaGreater32": [
+          164,
+          19,
+          885,
+          1523
+        ],
+        "transparentPixelCount": 1027156,
+        "lowAlpha1to32PixelCount": 21986,
+        "compositedPreviewInspected": true,
+        "compositePath": "/workspace/scratch/ef05ec11f48c/references_v154/andy/commando-alpha-review.png",
+        "observed": "Composite native Canvas fond clair/foncé inspecté ; silhouette détourée sans panneau ni halo opaque. Le dégradé apparent du brut réside dans le RGB transparent."
+      },
+      "framingAndAnatomy": {
+        "result": "pass",
+        "observed": "Casque, sac, arme, deux bras/mains, jambes et semelles entiers. Bounds32[164,19,885,1523] dans1024×1536 : aucune coupe matérielle constatée."
+      }
+    },
+    "proposedRuntime": {
+      "mirrorSafe": false,
+      "reason": "Asymétrie des gants, positions des accessoires, arme et couteau/gaine à gauche. Échelle/ancre à confirmer dans le moteur."
+    },
+    "limitations": [
+      "Couteau/gaine au tibia gauche localement mal reconstitué ; à corriger avant une approbation artistique.",
+      "L’armure et le fusil reposent surtout sur des photos secondaires NECA ; les photos du sous-costume ne certifient pas les pièces dures.",
+      "La petite vignette de casque Propstore évoquée par le parent n’a pas été inspectée par ce reviewer et n’est pas comptée parmi ses preuves.",
+      "Pas de lecture indépendante des pages web dans cette revue locale ; l’attribution des photographies est celle du dossier parent.",
+      "Une pose statique, sans cycle ni vue opposée. Aucun test de gameplay ou échelle en jeu dans cette revue."
+    ]
+  },
+  "commandoCorrectionReview": {
+    "schemaVersion": 1,
+    "version": 154,
+    "subjectId": "fr_wy_commando",
+    "targetId": "fr_wy_commando__three_quarter_east",
+    "reviewer": "v154_andy",
+    "reviewType": "independent_correction_inspection",
+    "selection": "selected_review_pending",
+    "materialDefectFound": false,
+    "absoluteOneToOneCertified": false,
+    "artisticallyApproved": false,
+    "completeAnimationCycle": false,
+    "asset": {
+      "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-96c6cda3-fcc1-4946-9c7b-915484634a63.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c",
+      "bytes": 2117078,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA"
+    },
+    "priorReview": {
+      "path": "/workspace/scratch/ef05ec11f48c/references_v154/andy/commando-independent-review.json",
+      "sha256": "85ffe90d88820d73c26d4a0c4ee806367a2f3fb746708f74a48bb017b9d6672d",
+      "unchanged": true
+    },
+    "references": [
+      {
+        "path": "/workspace/scratch/ef05ec11f48c/references_v154/root/neca_commando_4.jpg",
+        "sha256": "dcb39fdb0604c5af0b596efba29a99025844a4851732aca37dc636af7ac41b4a",
+        "visuallyInspected": true,
+        "role": "Secondary NECA photograph of the single knife and shin sheath; additional detail to previous five inspected references"
+      }
+    ],
+    "checks": {
+      "shinCorrection": {
+        "result": "pass_broad_shape",
+        "observed": "Les deux renflements sphériques ont disparu. Un seul manche sombre nervuré dépasse de la gaine au tibia anatomique gauche, terminé par un pommeau métallique plat et une courte garde. Position compatible avec le gros plan NECA. La lame reste rangée et invisible ; aucune duplication visible."
+      },
+      "framing": {
+        "result": "pass_no_material_regression",
+        "observed": "Même format1024×1536 et même cadrage général. Bounds alpha>32 nouveaux[163,19,885,1524], précédents[164,19,885,1523]. Casque, sac, arme, semelles tous entiers ; variation d’un pixel aux extrêmes, pas de coupe."
+      },
+      "perspectiveAndPose": {
+        "result": "pass_no_material_regression",
+        "observed": "Corps orienté trois quarts à droite, caméra élevée, pieds et mains dans les mêmes positions générales. Aucune régression anatomique ou de perspective détectée à l’inspection."
+      },
+      "gloveLaterality": {
+        "result": "pass",
+        "observed": "Gant droit beige/textile en prise arrière ; gant gauche argenté/métallique sous le devant du fusil. Asymétrie inchangée ; miroir interdit."
+      },
+      "weapon": {
+        "result": "pass_no_material_regression",
+        "observed": "Orientation vers la droite, crosse, poignée de transport ouverte et garde-main nervuré conservés ; index droit toujours étendu le long du boîtier. Aucun accessoire ajouté ou main inversée visible."
+      },
+      "outsideEditRegion": {
+        "result": "small_rendering_differences_not_pixel_identical",
+        "observed": "Des nuances de plis, texture et luminosité du textile sont légèrement redessinées hors du couteau. Aucun changement de composant ni de silhouette significatif détecté. Ne pas présenter cette retouche comme strictement identique pixel par pixel hors de la zone."
+      },
+      "alpha": {
+        "result": "pass_with_low_alpha_edge_residue",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "boundsAlphaGreater32": [
+          163,
+          19,
+          885,
+          1524
+        ],
+        "transparentPixelCount": 1028998,
+        "lowAlpha1to32PixelCount": 16908,
+        "compositedPreviewInspected": true,
+        "compositePath": "/workspace/scratch/ef05ec11f48c/references_v154/andy/commando-correction-alpha-review.png",
+        "observed": "Composition native Canvas claire/foncée inspectée : pas de panneau ni aura opaque ; contours complets."
+      }
+    },
+    "decision": "Retenir le résultat corrigé pour la livraison V154 comme nouvelle pose statique GENERATED_REVIEW_PENDING ; conserver le premier résultat et sa revue comme historique non exporté. Le défaut local signalé est résolu suffisamment pour ce brouillon. Aucune certification1:1.",
+    "proposedRuntime": {
+      "mirrorSafe": false,
+      "reason": "Gants, arme et couteau/gaine latéralisés."
+    },
+    "limitations": [
+      "Couteau corrigé d’après une photographie secondaire de figurine ; dimensions film exactes non établies.",
+      "Les réserves de la revue originale sur pièces rigides, modèle secondaire, échelle réelle et absence de cycle restent applicables.",
+      "Un seul dessin est sélectionné ; aucune animation complète ni vue opposée ajoutée.",
+      "Cette revue ne constitue pas encore une inspection dans le moteur ni un test de gameplay."
+    ]
+  },
+  "nativeBoardReview": {
+    "schemaVersion": 1,
+    "version": 154,
+    "reviewer": "v154_andy",
+    "reviewType": "independent_native_render_board_inspection",
+    "status": "passed_with_explicit_limits",
+    "blockingDefectFound": false,
+    "artisticallyApproved": false,
+    "completeAnimationCycle": false,
+    "absoluteOneToOneCertified": false,
+    "files": [
+      {
+        "path": "docs/art/v154/projection-creatures.png",
+        "sha256": "3852afb493534762a34b4384d05387a6101f0a04f9875b97dc4b8c67397d994a",
+        "dimensions": [
+          1600,
+          1504
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "path": "docs/art/v154/projection-world.png",
+        "sha256": "c43719d49b529d818997188b5d8d98d3a1f63782905f581262fc74a3e1cf9a2e",
+        "dimensions": [
+          1860,
+          1460
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "path": "docs/art/v154/gallery-oblique.png",
+        "sha256": "ef24a7fcf2f668b54d1e808a912cd8b91dc4c70e3ffa72f73c4aba436b187384",
+        "dimensions": [
+          1280,
+          1034
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "path": "docs/art/v154/generator-label-comparison.png",
+        "sha256": "d0066a5a2735177ccfa724790287c7619056202daaa6df3fc8b3a93504d45aae",
+        "dimensions": [
+          1280,
+          790
+        ],
+        "visuallyInspected": true
+      }
+    ],
+    "scopeEvidence": {
+      "path": "docs/art/v154/projection-renderer-checks.json",
+      "sha256": "b0ecbcf4b893661df8581e71daddd7455618985cfbe4e798d9d18402a6dc6f2c",
+      "methodRead": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+      "scopeRead": "Rendering and coordinate checks for retained V154 subjects only, with labelled historical counterparts. Staged scene is not a canonical mission or browser gameplay certification.",
+      "selectedIdsRead": [
+        "fr_andy_reprogrammed__three_quarter_east",
+        "fr_wy_commando__three_quarter_east",
+        "fr_walter_copy__three_quarter_east"
+      ],
+      "inspectorReexecutedRenderer": false
+    },
+    "checks": {
+      "projectionCreatureBoard": {
+        "result": "pass",
+        "observed": "Trois lignes distinctes avec dorsaux historiques à gauche et nouvelles vues à droite. Les étiquettes séparent les lots. Andy, commando et copie de Walter conservent une silhouette debout complète, sans écrasement vertical du corps. Le point d’origine se situe entre les appuis, dans l’ellipse projetée de collision ; semelles entières visibles."
+      },
+      "comparativeScale": {
+        "result": "coherent_relative_game_scale_not_metric_film_scale",
+        "observed": "Andy reste le plus fin. Le commando est plus large par son sac, ses rembourrages et son fusil, avec une hauteur modérément supérieure. Walter est légèrement plus haut qu’Andy. Aucun écart disproportionné matériel ne saute aux yeux. Valeurs du rapport : Andy r10/facteur4 ; commando r10/facteur4,3 ; Walter r11/facteur4. Ce choix du moteur ne prouve pas les tailles des acteurs ou costumes en mètres."
+      },
+      "worldBoard": {
+        "result": "pass_staged_render_only",
+        "observed": "Dans les deux pages de la scène, silhouettes debout et pieds complets sur le sol, sans coupe aux limites du viewport ni chevauchement entre les spécimens injectés. Les repères des appuis restent sous le corps lors du passage en trois quarts. Aucun grand halo ni rectangle alpha n’est visible. Les trois sujets sont injectés pour le test dans une scène contrôlée ; cela ne prouve pas leurs apparitions naturelles ou une mission canonique du Nostromo."
+      },
+      "galleryBoard": {
+        "result": "pass",
+        "observed": "Les trois aperçus entiers tiennent dans leurs panneaux à damier ; la tête, les mains, le fusil du commando et les chaussures ne sont pas coupés. La transparence laisse apparaître le damier autour des contours. Le couteau corrigé du commando présente un manche unique, et ses gants conservent leur asymétrie. Les repères d’ancrage se trouvent entre les appuis."
+      },
+      "generatorLabel": {
+        "result": "visually_improved_nominal_font_measure_not_remeasured",
+        "observed": "Dans les trois états intact, endommagé et détruit, le cartouche trois quarts après correction est redressé et plus lisible que la version avant. Le corps du générateur conserve son écrasement de sol. La jauge de50% reste distincte et suit le cartouche. Les panneaux zénithaux avant/après semblent inchangés à l’inspection. Les valeurs11px et6,31px sont celles documentées sur la planche ; ce reviewer n’a pas refait la mesure de police ni une comparaison pixel."
+      },
+      "alphaAndClipping": {
+        "result": "pass_for_shown_scenes",
+        "observed": "Aucun contour matériellement coupé ni fond opaque dans les quatre planches. Les rapports indiquent les six PNG décodés et zéro fallback pour ces comparaisons ; la revue visuelle constate les sprites attendus. Les contrôles de coordonnées et de culling sont rapportés par le renderer, pas réexécutés par cet agent."
+      }
+    },
+    "limitations": [
+      "Preuves Canvas natives utilisant les modules du jeu ; aucune capture de navigateur, séquence jouée, test humain, mesure FPS ou validation mobile dans cette revue.",
+      "Scènes contrôlées : injection de personnages dans le décor du Nostromo pour comparer le rendu ; aucune affirmation de présence canonique ou de route naturelle.",
+      "Les corps nouveaux sont des billboards Est statiques ; caméra élevée demandée, non calibrée à partir de modèles3D. Aucune direction nord/sud ni cycle de marche/attaque complet validé.",
+      "Les garde-fous de miroir des assets asymétriques restent nécessaires ; ces planches n’affichent pas une nouvelle vue ouest certifiée.",
+      "Les décors et certains sujets historiques restent des empreintes/visuels zénithaux projetés ; ces trois nouvelles poses ne valident pas toute la scène comme reconstruction3D.",
+      "Comparaison d’échelle relative au rayon de collision, non homologation métrique1:1 de la franchise.",
+      "La revue des planches ne remplace pas les limites de provenance/identité/costume consignées dans les revues séparées Andy, Walter et commando."
+    ]
+  },
+  "rootAlsoInspectedBoards": [
+    "projection-creatures.png",
+    "projection-world.png",
+    "gallery-oblique.png",
+    "generator-label-comparison.png"
+  ],
+  "selectedPngs": 3,
+  "certified1to1Assets": 0,
+  "browserValidated": false,
+  "limitations": [
+    "Inspection can identify visible defects, not certify exact likeness, measured3Dcamera, real metric dimensions, complete directional animation or browser/mobile gameplay.",
+    "The commando correction changes some fine texture outside the requested shin region; no pixel-identical preservation claim.",
+    "Historical topdown costumes and projected scenery retain their documented limitations."
+  ]
+}

@@ -42,7 +42,10 @@ test("full-rank rewards respect healing perks, bounded power and the no-credit I
     assert.equal(s.pendingChest.type,"complete");assert.equal(s.offers.includes("reward:credits"),mission==="mission_extract");
     assert.ok(choose(s,"reward:heal"));assert.equal(s.p.hp,57.5);
     s.chestRewards.damage=9;box(s);evolve(s);assert.ok(choose(s,"reward:damage"));assert.equal(s.chestRewards.damage,10);
-    box(s);evolve(s);assert.ok(!s.offers.includes("reward:damage"));assert.equal(choose(s,"reward:damage"),false);cancelChestChoice(s);
+    // Décision 52 : au-delà de 10, le réglage d'armurier reste proposé dans le mode Infini seulement.
+    box(s);evolve(s);
+    if(mission==="mission_survival_endless"){assert.ok(s.offers.includes("reward:damage"));assert.ok(choose(s,"reward:damage"));assert.equal(s.chestRewards.damage,11);}
+    else{assert.ok(!s.offers.includes("reward:damage"));assert.equal(choose(s,"reward:damage"),false);cancelChestChoice(s);}
     assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
     if(mission==="mission_survival_endless"){
       assert.equal(s.chestRewards.credits,0);s.state="dead";const p=newProfile(),before=JSON.stringify(p.unlocks),result=settleRun(p,s);

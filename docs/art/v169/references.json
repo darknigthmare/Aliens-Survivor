@@ -1,0 +1,514 @@
+{
+  "version": 169,
+  "baseCommit": "1e7af1d78674fe41b3b3af18d73e1fb4721b2d95",
+  "protectedReferenceImagesPublished": false,
+  "referenceUse": "Exact per-call input order is in the generation journal. This deduplicated index records every use, including generated predecessors; it does not count them as independent factual references.",
+  "imageReferences": [
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/sergeant_apone.png",
+      "sha256": "cfdcf9003417c2220ec4ac29b532b691e446039eb1105a065ca30acd99f5b8f9",
+      "bytes": 537354,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/characters/individual_v145/sergeant_apone.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v145/sergeant_apone.png",
+      "uses": [
+        {
+          "attemptId": "v169-apone-east-01",
+          "index": 1,
+          "subjectId": "sergeant_apone",
+          "role": "Existing game identity reference"
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/apone-film.png",
+      "sha256": "ab65e6d83c6170f621d5442b765fb74b158cbee3e9f35962b49f166e4645eebc",
+      "bytes": 385502,
+      "inspectedBeforeGeneration": true,
+      "kind": "external",
+      "isPhotographicReference": true,
+      "sourceUrl": "https://blarp.org/wp-content/uploads/2018/03/apone-2-768x495.png",
+      "pageUrl": "https://blarp.org/astronauts/al-apone/",
+      "uses": [
+        {
+          "attemptId": "v169-apone-east-01",
+          "index": 2,
+          "subjectId": "sergeant_apone",
+          "role": "Secondary-hosted live-action frame: face, helmet camera and microphone. Film identity outranks the mixed auction mannequin."
+        },
+        {
+          "attemptId": "v169-apone-west-01",
+          "index": 2,
+          "subjectId": "sergeant_apone",
+          "role": "Secondary-hosted live-action frame: face, helmet camera and microphone. Film identity outranks the mixed auction mannequin."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/apone-propstore-00.jpg",
+      "sha256": "c48720010d90d226c56970299e0280683d4da9a3101201f39026aaa446736497",
+      "bytes": 2648874,
+      "inspectedBeforeGeneration": true,
+      "kind": "external",
+      "isPhotographicReference": true,
+      "sourceUrl": "https://images.propstore.com/2253756b8a258909187fa014ad0a8429.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-20-sergeant-apones-al-matthews-screen-matched-uscm-armour/",
+      "uses": [
+        {
+          "attemptId": "v169-apone-east-01",
+          "index": 3,
+          "subjectId": "sergeant_apone",
+          "role": "Primary auction photo: Apone torso/back/shoulders only. Display jacket, greaves, replica helmet and accessories are mixed; not all are Apone screen-matched."
+        },
+        {
+          "attemptId": "v169-apone-west-01",
+          "index": 3,
+          "subjectId": "sergeant_apone",
+          "role": "Primary auction photo: Apone torso/back/shoulders only. Display jacket, greaves, replica helmet and accessories are mixed; not all are Apone screen-matched."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/neca-arsenal.jpg",
+      "sha256": "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519",
+      "bytes": 392837,
+      "inspectedBeforeGeneration": true,
+      "kind": "external",
+      "isPhotographicReference": true,
+      "sourceUrl": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg",
+      "pageUrl": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg",
+      "uses": [
+        {
+          "attemptId": "v169-apone-east-01",
+          "index": 4,
+          "subjectId": "sergeant_apone",
+          "role": "Licensed miniature reference; top-left M41A shape only, no muzzle flame or other weapons."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e",
+      "bytes": 1118813,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "uses": [
+        {
+          "attemptId": "v169-apone-east-01",
+          "index": 5,
+          "subjectId": "sergeant_apone",
+          "role": "Existing camera and painted material style guide only; identity and costume not copied"
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-b9430ae0-aa1d-4c18-b5c3-9402860fdb09.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f",
+      "bytes": 1082899,
+      "inspectedBeforeGeneration": true,
+      "kind": "generated",
+      "isPhotographicReference": false,
+      "sourceAttemptId": "v169-apone-east-01",
+      "uses": [
+        {
+          "attemptId": "v169-apone-west-01",
+          "index": 1,
+          "subjectId": "sergeant_apone",
+          "role": "Selected east output of same Apone character, independently authored opposite flank; not a pixel reflection"
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/m41a-lot8-1.jpg",
+      "sha256": "ebbfdabc2206f7257e53e68a587008e5b293ffa9b88312b57fc197eb6dbe75c6",
+      "bytes": 687453,
+      "inspectedBeforeGeneration": true,
+      "kind": "external",
+      "isPhotographicReference": true,
+      "sourceUrl": "https://images.propstore.com/2cbb5fe33a44037104b12fc0d12f34c3.jpg",
+      "pageUrl": "https://propstore.com/product/aliens-1986/lot-8-m41a-pulse-rifle/",
+      "uses": [
+        {
+          "attemptId": "v169-apone-west-01",
+          "index": 4,
+          "subjectId": "sergeant_apone",
+          "role": "Primary auction photograph of reverse side of production resin M41A; weapon shape reference, not attribution to Apone."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "sha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4",
+      "bytes": 1192987,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "uses": [
+        {
+          "attemptId": "v169-apone-west-01",
+          "index": 5,
+          "subjectId": "sergeant_apone",
+          "role": "Existing camera and painted material style guide only; identity and costume not copied"
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/arch_synth_2122.png",
+      "sha256": "6b07f94da4528be516ba9ae15b033b0dea5ada1e3250af5b58e2b6534ab8bd83",
+      "bytes": 508052,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/characters/individual_v145/arch_synth_2122.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v145/arch_synth_2122.png",
+      "uses": [
+        {
+          "attemptId": "v169-synth-east-01",
+          "index": 1,
+          "subjectId": "arch_synth_2122",
+          "role": "Existing original game identity, blue-gray costume, face/hair and patch layout."
+        },
+        {
+          "attemptId": "v169-synth-west-01",
+          "index": 2,
+          "subjectId": "arch_synth_2122",
+          "role": "Existing original game identity, blue-gray costume, face/hair and patch layout."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/weapons/individual_v145/weapon_cattle_prod.png",
+      "sha256": "d14231558032d83961af3e1ec144fb507f231cdfc668f44a56e99498b02fcaeb",
+      "bytes": 435597,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/weapons/individual_v145/weapon_cattle_prod.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/weapons/individual_v145/weapon_cattle_prod.png",
+      "uses": [
+        {
+          "attemptId": "v169-synth-east-01",
+          "index": 2,
+          "subjectId": "arch_synth_2122",
+          "role": "Existing game cattle-prod shape and material reference; no new canonical prop certification."
+        },
+        {
+          "attemptId": "v169-synth-west-01",
+          "index": 3,
+          "subjectId": "arch_synth_2122",
+          "role": "Existing game cattle-prod shape and material reference; no new canonical prop certification."
+        },
+        {
+          "attemptId": "v169-synth-west-03",
+          "index": 3,
+          "subjectId": "arch_synth_2122",
+          "role": "Existing game cattle-prod shape and material reference; no new canonical prop certification."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+      "bytes": 716654,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "uses": [
+        {
+          "attemptId": "v169-synth-east-01",
+          "index": 3,
+          "subjectId": "arch_synth_2122",
+          "role": "Existing elevated east-facing camera, proportions and painted material style only; beige identity and equipment excluded."
+        },
+        {
+          "attemptId": "v169-colon-east-01",
+          "index": 2,
+          "subjectId": "pnj_colon_survivant",
+          "role": "Existing game three-quarter camera and painted material style guide only; identity and beige costume explicitly excluded."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/synth-reference-work/suit-0.jpg",
+      "sha256": "e2c0e45116e9c61ab5eedd3b1f5f3321a208f8567232e05da756e5b6b8855152",
+      "bytes": 2084380,
+      "inspectedBeforeGeneration": true,
+      "kind": "external",
+      "isPhotographicReference": true,
+      "sourceUrl": "https://images.propstore.com/cc284bbb5c2a34678e4aacd4453280f3.jpg",
+      "pageUrl": "https://propstore.com/product/alien-1979/lot-6-ashs-ian-holm-nostromo-flight-suit/",
+      "uses": [
+        {
+          "attemptId": "v169-synth-east-01",
+          "index": 4,
+          "subjectId": "arch_synth_2122",
+          "role": "Primary production costume photograph: fabric and zipped-pocket construction only; original blue-gray game costume is retained."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+      "bytes": 1827988,
+      "inspectedBeforeGeneration": true,
+      "kind": "generated",
+      "isPhotographicReference": false,
+      "sourceAttemptId": "v169-synth-east-01",
+      "uses": [
+        {
+          "attemptId": "v169-synth-west-01",
+          "index": 1,
+          "subjectId": "arch_synth_2122",
+          "role": "Selected east view of the same original synthetic: identity, costume and equipment continuity; opposite flank must be newly authored."
+        },
+        {
+          "attemptId": "v169-synth-west-02",
+          "index": 2,
+          "subjectId": "arch_synth_2122",
+          "role": "Selected east view of the same original synthetic: identity, costume and equipment continuity; opposite flank must be newly authored."
+        },
+        {
+          "attemptId": "v169-synth-west-03",
+          "index": 1,
+          "subjectId": "arch_synth_2122",
+          "role": "Selected east view of the same original synthetic: identity, costume and equipment continuity; opposite flank must be newly authored."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c",
+      "bytes": 722079,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "uses": [
+        {
+          "attemptId": "v169-synth-west-01",
+          "index": 4,
+          "subjectId": "arch_synth_2122",
+          "role": "Existing elevated west-facing camera and stance only; beige identity and equipment excluded."
+        },
+        {
+          "attemptId": "v169-synth-west-03",
+          "index": 2,
+          "subjectId": "arch_synth_2122",
+          "role": "Existing elevated west-facing camera and stance only; beige identity and equipment excluded."
+        },
+        {
+          "attemptId": "v169-colon-west-01",
+          "index": 3,
+          "subjectId": "pnj_colon_survivant",
+          "role": "Existing game three-quarter camera and painted material style guide only; identity and beige costume explicitly excluded."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-edcc8bc6-a1da-4b74-b89a-80df8834f2b1.png",
+      "sha256": "3fc674dc5ed5fa0f4ce6397ba21a616aeba763cd11b803b7f9459075349c8238",
+      "bytes": 1843738,
+      "inspectedBeforeGeneration": true,
+      "kind": "generated",
+      "isPhotographicReference": false,
+      "sourceAttemptId": "v169-synth-west-01",
+      "uses": [
+        {
+          "attemptId": "v169-synth-west-02",
+          "index": 1,
+          "subjectId": "arch_synth_2122",
+          "role": "Rejected west output used as the correction target; handedness is explicitly identified as incorrect."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/pnj_colon_survivant.png",
+      "sha256": "cb85a4cec1b3fa2c380af481b9f3ea1be572e1a7a2c633ec0f6c01bd2ae0dea3",
+      "bytes": 459634,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/characters/individual_v145/pnj_colon_survivant.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v145/pnj_colon_survivant.png",
+      "uses": [
+        {
+          "attemptId": "v169-colon-east-01",
+          "index": 1,
+          "subjectId": "pnj_colon_survivant",
+          "role": "Original generated ORI identity, costume, left-sleeve badge and materials; inspected overhead source, not a film frame."
+        },
+        {
+          "attemptId": "v169-colon-west-01",
+          "index": 2,
+          "subjectId": "pnj_colon_survivant",
+          "role": "Original generated ORI identity, costume, left-sleeve badge and materials; inspected overhead source, not a film frame."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-fa4f15c1-1871-475b-93a6-58f5eb84db28.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34",
+      "bytes": 1682995,
+      "inspectedBeforeGeneration": true,
+      "kind": "generated",
+      "isPhotographicReference": false,
+      "sourceAttemptId": "v169-colon-east-01",
+      "uses": [
+        {
+          "attemptId": "v169-colon-west-01",
+          "index": 1,
+          "subjectId": "pnj_colon_survivant",
+          "role": "Selected newly generated east view of this same original colonist; inspected prior to requesting independently authored opposite flank."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "sha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d",
+      "bytes": 1705973,
+      "inspectedBeforeGeneration": true,
+      "kind": "repository",
+      "isPhotographicReference": false,
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "uses": [
+        {
+          "attemptId": "v169-mantis-west-01",
+          "index": 1,
+          "subjectId": "fr_mantis_neca_2016",
+          "role": "Existing game identity reference"
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-0.jpg",
+      "sha256": "0d4cc0964042d841f7a512ce470dd67a18bf9e618bc541228a6eabf540ad6dd1",
+      "bytes": 160170,
+      "inspectedBeforeGeneration": true,
+      "kind": "external",
+      "isPhotographicReference": true,
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis2-.jpg",
+      "pageUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+      "uses": [
+        {
+          "attemptId": "v169-mantis-west-01",
+          "index": 2,
+          "subjectId": "fr_mantis_neca_2016",
+          "role": "Manufacturer sculpt front view: NECA Mantis Alien, 2016 Kenner Tribute Series 10."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-1.jpg",
+      "sha256": "a6dadc19b69a0a2ab0333505ebadb7df824b127e997622e118e44c7adf98c871",
+      "bytes": 207509,
+      "inspectedBeforeGeneration": true,
+      "kind": "external",
+      "isPhotographicReference": true,
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis3-.jpg",
+      "pageUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+      "uses": [
+        {
+          "attemptId": "v169-mantis-west-01",
+          "index": 3,
+          "subjectId": "fr_mantis_neca_2016",
+          "role": "Manufacturer sculpt profile: crown, sickle arms, two legs, shoulder struts and tail."
+        }
+      ]
+    },
+    {
+      "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-2.jpg",
+      "sha256": "172cdcc085f2c3619dc0a878fbb70cbbe561f459db84e72a02d91abe1baeee48",
+      "bytes": 187952,
+      "inspectedBeforeGeneration": true,
+      "kind": "external",
+      "isPhotographicReference": true,
+      "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis5-.jpg",
+      "pageUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+      "uses": [
+        {
+          "attemptId": "v169-mantis-west-01",
+          "index": 4,
+          "subjectId": "fr_mantis_neca_2016",
+          "role": "Manufacturer sculpt rear/left side: unseen flank, tail and plates."
+        }
+      ]
+    }
+  ],
+  "sourceReviews": {
+    "root": {
+      "primaryPages": [
+        "https://propstore.com/product/aliens-1986/lot-20-sergeant-apones-al-matthews-screen-matched-uscm-armour/",
+        "https://propstore.com/product/aliens-1986/lot-8-m41a-pulse-rifle/",
+        "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey"
+      ],
+      "externalPhotographsPublished": false,
+      "filmStillHost": "Secondary website; frame identification is separate from costume provenance",
+      "mixedDisplayCaveat": "Only actual Apone armour components specifically attributed by the Propstore lot are treated as screen-matched.",
+      "m41aPostEastQA": {
+        "path": "/workspace/scratch/7cd5a431ff17/reference-work/m41a-lot8-0.jpg",
+        "sourceUrl": "https://images.propstore.com/4536cf0c1321fd7f214aaa34394b4816.jpg",
+        "sha256": "df1f53012209c1bf4c4bbb4e2d53fe5f524e4b16fae99aeaf5bf8e59d7ce31c0",
+        "inspected": true,
+        "providedToGeneration": false,
+        "purpose": "Checked upper barrel/receiver proportions after east generation; no unjustified long barrel edit made."
+      },
+      "mantisCamera": "Maintain slight oblique V155 camera; null angle, not a certified 35-degree view."
+    },
+    "synth": {
+      "primarySourceRead": {
+        "url": "https://propstore.com/product/alien-1979/lot-6-ashs-ian-holm-nostromo-flight-suit/",
+        "webRef": "turn269185724view0",
+        "readingDate": "2026-12-15",
+        "factsUsed": "The page describes nylon canvas, multiple zipped pockets, shoulder patches on both sleeves and a left-breast wings patch. These support the costume family; they do not prove the generated original archetype is Ash."
+      },
+      "primaryPhotographsInspected": [
+        {
+          "path": "/workspace/scratch/7cd5a431ff17/synth-reference-work/suit-0.jpg",
+          "url": "https://images.propstore.com/cc284bbb5c2a34678e4aacd4453280f3.jpg",
+          "observations": "Oblique frontal production suit: olive/gray-green fabric, center zipper, large diagonal zipped chest pockets, long sleeves, sleeve patches, left-breast wings; no face or boots shown."
+        },
+        {
+          "path": "/workspace/scratch/7cd5a431ff17/synth-reference-work/suit-1.jpg",
+          "url": "https://images.propstore.com/e20ef59b9bfdfed176375946bdff8d76.jpg",
+          "observations": "Frontal production suit confirms pocket and patch arrangement and differs from pre-existing gray-blue game treatment."
+        }
+      ],
+      "downloadedButNotUsedOrVisuallyReviewed": [
+        "/workspace/scratch/7cd5a431ff17/synth-reference-work/suit-2.jpg"
+      ],
+      "scope": "Photographs stay outside the repository. Only suit-0 was supplied as image input, on the east attempt. All generated delivered PNG bytes are untouched."
+    },
+    "colon": {
+      "originalIdentityFile": "assets/characters/individual_v145/pnj_colon_survivant.png",
+      "originalIdentitySha256": "cb85a4cec1b3fa2c380af481b9f3ea1be572e1a7a2c633ec0f6c01bd2ae0dea3",
+      "originalStatus": "Anonymous original NPC; prior face was invisible overhead. New face/front are reconstructed, not a likeness of an actor.",
+      "asymmetry": "The badge visible on the north-side arm of the overhead east-facing original was interpreted as anatomical LEFT. That established original left sleeve patch stays on that side in both new views.",
+      "primarySourcesReadThisPass": [
+        {
+          "url": "https://ukm.propstoreauction.com/lot-details/index/catalog/232/lot/56650/Lot-121-Alien-Aliens-Collection-Auction-Technician-Shirt-and-Trousers",
+          "webRef": "turn688092422view0",
+          "mode": "text read only",
+          "supports": "Production civilian work shirt and trousers were blue synthetic woven fibres."
+        },
+        {
+          "url": "https://propstore.com/product/aliens-1986/lot-651-harry-harris-collection-acheron-colony-badge/",
+          "webRef": "turn688092422view1",
+          "mode": "text read only",
+          "supports": "Acheron colony badge was acrylic, with Weyland-Yutani logo and colony name, worn on shirts in the special edition."
+        }
+      ],
+      "sourceCaveat": "The existing generated soft Hadley's Hope sleeve patch is an ORI costume detail; it does not match the cited acrylic Acheron film badge. The new views preserve the established game character without promoting that patch to film accuracy. The fabric appears denim-like rather than a certified copy of the documented synthetic woven uniform. No web photograph was passed to generation or copied into the repository."
+    }
+  }
+}

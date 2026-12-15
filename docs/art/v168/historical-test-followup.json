@@ -1,0 +1,37 @@
+{
+  "version": 168,
+  "initialReport": "docs/art/v168/node-validation-initial.json",
+  "reason": "A V160 missing-west assertion used the current registry after V168 added Rhino west.",
+  "changes": [
+    "Bound V160 projection and heading assertions to the catalogue through lot160.",
+    "Exercise the existing renderer factory with that dated catalogue: absent west returns false and draws nothing, with east ready.",
+    "Keep current production renderer checks and V168 authored-west checks."
+  ],
+  "productionLogicChangedByThisFix": false,
+  "targetedCommand": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "prototype/individual-sprites-v160.test.mjs",
+    "prototype/individual-sprites-v168.test.mjs"
+  ],
+  "targetedReportedBy": "v168_inventory",
+  "targetedResult": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "files": [
+    {
+      "path": "prototype/individual-sprites-v160.test.mjs",
+      "sha256": "19501037fb8ed8b88d7940ff7dfdfa3c1890c6882b120593f047e9776fbf6926"
+    },
+    {
+      "path": "prototype/individual-sprites-v168.test.mjs",
+      "sha256": "c342174b708dff13610c6cdf1e12790d1611eceb1bca1d6314228186007b39ad"
+    }
+  ],
+  "completeSuiteFollowup": "docs/art/v168/node-validation.json"
+}

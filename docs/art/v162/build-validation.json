@@ -1,0 +1,237 @@
+{
+  "version": 162,
+  "passed": true,
+  "web": true,
+  "standalonePages": 6,
+  "assetHashChecks": 20,
+  "uniqueFileAndBuildHashChecks": 20,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_web.py"
+      ],
+      "exitCode": 0,
+      "seconds": 1.64,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 4.23,
+      "stdout": "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Accueil.html — 150 modules, 232 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 4.3,
+      "stdout": "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Marine.html — 100 modules, 261 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.12,
+      "stdout": "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 2.95,
+      "stdout": "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Individuels.html — 62 modules, 209 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.49,
+      "stdout": "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor.html — 149 modules, 705 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "seconds": 7.1,
+      "stdout": "/workspace/scratch/2169bfb9f440/v162/builds/Aliens-Survivor-Expeditions.html — 203 modules, 474 ressources de module\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+      "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_west.png",
+      "sha256": "597160cfb7a0e02a06c418b07203595006fb028315259edbbea00ca795a3ca1c"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+      "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+      "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_west.png",
+      "sha256": "597160cfb7a0e02a06c418b07203595006fb028315259edbbea00ca795a3ca1c"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+      "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+      "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_west.png",
+      "sha256": "597160cfb7a0e02a06c418b07203595006fb028315259edbbea00ca795a3ca1c"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+      "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+      "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_west.png",
+      "sha256": "597160cfb7a0e02a06c418b07203595006fb028315259edbbea00ca795a3ca1c"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+      "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a"
+    }
+  ],
+  "webRuntimeModuleChecks": [
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "4b8daceac19391d8386f3bd4957ccecff072f94f1269d94b6f5ce4500b71fb06"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v162.mjs",
+      "sha256": "84ebc184ec686bd158d5905d779c8444e42aef7cb4f106059036437099a4e55f"
+    },
+    {
+      "path": "prototype/npc-art-v162.mjs",
+      "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+    },
+    {
+      "path": "prototype/contenu-lot3-v142.mjs",
+      "sha256": "45d30872e0ce9a656613208e75adaf8dded66ba04d6058f47e12699cd247d155"
+    },
+    {
+      "path": "prototype/contenu-lot4-v143.mjs",
+      "sha256": "311bc8e4d91cd15e6ab2ea22e89a17a47ecca89c75a686dca75e8beba821d097"
+    },
+    {
+      "path": "prototype/mission-projection.mjs",
+      "sha256": "a97897d66ee04dc82a1f7a3121bcefd52ac82d0274a09725a73b0df3d2f32ddd"
+    },
+    {
+      "path": "prototype/view.mjs",
+      "sha256": "2fca4e873c57ca95922199f08bc0780392f0cbc1b851bc0d6b3f1bcee88d50ed"
+    }
+  ],
+  "limitations": [
+    "Standalone files built and exact image bytes verified. No interactive browser or device playtest is claimed."
+  ]
+}

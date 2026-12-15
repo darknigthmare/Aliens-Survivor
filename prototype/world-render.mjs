@@ -1,3 +1,4 @@
+import {placeLabel} from "./mission-frame.mjs";
 import {loadHiveModules,drawHiveModule} from "./hive-modules.mjs";
 import {andyStation,andyAtConsole,liftWait} from "./world-renaissance.mjs";
 import {loadRainSprites,drawRainExplorer} from "./rain.mjs";
@@ -10,12 +11,14 @@ import {hadleyWeather,updateRadio} from "./world-atmosphere.mjs";
 import {drawHadleyLight,drawMist,drawVentWarning,drawVentPin,ventPin} from "./world-atmosphere-art.mjs";
 import {drawDefense,drawDefenseMap} from "./world-defense-art.mjs";
 import {boardingFrame,drawBoarding} from "./world-boarding-art.mjs";
+import {groundScale, setContextProjection, contextProjection, drawUpright, worldToScreen, depthSorted} from "./mission-projection.mjs";
 import {drawFieldMarine} from "./world-crew-art.mjs";
 import {drawCrowd} from "./world-crowd-art.mjs";
 import {drawConvoy} from "./world-relief-art.mjs";
 import {drawConvoyRoute,drawConvoyRouteMap} from "./world-convoy-art.mjs";
 import {drawDriver} from "./world-driver-art.mjs";
 import {drawGrid} from "./world-grid-art.mjs";
+import {drawGenerator} from "./world-generator-art.mjs";
 import {drawStretcher} from "./world-stretcher-art.mjs";
 import {drawColony} from "./world-colony-art.mjs";
 import {drawWorks,drawWorksFloor} from "./world-works-art.mjs";
@@ -40,6 +43,10 @@ import {trackerScan} from "./world-tracker.mjs";
 import {WEAPON_DEFS} from "./core.mjs";
 import {drawVehicle,loadVehicleArt,VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {loadMarineSprites,drawMarine} from "./marine.mjs";
+import {drawLoaderStrike} from "./world-loader-combat.mjs";
+import {isHadleyUplink,uplinkVisible,uplinkReady,drawHadleyUplink} from "./world-uplink-v155.mjs";
+import {drawVehicleTransitions} from "./world-vehicle-fx-v156.mjs";
+import {isProcessorCooling,coolingTowerLayout,coolingTowerVisible,coolingTowerReady,drawProcessorCooling} from "./world-cooling-v156.mjs";
 
 function image(url){const im=new Image();im.src=url;return im;}
 export function loadWorldArt(firstWorld){
@@ -138,7 +145,9 @@ export function sceneryFor(zone,c){
   const region={x:c.x-52,y:c.y-52,w:c.w+104,h:c.h+104};
   const next={x:c.x-16,y:c.y-16,right:c.x+c.w+16,bottom:c.y+c.h+16,
     count:zone.props.length+zone.walls.length,
-    props:zone.props.filter(p=>visible(p.x,p.y,p.w,p.h,region)),
+    props:zone.props.filter(p=>visible(p.x,p.y,p.w,p.h,region)||
+      (isHadleyUplink(p)&&uplinkVisible(p,region,"three-quarter"))||
+      (isProcessorCooling(p)&&coolingTowerVisible(p,region))),
     walls:zone.walls.filter(([x,y,w,h])=>visible(x+w/2,y+h/2,w,h,region))};
   neighborhoods.set(zone,next);
   return next;
@@ -158,13 +167,13 @@ function pattern(ctx,art,im,metres,box){
 }
 
 export function cameraFor(zone,state,width,height){
-  const v=activeVehicle(state),subject=actor(state);
+  const v=activeVehicle(state),subject=actor(state),verticalScale=groundScale(state.viewProjection);
   // Fill the viewport with the illustrated room and follow the actor on its cropped axis.
-  const scale=zone.backdrop ? Math.max(32,width/zone.w,height/zone.h) :
+  const scale=zone.backdrop ? Math.max(32,width/zone.w,height/(zone.h*verticalScale)) :
     v?.airborne?2.7:v?.kind==="loader"?Math.max(14,Math.min(22,width/16)):v?7:zone.exterior?14:25;
-  const w=width/scale,h=height/scale;
+  const w=width/scale,h=height/(scale*verticalScale);
   function edge(position,range,full){return full<range?(full-range)/2:Math.max(0,Math.min(full-range,position-range/2));}
-  return {x:edge(subject.x,w,zone.w),y:edge(subject.y,h,zone.h),w,h,scale};
+  return {x:edge(subject.x,w,zone.w),y:edge(subject.y,h,zone.h),w,h,scale,verticalScale};
 }
 const aliases={crate:"archive_sealed",beacon:"relay_online",building:"roof",medbay:"bed",cryopod:"pod",field:"wheat",grate:"deck_grate",vent:"deck_grate"};
 const roadbed=new Set(["road","path","pad","landingPad","water","wheat","field"]);
@@ -179,21 +188,23 @@ const grounds=new WeakMap();
 function cachedGround(ctx,art,s,zone){
   if(typeof OffscreenCanvas==="undefined"||!ready(art.tiles.wetScree)||
      !ready(art.tiles.colonyDeck)||!ready(art.tiles.wetConcrete))return false;
-  const {a:scale,e,f}=ctx.getTransform(),w=ctx.canvas.width,h=ctx.canvas.height;
+  const {a:scale,d:scaleY,e,f}=ctx.getTransform(),w=ctx.canvas.width,h=ctx.canvas.height;
   const x=-e,y=-f,pad=104;
-  if((w+pad*2)*(h+pad*2)>2600000||!(scale>0))return false;
+  if((w+pad*2)*(h+pad*2)>2600000||!(scale>0)||!(scaleY>0))return false;
   let g=grounds.get(ctx);
-  if(!g||g.scale!==scale||g.w!==w||g.h!==h||g.art!==art||g.zone!==zone||g.ctx.isContextLost?.()){
+  if(!g||g.scale!==scale||g.scaleY!==scaleY||g.w!==w||g.h!==h||g.art!==art||g.zone!==zone||g.ctx.isContextLost?.()){
     const tile=new OffscreenCanvas(w+pad*2,h+pad*2);
     const context=tile.getContext("2d",{alpha:false});
     if(!context)return false;
-    g={ctx:context,tile,scale,w,h,zone,art,x:Infinity,y:Infinity};
+    g={ctx:context,tile,scale,scaleY,w,h,zone,art,x:Infinity,y:Infinity};
     grounds.set(ctx,g);
   }
   if(x<g.x+1||y<g.y+1||x+w>g.x+g.tile.width-1||y+h>g.y+g.tile.height-1){
     g.x=Math.floor(x)-pad;g.y=Math.floor(y)-pad;
-    const rect={x:g.x/scale,y:g.y/scale,w:g.tile.width/scale,h:g.tile.height/scale};
-    g.ctx.setTransform(scale,0,0,scale,-g.x,-g.y);
+    // Both axes belong to the projected ground. A square-pixel cache still
+    // needs the camera's vertical scale for its world bounds and road paint.
+    const rect={x:g.x/scale,y:g.y/scaleY,w:g.tile.width/scale,h:g.tile.height/scaleY};
+    g.ctx.setTransform(scale,0,0,scaleY,-g.x,-g.y);
     g.ctx.fillStyle=palette[zone.theme];g.ctx.fillRect(rect.x,rect.y,rect.w,rect.h);
     pattern(g.ctx,art,art.tiles.wetScree,17,[rect.x,rect.y,rect.w,rect.h]);
     roadLayer(g.ctx,zone,art,s,rect);
@@ -248,10 +259,10 @@ function enemy(ctx,e,state,art,i){
   const creatureId=filmCreatureForWorld(state.worldId,e.kind);
   if(creatureId) {
     const frames=loadFilmCreature(creatureId);
-    if(drawFilmCreature(ctx,e,state.tick,frames,creatureId,{reduced:refreshFieldSettings()}))return;
+    if(drawUpright(ctx,e.x,e.y,()=>drawFilmCreature(ctx,e,state.tick,frames,creatureId,{reduced:refreshFieldSettings()})))return;
     // Missing/pending textures use the species' procedural prototype silhouette,
     // rather than relabelling the ribbed 1986 Warrior as another film's adult.
-    const type={runner:"fr_runner",big_chap:"fr_big_chap",protomorph:"fr_protomorph",stompy:"fr_big_chap"}[creatureId];
+    const type={runner:"fr_runner",big_chap:"fr_big_chap",protomorph:"fr_protomorph",stompy:"fr_isolation_drone"}[creatureId];
     const a=e.heading??0,target={x:e.x+Math.cos(a),y:e.y+Math.sin(a)};
     drawFranchiseEnemy(ctx,{...e,type,r:.55},target,state.tick);
     return;
@@ -261,6 +272,9 @@ function enemy(ctx,e,state,art,i){
     ctx.save();ctx.translate(e.x,e.y);ctx.scale(WARRIOR_METRES_PER_PIXEL,WARRIOR_METRES_PER_PIXEL);
     drawWarrior(ctx,{x:0,y:0,r:11,motion:e.motion},art.warriors);ctx.restore();
     return;
+  }
+  if(e.kind?.startsWith("fr_")){
+    const a=e.heading??0;drawFranchiseEnemy(ctx,{...e,type:e.kind,r:e.r??.55},{x:e.x+Math.cos(a),y:e.y+Math.sin(a)},state.tick);return;
   }
   const phase=e.moving && (Math.floor(state.time*6+i)%2);
   if(e.kind==="romulus_hugger") {
@@ -282,6 +296,7 @@ function enemy(ctx,e,state,art,i){
 }
 
 export function drawScene(ctx,width,height,world,s,art,destination){
+  setContextProjection(ctx,s.viewProjection);
   if(world.id==="renaissance" && !art.renaissance) loadRenaissanceArt(art);
   if((world.site??world.id)==="hadley"&&!art.tiles.wetScree)loadHadleyArt(art);
   if(world.survey && !art.tiles.lv223_scree)loadSurveyArt(art);
@@ -295,7 +310,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(sky)updateSpatialAudio(s,zone,sky);
   if(zone.theme==="hive")art.hive??=loadHiveModules();
   ctx.fillStyle="#0c1416";ctx.fillRect(0,0,width,height);
-  ctx.save();ctx.scale(c.scale,c.scale);ctx.translate(-c.x,-c.y);
+  ctx.save();ctx.scale(c.scale,c.scale*c.verticalScale);ctx.translate(-c.x,-c.y);
   ctx.beginPath();ctx.rect(0,0,zone.w,zone.h);ctx.clip();
   const alien=zone.theme==="derelict"||zone.theme==="hive";
   if(!sky||zone.id!=="lv426"||transition||!cachedGround(ctx,art,s,zone)){
@@ -311,9 +326,15 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     roadLayer(ctx,scenery,art,s,c);
   }
   if(sky&&zone.exterior)drawWetGround(ctx,scenery,c,sky);
+  const uplink=scenery.props.find(isHadleyUplink);
+  const illustratedUplink=uplink&&uplinkReady(uplink,contextProjection(ctx))?uplink:null;
   for(const rect of scenery.walls){
     if(zone.scenicWalls?.has(rect))continue;
     const [x,y,w,h]=rect;
+    // The dedicated transparent tower replaces only this wall's generic paint.
+    // Keep the solid rectangle in the world for collisions and the chart.
+    if(illustratedUplink&&x===illustratedUplink.x-illustratedUplink.w/2&&y===illustratedUplink.y-illustratedUplink.h/2&&
+      w===illustratedUplink.w&&h===illustratedUplink.h)continue;
     if(!visible(x+w/2,y+h/2,w,h,c))continue;
     ctx.fillStyle=zone.exterior?"#34403f":alien?"#151a18":"#1c2a2d";ctx.fillRect(x,y,w,h);
     if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
@@ -343,7 +364,22 @@ export function drawScene(ctx,width,height,world,s,art,destination){
         drawHiveModule(ctx,art.hive,piece.kind,piece.x,piece.y,piece.width,piece.angle||0);
     }
   }
+  const elevatedScenery=[];
   for(const p of scenery.props){
+    if(isProcessorCooling(p)&&coolingTowerVisible(p,c,contextProjection(ctx))&&coolingTowerReady(p,contextProjection(ctx))){
+      elevatedScenery.push({y:coolingTowerLayout(p,contextProjection(ctx)).depth,draw:()=>drawProcessorCooling(ctx,p)});
+      // Retain the processor's existing roof, solid footprint and all entrances.
+    }
+    if(isHadleyUplink(p)){
+      const projection=contextProjection(ctx);
+      if(!uplinkVisible(p,c,projection))continue;
+      if(projection==="three-quarter"&&uplinkReady(p,projection)){
+        elevatedScenery.push({y:p.y+p.h/2,draw:()=>drawHadleyUplink(ctx,p)});
+        continue;
+      }
+      if(drawHadleyUplink(ctx,p))continue;
+      // The existing roof remains visible while the dedicated image loads.
+    }
     if(zone.theme==="hive" && p.kind==="rib" && ready(art.hive?.resin_column)){
       if(!visible(p.x,p.y,p.w,p.h,c))continue;
       // Repeat full pieces inside the existing solid rectangle. Their artwork
@@ -372,6 +408,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   const light=sky&&shadowSource(s,c,scenery);
   if(sky){
     drawHadleyLight(ctx,s,zone,c,sky,scenery);
+    if(zone.exterior)drawVehicleTransitions(ctx,s,c,sky);
     if(zone.exterior)for(const vehicle of s.vehicles){
       if(vehicle.zone===s.zone&&visible(vehicle.x,vehicle.y,42,42,c))drawVehicleGround(ctx,vehicle,sky);
     }
@@ -406,29 +443,45 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const liftClosed=world.id==="renaissance" && (!s.checked.includes(2) || liftWait(s)>0);
     marker(ctx,ex.x,ex.y,liftClosed?"#b99167":"#a0e67e",c.scale,8);
   }
+  if(s.campaign)drawHordeSignals(ctx,s,null,c,refreshFieldSettings()); // BL-LORE-18 : coffres d'élite de la campagne.
   if(s.works)drawWorksFloor(ctx,s,c,sky.reduced);
   if(s.freight)drawFreight(ctx,world,s,c,art.props.freightCase,refreshFieldSettings());
   if(s.defense)drawDefense(ctx,world,s,zone,c,refreshFieldSettings());
   if(s.incident)drawIncident(ctx,world,s,zone,c,refreshFieldSettings());
   if(s.colony)drawColony(ctx,world,s,zone,c,sky.reduced);
   if(s.grid)drawGrid(ctx,s,c,refreshFieldSettings());
+  const generatorOverlays=[];
+  if(s.career)drawGenerator(ctx,s,c,sky.reduced,
+    (y,draw)=>elevatedScenery.push({y,draw}),draw=>generatorOverlays.push(draw));
   if(s.frontier)drawFrontier(ctx,s,c,refreshFieldSettings());
   if(sky&&s.pack?.warning?.zone===s.zone)drawVentWarning(ctx,s.pack.warning,c,sky);
-  const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);};
+  // The cutaway scenery is painted on its ground footprint. Bodies and vehicles
+  // are sorted separately by support point, never by the end of a long tail.
+  const actorPaints=[...elevatedScenery],oblique=contextProjection(ctx)==="three-quarter";
+  const paintActor=(y,draw)=>oblique?actorPaints.push({y,draw}):draw();
+  const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,12,12/c.verticalScale,c))paintActor(e.y,()=>enemy(ctx,e,s,art,i));};
   s.enemies.forEach(drawContact);
   s.pack?.enemies.forEach(drawContact);
   // v1.24 Expédition de survie : contacts de la horde et traceurs du tir automatique.
   if (s.horde) {
-    drawCrowd(ctx,s,art,c,enemy);
+    if(oblique)s.horde.enemies.forEach((e,i)=>{
+      if(e.zone!==s.zone||!visible(e.x,e.y,12,12/c.verticalScale,c))return;
+      paintActor(e.y,()=>{ctx.save();if(e.elite){
+        ctx.strokeStyle="#ff8a5c";ctx.lineWidth=Math.max(.08,2/c.scale);ctx.beginPath();ctx.arc(e.x,e.y,1.3,0,Math.PI*2);ctx.stroke();
+        ctx.translate(e.x,e.y);ctx.scale(1.7,1.7);ctx.translate(-e.x,-e.y);
+      }enemy(ctx,e,s,art,i);ctx.restore();});
+    });else drawCrowd(ctx,s,art,c,enemy);
     ctx.save();ctx.strokeStyle="rgba(255,214,120,.85)";ctx.lineWidth=Math.max(.05,1.2/c.scale);
     for(const t of s.tracers??[]){ctx.beginPath();ctx.moveTo(t.x1,t.y1);ctx.lineTo(t.x2,t.y2);ctx.stroke();}
     ctx.restore();
+    drawLoaderStrike(ctx,s,refreshFieldSettings());
   }
   drawConvoy(ctx,s,c);
   if(s.driver)drawDriver(ctx,s,c);
   for(const vehicle of s.vehicles){
     const extent=vehicle.kind==="loader"?6:40;
     if(vehicle.zone!==s.zone||!visible(vehicle.x,vehicle.y,extent,extent,c))continue;
+    paintActor(vehicle.y,()=>{
     drawVehicle(ctx,vehicle,art.vehicles,vehicle.kind==="loader"?{
       occupied:transition?.v===vehicle?(transition.enter?transition.t>.77:transition.t<.27):v===vehicle,
       held:heldCrate(s),clamp:!!worksLoad(s),pilot:art.marine.torso.unarmed,
@@ -436,16 +489,21 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     }:undefined);
     if(sky)drawRunningLights(ctx,vehicle,v===vehicle,sky);
     if(s.freight&&vehicle.kind!=="loader")drawHold(ctx,s,vehicle,c,refreshFieldSettings());
+    // In the oblique view the hull is deferred into the depth-sorted queue.
+    // Keep its medical roof attachment in the same layer, above this hull
+    // and below later foreground actors. The dorsal order stays unchanged.
+    if(oblique&&s.medevac&&vehicle===v)drawMedevac(ctx,s,c,sky.reduced,art.vehicles);
+    });
   }
   if(s.works)drawWorks(ctx,s,c,sky.reduced);
-  if(s.medevac)drawMedevac(ctx,s,c,sky.reduced);
+  if(s.medevac&&!oblique)drawMedevac(ctx,s,c,sky.reduced);
   if(s.convoy)drawConvoyRoute(ctx,s,c);
   if(s.recovery)drawRecovery(ctx,world,s,zone,c,refreshFieldSettings());
-  if(transition)drawBoarding(ctx,transition,art.marine);
-  if(s.civilians)drawCivilians(ctx,world,s,zone,c,refreshFieldSettings(),transition);
+  if(transition)paintActor(s.player.y,()=>drawBoarding(ctx,transition,art.marine));
+  if(s.civilians)drawCivilians(ctx,world,s,zone,c,refreshFieldSettings(),transition,oblique?paintActor:undefined);
   if(s.stretcher)drawStretcher(ctx,s,c);
-  if(s.squad)drawSquad(ctx,s,zone,c,art.marine,refreshFieldSettings(),transition,light);
-  if(!v&&!transition){
+  if(s.squad)drawSquad(ctx,s,zone,c,art.marine,refreshFieldSettings(),transition,light,oblique?paintActor:undefined);
+  if(!v&&!transition)paintActor(s.player.y,()=>{
     const p=s.player;
     if(sky)crewShadow(ctx,p,light);
     ctx.save();ctx.translate(p.x,p.y);
@@ -475,7 +533,9 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       const clasp=s.enemies.find(e=>e.zone===s.zone && e.hunt?.phase==="attached");
       if(clasp)drawRomulusHugger(ctx,clasp,s.time,art.romulusHuggers,refreshFieldSettings());
     }
-  }
+  });
+  for(const item of depthSorted(actorPaints))item.draw();
+  for(const draw of generatorOverlays)draw();
   ctx.lineWidth=Math.max(.07,1.4/c.scale);ctx.strokeStyle="#ffcb72";
   for(const b of s.shots){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.018,b.y-b.vy*.018);ctx.stroke();}
   for(const hit of s.impacts){ctx.strokeStyle="#c2db6d";ctx.beginPath();ctx.arc(hit.x,hit.y,.25+(.24-hit.life)*3,0,2*Math.PI);ctx.stroke();}
@@ -497,8 +557,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   }
   ctx.restore();
   if(destination){
-    const px=(destination.x-c.x)*c.scale,py=(destination.y-c.y)*c.scale;
-    const sx=(actor(s).x-c.x)*c.scale,sy=(actor(s).y-c.y)*c.scale,dx=px-sx,dy=py-sy;
+    const {x:px,y:py}=worldToScreen(destination,c),{x:sx,y:sy}=worldToScreen(actor(s),c),dx=px-sx,dy=py-sy;
     if(px<18||py<18||px>width-18||py>height-18){
       const t=Math.min(dx>0?(width-18-sx)/dx:dx<0?(18-sx)/dx:Infinity,dy>0?(height-18-sy)/dy:dy<0?(18-sy)/dy:Infinity);
       ctx.save();ctx.translate(sx+dx*t,sy+dy*t);ctx.rotate(Math.atan2(dy,dx));ctx.fillStyle="#fac276";
@@ -546,7 +605,7 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   if(s.defense)drawDefenseMap(ctx,world,s,z,{scale,ox,oy});
   if(s.squad)drawAssignments(ctx,s,z,{scale,ox,oy});
   if(teamPlan)drawExpeditionPins(ctx,expeditionPins(world,s,z,w,h,{scale,ox,oy}),placed);
-  if(world.horde)for(const chest of s.horde.rewards.chests){
+  if(s.horde)for(const chest of s.horde.rewards.chests){
     if(chest.zone!==z.id)continue;
     const x=ox+chest.x*scale,y=oy+chest.y*scale;
     if(x<0||x>w||y<0||y>h)continue;
@@ -559,9 +618,11 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   }
   if(labels){
     for(const lm of z.landmarks){
-      const x=ox+lm.x*scale+5,y=oy+lm.y*scale-5,len=ctx.measureText(lm.label).width;
+      // BL-LORE-02 : nom neutre des lieux en campagne (cadre « Avant le film »).
+      const label=placeLabel(lm.label,!!s.career);
+      const x=ox+lm.x*scale+5,y=oy+lm.y*scale-5,len=ctx.measureText(label).width;
       if(x<3||x+len>w-2||y<18||y>h-20||placed.some(p=>Math.abs(y-p.y)<14&&x<p.x+p.len&&p.x<x+len))continue;
-      ctx.fillStyle="#142326dc";ctx.fillRect(x-2,y-10,len+4,13);ctx.fillStyle="#dfebde";ctx.fillText(lm.label,x,y);placed.push({x,y,len});
+      ctx.fillStyle="#142326dc";ctx.fillRect(x-2,y-10,len+4,13);ctx.fillStyle="#dfebde";ctx.fillText(label,x,y);placed.push({x,y,len});
     }
   }
   const magnitude=10**Math.floor(Math.log10(70/scale));

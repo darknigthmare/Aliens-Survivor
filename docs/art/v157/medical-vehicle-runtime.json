@@ -1,0 +1,120 @@
+{
+  "version": 157,
+  "backend": "@napi-rs/canvas, real drawScene, not browser",
+  "baselineCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+  "baselineRendererSha256": "7649b4b715ab7563a87eecf7871a1dfc0d0c4b13ee8d16c420d5ff7fc5e74b08",
+  "currentRendererSha256": "fb4e5a8c7a04211ea44d24e8ddaf3be6d710fcb130ac446c369bc2b769aeb388",
+  "vehicleRendererSha256": "a3fec744696c62a13d951b8faa41afb1fff1a970daae9407e816ddfd141b3f37",
+  "medicalRendererSha256": "0fde22d54f35e0b98f066a8b4909c2b1350cea667d15431955f9448a5f5a698a",
+  "sharedDependencies": "Both scene versions import the current actor modules; these fixtures use the unchanged V155/V156 east vehicle images.",
+  "defect": "Medical roof capsule was drawn immediately before deferred vehicle hulls in three-quarter view.",
+  "fix": "Queue the capsule in its carrying vehicle's depth callback and use that decoded image's medicalRoof point and upright transform. Preserve the dorsal paint sequence and placement.",
+  "testsBefore": {
+    "total": 3,
+    "passed": 1,
+    "failed": 2
+  },
+  "reports": [
+    {
+      "kind": "apc",
+      "label": "APC M577",
+      "viewProjection": "three-quarter",
+      "heading": 0,
+      "oldOrder": {
+        "capsule": 0,
+        "hull": 2
+      },
+      "newOrder": {
+        "capsule": 2,
+        "hull": 1
+      },
+      "changedPixels": 312,
+      "topdownChangedPixels": 0,
+      "camera": {
+        "x": 970.9142857142857,
+        "y": 396.24340473407347,
+        "w": 128.57142857142858,
+        "h": 129.513190531853,
+        "scale": 7,
+        "verticalScale": 0.573576436351046
+      },
+      "crop": {
+        "x": 370.00000000000034,
+        "y": 175.0000000000001,
+        "w": 160,
+        "h": 130
+      },
+      "saveUnchanged": true
+    },
+    {
+      "kind": "dropship",
+      "label": "Cheyenne posé",
+      "viewProjection": "three-quarter",
+      "heading": 0,
+      "oldOrder": {
+        "capsule": 0,
+        "hull": 2
+      },
+      "newOrder": {
+        "capsule": 2,
+        "hull": 1
+      },
+      "changedPixels": 945,
+      "topdownChangedPixels": 0,
+      "camera": {
+        "x": 978.9142857142857,
+        "y": 396.24340473407347,
+        "w": 128.57142857142858,
+        "h": 129.513190531853,
+        "scale": 7,
+        "verticalScale": 0.573576436351046
+      },
+      "crop": {
+        "x": 370.00000000000034,
+        "y": 175.0000000000001,
+        "w": 160,
+        "h": 130
+      },
+      "saveUnchanged": true
+    },
+    {
+      "kind": "dropship",
+      "airborne": true,
+      "label": "Cheyenne en vol",
+      "viewProjection": "three-quarter",
+      "heading": 0,
+      "oldOrder": {
+        "capsule": 0,
+        "hull": 3
+      },
+      "newOrder": {
+        "capsule": 3,
+        "hull": 2
+      },
+      "changedPixels": 143,
+      "topdownChangedPixels": 0,
+      "camera": {
+        "x": 876.5333333333334,
+        "y": 293.11253079204243,
+        "w": 333.3333333333333,
+        "h": 335.7749384159152,
+        "scale": 2.7,
+        "verticalScale": 0.573576436351046
+      },
+      "crop": {
+        "x": 369.99999999999994,
+        "y": 174.99999999999994,
+        "w": 160,
+        "h": 130
+      },
+      "saveUnchanged": true
+    }
+  ],
+  "limitations": [
+    "No browser or human playtest.",
+    "Initial pickup positions and east heading are explicit fixtures; stabilization and boarding use existing game actions.",
+    "Native renders isolate composition. The existing ORI case drawing gains a per-image roof support; it is not a newly referenced film prop or a measured mounting location.",
+    "The gauge remains proportional to the case and keeps its aspect in the authored oblique views; it still follows the existing vehicle zoom.",
+    "No final 1:1 validation, calibrated camera or new film prop is claimed."
+  ]
+}

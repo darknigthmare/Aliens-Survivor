@@ -1,0 +1,211 @@
+{
+  "version": 157,
+  "backend": "@napi-rs/canvas native renderer; not browser",
+  "modules": {
+    "prototype/world-vehicles.mjs": "a3fec744696c62a13d951b8faa41afb1fff1a970daae9407e816ddfd141b3f37",
+    "prototype/world-medevac-art.mjs": "0fde22d54f35e0b98f066a8b4909c2b1350cea667d15431955f9448a5f5a698a"
+  },
+  "assets": {
+    "assets/vehicles/individual_v156/m577__three_quarter_east.png": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+    "assets/vehicles/individual_v155/ud4l__three_quarter_east.png": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e",
+    "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+    "assets/vehicles/individual_v157/m577__three_quarter_west.png": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955",
+    "assets/vehicles/individual_v157/ud4l__three_quarter_west.png": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c",
+    "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2"
+  },
+  "reports": [
+    {
+      "kind": "apc",
+      "airborne": false,
+      "heading": 0,
+      "scale": 58,
+      "selectedId": "vehicle_m577__three_quarter_east",
+      "envelope": [
+        9.2,
+        3.65
+      ],
+      "imageDimensions": [
+        1774,
+        887
+      ],
+      "width": 9.668720379146919,
+      "height": 4.834360189573459,
+      "angle": 0,
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "medicalRoofNormalized": [
+        0.6,
+        0.37
+      ],
+      "medicalRoofLocal": {
+        "x": 0.9668720379146917,
+        "y": -1.5953388625592413
+      },
+      "stateUnchanged": true
+    },
+    {
+      "kind": "apc",
+      "airborne": false,
+      "heading": 3.141592653589793,
+      "scale": 58,
+      "selectedId": "vehicle_m577__three_quarter_west",
+      "envelope": [
+        9.2,
+        3.65
+      ],
+      "imageDimensions": [
+        1774,
+        887
+      ],
+      "width": 9.606121247792817,
+      "height": 4.803060623896409,
+      "angle": 0,
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "medicalRoofNormalized": [
+        0.4,
+        0.37
+      ],
+      "medicalRoofLocal": {
+        "x": -0.9606121247792815,
+        "y": -1.5850100058858148
+      },
+      "stateUnchanged": true
+    },
+    {
+      "kind": "dropship",
+      "airborne": false,
+      "heading": 0,
+      "scale": 22,
+      "selectedId": "vehicle_ud4l__landed_three_quarter_east",
+      "envelope": [
+        25.2,
+        10.4
+      ],
+      "imageDimensions": [
+        1984,
+        793
+      ],
+      "width": 26.162637362637362,
+      "height": 10.457142857142857,
+      "angle": 0,
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "medicalRoofNormalized": [
+        0.65,
+        0.32
+      ],
+      "medicalRoofLocal": {
+        "x": 3.9243956043956048,
+        "y": -5.751428571428572
+      },
+      "stateUnchanged": true
+    },
+    {
+      "kind": "dropship",
+      "airborne": false,
+      "heading": 3.141592653589793,
+      "scale": 22,
+      "selectedId": "vehicle_ud4l__landed_three_quarter_west",
+      "envelope": [
+        25.2,
+        10.4
+      ],
+      "imageDimensions": [
+        1984,
+        793
+      ],
+      "width": 25.945407368967306,
+      "height": 10.37031655422937,
+      "angle": 0,
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "medicalRoofNormalized": [
+        0.35,
+        0.32
+      ],
+      "medicalRoofLocal": {
+        "x": -3.8918111053450963,
+        "y": -5.703674104826154
+      },
+      "stateUnchanged": true
+    },
+    {
+      "kind": "dropship",
+      "airborne": true,
+      "heading": 0,
+      "scale": 22,
+      "selectedId": "vehicle_ud4l__three_quarter_east",
+      "envelope": [
+        25.2,
+        10.4
+      ],
+      "imageDimensions": [
+        1536,
+        1024
+      ],
+      "width": 26.973658536585365,
+      "height": 17.982439024390242,
+      "angle": 0,
+      "anchor": [
+        0.503,
+        0.575
+      ],
+      "medicalRoofNormalized": [
+        0.65,
+        0.44
+      ],
+      "medicalRoofLocal": {
+        "x": 3.9651278048780494,
+        "y": -2.427629268292682
+      },
+      "stateUnchanged": true
+    },
+    {
+      "kind": "dropship",
+      "airborne": true,
+      "heading": 3.141592653589793,
+      "scale": 22,
+      "selectedId": "vehicle_ud4l__three_quarter_west",
+      "envelope": [
+        25.2,
+        10.4
+      ],
+      "imageDimensions": [
+        1983,
+        793
+      ],
+      "width": 26.10846394984326,
+      "height": 10.44075235109718,
+      "angle": 0,
+      "anchor": [
+        0.5,
+        0.87
+      ],
+      "medicalRoofNormalized": [
+        0.35,
+        0.32
+      ],
+      "medicalRoofLocal": {
+        "x": -3.9162695924764894,
+        "y": -5.74241379310345
+      },
+      "stateUnchanged": true
+    }
+  ],
+  "limitations": [
+    "Static poses, not eight-direction coverage or landing-gear animation.",
+    "The older east flight and landing images differ in framing; this pass preserves them.",
+    "West flight/landing images share close framing and ground pivot but are not pixel-identical.",
+    "The procedural medical case and its roof attachment are original gameplay support, not an Aliens film prop.",
+    "This directly exercises the shipped renderers at enlargement; it does not measure browser/mobile performance or certify 1:1 art."
+  ]
+}

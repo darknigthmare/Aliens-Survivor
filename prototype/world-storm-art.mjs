@@ -117,11 +117,26 @@ export function drawVehicleGround(ctx,v,sky){
   }
   ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.heading);
   if(ship&&v.airborne){
-    ctx.strokeStyle="#b6dadd";ctx.lineWidth=.22;
-    for(const side of [-1,1])for(let i=0;i<3;i++){
-      const u=(sky.t*.86+i/3)%1;
-      ctx.globalAlpha=.32*(1-u);
-      ctx.beginPath();ctx.ellipse(-1.8-1.6*u,side*3.35,1.4+3.9*u,.7+1.6*u,.22*side,0,TAU);
+    // Deux appuis d'air aux ancrages historiques : le souffle chasse la pluie
+    // au sol, sans ajouter une altitude ou une poussée à la simulation.
+    ctx.fillStyle="#061219";ctx.globalAlpha=.17;
+    ctx.beginPath();ctx.ellipse(-1.6,0,7.2,6.1,0,0,TAU);ctx.fill();
+    if(!sky.reduced){
+      ctx.strokeStyle="#b6dadd";ctx.lineWidth=.14;
+      for(const side of [-1,1])for(let i=0;i<3;i++){
+        const u=(sky.t*.86+i/3)%1;
+        ctx.globalAlpha=(.11+.14*sky.rain)*(1-u);
+        ctx.beginPath();ctx.ellipse(-1.8-1.6*u,side*3.35,1.4+3.9*u,.7+1.6*u,.22*side,.17,TAU-.58);
+        ctx.stroke();
+      }
+      ctx.lineWidth=.075;ctx.globalAlpha=.09+.17*sky.rain;ctx.beginPath();
+      for(const side of [-1,1])for(let i=0;i<12;i++){
+        const u=(sky.t*1.35+i*.618)%1,angle=i*2.399;
+        const dx=Math.cos(angle)*(1.2+4.4*u)-u*.011*sky.velocity;
+        const dy=Math.sin(angle)*(.65+2.25*u);
+        const x=-1.8+dx,y=side*3.35+dy;
+        line(ctx,x-dx*.09,y-dy*.09,x,y);
+      }
       ctx.stroke();
     }
   }else{

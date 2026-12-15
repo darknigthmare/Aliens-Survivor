@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "version": "V165",
+  "baseCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "reviewDate": "2026-12-14",
+  "scope": [
+    "fr_lethe_cultist",
+    "fr_wy_pmc"
+  ],
+  "status": "REFERENCE_REVIEW_COMPLETE_SOURCE_GAPS_DECLARED",
+  "thirdPartyAssetsBundled": false,
+  "sources": [
+    {
+      "url": "https://cdnb.artstation.com/p/assets/images/images/065/092/845/4k/raymond-sebastien-cultist-research05.jpg?1689513060",
+      "sourcePage": "https://sebray.artstation.com/projects/JvgEP0",
+      "sha256": "1c051d60d77964ed465b4562da785faebbc8ec1f2507aa4cefe78cc28a1b43e3",
+      "bytes": 428197,
+      "role": "primary_production_artist",
+      "inspected": true,
+      "proposedUse": "excluded_other_variant",
+      "attribution": "Raymond Sebastien; page primaire légendée Guardian V.01.",
+      "observations": "Mutant biomécanique, masque, réservoir dorsal bleu ; le créateur le décrit comme une première version de Guardian jugée trop mutante.",
+      "limitations": "EXCLU : ni Fanatic humain ordinaire, ni motif à emprunter pour masquer un manque de référence.",
+      "localInspectionFilename": "raymond-sebastien-cultist-research05.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://cdna.artstation.com/p/assets/images/images/064/738/238/4k/raymond-sebastien-darwin-era-fanatics02.jpg?1688633816",
+      "sourcePage": "https://sebray.artstation.com/projects/JvgEP0",
+      "sha256": "6eb5ae0ee56149814bbc02aba1173196465581b0d2eec6de590d2d8230543041",
+      "bytes": 1044525,
+      "role": "primary_production_artist",
+      "inspected": true,
+      "proposedUse": "body_shape_and_workwear",
+      "attribution": "Raymond Sebastien; portfolio personnel ArtStation, créateur de concepts personnages pour Tindalos.",
+      "observations": "Planche de concepts humains ordinaires : mineurs en vêtements de travail, ceintures/poches, bottes, outils improvisés. Plusieurs faces et trois quarts.",
+      "limitations": "Concepts monochromes, variantes non garanties finales ; ne pas transférer automatiquement une arme à feu au costume à pioche.",
+      "localInspectionFilename": "raymond-sebastien-darwin-era-fanatics02.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://cdna.artstation.com/p/assets/images/images/064/738/232/4k/raymond-sebastien-cultist-attitude01.jpg?1688633810",
+      "sourcePage": "https://sebray.artstation.com/projects/JvgEP0",
+      "sha256": "c5c9b9daab0492a0055c1aa5cd4163645b34f87b8a23d832e2e7abd50ce21e00",
+      "bytes": 268486,
+      "role": "primary_production_artist",
+      "inspected": true,
+      "proposedUse": "face_family_only",
+      "attribution": "Raymond Sebastien; même portfolio primaire.",
+      "observations": "Deux études de têtes humaines, face et trois quarts, cheveux courts et traits creusés.",
+      "limitations": "Têtes seulement ; aucune preuve supplémentaire pour dos, pieds ou couleurs du costume final.",
+      "localInspectionFilename": "raymond-sebastien-cultist-attitude01.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2023/07/cultist.jpg",
+      "sourcePage": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+      "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5",
+      "bytes": 108012,
+      "role": "game_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "main_final_costume",
+      "attribution": "AvPGalaxy, guide des ennemis de Aliens: Dark Descent ; origine exacte du fichier/capture non retracée.",
+      "observations": "Corps entier de face légèrement de trois quarts : calot brun, lunettes rondes sombres, T-shirt olive, petit marquage poitrine, pantalon olive, deux ceintures, poche hanche droite anatomique, bande claire cuisse gauche anatomique, bottes noires et pioche portée à l’épaule droite.",
+      "limitations": "Un seul côté complet et pas de dos ; image de modèle du jeu présentée par un guide secondaire, sans timecode ni auteur de capture certifié.",
+      "localInspectionFilename": "cultist.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/e/e2/PMCM39ACMSI.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "5675f245451776d764ccab2843564ede7112effa46107180b882b1945de8b1fd",
+      "bytes": 34372,
+      "role": "released_game_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "main_final_costume_front",
+      "attribution": "Xenopedia/Fandom ; visuel du PMC de Aliens: Colonial Marines, auteur de capture non tracé.",
+      "observations": "Face et haut du corps : casquette claire W-Y, cagoule noire, armure grise segmentée, sangles sombres, manches retroussées et avant-bras nus, gants, arme compacte, voyant rouge d’épaule.",
+      "limitations": "Pieds hors cadre ; suffixe SI du fichier ne prouve pas à lui seul un chapitre ou un timecode.",
+      "localInspectionFilename": "PMCM39ACMSI.png",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/7/7f/SidePMCM39ACMSI.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "c175f33db55227bc8bf56043544cdecac54a78ede6b71bcfd5dab5a4281013a6",
+      "bytes": 55516,
+      "role": "released_game_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "main_final_costume_side",
+      "attribution": "Xenopedia/Fandom ; même page PMC.",
+      "observations": "Profil/trois quarts : casquette claire, cagoule, écharpe orange, gilet et épaules gris clair, poches et gants ; arme compacte tenue à deux mains ; figure secondaire partiellement de dos.",
+      "limitations": "Bas des jambes coupé ; dos complet absent.",
+      "localInspectionFilename": "SidePMCM39ACMSI.png",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/f/f9/PMCs1.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "4fca76a0a7765f696611ef13cda6cd742bc210c249bf716ff169cbf36aa3e45c",
+      "bytes": 164056,
+      "role": "comic_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "excluded_other_work",
+      "attribution": "Xenopedia, galerie incluant Aliens: Colonial Marines — No Man Left Behind.",
+      "observations": "Planche de bande dessinée, pas une capture du jeu.",
+      "limitations": "EXCLU des références de costume final G13 ; style et détails propres à la BD.",
+      "localInspectionFilename": "PMCs1.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/1/19/ACMPMC.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "d9a8cabd850f2e82759e582f0b88d0328340f527d3f4bcbaac1a8e5e71a0677a",
+      "bytes": 153622,
+      "role": "production_concept_secondary_host",
+      "inspected": true,
+      "proposedUse": "excluded_other_variant",
+      "attribution": "Galerie Xenopedia ; première planche créditée Manuel Gomez.",
+      "observations": "Feuille WY BRUTE : casque complet et armure lourde blanche, arme lourde.",
+      "limitations": "EXCLU du Grunt léger ; identité d’équipement distincte.",
+      "localInspectionFilename": "ACMPMC.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/3/31/ACMPMC2.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "a93da6b18e36122c3883afbb924d673bab9e77faf517f8999088760d3d065cc1",
+      "bytes": 126864,
+      "role": "production_concept_secondary_host",
+      "inspected": true,
+      "proposedUse": "excluded_other_variant",
+      "attribution": "Galerie Xenopedia ; concept PMC.",
+      "observations": "Feuille WY ELITE : casque, masque et variantes d’armure.",
+      "limitations": "EXCLU du Grunt à casquette ; ne pas reconstituer son casque depuis cet Elite.",
+      "localInspectionFilename": "ACMPMC2.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/9/96/ACMPMC3.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "80c4a8f228795ea3997feb1fdf2e6a74b3982b3b38c1b429e1b3b9e05c62270e",
+      "bytes": 121254,
+      "role": "production_concept_secondary_host",
+      "inspected": true,
+      "proposedUse": "excluded_other_variant",
+      "attribution": "Galerie Xenopedia ; concept PMC.",
+      "observations": "Feuille WY ENGINEER : armure sombre, épaules orange et autre tête/équipement.",
+      "limitations": "EXCLU du Grunt léger.",
+      "localInspectionFilename": "ACMPMC3.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/a/a6/ACMPMC4.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "8da143bb1cb2cbdbab5e8a59e2fce6858f4871e621988959c5a46c18bb9c5dd5",
+      "bytes": 132282,
+      "role": "production_concept_secondary_host",
+      "inspected": true,
+      "proposedUse": "secondary_body_back_and_boots",
+      "attribution": "Feuille WY GRUNT CHARACTER SHEET avec logos SEGA / 20th Century Fox / Gearbox / TimeGate. Galerie PMC attribuant sa première planche à Manuel Gomez ; cette image n’a pas de crédit individuel visible, attribution de série à confirmer.",
+      "observations": "Corps entier, variantes de sangles/armes, dos du gilet et retournements de tête ; pantalon clair, genouillères noires, protections tibiales et bottes noires.",
+      "limitations": "Concept réhébergé, pas image finale du jeu ; casquette noire du concept à remplacer par la casquette claire attestée dans les captures. Ne pas importer toutes les variantes de sangles ou armes.",
+      "localInspectionFilename": "ACMPMC4.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/0/0f/Egg3_PMCCap.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "781af86f405971b2e737a7258b16098fd97a9d6dd68ae4951aab2441c69d7da1",
+      "bytes": 68444,
+      "role": "game_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "cap_logo_detail_only",
+      "attribution": "Xenopedia/Fandom ; légende sur les accessoires marqués W-Y.",
+      "observations": "Gros plan d’une casquette claire, broderie W-Y / Weyland-Yutani Corp / Building Better Worlds.",
+      "limitations": "Origine exacte de cet encart non retracée ; utile uniquement au motif de casquette, pas comme preuve d’un corps ni d’un autre jeu.",
+      "localInspectionFilename": "Egg3_PMCCap.png",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/e/e6/HicksvsMercs.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "744d08bdc0e9b17371281e409d7a5d37bdaa4d0e5f43042d9e02fa51f2aec2e6",
+      "bytes": 32842,
+      "role": "released_game_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "final_upper_back_and_side",
+      "attribution": "Xenopedia/Fandom ; légende « A PMC battling inside the Sulaco ».",
+      "observations": "Haut du corps en trois quarts latéral : cagoule, casquette claire avec logo, étoffe orangée au cou, voyant rouge en haut du dos/épaule, plaque épaule avec petit insigne.",
+      "limitations": "Cadrage à la hanche ; action et éclairage coloré ne donnent pas une teinte neutre absolue.",
+      "localInspectionFilename": "HicksvsMercs.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/f/fc/HicksFloorsHim.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "c1b3aef57073613815e065bb1c910460cf4738c00a90525d55edc0c212fe1e34",
+      "bytes": 23474,
+      "role": "released_game_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "final_head_chest_and_beacon",
+      "attribution": "Xenopedia/Fandom ; légende « A PMC fighting Cpl. Hicks ».",
+      "observations": "Gros plan frontal : logo W-Y sur casquette claire, cagoule noire, écharpe orange, plaques de torse et voyant rouge d’épaule.",
+      "limitations": "Action masquant partiellement le corps ; aucune indication de pieds ou de dos entier.",
+      "localInspectionFilename": "HicksFloorsHim.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/f/fa/PMCsM39sSI.png",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "187ceb3061b54760098522bbbd7f54c1c1b19edc5ac49c97828f936acf434bbd",
+      "bytes": 42150,
+      "role": "released_game_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "final_body_scale_and_legs",
+      "attribution": "Xenopedia/Fandom ; légende « PMCs entering the Sulaco’s hypersleep chamber ».",
+      "observations": "Deux PMC en déplacement ; casquette claire, armure, pantalons, genouillères et bottes visibles jusqu’au sol. Offre une confirmation en jeu de la silhouette entière.",
+      "limitations": "Image sombre et modeste en résolution ; détails fins des semelles non lisibles, pas de vue arrière entière.",
+      "localInspectionFilename": "PMCsM39sSI.png",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/3/37/PMCunmasked.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "621019515a4325b3ac4dbd159870e5b8a513a1a47db8894d982cf5d03fa8bbdf",
+      "bytes": 118818,
+      "role": "comic_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "excluded_other_work",
+      "attribution": "Xenopedia, galerie No Man Left Behind.",
+      "observations": "Case de bande dessinée avec PMC blessé sans masque.",
+      "limitations": "EXCLU : ni capture du jeu, ni modèle final de tête à ajouter.",
+      "localInspectionFilename": "PMCunmasked.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/avp/images/8/8b/PMCunmasked2.jpg",
+      "sourcePage": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "sha256": "3e50936f74b4431585043b2d6536c8a7ab9d19a172d902f7428cd881e1d6c8ea",
+      "bytes": 162380,
+      "role": "comic_visual_secondary_host",
+      "inspected": true,
+      "proposedUse": "excluded_other_work",
+      "attribution": "Xenopedia, galerie No Man Left Behind.",
+      "observations": "Cases de bande dessinée, PMC sans masque.",
+      "limitations": "EXCLU : ni capture du jeu, ni étude de costume final.",
+      "localInspectionFilename": "PMCunmasked2.jpg",
+      "thirdPartyImageCopiedToRepository": false
+    }
+  ],
+  "sourcePages": [
+    {
+      "url": "https://sebray.artstation.com/projects/JvgEP0",
+      "role": "primary_artist_portfolio",
+      "inspectedHtmlSha256": "1a7315b2098fa08223f7d4b950cb22d9b8de3c8e07f294d60e3752486eeb6fc2",
+      "snapshotStoredInRepository": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/games/aliens-dark-descent/enemies/",
+      "role": "secondary_game_guide",
+      "inspectedHtmlSha256": "203efbec9ef93d8c0d5f4ea27a0e71a06ed34f6daef8eac428a907a6ee2a24a4",
+      "snapshotStoredInRepository": false
+    },
+    {
+      "url": "https://avp.fandom.com/wiki/Weyland-Yutani_PMC",
+      "role": "secondary_reference_gallery",
+      "inspectedHtmlSha256": "91ec9e81b188733e652bf60da66282683e95595fc1bc6e4824a9c043fdbca1ad",
+      "snapshotStoredInRepository": false
+    }
+  ],
+  "selectedIdentities": [
+    {
+      "subjectId": "fr_lethe_cultist",
+      "identity": "Adepte humain ordinaire de Darwin Era sur Lethe, costume à pioche de Aliens: Dark Descent (G23).",
+      "priorityReferences": [
+        "cultist.jpg",
+        "raymond-sebastien-darwin-era-fanatics02.jpg",
+        "raymond-sebastien-cultist-attitude01.jpg"
+      ],
+      "viewCorrections": [
+        "Conserver calot brun, lunettes rondes, T-shirt olive, pantalon et bottes ; préciser la poche hanche droite anatomique et la bande claire cuisse gauche visibles sur le modèle.",
+        "Respecter l’outil improvisé (pioche), sa silhouette et la pose de contact ; ne pas inventer une arme à feu à partir d’une autre variante conceptuelle.",
+        "Si une nouvelle vue dorsale est retenue, créer un fichier et un subjectId propres à fr_lethe_cultist ; ne pas écraser assets/characters/individual_v145/fr_dd_cultist.png partagé."
+      ],
+      "sourceGaps": [
+        "Pas de turnaround final complet ni de dos final identifié.",
+        "Auteur/timecode de la capture secondaire non retracé.",
+        "fr_dd_cultist est ranged/kinetic malgré son ancien PNG à pioche ; hors scope pour éviter de présenter ce costume comme preuve d’un tir à distance."
+      ],
+      "excludedImages": [
+        "raymond-sebastien-cultist-research05.jpg = Guardian V01 mutant rejeté, pas Fanatic ordinaire."
+      ]
+    },
+    {
+      "subjectId": "fr_wy_pmc",
+      "identity": "PMC humain léger W-Y, type Grunt à casquette et cagoule de Aliens: Colonial Marines (G13).",
+      "priorityReferences": [
+        "PMCM39ACMSI.png",
+        "SidePMCM39ACMSI.png",
+        "PMCsM39sSI.png",
+        "HicksvsMercs.jpg",
+        "HicksFloorsHim.jpg",
+        "ACMPMC4.jpg",
+        "Egg3_PMCCap.png"
+      ],
+      "viewCorrections": [
+        "Remplacer le casque sombre du dorsal V145 par la casquette claire W-Y sur cagoule noire, attestée dans les captures.",
+        "Ajouter l’écharpe orange, l’armure segmentée gris clair, les sangles/poches sombres et les manches retroussées avec avant-bras nus.",
+        "Prendre l’arme compacte visible dans les captures pour la silhouette et la prise ; ne pas importer le smartgun du Brute ou le casque de l’Elite.",
+        "Conserver les détails de dos/semelles qui ne sont aidés que par concept comme reconstruction documentée ; la pose de base et ses dimensions doivent être mesurées après sortie."
+      ],
+      "sourceGaps": [
+        "Images finales accessibles via réhébergement secondaire ; auteur, fichier original et timecode non tracés.",
+        "Aucun hébergement primaire accessible directement pour le corps final ; attribution individuelle ACMPMC4 à Manuel Gomez non confirmée (première planche de la série créditée sur la page).",
+        "Casquette noire de la feuille concept contredite par casquette claire du jeu : les captures finales priment.",
+        "Dos final entier et détails exacts des semelles non visibles ; ne pas inventer de certification 1:1."
+      ],
+      "excludedImages": [
+        "ACMPMC.jpg = WY Brute",
+        "ACMPMC2.jpg = WY Elite",
+        "ACMPMC3.jpg = WY Engineer",
+        "PMCs1.jpg, PMCunmasked.jpg, PMCunmasked2.jpg = bandes dessinées, pas captures G13"
+      ]
+    }
+  ],
+  "refusalScreening": {
+    "v164PinnedSourcesVerified": 25,
+    "v164AdditionalLedger": {
+      "toolCalls": 9,
+      "generatedOutputs": 9,
+      "blockedOutputs": 0
+    },
+    "centralPinned": {
+      "path": "data/alien-base-blocked-subjects.v155.json",
+      "version": "v10",
+      "asOf": "2026-12-05",
+      "count": 15,
+      "liveRefreshPerformed": false
+    },
+    "selectedBlockedMatches": [],
+    "aliases": {
+      "fr_lethe_cultist": [
+        "fr_dd_cultist",
+        "Darwin Era",
+        "Fanatic",
+        "Lethe cultist",
+        "adepte de la secte de Lethe"
+      ],
+      "fr_wy_pmc": [
+        "Weyland-Yutani PMC",
+        "Weyland-Yutani Mercenary",
+        "WY Grunt",
+        "light PMC",
+        "mercenaire Weyland-Yutani"
+      ]
+    },
+    "findings": [
+      {
+        "subjectId": "fr_lethe_cultist",
+        "checkedAliases": [
+          "fr_dd_cultist",
+          "Darwin Era",
+          "Fanatic",
+          "Lethe cultist",
+          "adepte de la secte de Lethe"
+        ],
+        "blockedMatch": false,
+        "historicalNonRefusal": "V160 deferred_reference_gap, attempted:false for fr_lethe_cultist__three_quarter_east and fr_dd_cultist__three_quarter_east. V145 successful shared source, not a refusal.",
+        "newEvidence": "Ordinary final full-body cultist.jpg and two primary human concept sheets are now downloaded and visually inspected. The Guardian V01 mutant sheet is excluded."
+      },
+      {
+        "subjectId": "fr_wy_pmc",
+        "checkedAliases": [
+          "Weyland-Yutani PMC",
+          "Weyland-Yutani Mercenary",
+          "WY Grunt",
+          "light PMC",
+          "mercenaire Weyland-Yutani"
+        ],
+        "blockedMatch": false,
+        "historicalNonRefusal": "V145 registered human PMC. V164 deferred for unavailable final costume evidence; no generation attempted for this subject in V164.",
+        "newEvidence": "Actual-game PMC front, side and full-body pictures plus the WY GRUNT sheet downloaded and inspected. Distinct from G13 xenomorph fr_acm_soldier and ORI synthetic fr_wy_combat_synth."
+      }
+    ],
+    "sourcePins": [
+      {
+        "path": "data/sprite-production-gaps.v122.json",
+        "sha256": "05b74125ebc5a7a54c7d00c05a5c5dbebdd40752c4d23d23bca1ab5197512c7e",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/individual-sprite-coverage-v145.json",
+        "sha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/big-chap-art.v128.json",
+        "sha256": "f3066adfb1147f40b262e6ca170362f0a8075e23a10645713df89bde227e425a",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/runner-art.v128.json",
+        "sha256": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/protomorph-art.v128.json",
+        "sha256": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/stompy-art.v128.json",
+        "sha256": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v146.json",
+        "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v147.json",
+        "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v148.json",
+        "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v149.json",
+        "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v150.json",
+        "sha256": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v151.json",
+        "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v152.json",
+        "sha256": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v153.json",
+        "sha256": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v154.json",
+        "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v155.json",
+        "sha256": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v156.json",
+        "sha256": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v157.json",
+        "sha256": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v158.json",
+        "sha256": "97c2ffa91832a038d4bec7c57146add2b9e7e0f71142f61d1719dd89548160bf",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v159.json",
+        "sha256": "bd5b2a64db351e84897a2e9aa17c020e5c317e95d67f76c65ccaf3b352de7873",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v160.json",
+        "sha256": "06dacfca2d2c54a0a227c56841b3c26af92ddde3d4961aff786a6a0416038acd",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v161.json",
+        "sha256": "2e03e7434b91749f6d5316e8967a3a2d1e09453d0dcacff4b981ad1356c1b1ea",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/alien-base-blocked-subjects.v155.json",
+        "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v162.json",
+        "sha256": "5997d513887864166b98068050d59e968d13fb2c4c19352b6eb26a9cac3588a0",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v163.json",
+        "sha256": "2b1a175021ede444e3d0230f5675aeb5526f1b1ad77f2579d4d4a6e994f2d528",
+        "matchesV164Pin": true
+      },
+      {
+        "path": "data/generation-individual-sprites-v164.json",
+        "sha256": "cf356d7f8fbf0d3ea29cc3fd4a978aff7662c828b26bd10eb64aad0fe279fa12",
+        "summary": {
+          "toolCalls": 9,
+          "generatedOutputs": 9,
+          "blockedOutputs": 0,
+          "technicalFailures": 0,
+          "newSelectedPngs": 9,
+          "newRuntimePngs": 9,
+          "notSelectedAfterQa": 0
+        }
+      }
+    ]
+  },
+  "roleAndAliasBoundary": {
+    "contactSubject": "fr_lethe_cultist",
+    "contactArchetype": "chaser",
+    "unchangedRangedSubject": "fr_dd_cultist",
+    "unchangedRangedShot": "kinetic",
+    "historicalSharedPath": "assets/characters/individual_v145/fr_dd_cultist.png",
+    "historicalSharedSha256": "ae33d3d6ad6b4c1ba9b6d1481d18fa603e0f4d9b29526c9ab276ab92a1105c07",
+    "projectionKey": "subjectId ?? id",
+    "reuseOfCreatesProjectionAlias": false,
+    "futureViewsShared": false
+  },
+  "provenanceUse": "This document records references inspected during research. The generation journal records the actual input attachments for each call; inspection alone does not assert that every listed reference was attached.",
+  "generationJournal": "data/generation-individual-sprites-v165.json",
+  "limitations": [
+    "Third-party photos/concept sheets were inspected in scratch and are not shipped. Remote URLs, SHA-256 and observations remain in this document; local inspection files are not runtime dependencies.",
+    "PMC final visual evidence is secondarily hosted; original capture authors and timecodes were not established. The WY GRUNT sheet has no individual artist credit visible, despite the gallery crediting its first sheet to Manuel Gomez.",
+    "No complete final-game rear turnaround or detailed sole study was found for either subject. Generated reverse sides and fine details remain interpreted and review pending.",
+    "No new character identity, dedicated G13/G23 mission, combat rule, collision or save field is authorized by this reference document."
+  ]
+}

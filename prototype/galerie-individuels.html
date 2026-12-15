@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101918"><title>Sprites individuels · Aliens: Survivor</title><link rel="stylesheet" href="./galerie-creatures.css"></head>
+<body class="individual-gallery"><style>.individual-gallery #contact-sheet{height:210px}</style><main>
+<header><div><p class="eyebrow">ALIENS: SURVIVOR / ATELIER</p><h1>Sprites individuels</h1></div><a href="./accueil.html?menu=1">Menu principal</a></header>
+<div class="workbench"><section class="preview" aria-label="Aperçu du sprite"><div class="preview-head"><h2 id="specimen-name">Chargement du catalogue</h2><span id="pose-caption">Pose initiale</span></div><canvas id="specimen" aria-label="Sprite isolé avec repère d'ancrage"></canvas><p class="readout" id="inspection-status" role="status"></p><canvas id="contact-sheet" aria-label="Comparaison des échelles de rendu"></canvas></section>
+<aside aria-label="Commandes d'inspection">
+<label for="batch">Lot<select id="batch"><option value="all">Tous les lots</option></select></label>
+<label for="view-filter">Vue<select id="view-filter"><option value="all">Toutes les vues</option><option value="topdown">Zénithale</option><option value="three-quarter">Trois quarts</option></select></label>
+<label for="category">Famille<select id="category"><option value="all">Toutes les familles</option><option value="enemy">Créatures et adversaires</option><option value="hero">Personnages jouables</option><option value="npc">Personnages à rencontrer</option><option value="weapon">Armes et outils</option><option value="prop">Décors et objets</option><option value="vehicle">Véhicules et vaisseaux</option></select></label>
+<label for="sprite">Sprite<select id="sprite"></select></label>
+<div class="transport"><button id="previous" type="button">Précédent</button><button id="next" type="button">Suivant</button></div>
+<label for="zoom">Zoom <output id="zoom-label">×3</output><input id="zoom" type="range" min="1" max="6" step="0.25" value="3"></label>
+<label for="heading">Orientation <output id="heading-label">0°</output><input id="heading" type="range" min="0" max="315" step="45" value="0"></label>
+<label class="check"><input id="show-pivot" type="checkbox" checked> Afficher l’ancrage</label>
+<p class="status" id="production-status">Une image individuelle ne constitue pas un cycle d’animation complet. Les proportions, accessoires et vues restent soumis à la revue artistique.</p>
+<p class="status" id="view-coverage" role="status"></p>
+<dl><div><dt>Fichier</dt><dd id="file-size">—</dd></div><div><dt>Projection</dt><dd id="projection">—</dd></div><div><dt>Usage</dt><dd id="runtime-use">—</dd></div><div><dt>Œuvre ou origine</dt><dd id="source-work">—</dd></div><div><dt>Catalogue</dt><dd id="catalog-count">—</dd></div></dl>
+<a id="source-link" target="_blank" rel="noopener">Ouvrir le PNG individuel ↗</a>
+<section class="mission-access" aria-labelledby="mission-access-title">
+<h2 id="mission-access-title">Retrouver en jeu</h2>
+<label for="mission-destination">Mission<select id="mission-destination" aria-describedby="mission-presence mission-access-status"></select></label>
+<p id="mission-presence" class="muted"></p>
+<p id="mission-access-status" class="status" role="status"></p>
+<a id="mission-launch" href="./index.html">Ouvrir cette mission ↗</a>
+<a id="world-launch" href="./expedition.html" hidden>Ouvrir cette mission ↗</a>
+</section>
+<a href="./galerie-creatures.html">Atelier des cycles de créatures ↗</a>
+<p class="muted">Le damier montre la transparence réelle du fichier. La rotation de la vue zénithale ne représente pas huit vues dessinées. Une vue trois quarts garde sa pose dessinée ; seul un miroir explicitement autorisé peut la retourner. Les vues manquantes utilisent le secours tactique en mission.</p>
+</aside></div>
+</main><script type="module" src="./galerie-individuels.mjs"></script></body></html>

@@ -1,0 +1,833 @@
+{
+  "schema": 1,
+  "script": "scripts/render_enemy_v165.mjs",
+  "renderer": "@napi-rs/canvas",
+  "baselineCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "historicalSourceHashes": {
+    "individual-sprite-registry-current.mjs": "a835116f1dc8fd05a8ffc8051e5339ba2392d1c715c564ccbf2e88e939bc4781",
+    "individual-sprites-v145.mjs": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1",
+    "franchise-art.mjs": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+  },
+  "sourceHashes": {
+    "prototype/franchise-art.mjs": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e",
+    "prototype/individual-sprites-v145.mjs": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1",
+    "prototype/view.mjs": "a26fc55c6222a16d77ce0b24701422ceb3da038db9c84a0cb6c96cf2b6e0f192",
+    "prototype/franchise-roster.mjs": "5b1c464051c91b1b3574d821cbb30d8d80a1dc797a8e484afbc4493cb7f6fe41",
+    "prototype/archetypes-v142.mjs": "291a02e8a07f7981a9dec2ed729004af03379d348f56828bc65c5f44ee23e02e",
+    "prototype/core.mjs": "b94fa94c9b322ac699cce76491d6c35b402ceedb1f1512d2d99fd3b22b4f4d68",
+    "prototype/save.mjs": "8a46b2371ad51284009363eb6c9e08b9c9e6c4b15d9f28193cf50dc355762e66",
+    "prototype/individual-sprite-registry-current.mjs": "e4c1a8b5a66ce5a35215ad9981c2bc50785a1a0dcecb72187460f2c556c994bf",
+    "prototype/individual-sprite-registry-v165.mjs": "4db05a8b9cf0f3ebc8f5bc802c0b3e925182dd4dab37e081223a95d46f1d7435",
+    "prototype/interactive-prop-art-v165.mjs": "4d573203c94674970b8ddca8c52a12bd271c5e72476525f967b525c03f559bc0"
+  },
+  "imageHashes": {
+    "assets/characters/individual_v165/fr_lethe_cultist__topdown_revised.png": "5aae7c0219eda5b72eb769c96f7e249efa16fdd018d59961de30b8654e25bfd9",
+    "assets/characters/individual_v165/fr_lethe_cultist__three_quarter.png": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+    "assets/characters/individual_v165/fr_lethe_cultist__three_quarter_west.png": "0bf94e48109ffe9478407d0f59a0c6b645071946291a654f18a882bb9f700227",
+    "assets/characters/individual_v165/fr_wy_pmc__topdown_revised.png": "e774b022364769ba58cb721b2273cd3f9d7ec3082217ed95d0d30333b1c3889a",
+    "assets/characters/individual_v165/fr_wy_pmc__three_quarter.png": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+    "assets/characters/individual_v165/fr_wy_pmc__three_quarter_west.png": "b2751028f5b9c6e92fc70d7c35efe2120148c30752b2a71c25839daa5500cd9e"
+  },
+  "files": [
+    "docs/art/v165/enemy-salvage-east.png",
+    "docs/art/v165/enemy-salvage-west.png",
+    "docs/art/v165/enemy-pose-review.png",
+    "docs/art/v165/enemy-alpha-review.png"
+  ],
+  "scenes": [
+    {
+      "file": "enemy-salvage-east.png",
+      "mission": "mission_salvage",
+      "seed": 5,
+      "tick": 3600,
+      "facing": "east",
+      "camera": {
+        "ox": 654,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "npcSupportPositionsUnchanged": true,
+      "stagedEnemyInputOrder": [
+        {
+          "field": "pnj",
+          "side": "front",
+          "id": 1,
+          "type": "fr_wy_pmc",
+          "x": 990,
+          "y": 322,
+          "r": 10
+        },
+        {
+          "field": "pnj",
+          "side": "rear",
+          "id": 2,
+          "type": "fr_lethe_cultist",
+          "x": 962,
+          "y": 286,
+          "r": 9
+        },
+        {
+          "field": "poste",
+          "side": "front",
+          "id": 3,
+          "type": "fr_lethe_cultist",
+          "x": 862,
+          "y": 534,
+          "r": 9
+        },
+        {
+          "field": "poste",
+          "side": "rear",
+          "id": 4,
+          "type": "fr_wy_pmc",
+          "x": 834,
+          "y": 510,
+          "r": 10
+        }
+      ],
+      "saveUnchanged": true,
+      "saveHash": "287b2ce47a054408b4f09462f157b299d8846ba10b9e0a0542be3df00d3e0267",
+      "rng": 5,
+      "details": [
+        {
+          "field": "pnj",
+          "id": "pnj_medecin_colonie__three_quarter_east",
+          "support": {
+            "x": 322,
+            "y": 174.36723665071798
+          },
+          "label": {
+            "op": "fillText",
+            "args": [
+              "PNJ",
+              0,
+              -83.90283400809719
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": {
+            "op": "strokeRect",
+            "args": [
+              -18.5,
+              -76.40283400809719,
+              37,
+              8
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "oneBody": true,
+          "order": [
+            "fr_lethe_cultist",
+            "pnj_medecin_colonie",
+            "fr_wy_pmc",
+            "NPC readout"
+          ]
+        },
+        {
+          "field": "poste",
+          "id": "pnj_technicien_poste__three_quarter_east",
+          "support": {
+            "x": 194,
+            "y": 302.8483583933523
+          },
+          "label": {
+            "op": "fillText",
+            "args": [
+              "ATELIER ×3",
+              0,
+              -69.41160672943357
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 194,
+              "f": 302.8483581542969
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": null,
+          "oneBody": true,
+          "order": [
+            "fr_wy_pmc",
+            "pnj_technicien_poste",
+            "fr_lethe_cultist",
+            "NPC readout"
+          ]
+        }
+      ],
+      "crops": [
+        {
+          "x": 217,
+          "y": 74,
+          "width": 210,
+          "height": 132
+        },
+        {
+          "x": 89,
+          "y": 203,
+          "width": 210,
+          "height": 132
+        }
+      ],
+      "enemyDraws": [
+        {
+          "op": "drawImage",
+          "id": "fr_lethe_cultist__three_quarter",
+          "destination": [
+            -18.932717373370735,
+            -62.29894736842106,
+            45.35172413793104,
+            65.31516251443657
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 308,
+            "f": 164.04286193847656
+          },
+          "pivot": {
+            "x": 308,
+            "y": 164.04286193847656
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_wy_pmc__three_quarter",
+          "destination": [
+            -19.792643664497216,
+            -63.036801489890735,
+            44.47101944584783,
+            66.70652916877174
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 336,
+            "f": 184.69161987304688
+          },
+          "pivot": {
+            "x": 336,
+            "y": 184.69161987304688
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_wy_pmc__three_quarter",
+          "destination": [
+            -19.792643664497216,
+            -63.036801489890735,
+            44.47101944584783,
+            66.70652916877174
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 180,
+            "f": 292.52398681640625
+          },
+          "pivot": {
+            "x": 180,
+            "y": 292.52398681640625
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_lethe_cultist__three_quarter",
+          "destination": [
+            -18.932717373370735,
+            -62.29894736842106,
+            45.35172413793104,
+            65.31516251443657
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 208,
+            "f": 306.2898254394531
+          },
+          "pivot": {
+            "x": 208,
+            "y": 306.2898254394531
+          },
+          "rasterCache": true
+        }
+      ]
+    },
+    {
+      "file": "enemy-salvage-west.png",
+      "mission": "mission_salvage",
+      "seed": 5,
+      "tick": 3600,
+      "facing": "west",
+      "camera": {
+        "ox": 270,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "npcSupportPositionsUnchanged": true,
+      "stagedEnemyInputOrder": [
+        {
+          "field": "pnj",
+          "side": "front",
+          "id": 1,
+          "type": "fr_wy_pmc",
+          "x": 962,
+          "y": 322,
+          "r": 10
+        },
+        {
+          "field": "pnj",
+          "side": "rear",
+          "id": 2,
+          "type": "fr_lethe_cultist",
+          "x": 990,
+          "y": 286,
+          "r": 9
+        },
+        {
+          "field": "poste",
+          "side": "front",
+          "id": 3,
+          "type": "fr_lethe_cultist",
+          "x": 834,
+          "y": 534,
+          "r": 9
+        },
+        {
+          "field": "poste",
+          "side": "rear",
+          "id": 4,
+          "type": "fr_wy_pmc",
+          "x": 862,
+          "y": 510,
+          "r": 10
+        }
+      ],
+      "saveUnchanged": true,
+      "saveHash": "f4c9f9f2c291897766690d0080da47c5681315f7d30f8d0835ed474da844e391",
+      "rng": 5,
+      "details": [
+        {
+          "field": "pnj",
+          "id": "pnj_medecin_colonie__three_quarter_west",
+          "support": {
+            "x": 706,
+            "y": 174.36723665071798
+          },
+          "label": {
+            "op": "fillText",
+            "args": [
+              "PNJ",
+              0,
+              -83.92194177014122
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 706,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": {
+            "op": "strokeRect",
+            "args": [
+              -18.5,
+              -76.42194177014122,
+              37,
+              8
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 706,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "oneBody": true,
+          "order": [
+            "fr_lethe_cultist",
+            "pnj_medecin_colonie",
+            "fr_wy_pmc",
+            "NPC readout"
+          ]
+        },
+        {
+          "field": "poste",
+          "id": "pnj_technicien_poste__three_quarter_west",
+          "support": {
+            "x": 578,
+            "y": 302.8483583933523
+          },
+          "label": {
+            "op": "fillText",
+            "args": [
+              "ATELIER ×3",
+              0,
+              -69.34126256970603
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 578,
+              "f": 302.8483581542969
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": null,
+          "oneBody": true,
+          "order": [
+            "fr_wy_pmc",
+            "pnj_technicien_poste",
+            "fr_lethe_cultist",
+            "NPC readout"
+          ]
+        }
+      ],
+      "crops": [
+        {
+          "x": 601,
+          "y": 74,
+          "width": 210,
+          "height": 132
+        },
+        {
+          "x": 473,
+          "y": 203,
+          "width": 210,
+          "height": 132
+        }
+      ],
+      "enemyDraws": [
+        {
+          "op": "drawImage",
+          "id": "fr_lethe_cultist__three_quarter_west",
+          "destination": [
+            -26.227294072831054,
+            -61.93485335601438,
+            45.133836650652036,
+            65.00136283180031
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 720,
+            "f": 164.04286193847656
+          },
+          "pivot": {
+            "x": 720,
+            "y": 164.04286193847656
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_wy_pmc__three_quarter_west",
+          "destination": [
+            -22.632831076149547,
+            -63.16287730111103,
+            43.68712350985322,
+            65.53068526477983
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 692,
+            "f": 184.69161987304688
+          },
+          "pivot": {
+            "x": 692,
+            "y": 184.69161987304688
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_wy_pmc__three_quarter_west",
+          "destination": [
+            -22.632831076149547,
+            -63.16287730111103,
+            43.68712350985322,
+            65.53068526477983
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 592,
+            "f": 292.52398681640625
+          },
+          "pivot": {
+            "x": 592,
+            "y": 292.52398681640625
+          },
+          "rasterCache": true
+        },
+        {
+          "op": "drawImage",
+          "id": "fr_lethe_cultist__three_quarter_west",
+          "destination": [
+            -26.227294072831054,
+            -61.93485335601438,
+            45.133836650652036,
+            65.00136283180031
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 564,
+            "f": 306.2898254394531
+          },
+          "pivot": {
+            "x": 564,
+            "y": 306.2898254394531
+          },
+          "rasterCache": true
+        }
+      ]
+    }
+  ],
+  "statureReference": {
+    "id": "fr_colonial_agent__three_quarter_east",
+    "targetHeight": 62.92822966507178,
+    "scales": [
+      {
+        "id": "fr_lethe_cultist__three_quarter",
+        "radius": 9,
+        "canvasWidth": 45.35172413793104,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 34.415231809932365,
+        "anchor": [
+          0.41746411483253587,
+          0.9538205980066445
+        ]
+      },
+      {
+        "id": "fr_lethe_cultist__three_quarter_west",
+        "radius": 9,
+        "canvasWidth": 45.133836650652036,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 38.09382193863645,
+        "anchor": [
+          0.5811004784688996,
+          0.9528239202657808
+        ]
+      },
+      {
+        "id": "fr_wy_pmc__three_quarter",
+        "radius": 10,
+        "canvasWidth": 44.47101944584783,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 29.401250160975568,
+        "anchor": [
+          0.445068359375,
+          0.9449869791666666
+        ]
+      },
+      {
+        "id": "fr_wy_pmc__three_quarter_west",
+        "radius": 10,
+        "canvasWidth": 43.68712350985322,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 29.736254967155954,
+        "anchor": [
+          0.51806640625,
+          0.9638671875
+        ]
+      }
+    ]
+  },
+  "parity": [
+    {
+      "label": "fr_lethe_cultist east pending",
+      "pixelsIdentical": true,
+      "currentSha256": "87d177eda56e56ae6279f298d927fa082a3492f0113473fabbd1903c08b82cd1",
+      "baselineSha256": "87d177eda56e56ae6279f298d927fa082a3492f0113473fabbd1903c08b82cd1",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_lethe_cultist east failed",
+      "pixelsIdentical": true,
+      "currentSha256": "87d177eda56e56ae6279f298d927fa082a3492f0113473fabbd1903c08b82cd1",
+      "baselineSha256": "87d177eda56e56ae6279f298d927fa082a3492f0113473fabbd1903c08b82cd1",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_lethe_cultist west pending",
+      "pixelsIdentical": true,
+      "currentSha256": "ba01a00d92d3d0bcbedb9998459fe4195492f3d3647611457701ea3c0c88e3ea",
+      "baselineSha256": "ba01a00d92d3d0bcbedb9998459fe4195492f3d3647611457701ea3c0c88e3ea",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_lethe_cultist west failed",
+      "pixelsIdentical": true,
+      "currentSha256": "ba01a00d92d3d0bcbedb9998459fe4195492f3d3647611457701ea3c0c88e3ea",
+      "baselineSha256": "ba01a00d92d3d0bcbedb9998459fe4195492f3d3647611457701ea3c0c88e3ea",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_wy_pmc east pending",
+      "pixelsIdentical": true,
+      "currentSha256": "720de68c592969edb162de5d7122cc06646ff616a8c830b34110960b1af94bdd",
+      "baselineSha256": "720de68c592969edb162de5d7122cc06646ff616a8c830b34110960b1af94bdd",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_wy_pmc east failed",
+      "pixelsIdentical": true,
+      "currentSha256": "720de68c592969edb162de5d7122cc06646ff616a8c830b34110960b1af94bdd",
+      "baselineSha256": "720de68c592969edb162de5d7122cc06646ff616a8c830b34110960b1af94bdd",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_wy_pmc west pending",
+      "pixelsIdentical": true,
+      "currentSha256": "7a6ecebefca9014dca4e36f84fc89d4540590e45f2f0476e238ab38ec7a15fcd",
+      "baselineSha256": "7a6ecebefca9014dca4e36f84fc89d4540590e45f2f0476e238ab38ec7a15fcd",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_wy_pmc west failed",
+      "pixelsIdentical": true,
+      "currentSha256": "7a6ecebefca9014dca4e36f84fc89d4540590e45f2f0476e238ab38ec7a15fcd",
+      "baselineSha256": "7a6ecebefca9014dca4e36f84fc89d4540590e45f2f0476e238ab38ec7a15fcd",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_lethe_cultist revised dorsal pending tactical fallback",
+      "pixelsIdentical": true,
+      "currentSha256": "e717c0034de17c22f08d551d215caa34866739da5313d9b5b933c7e28cf78d86",
+      "baselineSha256": "e717c0034de17c22f08d551d215caa34866739da5313d9b5b933c7e28cf78d86",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_lethe_cultist revised dorsal failed tactical fallback",
+      "pixelsIdentical": true,
+      "currentSha256": "e717c0034de17c22f08d551d215caa34866739da5313d9b5b933c7e28cf78d86",
+      "baselineSha256": "e717c0034de17c22f08d551d215caa34866739da5313d9b5b933c7e28cf78d86",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_wy_pmc revised dorsal pending tactical fallback",
+      "pixelsIdentical": true,
+      "currentSha256": "b9704d8d556af7419bc0ecb4e216e21d61a61ccc711103080596ab37ecdd748c",
+      "baselineSha256": "b9704d8d556af7419bc0ecb4e216e21d61a61ccc711103080596ab37ecdd748c",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_wy_pmc revised dorsal failed tactical fallback",
+      "pixelsIdentical": true,
+      "currentSha256": "b9704d8d556af7419bc0ecb4e216e21d61a61ccc711103080596ab37ecdd748c",
+      "baselineSha256": "b9704d8d556af7419bc0ecb4e216e21d61a61ccc711103080596ab37ecdd748c",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_lethe_cultist historical inspection 0",
+      "pixelsIdentical": true,
+      "currentSha256": "ed6146c664a78721ff1b1e0466b46ddc669b3f2b8ce86935310c202632b1391d",
+      "baselineSha256": "ed6146c664a78721ff1b1e0466b46ddc669b3f2b8ce86935310c202632b1391d",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_lethe_cultist historical inspection 3.141592653589793",
+      "pixelsIdentical": true,
+      "currentSha256": "ebd4061d321fdaf98d8697aab45cdcf119380f90bb2a40b882e4946504cee9d7",
+      "baselineSha256": "ebd4061d321fdaf98d8697aab45cdcf119380f90bb2a40b882e4946504cee9d7",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_wy_pmc historical inspection 0",
+      "pixelsIdentical": true,
+      "currentSha256": "9bd343e5ca0f8b1abf285f8d7765827d16f06d475542790426e20a709dc5de46",
+      "baselineSha256": "9bd343e5ca0f8b1abf285f8d7765827d16f06d475542790426e20a709dc5de46",
+      "differingPixels": 0
+    },
+    {
+      "label": "fr_wy_pmc historical inspection 3.141592653589793",
+      "pixelsIdentical": true,
+      "currentSha256": "54103ab073344add35bf3a48e0cd0d06cd4f5e94b353adae9318f44c6922a4b9",
+      "baselineSha256": "54103ab073344add35bf3a48e0cd0d06cd4f5e94b353adae9318f44c6922a4b9",
+      "differingPixels": 0
+    },
+    {
+      "label": "unchanged ranged Darwin Era dorsal 0",
+      "pixelsIdentical": true,
+      "currentSha256": "0c8559ca20e97ce1904fa937e10a22e038552c690267adbd838051f1bbaa8303",
+      "baselineSha256": "0c8559ca20e97ce1904fa937e10a22e038552c690267adbd838051f1bbaa8303",
+      "differingPixels": 0
+    },
+    {
+      "label": "unchanged ranged Darwin Era dorsal 1.5707963267948966",
+      "pixelsIdentical": true,
+      "currentSha256": "a093fffe8bf92e473365d6afbc6ce96934cfdc777369db6062d8913aeee9d02b",
+      "baselineSha256": "a093fffe8bf92e473365d6afbc6ce96934cfdc777369db6062d8913aeee9d02b",
+      "differingPixels": 0
+    },
+    {
+      "label": "unchanged ranged Darwin Era dorsal 3.141592653589793",
+      "pixelsIdentical": true,
+      "currentSha256": "9a1f1f4c5593108ad5e9450f7bc00cf0211483d102aae654c582fdc36f1dcb7d",
+      "baselineSha256": "9a1f1f4c5593108ad5e9450f7bc00cf0211483d102aae654c582fdc36f1dcb7d",
+      "differingPixels": 0
+    },
+    {
+      "label": "unchanged ranged Darwin Era dorsal -1.5707963267948966",
+      "pixelsIdentical": true,
+      "currentSha256": "35cebc6990af21747e703a7ba3632becd07ae3b30dbbe5b5d10c2978da3d65b4",
+      "baselineSha256": "35cebc6990af21747e703a7ba3632becd07ae3b30dbbe5b5d10c2978da3d65b4",
+      "differingPixels": 0
+    },
+    {
+      "label": "ranged Darwin Era cannot borrow Lethe flank 0",
+      "pixelsIdentical": true,
+      "currentSha256": "765908510c13e0625d813168c0b14d61b0bd8eb70aaf8f2575678f6a59fd684b",
+      "baselineSha256": "765908510c13e0625d813168c0b14d61b0bd8eb70aaf8f2575678f6a59fd684b",
+      "differingPixels": 0
+    },
+    {
+      "label": "ranged Darwin Era cannot borrow Lethe flank 3.141592653589793",
+      "pixelsIdentical": true,
+      "currentSha256": "fc53f207fb1e2a55df809e24faaf36aec83ac09ac2598db45f0de279ebdba40d",
+      "baselineSha256": "fc53f207fb1e2a55df809e24faaf36aec83ac09ac2598db45f0de279ebdba40d",
+      "differingPixels": 0
+    }
+  ],
+  "intentionalDorsalRevisions": [
+    {
+      "subjectId": "fr_lethe_cultist",
+      "previousView": "fr_lethe_cultist",
+      "activeView": "fr_lethe_cultist__topdown_revised",
+      "oldSha256": "0c8559ca20e97ce1904fa937e10a22e038552c690267adbd838051f1bbaa8303",
+      "newSha256": "2f030dc58c820c1b83f73b00040c546ca96dab70a055764f63c5b65f52feadf9",
+      "oldAlphaWidth": 30.401913875598087,
+      "newAlphaWidth": 30.401913875598087,
+      "newAlphaHeight": 20.364792005287686,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "collisionRadius": 9
+    },
+    {
+      "subjectId": "fr_wy_pmc",
+      "previousView": "fr_wy_pmc",
+      "activeView": "fr_wy_pmc__topdown_revised",
+      "oldSha256": "a8e49a1e275df8fdffe3893f9afd09bd2532b8c5bbd581f18d5df35ee99e77a9",
+      "newSha256": "f07dfc3aa5e5918e5772679c7486b0b4a7c4c2ea942f8bf39b96128368276dc7",
+      "oldAlphaWidth": 35.311004784689,
+      "newAlphaWidth": 35.311004784689,
+      "newAlphaHeight": 20.13520778452771,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "collisionRadius": 10
+    }
+  ],
+  "unchangedDarwinEra": {
+    "subjectId": "fr_dd_cultist",
+    "archetype": "ranged",
+    "shot": "kinetic",
+    "sharesOnlyHistoricalPathWith": "fr_lethe_cultist",
+    "inheritedNewViews": false,
+    "legacyPath": "assets/characters/individual_v145/fr_dd_cultist.png",
+    "legacySha256": "ae33d3d6ad6b4c1ba9b6d1481d18fa603e0f4d9b29526c9ab276ab92a1105c07"
+  },
+  "routeEvidence": {
+    "mission": "mission_salvage",
+    "role": "faction_squad",
+    "fromSeconds": 45,
+    "squadProofs": [
+      {
+        "subjectId": "fr_lethe_cultist",
+        "squadId": "secte_lethe",
+        "members": [
+          "fr_lethe_cult_gunner",
+          "fr_lethe_cultist",
+          "fr_lethe_cultist"
+        ],
+        "sourceWork": "G23",
+        "archiveGateSeconds": 45,
+        "gateEvidence": "core.mjs enters archiveRolls only for mission_salvage && seconds > 45; checked independently of staged scene time"
+      },
+      {
+        "subjectId": "fr_wy_pmc",
+        "squadId": "wy_pmc",
+        "members": [
+          "fr_wy_pmc_officer",
+          "fr_wy_pmc",
+          "fr_wy_pmc"
+        ],
+        "sourceWork": "G13",
+        "archiveGateSeconds": 45,
+        "gateEvidence": "core.mjs enters archiveRolls only for mission_salvage && seconds > 45; checked independently of staged scene time"
+      }
+    ],
+    "dedicatedSourceGameMission": false,
+    "stagedSceneIsNotAutomaticSpawn": true
+  },
+  "targetedTests": "prototype/enemy-art-v165.test.mjs",
+  "limits": [
+    "Native Canvas staged snapshots, not a browser playthrough or an automatic encounter recording. Scene tick is staged at 60 seconds; actual faction membership and selection are checked separately, and the >45-second gate is read from core.mjs.",
+    "Real seed-5 grid, NPC support points, terrain pass and enemy renderer. Four enemies are placed using addEnemy on verified walkable cells to test both depth orders.",
+    "The view.mjs terrain/actor/annotation pass is executed without DOM bootstrap; unrelated empty effects and interface widgets are inert. Mission terrain cache is bypassed for these oblique snapshots.",
+    "Historical renderer, selector and catalogue are pinned to V164. Other imported dependencies and historical sprite batch files use the checked-out project; this is a bounded pixel comparison, not a historical application rebuild.",
+    "Both revised dorsals are intentional visual changes. Historical direct inspection, the ranged Darwin Era alias and loading/error tactical fallbacks have exact native pixel parity in the recorded cases.",
+    "Fixed two-flank poses do not imply authored north/south views, locomotion or action animation. No mirroring, collision, saves, RNG or spawn rule is introduced.",
+    "Technical support anchors and stature are approved; source gaps at shoes/back and small costume details remain. GENERATED_REVIEW_PENDING is unchanged."
+  ]
+}

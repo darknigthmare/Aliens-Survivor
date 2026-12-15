@@ -1,0 +1,34 @@
+/* BL-LORE-16 — Panneau de la campagne « Après » (lancement et bilan de sortie). Reprend les
+   teintes du panneau de la campagne de Hadley ; aucun visuel nouveau. */
+#apres-panel{
+  --edge:clamp(14px,3vw,30px);
+  width:min(720px,96vw);padding:0;border-top:3px solid #b5dacd;
+  background:linear-gradient(115deg,#203435 0%,#101d20 48%,#101a1c 100%);
+}
+#apres-panel[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+#apres-panel :is(h2,h3,p,ul){margin:0}
+#apres-panel header{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:1rem var(--edge);border-bottom:1px solid var(--line);background:#0b141766}
+#apres-panel header small{font:.72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}
+#apres-panel h2{font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.15;margin-top:.16rem}
+.apres-sheet{padding:0 var(--edge) 1rem;overflow:auto}
+#apres-brief{font-size:1rem;line-height:1.48;margin:1rem 0 .7rem}
+#apres-launch{border:1px solid var(--line);padding:.7rem .8rem;margin:.8rem 0}
+#apres-panel h3{font-size:.84rem;margin:0 0 .5rem}
+#apres-launch p{font-size:.82rem;margin:.55rem 0 .35rem;color:#bad0c9}
+#apres-death-modes{display:grid;gap:.45rem}
+#apres-difficulty-modes{display:flex;flex-wrap:wrap;gap:.45rem}
+#apres-launch button{min-height:44px;text-align:left;padding:.55rem .7rem;font-size:.88rem;line-height:1.35}
+#apres-launch button[aria-pressed="true"]{border-color:var(--signal);color:#f0d7ab}
+#apres-figures{font:.82rem/1.45 var(--mono);color:var(--ice);margin:.4rem 0 .9rem}
+#apres-team,#apres-final ul{list-style:none;padding:0}
+#apres-final{margin-top:1rem;padding-top:.9rem;border-top:3px solid var(--line)}
+#apres-final p{font-size:.92rem;line-height:1.5;margin:0 0 .55rem}
+#apres-team li,#apres-final li{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.6rem 0;border-top:1px solid var(--line)}
+#apres-team li span,#apres-final li span{font:.8rem/1.45 var(--mono);color:var(--ice)}
+#apres-team li[data-state="blesse"] span,#apres-final li[data-state="blesse"] span{color:#f0d7ab}
+#apres-team li[data-state="perdu"] :is(strong,span),#apres-final li[data-state="perdu"] :is(strong,span){color:#f3a292}
+#apres-panel footer{padding:.85rem var(--edge);background:#0c181b;border-top:1px solid var(--line)}
+#apres-panel .primary{color:#0e2320;font-weight:700;background:#b8d7c7;min-height:44px}
+#apres-panel .primary:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+#apres-feedback{color:var(--signal);font-size:.87rem;line-height:1.35}
+#apres-feedback:not(:empty){margin-bottom:.65rem}

@@ -1,0 +1,100 @@
+{
+  "version": 158,
+  "date": "2026-12-14",
+  "baselineCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+  "passed": true,
+  "method": "Run the same V158 contract against baseline sprite and marine modules read with git show and imported as in-memory data URLs. Their other imports deliberately resolve against the current V158 registry. The normal invocation then exercises the corrected working-tree modules. No shared source file is overwritten.",
+  "baseline": {
+    "spriteModule": {
+      "gitPath": "prototype/individual-sprites-v145.mjs",
+      "sha256": "b878946b28c88918b724c3cd069f28899028eda74b03b5da2a23ce126b97cf68"
+    },
+    "marineModule": {
+      "gitPath": "prototype/marine.mjs",
+      "sha256": "80efab3b87627b026bb7d63ecae3873b17aa3daa1a024b0312678d049a10f6d6"
+    },
+    "result": {
+      "exitCode": 1,
+      "tests": 2,
+      "passed": 0,
+      "failed": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "current": {
+    "spriteModule": {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "68a8a0da493842520135e7bce56e8b86513af8c538abdd3026ee453715858cb5"
+    },
+    "marineModule": {
+      "path": "prototype/marine.mjs",
+      "sha256": "80efab3b87627b026bb7d63ecae3873b17aa3daa1a024b0312678d049a10f6d6"
+    },
+    "result": {
+      "exitCode": 0,
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "test": {
+    "path": "prototype/individual-hero-v158.test.mjs",
+    "sha256": "48dd906ce3294b50292303ae6ec0287181b618790c1ddf66b01692af306d8987",
+    "cases": [
+      "the active V158 body and a layered weapon switch together despite the old body being ready or failed",
+      "Call's playable Auriga kit retains a body through loading and errors without changing saves, identity or the oblique fallback"
+    ]
+  },
+  "registrySnapshot": [
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "c210222fbf7e4fa026a51f8be4cc5a16cb3d1089acbca9fe2dcb0d6f8afa398c"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v158.mjs",
+      "sha256": "e08f2eb578869550f5a35ce567e3313566380b253aa262ce43e1c541d26d8c33"
+    },
+    {
+      "path": "data/individual-sprites-v158.json",
+      "sha256": "749070dee6f626ff9739ecd80f2d5f4754cec7e18144367ae47ec28ea2d3081a"
+    }
+  ],
+  "reproduction": {
+    "workingDirectory": "repository root",
+    "baseline": {
+      "argv": [
+        "node",
+        "--input-type=module",
+        "--test-reporter=spec",
+        "-"
+      ],
+      "stdin": "import {readFileSync} from 'node:fs';\nimport {execFileSync} from 'node:child_process';\nimport {pathToFileURL} from 'node:url';\nimport {resolve} from 'node:path';\nconst base='d19ba3cd2df88222052cbbe89cb7eeee164056dd';\nconst toUrl=(code,label,overrides={})=>'data:text/javascript;base64,'+Buffer.from(code.replace(/from \"(\\.\\/[^\"\\n]+)\"/g,(_,name)=>'from '+JSON.stringify(overrides[name]??pathToFileURL(resolve('prototype',name)).href))+'\\n//# sourceURL='+label+'\\n').toString('base64');\nconst spriteUrl=toUrl(execFileSync('git',['show',base+':prototype/individual-sprites-v145.mjs'],{encoding:'utf8'}),'v157-baseline-sprites-in-memory');\nconst marineUrl=toUrl(execFileSync('git',['show',base+':prototype/marine.mjs'],{encoding:'utf8'}),'v157-baseline-marine-in-memory',{'./individual-sprites-v145.mjs':spriteUrl});\nconst testUrl=toUrl(readFileSync('prototype/individual-hero-v158.test.mjs','utf8'),'v158-contract-in-memory',{'./individual-sprites-v145.mjs':spriteUrl,'./marine.mjs':marineUrl});\nawait import(testUrl);",
+      "expectedExitCode": 1
+    },
+    "current": {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "prototype/individual-hero-v158.test.mjs"
+      ],
+      "expectedExitCode": 0
+    },
+    "note": "The sourceURL names are labels for virtual modules, not file paths. The complete baseline program is included above as standard input; no unprovided helper script is required."
+  },
+  "observedFailures": [
+    "With the old body and layered weapon ready but the active replacement pending, the baseline paints a second weapon over the fallback torso.",
+    "With the active body ready and the obsolete body failed, the baseline retains the fallback instead of drawing the active body."
+  ],
+  "limits": [
+    "Readiness states use explicit Image fixtures and drawing-call assertions, not a browser network test.",
+    "The layered-weapon case is a renderer-only fixture; Call remains restricted to her playable Auriga pistol. The other test uses a real saved Alien Resurrection run with that allowed kit.",
+    "This proves the active-resource selection and atomic replacement contract. It does not certify art, weapon grip or gameplay performance."
+  ],
+  "registryEntryCount": 209
+}

@@ -1,0 +1,79 @@
+{
+  "version": 164,
+  "passed": true,
+  "outputsChecked": 9,
+  "rows": [
+    {
+      "id": "prop_colony_relay__three_quarter_standby",
+      "sourceOutput": "exec-85f1a50b-7f50-4f95-ab6d-b3e247b65868.png",
+      "selectedPath": "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png",
+      "sha256": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "prop_archive_case__three_quarter_sealed",
+      "sourceOutput": "exec-0421f3d7-bb53-47e6-ac7c-af3bbb03bc92.png",
+      "selectedPath": "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+      "sha256": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "prop_colony_relay__three_quarter_online",
+      "sourceOutput": "exec-35035914-5d23-4dfd-ab29-6705a031b9b1.png",
+      "selectedPath": "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+      "sha256": "c9ccda0523f22d81a523ea3e7ce2e97f39ab67407368927aa840eeb6ef7531b0",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "prop_archive_case__three_quarter_open",
+      "sourceOutput": "exec-5951940a-83d8-48e5-a37c-d2c9635dd5ab.png",
+      "selectedPath": "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+      "sha256": "1a352f08a786e671700e220cf281749022295ba8b5db21683c201014a7eafe5f",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter",
+      "sourceOutput": "exec-806f320d-751d-47a1-8f16-46b7127e8797.png",
+      "selectedPath": "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png",
+      "sha256": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "fr_seegson_marshal__three_quarter",
+      "sourceOutput": "exec-5f72ba3c-cdf3-410c-9755-8271af4eae79.png",
+      "selectedPath": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png",
+      "sha256": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_west",
+      "sourceOutput": "exec-5c831194-23cd-4fdd-8728-fcce12598043.png",
+      "selectedPath": "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png",
+      "sha256": "fbc91708218de9adbda8850d48bfc23cb852e2d19efef08a22693f96fcd9f4ce",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "fr_joe_hazard__topdown_revised",
+      "sourceOutput": "exec-9e3aa6be-c92e-49c8-ba5a-a7b0180f3708.png",
+      "selectedPath": "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png",
+      "sha256": "9249afc596cbf8169146d79c835f4e068b2b18c5cc284c16bdd83a69354ffefe",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "fr_seegson_marshal__three_quarter_west",
+      "sourceOutput": "exec-cf3fdc20-34bc-4ae3-b57a-2264b2646da9.png",
+      "selectedPath": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png",
+      "sha256": "06e65da6351a84c647fd30473daa4c6c590b3fd295e3d7d3e974b5c28f232b8b",
+      "promptMatchesOriginalToolCall": true,
+      "originalBytesPreserved": true
+    }
+  ]
+}

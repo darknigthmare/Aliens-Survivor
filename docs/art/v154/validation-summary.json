@@ -1,0 +1,147 @@
+{
+  "version": 154,
+  "date": "2026-12-14",
+  "dateTimezone": "Europe/Paris",
+  "baseCommit": "97df3e1f6609fdccbede2d775bfd807ed9ea2f6f",
+  "status": "passed",
+  "scope": "Final local verification of three V154 character views, base-generator label correction, existing mission destinations and builds. GitHub CI is tracked on the published PR commit separately.",
+  "generation": {
+    "toolCalls": 4,
+    "generatedOutputs": 4,
+    "blockedOutputs": 0,
+    "selectedPngs": 3,
+    "supersededOutputs": 1,
+    "rejectedQaOutputs": 0,
+    "deferredViews": 0,
+    "referenceDeferredViews": 1
+  },
+  "catalog": {
+    "entries": 187,
+    "uniquePaths": 176,
+    "subjects": 162,
+    "runtimeEligibleEntries": 180,
+    "inspectionEntries": 6,
+    "briefingEntries": 1,
+    "assetPngs": 754,
+    "usableThreeQuarterEnemies": 26,
+    "runtimeEnemySubjects": 91
+  },
+  "node": {
+    "files": 188,
+    "exitCode": 0,
+    "tests": 1774,
+    "pass": 1774,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "python": {
+    "passed": 13,
+    "failed": 0,
+    "scripts": [
+      "scripts/validate_bible.py",
+      "scripts/validate_expansion.py",
+      "scripts/validate_individual_sprites_v145.py",
+      "scripts/validate_individual_sprites_v146.py",
+      "scripts/validate_individual_sprites_v147.py",
+      "scripts/validate_individual_sprites_v148.py",
+      "scripts/validate_individual_sprites_v149.py",
+      "scripts/validate_individual_sprites_v150.py",
+      "scripts/validate_individual_sprites_v151.py",
+      "scripts/validate_individual_sprites_v152.py",
+      "scripts/validate_individual_sprites_v153.py",
+      "scripts/validate_individual_sprites_v154.py",
+      "scripts/validate_hatchery_art.py"
+    ]
+  },
+  "builds": {
+    "passed": true,
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 12
+  },
+  "bundledMissionNavigation": {
+    "passed": true,
+    "catalogEntries": 187,
+    "destinationChecks": 225,
+    "allDestinationFilesExist": true,
+    "selectedCameraRetained": true,
+    "lockedArchiveLinkRemoved": true,
+    "browserValidated": false
+  },
+  "nativeRendering": {
+    "rendererPassed": true,
+    "retainedPngs": 3,
+    "galleryPassed": true,
+    "gallerySelections": 6,
+    "nativeBoardsInspected": [
+      "projection-creatures.png",
+      "projection-world.png",
+      "gallery-oblique.png",
+      "generator-label-comparison.png"
+    ],
+    "exactAssetUrlsTraced": true
+  },
+  "historicalContract": {
+    "passed": 29,
+    "failed": 0,
+    "historicalBatchesPreserved": [
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153
+    ]
+  },
+  "baseGeneratorLabel": {
+    "nominalFontScreenPixelsBeforeThreeQuarter": 6.309340953826904,
+    "nominalFontScreenPixelsAfter": 11,
+    "healthGaugeScreenPixelsAfter": 3,
+    "topdownComparedPanels": 3,
+    "topdownChangedChannelsInComparedPanels": 0,
+    "savedStateUnchanged": true,
+    "groundShapePreserved": true,
+    "report": "generator-label-review.json"
+  },
+  "provenanceCorrection": {
+    "journalVersionAndBaseCommitNowChecked": true,
+    "negativeCasesAdded": 2,
+    "report": "code-review.json"
+  },
+  "limitations": [
+    "Generated static poses remain review-pending; no certified1:1, calibrated camera angle, new full animation cycle or canonical metric scale.",
+    "Native Canvas and DOM/VM fixtures are not an interactive browser or mobile playtest.",
+    "Pixel comparison covers the three staged generator panels, not every game frame or a performance measurement.",
+    "David was deferred without a generation call; five V153 reference gaps remain in their historical records without being reaudited in V154.",
+    "Three east-authored views have horizontal mirroring disabled; historical topdown costume differences remain open.",
+    "The draft PR121 continuation is not a merge or public deployment."
+  ],
+  "reports": [
+    "node-validation.json",
+    "python-validation.json",
+    "build-validation.json",
+    "projection-renderer-checks.json",
+    "gallery-dom-checks.json",
+    "generator-label-review.json",
+    "runtime-audit-current.json",
+    "independent-art-review.json",
+    "code-review.json",
+    "contract-validation.json"
+  ],
+  "verifiedRuntimeFilesSha256": {
+    "prototype/world-generator-art.mjs": "7eb1e6d48d22ac64d24689613f0b7b26ac495263b668763f24d9ae396207ab09",
+    "prototype/individual-sprite-registry-current.mjs": "fbdc93f484627c8c259eecc31ce6785f052af333ff4ec18a3ce055cfae7a72ad",
+    "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+    "prototype/franchise-art.mjs": "5604f95ab5d187292c941ccaf3174e2787076270e56d7ba12073d80e2fd8449f",
+    "prototype/individual-sprites-v145.mjs": "4ab64ee68bd0ecb68e38d54abca01a16ccfb847b4bb0167ee5c4baa26e8bcebd",
+    "prototype/individual-sprite-missions-v151.mjs": "bba54dea24056d64b0fc73f115993b576f149b43246b854b533f75007684b837",
+    "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+    "scripts/validate_individual_sprites_v154.py": "c7ba59965c100f1f9f458428f6d61ce9bb35ae67ccf4a9438ecfba3ed73bccc8"
+  }
+}

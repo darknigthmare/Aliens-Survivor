@@ -72,3 +72,9 @@
   #base-panel header small{display:none}
   #base-plan svg{height:60px}
 }
+/* BL-LORE-15 — terminal de fin, salle des Opérations. */
+.ending-terminal{display:grid;gap:.46rem;margin-top:.5rem;padding:.7rem .8rem;border:1px solid #938768;background:#151f20}
+.ending-terminal[data-armed=true]{border-color:#d9694f}
+.ending-terminal canvas{width:120px;height:72px;justify-self:center}
+.ending-terminal>b{font-size:1rem}
+#base-options .ending-terminal button[data-base=ending]{background:#3a2420;border-color:#d9694f}

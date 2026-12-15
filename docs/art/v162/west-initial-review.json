@@ -1,0 +1,333 @@
+{
+  "version": 162,
+  "reviewedAtUtc": "2026-12-14T09:10:55.366237+00:00",
+  "reviewer": "/root/review_v160",
+  "reviewStage": "west_initial_outputs",
+  "baseCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+  "scope": "Read-only independent comparison of three initial west outputs with the V162 east views, V145 dorsals, V160 east camera and V159 Auriga west camera template.",
+  "overallVerdict": "All three initial west candidates require a targeted anatomical-side correction before retention. This is an artistic continuity rejection, not an image-generation tool refusal.",
+  "anatomicalConvention": "In these front three-quarter views, the near visible side is anatomical right in east-facing images and anatomical left in west-facing images. A correct rotation can hide an accessory; its image-space visibility must not be preserved by moving it to the opposite body side.",
+  "cameraReferences": [
+    {
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+      "visuallyInspected": true,
+      "role": "east apparent-camera family"
+    },
+    {
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+      "visuallyInspected": true,
+      "role": "west direction and apparent-camera template only"
+    }
+  ],
+  "coordinates": {
+    "origin": "top-left",
+    "units": "original PNG pixels",
+    "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]",
+    "supportOrder": "left then right in the displayed image, not anatomical side",
+    "method": "Visual estimates in low visible sole regions, validated against opaque pixels; arithmetic midpoint.",
+    "estimatedUncertaintyPx": 15,
+    "calibrated3D": false,
+    "warning": "Measurements describe these rejected initial candidates only. Recompute after any corrected output; do not promote them to final runtime anchors by default."
+  },
+  "subjects": [
+    {
+      "subjectId": "fr_wy_combat_synth",
+      "name": "Synthétique WY ORI",
+      "supportPointsPx": [
+        [
+          445,
+          1178
+        ],
+        [
+          902,
+          1263
+        ]
+      ],
+      "blockingFindings": [
+        {
+          "id": "SYNTH_WEST_TRIGGER_HAND_SWAPPED",
+          "confidence": "high",
+          "observation": "La main proche, reliée au bras gauche anatomique, tient la poignée/gâchette. La main droite éloignée soutient le garde-main. La crosse s’appuie aussi côté gauche proche. Cela inverse la prise droite à la gâchette de la vue est et du dorsal.",
+          "approximateImageRegionPx": [
+            380,
+            260,
+            700,
+            535
+          ],
+          "requiredCorrection": "Recomposer les deux avant-bras et la prise : main droite éloignée à la poignée/gâchette, crosse vers l’épaule droite éloignée, main gauche proche sous le garde-main. Garder la direction ouest, l’arme ORI, les gants, les rayures jaunes et le costume. Ne pas résoudre par miroir global."
+        }
+      ],
+      "preserved": [
+        "Caméra élevée trois quarts et orientation ouest compatibles avec la série.",
+        "Crâne chauve, tenue charbon, harnais, plaque WY, bandes jaunes, gants et bottes.",
+        "Silhouette ORI de l’arme, rail, optique, évents et bouche unique.",
+        "Deux mains, deux jambes et deux semelles ; la topologie visible est cohérente en dehors de la latéralité de la prise."
+      ],
+      "otherObservations": [
+        "Les deux faces complètes du harnais ne sont pas établies par le dorsal ; les poches visibles ne suffisent pas à démontrer une autre inversion indépendante.",
+        "Aucun transfert observé de la casquette, des zips rouges, de l’uniforme ou du fusil clair Auriga."
+      ],
+      "candidatePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-714892da-2210-4a7e-8728-24f289b90b42.png",
+      "metrics": {
+        "bytes": 987370,
+        "sha256": "8ce267e79e2b68442e7f28b3f93d76f60cbe95625acd2d84121dfd723d3fd2a2",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "mode": "RGBA",
+        "alphaBounds32": [
+          138,
+          47,
+          985,
+          1282
+        ],
+        "usefulDimensions32": [
+          847,
+          1235
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          41,
+          1179,
+          1288
+        ],
+        "alphaZeroPixels": 1139102,
+        "alpha1To31Pixels": 16526,
+        "alpha32To255Pixels": 417460,
+        "canvasEdgeNonzeroPixels": 16,
+        "canvasEdgeAlpha32Pixels": 0,
+        "canvasEdgeMaxAlpha": 1
+      },
+      "references": {
+        "eastPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-9d39a745-bb81-410b-8763-efcba364d8e6.png",
+        "eastSha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091",
+        "dorsalPath": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+        "dorsalSha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5",
+        "eastVisuallyCompared": true,
+        "dorsalVisuallyCompared": true
+      },
+      "supportMidpointPx": [
+        673.5,
+        1220.5
+      ],
+      "provisionalAnchorUv": [
+        0.5617180984153461,
+        0.9302591463414634
+      ],
+      "supportPointAlpha": [
+        251,
+        252
+      ],
+      "heightVsV160Ratio": 0.9983831851253031,
+      "status": "NEEDS_LATERALITY_CORRECTION",
+      "eligibleForRetainedWestManifest": false,
+      "supportMeasurementsFinal": false
+    },
+    {
+      "subjectId": "pnj_technicien_poste",
+      "name": "Technicien ORI",
+      "supportPointsPx": [
+        [
+          463,
+          1120
+        ],
+        [
+          742,
+          1265
+        ]
+      ],
+      "blockingFindings": [
+        {
+          "id": "TECHNICIAN_WEST_TOOL_POUCH_SWAPPED",
+          "confidence": "high",
+          "observation": "La poche contenant l’outil rouge et la clé plate, ainsi que l’objet jaune arrondi, sont entièrement visibles sur la hanche gauche proche. Les références les placent sur le côté droit du personnage, qui devient éloigné dans cette vue ouest.",
+          "approximateImageRegionPx": [
+            725,
+            540,
+            815,
+            730
+          ],
+          "requiredCorrection": "Retirer ce groupe d’accessoires de la hanche gauche proche et le conserver sur la hanche droite éloignée, avec occultation par le tronc ou le bras si nécessaire. Préserver une seule poche et un seul objet jaune, sans duplication. Garder la sangle du côté de l’épaule droite éloignée et un trajet cohérent vers l’équipement."
+        }
+      ],
+      "preserved": [
+        "Cheveux cuivrés, combinaison bleu-gris usée, manches retroussées et mains nues.",
+        "Instrument jaune avec écran vert, molette et boutons, tenu par deux mains cohérentes.",
+        "La sangle visible passe du côté de l’épaule éloignée, cohérent avec le côté droit établi dans la vue est.",
+        "Caméra, proportions et deux appuis lisibles ; aucun poste de travail incorporé."
+      ],
+      "otherObservations": [
+        "La main proche gauche agit désormais sur la molette alors que la main proche droite le faisait dans l’est. Cette prise reste anatomiquement possible ; aucune dominance manuelle obligatoire n’a été établie pour ce PNJ. Ce point seul ne justifie donc pas un rejet supplémentaire.",
+        "Pour une pose strictement identique entre directions, la fonction de chaque main pourra aussi être conservée pendant la correction, sans ajouter de doigts.",
+        "Aucun élément de costume Auriga transféré."
+      ],
+      "candidatePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-588e93e9-bef7-4947-86b9-8d773781842a.png",
+      "metrics": {
+        "bytes": 914076,
+        "sha256": "09392fb87bd0fabb0d0fae85d0880cacbb12ffa1498d1383bb334b4fb833abbb",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "mode": "RGBA",
+        "alphaBounds32": [
+          341,
+          36,
+          831,
+          1285
+        ],
+        "usefulDimensions32": [
+          490,
+          1249
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          15,
+          1193,
+          1312
+        ],
+        "alphaZeroPixels": 1196071,
+        "alpha1To31Pixels": 25515,
+        "alpha32To255Pixels": 351502,
+        "canvasEdgeNonzeroPixels": 143,
+        "canvasEdgeAlpha32Pixels": 0,
+        "canvasEdgeMaxAlpha": 1
+      },
+      "references": {
+        "eastPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-45b30277-1787-4a2b-8e9c-851e26be3d35.png",
+        "eastSha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+        "dorsalPath": "assets/characters/individual_v145/pnj_technicien_poste.png",
+        "dorsalSha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc",
+        "eastVisuallyCompared": true,
+        "dorsalVisuallyCompared": true
+      },
+      "supportMidpointPx": [
+        602.5,
+        1192.5
+      ],
+      "provisionalAnchorUv": [
+        0.5025020850708924,
+        0.9089176829268293
+      ],
+      "supportPointAlpha": [
+        250,
+        251
+      ],
+      "heightVsV160Ratio": 1.0097008892481811,
+      "status": "NEEDS_LATERALITY_CORRECTION",
+      "eligibleForRetainedWestManifest": false,
+      "supportMeasurementsFinal": false
+    },
+    {
+      "subjectId": "pnj_medecin_colonie",
+      "name": "Médecin ORI",
+      "supportPointsPx": [
+        [
+          434,
+          1157
+        ],
+        [
+          735,
+          1244
+        ]
+      ],
+      "blockingFindings": [
+        {
+          "id": "MEDIC_WEST_ARM_PATCH_SWAPPED",
+          "confidence": "high",
+          "observation": "La croix de manche est sur le bras gauche proche dans l’ouest. Elle est établie sur le bras droit dans le dorsal et la vue est. Une seconde croix sur le bras opposé n’est pas établie par ces références.",
+          "approximateImageRegionPx": [
+            716,
+            362,
+            784,
+            432
+          ],
+          "requiredCorrection": "Enlever le patch du bras gauche proche et conserver le patch sur le bras droit éloigné ; ne rendre que sa partie réellement visible si le bras ou le torse l’occulte. Maintenir une seule attribution de côté, sans symétriser le costume."
+        }
+      ],
+      "preserved": [
+        "Chignon, veste ivoire, col bleu-vert, pantalon gris-vert, gants et paquet à bande conservés.",
+        "La sangle part correctement de l’épaule gauche proche vers le côté droit éloigné.",
+        "Les instruments de poitrine restent du côté droit, maintenant éloigné.",
+        "Deux mains autour du paquet et deux semelles, sans rupture visible ni écran ajouté.",
+        "Aucun transfert du costume ou de l’arme Auriga."
+      ],
+      "otherObservations": [
+        "La sacoche n’est visible que comme une mince portion olive derrière le tronc. Cette portion ne permet pas de trancher seule son attache anatomique ; l’occultation d’une sacoche portée sur la hanche droite reste possible. Il n’y a pas de preuve suffisante pour déclarer un second transfert certain.",
+        "Pendant la correction, conserver la sacoche sur la hanche droite éloignée et la sangle de l’épaule gauche vers cette hanche. Ne pas ajouter une grande face de sacoche ni une croix côté proche pour la rendre artificiellement lisible.",
+        "La silhouette utile est environ 1,62 % plus courte que V160. Une normalisation de hauteur suffit ; ce n’est pas un défaut d’image bloquant."
+      ],
+      "candidatePath": "/workspace/scratch/2169bfb9f440/generated_images/exec-cbe15e33-931b-4bbb-9763-6693ea1158c5.png",
+      "metrics": {
+        "bytes": 849960,
+        "sha256": "f7c083e245407826989fd2da5b17ca63043a5184c6b12e96827921ff3c44f81c",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "mode": "RGBA",
+        "alphaBounds32": [
+          342,
+          43,
+          817,
+          1260
+        ],
+        "usefulDimensions32": [
+          475,
+          1217
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          20,
+          1179,
+          1277
+        ],
+        "alphaZeroPixels": 1244770,
+        "alpha1To31Pixels": 13586,
+        "alpha32To255Pixels": 314732,
+        "canvasEdgeNonzeroPixels": 15,
+        "canvasEdgeAlpha32Pixels": 0,
+        "canvasEdgeMaxAlpha": 1
+      },
+      "references": {
+        "eastPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-e801afb5-9d5e-42eb-86d8-a0591502cea3.png",
+        "eastSha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+        "dorsalPath": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+        "dorsalSha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725",
+        "eastVisuallyCompared": true,
+        "dorsalVisuallyCompared": true
+      },
+      "supportMidpointPx": [
+        584.5,
+        1200.5
+      ],
+      "provisionalAnchorUv": [
+        0.48748957464553794,
+        0.915015243902439
+      ],
+      "supportPointAlpha": [
+        250,
+        252
+      ],
+      "heightVsV160Ratio": 0.9838318512530315,
+      "status": "NEEDS_LATERALITY_CORRECTION",
+      "eligibleForRetainedWestManifest": false,
+      "supportMeasurementsFinal": false
+    }
+  ],
+  "nonBlockingSharedFindings": [
+    "Camera direction and apparent elevation are consistent with the requested west view family.",
+    "No useful alpha >= 32 pixel reaches the canvas edge; all nonzero edge pixels have alpha = 1.",
+    "The costumes remain the three ORI designs; no cap, red zippers, gray Auriga uniform or light Auriga rifle was imported.",
+    "No extra limb, missing foot or gross wrist disconnection observed."
+  ],
+  "requiredCorrectionCount": 3,
+  "generationCallsByReviewer": 0,
+  "imageMutations": false,
+  "repositoryMutations": false,
+  "publicationPerformed": false,
+  "eastReportPreserved": true
+}

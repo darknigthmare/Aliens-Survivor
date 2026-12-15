@@ -1,0 +1,96 @@
+{
+  "version": 169,
+  "passed": true,
+  "scope": "Actual built module sources and PNG payload bytes, bundled navigation, and native Canvas with a declared gallery DOM fixture. No browser or device playtest.",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/verify_art_builds_v169.py",
+        "--build-dir",
+        "/workspace/scratch/7cd5a431ff17/v169-build",
+        "--web-dir",
+        "dist"
+      ],
+      "scriptSha256": "43a25dc6ac371174bdefc0c4d2890b8ad6393e53502e1fbb9a3d0b0819486360",
+      "exitCode": 0,
+      "durationSeconds": 5.04,
+      "stdout": "{\"passed\": true, \"standalonePages\": 6, \"assetHashChecks\": 28, \"webRuntimeModules\": 14}\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "node",
+        "--experimental-vm-modules",
+        "scripts/check_bundled_navigation_v169.mjs",
+        "--build-dir",
+        "/workspace/scratch/7cd5a431ff17/v169-build",
+        "--web-dir",
+        "dist"
+      ],
+      "scriptSha256": "f17904e984264831899279fba1643572b09be7ef8077d79c57f8157a196a063f",
+      "exitCode": 1,
+      "durationSeconds": 0.679,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'mission_salvage'\n-   'mission_archives'\n  ]\n\n    at file:///workspace/scratch/7cd5a431ff17/aliens-survivor/scripts/check_bundled_navigation_v169.mjs:167:10 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'mission_salvage' ],\n  expected: [ 'mission_archives' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n",
+      "status": "FAIL"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify_art_builds_v169.py",
+        "--build-dir",
+        "/workspace/scratch/7cd5a431ff17/v169-build",
+        "--web-dir",
+        "dist"
+      ],
+      "scriptSha256": "561720dbab82fe8b928bda6c4ef3e10043a8e50ba80f898d1f520c9830d57f12",
+      "exitCode": 0,
+      "durationSeconds": 5.936,
+      "stdout": "{\"passed\": true, \"standalonePages\": 6, \"assetHashChecks\": 42, \"webRuntimeModules\": 14}\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "node",
+        "--experimental-vm-modules",
+        "scripts/check_bundled_navigation_v169.mjs",
+        "--build-dir",
+        "/workspace/scratch/7cd5a431ff17/v169-build",
+        "--web-dir",
+        "dist"
+      ],
+      "scriptSha256": "4eca760764119c5673f8cf1f4b6d685bd8408e8409c8b49608b5615dd4623171",
+      "exitCode": 0,
+      "durationSeconds": 0.683,
+      "stdout": "{\"version\":169,\"passed\":true,\"catalogEntries\":266,\"destinationChecks\":323,\"historicalDestinationChecks\":314,\"newBatchDestinations\":9,\"unroutedInspectionEntries\":1,\"browserValidated\":false}\n",
+      "stderr": "(node:7) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check_projection_gallery_v169.mjs"
+      ],
+      "scriptSha256": "c6d54deee8163786b53a53d5afaa9fcfb35a4366a1ea2304d4d3612845e4fcec",
+      "exitCode": 0,
+      "durationSeconds": 1.553,
+      "stdout": "{\"version\":169,\"passed\":true,\"entries\":7,\"newPngs\":7,\"runtimeEntries\":7,\"inspectionOnlyEntries\":0,\"cases\":14,\"roundTrips\":4,\"previews\":[{\"width\":620,\"boardDimensions\":[1280,1974],\"filename\":\"gallery-oblique.png\"},{\"width\":350,\"boardDimensions\":[740,1974],\"filename\":\"gallery-oblique-narrow.png\"}]}\n",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ],
+  "corrections": [
+    {
+      "kind": "proof_scope",
+      "detail": "The actual Accueil and Marine import maps also include the V169 registry. Expand new-PNG byte checks from the three primary runtime pages to every standalone page containing that registry; no build or runtime source changed."
+    },
+    {
+      "kind": "fixture_expectation",
+      "detail": "The first navigation run incorrectly expected the identifier mission_archives for the Mantis. The unchanged historical destination is mission_salvage, whose UI label is Archives · simulation in individual-sprite-missions-v151.mjs. Correct only this expected value; historical route parity had already passed."
+    }
+  ],
+  "retainedFailedAttempts": 1
+}

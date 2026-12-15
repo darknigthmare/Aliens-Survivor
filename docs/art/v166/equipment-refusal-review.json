@@ -1,0 +1,78 @@
+{
+  "version": 166,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "decision": "BOTH_CHARACTER_CANDIDATES_DEFERRED_BEFORE_ANY_CALL",
+  "scope": "The human IDs have no direct refusal. Their proposed visible equipment overlaps recorded refused subjects. Root explicitly requires deferral without hiding, substituting or recomposing those weapons. This is a project production decision, not a new service moderation result.",
+  "cases": [
+    {
+      "candidate": "fr_seegson_security",
+      "equipment": "weapon_sevastopol_shotgun",
+      "equipmentIdentity": "Model 37-12 Sevastopol shotgun, Alien: Isolation (G14)",
+      "sourcePath": "data/individual-sprite-coverage-v145.json",
+      "sourceSha256": "3f56e5dcb62bf3e4bdfa8a76838896b76dcc77a79b4c7a2937fa42bd5fb4730c",
+      "recordedAttempt": {
+        "sourceWork": "Alien: Isolation (2014)",
+        "sourceUrls": [
+          "https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/",
+          "https://www.imfdb.org/wiki/Alien%3A_Isolation"
+        ],
+        "limitations": [
+          "Interprétation du dessus depuis capture du jeu ; une validation du modèle sous tous les angles reste nécessaire.",
+          "Une seule pose ; fidélité 1:1 non certifiée."
+        ],
+        "id": "weapon_sevastopol_shotgun",
+        "name": "Fusil de Sevastopol",
+        "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/isolation_shotgun.jpg",
+        "subject": "The Model 37-12 Sevastopol shotgun from Alien: Isolation as shown in this gameplay screenshot. Match the white/ivory bulky industrial futuristic shell, black rear frame/handle and ridged cylindrical dark rear mechanism, white upper fore-end with black diagonal ventilation slots, short barrel and red/brown small front grip detail. Reconstruct the complete object without the hands or screen UI, including its compact shoulder butt.",
+        "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: The Model 37-12 Sevastopol shotgun from Alien: Isolation as shown in this gameplay screenshot. Match the white/ivory bulky industrial futuristic shell, black rear frame/handle and ridged cylindrical dark rear mechanism, white upper fore-end with black diagonal ventilation slots, short barrel and red/brown small front grip detail. Reconstruct the complete object without the hands or screen UI, including its compact shoulder butt. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+        "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 26bf8bb9-2920-4f3b-8d4d-4dca3f0d40db. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+        "generationAttempted": true,
+        "visualStatus": "BLOCKED_TOOL",
+        "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+        "requestId": "26bf8bb9-2920-4f3b-8d4d-4dca3f0d40db"
+      },
+      "overlap": "The inspected candidate references use the same named Model 37-12. Proposed whole-character generation therefore includes the refused equipment."
+    },
+    {
+      "candidate": "fr_wy_heavy_pmc",
+      "equipment": "m56-smartgun",
+      "equipmentIdentity": "M56 Smartgun, restored filming prop F86",
+      "sourceRepository": "darknigthmare/alien_base",
+      "sourceCommit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+      "sourcePath": "data/research/aliens-survivor/2026-12-05/generation-journal.v10.json",
+      "sourceBlobSha": "d27375854f83c49fcb6717ef53457cb5f599ca19",
+      "recordedAttempt": {
+        "key": "v10_m56_restored_oblique",
+        "label": "M56 Smartgun — accessoire restauré, vue oblique",
+        "category": "weapons-equipment",
+        "subject": "m56-smartgun",
+        "work": "Aliens (1986)",
+        "work_or_variant": "aliens-1986-restored-prop",
+        "variant": "propstore-lot-9-restored-exterior",
+        "view": "Trois quarts supérieur, canon vers la droite, même projection que la photo 01",
+        "sources": [
+          "https://propstore.com/product/aliens-1986/lot-9-m56-smartgun/",
+          "https://propstore.com/the-prop-store-collection/aliens/smartgun/"
+        ],
+        "reference_files": [
+          "/workspace/scratch/27e920680ac1/references/v3/m56_propstore_01.jpg",
+          "/workspace/scratch/27e920680ac1/references/v3/m56_propstore_02.jpg",
+          "/workspace/scratch/27e920680ac1/references/v3/m56_propstore_04.jpg"
+        ],
+        "generated": false,
+        "status": "blocked",
+        "request_id": "8bf44b3e-dd6d-424b-928e-4407898ee684",
+        "reason": "Refus du service de génération ; aucun fichier produit et aucune relance de ce sujet.",
+        "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 8bf44b3e-dd6d-424b-928e-4407898ee684. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+        "selected": false,
+        "limitations": []
+      },
+      "overlap": "The inspected WY Brute concept carries an M56. The final game weapon had not yet been independently confirmed when root chose deferral. No generic equipment or hidden weapon is proposed to bypass the record."
+    }
+  ],
+  "newCalls": 0,
+  "newRefusals": 0,
+  "technicalFailures": 0,
+  "localHistoricalBlockedCountUnchanged": 60,
+  "centralHistoricalBlockedCountUnchanged": 15
+}

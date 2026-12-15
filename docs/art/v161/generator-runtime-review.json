@@ -1,0 +1,730 @@
+{
+  "version": 161,
+  "passed": true,
+  "method": "Actual drawScene and actual view.mjs actor pass on @napi-rs/canvas with decoded local PNGs. Cache sources and native transforms traced.",
+  "sourceAssets": [
+    {
+      "id": "prop_base_generator__three_quarter",
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161"
+    },
+    {
+      "id": "prop_base_generator_destroyed__three_quarter",
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68"
+    }
+  ],
+  "checks": [
+    {
+      "scene": "campaign",
+      "hp": 600,
+      "actors": false,
+      "camera": {
+        "x": 967.8571428571429,
+        "y": 427.61234064649545,
+        "w": 64.28571428571429,
+        "h": 59.77531870700908,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "saveHash": "a017f0ba3b5a6e1fa12e4d8e3a76392f76866dc1234202ea24c52fc85f389ab6",
+      "crop": {
+        "x": 194,
+        "y": 108,
+        "w": 260,
+        "h": 172
+      },
+      "id": "prop_base_generator__three_quarter",
+      "oneDraw": true,
+      "body": {
+        "op": "drawImage",
+        "id": "prop_base_generator__three_quarter",
+        "destination": [
+          -1.5075828813538223,
+          -1.7359495138540195,
+          3.0151657627076447,
+          2.755475418815904
+        ],
+        "matrix": {
+          "a": 14,
+          "b": 0,
+          "c": 0,
+          "d": 14.000000953674316,
+          "e": 324,
+          "f": 219.9248046875
+        },
+        "pivot": {
+          "x": 324,
+          "y": 219.9248046875
+        },
+        "rasterCache": true
+      },
+      "silhouetteTop": 201.34848666156813,
+      "statusLight": {
+        "op": "ellipse",
+        "args": [
+          -0.04136660345178167,
+          -0.6052623528386529,
+          0.20223672798648837,
+          0.10571465326566437,
+          0,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 14,
+          "b": 0,
+          "c": 0,
+          "d": 14.000000953674316,
+          "e": 324,
+          "f": 219.9248046875
+        },
+        "color": "#98e6c8"
+      },
+      "label": {
+        "op": "fillText",
+        "args": [
+          "GÉNÉRATEUR · 100 %",
+          0,
+          -3
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 324,
+          "f": 186.348388671875
+        },
+        "color": "#98e6c8"
+      },
+      "labelGap": 12.000097989693131,
+      "order": null
+    },
+    {
+      "scene": "campaign",
+      "hp": 60,
+      "actors": false,
+      "camera": {
+        "x": 967.8571428571429,
+        "y": 427.61234064649545,
+        "w": 64.28571428571429,
+        "h": 59.77531870700908,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "saveHash": "d93c059144d702164549bef949d5e5c09c9792149eb1ad765fa9d47eee153fae",
+      "crop": {
+        "x": 194,
+        "y": 108,
+        "w": 260,
+        "h": 172
+      },
+      "id": "prop_base_generator__three_quarter",
+      "oneDraw": true,
+      "body": {
+        "op": "drawImage",
+        "id": "prop_base_generator__three_quarter",
+        "destination": [
+          -1.5075828813538223,
+          -1.7359495138540195,
+          3.0151657627076447,
+          2.755475418815904
+        ],
+        "matrix": {
+          "a": 14,
+          "b": 0,
+          "c": 0,
+          "d": 14.000000953674316,
+          "e": 324,
+          "f": 219.9248046875
+        },
+        "pivot": {
+          "x": 324,
+          "y": 219.9248046875
+        },
+        "rasterCache": true
+      },
+      "silhouetteTop": 201.34848666156813,
+      "statusLight": {
+        "op": "ellipse",
+        "args": [
+          -0.04136660345178167,
+          -0.6052623528386529,
+          0.20223672798648837,
+          0.10571465326566437,
+          0,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 14,
+          "b": 0,
+          "c": 0,
+          "d": 14.000000953674316,
+          "e": 324,
+          "f": 219.9248046875
+        },
+        "color": "#d9694f"
+      },
+      "label": {
+        "op": "fillText",
+        "args": [
+          "GÉNÉRATEUR · 10 %",
+          0,
+          -3
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 324,
+          "f": 186.348388671875
+        },
+        "color": "#d9694f"
+      },
+      "labelGap": 8.000097989693131,
+      "order": null
+    },
+    {
+      "scene": "campaign",
+      "hp": 0,
+      "actors": false,
+      "camera": {
+        "x": 967.8571428571429,
+        "y": 427.61234064649545,
+        "w": 64.28571428571429,
+        "h": 59.77531870700908,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "saveHash": "719a704a54dbd169bb450994f7c96363d64ca78c28104d36ad764e440e17839d",
+      "crop": {
+        "x": 194,
+        "y": 108,
+        "w": 260,
+        "h": 172
+      },
+      "id": "prop_base_generator_destroyed__three_quarter",
+      "oneDraw": true,
+      "body": {
+        "op": "drawImage",
+        "id": "prop_base_generator_destroyed__three_quarter",
+        "destination": [
+          -1.5075828813538223,
+          -1.7359495138540195,
+          3.0151657627076447,
+          2.755475418815904
+        ],
+        "matrix": {
+          "a": 14,
+          "b": 0,
+          "c": 0,
+          "d": 14.000000953674316,
+          "e": 324,
+          "f": 219.9248046875
+        },
+        "pivot": {
+          "x": 324,
+          "y": 219.9248046875
+        },
+        "rasterCache": true
+      },
+      "silhouetteTop": 201.3163126344695,
+      "statusLight": null,
+      "label": {
+        "op": "fillText",
+        "args": [
+          "GÉNÉRATEUR · DÉTRUIT",
+          0,
+          -3
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 324,
+          "f": 186.31640625
+        },
+        "color": "#9aa09c"
+      },
+      "labelGap": 11.999906384469512,
+      "order": null
+    },
+    {
+      "scene": "campaign",
+      "hp": 300,
+      "actors": true,
+      "camera": {
+        "x": 967.8571428571429,
+        "y": 427.61234064649545,
+        "w": 64.28571428571429,
+        "h": 59.77531870700908,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "saveHash": "25bf01cb59681e7648dbdd7d88bf6b9e33ce07864ea6aa57e253dac786b87bd6",
+      "crop": {
+        "x": 194,
+        "y": 108,
+        "w": 260,
+        "h": 172
+      },
+      "id": "prop_base_generator__three_quarter",
+      "oneDraw": true,
+      "body": {
+        "op": "drawImage",
+        "id": "prop_base_generator__three_quarter",
+        "destination": [
+          -1.5075828813538223,
+          -1.7359495138540195,
+          3.0151657627076447,
+          2.755475418815904
+        ],
+        "matrix": {
+          "a": 14,
+          "b": 0,
+          "c": 0,
+          "d": 14.000000953674316,
+          "e": 324,
+          "f": 219.9248046875
+        },
+        "pivot": {
+          "x": 324,
+          "y": 219.9248046875
+        },
+        "rasterCache": true
+      },
+      "silhouetteTop": 201.34848666156813,
+      "statusLight": {
+        "op": "ellipse",
+        "args": [
+          -0.04136660345178167,
+          -0.6052623528386529,
+          0.20223672798648837,
+          0.10571465326566437,
+          0,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 14,
+          "b": 0,
+          "c": 0,
+          "d": 14.000000953674316,
+          "e": 324,
+          "f": 219.9248046875
+        },
+        "color": "#e2af59"
+      },
+      "label": {
+        "op": "fillText",
+        "args": [
+          "GÉNÉRATEUR · 50 %",
+          0,
+          -3
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 324,
+          "f": 186.348388671875
+        },
+        "color": "#e2af59"
+      },
+      "labelGap": 8.000097989693131,
+      "order": [
+        "rear actor",
+        "generator",
+        "foreground actor",
+        "label"
+      ]
+    },
+    {
+      "scene": "district",
+      "seed": 7,
+      "relance": false,
+      "actors": false,
+      "groundAnchor": {
+        "x": 336,
+        "y": 1136
+      },
+      "saveUnchanged": true,
+      "saveHash": "37c36ff1c46da3b4b24caa11ccf27dbd0aeb58bd81e73af6c43119d3cd2cb457",
+      "crop": {
+        "x": 206,
+        "y": 105,
+        "w": 260,
+        "h": 172
+      },
+      "id": "prop_base_generator__three_quarter",
+      "oneDraw": true,
+      "body": {
+        "op": "drawImage",
+        "id": "prop_base_generator__three_quarter",
+        "destination": [
+          -15.462388526705869,
+          -17.804610398502764,
+          30.924777053411738,
+          28.26128634682978
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 336,
+          "f": 217.09866333007812
+        },
+        "pivot": {
+          "x": 336,
+          "y": 217.09866333007812
+        },
+        "rasterCache": true
+      },
+      "silhouetteTop": 203.48964006229738,
+      "statusLight": {
+        "op": "ellipse",
+        "args": [
+          -0.42427285591571007,
+          -6.207819003473363,
+          2.07422285114347,
+          1.084252854006814,
+          0,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 336,
+          "f": 217.09866333007812
+        },
+        "color": "#ff8a5c"
+      },
+      "label": {
+        "op": "fillText",
+        "args": [
+          "GÉNÉRATEUR",
+          0,
+          -21.609023267780746
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 336,
+          "f": 217.09866333007812
+        },
+        "color": "#ffd9c4"
+      },
+      "labelGap": 8,
+      "order": null
+    },
+    {
+      "scene": "district",
+      "seed": 7,
+      "relance": true,
+      "actors": false,
+      "groundAnchor": {
+        "x": 336,
+        "y": 1136
+      },
+      "saveUnchanged": true,
+      "saveHash": "ab1ef828cd4e04aef497d689ce497a8d64c7123571fadf7c2d957cc63a7328e9",
+      "crop": {
+        "x": 206,
+        "y": 105,
+        "w": 260,
+        "h": 172
+      },
+      "id": "prop_base_generator__three_quarter",
+      "oneDraw": true,
+      "body": {
+        "op": "drawImage",
+        "id": "prop_base_generator__three_quarter",
+        "destination": [
+          -15.462388526705869,
+          -17.804610398502764,
+          30.924777053411738,
+          28.26128634682978
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 336,
+          "f": 217.09866333007812
+        },
+        "pivot": {
+          "x": 336,
+          "y": 217.09866333007812
+        },
+        "rasterCache": true
+      },
+      "silhouetteTop": 203.48964006229738,
+      "statusLight": {
+        "op": "ellipse",
+        "args": [
+          -0.42427285591571007,
+          -6.207819003473363,
+          2.07422285114347,
+          1.084252854006814,
+          0,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 336,
+          "f": 217.09866333007812
+        },
+        "color": "#7fe0a0"
+      },
+      "label": null,
+      "labelGap": null,
+      "order": null
+    },
+    {
+      "scene": "district",
+      "seed": 7,
+      "relance": false,
+      "actors": true,
+      "groundAnchor": {
+        "x": 336,
+        "y": 1136
+      },
+      "saveUnchanged": true,
+      "saveHash": "e79987ac0695384dfb583f52017de80c8d43b881b9e1519acaa54a8bb30ea36c",
+      "crop": {
+        "x": 206,
+        "y": 105,
+        "w": 260,
+        "h": 172
+      },
+      "id": "prop_base_generator__three_quarter",
+      "oneDraw": true,
+      "body": {
+        "op": "drawImage",
+        "id": "prop_base_generator__three_quarter",
+        "destination": [
+          -15.462388526705869,
+          -17.804610398502764,
+          30.924777053411738,
+          28.26128634682978
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 336,
+          "f": 217.09866333007812
+        },
+        "pivot": {
+          "x": 336,
+          "y": 217.09866333007812
+        },
+        "rasterCache": true
+      },
+      "silhouetteTop": 203.48964006229738,
+      "statusLight": {
+        "op": "ellipse",
+        "args": [
+          -0.42427285591571007,
+          -6.207819003473363,
+          2.07422285114347,
+          1.084252854006814,
+          0,
+          0,
+          6.283185307179586
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 336,
+          "f": 217.09866333007812
+        },
+        "color": "#ff8a5c"
+      },
+      "label": {
+        "op": "fillText",
+        "args": [
+          "GÉNÉRATEUR",
+          0,
+          -21.609023267780746
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 336,
+          "f": 217.09866333007812
+        },
+        "color": "#ffd9c4"
+      },
+      "labelGap": 8,
+      "order": [
+        "rear actor",
+        "generator",
+        "foreground actor",
+        "label"
+      ]
+    }
+  ],
+  "parity": {
+    "baselineCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+    "cases": [
+      {
+        "renderer": "base",
+        "projection": "topdown",
+        "failed": false,
+        "hp": 600,
+        "pixelsIdentical": true,
+        "sha256": "fc81a20d29b282f399ac4ed50a70e76c3dc276627bded7ca0d4334f6d712790d"
+      },
+      {
+        "renderer": "base",
+        "projection": "topdown",
+        "failed": false,
+        "hp": 60,
+        "pixelsIdentical": true,
+        "sha256": "197a55c96cd4106c8d98b754eb84217943a18c74152fa563e963560c6cc6cf01"
+      },
+      {
+        "renderer": "base",
+        "projection": "topdown",
+        "failed": false,
+        "hp": 0,
+        "pixelsIdentical": true,
+        "sha256": "d3c886ef7a47fa612ebf4ea54bf2bd82a37d150cdd7a59b706d6754594ddc272"
+      },
+      {
+        "renderer": "district",
+        "projection": "topdown",
+        "failed": false,
+        "relance": false,
+        "pixelsIdentical": true,
+        "sha256": "ff054619196dbdb7ea33f15c4c5a431f1c8390b115992e82485104443aa9da09"
+      },
+      {
+        "renderer": "district",
+        "projection": "topdown",
+        "failed": false,
+        "relance": true,
+        "pixelsIdentical": true,
+        "sha256": "82e0c27cf240cbea1496663e057748839f29e5a5aca9df7b70afb62dfccc3bbf"
+      },
+      {
+        "renderer": "base",
+        "projection": "topdown",
+        "failed": true,
+        "hp": 600,
+        "pixelsIdentical": true,
+        "sha256": "091df790579609f967e0611a0e0752aee7f24e298d2d29a6f79b8886d39239fd"
+      },
+      {
+        "renderer": "base",
+        "projection": "topdown",
+        "failed": true,
+        "hp": 60,
+        "pixelsIdentical": true,
+        "sha256": "2be756c7e786aa2a8b09111c2b788f384993f4b3708ab8f578d075106974534b"
+      },
+      {
+        "renderer": "base",
+        "projection": "topdown",
+        "failed": true,
+        "hp": 0,
+        "pixelsIdentical": true,
+        "sha256": "ccf6fd027246d438b0620faed5da0791428bb999fdad915d8c69f11cf0ff782f"
+      },
+      {
+        "renderer": "district",
+        "projection": "topdown",
+        "failed": true,
+        "relance": false,
+        "pixelsIdentical": true,
+        "sha256": "e484e7434815d5f29e2ecc522abd389b9ef7e9c38d528be0e735198239b905ed"
+      },
+      {
+        "renderer": "district",
+        "projection": "topdown",
+        "failed": true,
+        "relance": true,
+        "pixelsIdentical": true,
+        "sha256": "d6ca61dd0a12e2cd06905381e27b34a02dc7c07de751be81b65b13f0c8af48db"
+      },
+      {
+        "renderer": "base",
+        "projection": "three-quarter",
+        "failed": true,
+        "hp": 600,
+        "pixelsIdentical": true,
+        "sha256": "45241aeddf25ad9447861256f96d5d955935fb6652df3a39e879c6c2d08a19ef"
+      },
+      {
+        "renderer": "base",
+        "projection": "three-quarter",
+        "failed": true,
+        "hp": 60,
+        "pixelsIdentical": true,
+        "sha256": "c12a5e5dcb8a2977924c517b8b852d7d84413b257bc69169fa42211b9d1e6697"
+      },
+      {
+        "renderer": "base",
+        "projection": "three-quarter",
+        "failed": true,
+        "hp": 0,
+        "pixelsIdentical": true,
+        "sha256": "55cacc76314f4bbe60889f39a7bb634bb5f4c56997f1bf1fc249dea84ff68368"
+      },
+      {
+        "renderer": "district",
+        "projection": "three-quarter",
+        "failed": true,
+        "relance": false,
+        "pixelsIdentical": true,
+        "sha256": "daa759abc7884e81cf2ae69cbcf18fd7c15f493d865c04211b02da2742c31f03"
+      },
+      {
+        "renderer": "district",
+        "projection": "three-quarter",
+        "failed": true,
+        "relance": true,
+        "pixelsIdentical": true,
+        "sha256": "0fa44c9a5e4a6a05fa63602c87f96140e7fb0241032100d3bfccb87094e8aa2c"
+      }
+    ],
+    "pixelsIdentical": true
+  },
+  "files": [
+    "generator-base-runtime.png",
+    "generator-district-runtime.png"
+  ],
+  "limits": [
+    "Native staged snapshots; no browser, network, mobile or human playtest.",
+    "Campaign generator and district generator use their existing scales. The displayed copies of Bishop are fixtures for depth verification, not a new mission encounter.",
+    "District pass uses real terrain/actors but inert unrelated caches, effects, pickups and HUD helpers. It stops immediately after actor and label flush.",
+    "Immediate recovery/convoy/stretcher accessories outside the existing actor queues retain their earlier painter order.",
+    "PNG camera angle and anchor are visual placement estimates; original ORI design, no measured 3D or film 1:1 certification."
+  ]
+}

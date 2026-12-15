@@ -1,0 +1,133 @@
+{
+  "version": 158,
+  "reviewDate": "2026-12-14",
+  "stage": "final_four_entry_registry",
+  "method": "Inspection des deux planches du module galerie réel exécuté avec Canvas natif et interfaces DOM de test.",
+  "inspectedEntryIds": [
+    "annalee_call__topdown_v158",
+    "fr_call_copy__topdown_v158",
+    "fr_wy_recovery_tech__topdown_v158",
+    "fr_f97_auriga_soldier__three_quarter_east"
+  ],
+  "previews": [
+    {
+      "path": "docs/art/v158/gallery-oblique.png",
+      "sha256": "08c91f4c76f35d50bede349cd598b2d1cc3d07c6c3d715c31e459f2a06e0b086",
+      "dimensions": [
+        1280,
+        1034
+      ],
+      "fixtureWidth": 620,
+      "visuallyInspected": true
+    },
+    {
+      "path": "docs/art/v158/gallery-oblique-narrow.png",
+      "sha256": "716215a00fb758dbaffafc5cc8cbcabb3bb0c0f77832847d0466cb5c3d84eb90",
+      "dimensions": [
+        740,
+        1034
+      ],
+      "fixtureWidth": 350,
+      "visuallyInspected": true
+    }
+  ],
+  "result": "Les quatre sélections restent complètes et lisibles aux deux largeurs ; aucun défaut de cadrage ou de transparence bloquant observé.",
+  "observations": [
+    "Call jouable et sa copie affichent la même pose dorsale bleu marine/grise. La correspondance visuelle est cohérente avec l’égalité de chemin, de SHA et d’URL de ressource vérifiée par le script.",
+    "Le technicien est vu verticalement, avec le dessus du chapeau, les épaules et la caméra dirigée vers la droite. La caméra, les mains et les pieds restent complets.",
+    "Le soldat de l’Auriga reste en pose trois quarts vers la droite, avec casquette sombre, combinaison gris-vert, liserés rouges et arme complète. La tête, les épaules, les mains et les bottes restent lisibles aux deux largeurs ; le cap est verrouillé sur la pose dessinée dans le contrôle DOM.",
+    "À 620 et 350 pixels, aucune extrémité n’est coupée et aucun étirement visible ne déforme les silhouettes. Le damier reste visible autour des contours utiles ; aucun halo diffus bloquant n’est visible dans ces compositions natives.",
+    "Les contrôles DOM confirment les cycles dessus V158 → trois quarts V157 → dessus V158 pour Call copie et le technicien, ainsi que le cycle de projection du soldat de l’Auriga entre sa dorsale historique et la nouvelle pose trois quarts.",
+    "Les trois sélections V145 explicites restent inspectables et affichent la notice indiquant que la mission utilise la tenue actuelle."
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 4,
+    "newPngs": 3,
+    "sameBatchAliases": 1,
+    "historicalReuses": 0,
+    "newPaths": [
+      "assets/characters/individual_v158/annalee_call__topdown.png",
+      "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png"
+    ],
+    "reuse": {
+      "id": "fr_call_copy__topdown_v158",
+      "reuseOf": "annalee_call__topdown_v158",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    }
+  },
+  "catalog": "209 entrées · 196 fichiers · 168 sujets",
+  "automatedReport": "docs/art/v158/gallery-dom-checks.json",
+  "automatedSelections": 8,
+  "roundTrips": [
+    {
+      "tested": true,
+      "subject": "fr_call_copy",
+      "from": "fr_call_copy__topdown_v158",
+      "to": "fr_call_copy__three_quarter_east",
+      "backTo": "fr_call_copy__topdown_v158",
+      "activeOnReturn": true
+    },
+    {
+      "tested": true,
+      "subject": "fr_wy_recovery_tech",
+      "from": "fr_wy_recovery_tech__topdown_v158",
+      "to": "fr_wy_recovery_tech__three_quarter_east",
+      "backTo": "fr_wy_recovery_tech__topdown_v158",
+      "activeOnReturn": true
+    },
+    {
+      "tested": true,
+      "subject": "fr_f97_auriga_soldier",
+      "from": "fr_f97_auriga_soldier",
+      "to": "fr_f97_auriga_soldier__three_quarter_east",
+      "backTo": "fr_f97_auriga_soldier",
+      "activeOnReturn": true
+    }
+  ],
+  "historicalAccess": [
+    {
+      "id": "annalee_call",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+      "explicitSelectionPreserved": true,
+      "runtimeNotice": "Vue historique conservée ; la mission utilise la tenue actuelle."
+    },
+    {
+      "id": "fr_call_copy",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+      "explicitSelectionPreserved": true,
+      "runtimeNotice": "Vue historique conservée ; la mission utilise la tenue actuelle."
+    },
+    {
+      "id": "fr_wy_recovery_tech",
+      "path": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+      "sha256": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63",
+      "explicitSelectionPreserved": true,
+      "runtimeNotice": "Vue historique conservée ; la mission utilise la tenue actuelle."
+    }
+  ],
+  "applicationSourceSha256": "aae053923972614d4c01b6766b86f810b04742ca3c95f5ef883ff39553a564f4",
+  "scriptSha256": "3ae3bcaa7820abcbc024206f7567401c94cd5a22d8d069042face242a8155341",
+  "navigationStatus": "PASS: six generated standalone pages present, 247 destination checks including four V158 entries, 243 historical routes unchanged, selected projections retained, and web anchors resolved.",
+  "browserValidated": false,
+  "userApproved": false,
+  "oneToOneCertified": false,
+  "limitations": [
+    "Rendus Canvas natifs, pas captures de navigateur ; CSS et interactions physiques non validés.",
+    "Le changement d’orientation de la dorsale fait tourner une image unique ; il ne constitue pas un jeu de directions dessinées.",
+    "La pose trois quarts Auriga est une direction dessinée unique, sans certification de marche, d’animation ni de jeu complet de directions.",
+    "Cette inspection de galerie ne remplace pas les limites artistiques et de raccord main/arme consignées dans les journaux de production. Elle ne certifie aucune fidélité 1:1."
+  ],
+  "nonBlockingObservations": [
+    {
+      "scope": "missionDestinations.note for playable Call",
+      "detail": "La phrase de déploiement est répétée deux fois dans la note fournie par le module de mission. Aucune destination ni sélection n’est affectée ; signalé au responsable sans modification hors périmètre."
+    }
+  ],
+  "navigationReport": "docs/art/v158/navigation-bundled.json",
+  "navigationReportSha256": "6a9261ae807ffa093f194535c6fc2ad03df10caf667da9e26ce10ae808f9fc7e",
+  "navigationScriptSha256": "c501611e1c82199b68e8a5d4d029caadea5fceea0ab82442e56c0081f498ae0b"
+}

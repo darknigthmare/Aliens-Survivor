@@ -25,8 +25,9 @@ export function drawRadar(ctx,run,viewer,scan=sensorScan(run,(a,b)=>clearLine(ru
   if(scan.active&&!reduced)halfRing(ctx,59*(run.tick%90)/90,"#a5dbec");
   // The Marine's square origin and the fixed baseline cannot be mistaken for an echo.
   ctx.fillStyle="#dcebd8";ctx.fillRect(-1.5,-1.5,3,3);
+  const finalLeaders=new Set((run.enemies??[]).filter(e=>e.finalElite===true).map(e=>e.id));
   for(const e of scan.contacts){
-    ctx.fillStyle=e.type==="elite"?"#ff997a":framed?"#c1ecfd":"#9ecf9b";
+    ctx.fillStyle=e.type==="elite"||finalLeaders.has(e.id)?"#ff997a":framed?"#c1ecfd":"#9ecf9b";
     ctx.beginPath();ctx.arc(e.side*59/scan.range,-e.forward*59/scan.range,2.4,0,Math.PI*2);ctx.fill();
   }
   ctx.restore();ctx.save();ctx.fillStyle="#b6c8c8";ctx.font="9px monospace";ctx.textAlign="center";
@@ -51,11 +52,12 @@ function contactSound(run,e) {
 export function drawSensorWarnings(ctx,run,scan,bounds) {
   const alerts=approachingContacts(scan,bounds);
   if(!alerts.length)return;
-  const e=alerts[0],x=Math.max(15,Math.min(bounds.w-15,e.x-bounds.x)),y=Math.max(18,Math.min(bounds.h-18,e.y-bounds.y));
-  const a=Math.atan2(e.y-(bounds.y+bounds.h/2),e.x-(bounds.x+bounds.w/2));
+  const sy=bounds.verticalScale??1,height=bounds.screenHeight??bounds.h*sy;
+  const e=alerts[0],x=Math.max(15,Math.min(bounds.w-15,e.x-bounds.x)),y=Math.max(18,Math.min(height-18,(e.y-bounds.y)*sy));
+  const a=Math.atan2((e.y-(bounds.y+bounds.h/2))*sy,e.x-(bounds.x+bounds.w/2));
   ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.strokeStyle="#a5dbec";ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(-7,-5);ctx.lineTo(0,0);ctx.lineTo(-7,5);ctx.stroke();ctx.restore();
   ctx.save();ctx.fillStyle="#d5e8ec";ctx.font="11px monospace";ctx.textAlign=x>bounds.w/2?"right":"left";
-  ctx.fillText("M314 · CONTACT ≈ "+e.seconds+" s",Math.max(14,Math.min(bounds.w-14,x)),Math.max(16,Math.min(bounds.h-12,y+16)));ctx.restore();
+  ctx.fillText("M314 · CONTACT ≈ "+e.seconds+" s",Math.max(14,Math.min(bounds.w-14,x)),Math.max(16,Math.min(height-12,y+16)));ctx.restore();
   contactSound(run,e);
 }

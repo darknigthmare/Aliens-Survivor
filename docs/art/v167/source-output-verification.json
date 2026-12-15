@@ -1,0 +1,178 @@
+{
+  "version": 167,
+  "passed": true,
+  "reviewer": "v167_registry independent comparison of root tool receipts",
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "toolCallsVerified": 6,
+  "orderedReferencesVerified": 14,
+  "selectedCopiesVerified": 4,
+  "allCallsRepresented": true,
+  "originalOutputsPreserved": true,
+  "sourceImageBytesEdited": false,
+  "checks": [
+    {
+      "attemptId": "v167-armorer-east-01",
+      "requestReceipt": "v167-armorer-east-01-request.json",
+      "requestSha256": "ec98f83ed96aaabb26e6cb884dfb4ba68ed9ed0af08831d3acf572be2276e509",
+      "resultReceipt": "v167-armorer-east-01.json",
+      "resultSha256": "50cdd1dff4b288bc924089a63497a36354cb39627b5850bb424fee972742d6eb",
+      "exactPromptMatch": true,
+      "exactOrderedReferences": [
+        {
+          "path": "assets/characters/individual_v145/pnj_armurier_comptoir.png",
+          "sha256": "489ff68eb33248fef972207b21bce4db252f6b87c6825a32ebd1eb7171a32553",
+          "orderedMatch": true
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+          "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+          "orderedMatch": true
+        }
+      ],
+      "outputFile": "exec-589b20d5-aa1b-484f-88b0-e99adf451e82.png",
+      "outputSha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+      "outputBytes": 881914,
+      "selectedPath": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "selectedCopyByteIdentical": true
+    },
+    {
+      "attemptId": "v167-company-east-01",
+      "requestReceipt": "v167-company-east-01-request.json",
+      "requestSha256": "5169298a80656f9f2f3c201e33da8cdaa6b90c96a8be1304d3d14d96bd58cb24",
+      "resultReceipt": "v167-company-east-01.json",
+      "resultSha256": "e474984e4ec52e1f2627f1662faa0ac318a42dd0d271081005f488bad2dded2d",
+      "exactPromptMatch": true,
+      "exactOrderedReferences": [
+        {
+          "path": "assets/characters/individual_v145/pnj_personnel_compagnie.png",
+          "sha256": "0171ae0b2a310001cb38df5f1002fa686c46d12a81e3a88d60332fe16c2a80cf",
+          "orderedMatch": true
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+          "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+          "orderedMatch": true
+        }
+      ],
+      "outputFile": "exec-f501f30e-e7e0-4b62-a56f-40b54cae6849.png",
+      "outputSha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+      "outputBytes": 806444,
+      "selectedPath": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "selectedCopyByteIdentical": true
+    },
+    {
+      "attemptId": "v167-armorer-west-01",
+      "requestReceipt": "v167-armorer-west-01-request.json",
+      "requestSha256": "7a3c2be512b4c25f0f4ccfcd9d6316dd8a7708e17db1acc74e5d025a3c14c3f2",
+      "resultReceipt": "v167-armorer-west-01.json",
+      "resultSha256": "e5bcd79ff4825f623c1dbe751bed6983b8ca088a50279d43676f6bea8cc929a1",
+      "exactPromptMatch": true,
+      "exactOrderedReferences": [
+        {
+          "path": "exec-589b20d5-aa1b-484f-88b0-e99adf451e82.png",
+          "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+          "orderedMatch": true
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+          "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a",
+          "orderedMatch": true
+        },
+        {
+          "path": "assets/characters/individual_v145/pnj_armurier_comptoir.png",
+          "sha256": "489ff68eb33248fef972207b21bce4db252f6b87c6825a32ebd1eb7171a32553",
+          "orderedMatch": true
+        }
+      ],
+      "outputFile": "exec-b04fa260-a306-40db-b44c-bdec399ee9a1.png",
+      "outputSha256": "0a41c63e790d3e91f74637d73aa226b855157f3a154b814fccbb692c69e1871e",
+      "outputBytes": 851802,
+      "selectedPath": null,
+      "selectedCopyByteIdentical": null
+    },
+    {
+      "attemptId": "v167-company-west-01",
+      "requestReceipt": "v167-company-west-01-request.json",
+      "requestSha256": "a0eda8e679ec42613a4ec6d25fafbd6f6f5091cec7fc97f66829a42f532611b4",
+      "resultReceipt": "v167-company-west-01.json",
+      "resultSha256": "e24fa49327e6c5a5a0a25a27a04239e3799bd67b10bd3727f8a142c6eeb1c15d",
+      "exactPromptMatch": true,
+      "exactOrderedReferences": [
+        {
+          "path": "exec-f501f30e-e7e0-4b62-a56f-40b54cae6849.png",
+          "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+          "orderedMatch": true
+        },
+        {
+          "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+          "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a",
+          "orderedMatch": true
+        },
+        {
+          "path": "assets/characters/individual_v145/pnj_personnel_compagnie.png",
+          "sha256": "0171ae0b2a310001cb38df5f1002fa686c46d12a81e3a88d60332fe16c2a80cf",
+          "orderedMatch": true
+        }
+      ],
+      "outputFile": "exec-0db229c4-b655-4cb9-84d0-009255909bf5.png",
+      "outputSha256": "803c4f917962eeb97e49fb5dad35cd4982afc166d70b094dcb45123b44d65d0a",
+      "outputBytes": 734686,
+      "selectedPath": null,
+      "selectedCopyByteIdentical": null
+    },
+    {
+      "attemptId": "v167-armorer-west-02",
+      "requestReceipt": "v167-armorer-west-02-request.json",
+      "requestSha256": "007ef847fd823c47df0e984eb322db192365a0cffcd0f399b79a08b823a71548",
+      "resultReceipt": "v167-armorer-west-02.json",
+      "resultSha256": "d3d4b828b0ba2aff47fb49fbf1c753f90c1fe6e6d7c3bd9c28ce06b958235207",
+      "exactPromptMatch": true,
+      "exactOrderedReferences": [
+        {
+          "path": "exec-b04fa260-a306-40db-b44c-bdec399ee9a1.png",
+          "sha256": "0a41c63e790d3e91f74637d73aa226b855157f3a154b814fccbb692c69e1871e",
+          "orderedMatch": true
+        },
+        {
+          "path": "exec-589b20d5-aa1b-484f-88b0-e99adf451e82.png",
+          "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+          "orderedMatch": true
+        }
+      ],
+      "outputFile": "exec-56438adc-8d57-4a8f-be2e-de822fa5bc95.png",
+      "outputSha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0",
+      "outputBytes": 904377,
+      "selectedPath": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "selectedCopyByteIdentical": true
+    },
+    {
+      "attemptId": "v167-company-west-02",
+      "requestReceipt": "v167-company-west-02-request.json",
+      "requestSha256": "b50c372e924be8eb0b25d9bb7acf1482e9891f226cbd99d186ea401af63484c9",
+      "resultReceipt": "v167-company-west-02.json",
+      "resultSha256": "c555ce5086d65f0511f783fdc6e48570122e331a6051dde7ad8b06030fc9ad63",
+      "exactPromptMatch": true,
+      "exactOrderedReferences": [
+        {
+          "path": "exec-0db229c4-b655-4cb9-84d0-009255909bf5.png",
+          "sha256": "803c4f917962eeb97e49fb5dad35cd4982afc166d70b094dcb45123b44d65d0a",
+          "orderedMatch": true
+        },
+        {
+          "path": "exec-f501f30e-e7e0-4b62-a56f-40b54cae6849.png",
+          "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+          "orderedMatch": true
+        }
+      ],
+      "outputFile": "exec-91fbf004-d317-416f-8edc-fa41bff7bd4a.png",
+      "outputSha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07",
+      "outputBytes": 727420,
+      "selectedPath": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "selectedCopyByteIdentical": true
+    }
+  ],
+  "limitations": [
+    "This verifies recorded tool inputs/outputs and selected byte copies; it is not artistic or runtime approval.",
+    "Original tool receipts and nonselected generated PNGs were read in scratch; published journal metadata preserves their hashes."
+  ]
+}

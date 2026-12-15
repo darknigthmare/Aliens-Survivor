@@ -1,0 +1,107 @@
+{
+  "version": 166,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "references": [
+    {
+      "kind": "historical_generated_game_export",
+      "subjectId": "prop_containment_vent",
+      "propState": "closed",
+      "path": "assets/props/outpost_containment_vent/closed/fixed_000.png",
+      "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+      "sha256": "ba9286b3c78fa9456d950576ec3420a07e5a10418d8d91f7e1268cf64f389c0d",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design, identity and state construction. The new camera is an authored adaptation."
+    },
+    {
+      "kind": "historical_generated_game_master",
+      "subjectId": "prop_containment_vent",
+      "propState": "closed",
+      "path": "masters/outpost_containment_vent_closed.png",
+      "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+      "sha256": "3a2e70735e3c79cdd1fc9c14df78878d0f4c9308f396231b927605193eb85987",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design, identity and state construction. The new camera is an authored adaptation."
+    },
+    {
+      "kind": "historical_generated_game_export",
+      "subjectId": "prop_containment_vent",
+      "propState": "open",
+      "path": "assets/props/outpost_containment_vent/open/fixed_000.png",
+      "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+      "sha256": "e34379730d668fc4b0cff29dd51b3c23a0c6a7a18a17d050ffd483daeae37631",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design, identity and state construction. The new camera is an authored adaptation."
+    },
+    {
+      "kind": "historical_generated_game_master",
+      "subjectId": "prop_containment_vent",
+      "propState": "open",
+      "path": "masters/outpost_containment_vent_open.png",
+      "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+      "sha256": "ddbbdad43265f0523b3ecd2c4d14d58b96b7c35dc085d97f78d4a284220b7fb9",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design, identity and state construction. The new camera is an authored adaptation."
+    },
+    {
+      "kind": "historical_generated_game_export",
+      "subjectId": "prop_freight_stack",
+      "propState": "fixed",
+      "path": "assets/environment/colony_hangar/v114/freight_stack.png",
+      "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+      "sha256": "eb7f4a1456109276c0bfe73008576f8ee79374dc68a73b1593e4e3aca6618fb9",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design, identity and state construction. The new camera is an authored adaptation."
+    },
+    {
+      "kind": "historical_generated_game_master",
+      "subjectId": "prop_freight_stack",
+      "propState": "fixed",
+      "path": "masters/outpost_fixtures_v114/freight_stack.png",
+      "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+      "sha256": "73e9bf57bae808e3a0005ab0e658cb339e90374f2cedc23310eb4855966a4722",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing original game design, identity and state construction. The new camera is an authored adaptation."
+    },
+    {
+      "referenceId": "v166-freight-orthographic-construction",
+      "kind": "constructed_projection_guide",
+      "subjectId": "prop_freight_stack",
+      "path": "docs/art/v166/freight-projection-guide.png",
+      "sha256": "8103413bda23cbe5e8dcd9a8a650c871e30e5d894075141b36d1ef6caf2242c3",
+      "bytes": 11070,
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "cameraOnly": true,
+      "finishedSprite": false,
+      "sourceImagesEdited": false,
+      "generator": {
+        "path": "docs/art/v166/freight-projection-guide.mjs",
+        "sha256": "8f6e96f751920fdeda34b2c895ef5e0f3c00ea6428290ca37d2be44565d1d040"
+      },
+      "metadata": {
+        "path": "docs/art/v166/freight-projection-guide.json",
+        "sha256": "3960858a555f8adb21cef6783ba0e7ebe94b945f9858431e88df7a0ed51c5ed9"
+      },
+      "role": "Original 35-degree orthographic construction guide for the existing 96 by 96 game footprint and four cases plus one small case. Numerical diagram, not a received game sprite or a metric film reference."
+    }
+  ],
+  "protectedReferenceImagesPublished": false,
+  "limitations": [
+    "The supplied game masters and exports are original ORI designs, not film photographs or proof of metric 1:1 fidelity.",
+    "The generation journal lists the actual attached references; this document also records inspected historical exports.",
+    "Requested camera elevation is a production target, not a measured image calibration."
+  ]
+}

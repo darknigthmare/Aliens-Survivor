@@ -1,0 +1,211 @@
+{
+  "version": 161,
+  "baseCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+  "scope": "Original generator in two fixed three-quarter states, with one camera correction.",
+  "referenceCatalog": {
+    "historicalComparisons": [
+      {
+        "path": "assets/props/individual_v145/prop_base_generator.png",
+        "sourceCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+        "sha256": "c64b7661b2f0478d0a59a0b2bdf638f6196a548d6ce03149e313ecc16c1898b1",
+        "sourceWork": "ORI",
+        "isPhotographicReference": false,
+        "inspected": true,
+        "role": "Existing original game design and state continuity, not a film prop photograph"
+      },
+      {
+        "path": "assets/props/individual_v145/prop_base_generator_destroyed.png",
+        "sourceCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+        "sha256": "a5b210cdfbc66e3c83c9f45e44c4042956e9a27e0b50a9fe534428b97813ad7b",
+        "sourceWork": "ORI",
+        "isPhotographicReference": false,
+        "inspected": true,
+        "role": "Existing original game design and state continuity, not a film prop photograph"
+      }
+    ],
+    "externalPhotographsUsed": 0
+  },
+  "attempts": [
+    {
+      "attemptId": "v161-generator-first-angle",
+      "subjectId": "prop_base_generator",
+      "targetId": "prop_base_generator__three_quarter",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit. Asset type: one individual transparent PNG sprite for the original Aliens: Survivor industrial base generator. Input image is the existing original game generator in top-down view and is the identity reference/edit target. Change the camera to a coherent high three-quarter orthographic view, elevated approximately 35 degrees above the horizontal, looking toward its front and right side. Reconstruct only the shallow machine volume needed for this view, without redesigning it. Preserve the exact recognizable design: squat square heavy base; octagonal gray-green steel lid; circular muted pale olive glass window in the center surrounded by its bolted metal ring; four corrugated dark flexible hoses around the corners; three large parallel cooling fins on each lateral side; rectangular inset service plates with their fasteners; worn yellow-and-black diagonal hazard stripes in the same upper-right and lower-left regions of the lid. Keep the low wide silhouette: shallow sidewalls approximately one quarter of the total square base width, not a tall standing crate. Retain the source's realistic worn painted metal, restrained scratches and edge wear, detailed hand-painted 2D game-art appearance. The central circular window must be clearly visible on the upper face, neutral, dark olive, unlit: the game adds the colored status light separately. Complete machine only, isolated, all hardware visible, true transparent alpha background, no ground plane, no drop shadow outside the silhouette, no smoke, no flames, no sparks, no characters, no extra props, no labels or UI, no lettering. Fit the entire object with at least 8 percent empty transparent margin on every side. A single object and a single view, not a sheet. Match the reference materials and part count closely; perspective with parallel lines and no wide angle distortion.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/props/individual_v145/prop_base_generator.png",
+          "sourceCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+          "sha256": "c64b7661b2f0478d0a59a0b2bdf638f6196a548d6ce03149e313ecc16c1898b1",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "role": "Existing original game design and state continuity, not a film prop photograph",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "outcome": "generated",
+      "outputFileModifiedUtc": "2026-12-14T07:48:01.780386+00:00",
+      "timeEvidence": "Output file modification time; exact dispatch timestamp was not recorded.",
+      "output": {
+        "originalFile": "exec-5368dc6a-8d6f-4c5d-8acb-0cfc63f008a4.png",
+        "sha256": "4b6164ded9f749a5ec28ba1b2d1e1ab3fdee732518a73a713986c3c5e9ed20bd",
+        "bytes": 1984909,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          51,
+          149,
+          1203,
+          1114
+        ],
+        "alphaCounts": {
+          "zero": 695129,
+          "low1to31": 16854,
+          "atLeast32": 860533
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "review": "Camera too high: the top window was insufficiently foreshortened. A single targeted camera correction was requested.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v161/generator-art-review.json"
+      }
+    },
+    {
+      "attemptId": "v161-generator-angle-correction",
+      "subjectId": "prop_base_generator",
+      "targetId": "prop_base_generator__three_quarter",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit. Edit target: the attached original game generator rendered on transparent background. Make exactly one correction: LOWER the virtual orthographic camera so its elevation is approximately 35 degrees ABOVE THE HORIZONTAL ground. The current image is too close to a top-down view. The circular top window must now project to a visibly compressed ellipse whose minor axis is roughly 0.57 times its major axis; the top plate depth must be similarly foreshortened. Show the machine's front and right shallow vertical sidewalls more clearly. Do not achieve this by tilting or rotating the whole 2D image; render the same rigid machine from the lower camera. Preserve every component, its placement, the exact low square footprint, short height, octagonal gray-green lid, central unlit muted olive window and ring, four corrugated hoses, three cooling fins on each side, rectangular service hatches and fasteners, and yellow-black safety stripes in the same corners. Keep the existing detailed industrial game-art style, scratches, metal colors and lighting. One isolated complete machine, no other subjects or text. Keep a true transparent background, no cast shadow or scenery. Fit the entire silhouette with at least 8 percent empty transparent padding on every edge. Do not redesign any parts or add a tall cabinet. This is the intact state.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "kind": "same_batch_generated_view",
+          "attemptId": "v161-generator-first-angle",
+          "originalFile": "exec-5368dc6a-8d6f-4c5d-8acb-0cfc63f008a4.png",
+          "sha256": "4b6164ded9f749a5ec28ba1b2d1e1ab3fdee732518a73a713986c3c5e9ed20bd",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "outcome": "generated",
+      "outputFileModifiedUtc": "2026-12-14T07:49:41.890136+00:00",
+      "timeEvidence": "Output file modification time; exact dispatch timestamp was not recorded.",
+      "output": {
+        "originalFile": "exec-25a89d44-953a-4903-a58b-2b2bbad911a5.png",
+        "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161",
+        "bytes": 1781478,
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          78,
+          178,
+          1231,
+          1038
+        ],
+        "alphaCounts": {
+          "zero": 773378,
+          "low1to31": 14951,
+          "atLeast32": 784759
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v161/prop_base_generator__three_quarter.png"
+      },
+      "qa": {
+        "review": "Lower view selected; central glass attachment estimated on the visible upper surface; generated pixels preserved.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v161/generator-art-review.json"
+      }
+    },
+    {
+      "attemptId": "v161-generator-destroyed",
+      "subjectId": "prop_base_generator_destroyed",
+      "targetId": "prop_base_generator_destroyed__three_quarter",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit. Asset type: destroyed-state sprite of the same original game generator. Input image 1 is the exact INTACT THREE-QUARTER target: preserve its camera, framing, machine dimensions, shallow height, position, silhouette, proportions, metal colors, hoses, cooling fins and safety stripes. Input image 2 is ONLY the historical top-down DAMAGED-STATE reference, showing where the damage belongs; do not copy its top-down camera. Change only the physical damage state of input 1 to match input 2: darken and crack the central olive glass so it is unlit charcoal with branching pale fractures; add the major fracture entering the octagonal top plate from its upper-left area and continuing toward the central ring; add the lower-right housing fracture; deform a few lateral cooling fins, with small tears at the existing right service plate and lower-left hazard-striped plate exposing a few short red/yellow wires. Retain all major parts attached and the square footprint so the two game states share the same ground anchor. Local damage, not total disassembly. No detached debris beyond the silhouette, no smoke, sparks, fire, glow, blood or new props. Keep the lower orthographic camera from image 1, about 35 degrees above the horizontal: the circular window remains a foreshortened ellipse. Detailed painted 2D industrial game art. True transparent background; no backdrop, floor or cast shadow. Entire object centered with safe transparent margins on all sides. One machine, one view; no UI, lettering or labels. Do not repair or redesign any other component and do not change the viewing angle.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "kind": "same_batch_generated_view",
+          "attemptId": "v161-generator-angle-correction",
+          "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+          "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/props/individual_v145/prop_base_generator_destroyed.png",
+          "sourceCommit": "2161bcb61d6d17383de5e30ccb95bd47f513083f",
+          "sha256": "a5b210cdfbc66e3c83c9f45e44c4042956e9a27e0b50a9fe534428b97813ad7b",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspected": true,
+          "role": "Existing original game design and state continuity, not a film prop photograph",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "outcome": "generated",
+      "outputFileModifiedUtc": "2026-12-14T07:52:40.549017+00:00",
+      "timeEvidence": "Output file modification time; exact dispatch timestamp was not recorded.",
+      "output": {
+        "originalFile": "exec-d7bd6327-10be-4c30-a362-66ab25c5426f.png",
+        "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68",
+        "bytes": 1776922,
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          75,
+          177,
+          1232,
+          1036
+        ],
+        "alphaCounts": {
+          "zero": 770699,
+          "low1to31": 14329,
+          "atLeast32": 788060
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png"
+      },
+      "qa": {
+        "review": "Same camera and footprint retained; dark cracked glass, top housing fractures and deformed fins match the historical damage design.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "report": "docs/art/v161/generator-art-review.json"
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 3,
+    "generatedOutputs": 3,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 2,
+    "newRuntimePngs": 2,
+    "notSelectedAfterQa": 1
+  },
+  "subjectRestrictions": [],
+  "refusalScreening": "docs/art/v161/generator-refusal-screening.json"
+}

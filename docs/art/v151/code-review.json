@@ -1,0 +1,158 @@
+{
+  "version": 151,
+  "reviewer": "v151_inventory; independent of runtime implementation",
+  "scope": "Runtime diff review of wall fallback, projected XP visibility, workshop destinations and progression gates. No full-suite or browser execution by this reviewer.",
+  "baseCommit": "31d400c36410482add2179d607cb9025be2e3975",
+  "reviewedFiles": [
+    {
+      "path": "prototype/individual-scenery-v145.mjs",
+      "sha256": "a658792892fd863e9430573c6b2692e1a691fd3db89090bcd27ba1c9420c24f4"
+    },
+    {
+      "path": "prototype/survival-samples.mjs",
+      "sha256": "dce376a96672b4bd6dbd9745d27b6d1963a653d0f526b3def46678258a41e4d3"
+    },
+    {
+      "path": "prototype/individual-sprite-missions-v151.mjs",
+      "sha256": "bba54dea24056d64b0fc73f115993b576f149b43246b854b533f75007684b837"
+    },
+    {
+      "path": "prototype/galerie-individuels.mjs",
+      "sha256": "8b9331283d4339e5e691a47eca0d594ebf03f6d2146239d9d435f4cc517b59b2"
+    },
+    {
+      "path": "prototype/galerie-individuels.html",
+      "sha256": "5885c78b4be40721630151895012145b9311b50c1870d2b6c3ca03a3f6bcce1c"
+    },
+    {
+      "path": "prototype/galerie-creatures.css",
+      "sha256": "c780028320e6b947f283ac2e2a10c244e0294bc0bf4178fea4f7b897ca8ce834"
+    },
+    {
+      "path": "prototype/runtime-views-v151.test.mjs",
+      "sha256": "8254ec796a4f92b614f2c63dbf2d14de9da10d62a6b19ba1f3e7776b7f16f46e"
+    },
+    {
+      "path": "prototype/contenu-lot4-v143.mjs",
+      "sha256": "07faaad92c43d92ab4a9af80811901d151347e7b68a68b62ef0fbfb713354c01"
+    },
+    {
+      "path": "data/content-lot4.v143.json",
+      "sha256": "c32be0f8b1d153b5d4f94acf2332d0d88e4ad5ac97c9d6f982e1ffa050b5762f"
+    }
+  ],
+  "blockingFindings": [],
+  "resolvedFindings": [
+    {
+      "id": "v151-archive-provider-test-coverage",
+      "severity": "test coverage",
+      "before": "The archive assertion only checked LOT2 members. None of the six selected V151 subjects belongs to LOT2, so every archive-provider assertion was skipped.",
+      "after": "Runtime owner now exercises archiveRosterType for Bloodburster/Praetorian, lot3ArchiveType for F97 Chestburster/FTE Crusher and lot4ArchiveType for F97 Facehugger/FTE Guard, checks the exact 300-second threshold and wrong mission for later lots, and asserts six subjects were exercised.",
+      "status": "resolved; inspected updated source and owner validation report"
+    }
+  ],
+  "conclusions": [
+    {
+      "area": "walls",
+      "result": "The authored view is resolved before any backing tile is painted. Missing three-quarter views return false and preserve the procedural wall. TerrainCache already rejects a context with scaleY != 1, so the projected main context reaches the direct painter."
+    },
+    {
+      "area": "xp",
+      "result": "drawSamples receives screen height H from view.mjs; converting the lower culling bound to H/groundScale matches the visible world height. Sample attraction, collection radii, fractional XP and saved state are unchanged."
+    },
+    {
+      "area": "destinations",
+      "result": "Mission metadata uses the existing roster/lot/film/faction registries and coded NPC destinations. The selected view is passed as vue; offline page basenames are captured from actual anchor attributes. Inspection-only and briefing entries remain explicit."
+    },
+    {
+      "area": "progression",
+      "result": "The adapter only reads loadProfile, missionAccess and worldAccess; it writes no profile, save or unlock. Gates are refreshed on focus/storage and rechecked at activation. Destination pages retain their own gates and saved-run camera precedence."
+    },
+    {
+      "area": "FTE guard name",
+      "result": "The display name becomes Garde synthétique de combat (Fireteam Elite). Stable ID fr_fte_synth_guardian and runtime statistics are preserved."
+    }
+  ],
+  "checksRunByReviewer": [
+    {
+      "command": "node --test prototype/runtime-views-v151.test.mjs prototype/terrain-cache.test.mjs prototype/survival-samples.test.mjs",
+      "exitCode": 0,
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "timing": "before archive-provider test strengthening"
+    },
+    {
+      "exitCode": 0,
+      "cases": 15,
+      "passed": 15,
+      "failed": 0,
+      "scope": "Synthetic in-memory validator cases; no generator calls or production journals",
+      "procedure": "15 synthetic in-memory validation cases executed by the independent reviewer.",
+      "evidence": "docs/art/v151/contract-validation.json"
+    },
+    {
+      "command": "node --check prototype/individual-sprites-v151.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m py_compile scripts/build_individual_sprite_registry_v151.py scripts/validate_individual_sprites_v151.py",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v151.py",
+      "exitCode": 0,
+      "result": "Actual assembled production manifest, journal, PNG metadata, historical pins, generated registry and reconciliation valid."
+    },
+    {
+      "command": "node --test prototype/individual-sprites-v151.test.mjs",
+      "exitCode": 0,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "scope": "Actual V151 renderer view selection, geometry, fallback, mirroring policy, stable identities and save/restore camera."
+    }
+  ],
+  "ownerFollowupEvidence": {
+    "path": "docs/art/v151/runtime-targeted-validation.json",
+    "command": "node --test prototype/runtime-views-v151.test.mjs",
+    "tests": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "contractAddition": {
+    "status": "deferred_reference_gap",
+    "path": null,
+    "attempted": false,
+    "referenceGapFields": {
+      "reason": "nonempty string",
+      "sourceUrls": "nonempty HTTPS URL list of inspected sources",
+      "missingEvidence": "nonempty string list"
+    },
+    "attempts": "No attempt may match this target. It is not a blocked tool call or a generated PNG.",
+    "summaryCounter": "referenceDeferredViews; deferredViews remains reserved for deferred_after_subject_refusal"
+  },
+  "limitations": [
+    "No interactive browser playtest by this reviewer.",
+    "No complete repository suite launched by this reviewer; root owns the final full gates and builds.",
+    "Selected artwork remains GENERATED_REVIEW_PENDING; contract validation does not certify 1:1 anatomy or an animation cycle."
+  ],
+  "actualV151OutcomeSummary": {
+    "toolCalls": 6,
+    "generatedOutputs": 5,
+    "blockedOutputs": 1,
+    "selectedPngs": 3,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 2,
+    "deferredViews": 0,
+    "referenceDeferredViews": 1
+  },
+  "actualV151SelectedSubjects": [
+    "fr_bloodburster",
+    "fr_f97_chestburster",
+    "fr_fte_synth_guardian"
+  ],
+  "actualV151TotalPngCount": 746,
+  "actualManifestSha256": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+  "date": "2026-12-13"
+}
