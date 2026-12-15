@@ -424,8 +424,30 @@ Tests : `correctifs-v144o.test.mjs` (5 tests) ; suite complète 1 686 tests, 77 
 
 À confirmer par le propriétaire : l'identifiant et l'intitulé du chapitre ; le Derelict qui compte comme un chapitre pour les preuves existantes (15 min ouvrent les Opérations, une victoire compte parmi les deux chapitres qui ouvrent les Archives), ce qui ouvre un nouveau chemin d'accès ; un seul meilleur score du jour partagé entre les deux défis ; la même graine du jour pour les deux.
 
-## 24. Reste ouvert
+## 24. Derelict, fin du plan (15 décembre 2026)
+
+Codé et testé hors navigateur ; deux captures vues (départ, silhouette). Plan ORIGINAL, sur la fonction des lieux.
+
+- **Sortie** : l'ancre passe de [20,56] à [17,45], dans le rectangle du point de pose ; elle était environ 9 cases dessous (incohérence du §23). Marche du point de pose à la sortie : 18 → 4 cases.
+- **Relais** : de [9,34] à [26,46] ; marche depuis le départ 15 → 14 cases. Il n'est plus sous le HUD. Vu sur la capture de départ : relais à droite, point de pose dans le cadre.
+- **Silhouette de l'épave** : coque ovale en BLOCKOUT (centre [95,44]), dessinée seulement quand le pilote est dans un quartier rocheux, sur les murs. Crochet `dessus` ajouté à `quartiers-v144.mjs`. Vu : un bord sombre courbe à droite et une étiquette pâle ; l'épave n'est pas visible depuis le plateau au départ.
+- **Registre** : `data/level-quartiers-derelict.v144.json` est épinglé par SHA-256 dans les registres de sprites v1.63 à v1.69 ; il n'est pas modifié. Les nouvelles ancres sont dans un correctif, `data/level-quartiers-derelict-ancres.v144p.json`, lu par le plan, le test et le validateur.
+
+À confirmer : positions de sortie et de relais ; correctif à part plutôt que mise à jour des épingles des registres de sprites ; silhouette réduite à un bord.
+
+## 25. Campagne, points d'appui (15 décembre 2026)
+
+Remplace la mention « non codé » des points d'appui (§12). Codé et testé hors navigateur ; vu sur une capture du Nostromo (« POINT D'APPUI · Atelier · 59 s · 42 tirs »).
+
+- Cinq points d'appui, chacun déclaré sur un repère de quartier : Hadley Opérations, Fiorina Réfectoire, Nostromo Atelier, Sévastopol Soins, Auriga Poche d'air de service. Aucun sur Renaissance.
+- Touche E près du repère, une fois par partie : une tourelle de garde s'installe. Chiffres de la tourelle de Survie convertis en mètres et secondes : portée 20,16 m, 60 s, 45 tirs, 7 dégâts, un tir toutes les 0,3 s. Valeurs PROVISOIRES.
+- Option `activerMondeAppuis`, éteinte par défaut, allumée avec les quartiers de campagne ; `&appuis=0` l'éteint. Sauvegarde : champ facultatif `mondeQuartiers.appuis` ; une sauvegarde ancienne reste valide.
+- Registre `data/level-monde-quartiers.v144.json` et son validateur mis à jour ; aucune ligne de crochet ajoutée au moteur de monde.
+
+À confirmer : les cinq lieux, l'usage unique, les 7 dégâts.
+
+## 26. Reste ouvert
 
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
-- En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait.
+- En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait, hors fin du plan (§24) ; en campagne, les points d'appui sont faits (§25).
 - Tout réglage chiffré attend un test de jeu.

@@ -52,8 +52,8 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 177 | [Code v1.42 : lore appliqué, campagne de rang 1, fin de campagne](177_V142_CODE_LORE_CAMPAGNE.md) | 113 |
 | 178 | [Contenu inséré en v1.42 : castes, armes, archétypes, factions, cartes](178_V142_CONTENU_INSERE.md) | 249 |
 | 179 | [Écart avec le genre : mécaniques de survivor-like à adapter](179_ECART_GENRE_SURVIVOR.md) | 69 |
-| 180 | [v1.43 : mécaniques de genre, PNJ vulnérables, fin de la campagne « Après »](180_V143_MECANIQUES_GENRE.md) | 175 |
-| 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 431 |
+| 180 | [v1.43 : mécaniques de genre, PNJ vulnérables, fin de la campagne « Après »](180_V143_MECANIQUES_GENRE.md) | 186 |
+| 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 453 |
 | 182 | [Sprites individuels, raccordement et manquants explicites](182_V145_SPRITES_INDIVIDUELS.md) | 164 |
 | 183 | [Complément de créatures et raccordement additif V1.46](183_V146_COMPLEMENT_CREATURES.md) | 92 |
 | 184 | [Castes et perspective de mission V1.47](184_V147_CASTES_PERSPECTIVE_MISSION.md) | 90 |

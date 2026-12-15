@@ -92,9 +92,9 @@ Limites : un équipier resté en réserve toute la campagne est compté rentré 
 1. Revoir en navigateur ce que le §7 n'a pas vu, les correctifs du §8 et tout le §9, puis régler en jeu.
 2. Fait le 12 décembre (décisions 52 et 53) : dans le mode Infini, le réglage d'armurier reste proposé au-delà de dix rangs. Le plafond tient partout ailleurs, Archives comprises. La preuve de la v1.31 a été refaite dans son scénario seulement : le repli sur les munitions se prouve désormais aux Archives ; aucun registre historique n'a été modifié.
 3. Défauts du §7 : tous traités (§10 et §11) ; D4 et D7 restent à revoir à l'écran, D8 n'est qu'amélioré.
-4. Carte retournée : non codée.
-5. Survie de quinze minutes : points de vie des élites et du chef, calendrier des événements et des ordres, guide et libellé de phase.
-6. Largage : panneau propre (celui de la montée de niveau est réutilisé), manette.
+4. Carte retournée : codée (§12), jamais jouée.
+5. Survie de quinze minutes : fait (§12) ; équilibrage non mesuré.
+6. Largage : panneau propre fait (§12) ; manette testée par le code seulement.
 7. Coder les PNJ de service et ambigus restants.
 
 ## 7. Constat en navigateur (12 décembre 2026)
@@ -174,3 +174,13 @@ Codés et testés hors navigateur ; **aucun n'a été revu à l'écran**.
 | D8, titres coupés | titre et précision partagent une rangée flex sans retour à la ligne | `flex-wrap`, base de 22ch pour le titre et de 26ch pour la précision (styles communs de l'accueil) | **vu** : titres sur 1 à 3 lignes au lieu de 4 ou 5 ; la précision reste haute à droite (3 à 5 lignes). Amélioré, pas idéal |
 
 Tests : `correctifs-v144k.test.mjs` (5 tests) et un test du bilan dans `campagne-apres-panel.test.mjs`. Suite complète : 1 680 tests, 77 validateurs, aucun échec. Aucune partie de référence déterministe n'a bougé ; `core.mjs` et `view.mjs` ne sont pas modifiés.
+
+## 12. Survie courte, carte retournée, panneau du largage (15 décembre 2026)
+
+Lève les limites du §9. Codé et testé hors navigateur ; valeurs PROVISOIRES.
+
+- **Survie de quinze minutes** : les points de vie suivaient déjà l'horloge de direction. Désormais les événements, les ordres, le guide et le libellé de phase la lisent aussi, avec des comptes à rebours en temps réel ; le titre de la partie annonce « (15 min) ». Équilibrage non mesuré.
+- **Carte retournée** (`prototype/carte-retournee-v144.mjs`, registre `data/gameplay-retournee.v144.json`) : après une Survie de Hadley ou du Derelict, hors défi quotidien, le bouton du bilan « Relancer ce lieu, retourné » ou `&retournee=1` relance le même contrat avec la même graine, la directive existante « panne » (pénombre) et une alerte de départ relevée d'un niveau (plafond 5). Seul chiffre nouveau : ce +1. Effets repris de l'alerte existante : PV des nouveaux contacts, et aussi plus d'apparitions, d'XP et de crédits. Bilan à part : crédits seulement. Le registre v1.43, verrouillé, dit encore « non codée ».
+- **Panneau du largage** (`prototype/largage-panneau-v144.mjs`) : titre propre ; Renouveler, Passer et Écarter masqués ; R, X et B refusés. Clavier vérifié en navigateur ; manette par le code seulement. Le largage demande toujours d'être à portée du relais (48), activé ou non.
+
+À confirmer : la carte retournée (panne et alerte +1) et ses effets annexes ; l'exigence du relais pour le largage ; l'équilibrage de la Survie courte.
