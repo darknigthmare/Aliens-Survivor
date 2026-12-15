@@ -1,0 +1,193 @@
+{
+  "version": 169,
+  "artisticallyApproved": false,
+  "scope": "Selected static sprites and source inspection; technical selection is not artistic 1:1 approval or proof of a complete animation set.",
+  "entries": [
+    {
+      "id": "sergeant_apone__three_quarter_east",
+      "subjectId": "sergeant_apone",
+      "selectedAttemptId": "v169-apone-east-01",
+      "inspection": "Recognisable Apone face, moustache, camouflage armour, two hands on integrated M41A. Anatomical right hand stays rear, anatomical left hand supports front and retains wristwatch. Helmet camera right is visible on east and hidden beyond west; microphone and lamp remain on their anatomical sides as intended, with occlusion approximated.",
+      "limitations": [
+        "Authored static view only: no complete movement, attack, death or eight-direction animation cycle.",
+        "Camera target, foot-ground contacts and rendering scale are visual approximations, not measured 3D or canonical metres.",
+        "Requested generous margin is not fully achieved, but every visible boot/claw, spike, rifle and tail tip remains inside the canvas.",
+        "Generated pixels and faint low-alpha fringes are preserved unchanged; no local raster cleanup.",
+        "Technical selection is not artistic 1:1 approval; film/sculpt comparison remains open.",
+        "The production auction display mixes Apone torso/shoulders with other character/replica components; the live-action frame takes priority for identity and head.",
+        "Pose, hidden armour surfaces, camouflage pattern, small lettering and equipment occlusion are reconstructed; no exact turnaround or screen-matched costume certification.",
+        "The M41A is integrated into the body and restricted to the matching weapon_m41a kit; unrelated equipment uses existing compatible fallback.",
+        "Rifle silhouette is compared with a licensed NECA miniature and production resin M41A; shortened upper barrel and stock details vary between references.",
+        "Opposite flank is newly generated, not a local horizontal flip; subtle face/cloth changes between directions remain visible at source resolution."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    },
+    {
+      "id": "sergeant_apone__three_quarter_west",
+      "subjectId": "sergeant_apone",
+      "selectedAttemptId": "v169-apone-west-01",
+      "inspection": "Recognisable Apone face, moustache, camouflage armour, two hands on integrated M41A. Anatomical right hand stays rear, anatomical left hand supports front and retains wristwatch. Helmet camera right is visible on east and hidden beyond west; microphone and lamp remain on their anatomical sides as intended, with occlusion approximated.",
+      "limitations": [
+        "Authored static view only: no complete movement, attack, death or eight-direction animation cycle.",
+        "Camera target, foot-ground contacts and rendering scale are visual approximations, not measured 3D or canonical metres.",
+        "Requested generous margin is not fully achieved, but every visible boot/claw, spike, rifle and tail tip remains inside the canvas.",
+        "Generated pixels and faint low-alpha fringes are preserved unchanged; no local raster cleanup.",
+        "Technical selection is not artistic 1:1 approval; film/sculpt comparison remains open.",
+        "The production auction display mixes Apone torso/shoulders with other character/replica components; the live-action frame takes priority for identity and head.",
+        "Pose, hidden armour surfaces, camouflage pattern, small lettering and equipment occlusion are reconstructed; no exact turnaround or screen-matched costume certification.",
+        "The M41A is integrated into the body and restricted to the matching weapon_m41a kit; unrelated equipment uses existing compatible fallback.",
+        "Rifle silhouette is compared with a licensed NECA miniature and production resin M41A; shortened upper barrel and stock details vary between references.",
+        "Opposite flank is newly generated, not a local horizontal flip; subtle face/cloth changes between directions remain visible at source resolution."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    },
+    {
+      "id": "arch_synth_2122__three_quarter_east",
+      "subjectId": "arch_synth_2122",
+      "selectedAttemptId": "v169-synth-east-01",
+      "inspection": "Both selected views use anatomical right hand at rear grip and left hand forward on shaft. Box remains left hip: mostly hidden in east, visible in west.",
+      "limitations": [
+        "Original generic ship-synthetic game character, not Ash or a verified canonical portrait.",
+        "Existing blue-gray V145 costume is preserved; the photographed production suit is olive/gray-green, and original game patches and some seam details differ from that costume.",
+        "Front face, collar/breast details and hidden surfaces are reconstructed from the existing original design, not certified production details.",
+        "Two authored static flanks are not eight directions, a walk cycle, a firing cycle, a recharge animation or a death animation.",
+        "Requested camera elevation and foot-ground landmarks are visually estimated; no measured 3D camera or canonical metres are supplied.",
+        "Requested eight-percent top/bottom and six-percent side margins are not all achieved, but both complete silhouettes and rod tips remain within their canvas.",
+        "Low-alpha edge fringes and maximum alpha 254 are preserved exactly from generated outputs; no local cleanup or opaque-alpha normalization was performed.",
+        "Cattle prod is baked into the static body and must only be selected with weapon_cattle_prod; all other loadouts retain their existing compatible fallback.",
+        "The separate battery has been moved to the anatomical left hip for a workable body pose; cable route and hand placement are original game adaptation rather than a certified film prop arrangement.",
+        "The electric-prod silhouette follows the pre-existing V145 game asset; no new canonical prop-shape certification is claimed.",
+        "Two west attempts were discarded because anatomical hands were swapped; the third west attempt retains right rear grip and left forward support.",
+        "The west correction changes pose and some folds relative to east; this is a separately authored flank, not pixel-exact turnaround symmetry."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    },
+    {
+      "id": "arch_synth_2122__three_quarter_west",
+      "subjectId": "arch_synth_2122",
+      "selectedAttemptId": "v169-synth-west-03",
+      "inspection": "Both selected views use anatomical right hand at rear grip and left hand forward on shaft. Box remains left hip: mostly hidden in east, visible in west.",
+      "limitations": [
+        "Original generic ship-synthetic game character, not Ash or a verified canonical portrait.",
+        "Existing blue-gray V145 costume is preserved; the photographed production suit is olive/gray-green, and original game patches and some seam details differ from that costume.",
+        "Front face, collar/breast details and hidden surfaces are reconstructed from the existing original design, not certified production details.",
+        "Two authored static flanks are not eight directions, a walk cycle, a firing cycle, a recharge animation or a death animation.",
+        "Requested camera elevation and foot-ground landmarks are visually estimated; no measured 3D camera or canonical metres are supplied.",
+        "Requested eight-percent top/bottom and six-percent side margins are not all achieved, but both complete silhouettes and rod tips remain within their canvas.",
+        "Low-alpha edge fringes and maximum alpha 254 are preserved exactly from generated outputs; no local cleanup or opaque-alpha normalization was performed.",
+        "Cattle prod is baked into the static body and must only be selected with weapon_cattle_prod; all other loadouts retain their existing compatible fallback.",
+        "The separate battery has been moved to the anatomical left hip for a workable body pose; cable route and hand placement are original game adaptation rather than a certified film prop arrangement.",
+        "The electric-prod silhouette follows the pre-existing V145 game asset; no new canonical prop-shape certification is claimed.",
+        "Two west attempts were discarded because anatomical hands were swapped; the third west attempt retains right rear grip and left forward support.",
+        "The west correction changes pose and some folds relative to east; this is a separately authored flank, not pixel-exact turnaround symmetry."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    },
+    {
+      "id": "pnj_colon_survivant__three_quarter_east",
+      "subjectId": "pnj_colon_survivant",
+      "selectedAttemptId": "v169-colon-east-01",
+      "inspection": "Full isolated unarmed civilian facing east; right flank near camera, left cloth badge only partly visible on the far shoulder. Grey thinning hair, navy work clothes, rolled sleeves, brown belt and both brown boots retained. Face/front are new original reconstruction. Upper and lower requested 8% margin not met, but silhouette is not cut.",
+      "limitations": [
+        "Original anonymous civilian; his previously hidden face and front are reconstructed, not a film actor likeness.",
+        "The existing generated soft Hadley's Hope sleeve patch is an ORI costume detail; it does not match the cited acrylic Acheron film badge. The new views preserve the established game character without promoting that patch to film accuracy. The fabric appears denim-like rather than a certified copy of the documented synthetic woven uniform. No web photograph was passed to generation or copied into the repository.",
+        "The existing sleeve patch was interpreted as anatomical left in the overhead source; its lettering remains imperfect in the new views.",
+        "Static authored east and west poses only; no complete walk, action, hurt, death or eight-direction animation cycle.",
+        "Camera elevation, foot contacts and useful-height scale are visually estimated; no measured 3D camera or canonical metres are supplied.",
+        "Requested eight-percent top and bottom margins are not achieved, but both complete silhouettes, empty hands and boots stay inside the canvas.",
+        "Sparse pixels below alpha 32 extend beyond the useful silhouettes; maximum alpha 254 and all original edge pixels are preserved unchanged.",
+        "Technical selection is not artistic 1:1 approval."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    },
+    {
+      "id": "pnj_colon_survivant__three_quarter_west",
+      "subjectId": "pnj_colon_survivant",
+      "selectedAttemptId": "v169-colon-west-01",
+      "inspection": "Full isolated unarmed civilian facing west with same reconstructed face/hair/costume. Left cloth colony patch is now visible on the near anatomical left sleeve; no mirrored patch on the opposite sleeve or chest. Both hands and boots complete. Patch lettering remains imperfect and is not a canonical film badge. Upper and lower requested 8% margin not met, but silhouette is not cut.",
+      "limitations": [
+        "Original anonymous civilian; his previously hidden face and front are reconstructed, not a film actor likeness.",
+        "The existing generated soft Hadley's Hope sleeve patch is an ORI costume detail; it does not match the cited acrylic Acheron film badge. The new views preserve the established game character without promoting that patch to film accuracy. The fabric appears denim-like rather than a certified copy of the documented synthetic woven uniform. No web photograph was passed to generation or copied into the repository.",
+        "The existing sleeve patch was interpreted as anatomical left in the overhead source; its lettering remains imperfect in the new views.",
+        "Static authored east and west poses only; no complete walk, action, hurt, death or eight-direction animation cycle.",
+        "Camera elevation, foot contacts and useful-height scale are visually estimated; no measured 3D camera or canonical metres are supplied.",
+        "Requested eight-percent top and bottom margins are not achieved, but both complete silhouettes, empty hands and boots stay inside the canvas.",
+        "Sparse pixels below alpha 32 extend beyond the useful silhouettes; maximum alpha 254 and all original edge pixels are preserved unchanged.",
+        "Technical selection is not artistic 1:1 approval."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_west",
+      "subjectId": "fr_mantis_neca_2016",
+      "selectedAttemptId": "v169-mantis-west-01",
+      "inspection": "Independently authored west flank. Two legs and two sickle forearms, perforated crown, shoulder arches, green internal sections and complete rightward tail. Far leg position and folds differ from east; no mirror used.",
+      "limitations": [
+        "Authored static view only: no complete movement, attack, death or eight-direction animation cycle.",
+        "Camera target, foot-ground contacts and rendering scale are visual approximations, not measured 3D or canonical metres.",
+        "Requested generous margin is not fully achieved, but every visible boot/claw, spike, rifle and tail tip remains inside the canvas.",
+        "Generated pixels and faint low-alpha fringes are preserved unchanged; no local raster cleanup.",
+        "Technical selection is not artistic 1:1 approval; film/sculpt comparison remains open.",
+        "NECA 2016 licensed Kenner homage is tracked as a collector variant; not a newly invented species or a film-canon claim.",
+        "Colour saturation, small teeth/spikes and hidden anatomy remain approximations of the sculpt photographs.",
+        "Existing east and top-down V155 files remain byte-identical; this opposite flank has different tiny reliefs and articulation."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    }
+  ],
+  "nonselectedOutputs": [
+    {
+      "attemptId": "v169-synth-west-01",
+      "sha256": "3fc674dc5ed5fa0f4ce6397ba21a616aeba763cd11b803b7f9459075349c8238",
+      "reason": "The visible near left arm holds the rear grip while the far right hand supports the shaft. This swaps anatomical hands relative to east."
+    },
+    {
+      "attemptId": "v169-synth-west-02",
+      "sha256": "509ddf601a22b137c6aa352cf98c727639a49dd38b3f0797f90f9c474ffde7b7",
+      "reason": "The requested hand correction was not achieved: near left arm still grasps the rear handle. This output is not selected."
+    }
+  ],
+  "colonNativeAlphaReview": {
+    "nativeAlphaReviewPath": "/workspace/scratch/7cd5a431ff17/v169-colon-native-alpha-review.png",
+    "nativeAlphaReviewSha256": "5ace0812f3b2aa835b4b3b07b3e1045da87633575454998bb6a2fbfacada8214",
+    "method": "Native @napi-rs/canvas draws untouched PNGs on checkerboard and three flat backgrounds, with useful character height 62.928 px for the small samples. It is an asset-only alpha/scale comparison, not a game or browser test.",
+    "inspected": true,
+    "findings": [
+      "Both silhouettes composite correctly; the broad colored halo in raw RGB previews lies mainly under alpha 0 and is not visible as a backdrop in native Canvas.",
+      "Sparse pixels with alpha below 32 extend beyond the useful silhouettes; both PNGs contain no fully opaque alpha255 pixel, with body samples near253 and maximum254. Sources are preserved without cleanup.",
+      "Feet, empty hands, outfit colors and left-sleeve asymmetry were inspected in the two native composites.",
+      "Both poses are static. Full eight-direction coverage and locomotion, action, hurt and death cycles remain absent.",
+      "The source clothing and badge are original adaptations; no absolute 1:1 or human art approval is claimed."
+    ]
+  },
+  "rootDeliveryReview": {
+    "calls": 3,
+    "outputs": 3,
+    "selected": 3,
+    "nonselected": 0,
+    "refusals": 0,
+    "allSourceBytesPreserved": true,
+    "rootInspectionCompleted": true,
+    "artisticallyApproved": false,
+    "completeAnimationCycles": 0
+  },
+  "syntheticDeliveryReview": {
+    "calls": 4,
+    "outputs": 4,
+    "selected": 2,
+    "unselected": 2,
+    "refusals": 0,
+    "failures": 0,
+    "rasterEdits": 0,
+    "pairAnatomy": "Both selected views use anatomical right hand at rear grip and left hand forward on shaft. Box remains left hip: mostly hidden in east, visible in west.",
+    "alpha": "Both files RGBA, alpha extrema 0..254; low-alpha fringe retained.",
+    "integration": "Not edited by this agent; root must register the two views, baked equipment guard, placement and fallbacks."
+  }
+}

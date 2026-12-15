@@ -1,0 +1,407 @@
+{
+  "version": 169,
+  "passed": true,
+  "web": true,
+  "standalonePages": 6,
+  "assetHashChecks": 42,
+  "uniqueFileAndBuildHashChecks": 42,
+  "standaloneModuleSourceChecks": 729,
+  "checks": [
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34"
+    },
+    {
+      "build": "web",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150"
+    },
+    {
+      "build": "accueil.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f"
+    },
+    {
+      "build": "accueil.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5"
+    },
+    {
+      "build": "accueil.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+    },
+    {
+      "build": "accueil.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad"
+    },
+    {
+      "build": "accueil.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34"
+    },
+    {
+      "build": "accueil.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee"
+    },
+    {
+      "build": "accueil.html",
+      "path": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150"
+    },
+    {
+      "build": "galerie-marine.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f"
+    },
+    {
+      "build": "galerie-marine.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5"
+    },
+    {
+      "build": "galerie-marine.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+    },
+    {
+      "build": "galerie-marine.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad"
+    },
+    {
+      "build": "galerie-marine.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34"
+    },
+    {
+      "build": "galerie-marine.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee"
+    },
+    {
+      "build": "galerie-marine.html",
+      "path": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150"
+    }
+  ],
+  "pages": [
+    {
+      "entry": "accueil.html",
+      "file": "Aliens-Survivor-Accueil.html",
+      "bytes": 374382252,
+      "sha256": "161cdbc42d99d954516e702a7bff6fe195e42a4b67c254ac4e86d4f06bf2200b",
+      "entryModule": "survivor/accueil.mjs",
+      "modules": 162,
+      "moduleSourceChecks": 162,
+      "modulesMatchCurrentSource": true,
+      "containsV169Registry": true
+    },
+    {
+      "entry": "galerie-marine.html",
+      "file": "Aliens-Survivor-Marine.html",
+      "bytes": 366139038,
+      "sha256": "600f03bf5dd4be77e1224c3294eeb52d97d61af388c61836059fbc18981613b3",
+      "entryModule": "survivor/galerie-marine.mjs",
+      "modules": 112,
+      "moduleSourceChecks": 112,
+      "modulesMatchCurrentSource": true,
+      "containsV169Registry": true
+    },
+    {
+      "entry": "galerie-creatures.html",
+      "file": "Aliens-Survivor-Creatures.html",
+      "bytes": 6290004,
+      "sha256": "d3477102b3643927049a8566358c85309705a855454c69a6f1c7f7af02e33f2f",
+      "entryModule": "survivor/galerie-creatures.mjs",
+      "modules": 6,
+      "moduleSourceChecks": 6,
+      "modulesMatchCurrentSource": true,
+      "containsV169Registry": false
+    },
+    {
+      "entry": "galerie-individuels.html",
+      "file": "Aliens-Survivor-Individuels.html",
+      "bytes": 362118681,
+      "sha256": "d557c447ddf25feb20793221f716d520c94db5c303c590f8aff2211c8b8509fc",
+      "entryModule": "survivor/galerie-individuels.mjs",
+      "modules": 72,
+      "moduleSourceChecks": 72,
+      "modulesMatchCurrentSource": true,
+      "containsV169Registry": true
+    },
+    {
+      "entry": "index.html",
+      "file": "Aliens-Survivor.html",
+      "bytes": 440617107,
+      "sha256": "45d51114cbc7a9b01616dc42350e442732d83bb180b53f4caf053a8e70b95618",
+      "entryModule": "survivor/view.mjs",
+      "modules": 162,
+      "moduleSourceChecks": 162,
+      "modulesMatchCurrentSource": true,
+      "containsV169Registry": true
+    },
+    {
+      "entry": "expedition.html",
+      "file": "Aliens-Survivor-Expeditions.html",
+      "bytes": 414858952,
+      "sha256": "460e2ce31849ecf71e9cb8575a133a493a04506eea6a38d4e670437f9fc95c8b",
+      "entryModule": "survivor/world-view.mjs",
+      "modules": 215,
+      "moduleSourceChecks": 215,
+      "modulesMatchCurrentSource": true,
+      "containsV169Registry": true
+    }
+  ],
+  "webRuntimeModuleChecks": [
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "0f8eb84f399712cc9057e47e02c40bd1ade80b4c6052cb2baf94060f94710107"
+    },
+    {
+      "path": "prototype/hero-art-v169.mjs",
+      "sha256": "b08d36d68603225962a25d369cf247ccde0d60831e895f22d77feb4f0823e04c"
+    },
+    {
+      "path": "prototype/hero-art-v168.mjs",
+      "sha256": "e8c060ea9fead514c0e61eee8fa3466aa3e5eec73870394913ecc9f99a670a41"
+    },
+    {
+      "path": "prototype/field-cues.mjs",
+      "sha256": "82f7465a3a08a6c0ef478709d2a860bcd718c2716860853a5044bb0bd8c5364e"
+    },
+    {
+      "path": "prototype/field-fx.mjs",
+      "sha256": "1f791a0266b3619fe32ebc6a2dcb8fbd9ab9bccecd7791dc006b21155c9693df"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "98b4704d811e4ba0f302be0d5996dfd6c9e1d2be2eabfb19d3184311f484c184"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v169.mjs",
+      "sha256": "a76ce2a8267bf22cb7d9e521c9b7d8f32f1bf101b917ec4019f93e3401aa4442"
+    },
+    {
+      "path": "prototype/npc-art-v162.mjs",
+      "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+    },
+    {
+      "path": "prototype/contenu-lot3-v142.mjs",
+      "sha256": "45d30872e0ce9a656613208e75adaf8dded66ba04d6058f47e12699cd247d155"
+    },
+    {
+      "path": "prototype/contenu-lot4-v143.mjs",
+      "sha256": "311bc8e4d91cd15e6ab2ea22e89a17a47ecca89c75a686dca75e8beba821d097"
+    },
+    {
+      "path": "prototype/core.mjs",
+      "sha256": "c115617faf157801b1d4dd3e63f5b41b016513b32cea7ab0b31c5898b3c00962"
+    },
+    {
+      "path": "prototype/view.mjs",
+      "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+    },
+    {
+      "path": "prototype/individual-sprite-missions-v151.mjs",
+      "sha256": "fb8b96f03f3032ef224ad715e2d2d126319d5d28d8decc6abec3207d6b873fa5"
+    },
+    {
+      "path": "prototype/galerie-individuels.mjs",
+      "sha256": "4f7880128be1d3a13379e965422d1f3ffa44438cc6309362e3f9dc931facb19b"
+    }
+  ],
+  "webInterfaceSourceChecks": [
+    {
+      "path": "prototype/accueil.html",
+      "sha256": "5f15c95ce162972ceb2619f9bb028d1f5a24155aed50bd65b475f8276e8072a4"
+    },
+    {
+      "path": "prototype/galerie-marine.html",
+      "sha256": "d60458a31d6f44659163075811628031438cd6a237b2e0b1b7b7f708f3928112"
+    },
+    {
+      "path": "prototype/galerie-creatures.html",
+      "sha256": "d5870f9528a7211fd66e2f9fd8d00b8d01d0280f40c66282e54b908f17e1a270"
+    },
+    {
+      "path": "prototype/galerie-individuels.html",
+      "sha256": "93aee5dc4dc800751c12a3437fbaaedf1a56700ddc780f18c616a17fb3d9e1b3"
+    },
+    {
+      "path": "prototype/index.html",
+      "sha256": "cf76fba5b426ab318fd64ba20b395ef4eaf06531d73e694067a39ff6e77dbbff"
+    },
+    {
+      "path": "prototype/expedition.html",
+      "sha256": "116b3d4b4fa2b90901035cd296b1450444824ad9feb6adb0d34d239a9dbb56a4"
+    },
+    {
+      "path": "prototype/combat-console.css",
+      "sha256": "3f17917a19ebb0ccfe0f7d9a8e843de2ec79f9f611741c7574dd774442699a5d"
+    }
+  ],
+  "webEvidence": {
+    "verifiedBeforeTemporaryAssetCleanup": false,
+    "manifestSha256": "6506f212054bf96339c4371280e8accb18b3b8ebe5bad4f2fd45be060cded7ac"
+  },
+  "streamingPackaging": {
+    "builder": "scripts/build_standalone.py",
+    "builderSha256": "8dbef733512f191acf457a9814a3aab9f10ae7f120372b176dfc10a48f463b92",
+    "expeditionComplete": {
+      "entry": "expedition.html",
+      "file": "Aliens-Survivor-Expeditions.html",
+      "bytes": 414858952,
+      "sha256": "460e2ce31849ecf71e9cb8575a133a493a04506eea6a38d4e670437f9fc95c8b",
+      "entryModule": "survivor/world-view.mjs",
+      "modules": 215,
+      "moduleSourceChecks": 215,
+      "modulesMatchCurrentSource": true,
+      "containsV169Registry": true
+    },
+    "historicalWriterParityEvidence": "docs/art/v163/build-validation.json",
+    "historicalParityRerunInV169": false
+  },
+  "verification": {
+    "script": "scripts/verify_art_builds_v169.py",
+    "scriptSha256": "561720dbab82fe8b928bda6c4ef3e10043a8e50ba80f898d1f520c9830d57f12",
+    "boundedPayloadReads": true
+  },
+  "limitations": [
+    "Complete standalone pages and exact embedded PNG bytes verified; no interactive browser or device playtest.",
+    "V163 already verified byte equality of the progressive writer; V169 verifies current sources, complete pages and embedded assets without repeating that old-writer experiment."
+  ]
+}

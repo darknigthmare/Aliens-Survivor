@@ -22,14 +22,12 @@ jobs:
       - name: Install PNG validation dependency
         run: |
           python3 -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/requirements-art-validation.txt
-      - name: Validate V168 Marine loadouts, service synthetic and collector flanks
-        run: |
-          python3 scripts/validate_individual_sprites_v168.py
-          node scripts/audit_individual_runtime_v168.mjs
+      - name: Validate V169 authored Apone, ship synthetic, colonist and Mantis views
+        run: python3 scripts/validate_individual_sprites_v169.py
+      - name: Preserve V168 Marine loadouts, service synthetic and collector flanks
+        run: python3 scripts/validate_individual_sprites_v168.py
       - name: Preserve V167 original NPC flanks
-        run: |
-          python3 scripts/validate_individual_sprites_v167.py
-          node scripts/audit_individual_runtime_v167.mjs
+        run: python3 scripts/validate_individual_sprites_v167.py
       - name: Preserve V166 floor shutter and freight validation
         run: python3 scripts/validate_individual_sprites_v166.py
       - name: Preserve V165 equipment and character validation
@@ -497,6 +495,8 @@ jobs:
         run: |
           python3 scripts/validate_capcom_replay_poses_v106.py
           python3 scripts/validate_hatchery_art.py
+      - name: Audit the current V169 runtime catalogue
+        run: node scripts/audit_individual_runtime_v169.mjs
       - name: Test simulation spike
         run: |
           node --check prototype/view.mjs
@@ -517,6 +517,19 @@ jobs:
           test -s dist/prototype/galerie-marine.html
           test -s dist/prototype/galerie-individuels.html
           test -s dist/prototype/expedition.html
+      - name: Verify V169 web and six standalone deliveries
+        run: |
+          python3 scripts/verify_art_builds_v169.py --build-dir /tmp/aliens-survivor-offline --web-dir dist
+          node --experimental-vm-modules scripts/check_bundled_navigation_v169.mjs --build-dir /tmp/aliens-survivor-offline --web-dir dist
+      - name: Archive current V169 runtime and delivery proofs
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliens-survivor-v169-runtime-and-build-proofs
+          path: |
+            docs/art/v169/runtime-audit-current.json
+            docs/art/v169/build-validation.json
+            docs/art/v169/navigation-bundled.json
+          if-no-files-found: error
       - name: Downloadable offline prototype
         uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,1124 @@
+{
+  "version": 169,
+  "baseCommit": "1e7af1d78674fe41b3b3af18d73e1fb4721b2d95",
+  "baseTree": "d8d287b19663dd13b0319fe533c6695169d6c52b",
+  "batchState": "complete",
+  "scope": "Seven independently authored static three-quarter views for four existing subjects: Apone east/west with M41A, original ship synthetic east/west with cattle prod, original unarmed colonist east/west, and NECA Mantis west. Historical identities and exports remain unchanged.",
+  "recordScope": "Only the nine actual calls in this resumed session. No unavailable earlier V169 work is assumed.",
+  "attemptOrder": "Grouped by subject with each subject in dependency order; this is not a claimed global wall-clock ordering of parallel agents.",
+  "summary": {
+    "toolCalls": 9,
+    "generatedOutputs": 9,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 7,
+    "newRuntimePngs": 7,
+    "notSelectedAfterQa": 2,
+    "pendingReviewOutputs": 0
+  },
+  "references": "docs/art/v169/references.json",
+  "sourceOutputVerification": "docs/art/v169/source-output-verification.json",
+  "deliveryReceipts": [
+    {
+      "name": "v169-root-delivery.json",
+      "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-root-delivery.json",
+      "sha256": "4c53d554e9e69a4bddef814459a9cc031672a699436b7a9bba92890f77c78da9",
+      "bytes": 40437
+    },
+    {
+      "name": "v169-synth-delivery.json",
+      "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-synth-delivery.json",
+      "sha256": "1eca5c60cc42d3c994354bc8e6cac338bd2735a0c838be73abd417390327a84c",
+      "bytes": 32023
+    },
+    {
+      "name": "v169-colon-delivery.json",
+      "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-colon-delivery.json",
+      "sha256": "ce763652251f8ecda434bfa3d78cd15e4bccece3668f5caab71731e9584d19df",
+      "bytes": 19286
+    }
+  ],
+  "refusalScreening": {
+    "file": "docs/art/v168/source-screening.json",
+    "sha256": "7c54631534c5644b2fab5bf65f530036bd3689e9cace8825c1b9e697b912ccb3",
+    "localBlockedCount": 60,
+    "subjectMatched": false,
+    "equipment": "Unarmed civilian; no weapon/accessory substitution."
+  },
+  "refusalScreeningScope": "The attached delivery screening records the unarmed colonist only; it is not relabelled as a new screening of every subject. No call in these deliveries was refused.",
+  "attempts": [
+    {
+      "attemptId": "v169-apone-east-01",
+      "subjectId": "sergeant_apone",
+      "targetId": "sergeant_apone__three_quarter_east",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game character sprite for Aliens: Survivor. Create the missing EAST-facing elevated three-quarter static pose of Sergeant Al Apone from Aliens (1986), fully visible from helmet to both boot soles, holding his M41A pulse rifle ready horizontally to screen-right. Reference 1 is the existing game character for identity continuity only; correct its generic armor details using the live-action and production references. Reference 2 is the on-screen Apone: reproduce Al Matthews' recognisable Black male face, broad features, moustache, helmet silhouette and microphone, accurate combat costume; no cigar for this pose. Reference 3 is the actual Apone chest/back/shoulder armor display: use its specific camouflage, chest and shoulder forms and small APONE chest stencil. Its helmet and shin parts are documented replica/mixed display components, so reference 2 takes precedence for Apone's head and visible costume. Do not copy the blank mannequin face. Reference 4: use ONLY the top-left M41A as the weapon shape reference, with intact stock, large carry handle, dark upper barrel and separate lower ribbed grenade-launcher housing. Do not include any other item or the prop muzzle flame. Reference 5 is CAMERA AND PAINT STYLE ONLY: match its elevated 35-degree orthographic game camera, visible helmet top/shoulder top/boot tops and smooth detailed 2D rendering; do not copy this other man's face, glasses, tool vest or costume.\nComposition: single full-body Apone facing due east/right, right side nearer to the viewer, feet planted apart in a restrained ready stance. All of body and long rifle on a transparent square canvas, at most 82% height and 82% width with ample clear margins. No isometric floor or perspective convergence. Correct human proportions and functional hand grip: anatomical RIGHT hand on rear pistol grip, anatomical LEFT hand supporting fore-end; stock at right shoulder. Helmet camera on his anatomical RIGHT, microphone on LEFT; articulated lamp behind his LEFT shoulder, left wrist watch if visible. Do not move these attachments to the other side. Follow film armor rather than invented yellow sergeant shoulder badges. Neutral diffuse light, readable olive/brown/tan camo, worn metal and fabric, no giant white highlights or dramatic rim glow. Entire silhouette isolated on true alpha, no ground, no base, no text outside the small costume stencil, no weapons firing, no injury, no contact sheet, no extra character. This is one static pose; retain the art's clean cutout rather than adding an environment.",
+      "promptSha256": "bc000aef27aebffe3316788128bd059c64bf19bcdb73cf61acf43ec812cd8871",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game character sprite for Aliens: Survivor. Create the missing EAST-facing elevated three-quarter static pose of Sergeant Al Apone from Aliens (1986), fully visible from helmet to both boot soles, holding his M41A pulse rifle ready horizontally to screen-right. Reference 1 is the existing game character for identity continuity only; correct its generic armor details using the live-action and production references. Reference 2 is the on-screen Apone: reproduce Al Matthews' recognisable Black male face, broad features, moustache, helmet silhouette and microphone, accurate combat costume; no cigar for this pose. Reference 3 is the actual Apone chest/back/shoulder armor display: use its specific camouflage, chest and shoulder forms and small APONE chest stencil. Its helmet and shin parts are documented replica/mixed display components, so reference 2 takes precedence for Apone's head and visible costume. Do not copy the blank mannequin face. Reference 4: use ONLY the top-left M41A as the weapon shape reference, with intact stock, large carry handle, dark upper barrel and separate lower ribbed grenade-launcher housing. Do not include any other item or the prop muzzle flame. Reference 5 is CAMERA AND PAINT STYLE ONLY: match its elevated 35-degree orthographic game camera, visible helmet top/shoulder top/boot tops and smooth detailed 2D rendering; do not copy this other man's face, glasses, tool vest or costume.\nComposition: single full-body Apone facing due east/right, right side nearer to the viewer, feet planted apart in a restrained ready stance. All of body and long rifle on a transparent square canvas, at most 82% height and 82% width with ample clear margins. No isometric floor or perspective convergence. Correct human proportions and functional hand grip: anatomical RIGHT hand on rear pistol grip, anatomical LEFT hand supporting fore-end; stock at right shoulder. Helmet camera on his anatomical RIGHT, microphone on LEFT; articulated lamp behind his LEFT shoulder, left wrist watch if visible. Do not move these attachments to the other side. Follow film armor rather than invented yellow sergeant shoulder badges. Neutral diffuse light, readable olive/brown/tan camo, worn metal and fabric, no giant white highlights or dramatic rim glow. Entire silhouette isolated on true alpha, no ground, no base, no text outside the small costume stencil, no weapons firing, no injury, no contact sheet, no extra character. This is one static pose; retain the art's clean cutout rather than adding an environment.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/sergeant_apone.png",
+          "/workspace/scratch/7cd5a431ff17/reference-work/apone-film.png",
+          "/workspace/scratch/7cd5a431ff17/reference-work/apone-propstore-00.jpg",
+          "/workspace/scratch/7cd5a431ff17/reference-work/neca-arsenal.jpg",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/sergeant_apone.png",
+          "sha256": "cfdcf9003417c2220ec4ac29b532b691e446039eb1105a065ca30acd99f5b8f9",
+          "bytes": 537354,
+          "role": "Existing game identity reference",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "sergeant_apone",
+          "path": "assets/characters/individual_v145/sergeant_apone.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v145/sergeant_apone.png"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/apone-film.png",
+          "sha256": "ab65e6d83c6170f621d5442b765fb74b158cbee3e9f35962b49f166e4645eebc",
+          "bytes": 385502,
+          "role": "Secondary-hosted live-action frame: face, helmet camera and microphone. Film identity outranks the mixed auction mannequin.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "sergeant_apone",
+          "sourceUrl": "https://blarp.org/wp-content/uploads/2018/03/apone-2-768x495.png",
+          "pageUrl": "https://blarp.org/astronauts/al-apone/"
+        },
+        {
+          "index": 3,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/apone-propstore-00.jpg",
+          "sha256": "c48720010d90d226c56970299e0280683d4da9a3101201f39026aaa446736497",
+          "bytes": 2648874,
+          "role": "Primary auction photo: Apone torso/back/shoulders only. Display jacket, greaves, replica helmet and accessories are mixed; not all are Apone screen-matched.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "sergeant_apone",
+          "sourceUrl": "https://images.propstore.com/2253756b8a258909187fa014ad0a8429.jpg",
+          "pageUrl": "https://propstore.com/product/aliens-1986/lot-20-sergeant-apones-al-matthews-screen-matched-uscm-armour/"
+        },
+        {
+          "index": 4,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/neca-arsenal.jpg",
+          "sha256": "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519",
+          "bytes": 392837,
+          "role": "Licensed miniature reference; top-left M41A shape only, no muzzle flame or other weapons.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "sergeant_apone",
+          "sourceUrl": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg",
+          "pageUrl": "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg"
+        },
+        {
+          "index": 5,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+          "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e",
+          "bytes": 1118813,
+          "role": "Existing camera and painted material style guide only; identity and costume not copied",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "sergeant_apone",
+          "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-b9430ae0-aa1d-4c18-b5c3-9402860fdb09.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-b9430ae0-aa1d-4c18-b5c3-9402860fdb09.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-b9430ae0-aa1d-4c18-b5c3-9402860fdb09.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f",
+        "bytes": 1082899,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          249,
+          40,
+          1064,
+          1232
+        ],
+        "alphaBounds128": [
+          250,
+          40,
+          1063,
+          1232
+        ],
+        "alphaCounts": {
+          "zero": 1153162,
+          "low1to31": 16031,
+          "atLeast32": 403323
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "Recognisable Apone face, moustache, camouflage armour, two hands on integrated M41A. Anatomical right hand stays rear, anatomical left hand supports front and retains wristwatch. Helmet camera right is visible on east and hidden beyond west; microphone and lamp remain on their anatomical sides as intended, with occlusion approximated.",
+        "sourcePngBytesPreserved": true
+      },
+      "deliverySource": "v169-root-delivery.json",
+      "requestReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/apone-east-request.json",
+        "sha256": "a832adef29655b9df10b27fddf0f4419db6f39d06693d79bb1689f4a40a52e9e"
+      },
+      "resultReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/apone-east-result.json",
+        "sha256": "dbdfbe7e59f7f891980ac8e4aa81dc3bd721cb0c210f2888a1cace605a4fbb2a"
+      },
+      "resultMetadata": {
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-b9430ae0-aa1d-4c18-b5c3-9402860fdb09.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      }
+    },
+    {
+      "attemptId": "v169-apone-west-01",
+      "subjectId": "sergeant_apone",
+      "targetId": "sergeant_apone__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Use case: identity-preserve. Create ONLY the missing WEST/LEFT-facing elevated three-quarter sprite of Sergeant Al Apone from Aliens (1986), as the matching independently drawn opposite flank of image 1. Image 1 is the accepted new EAST pose: preserve his exact face, Black skin tone, moustache, body proportions, camouflage armor, rolled short sleeves, boots, rifle design and painted game style. Image 2 is the on-screen film reference for face and correct helmet/attachments. Image 3 supplies Apone's actual chest/shoulder armor only, not the mannequin face or replica helmet. Image 4 is the opposite physical side of the screen-used M41A resin prop for weapon geometry. Image 5 is ONLY the correct left-facing elevated camera and right-handed weapon-holding pose; do not copy this other person's identity, hair, glasses, costume or tools.\nDraw a fresh full-body view facing screen LEFT, viewed from the anatomical LEFT flank at the same elevated orthographic game camera, target 35 degrees above ground. Do not flip the east image. Critical handedness: Apone remains RIGHT-HANDED. His anatomical RIGHT arm is on the FAR side; that far right hand holds the REAR pistol grip near his chest and the butt remains at his RIGHT shoulder. His anatomical LEFT arm is the NEAR arm: its forearm reaches FORWARD toward screen-left and its left hand cradles the underside of the rifle's FRONT ribbed housing. The wristwatch stays on this near LEFT wrist. Do not place the near left hand on the rear pistol grip. Exactly two hands and five fingers each, natural overlap of weapon and wrists.\nKeep helmet camera on anatomical RIGHT, therefore mostly hidden beyond far side; visible boom microphone remains on anatomical LEFT, and articulated lamp behind anatomical LEFT shoulder stays on that same near shoulder. Keep small APONE chest lettering only where physically visible and naturally foreshortened. No yellow shoulder rank emblems, no cigar. M41A points horizontally LEFT, full intact stock, carry handle, upper barrel and lower launcher, no blast. Both boot soles and entire rifle must be fully in frame. Neutral diffuse light, small worn metal highlights, 2D painted realism matching image 1. Exactly one isolated character on TRUE transparent alpha, no background, floor, shadow plane, UI, caption or extra object. Use generous clear space around the complete figure, roughly 8 percent margins, without resizing the head disproportionately. No animation or contact sheet.",
+      "promptSha256": "04b20342b14da37b922bb7d80d2a6f7bbb1829c755afa95534be56c021921af7",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Use case: identity-preserve. Create ONLY the missing WEST/LEFT-facing elevated three-quarter sprite of Sergeant Al Apone from Aliens (1986), as the matching independently drawn opposite flank of image 1. Image 1 is the accepted new EAST pose: preserve his exact face, Black skin tone, moustache, body proportions, camouflage armor, rolled short sleeves, boots, rifle design and painted game style. Image 2 is the on-screen film reference for face and correct helmet/attachments. Image 3 supplies Apone's actual chest/shoulder armor only, not the mannequin face or replica helmet. Image 4 is the opposite physical side of the screen-used M41A resin prop for weapon geometry. Image 5 is ONLY the correct left-facing elevated camera and right-handed weapon-holding pose; do not copy this other person's identity, hair, glasses, costume or tools.\nDraw a fresh full-body view facing screen LEFT, viewed from the anatomical LEFT flank at the same elevated orthographic game camera, target 35 degrees above ground. Do not flip the east image. Critical handedness: Apone remains RIGHT-HANDED. His anatomical RIGHT arm is on the FAR side; that far right hand holds the REAR pistol grip near his chest and the butt remains at his RIGHT shoulder. His anatomical LEFT arm is the NEAR arm: its forearm reaches FORWARD toward screen-left and its left hand cradles the underside of the rifle's FRONT ribbed housing. The wristwatch stays on this near LEFT wrist. Do not place the near left hand on the rear pistol grip. Exactly two hands and five fingers each, natural overlap of weapon and wrists.\nKeep helmet camera on anatomical RIGHT, therefore mostly hidden beyond far side; visible boom microphone remains on anatomical LEFT, and articulated lamp behind anatomical LEFT shoulder stays on that same near shoulder. Keep small APONE chest lettering only where physically visible and naturally foreshortened. No yellow shoulder rank emblems, no cigar. M41A points horizontally LEFT, full intact stock, carry handle, upper barrel and lower launcher, no blast. Both boot soles and entire rifle must be fully in frame. Neutral diffuse light, small worn metal highlights, 2D painted realism matching image 1. Exactly one isolated character on TRUE transparent alpha, no background, floor, shadow plane, UI, caption or extra object. Use generous clear space around the complete figure, roughly 8 percent margins, without resizing the head disproportionately. No animation or contact sheet.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/generated_images/exec-b9430ae0-aa1d-4c18-b5c3-9402860fdb09.png",
+          "/workspace/scratch/7cd5a431ff17/reference-work/apone-film.png",
+          "/workspace/scratch/7cd5a431ff17/reference-work/apone-propstore-00.jpg",
+          "/workspace/scratch/7cd5a431ff17/reference-work/m41a-lot8-1.jpg",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-b9430ae0-aa1d-4c18-b5c3-9402860fdb09.png",
+          "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f",
+          "bytes": 1082899,
+          "role": "Selected east output of same Apone character, independently authored opposite flank; not a pixel reflection",
+          "inspectedBeforeGeneration": true,
+          "kind": "generated",
+          "isPhotographicReference": false,
+          "subjectId": "sergeant_apone",
+          "sourceAttemptId": "v169-apone-east-01"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/apone-film.png",
+          "sha256": "ab65e6d83c6170f621d5442b765fb74b158cbee3e9f35962b49f166e4645eebc",
+          "bytes": 385502,
+          "role": "Secondary-hosted live-action frame: face, helmet camera and microphone. Film identity outranks the mixed auction mannequin.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "sergeant_apone",
+          "sourceUrl": "https://blarp.org/wp-content/uploads/2018/03/apone-2-768x495.png",
+          "pageUrl": "https://blarp.org/astronauts/al-apone/"
+        },
+        {
+          "index": 3,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/apone-propstore-00.jpg",
+          "sha256": "c48720010d90d226c56970299e0280683d4da9a3101201f39026aaa446736497",
+          "bytes": 2648874,
+          "role": "Primary auction photo: Apone torso/back/shoulders only. Display jacket, greaves, replica helmet and accessories are mixed; not all are Apone screen-matched.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "sergeant_apone",
+          "sourceUrl": "https://images.propstore.com/2253756b8a258909187fa014ad0a8429.jpg",
+          "pageUrl": "https://propstore.com/product/aliens-1986/lot-20-sergeant-apones-al-matthews-screen-matched-uscm-armour/"
+        },
+        {
+          "index": 4,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/m41a-lot8-1.jpg",
+          "sha256": "ebbfdabc2206f7257e53e68a587008e5b293ffa9b88312b57fc197eb6dbe75c6",
+          "bytes": 687453,
+          "role": "Primary auction photograph of reverse side of production resin M41A; weapon shape reference, not attribution to Apone.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "sergeant_apone",
+          "sourceUrl": "https://images.propstore.com/2cbb5fe33a44037104b12fc0d12f34c3.jpg",
+          "pageUrl": "https://propstore.com/product/aliens-1986/lot-8-m41a-pulse-rifle/"
+        },
+        {
+          "index": 5,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+          "sha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4",
+          "bytes": 1192987,
+          "role": "Existing camera and painted material style guide only; identity and costume not copied",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "sergeant_apone",
+          "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-dee0cf50-1658-4a08-b4ab-8cf4b42cc5a2.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-dee0cf50-1658-4a08-b4ab-8cf4b42cc5a2.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-dee0cf50-1658-4a08-b4ab-8cf4b42cc5a2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5",
+        "bytes": 1219866,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          129,
+          39,
+          1022,
+          1285
+        ],
+        "alphaBounds128": [
+          130,
+          40,
+          1021,
+          1285
+        ],
+        "alphaCounts": {
+          "zero": 1095063,
+          "low1to31": 30739,
+          "atLeast32": 447286
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "Recognisable Apone face, moustache, camouflage armour, two hands on integrated M41A. Anatomical right hand stays rear, anatomical left hand supports front and retains wristwatch. Helmet camera right is visible on east and hidden beyond west; microphone and lamp remain on their anatomical sides as intended, with occlusion approximated.",
+        "sourcePngBytesPreserved": true
+      },
+      "deliverySource": "v169-root-delivery.json",
+      "requestReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/apone-west-request.json",
+        "sha256": "0f66e81650d4f6fc4fa388b9e23acd6b651a64e5fec2877d0adb2a6c99a8ecec"
+      },
+      "resultReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/apone-west-result.json",
+        "sha256": "fa07c786b78e1b71c200f4e28b9e18cd44e0e6817607cd36c159bc62566793f9"
+      },
+      "resultMetadata": {
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-dee0cf50-1658-4a08-b4ab-8cf4b42cc5a2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      }
+    },
+    {
+      "attemptId": "v169-synth-east-01",
+      "subjectId": "arch_synth_2122",
+      "targetId": "arch_synth_2122__three_quarter_east",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Use case: identity-preserve.\nAsset: one independent transparent full-body static sprite for the original ship synthetic archetype arch_synth_2122 in Aliens: Survivor.\nReference roles, strictly in order: image 1 is the existing original character and the identity/costume/color reference; image 2 is the existing game electric cattle-prod prop, the equipment-shape reference; image 3 is ONLY the established game camera, body proportions and painted-render style, do not copy its beige outfit or toolbelt; image 4 is ONLY the original 1979 costume fabric and zipped-pocket construction reference.\nReproject the character of image 1 into an upright THREE-QUARTER EAST view: whole body facing screen RIGHT, camera on the south side elevated about 35 degrees, orthographic view with visible crown, shoulders and tops of boots. Match the elevated camera of image 3. Maintain the same short brown hair and original, ordinary adult male face, blue-gray industrial flight suit, zipped diagonal chest pockets and sleeve pockets, blue-and-gold shoulder patches, dark worn boots. This is an original game character; preserve his established suit color rather than adopting the green of the old costume photograph.\nEquipment: hold the slim metal cattle-prod shaft of image 2 ready and level at lower-chest height, tip projecting to the RIGHT, no electrical discharge. The anatomical RIGHT hand grips the rear handle close to the body; the anatomical LEFT hand supports the shaft farther forward. Preserve the three yellow bands and dark compact tip. The compact worn olive rectangular battery box with its two black knobs and red circular control hangs at the anatomical LEFT hip only, connected by a short coiled black cable to the rear grip. In this east-facing view, his RIGHT side is nearer the camera, so the LEFT-hip box is mostly occluded on the far side: do not duplicate or move it to the near/right hip. Both hands must visibly contact the same continuous shaft naturally, no extra hands, no gun and no shoulder stock.\nPose: standing ready with a small stable stagger of feet, relaxed knees, believable human anatomy. Full silhouette including BOTH boot soles and complete rod tip within the image. Around 8% clear margin above head and below boots, around 6% beyond every extremity. High-quality realistic 2D game painting matching the existing sprites; soft neutral studio illumination, cloth grain, restrained metal wear, sharp usable alpha edges.\nOutput one character only on genuinely transparent alpha, no background, floor, cast shadow, text, frame, sheet, labels, extra props or detached parts.",
+      "promptSha256": "06f85b49cef2348c0c00b400472ba313a688a480e9ce3dba9d0f7d1d73b57690",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Use case: identity-preserve.\nAsset: one independent transparent full-body static sprite for the original ship synthetic archetype arch_synth_2122 in Aliens: Survivor.\nReference roles, strictly in order: image 1 is the existing original character and the identity/costume/color reference; image 2 is the existing game electric cattle-prod prop, the equipment-shape reference; image 3 is ONLY the established game camera, body proportions and painted-render style, do not copy its beige outfit or toolbelt; image 4 is ONLY the original 1979 costume fabric and zipped-pocket construction reference.\nReproject the character of image 1 into an upright THREE-QUARTER EAST view: whole body facing screen RIGHT, camera on the south side elevated about 35 degrees, orthographic view with visible crown, shoulders and tops of boots. Match the elevated camera of image 3. Maintain the same short brown hair and original, ordinary adult male face, blue-gray industrial flight suit, zipped diagonal chest pockets and sleeve pockets, blue-and-gold shoulder patches, dark worn boots. This is an original game character; preserve his established suit color rather than adopting the green of the old costume photograph.\nEquipment: hold the slim metal cattle-prod shaft of image 2 ready and level at lower-chest height, tip projecting to the RIGHT, no electrical discharge. The anatomical RIGHT hand grips the rear handle close to the body; the anatomical LEFT hand supports the shaft farther forward. Preserve the three yellow bands and dark compact tip. The compact worn olive rectangular battery box with its two black knobs and red circular control hangs at the anatomical LEFT hip only, connected by a short coiled black cable to the rear grip. In this east-facing view, his RIGHT side is nearer the camera, so the LEFT-hip box is mostly occluded on the far side: do not duplicate or move it to the near/right hip. Both hands must visibly contact the same continuous shaft naturally, no extra hands, no gun and no shoulder stock.\nPose: standing ready with a small stable stagger of feet, relaxed knees, believable human anatomy. Full silhouette including BOTH boot soles and complete rod tip within the image. Around 8% clear margin above head and below boots, around 6% beyond every extremity. High-quality realistic 2D game painting matching the existing sprites; soft neutral studio illumination, cloth grain, restrained metal wear, sharp usable alpha edges.\nOutput one character only on genuinely transparent alpha, no background, floor, cast shadow, text, frame, sheet, labels, extra props or detached parts.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/arch_synth_2122.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/weapons/individual_v145/weapon_cattle_prod.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+          "/workspace/scratch/7cd5a431ff17/synth-reference-work/suit-0.jpg"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/arch_synth_2122.png",
+          "sha256": "6b07f94da4528be516ba9ae15b033b0dea5ada1e3250af5b58e2b6534ab8bd83",
+          "bytes": 508052,
+          "role": "Existing original game identity, blue-gray costume, face/hair and patch layout.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "path": "assets/characters/individual_v145/arch_synth_2122.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v145/arch_synth_2122.png"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/weapons/individual_v145/weapon_cattle_prod.png",
+          "sha256": "d14231558032d83961af3e1ec144fb507f231cdfc668f44a56e99498b02fcaeb",
+          "bytes": 435597,
+          "role": "Existing game cattle-prod shape and material reference; no new canonical prop certification.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "path": "assets/weapons/individual_v145/weapon_cattle_prod.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/weapons/individual_v145/weapon_cattle_prod.png"
+        },
+        {
+          "index": 3,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+          "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+          "bytes": 716654,
+          "role": "Existing elevated east-facing camera, proportions and painted material style only; beige identity and equipment excluded.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png"
+        },
+        {
+          "index": 4,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/synth-reference-work/suit-0.jpg",
+          "sha256": "e2c0e45116e9c61ab5eedd3b1f5f3321a208f8567232e05da756e5b6b8855152",
+          "bytes": 2084380,
+          "role": "Primary production costume photograph: fabric and zipped-pocket construction only; original blue-gray game costume is retained.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "arch_synth_2122",
+          "sourceUrl": "https://images.propstore.com/cc284bbb5c2a34678e4aacd4453280f3.jpg",
+          "pageUrl": "https://propstore.com/product/alien-1979/lot-6-ashs-ian-holm-nostromo-flight-suit/"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+        "bytes": 1827988,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          47,
+          84,
+          983,
+          1497
+        ],
+        "alphaBounds128": [
+          47,
+          85,
+          983,
+          1496
+        ],
+        "alphaCounts": {
+          "zero": 1122419,
+          "low1to31": 33704,
+          "atLeast32": 416741
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "Both selected views use anatomical right hand at rear grip and left hand forward on shaft. Box remains left hip: mostly hidden in east, visible in west.",
+        "sourcePngBytesPreserved": true
+      },
+      "deliverySource": "v169-synth-delivery.json",
+      "generatedOn": "2026-12-15",
+      "deliveryStatus": "selected",
+      "requestRecordMethod": "Exact prompt and ordered argument list retained by the generating agent in the frozen delivery record.",
+      "resultMetadata": {
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "path": "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+        "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+        "bytes": 1827988
+      }
+    },
+    {
+      "attemptId": "v169-synth-west-01",
+      "subjectId": "arch_synth_2122",
+      "targetId": "arch_synth_2122__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Use case: identity-preserve.\nAsset: one independent transparent full-body static WEST sprite of the original ship synthetic archetype arch_synth_2122 in Aliens: Survivor, paired with the east view in image 1.\nReference roles in order: image 1 is the exact current character, face, costume, proportions, equipment and rendering to preserve; image 2 is the older top view reinforcing the blue-gray suit identity; image 3 is the electric cattle-prod equipment-shape reference; image 4 is ONLY the established elevated west-facing game camera and stance, not its costume or tools.\nDraw the same character newly turned to face screen LEFT, viewed from the south at about 35 degrees elevation with orthographic projection and visible crown, shoulders and boot tops. His anatomical LEFT side is now the near side. Do NOT mirror image 1: reveal the previously hidden surfaces while keeping anatomy, hands and equipment attached to the same body sides.\nPreserve the original male face and short brown hair from image 1, blue-gray industrial flight suit with central zipper, diagonal chest pockets and sleeve zippers, blue-and-gold shoulder patches, dark worn boots. Keep the same fabric colors and texture, normal human proportions, relaxed knees and stable standing pose.\nThe complete metal cattle-prod shaft points horizontally LEFT at lower-chest height. His anatomical RIGHT hand, now the farther hand, still holds the REAR grip nearest his torso. His anatomical LEFT hand, now nearest the viewer, supports the shaft farther forward toward its LEFT tip. The compact worn olive rectangular battery box with two black knobs and a red circular control is attached to his anatomical LEFT HIP and therefore clearly visible on the near side. A short coiled black cable connects the box to the rear grip. Preserve the three yellow bands and dark compact tip. No second box or rod, no gun and no shoulder stock, no electrical effect.\nBoth hands must grip the same continuous shaft naturally. Keep every body part, both boot soles, the entire rod tip and the battery within the image, with about 8% top and bottom clear margins and 6% clearance beyond every extremity. High-quality realistic 2D game painting matching image 1, soft neutral illumination and clean usable alpha. One character only on genuinely transparent alpha, no background, floor, cast shadow, text, frame, sheet, labels or detached parts.",
+      "promptSha256": "500136eac82a15aead875dbd99a50ee98060044645239cb09aed2baa50d32819",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Use case: identity-preserve.\nAsset: one independent transparent full-body static WEST sprite of the original ship synthetic archetype arch_synth_2122 in Aliens: Survivor, paired with the east view in image 1.\nReference roles in order: image 1 is the exact current character, face, costume, proportions, equipment and rendering to preserve; image 2 is the older top view reinforcing the blue-gray suit identity; image 3 is the electric cattle-prod equipment-shape reference; image 4 is ONLY the established elevated west-facing game camera and stance, not its costume or tools.\nDraw the same character newly turned to face screen LEFT, viewed from the south at about 35 degrees elevation with orthographic projection and visible crown, shoulders and boot tops. His anatomical LEFT side is now the near side. Do NOT mirror image 1: reveal the previously hidden surfaces while keeping anatomy, hands and equipment attached to the same body sides.\nPreserve the original male face and short brown hair from image 1, blue-gray industrial flight suit with central zipper, diagonal chest pockets and sleeve zippers, blue-and-gold shoulder patches, dark worn boots. Keep the same fabric colors and texture, normal human proportions, relaxed knees and stable standing pose.\nThe complete metal cattle-prod shaft points horizontally LEFT at lower-chest height. His anatomical RIGHT hand, now the farther hand, still holds the REAR grip nearest his torso. His anatomical LEFT hand, now nearest the viewer, supports the shaft farther forward toward its LEFT tip. The compact worn olive rectangular battery box with two black knobs and a red circular control is attached to his anatomical LEFT HIP and therefore clearly visible on the near side. A short coiled black cable connects the box to the rear grip. Preserve the three yellow bands and dark compact tip. No second box or rod, no gun and no shoulder stock, no electrical effect.\nBoth hands must grip the same continuous shaft naturally. Keep every body part, both boot soles, the entire rod tip and the battery within the image, with about 8% top and bottom clear margins and 6% clearance beyond every extremity. High-quality realistic 2D game painting matching image 1, soft neutral illumination and clean usable alpha. One character only on genuinely transparent alpha, no background, floor, cast shadow, text, frame, sheet, labels or detached parts.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/arch_synth_2122.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/weapons/individual_v145/weapon_cattle_prod.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+          "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+          "bytes": 1827988,
+          "role": "Selected east view of the same original synthetic: identity, costume and equipment continuity; opposite flank must be newly authored.",
+          "inspectedBeforeGeneration": true,
+          "kind": "generated",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "sourceAttemptId": "v169-synth-east-01"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/arch_synth_2122.png",
+          "sha256": "6b07f94da4528be516ba9ae15b033b0dea5ada1e3250af5b58e2b6534ab8bd83",
+          "bytes": 508052,
+          "role": "Existing original game identity, blue-gray costume, face/hair and patch layout.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "path": "assets/characters/individual_v145/arch_synth_2122.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v145/arch_synth_2122.png"
+        },
+        {
+          "index": 3,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/weapons/individual_v145/weapon_cattle_prod.png",
+          "sha256": "d14231558032d83961af3e1ec144fb507f231cdfc668f44a56e99498b02fcaeb",
+          "bytes": 435597,
+          "role": "Existing game cattle-prod shape and material reference; no new canonical prop certification.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "path": "assets/weapons/individual_v145/weapon_cattle_prod.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/weapons/individual_v145/weapon_cattle_prod.png"
+        },
+        {
+          "index": 4,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+          "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c",
+          "bytes": 722079,
+          "role": "Existing elevated west-facing camera and stance only; beige identity and equipment excluded.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-edcc8bc6-a1da-4b74-b89a-80df8834f2b1.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-edcc8bc6-a1da-4b74-b89a-80df8834f2b1.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-edcc8bc6-a1da-4b74-b89a-80df8834f2b1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "3fc674dc5ed5fa0f4ce6397ba21a616aeba763cd11b803b7f9459075349c8238",
+        "bytes": 1843738,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          53,
+          76,
+          952,
+          1484
+        ],
+        "alphaBounds128": [
+          53,
+          77,
+          952,
+          1484
+        ],
+        "alphaCounts": {
+          "zero": 1142916,
+          "low1to31": 21144,
+          "atLeast32": 408804
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "The visible near left arm holds the rear grip while the far right hand supports the shaft. This swaps anatomical hands relative to east."
+      },
+      "deliverySource": "v169-synth-delivery.json",
+      "generatedOn": "2026-12-15",
+      "deliveryStatus": "not_selected_hands_swapped",
+      "requestRecordMethod": "Exact prompt and ordered argument list retained by the generating agent in the frozen delivery record.",
+      "resultMetadata": {
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-edcc8bc6-a1da-4b74-b89a-80df8834f2b1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "path": "/workspace/scratch/7cd5a431ff17/generated_images/exec-edcc8bc6-a1da-4b74-b89a-80df8834f2b1.png",
+        "sha256": "3fc674dc5ed5fa0f4ce6397ba21a616aeba763cd11b803b7f9459075349c8238",
+        "bytes": 1843738
+      }
+    },
+    {
+      "attemptId": "v169-synth-west-02",
+      "subjectId": "arch_synth_2122",
+      "targetId": "arch_synth_2122__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Use case: precise-object-edit. Correct only the arm-to-hand connection and grip in the WEST-facing sprite of image 1. Image 1 is the edit target. Image 2 is the accepted EAST view showing the intended anatomical handedness, for continuity only. Preserve the face, short hair, blue-gray suit, badges, boots, posture, camera elevation, leftward direction, left-hip battery box, complete rod shape, colors, scale and genuinely transparent alpha.\nThe error to fix: in image 1 the NEAR LEFT arm currently grasps the REAR grip; that is wrong. The anatomical RIGHT hand must grasp the rear handle close to the torso in BOTH views.\nIn this WEST view, the anatomical LEFT shoulder is the large nearer shoulder at image right with the blue-and-gold patch. Its arm must reach farther FORWARD toward screen LEFT, so its hand wraps under the shaft near the middle/forward grip (approximately one third of the image width from the left). The nearer LEFT forearm crosses in front of the torso and far forearm as needed. The anatomical RIGHT shoulder/arm is on the far side: bend that arm so its RIGHT hand holds the REAR handle near the torso (approximately two thirds of the image width from the left).\nKeep exactly two natural arms and two hands touching one continuous rod; no disembodied wrists. Keep the battery box on the near anatomical LEFT hip only and the coiled cable connected to the rear grip. Do not mirror the body or move the battery to the far hip.\nDeliver the complete corrected single character from crown to both boot soles, entire rod tip within the image, true transparent background, no cast shadow, no scene, no labels.",
+      "promptSha256": "84a7d64f5532a791cbb20f1bf8a708bf102de09beb7463f42264547270d4e8c9",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Use case: precise-object-edit. Correct only the arm-to-hand connection and grip in the WEST-facing sprite of image 1. Image 1 is the edit target. Image 2 is the accepted EAST view showing the intended anatomical handedness, for continuity only. Preserve the face, short hair, blue-gray suit, badges, boots, posture, camera elevation, leftward direction, left-hip battery box, complete rod shape, colors, scale and genuinely transparent alpha.\nThe error to fix: in image 1 the NEAR LEFT arm currently grasps the REAR grip; that is wrong. The anatomical RIGHT hand must grasp the rear handle close to the torso in BOTH views.\nIn this WEST view, the anatomical LEFT shoulder is the large nearer shoulder at image right with the blue-and-gold patch. Its arm must reach farther FORWARD toward screen LEFT, so its hand wraps under the shaft near the middle/forward grip (approximately one third of the image width from the left). The nearer LEFT forearm crosses in front of the torso and far forearm as needed. The anatomical RIGHT shoulder/arm is on the far side: bend that arm so its RIGHT hand holds the REAR handle near the torso (approximately two thirds of the image width from the left).\nKeep exactly two natural arms and two hands touching one continuous rod; no disembodied wrists. Keep the battery box on the near anatomical LEFT hip only and the coiled cable connected to the rear grip. Do not mirror the body or move the battery to the far hip.\nDeliver the complete corrected single character from crown to both boot soles, entire rod tip within the image, true transparent background, no cast shadow, no scene, no labels.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/generated_images/exec-edcc8bc6-a1da-4b74-b89a-80df8834f2b1.png",
+          "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-edcc8bc6-a1da-4b74-b89a-80df8834f2b1.png",
+          "sha256": "3fc674dc5ed5fa0f4ce6397ba21a616aeba763cd11b803b7f9459075349c8238",
+          "bytes": 1843738,
+          "role": "Rejected west output used as the correction target; handedness is explicitly identified as incorrect.",
+          "inspectedBeforeGeneration": true,
+          "kind": "generated",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "sourceAttemptId": "v169-synth-west-01"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+          "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+          "bytes": 1827988,
+          "role": "Selected east view of the same original synthetic: identity, costume and equipment continuity; opposite flank must be newly authored.",
+          "inspectedBeforeGeneration": true,
+          "kind": "generated",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "sourceAttemptId": "v169-synth-east-01"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-519bf8a4-842e-42b2-8134-3262a683d355.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-519bf8a4-842e-42b2-8134-3262a683d355.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-519bf8a4-842e-42b2-8134-3262a683d355.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "509ddf601a22b137c6aa352cf98c727639a49dd38b3f0797f90f9c474ffde7b7",
+        "bytes": 1886251,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          52,
+          76,
+          996,
+          1484
+        ],
+        "alphaBounds128": [
+          53,
+          77,
+          996,
+          1484
+        ],
+        "alphaCounts": {
+          "zero": 1126479,
+          "low1to31": 24053,
+          "atLeast32": 422332
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "The requested hand correction was not achieved: near left arm still grasps the rear handle. This output is not selected."
+      },
+      "deliverySource": "v169-synth-delivery.json",
+      "generatedOn": "2026-12-15",
+      "deliveryStatus": "not_selected_hands_still_swapped",
+      "requestRecordMethod": "Exact prompt and ordered argument list retained by the generating agent in the frozen delivery record.",
+      "resultMetadata": {
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-519bf8a4-842e-42b2-8134-3262a683d355.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "path": "/workspace/scratch/7cd5a431ff17/generated_images/exec-519bf8a4-842e-42b2-8134-3262a683d355.png",
+        "sha256": "509ddf601a22b137c6aa352cf98c727639a49dd38b3f0797f90f9c474ffde7b7",
+        "bytes": 1886251
+      }
+    },
+    {
+      "attemptId": "v169-synth-west-03",
+      "subjectId": "arch_synth_2122",
+      "targetId": "arch_synth_2122__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Create one transparent full-body game sprite, a newly drawn WEST-facing turnaround of the same original man shown in reference 1. Reference 1 defines his identity, face, short brown hair, blue-gray flight suit, blue-and-gold shoulder patches, pockets, worn black boots and electrical prod. Reference 2 defines ONLY the elevated west-facing camera, not the beige clothing. Reference 3 defines only the prop shape.\nCharacter looks and points the long narrow metal cattle prod to screen LEFT, while viewed from above the character's LEFT side at about 35 degrees elevation. Same realistic painted 2D game style, orthographic camera, no perspective horizon.\nCRITICAL ANATOMICAL POSE: use a RIGHT-HANDED two-handed grip, analogous to the arm arrangement of a right-handed rifle carrier. The RIGHT hand is at the REAR of the tool, next to the body; the LEFT hand supports the shaft well FORWARD, toward screen LEFT. In this view the near, foreground arm is the LEFT arm. Draw that foreground LEFT arm extended forward: from the large visible left shoulder at screen right, its sleeve extends diagonally down-left, then its LEFT hand supports the shaft near x=340 of a 1024-wide image. This long foreground LEFT forearm lies ACROSS the front of the torso and occludes part of the far arm. The farther RIGHT arm bends inward behind it, and its RIGHT hand grasps the rear handle near x=620. The near left elbow is low and forward, not flared out to screen right. Exactly two properly connected arms and hands.\nHang the single olive battery box at the LEFT HIP, visible on the near side at image right, connected to the rear grip by its coiled cable. Two black knobs and one red circular control. Preserve the slim shaft with three yellow rings and dark compact tip, no gun body, stock, bullets or electrical discharge.\nMaintain the same outfit color and panel layout as reference 1; no new equipment. Quiet ready stance, feet planted and slightly staggered. Include entire head, both boots, hands, battery and complete prod tip, with 8% top/bottom and 6% side clear margins. One character only, genuine transparent alpha, no background, floor, shadow, writing, outline, sheet or labels.",
+      "promptSha256": "0af21c612dc615f0f8b5f1866062271795d8588d875797f5e05f48c928c32115",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Create one transparent full-body game sprite, a newly drawn WEST-facing turnaround of the same original man shown in reference 1. Reference 1 defines his identity, face, short brown hair, blue-gray flight suit, blue-and-gold shoulder patches, pockets, worn black boots and electrical prod. Reference 2 defines ONLY the elevated west-facing camera, not the beige clothing. Reference 3 defines only the prop shape.\nCharacter looks and points the long narrow metal cattle prod to screen LEFT, while viewed from above the character's LEFT side at about 35 degrees elevation. Same realistic painted 2D game style, orthographic camera, no perspective horizon.\nCRITICAL ANATOMICAL POSE: use a RIGHT-HANDED two-handed grip, analogous to the arm arrangement of a right-handed rifle carrier. The RIGHT hand is at the REAR of the tool, next to the body; the LEFT hand supports the shaft well FORWARD, toward screen LEFT. In this view the near, foreground arm is the LEFT arm. Draw that foreground LEFT arm extended forward: from the large visible left shoulder at screen right, its sleeve extends diagonally down-left, then its LEFT hand supports the shaft near x=340 of a 1024-wide image. This long foreground LEFT forearm lies ACROSS the front of the torso and occludes part of the far arm. The farther RIGHT arm bends inward behind it, and its RIGHT hand grasps the rear handle near x=620. The near left elbow is low and forward, not flared out to screen right. Exactly two properly connected arms and hands.\nHang the single olive battery box at the LEFT HIP, visible on the near side at image right, connected to the rear grip by its coiled cable. Two black knobs and one red circular control. Preserve the slim shaft with three yellow rings and dark compact tip, no gun body, stock, bullets or electrical discharge.\nMaintain the same outfit color and panel layout as reference 1; no new equipment. Quiet ready stance, feet planted and slightly staggered. Include entire head, both boots, hands, battery and complete prod tip, with 8% top/bottom and 6% side clear margins. One character only, genuine transparent alpha, no background, floor, shadow, writing, outline, sheet or labels.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/weapons/individual_v145/weapon_cattle_prod.png"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-96fb8250-c3cf-4760-aff9-4fac6a404691.png",
+          "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+          "bytes": 1827988,
+          "role": "Selected east view of the same original synthetic: identity, costume and equipment continuity; opposite flank must be newly authored.",
+          "inspectedBeforeGeneration": true,
+          "kind": "generated",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "sourceAttemptId": "v169-synth-east-01"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+          "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c",
+          "bytes": 722079,
+          "role": "Existing elevated west-facing camera and stance only; beige identity and equipment excluded.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png"
+        },
+        {
+          "index": 3,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/weapons/individual_v145/weapon_cattle_prod.png",
+          "sha256": "d14231558032d83961af3e1ec144fb507f231cdfc668f44a56e99498b02fcaeb",
+          "bytes": 435597,
+          "role": "Existing game cattle-prod shape and material reference; no new canonical prop certification.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "arch_synth_2122",
+          "path": "assets/weapons/individual_v145/weapon_cattle_prod.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/weapons/individual_v145/weapon_cattle_prod.png"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-492674ef-952f-42e8-8442-4cbc93ef167a.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-492674ef-952f-42e8-8442-4cbc93ef167a.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-492674ef-952f-42e8-8442-4cbc93ef167a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad",
+        "bytes": 1856406,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          29,
+          47,
+          942,
+          1491
+        ],
+        "alphaBounds128": [
+          29,
+          48,
+          941,
+          1490
+        ],
+        "alphaCounts": {
+          "zero": 1122838,
+          "low1to31": 19135,
+          "atLeast32": 430891
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "The visible near left arm now extends forward to support the shaft, the far right hand holds the rear grip, and the box remains on the near anatomical left hip.",
+        "sourcePngBytesPreserved": true
+      },
+      "deliverySource": "v169-synth-delivery.json",
+      "generatedOn": "2026-12-15",
+      "deliveryStatus": "selected",
+      "requestRecordMethod": "Exact prompt and ordered argument list retained by the generating agent in the frozen delivery record.",
+      "resultMetadata": {
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-492674ef-952f-42e8-8442-4cbc93ef167a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "path": "/workspace/scratch/7cd5a431ff17/generated_images/exec-492674ef-952f-42e8-8442-4cbc93ef167a.png",
+        "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad",
+        "bytes": 1856406
+      }
+    },
+    {
+      "attemptId": "v169-colon-east-01",
+      "subjectId": "pnj_colon_survivant",
+      "targetId": "pnj_colon_survivant__three_quarter_east",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game sprite for Aliens: Survivor. Image 1 is the ORIGINAL anonymous civilian colonist whose costume, age, hair, build and materials must be preserved; its overhead view is not the output camera. Image 2 is ONLY the established game camera and painted material style guide: do not copy that second person's face, hair, beige uniform, orange trims or tool pouch. Create a new view of image 1: the same unarmed middle-aged-to-older civilian man, standing with a cautious relaxed slight forward lean, facing screen RIGHT/east. Elevated orthographic three-quarter game camera, target elevation about 35 degrees, viewing his anatomical RIGHT flank plus some front. Preserve short tousled salt-and-pepper grey hair with a thinning crown, light skin and a sturdy ordinary adult build, faded dark navy-blue work shirt with collar and two breast pockets, matching blue work trousers, sleeves rolled to below the elbows revealing bare forearms, brown leather work belt and worn brown lace-up work boots. Preserve the existing small light cloth colony badge on his anatomical LEFT upper sleeve only: that is the FAR side in this east view, so it is naturally mostly hidden; do not add a badge on the near right sleeve. Both hands are EMPTY, naturally relaxed and slightly bent in front, with no tool, gun, bag, armor or extra accessory. The face is a restrained original non-celebrity adult face, naturally continuing the original grey-haired character; hidden front surfaces are modest reconstructions of the existing ORIGINAL design. Show the crown, upper shoulder planes and shoe tops consistently with the elevated camera; no eye-level camera and no flat overhead. Natural human anatomy, complete head, hands, fingers and both boots. Crisp high-detail painted realism and soft neutral illumination matching the style reference. Exactly one isolated person in one static pose. Frame the entire silhouette with at least 8 percent clear transparent margin on every side. Genuine transparent RGBA background, no floor, no shadow plane, no environment, no UI, no caption, no border.",
+      "promptSha256": "6cbdc51bbe56017a2a8d44a887ef38d5379636cfd0194e9755925e2518a4fc7e",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game sprite for Aliens: Survivor. Image 1 is the ORIGINAL anonymous civilian colonist whose costume, age, hair, build and materials must be preserved; its overhead view is not the output camera. Image 2 is ONLY the established game camera and painted material style guide: do not copy that second person's face, hair, beige uniform, orange trims or tool pouch. Create a new view of image 1: the same unarmed middle-aged-to-older civilian man, standing with a cautious relaxed slight forward lean, facing screen RIGHT/east. Elevated orthographic three-quarter game camera, target elevation about 35 degrees, viewing his anatomical RIGHT flank plus some front. Preserve short tousled salt-and-pepper grey hair with a thinning crown, light skin and a sturdy ordinary adult build, faded dark navy-blue work shirt with collar and two breast pockets, matching blue work trousers, sleeves rolled to below the elbows revealing bare forearms, brown leather work belt and worn brown lace-up work boots. Preserve the existing small light cloth colony badge on his anatomical LEFT upper sleeve only: that is the FAR side in this east view, so it is naturally mostly hidden; do not add a badge on the near right sleeve. Both hands are EMPTY, naturally relaxed and slightly bent in front, with no tool, gun, bag, armor or extra accessory. The face is a restrained original non-celebrity adult face, naturally continuing the original grey-haired character; hidden front surfaces are modest reconstructions of the existing ORIGINAL design. Show the crown, upper shoulder planes and shoe tops consistently with the elevated camera; no eye-level camera and no flat overhead. Natural human anatomy, complete head, hands, fingers and both boots. Crisp high-detail painted realism and soft neutral illumination matching the style reference. Exactly one isolated person in one static pose. Frame the entire silhouette with at least 8 percent clear transparent margin on every side. Genuine transparent RGBA background, no floor, no shadow plane, no environment, no UI, no caption, no border.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/pnj_colon_survivant.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/pnj_colon_survivant.png",
+          "sha256": "cb85a4cec1b3fa2c380af481b9f3ea1be572e1a7a2c633ec0f6c01bd2ae0dea3",
+          "bytes": 459634,
+          "role": "Original generated ORI identity, costume, left-sleeve badge and materials; inspected overhead source, not a film frame.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "pnj_colon_survivant",
+          "path": "assets/characters/individual_v145/pnj_colon_survivant.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v145/pnj_colon_survivant.png"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+          "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+          "bytes": 716654,
+          "role": "Existing game three-quarter camera and painted material style guide only; identity and beige costume explicitly excluded.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "pnj_colon_survivant",
+          "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-fa4f15c1-1871-475b-93a6-58f5eb84db28.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-fa4f15c1-1871-475b-93a6-58f5eb84db28.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-fa4f15c1-1871-475b-93a6-58f5eb84db28.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34",
+        "bytes": 1682995,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          234,
+          72,
+          768,
+          1490
+        ],
+        "alphaBounds128": [
+          235,
+          74,
+          767,
+          1489
+        ],
+        "alphaCounts": {
+          "zero": 1154832,
+          "low1to31": 16786,
+          "atLeast32": 401246
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "Full isolated unarmed civilian facing east; right flank near camera, left cloth badge only partly visible on the far shoulder. Grey thinning hair, navy work clothes, rolled sleeves, brown belt and both brown boots retained. Face/front are new original reconstruction. Upper and lower requested 8% margin not met, but silhouette is not cut.",
+        "sourcePngBytesPreserved": true
+      },
+      "deliverySource": "v169-colon-delivery.json",
+      "requestReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-colon-east-01.request.json",
+        "sha256": "47250b6bc724cb0cba6faf345ab207201dfc5cb1de7b9fdc15f98e15dc5ec8fd"
+      },
+      "resultReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-colon-east-01.result.json",
+        "sha256": "30711fa592de72a9f3672e301a5e6207ec2f0dad11f95261fa10359b5e1c7d6c"
+      },
+      "resultMetadata": {
+        "outcome": "generated",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-fa4f15c1-1871-475b-93a6-58f5eb84db28.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-fa4f15c1-1871-475b-93a6-58f5eb84db28.png"
+      }
+    },
+    {
+      "attemptId": "v169-colon-west-01",
+      "subjectId": "pnj_colon_survivant",
+      "targetId": "pnj_colon_survivant__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game sprite. Image 1 is the chosen EAST view of an ORIGINAL anonymous civilian colonist. Image 2 is the existing original overhead identity and costume reference. Image 3 is ONLY a camera/style example for the opposite flank; do not copy that third person's identity, beige clothes, orange trims or equipment. Draw the complementary WEST view of exactly the same grey-haired colonist from image 1, facing screen LEFT. The elevated orthographic game camera now sees his anatomical LEFT flank plus some front, at the same target elevation about 35 degrees, standing full body in the same cautious relaxed slight forward lean. Preserve his original non-celebrity face, short tousled salt-and-pepper grey hair and thinning crown, light skin, age, build, navy-blue faded work shirt with collar and two flap breast pockets, matching blue trousers, sleeves rolled below the elbows, brown leather belt and worn brown lace-up work boots. Reconstruct the actual opposite side in a fresh drawing; do NOT horizontally mirror the east picture. CRITICAL asymmetry: his only small light cloth colony badge stays on his anatomical LEFT upper sleeve. In this west view that LEFT sleeve is the NEAR sleeve, so show the existing small pale rounded-rectangle patch with its dark colony emblem there; never add a second patch on the opposite sleeve or on the chest. Both hands remain EMPTY and naturally relaxed/slightly bent in front, with no tool, gun, bag, armor or extra accessory. Keep consistent garment pockets, seams, materials, face proportions, hand anatomy and subdued neutral illumination. Show crown, shoulder tops and shoe tops coherently with the elevated camera; no eye-level camera or flat overhead. Natural human proportions, complete head, hands, fingers and both boots. Exactly one isolated civilian and one static pose, no floor, no shadow plane, no environment, no UI, no caption, no border. Frame the whole silhouette with at least 8 percent clear transparent margin all around. Genuine transparent RGBA background, clean cutout with natural antialiased edge; preserve opaque-looking subject materials.",
+      "promptSha256": "134bb2e28f912f2ece1aacf23ec851bc8381a4bf6584170c8ab1ae1041146793",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game sprite. Image 1 is the chosen EAST view of an ORIGINAL anonymous civilian colonist. Image 2 is the existing original overhead identity and costume reference. Image 3 is ONLY a camera/style example for the opposite flank; do not copy that third person's identity, beige clothes, orange trims or equipment. Draw the complementary WEST view of exactly the same grey-haired colonist from image 1, facing screen LEFT. The elevated orthographic game camera now sees his anatomical LEFT flank plus some front, at the same target elevation about 35 degrees, standing full body in the same cautious relaxed slight forward lean. Preserve his original non-celebrity face, short tousled salt-and-pepper grey hair and thinning crown, light skin, age, build, navy-blue faded work shirt with collar and two flap breast pockets, matching blue trousers, sleeves rolled below the elbows, brown leather belt and worn brown lace-up work boots. Reconstruct the actual opposite side in a fresh drawing; do NOT horizontally mirror the east picture. CRITICAL asymmetry: his only small light cloth colony badge stays on his anatomical LEFT upper sleeve. In this west view that LEFT sleeve is the NEAR sleeve, so show the existing small pale rounded-rectangle patch with its dark colony emblem there; never add a second patch on the opposite sleeve or on the chest. Both hands remain EMPTY and naturally relaxed/slightly bent in front, with no tool, gun, bag, armor or extra accessory. Keep consistent garment pockets, seams, materials, face proportions, hand anatomy and subdued neutral illumination. Show crown, shoulder tops and shoe tops coherently with the elevated camera; no eye-level camera or flat overhead. Natural human proportions, complete head, hands, fingers and both boots. Exactly one isolated civilian and one static pose, no floor, no shadow plane, no environment, no UI, no caption, no border. Frame the whole silhouette with at least 8 percent clear transparent margin all around. Genuine transparent RGBA background, clean cutout with natural antialiased edge; preserve opaque-looking subject materials.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/generated_images/exec-fa4f15c1-1871-475b-93a6-58f5eb84db28.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/pnj_colon_survivant.png",
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-fa4f15c1-1871-475b-93a6-58f5eb84db28.png",
+          "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34",
+          "bytes": 1682995,
+          "role": "Selected newly generated east view of this same original colonist; inspected prior to requesting independently authored opposite flank.",
+          "inspectedBeforeGeneration": true,
+          "kind": "generated",
+          "isPhotographicReference": false,
+          "subjectId": "pnj_colon_survivant",
+          "sourceAttemptId": "v169-colon-east-01"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v145/pnj_colon_survivant.png",
+          "sha256": "cb85a4cec1b3fa2c380af481b9f3ea1be572e1a7a2c633ec0f6c01bd2ae0dea3",
+          "bytes": 459634,
+          "role": "Original generated ORI identity, costume, left-sleeve badge and materials; inspected overhead source, not a film frame.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "pnj_colon_survivant",
+          "path": "assets/characters/individual_v145/pnj_colon_survivant.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v145/pnj_colon_survivant.png"
+        },
+        {
+          "index": 3,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+          "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c",
+          "bytes": 722079,
+          "role": "Existing game three-quarter camera and painted material style guide only; identity and beige costume explicitly excluded.",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "pnj_colon_survivant",
+          "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-9abada56-0c04-4366-bb36-240ce242d6e0.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-9abada56-0c04-4366-bb36-240ce242d6e0.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-9abada56-0c04-4366-bb36-240ce242d6e0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee",
+        "bytes": 1734959,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          241,
+          56,
+          761,
+          1496
+        ],
+        "alphaBounds128": [
+          241,
+          59,
+          760,
+          1495
+        ],
+        "alphaCounts": {
+          "zero": 1139816,
+          "low1to31": 17560,
+          "atLeast32": 415488
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "Full isolated unarmed civilian facing west with same reconstructed face/hair/costume. Left cloth colony patch is now visible on the near anatomical left sleeve; no mirrored patch on the opposite sleeve or chest. Both hands and boots complete. Patch lettering remains imperfect and is not a canonical film badge. Upper and lower requested 8% margin not met, but silhouette is not cut.",
+        "sourcePngBytesPreserved": true
+      },
+      "deliverySource": "v169-colon-delivery.json",
+      "requestReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-colon-west-01.request.json",
+        "sha256": "b754c7b01629a3f34cf875ebcd484c935b574f7074df237b9f3122ddcec84887"
+      },
+      "resultReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-colon-west-01.result.json",
+        "sha256": "0606d40b9d81736c8d91beb7061fbbbea637dd0ca50a71e565767e21b2e5bb35"
+      },
+      "resultMetadata": {
+        "outcome": "generated",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-9abada56-0c04-4366-bb36-240ce242d6e0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "originalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-9abada56-0c04-4366-bb36-240ce242d6e0.png"
+      }
+    },
+    {
+      "attemptId": "v169-mantis-west-01",
+      "subjectId": "fr_mantis_neca_2016",
+      "targetId": "fr_mantis_neca_2016__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "mode": "built_in",
+      "outcome": "generated",
+      "requestId": null,
+      "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game creature sprite. Create the missing WEST/LEFT-facing three-quarter static pose of the precise NECA Mantis Alien, Kenner Tribute Series 10, 2016, for Aliens: Survivor. Image 1 is the existing east-facing game sprite: keep this collector creature's identity, anatomical proportions, material vocabulary and approximately the same slightly elevated orthographic three-quarter profile camera, but draw the previously unseen LEFT flank as a genuinely new view rather than reflecting pixels. Images 2, 3 and 4 are the manufacturer's photographic sculpt references; their actual anatomy takes precedence over any exaggeration in the existing game image. Image 4 is especially important for the left side, back and tail. Do not copy the figure's base, photographic background or articulation seams.\nA complete single creature facing screen-left, crown and jaws left, rear of the elongated crown arcing to screen-right, two planted digitigrade legs, two slender arms with the characteristic enormous spined sickle forearms hanging forward, long ridged segmented tail sweeping to the right with its hooked terminal tip fully visible. Reproduce the unique grey metallic perforated crown, repeated oval cavities, slender ribcage, two arch-like upper shoulder struts, very long translucent acid-green limb sections and glossy green internal sections with grey exoskeletal plates and brown-gold small claws/teeth. Exactly two legs and two arms, no human hands, no wings, no classic four chimney tubes, no horns or armor from a different alien. Keep clear negative spaces between arms, knees, torso and tail; avoid hiding the second foot behind the first. Anatomical LEFT side nearer the viewer, with coherent far-side occlusion as in the actual sculpture.\nStyle: detailed clean painted 2D game art, controlled neutral diffuse lighting, consistent with the existing sprite, not a photograph of a toy and not pixel art. Transparent square canvas with the entire creature and every spike and tail tip inside a generous clear margin of about 8 percent. Full pose only, no cropped limbs, no floor, no shadow plane, no environment, no labels, no contact sheet, no other creature, no attack or gore. This is a static game pose and the unmeasured camera adapts reference photographs; do not stylise or redesign the sculpt.",
+      "promptSha256": "b92f2d69c5ffe75207042239a7fe7d4ccdf36b83f06758c1aee7a7ebc6e972f7",
+      "transparentBackground": true,
+      "requestArguments": {
+        "prompt": "Use case: identity-preserve. Asset type: one individual transparent HD painted 2D game creature sprite. Create the missing WEST/LEFT-facing three-quarter static pose of the precise NECA Mantis Alien, Kenner Tribute Series 10, 2016, for Aliens: Survivor. Image 1 is the existing east-facing game sprite: keep this collector creature's identity, anatomical proportions, material vocabulary and approximately the same slightly elevated orthographic three-quarter profile camera, but draw the previously unseen LEFT flank as a genuinely new view rather than reflecting pixels. Images 2, 3 and 4 are the manufacturer's photographic sculpt references; their actual anatomy takes precedence over any exaggeration in the existing game image. Image 4 is especially important for the left side, back and tail. Do not copy the figure's base, photographic background or articulation seams.\nA complete single creature facing screen-left, crown and jaws left, rear of the elongated crown arcing to screen-right, two planted digitigrade legs, two slender arms with the characteristic enormous spined sickle forearms hanging forward, long ridged segmented tail sweeping to the right with its hooked terminal tip fully visible. Reproduce the unique grey metallic perforated crown, repeated oval cavities, slender ribcage, two arch-like upper shoulder struts, very long translucent acid-green limb sections and glossy green internal sections with grey exoskeletal plates and brown-gold small claws/teeth. Exactly two legs and two arms, no human hands, no wings, no classic four chimney tubes, no horns or armor from a different alien. Keep clear negative spaces between arms, knees, torso and tail; avoid hiding the second foot behind the first. Anatomical LEFT side nearer the viewer, with coherent far-side occlusion as in the actual sculpture.\nStyle: detailed clean painted 2D game art, controlled neutral diffuse lighting, consistent with the existing sprite, not a photograph of a toy and not pixel art. Transparent square canvas with the entire creature and every spike and tail tip inside a generous clear margin of about 8 percent. Full pose only, no cropped limbs, no floor, no shadow plane, no environment, no labels, no contact sheet, no other creature, no attack or gore. This is a static game pose and the unmeasured camera adapts reference photographs; do not stylise or redesign the sculpt.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+          "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-0.jpg",
+          "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-1.jpg",
+          "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-2.jpg"
+        ]
+      },
+      "referencedImages": [
+        {
+          "index": 1,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/aliens-survivor/assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+          "sha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d",
+          "bytes": 1705973,
+          "role": "Existing game identity reference",
+          "inspectedBeforeGeneration": true,
+          "kind": "repository",
+          "isPhotographicReference": false,
+          "subjectId": "fr_mantis_neca_2016",
+          "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+          "sourceUrl": "https://github.com/darknigthmare/Aliens-Survivor/blob/1e7af1d78674fe41b3b3af18d73e1fb4721b2d95/assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png"
+        },
+        {
+          "index": 2,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-0.jpg",
+          "sha256": "0d4cc0964042d841f7a512ce470dd67a18bf9e618bc541228a6eabf540ad6dd1",
+          "bytes": 160170,
+          "role": "Manufacturer sculpt front view: NECA Mantis Alien, 2016 Kenner Tribute Series 10.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "fr_mantis_neca_2016",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis2-.jpg",
+          "pageUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey"
+        },
+        {
+          "index": 3,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-1.jpg",
+          "sha256": "a6dadc19b69a0a2ab0333505ebadb7df824b127e997622e118e44c7adf98c871",
+          "bytes": 207509,
+          "role": "Manufacturer sculpt profile: crown, sickle arms, two legs, shoulder struts and tail.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "fr_mantis_neca_2016",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis3-.jpg",
+          "pageUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey"
+        },
+        {
+          "index": 4,
+          "originalPath": "/workspace/scratch/7cd5a431ff17/reference-work/mantis-primary-2.jpg",
+          "sha256": "172cdcc085f2c3619dc0a878fbb70cbbe561f459db84e72a02d91abe1baeee48",
+          "bytes": 187952,
+          "role": "Manufacturer sculpt rear/left side: unseen flank, tail and plates.",
+          "inspectedBeforeGeneration": true,
+          "kind": "external",
+          "isPhotographicReference": true,
+          "subjectId": "fr_mantis_neca_2016",
+          "sourceUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis5-.jpg",
+          "pageUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey"
+        }
+      ],
+      "output": {
+        "originalFile": "exec-cab53414-f5ed-47c4-8dba-3839a113a0a9.png",
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/generated_images/exec-cab53414-f5ed-47c4-8dba-3839a113a0a9.png",
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-cab53414-f5ed-47c4-8dba-3839a113a0a9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+        "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150",
+        "bytes": 1753986,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          18,
+          16,
+          1224,
+          1233
+        ],
+        "alphaBounds128": [
+          19,
+          17,
+          1223,
+          1232
+        ],
+        "alphaCounts": {
+          "zero": 978834,
+          "low1to31": 97883,
+          "atLeast32": 495799
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png"
+      },
+      "qa": {
+        "imageBytesEditedAfterToolReturn": false,
+        "review": "Independently authored west flank. Two legs and two sickle forearms, perforated crown, shoulder arches, green internal sections and complete rightward tail. Far leg position and folds differ from east; no mirror used.",
+        "sourcePngBytesPreserved": true
+      },
+      "deliverySource": "v169-root-delivery.json",
+      "requestReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/mantis-west-request.json",
+        "sha256": "4a2dc19ef4b879b5ccc307d732fc13b573d11c399debc5913c5fa3813ccf66eb"
+      },
+      "resultReceipt": {
+        "originalLocalPath": "/workspace/scratch/7cd5a431ff17/mantis-west-result.json",
+        "sha256": "c996ead80d6528d3016e49d33d7777fa9018da2957eff53f2e092861a56cd174"
+      },
+      "resultMetadata": {
+        "output_hint": "Generated images are saved to /workspace/scratch/7cd5a431ff17/generated_images as /workspace/scratch/7cd5a431ff17/generated_images/exec-cab53414-f5ed-47c4-8dba-3839a113a0a9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      }
+    }
+  ]
+}

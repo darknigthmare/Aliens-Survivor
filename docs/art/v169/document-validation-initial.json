@@ -1,0 +1,26 @@
+{
+  "version": 169,
+  "passed": false,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/validate_bible.py"
+      ],
+      "exitCode": 1,
+      "seconds": 0.047,
+      "scriptSha256": "35f67f07bbf2cd2f08b9ca933569f8deb813d7b2f7441af98d06ecb1affb4aee",
+      "output": "BROKEN README LINK: docs/art/v169/validation-summary.json\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/validate_expansion.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.061,
+      "scriptSha256": "d83580dba2db2dbef6cb5a85483ca1dcc288bebf9697d2e6d700563d71bb29e7",
+      "output": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified.\n"
+    }
+  ]
+}

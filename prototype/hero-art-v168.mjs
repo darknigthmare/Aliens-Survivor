@@ -26,18 +26,18 @@ function eligible(entry,subject,kit){
     Math.cos(entry.barrelAngle)*(entry.facing==="east"?1:-1)>0);
 }
 
-export function createHeroLoadoutArt(registry,{load,ready,drawResource}){
+export function createHeroLoadoutArt(registry,{load,ready,drawResource,headingForRun=headingOf},loadouts=HERO_LOADOUTS_V168){
   const views=new Map();
   for(const entry of Object.values(registry)){
-    const subject=entry?.subjectId,kit=Object.hasOwn(HERO_LOADOUTS_V168,subject)?HERO_LOADOUTS_V168[subject]:null;
+    const subject=entry?.subjectId,kit=Object.hasOwn(loadouts,subject)?loadouts[subject]:null;
     if(kit&&eligible(entry,subject,kit))views.set(subject+":"+entry.facing,entry);
   }
-  function definition(run,projection,heading=headingOf(run)){
-    const kit=Object.hasOwn(HERO_LOADOUTS_V168,run?.crewId)?HERO_LOADOUTS_V168[run.crewId]:null;
+  function definition(run,projection,heading=headingForRun(run)){
+    const kit=Object.hasOwn(loadouts,run?.crewId)?loadouts[run.crewId]:null;
     if(projection!=="three-quarter"||!run?.p||!kit||run.weaponId!==kit.weaponId)return null;
     return views.get(run.crewId+":"+flankOf(heading))??null;
   }
-  function artwork(ctx,run,heading=headingOf(run)){
+  function artwork(ctx,run,heading=headingForRun(run)){
     const entry=definition(run,contextProjection(ctx),heading);
     if(!entry)return null;
     const resource=load(entry.id);
@@ -51,7 +51,7 @@ export function createHeroLoadoutArt(registry,{load,ready,drawResource}){
       return art?drawResource(ctx,art.resource,{x:run.p.x,y:run.p.y,heading:art.heading,width:art.entry.drawWidth}):false;
     },
     handlesWeapon(ctx,run){
-      // The rifle is already in its matched body, or the mines remain deployed
+      // The matched weapon is already painted into its body, or the mines stay
       // on the ground. A pending/failed body cannot suppress the old fallback.
       return !!artwork(ctx,run);
     },

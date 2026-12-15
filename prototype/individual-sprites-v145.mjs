@@ -3,7 +3,7 @@
 // animation. Loading/render state stays outside the simulation and its saves.
 import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-current.mjs";
 import {contextProjection, groundScale, missionView} from "./mission-projection.mjs";
-import {createHeroLoadoutArt} from "./hero-art-v168.mjs";
+import {createHeroLoadoutArt} from "./hero-art-v169.mjs";
 
 const FACING = Object.freeze({east:0, south:Math.PI / 2, west:Math.PI, north:-Math.PI / 2});
 const EMPTY = Object.freeze({});

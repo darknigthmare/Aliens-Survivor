@@ -1,0 +1,4712 @@
+{
+  "version": 169,
+  "status": "PASS",
+  "passed": true,
+  "method": "One web build followed by six standalone builds in separate sequential Python processes; no package_offline rebuild.",
+  "buildDirectory": "/workspace/scratch/7cd5a431ff17/v169-build",
+  "inputs": [
+    {
+      "path": "assets/audio/auriga-pursuit.wav",
+      "sha256": "21efe5a82d703bb233b75554b1b643611898c26eda4f1e4bb7438d506ff95fe1"
+    },
+    {
+      "path": "assets/audio/auriga-water.wav",
+      "sha256": "c645630693ecd6e2c5840c0f6d10839dc7734a8bd176d595e00c2cc682f18b51"
+    },
+    {
+      "path": "assets/audio/f44aa.wav",
+      "sha256": "1b1f5c257cf7e339d04861ed457c262f687fa87eaeb8c959783b36fa518cbb0d"
+    },
+    {
+      "path": "assets/audio/field-console.wav",
+      "sha256": "c97cd6eb8469a496402451ae91442761a5fd1c5c92efb51fe1f391bdfa552101"
+    },
+    {
+      "path": "assets/audio/hive-control.wav",
+      "sha256": "5d4677e0aac62e11c8888b69597dfb647f49d1816b968262040858f2c800ef04"
+    },
+    {
+      "path": "assets/audio/noisemaker.wav",
+      "sha256": "5ee781b8c4ef4be6f1503ee09d88e9f1c70ea6855112401d9876e54e4dc51d17"
+    },
+    {
+      "path": "assets/audio/renaissance-huggers.wav",
+      "sha256": "8448510677020d70c01afd36d8ac2f826657ca833a27c46e35d3158d0aaf7c12"
+    },
+    {
+      "path": "assets/audio/seegson-maintenance.wav",
+      "sha256": "c8074edfd581f16d68212ae0ef036bf45aafd942e5db6a86712b720d605d6524"
+    },
+    {
+      "path": "assets/audio/v155/dropship-wash.wav",
+      "sha256": "dcbebd24c7374f0bd9dfdd4c9b2745263bc8f31f3b9c6e9d2764e314eee37984"
+    },
+    {
+      "path": "assets/audio/v155/hadley-rain.wav",
+      "sha256": "91621a4a5ada5ee96517764692afca2c1ad1765c279636285523cfbf6ab3a753"
+    },
+    {
+      "path": "assets/audio/v155/hadley-wind.wav",
+      "sha256": "59611ed45d3e75c52cd36f75e50a0a74ac1ebdbcd299b096a0f233684e757147"
+    },
+    {
+      "path": "assets/audio/v156/apc-drive.wav",
+      "sha256": "76346c37114026c3dddced22de6855070a9e1a9c2b5be7d9cfc6a2ea0e343894"
+    },
+    {
+      "path": "assets/audio/v156/cheyenne-lift.wav",
+      "sha256": "ab65bbb580968ebb8b1b84bfad3009c70befb902d5faeb01d157408902dff92c"
+    },
+    {
+      "path": "assets/audio/v156/cheyenne-settle.wav",
+      "sha256": "50af51d8f4cc37ee032f4456c5a66641ea5f22a6e1cf9a185be589ce509a27ce"
+    },
+    {
+      "path": "assets/briefing/auriga-galley.webp",
+      "sha256": "6619bfa3a6b8be3cc21bd03d5f1d5b5627369db58abe07d96a5853b6c702836d"
+    },
+    {
+      "path": "assets/briefing/auriga-laboratory.webp",
+      "sha256": "345b3c9f262803ecb4b8eb966399abc8562d7e0d18de05aa70adddfae73d1b0a"
+    },
+    {
+      "path": "assets/briefing/betty-flight-deck.webp",
+      "sha256": "12a922ac9f9ebc383807346223126fcb72891e02e3b5b0a583aa964cbc04f241"
+    },
+    {
+      "path": "assets/briefing/cheyenne-approach.webp",
+      "sha256": "d979384f378804a6c1ae5b250cd7ac28a6d0c13d8a3d0564a82d87dc34af935f"
+    },
+    {
+      "path": "assets/briefing/hadleys-hope-exterior.webp",
+      "sha256": "f686d67087c402334c07bd701cb6ac89f48dbc699b10802d74b17725b35a1922"
+    },
+    {
+      "path": "assets/briefing/hadleys-hope-operations.webp",
+      "sha256": "63af33f7fb04c4546f075004dd36f68e60c5c4466f51c0c5b11fb95699fdbfb5"
+    },
+    {
+      "path": "assets/briefing/lv223-chamber.webp",
+      "sha256": "433e19339b40714b7561432ca84557d73fdd0791c25ddba20822740920ec4ec3"
+    },
+    {
+      "path": "assets/briefing/lv223-valley.webp",
+      "sha256": "25f11fdaf5e432287c8131e2ae4aceb5821719b1c2449beb6e654ff883880328"
+    },
+    {
+      "path": "assets/briefing/queen-gantry.webp",
+      "sha256": "dc1a1d62d488beacfbc934c6fba57b3f1f6586c016d8120ed1ced5a9e2ceee5c"
+    },
+    {
+      "path": "assets/briefing/queen-hive.webp",
+      "sha256": "592a7ff4000ad39da264aa14b53b997cef27c579bc88e08b98191450adede8ac"
+    },
+    {
+      "path": "assets/briefing/queen-lift.webp",
+      "sha256": "ede083edeb3a8459dafc502befef35e8ccee424adc47572d569a9788ddbf0f78"
+    },
+    {
+      "path": "assets/briefing/renaissance-approach.webp",
+      "sha256": "74e8881308edda8084d8a93527ce9b632b36839fe46238a7c723b21eda94cd57"
+    },
+    {
+      "path": "assets/briefing/renaissance-docking.webp",
+      "sha256": "fddc1ffeed132faa1d0f15ef798681ecef080124bb7bf3ab26c37dc6eee06c7c"
+    },
+    {
+      "path": "assets/briefing/renaissance-vault.webp",
+      "sha256": "1817bcd56ac47e4cf77b0e130270aa98fab33cf8ef14b51a1d9ea1e8780891ee"
+    },
+    {
+      "path": "assets/briefing/seegson-platform.webp",
+      "sha256": "70989a6a2735c64d67f1b70c2fcb583c9664edfa1ecc3a8504fa2832b437fc18"
+    },
+    {
+      "path": "assets/briefing/seegson-showroom.webp",
+      "sha256": "d3fad0aeb650fa21cb02900accf0729b6e2417c02b21855ce2192c80867353f9"
+    },
+    {
+      "path": "assets/characters/andy_renaissance/portrait.webp",
+      "sha256": "d009d7f2bd652bf0da8697eeb79d11da3aa86b953894682de1ec8d8d677eb999"
+    },
+    {
+      "path": "assets/characters/andy_renaissance/press.png",
+      "sha256": "2bb8356ff7ff6f697a386ece19d0c656ac97982602cfaa8432d14f806724324e"
+    },
+    {
+      "path": "assets/characters/andy_renaissance/reach.png",
+      "sha256": "73a9f060d769912e5587703e3f0b0b8c24f2692ba7f1ff0884a07fcfa61f8906"
+    },
+    {
+      "path": "assets/characters/andy_renaissance/waiting.png",
+      "sha256": "528c06ff567fe06c0ba9f873a5af0fdc2652faf53094bb2368482bdd963c8d96"
+    },
+    {
+      "path": "assets/characters/colonial_crew/dwayne_hicks_m41a.png",
+      "sha256": "9a9e672427830448aef2fb96a0bf06e3805613612c943ecbf1e135336c24f74f"
+    },
+    {
+      "path": "assets/characters/colonial_crew/dwayne_hicks_m41a_fire.png",
+      "sha256": "f6b5b1fcfe5b7185a016ee39935c2c8b71698f7c9592d09b7b1308a66e102716"
+    },
+    {
+      "path": "assets/characters/colonial_crew/william_hudson_tracker_read.png",
+      "sha256": "67a158aa68f04c29e9f5544bed19726166c848ae56895693b36f2ec40a98bce3"
+    },
+    {
+      "path": "assets/characters/colonial_crew/william_hudson_tracker_scan.png",
+      "sha256": "ca63aae30ec95c8180641c75b10d8351931797f869fd5920c5f95a97fa12239c"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/idle.png",
+      "sha256": "cd17d5e9ecfc47c6b4138efa49866d0f12303b1e2f2bafc1ce2d756ab1d743f4"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_0.png",
+      "sha256": "a0b0b61b9270b8b508704fb9608149e6ea96d7257f0fa258f107900317991b6f"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_1.png",
+      "sha256": "1466010438088c993765d224e41c613b20134f0b471b0000724ca73a11862957"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_2.png",
+      "sha256": "e97a2d122504552674b887d91d733e0087ae4d39c5dcce81652bb55e7f91ede6"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_3.png",
+      "sha256": "51ea9930cc5f920fb6eed23720370c136a57a6d0dd959b8f887a9e937432aeb7"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_4.png",
+      "sha256": "6d4b19e18e9abf5902d5443c155128c817be98fdee660be1380b168a3479bd5c"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_5.png",
+      "sha256": "6c2c40948e59257e8b507c7e1499d0c521c064463ecd4e321acc00fab389f098"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_6.png",
+      "sha256": "5ddcaa1c0d82c947fdf0e1d0cb683cdbb13eb1d8b5e911ee008265b74566d68a"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/legs/walk_7.png",
+      "sha256": "d7070757ce8378445ba72f7f1bd0b9ad3d6e2f2504642d7d8e0fe77f3e09f76f"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m240.png",
+      "sha256": "c11a160770038cf239ac68c78502720c7781c9445b5c2ea94b282d816a7307e4"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m240_brace.png",
+      "sha256": "e99b6c2a5f824d4b763292f39937e486933df3978827490c6a1a266bd3c24d3e"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m41a.png",
+      "sha256": "140b7f9b621208fd226e960499d6dd6a22a80e5c444171c32931811213886de1"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m41a_fire.png",
+      "sha256": "6588c007d2cf888a3e4146220f5a5a48416ff16d4f5bc90418e350473aba3890"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m56.png",
+      "sha256": "05c54e50324bb2c11ce0b7623dfa44b8c620b076b8133f51d3d75197b6a5c5bc"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m56_fire.png",
+      "sha256": "0eec900dbdec9f46f341a720622972890506de7091feac523e485d774424bdc4"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/service_pistol.png",
+      "sha256": "b5798076499e266e9d11dd153f7fc656bad9bc6ec8f8d783024e9e76cda3607c"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/service_pistol_fire.png",
+      "sha256": "d3ca7b683dc89191ec3ffaef3b6177ff1b2f47bac9291d244b66e2c9c0d94975"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/tracker_read.png",
+      "sha256": "8f0c161242346969365c7870d8d4db58ff17744c7f3921954eb0a846b02c3165"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/tracker_scan.png",
+      "sha256": "dde82cb3421814ef6da50fe869fc822e10612777cdf70558780be64a11199b01"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/unarmed.png",
+      "sha256": "9874f3c31bbfbd6516e0a3052a1d012eab1862756ef34bb3f38c6df8c75d752c"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m240_brace/east_000.png",
+      "sha256": "c8a01ca305330c60c573d3026645744e8c57769c330de911e892120e1e38b0e3"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m240_patrol_a/east_000.png",
+      "sha256": "7b17d421278020eded4c77f106f95e15ce9d93ee6c6916e5f92bbf1d6b8b7682"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m240_patrol_b/east_000.png",
+      "sha256": "0ceb8f5d5fccec27d956fbf46fbf3e1f6567b57d4235dbacd0053fbfb2618e9c"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_a/east_000.png",
+      "sha256": "ad6895d33c57639467c099c02a6d01b68ebf77f5e70185a9eac1c09662409489"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_b/east_000.png",
+      "sha256": "084a5f14d9a6f223caeca54f7c313f92268a6f4864b68def382d58b6582b6c6b"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_passing_a/east_000.png",
+      "sha256": "4ff568a536c7351fea7e26160618f89b150d809f69ec3dcddb650720e21d8484"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_passing_b/east_000.png",
+      "sha256": "1d974c16eead1df29fd8417f1b5b05b60b2e067868cf648ef9ad7bb9945ed380"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_patrol_a/east_000.png",
+      "sha256": "124f699063109a9cb3f825b06eb280eb1124ec5a0068994cb1cce09d22ffc44e"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_patrol_b/east_000.png",
+      "sha256": "035347d9d52a633d95a272d1edd83bb48a3f03cfeea7d3303cbf70745d14372a"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_read/east_000.png",
+      "sha256": "cc781b993b3aabc71c759915483fd3af2cc7bfab24a3e03028fd0cd6324e35e6"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/tracker_scan/east_000.png",
+      "sha256": "5bfef27093458f62d22d67f3e03e8023944b3171e3e3fbe212c674e4fef5eb77"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/unarmed_patrol_a/east_000.png",
+      "sha256": "2f48c1213dfdbeb0ac1af1c1c35ab1c1c2dd2b07565e6bfe2297641e0702d66d"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/unarmed_patrol_b/east_000.png",
+      "sha256": "6002937aeb1058bb78d5bd906343eb0854e1c6c76e803d7bebadb8930f0dab58"
+    },
+    {
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_apc_driver.png",
+      "sha256": "0bc4d0b64cd7fe68df712b71ebbfbb8a87c594c450fc3f4a4af9b6db51981587"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_colonist.png",
+      "sha256": "b06c83ab88725c3d588809a9c8483d4a69589806b3186563134776401eb14685"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_company_scientist.png",
+      "sha256": "7ab0a6b7bfe07d2ac984ed6a4338a2f9930d9530331829c3ef978f01ea31be38"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_expedition_scientist.png",
+      "sha256": "3b93857bc737980720a2370135144bd427d6bd20af485098d38cb68e8f7f417e"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_inmate.png",
+      "sha256": "b0716073c6fd063ecf0f79cfd00e87e251862ae46a643a845e1950225f5a37fb"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_scavenger.png",
+      "sha256": "e5c4f3f468b08209dc8511ac2ab443be124a710e9c959806e1a16c29f2c56204"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_ship_armorer.png",
+      "sha256": "0d6344429c19eaf6d541f743586dd5c40b72072d5c9ef5b1b28b70bd3aaa6967"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_synth_2093.png",
+      "sha256": "2b4578f08223c585f6744b746a9e0d2fa601275ac41baa46c5c646dcb9069916"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_synth_2122.png",
+      "sha256": "6b07f94da4528be516ba9ae15b033b0dea5ada1e3250af5b58e2b6534ab8bd83"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_synth_2142.png",
+      "sha256": "77a7fa7fe78a784814a4e54a36b81dfe355b6f5186bd639f69199b1699330574"
+    },
+    {
+      "path": "assets/characters/individual_v145/arch_tug_crew.png",
+      "sha256": "a6e5512f15d6d4c29e37c1bdd24e076070fbd0318bdc26a73319e3a3812fd470"
+    },
+    {
+      "path": "assets/characters/individual_v145/bishop.png",
+      "sha256": "f7fa1ca2e785fff6f20df909012b01664ed5309ad85cdd70f4f8b621183dd698"
+    },
+    {
+      "path": "assets/characters/individual_v145/carter_burke.png",
+      "sha256": "56e7a6757458d8e6355248a567f083be2f08f99a710deaa986e2c090633dbac2"
+    },
+    {
+      "path": "assets/characters/individual_v145/class_scout.png",
+      "sha256": "0896568aa32f12d4368371ce956fc4e68a17c68d6e1848e9f3cc89006f8f3417"
+    },
+    {
+      "path": "assets/characters/individual_v145/class_tech.png",
+      "sha256": "771a052286ae55ffdf438036a58023c56c5e80420f6aff84fc0090d09442a474"
+    },
+    {
+      "path": "assets/characters/individual_v145/cpl_dietrich.png",
+      "sha256": "546b0a1511378ba774f8c8c719681a155f00f3686d481edb69f834e0c3eba8ec"
+    },
+    {
+      "path": "assets/characters/individual_v145/cpl_ferro.png",
+      "sha256": "d85e33cb8e89814a791eb09277364133a0527245930e08ed66f19bf076de5b4a"
+    },
+    {
+      "path": "assets/characters/individual_v145/crowe.png",
+      "sha256": "44eaf79030bdc4ad50c19f5b9954e491873f8d568f7ce050be7b53e034daa4c7"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_andy_reprogrammed.png",
+      "sha256": "5ee877ff2554c8dc5ea6bfe3e822831f2a873a9498c637e166725aa4be0ce074"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_ash.png",
+      "sha256": "79e9edfe3fc5ac5dc998c0d2a6556218a1b1e5423ff0e9a4774b6fdcde994210"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_colonial_agent.png",
+      "sha256": "423166fede32fec4882fb4329bc78aafc5e2b0c073fadf995adbc81bf03e9b86"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_david.png",
+      "sha256": "b271a19b4ac84ff248ba2a51a215f51fc28c434a7be3363e3ef814685a8f4e7d"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_dd_cultist.png",
+      "sha256": "ae33d3d6ad6b4c1ba9b6d1481d18fa603e0f4d9b29526c9ab276ab92a1105c07"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+      "sha256": "b09ab066ce2857ee0e2def1bd39d1ed1915921e9d07fb7a1bbec3328a951de64"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_fte_synth_guardian.png",
+      "sha256": "3aaa729a5a93a90e51e0d5f0b2789e0af11ac9bc35aeb2cb80979030db3608f5"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_fte_synth_incinerator.png",
+      "sha256": "10d75de0a2f1f285989a3ed0952d8b795191ed30b499f7f436aae6b194164264"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_fte_synth_sniper.png",
+      "sha256": "6cc0d940b246b1370bcc7cb13c118d9b8f673be7fe6acf4f14767de3933655f2"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_fte_synth_warden.png",
+      "sha256": "2452d7e0481d806efc4113f611dfda44795e8b63befbb7db07a96076848091b3"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_fte_working_joe.png",
+      "sha256": "cefee413d48336c6944e8ba7470c286d1d80312831196d2b96a0c2929493f01a"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_infected_fifield.png",
+      "sha256": "1e58b7d1bcdb2fee64e628aa4912239fd1d63ea880eeb3ef5407be8e56159938"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_joe_hazard.png",
+      "sha256": "99bedc9e2e00d63a247bb059c8954e4f8ea811b52285f81e09d248525398ae5c"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_lethe_cult_gunner.png",
+      "sha256": "7d87c74ac0fd7a70e404d090433b343357ece9590396d294b542e9130f3f8269"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_merc_gunner.png",
+      "sha256": "e49d6d93c58740a15461c3e891e836a114dd0eb0db06489e7b5601e94ca19963"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_merc_smuggler.png",
+      "sha256": "d4e844f805ecac2733c420baaf9fe0e5483e86349bb11096ea2862cf67f7b861"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_rook.png",
+      "sha256": "2b7ff16f36aaef17cb81aa0eb9810be1792907a190448b4fdf273059ff98f6b4"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_seegson_marshal.png",
+      "sha256": "8a2cbe3074e1f02330b4276e2e204a5abffcbcfeb7b361f0d973fabf69b81ada"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_seegson_security.png",
+      "sha256": "69b16a096e69bfeee55ea6b9b536803d47a0461a747dec53bc2fe6a5bb8a95fb"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_sevastopol_looter.png",
+      "sha256": "3cfb183b04a3553f4a5e906b05d4772f9f7b816f9de01d9944f5f2b9215271e3"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_sevastopol_survivor.png",
+      "sha256": "ee150120f85053de2def37bdfdb3181577c6332d2e00bfea9c612ef6316d8e49"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_upp_gunner.png",
+      "sha256": "4738f0fa4a1dd5ca0841d6cb0770e952e0535082fce983426357922d6ea2824a"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_upp_officer.png",
+      "sha256": "f693184e36f2a8fac9a613f426bf8b9def1db873378753be236a25a965f3aabe"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_upp_soldier.png",
+      "sha256": "5cb27eb02b75c489d5ea685ccb6bad76b68ae662852a05b246b7fe2c3bd47551"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+      "sha256": "2a2731f8c955cce39c3b37e1fe9be519a61894c60c4b6d5738ef11b32f4b23f5"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_wy_commando.png",
+      "sha256": "16effd44a4ee62ef4adcdb7cc4ec3ece2befa9da296e4dceb7ce0c44aeaa061d"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_wy_heavy_pmc.png",
+      "sha256": "e51629070ad21526e166551ba3167384b71525df4218ea22ab4334a8480939d0"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_wy_pmc.png",
+      "sha256": "f59c612279a9d1a509bf88c0c52d3a12223f591478ce938a9bb3cd24735317c9"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_wy_pmc_officer.png",
+      "sha256": "352c36b730a3d1f8332d2b9dbf485ea365d888e03d7aaf61dfb517f4aaef89d8"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_wy_pmc_shotgunner.png",
+      "sha256": "223e598ad67165add08c5b8e43a60dbcec2686aab828763815734a637538546b"
+    },
+    {
+      "path": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+      "sha256": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63"
+    },
+    {
+      "path": "assets/characters/individual_v145/lieutenant_gorman.png",
+      "sha256": "fac1ba433e3c256bd546d55905a0b7134104ac5d939d509bb41ea8e0a8a315f4"
+    },
+    {
+      "path": "assets/characters/individual_v145/pnj_armurier_comptoir.png",
+      "sha256": "489ff68eb33248fef972207b21bce4db252f6b87c6825a32ebd1eb7171a32553"
+    },
+    {
+      "path": "assets/characters/individual_v145/pnj_colon_survivant.png",
+      "sha256": "cb85a4cec1b3fa2c380af481b9f3ea1be572e1a7a2c633ec0f6c01bd2ae0dea3"
+    },
+    {
+      "path": "assets/characters/individual_v145/pnj_garde_colonie.png",
+      "sha256": "ed47f4ee467b8dc01db208700ae98362b818c7f754bbe07cb6b058abda8341ef"
+    },
+    {
+      "path": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+      "sha256": "5969934753b047ec75d5e8414820e34f6c7b60cf33341181f4c07c1d6b4da725"
+    },
+    {
+      "path": "assets/characters/individual_v145/pnj_personnel_compagnie.png",
+      "sha256": "0171ae0b2a310001cb38df5f1002fa686c46d12a81e3a88d60332fe16c2a80cf"
+    },
+    {
+      "path": "assets/characters/individual_v145/pnj_synthetique_service.png",
+      "sha256": "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c"
+    },
+    {
+      "path": "assets/characters/individual_v145/pnj_technicien_poste.png",
+      "sha256": "da1ac941f5e0a661583c1eb18acc98c785d92d00de8bca02be58198465e0f5bc"
+    },
+    {
+      "path": "assets/characters/individual_v145/robert_frost.png",
+      "sha256": "a13619d6e063984808ebcd39347320f95553cac80826e92993713fb1530c5f3a"
+    },
+    {
+      "path": "assets/characters/individual_v145/sergeant_apone.png",
+      "sha256": "cfdcf9003417c2220ec4ac29b532b691e446039eb1105a065ca30acd99f5b8f9"
+    },
+    {
+      "path": "assets/characters/individual_v145/spunkmeyer.png",
+      "sha256": "bced202dcbbf717d0d16b87400cf1e79fafaff76a17a1a53d997319c6b3b9eac"
+    },
+    {
+      "path": "assets/characters/individual_v145/walter.png",
+      "sha256": "10f6956600d1d261757ac2e0dd3962cb864e3dcd4e098b92afdb1313c8e3879e"
+    },
+    {
+      "path": "assets/characters/individual_v145/wierzbowski.png",
+      "sha256": "390ea7ecc2299cb47d5e42061519393d044352e0fd05a13839bc392bfef83590"
+    },
+    {
+      "path": "assets/characters/individual_v145/world_civilian_elio.png",
+      "sha256": "ff283eaed19b94a46961851eb5c3544a5a9db4c0f5f9b02fed61acaf09c961e1"
+    },
+    {
+      "path": "assets/characters/individual_v145/world_civilian_ivo.png",
+      "sha256": "cd6cc9601c99940c4a6f827a2fcc8c28751e2bfe0de59e3b97aee61617f65662"
+    },
+    {
+      "path": "assets/characters/individual_v145/world_civilian_mina.png",
+      "sha256": "5c6d86e70afa6596c91373a6bb99a0b91d751e449cf3fac4d7110fe2cad25480"
+    },
+    {
+      "path": "assets/characters/individual_v145/world_civilian_sora.png",
+      "sha256": "53139923ddb92c9cd1ce0787dff4aef77528e1228ff386329a714b8febc91dc9"
+    },
+    {
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    },
+    {
+      "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+      "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091"
+    },
+    {
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3"
+    },
+    {
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+      "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a"
+    },
+    {
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4"
+    },
+    {
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_west.png",
+      "sha256": "597160cfb7a0e02a06c418b07203595006fb028315259edbbea00ca795a3ca1c"
+    },
+    {
+      "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png",
+      "sha256": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2"
+    },
+    {
+      "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png",
+      "sha256": "fbc91708218de9adbda8850d48bfc23cb852e2d19efef08a22693f96fcd9f4ce"
+    },
+    {
+      "path": "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png",
+      "sha256": "9249afc596cbf8169146d79c835f4e068b2b18c5cc284c16bdd83a69354ffefe"
+    },
+    {
+      "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png",
+      "sha256": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace"
+    },
+    {
+      "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png",
+      "sha256": "06e65da6351a84c647fd30473daa4c6c590b3fd295e3d7d3e974b5c28f232b8b"
+    },
+    {
+      "path": "assets/characters/individual_v165/fr_lethe_cultist__three_quarter.png",
+      "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479"
+    },
+    {
+      "path": "assets/characters/individual_v165/fr_lethe_cultist__three_quarter_west.png",
+      "sha256": "0bf94e48109ffe9478407d0f59a0c6b645071946291a654f18a882bb9f700227"
+    },
+    {
+      "path": "assets/characters/individual_v165/fr_lethe_cultist__topdown_revised.png",
+      "sha256": "5aae7c0219eda5b72eb769c96f7e249efa16fdd018d59961de30b8654e25bfd9"
+    },
+    {
+      "path": "assets/characters/individual_v165/fr_wy_pmc__three_quarter.png",
+      "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315"
+    },
+    {
+      "path": "assets/characters/individual_v165/fr_wy_pmc__three_quarter_west.png",
+      "sha256": "b2751028f5b9c6e92fc70d7c35efe2120148c30752b2a71c25839daa5500cd9e"
+    },
+    {
+      "path": "assets/characters/individual_v165/fr_wy_pmc__topdown_revised.png",
+      "sha256": "e774b022364769ba58cb721b2273cd3f9d7ec3082217ed95d0d30333b1c3889a"
+    },
+    {
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_east.png",
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b"
+    },
+    {
+      "path": "assets/characters/individual_v167/pnj_armurier_comptoir__three_quarter_west.png",
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0"
+    },
+    {
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_east.png",
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348"
+    },
+    {
+      "path": "assets/characters/individual_v167/pnj_personnel_compagnie__three_quarter_west.png",
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07"
+    },
+    {
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "sha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e"
+    },
+    {
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "sha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4"
+    },
+    {
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "sha256": "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee"
+    },
+    {
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "sha256": "8c83b3951790049b66b2647ed6c068f2c5450bb0fab8f3dcc876c53c4f9a2b83"
+    },
+    {
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "sha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f"
+    },
+    {
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "sha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c"
+    },
+    {
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+    },
+    {
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad"
+    },
+    {
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34"
+    },
+    {
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee"
+    },
+    {
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f"
+    },
+    {
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5"
+    },
+    {
+      "path": "assets/characters/rain_carradine/f44aa.png",
+      "sha256": "8f58daab1cbdceb205583cb8b1a964201ba0ddd94abf64b9d5fe1f802fc9dd84"
+    },
+    {
+      "path": "assets/characters/rain_carradine/f44aa_fire.png",
+      "sha256": "a21befa57cae127157376ff2b44fba9e008e75833f7f3cd04b6b94dbdd37153c"
+    },
+    {
+      "path": "assets/characters/rain_carradine/f44aa_reload.png",
+      "sha256": "1c0c6a4c2679873bfa6234c6403ad1513278e5b4ef6339cfa22aaf647f97fe2d"
+    },
+    {
+      "path": "assets/characters/rain_carradine/idle.png",
+      "sha256": "d683e8bd93eeaa50f1d477a52055cb77b7b04ad43bebe9755119904c57671bc2"
+    },
+    {
+      "path": "assets/characters/rain_carradine/unarmed.png",
+      "sha256": "ee77697c5b4618ba6fa53d8242e70fc35359c87996e84189377b102b860626ae"
+    },
+    {
+      "path": "assets/characters/rain_carradine/walk_0.png",
+      "sha256": "156390973433208b6a43d8302def87c66c0a9bcb460423fb0847e5821c3634b8"
+    },
+    {
+      "path": "assets/characters/rain_carradine/walk_1.png",
+      "sha256": "367abf06caf5a29ca54312ce348a89b1882abff8a84d4b5b3f5e75ed18619370"
+    },
+    {
+      "path": "assets/characters/rain_carradine/walk_2.png",
+      "sha256": "09b48e05dc9156fbaef8118fa0bf8b1dd8c81f889037fce897f987a1ba244a97"
+    },
+    {
+      "path": "assets/characters/rain_carradine/walk_3.png",
+      "sha256": "10f5c800b202679d6c7d2412d2863e6bcc0ae6298e2aed5088e49da99a61e723"
+    },
+    {
+      "path": "assets/characters/rain_carradine/walk_4.png",
+      "sha256": "d417c2579ec002efd284412d08c2de0091fe0a5af84d6c6e7a30fa17ccee6123"
+    },
+    {
+      "path": "assets/characters/rain_carradine/walk_5.png",
+      "sha256": "fa411bd8f036b271a9fe7e30e2bd900778dcff43ace6d5f8729bee4cbc1f6f57"
+    },
+    {
+      "path": "assets/characters/rain_carradine/walk_6.png",
+      "sha256": "8763c2cc2220a62c6bceb4b896111f9ca3f9c46429a1cd04b279fb8ce8f12146"
+    },
+    {
+      "path": "assets/characters/rain_carradine/walk_7.png",
+      "sha256": "bbe7f6ae04b4ed4b4e1efaab3b33d0c9a9e0292d3b2ac87be0465d005a7bae6c"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/idle.png",
+      "sha256": "98138dbcc6946b508640c961badad678316e376bcba2e7cf9ea57c91df85e3ca"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/m240.png",
+      "sha256": "09cdb5cc4ba74ac3bd75014026ddc3113382c94547402e3adc72a53e49eb85f8"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/m240_brace.png",
+      "sha256": "ce8f60c85d2977a536ac5e2f79070a106405cd2ff0c31e65c5957388974cba9a"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/walk_0.png",
+      "sha256": "2864f3c07ed468ac9ad656b40c038adb3dfbe7a9f2ee5348508f0a655cd2fee3"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/walk_1.png",
+      "sha256": "89509355e4aa13d63ada072e9a36eb90f713c784f3f2660f1c736931b9af2b89"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/walk_2.png",
+      "sha256": "ab263fa7f28c45ae562a496c48209b25e5a3d6740fdc89d4329ed19b5663fb15"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/walk_3.png",
+      "sha256": "40d963d631e7f156d36128d06d90b93e0b0a3cd083517c147a23d056a22f617c"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/walk_4.png",
+      "sha256": "cec02a7f6e30aa387c6c699f9fb2d3eb5d304875b34b10354fb9aa10c3c412ea"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/walk_5.png",
+      "sha256": "c1e36af9449a14d5b1d4acaebdda81f2112b86682dfa19ebb5622f7976b1594d"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/walk_6.png",
+      "sha256": "58ce115a71a27b3472da2c01ad5cf596d1fe13704a7e65e6d2ec09c00d5e2ae2"
+    },
+    {
+      "path": "assets/characters/ripley_hive_rescue/walk_7.png",
+      "sha256": "1c73fb612d106b6f0227dd6d706edb7199d101d485065235a8dc365382e6b8ca"
+    },
+    {
+      "path": "assets/characters/smartgun_crew/jenette_vasquez.png",
+      "sha256": "3e10dd95fb5b131edeeccbc45a42e486982ecab1150d5c5341ced6c39403fcad"
+    },
+    {
+      "path": "assets/characters/smartgun_crew/mark_drake.png",
+      "sha256": "b890f40303c7450a4a1dac14f9679c83ec344617c42e234c4823563d4c66efbe"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_bloodburster.png",
+      "sha256": "9b6218abb9bc26c29a1bd77fedfe3fd34554b9b0fbaec8e5304124a71bd6d58e"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_dd_drone.png",
+      "sha256": "9b64c306508efac58b921a6db4ce5c4f63594dd2dd0953abc23e8eeec1ef44b2"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_dd_runner.png",
+      "sha256": "d954d4ec66fc6d244ce011cdd629d4ce785f65fdcd3d0b5e49ba4c25126ff172"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_f97_chestburster.png",
+      "sha256": "db256c4cee6a0b1f18b55d2cb725677ff9234fbbb25cf9864676fb0371bcbe0a"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_f97_facehugger.png",
+      "sha256": "bd64287143683073e9714fc837d6ecc49ecc746c3d8676ac2422e374cc3f0826"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_failed_clone.png",
+      "sha256": "934937d3eae116b03c4dae74b5942c419a18efe4d9029df565ed69741e49fadc"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_fte_crusher.png",
+      "sha256": "d3218fa972ce7bfa2bd2b4d0b7d52869f3cf111081157a1bc192d4fbad519653"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_brute.png",
+      "sha256": "35b4fd544d2742752b9178360ca97ba7b524724b4b7d38b49e06aaba0447b84f"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_popper.png",
+      "sha256": "1e1d808e5cd247792ec852027c09825ecd0d6ba92d10b2930d3afe06ddad091a"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_stalker.png",
+      "sha256": "ccc7090b7a5404a0a9cc89bcbac481200702181b24dc5e571526fa6ace7afaad"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_hammerpede.png",
+      "sha256": "f2622d6ea6df23aec4412923c83a4be8bbe63c35ccf9a6ed4d72910dc5c2e911"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_iso_facehugger.png",
+      "sha256": "bbd90aa4071d3e9e6469e030d80e4b6f67e83e5cb9d66e8ec43f893b642292f1"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_neomorph.png",
+      "sha256": "55c3dc9fca80a7faac510e2fd0d74c3a2438ea2d5b617644d3280c5cbb021813"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_offspring.png",
+      "sha256": "41611f6593b740e5408a6238e3d8eec73e0481863b1e55c957e5c2b96ee5066e"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_praetorian.png",
+      "sha256": "52f87d6edd8e0255115a8aaeb45b6d79888281460ef93a976d35e1d0bfc72e50"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_raven.png",
+      "sha256": "59036b13b6c2a5e5bb1c6cd815672e2261204b066d33bb13d00297f882779e46"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_red_warrior.png",
+      "sha256": "3bf63dbfb3e15fa3283664734923bec27ec5ad3442abffda74e47f661a26cf96"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_resurrection_warrior.png",
+      "sha256": "3a2f1a8e73e7a54bc62d74ef60ac90c663b46cfebef2b2f4391d0326a06e2b5d"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_rogue_king.png",
+      "sha256": "1c3cae3f754b833f911d0b890dad6b03306ae21aeaecb47b8c2cc20e17549964"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_spore_pod.png",
+      "sha256": "1e7184b10997569ebd9cb3288cf87fc94528641c75e35c5cfbff30f844e14d4a"
+    },
+    {
+      "path": "assets/enemies/individual_v145/fr_trilobite.png",
+      "sha256": "5af86fbfdfb7261c7ca4606e1082ad631fcc993f77f21750e3f1140bc2ecc61c"
+    },
+    {
+      "path": "assets/enemies/individual_v146/fr_dd_praetorian.png",
+      "sha256": "37a76d98cec0b59406a0a870e99ea358210c1cad2353fc374cb72ce929615fda"
+    },
+    {
+      "path": "assets/enemies/individual_v146/fr_dd_warrior.png",
+      "sha256": "7e388c982beaf686c26a2a264267e7084d7e302511fabbf5f4f7fdd6715f2f19"
+    },
+    {
+      "path": "assets/enemies/individual_v146/fr_deacon.png",
+      "sha256": "b2a3d0ea1db4b372035a4bc039ea1ca3c3a70d8bc2a109c9181c055d47c1d6bd"
+    },
+    {
+      "path": "assets/enemies/individual_v146/fr_newborn.png",
+      "sha256": "2afd7a612ea6f9df50c864dbdfbe6d702aa87559df047e05c275a02890523d87"
+    },
+    {
+      "path": "assets/enemies/individual_v146/fr_romulus_warrior.png",
+      "sha256": "c1bc66bd6520bc4d3d1124f924c5b0563dab6aad66efa8dc21f65ceb8869de89"
+    },
+    {
+      "path": "assets/enemies/individual_v147/fr_burster.png",
+      "sha256": "70aa72d62061ec7ab0b91606b6c1fc4b873e2e17130e586978c6f3e1137b8771"
+    },
+    {
+      "path": "assets/enemies/individual_v147/fr_burster__three_quarter_east.png",
+      "sha256": "6a159e27f81365a54e3b887a0bae6a77456c097631f3b9c0e6890cb3de2ed4ad"
+    },
+    {
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "sha256": "4fd7d7f4d588cab93d2f443f8d62827014e3b38fdae4bef30db430305e4a9a2c"
+    },
+    {
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger.png",
+      "sha256": "5a4c91a9f5ed9ad53e3abbb3b2591d6a09a30e6b2d1350d8b1e98f83c7900953"
+    },
+    {
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger__three_quarter_east.png",
+      "sha256": "f413b270ddd786869e0d4bb32baf1ece3342c4943fabafe71ea65863f8d26c0a"
+    },
+    {
+      "path": "assets/enemies/individual_v147/fr_deacon__three_quarter_east.png",
+      "sha256": "66a3eeb3d0f6b029e63303265cabd7063b77b7dffaf3665e81e80718898cad5c"
+    },
+    {
+      "path": "assets/enemies/individual_v147/fr_newborn__three_quarter_east.png",
+      "sha256": "3023556fa696d088f8dc435b0c6be2f7a98a578bad7e0c888ba993ee7737afb6"
+    },
+    {
+      "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+      "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3"
+    },
+    {
+      "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+      "sha256": "37603044ef0fee0d9fd05a393fb0a1f173cf6c712da900344bea96e3a52429de"
+    },
+    {
+      "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+      "sha256": "75ad588dfd87be589710fb4cc988130cbcfcb56e1c0427ec8c1b7655c32f9428"
+    },
+    {
+      "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+      "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31"
+    },
+    {
+      "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+      "sha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52"
+    },
+    {
+      "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+      "sha256": "c19eaa7dec88ab2b0c878c6278b6036af0b79ade95566b92f20654f417bb50dd"
+    },
+    {
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_brute__three_quarter_east.png",
+      "sha256": "dfdaa2461ac1e151bc461e8475db8f3f15f08896a383061e4af4887f96fd30ca"
+    },
+    {
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_popper__three_quarter_east.png",
+      "sha256": "ebab51acda1383737fb010aafa4d3dc7b6ec73f3a37d6894f3aa72910a23feda"
+    },
+    {
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_stalker__three_quarter_east.png",
+      "sha256": "c1d0bf84c8e279800a419ff4b6827531f82076644b5eed9c5a9ff8853ef0d082"
+    },
+    {
+      "path": "assets/enemies/individual_v150/fr_infected_fifield__three_quarter_east.png",
+      "sha256": "51aceb27178b5936e646d1f2679324b98ad8d4f542e38ebdf5fcaf568f788b7f"
+    },
+    {
+      "path": "assets/enemies/individual_v150/fr_offspring__three_quarter_east.png",
+      "sha256": "6036035fc7c7dea1fe8f41cfb24e70e8ae38510e0d3e7b657a43f7754aebff5b"
+    },
+    {
+      "path": "assets/enemies/individual_v150/fr_spore_pod__three_quarter_east.png",
+      "sha256": "68544f3b25793c49d79537d121e4220200c1b9940b5cee4977a639a2835bad3a"
+    },
+    {
+      "path": "assets/enemies/individual_v151/fr_bloodburster__three_quarter_east.png",
+      "sha256": "cbae7cdad9850ecbf67f66915951da9428d693c76d6409ed9dbc6b6595152a69"
+    },
+    {
+      "path": "assets/enemies/individual_v151/fr_f97_chestburster__three_quarter_east.png",
+      "sha256": "7bc6ab329e34b26641a3554d2446b1861f5c58ac97b0fe6c477544fa306e6002"
+    },
+    {
+      "path": "assets/enemies/individual_v151/fr_fte_synth_guardian__three_quarter_east.png",
+      "sha256": "f469d2d590ae81f10eb13b44221b9c08d42284a2dca195064c5d35c68b3c7a81"
+    },
+    {
+      "path": "assets/enemies/individual_v152/fr_f97_facehugger__three_quarter_east.png",
+      "sha256": "3ee6fdab6d874fa07102da514b94a2c1724d27c6170c9d3abe726e949c684079"
+    },
+    {
+      "path": "assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png",
+      "sha256": "8a1cf5bcbfcf710db995f898fc1f0ca1152087cae009670adeaa32fd809d30ac"
+    },
+    {
+      "path": "assets/enemies/individual_v152/fr_fte_synth_warden__three_quarter_east.png",
+      "sha256": "d492c1296f73ac93e3431c6e39febb3615bc54c7b3316655f010995bad0e5cb2"
+    },
+    {
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png",
+      "sha256": "acad858f37881323c8d2bc864a38903a75998aa21c7819c5eb50ab612f0daf44"
+    },
+    {
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png",
+      "sha256": "5c69578854e0a68352554daf7ddc9470a29e62540e3a5cf4072b4992b08a120a"
+    },
+    {
+      "path": "assets/enemies/individual_v154/fr_andy_reprogrammed__three_quarter_east.png",
+      "sha256": "9f420185bb63fa432f2cc9ef483836280d805d444518981209446d1a145ac942"
+    },
+    {
+      "path": "assets/enemies/individual_v154/fr_walter_copy__three_quarter_east.png",
+      "sha256": "293c2abc639d5622714ba3f7c5e5b664605519475449074b4acfca56489d2c68"
+    },
+    {
+      "path": "assets/enemies/individual_v154/fr_wy_commando__three_quarter_east.png",
+      "sha256": "e90aafb8e40cb3d22b18a0d7bcfea0d8bcd32882b0d38778ae4e5517ad40638c"
+    },
+    {
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016.png",
+      "sha256": "d025503a55d347b6e4b9bbe45f01b1a9fe2d9c3c140c3b4ee438ef8ba52ca5bf"
+    },
+    {
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "sha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d"
+    },
+    {
+      "path": "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png",
+      "sha256": "7e564f0098a46c2086c8a22651854c08dc0b29d52bf51049080ac10a7270c303"
+    },
+    {
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019.png",
+      "sha256": "55f422bde323d005d7b5f70da4d6b9705a6cc1ef8994138a537bb8009655fea2"
+    },
+    {
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+      "sha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50"
+    },
+    {
+      "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+      "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2"
+    },
+    {
+      "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+      "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8"
+    },
+    {
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e"
+    },
+    {
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "sha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad"
+    },
+    {
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832"
+    },
+    {
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "sha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5"
+    },
+    {
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518"
+    },
+    {
+      "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "sha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca"
+    },
+    {
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5"
+    },
+    {
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698"
+    },
+    {
+      "path": "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png",
+      "sha256": "3f90708747816350a38d8658eea43fe1f8e38004db1beaa916686d58bb60fe6b"
+    },
+    {
+      "path": "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png",
+      "sha256": "2f49bebe40bc90c7f53495764343dd2ecfe7176f9b0711cb854d790ec446ddab"
+    },
+    {
+      "path": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150"
+    },
+    {
+      "path": "assets/enemies/outpost_elite/back_a.png",
+      "sha256": "7a6015f2082103297c8812093e71ab2f91b3546a26312a70db0ab764476a0a33"
+    },
+    {
+      "path": "assets/enemies/outpost_elite/back_b.png",
+      "sha256": "e56fb96818ae3047ec86cc4315bfa21b0e8e6613fe4a711f123b0785f05ad44b"
+    },
+    {
+      "path": "assets/enemies/outpost_elite/side_a.png",
+      "sha256": "88cf89409d118047f8aa39f964836a903571c4a61a1e76a3d01ab07790b139d5"
+    },
+    {
+      "path": "assets/enemies/outpost_elite/side_b.png",
+      "sha256": "1953290de2327dda79ab7406dea875ec46895ff0f7c5aeebe250e9c254b46c05"
+    },
+    {
+      "path": "assets/enemies/queen_1986/coil.png",
+      "sha256": "4913620b270324e4663a3b7523bdb350bef54f4f88db58773a58dbe25f468038"
+    },
+    {
+      "path": "assets/enemies/queen_1986/coil_north.png",
+      "sha256": "a6335ed7fbf7cd503b0e1c2d555ddb2c2ddf5aadc6cb432fc9c416c878f14c85"
+    },
+    {
+      "path": "assets/enemies/queen_1986/coil_northeast.png",
+      "sha256": "935c8e081356116123a70a6c4c995462b0683a3c17167022fcea1956d24d08b7"
+    },
+    {
+      "path": "assets/enemies/queen_1986/coil_northwest.png",
+      "sha256": "093cb8b1af1b1fe04cfc42ee0530eeef5bb1f8299febe0c505d7d9d83cdce6a6"
+    },
+    {
+      "path": "assets/enemies/queen_1986/coil_south.png",
+      "sha256": "b317f598403cc38b88fa65b1e711a3c7fc8e19ab912e65ceb12249175086eea0"
+    },
+    {
+      "path": "assets/enemies/queen_1986/coil_southeast.png",
+      "sha256": "21ea7859a2bfcb71115470d755822a1dc87481e04fadf64e6e8c8f9b882c2fa8"
+    },
+    {
+      "path": "assets/enemies/queen_1986/coil_southwest.png",
+      "sha256": "1c410df761b9f2b3c8339997c42f96fba3c8748857213a0bcb5b0bb52ef6fc89"
+    },
+    {
+      "path": "assets/enemies/queen_1986/coil_west.png",
+      "sha256": "8e2888fe2a9a6ee9564f6bdbaa6b2c947aad661cd3e3e3ee3953c3f89fe7a164"
+    },
+    {
+      "path": "assets/enemies/queen_1986/guard.png",
+      "sha256": "999f694807497bdcaa259b7e0f08f570065177531d49be8c13dec7ff9ff30e06"
+    },
+    {
+      "path": "assets/enemies/queen_1986/guard_north.png",
+      "sha256": "964b0427928f4525db3104120c74ea5661779c43649e3dd9d3b7bf0c88ce00f3"
+    },
+    {
+      "path": "assets/enemies/queen_1986/guard_northeast.png",
+      "sha256": "551e28b12ba50d35bf3c6b7d896a63d4f63284c1e4d6a9499c3b5573d69eaf31"
+    },
+    {
+      "path": "assets/enemies/queen_1986/guard_northwest.png",
+      "sha256": "5f10f9cdf07034d1d32495c2a78fa66fc1b2449924bae2a5ff130750706295d6"
+    },
+    {
+      "path": "assets/enemies/queen_1986/guard_south.png",
+      "sha256": "13dcfba57a2488de50424bd5b9cd54455b705bc6f2fb28ab059e88e075610477"
+    },
+    {
+      "path": "assets/enemies/queen_1986/guard_southeast.png",
+      "sha256": "8a1508835d21465521806e1b95089b14469b98d1593b6e5f4e83ee7ed5102bd2"
+    },
+    {
+      "path": "assets/enemies/queen_1986/guard_southwest.png",
+      "sha256": "6467356c2e62365c9af17b1256119b9ba69b9759423b35475ab2d94bff2f6c8a"
+    },
+    {
+      "path": "assets/enemies/queen_1986/guard_west.png",
+      "sha256": "c9229cd91cde7e82de7a7a78b755b86e8b91d9b9e80f8d4d5415232364f75577"
+    },
+    {
+      "path": "assets/enemies/queen_1986/lunge.png",
+      "sha256": "244bc42fbc87bc43672fdd37097c843e3aae98c29d54ca458728ed062a8740ce"
+    },
+    {
+      "path": "assets/enemies/queen_1986/lunge_north.png",
+      "sha256": "7a6f30db542fde5934c23e2ee3f79a989270e2ee112b810af668e7da293c0ad0"
+    },
+    {
+      "path": "assets/enemies/queen_1986/lunge_northeast.png",
+      "sha256": "806f5cdc885dcb6feffff68e2c8a65495c72a5c7b9ce80c2087cc60cc26f660d"
+    },
+    {
+      "path": "assets/enemies/queen_1986/lunge_northwest.png",
+      "sha256": "0165241b435dc15e5945e33e93b9c2560b3c88cd96f32e2ee4982450293f72c9"
+    },
+    {
+      "path": "assets/enemies/queen_1986/lunge_south.png",
+      "sha256": "98c43081b34ca421c6648e2e25781d06b2b27aff73082861c71b97eda240ef90"
+    },
+    {
+      "path": "assets/enemies/queen_1986/lunge_southeast.png",
+      "sha256": "a51b1eb708b2e66f06ad411fdc1a41a4e69149689069816a942a7a5a530502e0"
+    },
+    {
+      "path": "assets/enemies/queen_1986/lunge_southwest.png",
+      "sha256": "474b48f4a924be7afd5fb3655893790d99aba7360082fd4dddb8117fdbeaf58b"
+    },
+    {
+      "path": "assets/enemies/queen_1986/lunge_west.png",
+      "sha256": "18e94d03ce38986c9824dfed50304a95b1fa75036a948167819b0f4e2c424af6"
+    },
+    {
+      "path": "assets/enemies/queen_1986/step.png",
+      "sha256": "ce2581c4ef8925e6a49442cc1c06fa6bb29801e198c4e549484e5b26e862deed"
+    },
+    {
+      "path": "assets/enemies/queen_1986/step_north.png",
+      "sha256": "cbae6f5352921f3b1d10b22f1c9bb0280c8d40dce27979b2394c0a00f731083b"
+    },
+    {
+      "path": "assets/enemies/queen_1986/step_northeast.png",
+      "sha256": "5b190e9e7de4487f6525965b3419b2f7cc3bbfeed5e585c404acf416acb589d6"
+    },
+    {
+      "path": "assets/enemies/queen_1986/step_northwest.png",
+      "sha256": "6fa81dfc8ff3d270287c21883e6a6eaa05a958b1e247973abf7ded3c7e635b4a"
+    },
+    {
+      "path": "assets/enemies/queen_1986/step_south.png",
+      "sha256": "7add94b7f0e6cf9595c410fd717a6201a4d0eb7edbfd7c10e4384f3d99c9a883"
+    },
+    {
+      "path": "assets/enemies/queen_1986/step_southeast.png",
+      "sha256": "8e347c05f102c397d4da6e5f6f3bde80e88938d447b2923e05d1aaaa508e90f1"
+    },
+    {
+      "path": "assets/enemies/queen_1986/step_southwest.png",
+      "sha256": "36bdd14d5e0f14625c2642204ab46b5c6c3c149291ac99ef6b44325da5daf6ed"
+    },
+    {
+      "path": "assets/enemies/queen_1986/step_west.png",
+      "sha256": "b1e5c1be7ca1e76bb7227b7d92adea8110ec53f44cf545a39bfb8a9dbc163bd5"
+    },
+    {
+      "path": "assets/enemies/security_synth/outpost/security_aim.png",
+      "sha256": "cfb406709ef4091d1baa350875b8477d12b37bc79196d634dec65ae2f53c71b0"
+    },
+    {
+      "path": "assets/enemies/security_synth/outpost/security_fire.png",
+      "sha256": "3d277c7dc1636f8ad2907e210f3327334fd3d2307fd537140acef6de8600e898"
+    },
+    {
+      "path": "assets/enemies/security_synth/outpost/security_pass.png",
+      "sha256": "858faceabe305dd648a5d338367fb429eae04532eceedb05eb529023a59d1d71"
+    },
+    {
+      "path": "assets/enemies/security_synth/outpost/security_stride.png",
+      "sha256": "af7aa3d133a53bd5fe6d0c497cf00f02c7cbd7c427e45d322aab54a7400b602d"
+    },
+    {
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/rest/east_000.png",
+      "sha256": "29f9838d113d3374d9e6d3242a51d95e6bb9206da0bb49f4c82ab97652f1e0ae"
+    },
+    {
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/rest/west_000.png",
+      "sha256": "9f6ff34575b76e1a3302030e2e73161aeff1fb404f0858992ee33a49364e02aa"
+    },
+    {
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/scurry_a/east_000.png",
+      "sha256": "fe6a80cbcd5f55c22a84219147fb9a44896455d1ab1ea8f8e94a7bee15d4ca16"
+    },
+    {
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/scurry_a/west_000.png",
+      "sha256": "1ffb00cf8b9e518fbe825de3aa0c57fc5f12a7b4fd624c20207d5a075f66decc"
+    },
+    {
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/scurry_b/east_000.png",
+      "sha256": "93804e8c739e05b5105986bf66976a85cec35144b56bf9a834b364e2e6599445"
+    },
+    {
+      "path": "assets/enemies/xeno_chestburster/aliens_1986/scurry_b/west_000.png",
+      "sha256": "6f12be2cb667065627b384217c2839e0df7a44f3ba9662797d2e63f75e688756"
+    },
+    {
+      "path": "assets/enemies/xeno_drone_generic/archives/claw_ready.png",
+      "sha256": "ca6db491aedd7a2f2011ed26f4d742111fa3e86fa6ffaed898c0817f67a0e043"
+    },
+    {
+      "path": "assets/enemies/xeno_drone_generic/archives/claw_strike.png",
+      "sha256": "ee77ec183077a3090297f8d9b1e6fd02ff4863b8db049c93c1cbe59b71434539"
+    },
+    {
+      "path": "assets/enemies/xeno_drone_generic/archives/collapse.png",
+      "sha256": "0bd9c3ef73b891e44b4d17d780c4e7e1adde835ed23f6c2c57c1e3b9abdb0d15"
+    },
+    {
+      "path": "assets/enemies/xeno_drone_generic/archives/grounded.png",
+      "sha256": "08c7a11415f4e47996a68c05eb1bda91cb558c22da32e1f0032ed11e63d524c8"
+    },
+    {
+      "path": "assets/enemies/xeno_drone_generic/archives/stalk_a.png",
+      "sha256": "a7927601c1a6a0aa532029d036f99e69e66812e7658e33e54a3230c1182aa8eb"
+    },
+    {
+      "path": "assets/enemies/xeno_drone_generic/archives/stalk_b.png",
+      "sha256": "8a57c6f68438f69262b30424bd4a15c0b643f61ca43f5cfff39ebd3cbb2b95de"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/alert/north_000.png",
+      "sha256": "000bc1eaf6470deb446b9036840eb3a4122d8f7d9f11ab00c3870162d8c303e2"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/coil/north_000.png",
+      "sha256": "4dd45e8c2bc869c0d3303a5114a4bec61843d840e0388971769c329b946884c1"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/crawl_a/north_000.png",
+      "sha256": "cb4905e801fbed830c28fbc6ce827a03c1fa6e2f5251cfc024323884a1a52924"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/crawl_b/north_000.png",
+      "sha256": "2ad2c6337567cc01bf0fa116fa1c3c70127db214315bbd8dc753c9485387b147"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/landing/north_000.png",
+      "sha256": "f2852c9aa6a04c49dbda2aaffaa9a27f8a9f1bb8966d4229e9075a58b8405f18"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/leap/north_000.png",
+      "sha256": "41d97edfce5fc08048fbb34d56f677a3f0a2136278e52456bbd699844fdd1e70"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/aliens_1986/rise/north_000.png",
+      "sha256": "8803d6311c0d5d4f2f1a09157e8e9192f10d2d25421c61131aedd20e016abfd6"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/brace.png",
+      "sha256": "193d33bf999e64233df7aefbf789fb03722ac98286de79403bcc893886cadf23"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/clasp.png",
+      "sha256": "1ebdf13408716f08bba9e8f438334a6a05b33ac672b3918944ad5984d5dc65c2"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/feel.png",
+      "sha256": "b65ba01e795233c4b2d146cd5df2e3d9531f4c776eb72d2f1bf0e96f19466eb3"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/leap.png",
+      "sha256": "9a3b4a9206a512733599f5749ac514e77582e4aea43484ea282e5fdd5c53a0ae"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/pass.png",
+      "sha256": "34b449f68ddb87c08a3589b51939e2e536f10c0d9f64a8a766bd22f2c4f5d4e9"
+    },
+    {
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/step.png",
+      "sha256": "d2330d7b0ca3b21c3b301afd593d512c3ec8e1b4bb6e4a65f6dde26b3a45b8ff"
+    },
+    {
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/chamber_reveal/fixed_000.png",
+      "sha256": "5eebc2f95544d9657603f481320be533e42a662ad4be84f70b0decbcdc06ddb3"
+    },
+    {
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/closed/fixed_000.png",
+      "sha256": "38fb72fe8709cd8857218f6b2d57c14447b6b68de24b80233b2ee82ba61e385d"
+    },
+    {
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/emergence/fixed_000.png",
+      "sha256": "e64db891e2559ead400ff7e3386f7a25681a924543e883d6044f31905f98314a"
+    },
+    {
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/finger_peek/fixed_000.png",
+      "sha256": "7db5682824759bba05248bc7505c3bced139341378ddc60133549e4c095e66a1"
+    },
+    {
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/lip_lift/fixed_000.png",
+      "sha256": "dd22848756e1afa691119360bfabe517b1704a360552fe7246f575ab7300884d"
+    },
+    {
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/open/fixed_000.png",
+      "sha256": "0f39d6feb81eecc18292c735169defb36aee8511196f23eeb8e2c74b3fd58787"
+    },
+    {
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/opening/fixed_000.png",
+      "sha256": "201f192b5a4da5f89f81e30cde55cc18e6ba823abc6e7e064144079cf1ea1326"
+    },
+    {
+      "path": "assets/enemies/xeno_ovomorph/aliens_1986/petal_roll/fixed_000.png",
+      "sha256": "a339f3567cd9f1fa4ca39dc0a8f9821c0535ed1e65261264d29ba1e519b529ba"
+    },
+    {
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+      "sha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd"
+    },
+    {
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+      "sha256": "0bc6c60faaf35c5ffb91e14eda5e9e115baf3f520b19267004d7a0ca11ae4bf8"
+    },
+    {
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+      "sha256": "a338454abfe11a5e0abb82f2672c571a20be64bf6524374d172c441f201869e2"
+    },
+    {
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png",
+      "sha256": "b531f639d0fb94a3d950ef11895a1e6e6b2c64e5f20c79dd4490b3329b871221"
+    },
+    {
+      "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+      "sha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089"
+    },
+    {
+      "path": "assets/enemies/xeno_runner/alien3_1992/passing.png",
+      "sha256": "88b81b21dd4c1f4233102c3dec92a4cdec7479fa6552874103780f06604b642a"
+    },
+    {
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
+      "sha256": "8eb07aa5ead63fa64680520cf34160139611acb1ac50585cd20b8239980dc415"
+    },
+    {
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_b.png",
+      "sha256": "b9d9360b6f3a3ad78b4b48c76bad4cc4289979d135c88dcb68625ca15fc414df"
+    },
+    {
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/alert/west_000.png",
+      "sha256": "e9841727c419feade3fba2f7ae51863bc347fd0eff388c0451b405dddb771102"
+    },
+    {
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/brace/west_000.png",
+      "sha256": "a4f9aeb9a74bbe7295e65b88870424b1db06da70310631bf6f8240419680de41"
+    },
+    {
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/contact_a/west_000.png",
+      "sha256": "0239f69c3409cd0db922e55c0180183766c4acb8a4ae17881b8ec494ef29c443"
+    },
+    {
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/contact_b/west_000.png",
+      "sha256": "7e81a3f7cef95fb583bcb503a15662eb1cadff8e55c3a51ba680b849f4c4c9ac"
+    },
+    {
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/passing_a/west_000.png",
+      "sha256": "0f7d28e2302f8b57559479d71d48933cf73b4a1306ee34679f6cf1e491553ef7"
+    },
+    {
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/passing_b/west_000.png",
+      "sha256": "1bfce321c46fde958e17a56504b486f69915f594757f776a7d5b0cafb7425d34"
+    },
+    {
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/release/west_000.png",
+      "sha256": "46c58e139d66d31f346ef80e19cfa4aa20633e1dd5ed35fa2e9d3c2e5cf97db0"
+    },
+    {
+      "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+      "sha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197"
+    },
+    {
+      "path": "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+      "sha256": "4bc4250bd12d665693c32d40dc5715267c03d2f576df643b4b9a958e8d656a27"
+    },
+    {
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
+      "sha256": "316f59cf2b78de4dcdffebb50a8bbb878ae34664c90112051fb621b4cbe2ffbe"
+    },
+    {
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_b.png",
+      "sha256": "35335c335829e258253d6d3a0c00a8844279baf65bcbd5d0a81483de1721edf7"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_lift/east_000.png",
+      "sha256": "7e147f64a68d604c508968e85c62922c8352bf6a54d64d2480ef49c25c8d96b1"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_lift/north_000.png",
+      "sha256": "7f466a85a24b0af16c53546f99b82f5e55863c6c6ca7f8398ac1b7c45893aef6"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_lift/northeast_000.png",
+      "sha256": "3e06d7950befac498b684892d9c3898bd5d27c693bd7f4072c33f1cba563b51a"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_lift/northwest_000.png",
+      "sha256": "b3e3087a8b905452053f5c84a0dc436d475734ba063feb9bd82f52d923dec32f"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_lift/south_000.png",
+      "sha256": "bec5554f839eae0614d074b0c95a5c2d764a19a4c84a4ff1cd23bf4d5f8fb1fd"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_lift/southeast_000.png",
+      "sha256": "0a5a8d22b822456357008b5bc96f81163e203d3e3a77e64b2b53a6d23a6dc816"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_lift/southwest_000.png",
+      "sha256": "3e47ece785132bc3ddf1ee83ce78eaec06088f67756fbeb30678c65e16f9a09a"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_lift/west_000.png",
+      "sha256": "37abb671a7bc38c08035391099aa1dd2c0a8c2df15ed8eec6e1f6abbe7c9c5a0"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/east_000.png",
+      "sha256": "4ec7add63566e1ddf3a7719dabec3254b064cf3c1b61b0a55bc9b3e2c343e11d"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/north_000.png",
+      "sha256": "0edc49d56d2b8733690851a7453d280ce2fe9109b49bde3c75f4c47223b8b057"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/northeast_000.png",
+      "sha256": "6be8b9178318e5269dff669e937fb104e78e389f66ea41612c40cc0b5cd3e77a"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/northwest_000.png",
+      "sha256": "d3fa46a14646f789f727fe3799292c94525e39a4802ca5621489a7f64ce68fd2"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/south_000.png",
+      "sha256": "4c257aea07cff1b58a17570b943bb6d54787cba5a81b2b81494882a3bf92ac8a"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/southeast_000.png",
+      "sha256": "c9c9cd2b8ced510c56354458b5209476baf5b4459b1e7a4b7504902aaa0be594"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/southwest_000.png",
+      "sha256": "105ab158a7ba08ce73ce8c110ca361059e33140f27fb91a827894f3ce3496ad0"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_ready/west_000.png",
+      "sha256": "18ae8ea560d2e32e773444ca126ebb9c4520bc0cacdd8fc2a37b1e8f32ede5e7"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_retract/east_000.png",
+      "sha256": "eef9fb0c069cb43d7fe7a50c3c391c4ac0b5a8cf15deffb61f0021c2ca7f614d"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_retract/north_000.png",
+      "sha256": "5b01d7762f42f2aa796398f344af1e4a2deea074f6e64f341d1434aaea92c56c"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_retract/northeast_000.png",
+      "sha256": "f2d8c66504ec0ff34ce4bc9abd8a2c7d4cc3d89ce106de18497e885252013cc3"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_retract/northwest_000.png",
+      "sha256": "ab35a3d0334fa0b9390221f0736f2be530739b2d59df20bde033bbffbb1a6b06"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_retract/south_000.png",
+      "sha256": "bc07171f073353e3ac164f50b6fb6a15a6627f7ddd0f884a11e15150847abdc1"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_retract/southeast_000.png",
+      "sha256": "69dd892e03dfb20417dffdbe6fce789f25c4fbdb04440356ccdc48c12d9d89ca"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_retract/southwest_000.png",
+      "sha256": "ffda1b4b4db5bde705a2b71c1595ac5a847042ec40fb4addd31704c568bfc9e6"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_retract/west_000.png",
+      "sha256": "00d7019ed6c61fd2a1999c80660d57bce5b885242f46dcf9b6635496821b9b8d"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_settle/east_000.png",
+      "sha256": "a505f0cea51bdae24c2e4bc0478e938eb51cea0afd6c2129d7eece66369ab13a"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_settle/north_000.png",
+      "sha256": "5000fc1a99a3675f8b023b5d622ae46a8214461d84b458bb36d07a34132f4127"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_settle/northeast_000.png",
+      "sha256": "3a6fcceca5f67140836bf12a3a28286daf59b3d91c1b909216f39cb527ade321"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_settle/northwest_000.png",
+      "sha256": "2f56bdf765e626f2448ecea2bd7adb0b2ac7417dda0ff118db78bb8c121f16df"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_settle/south_000.png",
+      "sha256": "7734ccf61f1735ac8b7d5859b3f9f3b7909c33de32003f3bd9b532ed13f8ae69"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_settle/southeast_000.png",
+      "sha256": "28fa59bc0a633bc0a5cf9a5cb9bc3ea3829a1d81845d60c6362cd9c4efcaeaef"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_settle/southwest_000.png",
+      "sha256": "05bfa5b1395bf9772ec006ffc5cd476d2eed328138c01dad519354580bafda7e"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_settle/west_000.png",
+      "sha256": "b9b18769cea1ba4d2cb81921d2cd7bcadfb8f999b4f9556f3e33938e67485d3c"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/east_000.png",
+      "sha256": "dc234bb3efe23efa85fa6b931277d07c49ac0c0e3bc8df6c97819a702d804544"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/north_000.png",
+      "sha256": "fef1714da8c8b30b876e780f39c4b8bdb31acaeaa55d8058c26523ccd012da0a"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/northeast_000.png",
+      "sha256": "4c38970de57cb0cc8b9210bc4777afa2cc760f42fac11a87ddeffd8ee7365ac7"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/northwest_000.png",
+      "sha256": "ecbb812fb5d8fb0b46e6aff02dc4645bac2d73912135d4f87ca1926d575d1c1a"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/south_000.png",
+      "sha256": "c336a13c6bf5ec47745e2137cc3555c1093b88cb2a75cdc2ca59d3cb1ed2213f"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/southeast_000.png",
+      "sha256": "35bfac3f231e7d9a3adbe97f3f344bc0befb298dec9781dc44d129218f33ad49"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/southwest_000.png",
+      "sha256": "c03e34620f2bb51ef2df97e8995500b5a7adf89c0429d37a80f1c1ce10a57e13"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_strike/west_000.png",
+      "sha256": "4784283586599031de4eee9dd666e19cde22e9faef58ad136f4dd63ea092a874"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_sweep/east_000.png",
+      "sha256": "c86e438b2c689ab3c1b74b694e7e71e68f43893c2e827505332eb11346b1c54f"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_sweep/north_000.png",
+      "sha256": "23eb8de92a14614ad351678cae7ae8b0f39728b5029a4e11cb941cde65e601cc"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_sweep/northeast_000.png",
+      "sha256": "6089f8ff8faea03c16bf16a503b7b061badfa4cb4fe15151c2fabb386f807df1"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_sweep/northwest_000.png",
+      "sha256": "e6d43210aa649d8e7501a6a9c9fffe8fb44323b7f900096110dc915f3d15a73c"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_sweep/south_000.png",
+      "sha256": "3589118a8211c16c8f1d738b0f67d66ca4946614b13bdff28a7d235d5f8ea706"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_sweep/southeast_000.png",
+      "sha256": "b6b9c4845876bd3380b06f3f701a4383e4e052401c4495621b245b5f340a2f85"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_sweep/southwest_000.png",
+      "sha256": "c4ffee9b80cbc3bc17f23850a1d2f15ba62d278c91f52c555aafc19e51bebf86"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/claw_sweep/west_000.png",
+      "sha256": "5861f3f8571043fd529341cf153d26d9eb4d85f0d13300196ca0dc13b0191628"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/east_000.png",
+      "sha256": "361063fd920fc8bc97726426c0d4f29f6077cd9878aa096f136671c70fe953b2"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/north_000.png",
+      "sha256": "5d6d38ff80e5611c60af8890bc752b9d530715c14713902923aeea75c5575d11"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/northeast_000.png",
+      "sha256": "6db73dd181b95158c42839e7c9ed0bda395ed93ab4359d8423033d807188655d"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/northwest_000.png",
+      "sha256": "a80988ec79fa70a7eb6a7b168cc4a14b724e08f786f6795d682d0e69962b7074"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/south_000.png",
+      "sha256": "c670e27c099a8c7d5f21754d8665afe4f445e32e49f00bc5cd8af943dd1cf10d"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/southeast_000.png",
+      "sha256": "93999e52d1a074069b3fa2a53e1ac9349249acd4238fbc313228ec0793b4ee55"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/southwest_000.png",
+      "sha256": "91cca8c2e98e25ff28ef288e5e693ac1929f00fa98834f9b2fe545252a20858f"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/west_000.png",
+      "sha256": "f2b6db9c4f723f45b64a89b7ed2db71eac111d2c6b7d1f30085127c6c20de704"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/east_000.png",
+      "sha256": "72995bf6b9191a7ee0f39c177aa277f64166f773764498aa4e11b80676ba6de7"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/north_000.png",
+      "sha256": "7f20a591226b305a5d5372ef4104bd60b4551c8954b6057aa65389c97b319542"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/northeast_000.png",
+      "sha256": "9cab1f7e197ad5b77685c225445c02bdbbfa93b78d713014155c91a0d9bdb037"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/northwest_000.png",
+      "sha256": "d0b3a81feff4634d46065814704701631327762128b1ac9cefa127a571fb525f"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/south_000.png",
+      "sha256": "68598a99e38e6e15a0cf4293e56725bdee5cf1f89830dbe258175737542bf370"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/southeast_000.png",
+      "sha256": "2706233f977adce0dcca61f69b21f96eb63646ddecb44e304190fd87e1ce43ef"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/southwest_000.png",
+      "sha256": "1ad07578b317778cffeed9c7d2527f9a78f3515608ad8d15ae0899f210755e64"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_b/west_000.png",
+      "sha256": "f2a01f99bf7dc185a2339589cb0c727b425eaae09b9f9d18ea24b7b13434d893"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/east_000.png",
+      "sha256": "038d39038222de28570517e6cdab13d5e16ec51684b94711a43224144e824276"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/north_000.png",
+      "sha256": "88394b5d1e52ef1ffbf98933c990e0816bb6a6747d8e3fa48ec818b47bb948df"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/northeast_000.png",
+      "sha256": "cfb7fe606c6c6420cfd61ab46f75faa6af1405a525ca3a716cac812448c50f05"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/northwest_000.png",
+      "sha256": "f853b494e0a1677611d143a1888152b334ffbd16bdaa9ad57231e883109189cf"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/south_000.png",
+      "sha256": "4a6a870a5638879d7580173c834e6f3c3832dfe34e9ee67e6b8f7812e4ff7b81"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/southeast_000.png",
+      "sha256": "025d983b5a4ca5f356e6facf979d54f8f635cee9ef816453da3fa8b1f0c11a10"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/southwest_000.png",
+      "sha256": "8b687b3bdb039d6e7ca85ca27f71ba150bbfd13b2c60cc93882abd6222abba13"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/prowl_c/west_000.png",
+      "sha256": "842035233ec0b42e89110559851cf1f7f93653bfe32cdf56a24cc1d5d17f1db1"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/collapse.png",
+      "sha256": "012cf8d68c946c28bb0792e9c011a8dc17cb7644932ea5e12b2bf1fdf10985e8"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/fall.png",
+      "sha256": "7ec4432b6b631f314e9d57473865ebf64a0bf090254a5f51c2e66af5a880ad4f"
+    },
+    {
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/grounded.png",
+      "sha256": "06ce09d47c46ceabb5a5af4f21c4978ea33dd8aab87edc34db24ca0def35fc0f"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/archive_open.png",
+      "sha256": "49d306816c9e97ef8a0997f31693fb4c5cc4552484bceb1ca010440570df446c"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/archive_sealed.png",
+      "sha256": "ef58e1db8a4afb0aad05744403d090120c2951e1966e98088e0b72e59f057e80"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/bulkhead_closed.png",
+      "sha256": "b14369161434869e6a56e22b8bbd68a96d59d90458a6b7dd5de81d6338f203f5"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/bulkhead_open.png",
+      "sha256": "df029bdc8c830a480a47ae1fd3019dc6ed4754e677eefb9fbb413c1db8be7aaa"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/deck_grate.png",
+      "sha256": "75ab31117dd3cc3f75a4cc1060c511a903374734b9e5b31d8cf0e69c159b4741"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/deck_plate.png",
+      "sha256": "60181e11d5926f457952c64af9657bc4421e29eb2f4e4ca9ada132dbee60b115"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/evolution_chest.png",
+      "sha256": "45b496945744c5be5f8c6bc342f6c9bd45eb6427b8eec66ac3008bf0bf7924f1"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/relay_online.png",
+      "sha256": "c94ea72a598a00c488c10c99b47855c3ca2070ec4295deea2537254697eac050"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v113/relay_standby.png",
+      "sha256": "1e9bd5d98acbfaf6cb4cccb8ea0250af3529db5e4e74f8d1fb5ad942fbd31639"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v114/coolant_floor.png",
+      "sha256": "4d0d57a29b891bfeeb283764d7284ec89af6793696541542b5175260205dd2c6"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v114/flooded_floor.png",
+      "sha256": "d37732838eed3785f3697e7433ff89ff25322d13eb1547b8c4c5e7245c99a549"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v114/freight_stack.png",
+      "sha256": "eb7f4a1456109276c0bfe73008576f8ee79374dc68a73b1593e4e3aca6618fb9"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v114/heat_floor.png",
+      "sha256": "954a4d5d3bfb9be6f9233e72a0f7a4368687dc8433c113b0955833acbfeb6d44"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v114/vent_grille.png",
+      "sha256": "83cf480e8ef418915012c3051beb2c023e2596c9ac57313347513a0157476837"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v122/deck_grate.png",
+      "sha256": "cca629d5d0c7982e4d1cdbb23cbaee7c31800e836df5dfcd1b63c4a29c995870"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v122/deck_plate.png",
+      "sha256": "fe277b2511947fa4812c2a57649e5dfd0c10d29e753d993e7faec426abbac5b4"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v122/door_frame.png",
+      "sha256": "cdb8f2fceb356c50f8e8027c1f8e8e156b34dd36e98151e1ccfcc10e6dd80b5e"
+    },
+    {
+      "path": "assets/environment/colony_hangar/v122/door_leaf.png",
+      "sha256": "32554b5271b746cf7119a33a174b563ee230862f75c547903d175ce890a57052"
+    },
+    {
+      "path": "assets/environment/hadley_operations/bishopConduit.png",
+      "sha256": "a09649e11dd9c956bf56d1f40f039aaf2387b98fb804def194ab98dbbcad7e1e"
+    },
+    {
+      "path": "assets/environment/hadley_operations/breakerOff.png",
+      "sha256": "ad6616bf13e9b541433cd4e743bd5115026f06cf6523fc972a5e3c8c75bb1a4d"
+    },
+    {
+      "path": "assets/environment/hadley_operations/breakerOn.png",
+      "sha256": "85d633d0f8713353907116bac33d0abd0edbf6bf5e033af1551933c39f148867"
+    },
+    {
+      "path": "assets/environment/hadley_operations/cableReel.png",
+      "sha256": "f9a67df1c0aa33229edbbcb9823b029d2009500b64a210431faf69159fbfca28"
+    },
+    {
+      "path": "assets/environment/hadley_operations/colonyDeck.png",
+      "sha256": "f7b2b129b23d7cb002a8de7ce602fc4ad5e474f0da3f3d411573d24368b1041e"
+    },
+    {
+      "path": "assets/environment/hadley_operations/freightCase.png",
+      "sha256": "3ec5f3094e15a342e2a994d3043e72561f7cf68c6cc206da20bd5c1e5c2f7237"
+    },
+    {
+      "path": "assets/environment/hadley_operations/operationsCRT.png",
+      "sha256": "0bd847375bded5b4960a033b2ecba75bf93c4230fe838e27594c4e8912f8fe32"
+    },
+    {
+      "path": "assets/environment/hadley_operations/portableTerminal.png",
+      "sha256": "0790990e924b74940f8b252f0ffc93708987dbabc108401fd724d2f63b2e36e2"
+    },
+    {
+      "path": "assets/environment/hadley_operations/serviceGrating.png",
+      "sha256": "7ca09c794d8a5531b218a1ec2c495cfca7dafc5df4543c80f74bde44ccd041eb"
+    },
+    {
+      "path": "assets/environment/hadley_operations/surgicalMultilight.png",
+      "sha256": "2970f794f72429847511ec56329510ac4042f1a5b4b206e4177d2dded58ebbed"
+    },
+    {
+      "path": "assets/environment/hadley_operations/surgicalTable.png",
+      "sha256": "8b4465c2f326a8d356998b8765f71c85b9cfcf9339b4fc5af4a6b6860301de81"
+    },
+    {
+      "path": "assets/environment/hadley_operations/ventClosed.png",
+      "sha256": "3d2edc46a53c085c7013fce67c3c22f38676c177a668a99b0d8c4bb2abf0b1b0"
+    },
+    {
+      "path": "assets/environment/hadley_operations/ventOpen.png",
+      "sha256": "20aacc710ac86bbfb92cdf1024fdeaaf04c44975cde6a994e5f275ab38352562"
+    },
+    {
+      "path": "assets/environment/hadley_operations/wetConcrete.png",
+      "sha256": "3881bbc98b8b9b972be01a48e4a2b3ab480e147a151c8350827d35ddbaa06270"
+    },
+    {
+      "path": "assets/environment/hadley_operations/wetScree.png",
+      "sha256": "aa5d44ece86ff034148427b1b7502d61175822505bba29c0190fe7865ddf161f"
+    },
+    {
+      "path": "assets/environment/hadley_operations/workLight.png",
+      "sha256": "588917572fae7c9c9ea63601ed1eaa152e194aacc21417aec4f3f21f45067ef8"
+    },
+    {
+      "path": "assets/environment/hive_modular/v122/cocoon.png",
+      "sha256": "fdbd56e299a2dcf564c25917ce22e30364b87bd3c70060c994b86a7669670714"
+    },
+    {
+      "path": "assets/environment/hive_modular/v122/resin_column.png",
+      "sha256": "b59425f9531cafcc948795cd46e8c94b797c8a484145f4e501580373d87d2181"
+    },
+    {
+      "path": "assets/environment/hive_modular/v122/resin_floor.png",
+      "sha256": "00d6c4daf1d3d4cdb6d45464f47f4656dc4c6664c9a02fafe02280cf6cf25cc8"
+    },
+    {
+      "path": "assets/environment/hive_modular/v122/resin_patch.png",
+      "sha256": "2d87417bbb909ccecfc3c58e01c5de7693a15f158a922b74a757a3868a78d214"
+    },
+    {
+      "path": "assets/environment/hive_modular/v122/wall_corner.png",
+      "sha256": "a1b977c767293e2ab1f43022ca06c48e503b4868caf82743134c3f0ab783f6a8"
+    },
+    {
+      "path": "assets/environment/hive_modular/v122/wall_straight.png",
+      "sha256": "ae9aa2be21cf4aef1f0bb0491473849c7065aad069e8775975c34c8ca7202fde"
+    },
+    {
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png",
+      "sha256": "36848b88f57afb3bba98841a729ffb73365b64e59b726cddc9c174d4772a1514"
+    },
+    {
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png",
+      "sha256": "a3deb9d749f6f2f78c998358496e3cb2d3eeaee957bdf23b9bfdf3ad7226b2a8"
+    },
+    {
+      "path": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png",
+      "sha256": "1ce7fa11dffb3225d9957b09c1120173ee832f78195ccdf61bd55b78e4e000f0"
+    },
+    {
+      "path": "assets/environment/outpost_structure/hatch.png",
+      "sha256": "19d60d48618ed10054ee05d0f5a9fd70741f05e640ec145d4151155eef78ff9f"
+    },
+    {
+      "path": "assets/environment/outpost_structure/rail.png",
+      "sha256": "eae29b6933af30548a4d33a530f2db164a5a3aef2d36ced5d202c8e8b4e6f2d8"
+    },
+    {
+      "path": "assets/environment/outpost_structure/scaffold.png",
+      "sha256": "0f215ac75fd35a08c1dae2e76b9dd8dc4e21565ca3ab8d9d3f6158f1a49367ab"
+    },
+    {
+      "path": "assets/environment/outpost_structure/tunnel.png",
+      "sha256": "e9cff9d618b70ccfaf4bfc3027adb39b46433ae376faf4bec46c3d8ae4dede1d"
+    },
+    {
+      "path": "assets/environment/queen_hive/deck.png",
+      "sha256": "85e8cc3c77c9688a9820c474d8158af1bc2a6571f8aedcc000aefadbf055651b"
+    },
+    {
+      "path": "assets/environment/queen_hive/grating.png",
+      "sha256": "bcd2393d2b1119af4ee9369c1dac8ffb5b464bfddf603e71bb400db18f76ff7a"
+    },
+    {
+      "path": "assets/environment/queen_hive/nest.png",
+      "sha256": "a8fa39f3178ade4f6295ee6cf55dffbf6d3b6f36c0b6629dadacbeeb456b1ab6"
+    },
+    {
+      "path": "assets/environment/queen_hive/resin.png",
+      "sha256": "6bc8ff76ef9055f9b763bbd24f1a224280492ad08053837c951f52b6825ac832"
+    },
+    {
+      "path": "assets/equipment/field_case/closed.png",
+      "sha256": "8257c71c7a97a91efb39edea9d3d17378161f5bb73e4e8e29f9e5735cb2178c8"
+    },
+    {
+      "path": "assets/equipment/field_case/open.png",
+      "sha256": "356124b8508985dd198b925662d26a7110acf5d5b9a4e114cf2cc400fd80778e"
+    },
+    {
+      "path": "assets/equipment/noisemaker/field.png",
+      "sha256": "82a9940dddf0c12682b3a8a71a5c31fe78141c94dfd2b0a6c6b4835e1f3f3be3"
+    },
+    {
+      "path": "assets/equipment/outpost_mine/armed.png",
+      "sha256": "2831344e02edce48a6b07bc4f15ab018b1e928ad7ac139b5ae5b48bcea44b4cf"
+    },
+    {
+      "path": "assets/equipment/outpost_mine/arming.png",
+      "sha256": "ee6bc9a43a439e49af11199f39207e41a807afb0ca1ceb65cf62ef01a69692ef"
+    },
+    {
+      "path": "assets/equipment/outpost_ordnance/flare.png",
+      "sha256": "1677000d89571956e2bd14df10095df7d981533a4defa1a9c2448f8fe329ae05"
+    },
+    {
+      "path": "assets/equipment/outpost_ordnance/grenade.png",
+      "sha256": "c6c2cef222db478b57b0cc02e1e149634d3efa29619e1d0a9d8401ae5f980e78"
+    },
+    {
+      "path": "assets/equipment/weapon_motion_tracker/aliens_1986/viewer/front_000.png",
+      "sha256": "f775d7d00a53ba350b218adae64250760b332054bfd6f67ffe70bcb76746701c"
+    },
+    {
+      "path": "assets/equipment/weapon_sentry/aliens_1986/head/east_000.png",
+      "sha256": "92922784db2c93e9b3395bd3f6743a4b174740f53fa52e6c17ff241d179b5757"
+    },
+    {
+      "path": "assets/equipment/weapon_sentry/aliens_1986/tripod/fixed_000.png",
+      "sha256": "f188fd4788f163e438fcb3e6d0dbc52104dfee66d5199aaac39ea7031f351750"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_acid_ambusher/east/attack_telegraph/body_000.png",
+      "sha256": "bc6705e24bccf733526f9bea04edda0e661358720f586ca93e4581cb58d77b2c"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_acid_ambusher/east/locomotion/body_000.png",
+      "sha256": "f57885030a003bf2309189ddae8596b91f783a69d0b96abe232249294cdcffd2"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_acid_ambusher/north_east/attack_telegraph/body_000.png",
+      "sha256": "aa63115aa24792dc6d4c1ba61a3c1cd10ed0437825ed55bf701399bfaa3c6e55"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_acid_ambusher/north_east/locomotion/body_000.png",
+      "sha256": "156e30ea7b17cbc645155c52d534548fffa0d3efc4dff470d9f4fff98d79819e"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_acid_ambusher/south_east/attack_telegraph/body_000.png",
+      "sha256": "ba3aaac97103d1e404cb53ec2e67e3846211d8815aa53a2d525a4a8410f30b95"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_acid_ambusher/south_east/locomotion/body_000.png",
+      "sha256": "1e0dbc2adce18f52138a6a84135ac63a3357b384e113e5f10263266d46d9ce44"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_ash_guard/east/attack_telegraph/body_000.png",
+      "sha256": "178e8b4fae707c2937ba751f3291727aa3ed4ce8300ed18321648e5755102c81"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_ash_guard/east/locomotion/body_000.png",
+      "sha256": "c15ae08afcc8321346de94ed78275df5925e440c3ed47f84324e2014a61566c3"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_ash_guard/north_east/attack_telegraph/body_000.png",
+      "sha256": "42abfb2c1aad70a185940b99f8b6bdf0773d8a75fd7f0596c39c57d6c7cba4ed"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_ash_guard/north_east/locomotion/body_000.png",
+      "sha256": "41485284c68cf77c6ab4f058593acf8e982b630067f67f18a7a80957f6a090bc"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_ash_guard/south_east/attack_telegraph/body_000.png",
+      "sha256": "1f3e0cc4ed37ae4f05a64ed395bab9e52b8005b213cc12e2e3cd0ced38cbbd13"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_ash_guard/south_east/locomotion/body_000.png",
+      "sha256": "b05386baa38c26966be1ee125ff52d4e8e5c976270d496aebfc25abd1e21e519"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_brine_runner/east/attack_telegraph/body_000.png",
+      "sha256": "aad189d7fc91bfa931f863b0d1218cfa009cdb75df3269e96a466606a59058a9"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_brine_runner/east/locomotion/body_000.png",
+      "sha256": "4ef64e1b74fec70c47013d1775bb31e6e7f4b17e03fc844ab9ffb7fcc73b6c32"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_brine_runner/north_east/attack_telegraph/body_000.png",
+      "sha256": "54ae7e244b111a6c80112cd7688343af259d9a4e41e08f5622280529d4c94c11"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_brine_runner/north_east/locomotion/body_000.png",
+      "sha256": "c78b3f9e247c4804e07f754e02df56a0df36746d02ec6904c3269528e19a4b2a"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_brine_runner/south_east/attack_telegraph/body_000.png",
+      "sha256": "5f60344150ac99f0a64023326c85cbe03e301e3b4501bef3bfee6850ae542e99"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_brine_runner/south_east/locomotion/body_000.png",
+      "sha256": "b1a51f8ef24240cb0ae668d2eef2eebea4e3047948ed6e129dc9c5e6cf818f07"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_chamber_guardian/east/attack_telegraph/body_000.png",
+      "sha256": "920b35945f0e14d7d500f0876600f1b59116b2b860a3d00b42fee634b8af5c79"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_chamber_guardian/east/locomotion/body_000.png",
+      "sha256": "3de2de0b51c6b2d547f644758d24f959f092b2e613d6d463af52215e40859c31"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_chamber_guardian/north_east/attack_telegraph/body_000.png",
+      "sha256": "5c4ec34526e34a2455e2e60410a015a2cc5374ed90e57f4b5e3aae66112470a4"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_chamber_guardian/north_east/locomotion/body_000.png",
+      "sha256": "ee18a2028e7f53a703efc2dd2356cb5b868a73eb972963f401d20902f37aec6d"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_chamber_guardian/south_east/attack_telegraph/body_000.png",
+      "sha256": "3a77119619509aa5815ccaa760d0ff5225a174ff36407bb73a938d0bcadb1942"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_chamber_guardian/south_east/locomotion/body_000.png",
+      "sha256": "0ad4bbf9ec3166d1d15fcd9d1002a654de0100f47744e637cec55c8bd934eecc"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_conduit_lurker/east/attack_telegraph/body_000.png",
+      "sha256": "1b0c5de7963bfa3e505b4ed57ff4e2e09ec3f5e777578e0ea636c1065f23ea11"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_conduit_lurker/east/locomotion/body_000.png",
+      "sha256": "013f10232e5fe7bd7639a9030795f489a1e7fe2f6ee59bcf6b2b94c1e01dffeb"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_conduit_lurker/north_east/attack_telegraph/body_000.png",
+      "sha256": "26fda8efde81436aff1e7a28bb0651bcfec52e4544a00894d9400bc25f0b1a09"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_conduit_lurker/north_east/locomotion/body_000.png",
+      "sha256": "92af4e5976fc4ad6dd2ffc4e94689cf902524197663172568196cda0a0b696f6"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_conduit_lurker/south_east/attack_telegraph/body_000.png",
+      "sha256": "e11c38cb00adb816813646db6e475168a6400560bb5c2fdf194b8b0f4b9ce651"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_conduit_lurker/south_east/locomotion/body_000.png",
+      "sha256": "8d41ad07cbf3827e11a0b0600ad197c3b0121151a14e4d3960138d81ec098c0f"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_coolant_stalker/east/attack_telegraph/body_000.png",
+      "sha256": "a472501e3c7148e67bcb03f998ac924428f43a494481955db342fd4ac453d935"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_coolant_stalker/east/locomotion/body_000.png",
+      "sha256": "30906ca4a53cad9bc703955cb7bed4d94cbee5a329993d652907f848485f7992"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_coolant_stalker/north_east/attack_telegraph/body_000.png",
+      "sha256": "bb3252d7a3dc8d58cff257e622fb687be65b12e821dd746e01f5025b489c187b"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_coolant_stalker/north_east/locomotion/body_000.png",
+      "sha256": "9c22ab5d80326c14b11d904f97923704a89ff3adcd63d674124f2ccd9c8dfc14"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_coolant_stalker/south_east/attack_telegraph/body_000.png",
+      "sha256": "ccd8c5091b07f7ec2046505b3696d5de1f705e83acb37a0a95ae0e9f0c5fb2ad"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_coolant_stalker/south_east/locomotion/body_000.png",
+      "sha256": "726f3a91acd7008c0e480c862d44715f3e27fecbab6520ddfde85a738d4a70a3"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_drain_skimmer/east/attack_telegraph/body_000.png",
+      "sha256": "c3fc16bc8a8afc5f96b2f52be9939ee38838ac7ea46339ddf9c470d027cf13a9"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_drain_skimmer/east/locomotion/body_000.png",
+      "sha256": "025e0454e064c228ecec2d65ee0d2216068efa5b603da8e18155225fd7f20b62"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_drain_skimmer/north_east/attack_telegraph/body_000.png",
+      "sha256": "4070172793480b0354e94fd28810e3f25a50342f9e9018769111c438b1e6617c"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_drain_skimmer/north_east/locomotion/body_000.png",
+      "sha256": "ec279aa73388ae99c6f21ce40e9404756f980aa473872b525b528c692bcebb93"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_drain_skimmer/south_east/attack_telegraph/body_000.png",
+      "sha256": "a3bd38df3e4d31239290ae56034490b0c6e834ea208de215da4e6e32bd624c47"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_drain_skimmer/south_east/locomotion/body_000.png",
+      "sha256": "c91dcfd4d74b9b6ee54774d72bdf15bb5eb37fcdee1ed984e504105dbfd6c385"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_duct_stalker/east/attack_telegraph/body_000.png",
+      "sha256": "d300d8655fa64008fc6e775778226f60b709df7a0e930e52b18dc1269b5a3d89"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_duct_stalker/east/locomotion/body_000.png",
+      "sha256": "3ba708a694f04012335b1b3d397198be8020bd36e81093dbbf3be77848c1a73e"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_duct_stalker/north_east/attack_telegraph/body_000.png",
+      "sha256": "ae8c8b045d88aa13b0a192d066ec418f6114ba4ee28fec731d0c856cad0f4cb5"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_duct_stalker/north_east/locomotion/body_000.png",
+      "sha256": "39719ca73005a3e0f7fd4eb8c9f2c3b7b7862dd4262b8ccf0f808518e6535289"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_duct_stalker/south_east/attack_telegraph/body_000.png",
+      "sha256": "a8c197eddb0e795d6fa1924fd13e3186aabe2b0ced94d7bb4b9123970f8a89bb"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_duct_stalker/south_east/locomotion/body_000.png",
+      "sha256": "c3f3fc1a795c2960ff6cd21e04137bb8a1087cff4be9154833302c51237f6fea"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_flood_warrior/east/attack_telegraph/body_000.png",
+      "sha256": "33748f06335429381dc0c6087d2bbece1c3d495a33265497ce3c98503d2d81c0"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_flood_warrior/east/locomotion/body_000.png",
+      "sha256": "c32b5142cf34c40555fbe4b0aeb6c408f8f7345f15c99fbcef508a09f54e3656"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_flood_warrior/north_east/attack_telegraph/body_000.png",
+      "sha256": "c4e6f3acf5bb5a3d3e961229495338da4cf0b93a25747bdbe5a644124a4afe31"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_flood_warrior/north_east/locomotion/body_000.png",
+      "sha256": "6c1f37b58aac7a132eae49f919ed2b6885ffb0ffbd73f7af7dcf28ef4077335f"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_flood_warrior/south_east/attack_telegraph/body_000.png",
+      "sha256": "2268232291d2a3eeb2ad9da52e405b165a5c0efa36ebf68d4a9565e0c2a7d278"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_flood_warrior/south_east/locomotion/body_000.png",
+      "sha256": "c95b177452b3cc167e4fdb483f75907c5ae49f0eaae3bf5c725ed1b281cb5da9"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_freight_runner/east/attack_telegraph/body_000.png",
+      "sha256": "93fac77a798590e224b43bc3e62e82f6cd7b69940af5102a34ec5883bcaaa75e"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_freight_runner/east/locomotion/body_000.png",
+      "sha256": "17fae2f7c60dcb6a372fe5cc5c51c3a701fe3a6b725506eda58338b4fb7c0af2"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_freight_runner/north_east/attack_telegraph/body_000.png",
+      "sha256": "55cc0f53a913ae12e7d3bd6c2764e4b6a483fc40491a110d3f58241c5f534d0d"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_freight_runner/north_east/locomotion/body_000.png",
+      "sha256": "a08c312e3fde5e2d604bf98e723f37efa3d643010b24ff52086c1e9cecdeff2e"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_freight_runner/south_east/attack_telegraph/body_000.png",
+      "sha256": "05fc82f0a61b55aa6bd40c661ae9e2edf61d9029185d3692f075777182de3884"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_freight_runner/south_east/locomotion/body_000.png",
+      "sha256": "91ef0d888b00d43488d40eb787b1c9ffc489e71a04995e29fb71d832cc6eeb1f"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/east/attack_telegraph/body_000.png",
+      "sha256": "d07c6a8a7de341206b740e2c43fa6a4219f85fe067ff15220dbd3b82b52a5e69"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/east/locomotion/body_000.png",
+      "sha256": "0efb279dd61429c01da4c702ea8c4bb11cb0789e9bc993d3bc7abdc475c4f5dc"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/north_east/attack_telegraph/body_000.png",
+      "sha256": "d970e357f72d929ac12f6365532cc898a387563f192ee4f051d694003ad1c844"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/north_east/locomotion/body_000.png",
+      "sha256": "d2af797453b6a5f9a136faa6b559e498de50da2da8ffd76e1f58541c200c734a"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/south_east/attack_telegraph/body_000.png",
+      "sha256": "7ae27c483e94c748328ba500ab820ceb73a0b7bc4751db6443783968d9fa95a0"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hatchling_cluster/south_east/locomotion/body_000.png",
+      "sha256": "992fc0d3a0c21e7c34d193368de0fb6a702af061f55fd9539eecbd1d1d4f6473"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hive_sentinel/east/attack_telegraph/body_000.png",
+      "sha256": "a52936180a644a2e46f179e1f96e7ba2e3d2cd74d084a15e98d7cbb697b7ea42"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hive_sentinel/east/locomotion/body_000.png",
+      "sha256": "ee0eca43a25a114ebbb9e25909117f3c4c097cc9af2ea9218edcad3cf6161278"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hive_sentinel/north_east/attack_telegraph/body_000.png",
+      "sha256": "0becb5e997b16bc865223a666f6049dc72ba9ce0f745781f86be9465e8441345"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hive_sentinel/north_east/locomotion/body_000.png",
+      "sha256": "454112a997c7f15c92004560fe5e136066b1adc2f95ccac7cbfe1a52a7c9445f"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hive_sentinel/south_east/attack_telegraph/body_000.png",
+      "sha256": "59082079fa8d5ab311f645f118d58ed9972ed6fca19a5408eee09af4ea64c023"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_hive_sentinel/south_east/locomotion/body_000.png",
+      "sha256": "9067e91d9d84dfc51899b6691da4dd1e4c1134824cb093ce3703e49643528965"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_pressure_hunter/east/attack_telegraph/body_000.png",
+      "sha256": "d206d9d57afc0b1b809d0ecba2b0560b62dfc71274b638848722811e458ab8ce"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_pressure_hunter/east/locomotion/body_000.png",
+      "sha256": "7f4c47b63e09909d947f76923706884e64f5bb2939dfd61b3f63b7c59bc06baa"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_pressure_hunter/north_east/attack_telegraph/body_000.png",
+      "sha256": "d5bac47ebafe941795b0130647caa4e21c05a65c6d580a4ea9ae4ed398f336c4"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_pressure_hunter/north_east/locomotion/body_000.png",
+      "sha256": "8583c66de4b5481966cff32f71346add6d255fed30ac538637a2b220f5e026d3"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_pressure_hunter/south_east/attack_telegraph/body_000.png",
+      "sha256": "e119beeea52e120ff2a7edecaa99f5f5e51421b765a557d32bedab24b319b260"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_pressure_hunter/south_east/locomotion/body_000.png",
+      "sha256": "f592a2c5791c3468012a6b555ee7c9ccf783398363c702e36e285cca0dd84a4f"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_rail_climber/east/attack_telegraph/body_000.png",
+      "sha256": "5e35cd691a9ec742331e4e57205b8dda96368dee03e6d3d527ff481510482e80"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_rail_climber/east/locomotion/body_000.png",
+      "sha256": "7bc0c0610d08b8f04c1a31d675b5490904f2ba1a4ad5fced4011a3f6e437e3b3"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_rail_climber/north_east/attack_telegraph/body_000.png",
+      "sha256": "24a36ffb07a8c1da5b27399a9e6fca80d962bff84e416878ca22d2f6c5a8467e"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_rail_climber/north_east/locomotion/body_000.png",
+      "sha256": "e61953c4174821744999a6c9bb98ae2f0b28b780aa2045a7aa2150eaeb8d5a55"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_rail_climber/south_east/attack_telegraph/body_000.png",
+      "sha256": "bb5a5426de16384c57601ef39ec619dacac8b96cf27c08e558ca16091c7818eb"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_rail_climber/south_east/locomotion/body_000.png",
+      "sha256": "d51582655ebabef09b2269387781783d126022c47046a70f4e2a36b142912ea8"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_resin_worker/east/attack_telegraph/body_000.png",
+      "sha256": "039d83668e1d4cae122f38a149495f0733cfd757abad1a866c8cb4227512f7bb"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_resin_worker/east/locomotion/body_000.png",
+      "sha256": "44b59668e2c795bd5a19a41ce3b15d014a90f4bd83a66a2effb9b6d13e8be4e5"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_resin_worker/north_east/attack_telegraph/body_000.png",
+      "sha256": "7d866dbf878f63586af2377a17c6ed455edc5ea5cc8fe1431ea019d1264a13a1"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_resin_worker/north_east/locomotion/body_000.png",
+      "sha256": "91d9888e622a2b636d13fdce2eeec50e8ed1942e0d82e5b3ec00d12e4df3e0ad"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_resin_worker/south_east/attack_telegraph/body_000.png",
+      "sha256": "36d7b132dc9252ad6e41ac0437f31cf926084a780cd0bad48b0d514e2abdcb37"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_resin_worker/south_east/locomotion/body_000.png",
+      "sha256": "7f5db00e6210512a7496d1b3ff22a65f982260470bf5e4225478624b310fc6e6"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/east/attack_telegraph/body_000.png",
+      "sha256": "2c4e42e833e1a028140a753c04bd505dbda2a983ddc5ccb33b7883ce24a1ce73"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/east/locomotion/body_000.png",
+      "sha256": "333cebab7b124d92a89ef91d26775e79e53aa80d4d3c2b594681fe99a4957af4"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/north_east/attack_telegraph/body_000.png",
+      "sha256": "6d7ee2156bce46b2b70cd096ba4f9c799d61e9ce80d13318581fc0aa08ea676b"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/north_east/locomotion/body_000.png",
+      "sha256": "7f9852b3d0a5002ebc445cdf44ab741970d0a771e0c71d323dd40eddacb8c250"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/south_east/attack_telegraph/body_000.png",
+      "sha256": "0f449048a712875b8db143717b72a1502702f1744d336ff5f2906569f67d5b37"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_scaffold_crawler/south_east/locomotion/body_000.png",
+      "sha256": "7728e7b9362435b13904b4695acf866a9cdd8bb7aa8320c1e63b41e8967f2ef6"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_slag_bulwark/east/attack_telegraph/body_000.png",
+      "sha256": "cf410484efe542be69a81ed24a96c0018a22d668caf0e89ea9d9d85ba7be2105"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_slag_bulwark/east/locomotion/body_000.png",
+      "sha256": "1d9dc680de6e3b1cfa9c2c6da7cd9296565f6416cb9aa2ed449dfbd5efc244a9"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_slag_bulwark/north_east/attack_telegraph/body_000.png",
+      "sha256": "630ab0548ea9d4f5542288a723f2ef4eb7621a70343e1e0279b86b08c927f9aa"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_slag_bulwark/north_east/locomotion/body_000.png",
+      "sha256": "b35da92ebccdd242ee349268b9b7e059199b1959ad6fd506508e161f45a8d8ed"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_slag_bulwark/south_east/attack_telegraph/body_000.png",
+      "sha256": "b6c19e4f1d42cff54239c80c06c0f61445211e62dd21592e517faeb71c717dc2"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_slag_bulwark/south_east/locomotion/body_000.png",
+      "sha256": "70f47f74ea51471d7d7b4828f89aa3be2f39e071905cbde96a566aa3f91ba6ed"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_thermal_scout/east/attack_telegraph/body_000.png",
+      "sha256": "306c6b545b8255c485bc6173dc1a5214f26e5b3e8205fd279c20e0e17105fa73"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_thermal_scout/east/locomotion/body_000.png",
+      "sha256": "dbf6a71f64f480a59cfc94ee33c1a2c5e7be0c72f60677a91e7c378f5e4a322a"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_thermal_scout/north_east/attack_telegraph/body_000.png",
+      "sha256": "f35d5d0dbca2b5059f1293e306d474892d3559a4180be642163960bfa3fa702d"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_thermal_scout/north_east/locomotion/body_000.png",
+      "sha256": "a39abb4d6d54cdbad207079b58461f61bae164c965322bb3a697d4a83c603d21"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_thermal_scout/south_east/attack_telegraph/body_000.png",
+      "sha256": "a97dd105977ec95f9df85c053c29db13357f6efecf42097771d37957ec169b53"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_thermal_scout/south_east/locomotion/body_000.png",
+      "sha256": "523ce132456471190f481bf9822f31dc0542247a8b1ea534032292e98d7817e8"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_tunnel_burster/east/attack_telegraph/body_000.png",
+      "sha256": "ec48aba7d0482cc79259b52db1310bcc6feefaa4df84555cefbc35efd47363ac"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_tunnel_burster/east/locomotion/body_000.png",
+      "sha256": "1aef384a89cbdca91d32b13478955f20f1dbb05ae5cd0966055de6e4658ac5b4"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_tunnel_burster/north_east/attack_telegraph/body_000.png",
+      "sha256": "b4c78df5be82efb7dd3c04b3e948f8ab50682aed67712263f680c98b20b255eb"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_tunnel_burster/north_east/locomotion/body_000.png",
+      "sha256": "0b4750ecc2773ddd09e3a2acb52e0d662799a93ae7c59938b2a02db8d16d4d2e"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_tunnel_burster/south_east/attack_telegraph/body_000.png",
+      "sha256": "7d24e1d4a9fe3deb2b337cda8b5626241b959c6fb40e2c085823ff907862dfbd"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_tunnel_burster/south_east/locomotion/body_000.png",
+      "sha256": "d4b2758afdc0defdbf85c821b816d6d941f08d0ccf6dba342f42c390cc4d4ead"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/east/attack_telegraph/body_000.png",
+      "sha256": "4c2fa00ca695d44e65a41afa63f97519d3ea644a410e68b6c6fb1ba3e3aba34f"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/east/locomotion/body_000.png",
+      "sha256": "982f20e3237a4febbda4a54ec9068e755b73fbca3c1d27e04c22dfdfdf983c63"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/north_east/attack_telegraph/body_000.png",
+      "sha256": "bf1a5c6b97de75c82db0a3d3f2c57fc18f47e78dc70b2fabc332459bb3a7b9f9"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/north_east/locomotion/body_000.png",
+      "sha256": "0e759f1d93d5141728c75fcd21df16e3ab9ddef10764ea27d03d999a1c53d1fa"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/south_east/attack_telegraph/body_000.png",
+      "sha256": "7f07f3221404e233acdc9b22d21ac18c4418e02fa6be1d7abece2b45ec2f6f52"
+    },
+    {
+      "path": "assets/original/kestrel9/ori_vacuum_stowaway/south_east/locomotion/body_000.png",
+      "sha256": "9888f1b5736572b663b95b3d2ed5b24d5f1991de58225ae2281542a9756fa71d"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_base_generator.png",
+      "sha256": "c64b7661b2f0478d0a59a0b2bdf638f6196a548d6ce03149e313ecc16c1898b1"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_base_generator_destroyed.png",
+      "sha256": "a5b210cdfbc66e3c83c9f45e44c4042956e9a27e0b50a9fe534428b97813ad7b"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_derelict_exterior.png",
+      "sha256": "837ee6a3f154cf993d0d77464019b2b569d45dd6c716050f952ca40be0853de6"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_derelict_floor.png",
+      "sha256": "a6ec39cb3e6c82cab6a751482bb7fccad1f8830b4dc2533fdda6469b906423a1"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_derelict_wall.png",
+      "sha256": "5546b59ff683aa1acfc30a6c757e84f6a9e06f7f6b84f2d0dc7694f4094ba13b"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_engineer_niche.png",
+      "sha256": "4e5a6631d6142a526834efc8ab1e5c4dec7b50168c7f8c9e827328961748ba85"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_engineer_pillar.png",
+      "sha256": "810c0a58b9c18e099ec7f6acc6d74af2742daf9534d1f86a380691744287c0b5"
+    },
+    {
+      "path": "assets/props/individual_v145/prop_space_jockey.png",
+      "sha256": "a12b5c7bb8a39d51d670439fb9472deda7876ce45fffdfebc0315d8c9ce30ba8"
+    },
+    {
+      "path": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png",
+      "sha256": "d20d9bd925aee32047551ac22aec3a70f52418265f2264b1cd470a38cad9772c"
+    },
+    {
+      "path": "assets/props/individual_v161/prop_base_generator__three_quarter.png",
+      "sha256": "dee7c48a16553e1a46243b4536ab46855768737dc7b0f12a8e98223dc90ce161"
+    },
+    {
+      "path": "assets/props/individual_v161/prop_base_generator_destroyed__three_quarter.png",
+      "sha256": "95cdaf738e77c5c88946ee87c6a06b207b6f7a5b25fe260c229f1287103f8c68"
+    },
+    {
+      "path": "assets/props/individual_v163/prop_derelict_wall__three_quarter_south.png",
+      "sha256": "6e2a78f060d14ca7bc2b8707261a83432e768184fcdda01957501ea9127b4ae2"
+    },
+    {
+      "path": "assets/props/individual_v163/prop_engineer_niche__three_quarter_south.png",
+      "sha256": "f1eb1013c2135fb26d79620c0cfdc27dad3eb75ac7429c1db635069fbb1c3c91"
+    },
+    {
+      "path": "assets/props/individual_v163/prop_engineer_pillar__three_quarter_south.png",
+      "sha256": "531e57c66df1b516884edb71219acc3139e1b001f0a55d9ee982385454d13b0b"
+    },
+    {
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+      "sha256": "1a352f08a786e671700e220cf281749022295ba8b5db21683c201014a7eafe5f"
+    },
+    {
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+      "sha256": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071"
+    },
+    {
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+      "sha256": "c9ccda0523f22d81a523ea3e7ce2e97f39ab67407368927aa840eeb6ef7531b0"
+    },
+    {
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png",
+      "sha256": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906"
+    },
+    {
+      "path": "assets/props/individual_v165/prop_evolution_chest__three_quarter_closed.png",
+      "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c"
+    },
+    {
+      "path": "assets/props/individual_v165/prop_evolution_chest__three_quarter_open.png",
+      "sha256": "5aef74f2c02c8cea41a37c4768bd9d9f3a6235616040da723498045cf5df111b"
+    },
+    {
+      "path": "assets/props/individual_v165/prop_field_case__three_quarter_closed.png",
+      "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75"
+    },
+    {
+      "path": "assets/props/individual_v165/prop_field_case__three_quarter_open.png",
+      "sha256": "f7a1e0faa8618f557d3016ed7d4e4c30a9ca0dca267767d1f7dad560b277d6cb"
+    },
+    {
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png",
+      "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2"
+    },
+    {
+      "path": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png",
+      "sha256": "778ee1e14164b5485cfbdc28d9e4ddb70f238ea3ac269a0ac18a2681dc704f9c"
+    },
+    {
+      "path": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+      "sha256": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f"
+    },
+    {
+      "path": "assets/props/outpost_containment_vent/closed/fixed_000.png",
+      "sha256": "ba9286b3c78fa9456d950576ec3420a07e5a10418d8d91f7e1268cf64f389c0d"
+    },
+    {
+      "path": "assets/props/outpost_containment_vent/open/fixed_000.png",
+      "sha256": "e34379730d668fc4b0cff29dd51b3c23a0c6a7a18a17d050ffd483daeae37631"
+    },
+    {
+      "path": "assets/props/queen_hive/conduit.png",
+      "sha256": "9d8e2b171e0602b7b1de951f4f967ad0076176400cdbaee330acb8f848cb77bd"
+    },
+    {
+      "path": "assets/props/queen_hive/eggsClosed.png",
+      "sha256": "4b353a6e17b06570b86216f22e5de99a8ab4427ad43b7429ee2e39d49dfb0fba"
+    },
+    {
+      "path": "assets/props/queen_hive/eggsOpen.png",
+      "sha256": "a8ac1c375ce5f5c0999cf0ab11b5c5ae42bd3529a3510564288cc68d9e3f2023"
+    },
+    {
+      "path": "assets/props/queen_hive/ovipositor.png",
+      "sha256": "bc3c6dd8b477e42c7ea84dd0777ac32cb5c2390feeb008070fee4001da93e095"
+    },
+    {
+      "path": "assets/requisitions/acid_neutralizer.png",
+      "sha256": "510ec556ea3584654e09373d367ad73604ffb611c250c920afb96777da89a816"
+    },
+    {
+      "path": "assets/requisitions/apc_support.png",
+      "sha256": "a662b594b633b9e138393d836dbf9afb309edb0cc8c44db0ece64b81f3c823f7"
+    },
+    {
+      "path": "assets/requisitions/cell.png",
+      "sha256": "3713d255fd892d8074a170f4c8743a534bd1cbf881b5dc8e8663191c5e920be5"
+    },
+    {
+      "path": "assets/requisitions/circuit.png",
+      "sha256": "c121fe708320a2ba184c17af84d875446d69fe2501ac40da03351afb3ffd9456"
+    },
+    {
+      "path": "assets/requisitions/em_pulse.png",
+      "sha256": "5e150a49ec36b0ecca6764deab0bcf5834fb8ee656269eaf0366df78d2aff8cb"
+    },
+    {
+      "path": "assets/requisitions/f44aa.png",
+      "sha256": "3ad7b0d99700904b475560eb6d2d3b33ca246e0b7bb0ac39d41e1f1303bf4413"
+    },
+    {
+      "path": "assets/requisitions/flare.png",
+      "sha256": "9b5c5a14626c1a1c1d027f6ae970ba76e28c606c83cfe1f5c95a7b93233b6e09"
+    },
+    {
+      "path": "assets/requisitions/grenades.png",
+      "sha256": "c2b7efaa728cbb8c62e376828ab5104fdb1a196965aa49a916bd8b225c9e45c3"
+    },
+    {
+      "path": "assets/requisitions/m240.png",
+      "sha256": "67da063262400f0941c047f68442baf871c9153730c1d9441e3553b7b1c73e7a"
+    },
+    {
+      "path": "assets/requisitions/m41a.png",
+      "sha256": "c88a56fd9ef8c0be191f95c017df73a9d47c9d213c23b8070d46682d4797dbf6"
+    },
+    {
+      "path": "assets/requisitions/m56.png",
+      "sha256": "2fa4bb0cb6ce6c57f3997cba4cfa0df7cfca98bdf26eb06a530676c12639ac6f"
+    },
+    {
+      "path": "assets/requisitions/medicine.png",
+      "sha256": "437042b74060c892df78492883300e45d50c38c89597e294db66a3e04886d5c8"
+    },
+    {
+      "path": "assets/requisitions/mines.png",
+      "sha256": "e4747fae9ef371c6fc1b973bf4166a699ecc70edd29ede02ff679dfb80fb37af"
+    },
+    {
+      "path": "assets/requisitions/motion_tracker.png",
+      "sha256": "98ae453bc682264836c00ba5d2f68a093b2d323a82b9034cc81be326529982f6"
+    },
+    {
+      "path": "assets/requisitions/pistol.png",
+      "sha256": "3a27cf1785f7b40c300742d486a3cc88cf919674630071b0d806fd704dd141ab"
+    },
+    {
+      "path": "assets/requisitions/protection.png",
+      "sha256": "74f206953c3ecd08f389e0a4e488016661435fb8d2298bf277044a8c2c29bbd0"
+    },
+    {
+      "path": "assets/requisitions/sentry.png",
+      "sha256": "46dac238d6099a1ce41669cecf60c39f3428ec0601c0a130f677bf9c715f3ed6"
+    },
+    {
+      "path": "assets/requisitions/supply.png",
+      "sha256": "a99d398d27f8ea99b826800d9702cf5fb4156e730d1e244cbc1024ec5ea4a92a"
+    },
+    {
+      "path": "assets/seegson/v118/air_handler.png",
+      "sha256": "8339b68d6814c0eada0f6a4ef2155f101d75786c49eb2171492afcaee312e259"
+    },
+    {
+      "path": "assets/seegson/v118/baton.png",
+      "sha256": "6838426324c1c2c1893f9e53e7358e987daab5fa5904fc362ad84fe0c1abc4b1"
+    },
+    {
+      "path": "assets/seegson/v118/console.png",
+      "sha256": "b755385bfcd397beedd6866edcc334afb13fb99a36140613c5e86e70e580111a"
+    },
+    {
+      "path": "assets/seegson/v118/contact_circuit.png",
+      "sha256": "9ad4ab6b898f4ba5ff86be4782bca4ecf98244e29361e1bc25c811a8bc20977c"
+    },
+    {
+      "path": "assets/seegson/v118/crew_hit.png",
+      "sha256": "39f6131cfce7abf03adfa0ee2b20a3d92887462fda61bc3514b6561cff7200e6"
+    },
+    {
+      "path": "assets/seegson/v118/crew_idle.png",
+      "sha256": "60ce59f40c0bf455f680dc5e2a94b436f7d91841ea64778c7adb3d05dcddfdae"
+    },
+    {
+      "path": "assets/seegson/v118/crew_interact.png",
+      "sha256": "3be39e3e5d7afb569d79036be83742830c9686376d1a27d153378c2d47cea390"
+    },
+    {
+      "path": "assets/seegson/v118/crew_place.png",
+      "sha256": "d96751350c198a5e37da8d67cbeb614a8e184c7bd62a6c21e3939296dc4fd519"
+    },
+    {
+      "path": "assets/seegson/v118/crew_strike.png",
+      "sha256": "1f81090423c95ed8197e0c564a8f87124f2c9557896a76ef68a6f557b6a638e6"
+    },
+    {
+      "path": "assets/seegson/v118/crew_strike_north.png",
+      "sha256": "ccfe8aab308fcd2f38893dc25e67e667287e023a38876b23b04f1435160d76e1"
+    },
+    {
+      "path": "assets/seegson/v118/crew_strike_northeast.png",
+      "sha256": "5e63a4943d7f584df0bbbf30562f143d2495ef04cf9c54d62c8df7c9b62ae599"
+    },
+    {
+      "path": "assets/seegson/v118/crew_strike_northwest.png",
+      "sha256": "c10c7ed3eff22b6d56643f6013cd15a9ca34466506b22166a5e440de0fdc062d"
+    },
+    {
+      "path": "assets/seegson/v118/crew_strike_south.png",
+      "sha256": "fcec800b3f3fbe6debbfc45b83c9587f83b1d20d9651d6aaee7c4223b22ca1f1"
+    },
+    {
+      "path": "assets/seegson/v118/crew_strike_southeast.png",
+      "sha256": "b793a7e36af1a3127a238229a1362c2221c422da8c94a3a372619b104cdec5e7"
+    },
+    {
+      "path": "assets/seegson/v118/crew_strike_southwest.png",
+      "sha256": "d71020990007df6f40edeea1771bb793a1497f52eebbd722024202c49b1fbc52"
+    },
+    {
+      "path": "assets/seegson/v118/crew_strike_west.png",
+      "sha256": "1321a674c64341c0b18b8669b6d1e089e4e42ad3f39db839140a2b1734e59fcd"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_a.png",
+      "sha256": "e7a9c189235d243999c3131bc6cf07eb65111ecb00de8630f22c392e6dbc5fc6"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_a_north.png",
+      "sha256": "22367427a87eee79def3a8b11ea4b953701cc01c7b4901b6108406abc5fb9c7e"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_a_northeast.png",
+      "sha256": "b065fd11bc1e1ee206e480615432a71380b821586201eb2ad49edc17a0bdd366"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_a_northwest.png",
+      "sha256": "9be948103334c8e88fafb62413d833109bcffde36183307e78d6fa2f410313a1"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_a_south.png",
+      "sha256": "ab169259654f54825a86147857d7361bc393ecac67c8742572d3772c18fa7b97"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_a_southeast.png",
+      "sha256": "c4f93e726cc9608f6d0e390dad93576c4318e15adc6e7117b0f535ff1d7996ec"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_a_southwest.png",
+      "sha256": "bfcb4cf61ed184961ec287d23e85734f0a0cb5a816d7f6f29069209d1fb6ffd2"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_a_west.png",
+      "sha256": "287c63f2095de5262937f0ed0513f1212e6dad192d3bb3e7e777b0a5cc7ad2ac"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_b.png",
+      "sha256": "42266b0cf504a838c3e92c6ee50dead096f54eedfe0b9fe504d10452b89c4025"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_b_north.png",
+      "sha256": "dd0284bd1b036fe13edf77a23ac82fc95ac5db4778da75687345dea558c0aee6"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_b_northeast.png",
+      "sha256": "ec130e37a8beaef0c5b2efa4a339f82a6af7189a70ad0078fc9997725763459a"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_b_northwest.png",
+      "sha256": "d8e99b86b16cfe862aaba01072aba0132a13511b307be9a7657f509691ece0c8"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_b_south.png",
+      "sha256": "9ff811aeb83406a26c229102104943e74c76a64bc4c37b4bbe395895cbfaa490"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_b_southeast.png",
+      "sha256": "ca9cd0dd84d56525ccb76961448b351688147a7c21e89c664b62f3352ee52bcc"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_b_southwest.png",
+      "sha256": "60340b034e6baf30b6463f6c6673de666e227495ae5ba2d8b3621437f51712c3"
+    },
+    {
+      "path": "assets/seegson/v118/crew_walk_b_west.png",
+      "sha256": "585fbc38904ec73b109dd77c5dbdfe493f47c105bf807502c333ee21203e2075"
+    },
+    {
+      "path": "assets/seegson/v118/crew_windup.png",
+      "sha256": "cc56f1702fb86c35dfe2f508a2b393594aba852fd4dd6cf9ba7448ac87c05afe"
+    },
+    {
+      "path": "assets/seegson/v118/crew_windup_north.png",
+      "sha256": "1f62bec3fc1019cb32b2bd1bbff8c9612959704bb1578d8c943c4174341c7cc4"
+    },
+    {
+      "path": "assets/seegson/v118/crew_windup_northeast.png",
+      "sha256": "c930093cc3d3929cdf53d807f7deb325b0cbe390b824bd563879c6dc143a9b74"
+    },
+    {
+      "path": "assets/seegson/v118/crew_windup_northwest.png",
+      "sha256": "a1f1ec81bacc627a9a9576f33e3089c4a9636e73e6f241865ca9fed1ad8a2736"
+    },
+    {
+      "path": "assets/seegson/v118/crew_windup_south.png",
+      "sha256": "e38645811fc341c88ea33d2e0bc216b37a75437602956652041aff9450c77f37"
+    },
+    {
+      "path": "assets/seegson/v118/crew_windup_southeast.png",
+      "sha256": "25c6f48bb0a54daf4ffca24beaec29f1562b23270ea393e0e7193d08ed54e13d"
+    },
+    {
+      "path": "assets/seegson/v118/crew_windup_southwest.png",
+      "sha256": "2570b1fac556f34de499c10cff5919715f901baf8db39eccac86e5f5cb68cac5"
+    },
+    {
+      "path": "assets/seegson/v118/crew_windup_west.png",
+      "sha256": "e761124f644fcb6c9765abaddb2a095d1b625578883522ea8c300c62d7028bc5"
+    },
+    {
+      "path": "assets/seegson/v118/deck_plate.png",
+      "sha256": "563cfcc5042808216f081261cc6195fac4d8396fc3afc1352e1081387462d93f"
+    },
+    {
+      "path": "assets/seegson/v118/emp.png",
+      "sha256": "3387ffc18a104787f6cc9b13bea6077e3c1867616a72e7e8a28b69e624a4525a"
+    },
+    {
+      "path": "assets/seegson/v118/freight_cases.png",
+      "sha256": "c2ab356fd15d87c17116b63e6c91e2879943d2c5c49a97a49413864f6f9ebba6"
+    },
+    {
+      "path": "assets/seegson/v118/joe_idle.png",
+      "sha256": "1ba23e9df30364731007a7d8782b56093b0522fd807d277c1c217a8f14d10318"
+    },
+    {
+      "path": "assets/seegson/v118/joe_reach.png",
+      "sha256": "7b4b341158b28a3fdb3210a32de12535dae6e181e69bbba0870a2b5050f43f83"
+    },
+    {
+      "path": "assets/seegson/v118/joe_reach_north.png",
+      "sha256": "94ba693f33a3df93da19666d8575958751319cb8d452491cfafadb1fafa03133"
+    },
+    {
+      "path": "assets/seegson/v118/joe_reach_northeast.png",
+      "sha256": "331a8fa1f22f5244506fdfa54facff128e289920cf56674e3958eb2e6779836c"
+    },
+    {
+      "path": "assets/seegson/v118/joe_reach_south.png",
+      "sha256": "c98d253a18e0032b0892972b46467c9281326f4f9964b0539da0448c263677d4"
+    },
+    {
+      "path": "assets/seegson/v118/joe_reach_southeast.png",
+      "sha256": "e166e9cb1fd8899dbde91358518bc7f9ef80ec46b3b2771a2076f285a39da6e1"
+    },
+    {
+      "path": "assets/seegson/v118/joe_strike.png",
+      "sha256": "ac6fd3e348b3cf751f886a01f4348f504370daf781aa36128fd111ff9926329f"
+    },
+    {
+      "path": "assets/seegson/v118/joe_strike_north.png",
+      "sha256": "97d6be95cab0c244c5bd12ce13115c33c950b6c15305b594a53d0c9974368acd"
+    },
+    {
+      "path": "assets/seegson/v118/joe_strike_northeast.png",
+      "sha256": "7f7f3efd36754ced9e4db187ac2c945537e92cc71964989c19da64b68f599fd2"
+    },
+    {
+      "path": "assets/seegson/v118/joe_strike_south.png",
+      "sha256": "d20f1801fec2d025bbd40625ff60c462cee3daf9b3c5d06b880d5022724f4767"
+    },
+    {
+      "path": "assets/seegson/v118/joe_strike_southeast.png",
+      "sha256": "d569350cb7476d92244cb5fa77c368d53e227d41c0599d621f4586abbdc71634"
+    },
+    {
+      "path": "assets/seegson/v118/joe_stunned.png",
+      "sha256": "859529f53555195aa4905259e86ac0b16c83689ff6efcbab9022705d1e1169c8"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_a.png",
+      "sha256": "9390b8801a3610e645d815990d8cd19c3cf509d5ffbc5366fe23313bd98fbedb"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_a_north.png",
+      "sha256": "3b83c18c2290f52704d423507077050f2ab2502b4dc23d701ea186deac053c48"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_a_northeast.png",
+      "sha256": "e938b2b86b267ed17564c6ab75d422401dbb2933249b18b6381c3cebb0819eb3"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_a_south.png",
+      "sha256": "03325762367fe5be7263f5d11895d6fc89e3668f39fef345756c859d421b3135"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_a_southeast.png",
+      "sha256": "69e6838bd72a90df3f58d95a955691a485084f08e639e0775e94c7e9487d91d9"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_b.png",
+      "sha256": "4a18b5ec44662bf1db371f55a3ef12809d3a6d0cabbfde857c001a047f805692"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_b_north.png",
+      "sha256": "2ac309b25dbd344f8f4fc59fdac69a03f8100f1ae64b52e88f3bd7aad4964bc4"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_b_northeast.png",
+      "sha256": "e9dd8782e15fefe9552a3d44bf97acedf3755ceb7bb689bcf252388072877574"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_b_south.png",
+      "sha256": "730351918bf261df8195a325f8130d19dbc48dd795b64a13dfcc6ff982c08dfd"
+    },
+    {
+      "path": "assets/seegson/v118/joe_walk_b_southeast.png",
+      "sha256": "39358613dc8415f6e5461f15efce2541e35b7ec1a27b1fd916f8a8822c8495b0"
+    },
+    {
+      "path": "assets/seegson/v118/locker.png",
+      "sha256": "c2a4c5c7e0bbd453ec98f4ca70df687e7155afbe6c1f132f4d8cb6cdf468fd09"
+    },
+    {
+      "path": "assets/seegson/v118/relay_capacitor.png",
+      "sha256": "4bab105d55ab3efa01591e6b116e90fe210e93d4098a2a0cd78a7903b1875853"
+    },
+    {
+      "path": "assets/seegson/v118/rubber.png",
+      "sha256": "9c6be088afd87ae143e1c8c4f6c63eea484782c96eb6482c75ae7b83cc4fc215"
+    },
+    {
+      "path": "assets/seegson/v118/service_cart.png",
+      "sha256": "cb635a79e5170bf02ef6f1c4a33931e55b73fb688d855379484943dc94e3ff7b"
+    },
+    {
+      "path": "assets/seegson/v118/service_grate.png",
+      "sha256": "109510f4da7a4aaacf95fb8a82c63f35a68dab829d3af1c82fc33f7ce16a4874"
+    },
+    {
+      "path": "assets/seegson/v118/transit_closed.png",
+      "sha256": "7eca4c5603f345536b92a96b252cacf60f7d5084b35bd8d22e95b605e35905a0"
+    },
+    {
+      "path": "assets/seegson/v118/transit_open.png",
+      "sha256": "3db07c1ff17e746b3584ef1bb7d8e94fd6149001cf19eeb7a3d11b4453b4d3b7"
+    },
+    {
+      "path": "assets/seegson/v118/wall_light.png",
+      "sha256": "a44dbdb665a9250502bff7f9c5e884a18158983cd32fcbbf32214fed420f0c85"
+    },
+    {
+      "path": "assets/seegson/v118/wall_power.png",
+      "sha256": "5e85bf70af1b8d6bf773dcaef903080aed2d0cb779045efd26ef976d0bdf424f"
+    },
+    {
+      "path": "assets/seegson/v118/wall_vent.png",
+      "sha256": "0afdf6c8f878fd3d57a98daee571035b516b1d7fdfb478b0db0437172491eaa3"
+    },
+    {
+      "path": "assets/seegson/v118/warning.png",
+      "sha256": "91a0b44b67ba5f99a1a2b37c2a3270b5a9eeaf48e2b70b01720dead395b0cc80"
+    },
+    {
+      "path": "assets/seegson/v118/work_gloves.png",
+      "sha256": "33fda2b467d542bc6d5b9703bdd071751102933c1dcaf815462c53920d6a3bb2"
+    },
+    {
+      "path": "assets/seegson/v118/workbench.png",
+      "sha256": "4d279e6b4cc18ea99c9a80ce4dc41fc97fb97311bfdbcc9d53eb61995b6e34fa"
+    },
+    {
+      "path": "assets/vehicles/expedition/m577.png",
+      "sha256": "d9da83daf70ccd822935dc4926c4475f7ddc88a881b0b60a65ca4ff996ebd164"
+    },
+    {
+      "path": "assets/vehicles/expedition/ud4l.png",
+      "sha256": "4a2eba8397cd3eb046688a8c6e24e3c6682bdc2c7a4a153d8c7a4eaf7dddb1fd"
+    },
+    {
+      "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+      "sha256": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e"
+    },
+    {
+      "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png",
+      "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d"
+    },
+    {
+      "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png",
+      "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab"
+    },
+    {
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955"
+    },
+    {
+      "path": "assets/vehicles/individual_v157/ud4l__landed_three_quarter_west.png",
+      "sha256": "1235b95466ba89da6b1c72ad580834debcd6cf3b3b914ed336956e368546bde2"
+    },
+    {
+      "path": "assets/vehicles/individual_v157/ud4l__three_quarter_west.png",
+      "sha256": "bfa21eed1712b88e89656682778162957e85a2681408ae33e44a15d10749fa3c"
+    },
+    {
+      "path": "assets/vehicles/m577_apc/aliens_1986/hull/east_000.png",
+      "sha256": "0d90df9937c76f4d7ec169e83febe2eca3eb6bcd2528e68ad99c782ddb8ec9f2"
+    },
+    {
+      "path": "assets/vehicles/m577_apc/aliens_1986/roof_turret/east_000.png",
+      "sha256": "d04e3257f53927fe6859544199c02606b06322659e5cd8cafa851d4b8e16b876"
+    },
+    {
+      "path": "assets/vfx/queen_hive/steam.png",
+      "sha256": "f0489e822d74743cd4b8d29bf4974a3fc221216218e05eb379c8b2d5cdead5e7"
+    },
+    {
+      "path": "assets/vfx/spitter_acid_glob/flight/west_000.png",
+      "sha256": "77497e5873bb96fc60f66bb74a06c093b704ba80844fda0bcdf49dc4b81986c1"
+    },
+    {
+      "path": "assets/vfx/xeno_acid_pool/burst/ground_000.png",
+      "sha256": "af80f89b18ac47a4409a4a09a8be14f599f1950c3adb9a4e5c962ca13e74b954"
+    },
+    {
+      "path": "assets/vfx/xeno_acid_pool/ripple/ground_000.png",
+      "sha256": "dc0f4d00181d09221bebc75e7db614c9cf0f7d29a03b33543b6de75d37835524"
+    },
+    {
+      "path": "assets/vfx/xeno_acid_pool/rise/ground_000.png",
+      "sha256": "830184ac2ccb47ca79c73888bff5f94a77972d65d96f3a0f7e78e02d8bdc5b60"
+    },
+    {
+      "path": "assets/vfx/xeno_acid_pool/swell/ground_000.png",
+      "sha256": "e98d85dfc888c7c317df48477af97a833556525ea183229b80b21a0621704892"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_ak4047.png",
+      "sha256": "e4c675c4f9360ff79fa16e02c30c0bc9264c1d8d4bc2aa770d4096940eaf1eb7"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+      "sha256": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_backup_pistol.png",
+      "sha256": "dd931ec82ec30f1cf711ac8c3c1c826b19cb6a452d78d07dbc69301d38fa8c0e"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_bolt_gun.png",
+      "sha256": "036d7cd4a97a2aea11be915d9c53adb28bc287badb96e9207f97183417b5fd84"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_cattle_prod.png",
+      "sha256": "d14231558032d83961af3e1ec144fb507f231cdfc668f44a56e99498b02fcaeb"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_christie_sleeve_guns.png",
+      "sha256": "87950f8b74b1e29705021c5f44294aab5b7edf839b605678a41a62b22b938e16"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_dt57_medved.png",
+      "sha256": "c774b774d8d0c864441c5ba13d28050d461ad1098a0c07ef6d900b42c4028507"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_f44aa.png",
+      "sha256": "4fdec2f4e8df8bd15fe3d50aabb8696a5572e70a285ecdf888e5de8067d20d21"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_fiorina_axe.png",
+      "sha256": "addf4d3fc54ace4f4d60f59536f4ec91f54a6e2483e664e785c78228de7fb7da"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_fiorina_lead.png",
+      "sha256": "9670ab9946252b69cfe2e51d9dd406f1f0ebb8e000a33525de76cad8e4521cec"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_fiorina_torch.png",
+      "sha256": "09de899ab30523496365f4fc6368feff3bf8f3a8401fd4edf4a78a70c21faf17"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_hand_welder.png",
+      "sha256": "711fd277d616a62c0333bf518263e96bf0e14946330b597a632ea2eb3095a556"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_harpoon_gun.png",
+      "sha256": "8d554601e99d9b6a5ac21e031d655b6a760e629563014bf49c1625876dcdec70"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_ion_torch.png",
+      "sha256": "aa9b42dd455ed43db3f6c00f31363415323030fd6cc44d37a688f98b563623d3"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_ithaca37.png",
+      "sha256": "eb52f6e7d08be0d120134ff177eedb95d215f804f32407b993e23bdb23bd0479"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_kramer_ar.png",
+      "sha256": "c01d03a9348b74b5d8ddbb816391c4f3dd14bac3956d911ac619be0542f793af"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_kramer_magnum.png",
+      "sha256": "b1ae25908b3474e449aaa09afce5955915df0f5a89f46f747ccfd53735a19a98"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_l33_pike.png",
+      "sha256": "094b1e60783cc97a088886b7812f868daa37403beeff826366ca26c86724ad1c"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m39_smg.png",
+      "sha256": "c9a47f418ea577f274dbfec49c4c62e889fbb2b07a7183054c13674ab48d0ca7"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m41a.png",
+      "sha256": "33b4e8bf77c755409d08ee0e9018a1c7b3aa490922cad9ed3f888adf92998efc"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m41a2.png",
+      "sha256": "bbbf9d7e82df2bb8e8e70b61e9d268fffdf92cd8aaa65ed2fbc41cb41278affd"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m41a_mk2.png",
+      "sha256": "d376cb7fead01cbae108eb17e55a5ac2a4ab4ebb4dcabdae7fcd092d8fe1960e"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m41ae2.png",
+      "sha256": "0e93b2427ec415b3b6be4e63abb508b669076f19848b190f76af3c1a668ea4e7"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m4a3.png",
+      "sha256": "2e45d788511c4f4bbef8ea319fdd300ed0ce9429b7db5296071e13eaf0f051d5"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m56.png",
+      "sha256": "2428c3b1dcc99b1c113b0bae3769473212ee9a79483050317156ddcbb2f9a8b0"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m5_rpg.png",
+      "sha256": "4d5a4ff9e8a0ba05548226b11e1f83c00bee4222e77e56d7c953bcb87b2b5230"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_m83_sadar.png",
+      "sha256": "e8eff019d7a75145b4e81f886d17b507dd011e1f7aa1402de59f6f4b93d37260"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_maintenance_jack.png",
+      "sha256": "3ed57ce7b566f14532a8360fd1d2724116f13bfcade80ee12423ec095b605ffb"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_motion_tracker.png",
+      "sha256": "7388917081b2b1529fc5d323d2acd675edfa83cebc954d2f07b4a00b101dd141"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_nsg23.png",
+      "sha256": "92320aa1e25a2fc6a48e1c5cdb707fd7ddd3eb479bf282edc9b434640d8cd14b"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_ocap91_volcan.png",
+      "sha256": "d58c7541f078ed24c832a5f9fffaa9daf2c8cf44b8a31d3560c91544666d0757"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_power_loader.png",
+      "sha256": "86275e1978b75e7a62c083433ff8229905a735e259601fff90e4b4802959aff5"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_prometheus_carbine.png",
+      "sha256": "bdf8cc1c4fd2858670ce7c310133904c33075d134c44eb7f7195f30b2ce61e55"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_seegson_revolver.png",
+      "sha256": "95aea5f4f2aff80d9aec1a90eb734718f5856ce5d77f51e0b9da624f50efeb61"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_sevastopol_flamethrower.png",
+      "sha256": "c3e30e0384bd484cb5155c546ea662feaacf69a18fef00c505246c0f92d167e0"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_type88_har.png",
+      "sha256": "8ba3aadb5dcde874b3e23cf4b7a7d1961a7233b3a810d3b0a2b60f579bfd4b5f"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_u1_launcher.png",
+      "sha256": "d13e49de4a88e02ff9c0265aeba8e65e13f1d1d5db8e7c111360311cd8c1d0f6"
+    },
+    {
+      "path": "assets/weapons/individual_v145/weapon_xm99a.png",
+      "sha256": "dec7793a5bd6b768c4615830033edf4bf0862ca0f6cc40851f459a2cd5c302b5"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_bronze.png",
+      "sha256": "51b0cf292ebf4057016060f2cfb83756301406d6cf483e0c50d4292c2363e504"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_dock.png",
+      "sha256": "6284cafe8dbd5e06dea8593406dd6d54b216307ed736ac28cfd25ee13f74aca4"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_flood.png",
+      "sha256": "1889d7b73bee9b2acf1c37c95cec90a3c3502c5641b6ee02794ff382c58ead67"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_gate.png",
+      "sha256": "8e4bb3b2c2d7e4952ecd9137594b66f66261aff54e598b246eabf7babf54aec9"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_grate.png",
+      "sha256": "1a34e4203c20fa072907d667fbcafb3c7c04068239a8fa8389d120e5010d28dd"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_interlock.png",
+      "sha256": "46b998645e81a8eba10358fe54d03c10d8692ac45474e849d8b92dbd197fe0b8"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_island.png",
+      "sha256": "dc930761334f32790383e8abf7d6f92d710284007fec0957b76cd1b053a90136"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_vat.png",
+      "sha256": "11910d2784a99ecca102b054a04eef10359cee527638b2e739a935a585b42fac"
+    },
+    {
+      "path": "assets/worlds/auriga/auriga_well.png",
+      "sha256": "e4266f719aa7ed65bfaf43d1650f8360e968faadeb00231bf9144cac6ceab2af"
+    },
+    {
+      "path": "assets/worlds/auriga/technician_idle.png",
+      "sha256": "306024aaf6439b7e7f53120763b7ec846e569e9ab487a01318d3e0892395599b"
+    },
+    {
+      "path": "assets/worlds/auriga/technician_step_a.png",
+      "sha256": "5bfc0b10ecf0ff075941b117465ae59db771ab6463db5c0894ba55acd45d6ce5"
+    },
+    {
+      "path": "assets/worlds/auriga/technician_step_b.png",
+      "sha256": "1d3c94cb9f6b4c9e7b57a318116920f7ff701a550acfc0093f42dd9739513196"
+    },
+    {
+      "path": "assets/worlds/auriga/technician_swim_a.png",
+      "sha256": "71dee26111381f146fe7cf4a5a577da37dcfee94779a9105f325e05f701d4a46"
+    },
+    {
+      "path": "assets/worlds/auriga/technician_swim_b.png",
+      "sha256": "12651bfc7ca1e3c659ea767531b917c7411a29f03792b3a0c8fce9f59a568e35"
+    },
+    {
+      "path": "assets/worlds/auriga/xeno_swim_a.png",
+      "sha256": "7b025b4b3424592b46ed316a025c9c84f2196cc22097256c0aa1731bd5f70b96"
+    },
+    {
+      "path": "assets/worlds/auriga/xeno_swim_b.png",
+      "sha256": "bbc66dfd1e0ae4105c1128cc604c412bd086bd379d4adca989d0738a0c212d38"
+    },
+    {
+      "path": "assets/worlds/auriga/xeno_swim_coil.png",
+      "sha256": "23e0f3052de9ab8bfcd909484b90b2c678ed43ffafec2e3fc062a4a5d6fcf072"
+    },
+    {
+      "path": "assets/worlds/auriga/xeno_swim_rush.png",
+      "sha256": "9c896f396be07ea4e85dce79f9a7aa8804c50e76f43b6bf65f304baf7b8fea5d"
+    },
+    {
+      "path": "assets/worlds/auriga/xeno_swim_turn.png",
+      "sha256": "2ed1325b34c207644bb00b3feab6ac268a94920fa2b5a8b8813cc7721de048a3"
+    },
+    {
+      "path": "assets/worlds/betty/cargo.webp",
+      "sha256": "818d015eccc4273a499e2698d31656fbc8e5838aaf71fe8778e3063618b91559"
+    },
+    {
+      "path": "assets/worlds/betty/cockpit.webp",
+      "sha256": "62952e7400d97224fc96bffa4d8d8206dcf7578b117ee8046ac2434674e045de"
+    },
+    {
+      "path": "assets/worlds/expedition/props/bed.png",
+      "sha256": "c082fb6d4fb26e799a6269dd39b29e2e1446a3828a6698e5ad6ab574f313f51c"
+    },
+    {
+      "path": "assets/worlds/expedition/props/bunk.png",
+      "sha256": "22d5ab68a1737ec33511f0bc19cdf3d7793e853e025b0898434e20e2366e2287"
+    },
+    {
+      "path": "assets/worlds/expedition/props/console.png",
+      "sha256": "24b51436cdddf83ce63e19858334648baba2aed58129e07e16d94a1e3bc082b9"
+    },
+    {
+      "path": "assets/worlds/expedition/props/derelict.png",
+      "sha256": "1fbe58311e336bae2125778381f14f15a35a42837a34ece22f264fef6540938b"
+    },
+    {
+      "path": "assets/worlds/expedition/props/furnace.png",
+      "sha256": "56971b49dc0ffcfe22eb41ed720af8f722fda87adb05b5933538806f689d1aa3"
+    },
+    {
+      "path": "assets/worlds/expedition/props/generator.png",
+      "sha256": "e96a42d4cff6eb3e59e8a02cda13bd533b9a5c0b54a8e0eda0af8bd585c5c612"
+    },
+    {
+      "path": "assets/worlds/expedition/props/pilot.png",
+      "sha256": "8590519ad28a7ce94bad7474ef8917d2ff8efd4186564825f09d376ab9f64bb5"
+    },
+    {
+      "path": "assets/worlds/expedition/props/pod.png",
+      "sha256": "3cfe726efc18bde2af69f3bf8cc7c33c70b93686572b4093e636d8a111166cac"
+    },
+    {
+      "path": "assets/worlds/expedition/props/processor.png",
+      "sha256": "0372578d75268624f0ceca3cb8cd079972d90f38be3c8d698c0ecf2f3d45dc2d"
+    },
+    {
+      "path": "assets/worlds/expedition/props/rib.png",
+      "sha256": "85ad6c15614e615a55da5463bc732658a2edf5cb2cc40774d639547aa65c608c"
+    },
+    {
+      "path": "assets/worlds/expedition/props/rock.png",
+      "sha256": "40a0595d4c7c23ba9ab1447d3d9461027852bda093d2bb1e8359a6fe9afffdea"
+    },
+    {
+      "path": "assets/worlds/expedition/props/roof.png",
+      "sha256": "7c9f139c709d627317cda7226d6536b7a0c1a4d559e86caf69790ee5012f033a"
+    },
+    {
+      "path": "assets/worlds/expedition/props/ruin.png",
+      "sha256": "98b8b12beb3752101bbfc0bf4054bd42e4d1887916663fda674671fc1edf5b9b"
+    },
+    {
+      "path": "assets/worlds/expedition/props/statue.png",
+      "sha256": "71f7880405f58b6fc9dd756cf5d4b8616dce209595e5fced72d1c27c55a0cf80"
+    },
+    {
+      "path": "assets/worlds/expedition/props/table.png",
+      "sha256": "ccac547385827a9d2863643ecb891a76194e818ac808643f02abe639516a3d76"
+    },
+    {
+      "path": "assets/worlds/expedition/props/tank.png",
+      "sha256": "0055ad6d0f2233b666d27feed0b9052d04500e2a08d37f924aba15bc1ded58cf"
+    },
+    {
+      "path": "assets/worlds/expedition/props/tree.png",
+      "sha256": "bb349251fbfaa8918497cde720596bf572dc6ec285912d0286f4fe507a4f42fd"
+    },
+    {
+      "path": "assets/worlds/expedition/props/wheat.png",
+      "sha256": "e5150fc325e96db0f18f6a27eaec3cbdc64f01f29fb8a16962c5ac7a7b728276"
+    },
+    {
+      "path": "assets/worlds/expedition/terrain/basalt.png",
+      "sha256": "f80df68409fe37b251f6d58d05aa9aa73654b108067480e9c9667f06fd39af16"
+    },
+    {
+      "path": "assets/worlds/expedition/terrain/fossil.png",
+      "sha256": "3c69e060a667a6c145c99a247907c67537db8a255b6ca03f65cd9532d3597efe"
+    },
+    {
+      "path": "assets/worlds/expedition/terrain/meadow.png",
+      "sha256": "70b07ac3eadec8ac84ba3e38351f32bab0e8c0991f31c7c1a5605b2e3add442e"
+    },
+    {
+      "path": "assets/worlds/expedition/terrain/slag.png",
+      "sha256": "a124bf81ea877b429f4e1b3c8efcfaca19aa816afe373dae82816a098a56b29c"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_chamber.png",
+      "sha256": "2d22a953a8d9e87231a5864e05dffeb2d97081837fc6d45510e784e2f6b9e420"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_deck.png",
+      "sha256": "07842ad73b3536bce6c59ca7919bc9140ea4e2826a9e3e8324ae27e2b9175d9b"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_door.png",
+      "sha256": "8a15886e417553fe8ed8e812692155bbe9c1e25bd9df696c47a7cdffa9e32bb5"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_head.png",
+      "sha256": "5f341e40d68e89f37b7fbf03b002649dac6f721f9bf7fedc3349f3ff44d12c8b"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_pyramid.png",
+      "sha256": "5f66a500e8c826ea32fb3134d1d09aabda8012b7262c3c123b9ea121cadcf111"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_scree.png",
+      "sha256": "9ad0b6dfa5e75f557cbcdb7798b3b7467f7cc4458b7621c4cae7c7836bc6972f"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_stone.png",
+      "sha256": "4ea10a2be904d263fa991b9736085b81c1223cf54c809a64d85934f20fa6947a"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_idle.png",
+      "sha256": "04f78627bcfa408d12a1b607fc79c6a8596152c5698882f4da652bdbe8968fe7"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_north_idle.png",
+      "sha256": "276b9ca996edc21c5d7dab55b74350602d2d37708a3156b7906a80a40b1be2ea"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_north_step_a.png",
+      "sha256": "6ef233b8f673cb50cb1a4ecd1b3369283da8ae775694c58725068411b0c17350"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_north_step_b.png",
+      "sha256": "7266770cb96b5dc4efab42ef6d6b3c63ba0125e01749826442b13a3abdca7a8e"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_south_idle.png",
+      "sha256": "4d185c1431b5eac12c52bc97f63b9f5f5dbae193ac57d84cdbd4033a6de9f233"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_south_step_a.png",
+      "sha256": "8a68c85189b5ec3189b0afbe8cbe0a0a11de83f29fd085dc097059a3f565e571"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_south_step_b.png",
+      "sha256": "9de32c3b0a6534ce462595de1bde6a4eef3a3cc2fad1c47127e42adf059e3565"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_step_a.png",
+      "sha256": "1b6e794e69142d0ab1355d6932ce725c0d77c901d0cc7a0b95491a64ef521acd"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_suit_step_b.png",
+      "sha256": "063f1954d688beb95f6a638f862f037cc17b7f8e36fa9c2b66f251492d5294bd"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_tripod.png",
+      "sha256": "cac7983893229cf989aca23e6669c7fd1ecf4137e55af94bf447c46d354916bd"
+    },
+    {
+      "path": "assets/worlds/lv223/lv223_urn.png",
+      "sha256": "54bbe8e41f738e65fdfb84d84ef8f44bc43d7c001adcdfed636e8ad166aed0e6"
+    },
+    {
+      "path": "assets/worlds/renaissance/callbox.png",
+      "sha256": "f12724810a37274e20fe4f08ac932beb1a8be47b8f99c67bf7f305c9a8776c63"
+    },
+    {
+      "path": "assets/worlds/renaissance/cryo.webp",
+      "sha256": "bb026e339ee140f6978be8b6ffaa9365accb516400163fb0e2eccaac5b4f12d2"
+    },
+    {
+      "path": "assets/worlds/renaissance/cryofuel.png",
+      "sha256": "d9214e33e2971ebb7bfcb1963a82b82c86ed3648b67d3515a3f093d863cfe171"
+    },
+    {
+      "path": "assets/worlds/renaissance/lift.webp",
+      "sha256": "90950096d0d050ad8816d06493f5ce13b3bc4f222bf2dd25195e5061cb032552"
+    },
+    {
+      "path": "assets/worlds/renaissance/passage.webp",
+      "sha256": "38d4fab7f6946ed5e4e90377c19b37a2197f583862e4e6afb3fcefbd3687126f"
+    },
+    {
+      "path": "assets/worlds/renaissance/thermostat.png",
+      "sha256": "0c2a73c69a265ef7fdc5548f4eb790356e277a81d620a141176df49e4170adf5"
+    },
+    {
+      "path": "data/individual-sprites-v169.json",
+      "sha256": "6506f212054bf96339c4371280e8accb18b3b8ebe5bad4f2fd45be060cded7ac"
+    },
+    {
+      "path": "prototype/accueil.css",
+      "sha256": "03d0f8dda78f75d7386433750553ad34cea5d397d526d43638019c59796b5bf6"
+    },
+    {
+      "path": "prototype/accueil.html",
+      "sha256": "5f15c95ce162972ceb2619f9bb028d1f5a24155aed50bd65b475f8276e8072a4"
+    },
+    {
+      "path": "prototype/accueil.mjs",
+      "sha256": "1d50d4efec613b69f1dcd6131f88c440f77a1c08eeceafa15cd6830211b9ed7b"
+    },
+    {
+      "path": "prototype/acid.mjs",
+      "sha256": "6611da8cab308bdf6c0bfdbe80db37215b6408cd91b0e8eecbbf8446c3cee6f1"
+    },
+    {
+      "path": "prototype/archetypes-v142.mjs",
+      "sha256": "291a02e8a07f7981a9dec2ed729004af03379d348f56828bc65c5f44ee23e02e"
+    },
+    {
+      "path": "prototype/architecture-art-v163.mjs",
+      "sha256": "dd206199b2e93f5e6e0048db027d8336f754bf79b4e440f40f2c797609927741"
+    },
+    {
+      "path": "prototype/armes-v142.mjs",
+      "sha256": "8283f5b5fe517d0baa95327b68d9dc2c271bd4c7a35c27928341858bef7b9b5a"
+    },
+    {
+      "path": "prototype/arsenal-panel.mjs",
+      "sha256": "7971a7872a959453b1926fa143fd031e2f024943421da695e7a62ec2a09ae1a5"
+    },
+    {
+      "path": "prototype/betty.mjs",
+      "sha256": "8eec7cbf1c0192168d9617ee6237682741b2b77eb9a30cb7b2300270cdec6ea8"
+    },
+    {
+      "path": "prototype/campagne-apres-panel.css",
+      "sha256": "f431d09bb239aa4cbb5ed4ebde449d411eba69e8063b415289bc84618e78742b"
+    },
+    {
+      "path": "prototype/campagne-apres-panel.mjs",
+      "sha256": "4c3cd21f64292b3821f48c6b98afc9fb7319a752f388cc723c9863320c424613"
+    },
+    {
+      "path": "prototype/campagne-apres-v142.mjs",
+      "sha256": "0006fa7c1349ca99b1d58f43fe1d788dafc2beb623aead1f775f305199bc6722"
+    },
+    {
+      "path": "prototype/cartes-fermees-v142-art.mjs",
+      "sha256": "6592cc5206a038059c20e4c31199a5d3a6069554e0856953a4cca9fd64df6286"
+    },
+    {
+      "path": "prototype/cartes-fermees-v142-pilote.mjs",
+      "sha256": "9e536965def240c93bb198b3e6f2abacfb4ab5c2496f78536bb5eff40957fab0"
+    },
+    {
+      "path": "prototype/cartes-fermees-v142.mjs",
+      "sha256": "a5d16f513815fa7e835700c67c86004cd5fa6e6fb5506b15e9153eacfca05992"
+    },
+    {
+      "path": "prototype/cartes-sans-fin-v142.mjs",
+      "sha256": "22c9d3be0ea654e2e1d31af11ec9c8f51918c1b1042a1b8aaa304cd48bcb3abe"
+    },
+    {
+      "path": "prototype/castes-v142.mjs",
+      "sha256": "ea6310646eab594b1a0cfbc67dffecf059e4727f8af732b38262044700e90a60"
+    },
+    {
+      "path": "prototype/chest-choice.mjs",
+      "sha256": "16dc4f94970e1b848bc742025a9abc1948187bcdd4e497f09e5f28b70162ef75"
+    },
+    {
+      "path": "prototype/combat-console.css",
+      "sha256": "3f17917a19ebb0ccfe0f7d9a8e843de2ec79f9f611741c7574dd774442699a5d"
+    },
+    {
+      "path": "prototype/containment.mjs",
+      "sha256": "fa669ff1b103cd427bc45632e3e2962a34b5b079e59814f99a6610ee3a9db023"
+    },
+    {
+      "path": "prototype/contenu-lot2-v142-epoque.mjs",
+      "sha256": "f916a4206485d07a6155f2a76bbcead35db58b3aed067104682c0de994260ef5"
+    },
+    {
+      "path": "prototype/contenu-lot2-v142-pilote.mjs",
+      "sha256": "7860fd62d57674c5eda83b6c35239ff24600a337be7b86a368d74b3c62e52001"
+    },
+    {
+      "path": "prototype/contenu-lot2-v142.mjs",
+      "sha256": "1990f76d11b0f8e2c3682a90b760192d701cc351a5a99d6dd6d62ae0a069fe71"
+    },
+    {
+      "path": "prototype/contenu-lot3-v142-epoque.mjs",
+      "sha256": "4dec05494dc494e05c05d50e0bf984a7ada9631741aedb1d14b208df703aef16"
+    },
+    {
+      "path": "prototype/contenu-lot3-v142.mjs",
+      "sha256": "45d30872e0ce9a656613208e75adaf8dded66ba04d6058f47e12699cd247d155"
+    },
+    {
+      "path": "prototype/contenu-lot4-v143-epoque.mjs",
+      "sha256": "5341ea0cc396feb5d9501a4287f5a35f1c9203356073a482cd19f6ac61e517b5"
+    },
+    {
+      "path": "prototype/contenu-lot4-v143.mjs",
+      "sha256": "311bc8e4d91cd15e6ab2ea22e89a17a47ecca89c75a686dca75e8beba821d097"
+    },
+    {
+      "path": "prototype/contenu-v148.mjs",
+      "sha256": "bd5dd81f3943a93e420f697f03c6ea16cc617208e07257cb3defcf40de421f10"
+    },
+    {
+      "path": "prototype/contenu-v155.mjs",
+      "sha256": "9a27adf268173f402d72bc2ab6f6023626cee066ff20e03bd832a128211734e1"
+    },
+    {
+      "path": "prototype/contenu-v156.mjs",
+      "sha256": "627068de7ed310787bfab43535ef2d154d3a874f54a54e7b3669f917b5bf4c35"
+    },
+    {
+      "path": "prototype/contenu-v160.mjs",
+      "sha256": "f26928b462a2d6290beebba5a02d9cce4cfcd325f1ae309028025f122ad9a323"
+    },
+    {
+      "path": "prototype/core.mjs",
+      "sha256": "c115617faf157801b1d4dd3e63f5b41b016513b32cea7ab0b31c5898b3c00962"
+    },
+    {
+      "path": "prototype/counterfire.mjs",
+      "sha256": "77df374f288f616fd3c9f69197af27e1ddeba692c219c955024b1bb248942205"
+    },
+    {
+      "path": "prototype/deck-light.mjs",
+      "sha256": "c919e6bb732c8e748b90750eba075d51eda06a956857020665d64ef4431dbcfc"
+    },
+    {
+      "path": "prototype/density-bench.mjs",
+      "sha256": "c8f0ecefb24069fc0eef1692f9c033364b433b0bd5ee90811acab911c6a6fb16"
+    },
+    {
+      "path": "prototype/deployment-evolutions.mjs",
+      "sha256": "3d60413e3b8f12526678219aca20233b03c0c8cca242b1c2ba3730cb5d4ca4f9"
+    },
+    {
+      "path": "prototype/derelict-formes-v144.mjs",
+      "sha256": "2baaeb7925f959c66e6641242fc165ae1eb177e22ff5510e2f022cb118d5607f"
+    },
+    {
+      "path": "prototype/difficulty.mjs",
+      "sha256": "f201d7f011ffe6ae6782007c92416a2794118cbde26ea978a9bbda8a56706acf"
+    },
+    {
+      "path": "prototype/display-mode.mjs",
+      "sha256": "391bf2e6993d0b922d5fa241225e33863c46db1d8523cc0d12373f67fbef3e3d"
+    },
+    {
+      "path": "prototype/door-pressure.mjs",
+      "sha256": "b734c91ec526a8ca6c6a453608b0f7b646d3bdd6be59f29199698517f180965f"
+    },
+    {
+      "path": "prototype/dossier-fiches-v143.mjs",
+      "sha256": "0b967c266d03c302e41b91615b36fb15c35e87cadb0eafe7f7529abb352758cc"
+    },
+    {
+      "path": "prototype/dossier-sheets.mjs",
+      "sha256": "1dbe0bc49558f9254023a76001c92f9d9d4e8aee0b7846507d028d22dafa6399"
+    },
+    {
+      "path": "prototype/dynamic-alert.mjs",
+      "sha256": "d645e652241fef602f62ec0e23383e7bc0d35e37fb67191c74281f6b58cc6ec2"
+    },
+    {
+      "path": "prototype/endless.mjs",
+      "sha256": "179936d8d3ab2f4fdcdab6d0312240d0e5ef8cd447726521b8db2c26ee7f8cd1"
+    },
+    {
+      "path": "prototype/environment-prop-art-v166.mjs",
+      "sha256": "d9d779987e5ddfecb75ab45ae5b033a7605f35c256c15d96631f56c48fbb9094"
+    },
+    {
+      "path": "prototype/era-labels.mjs",
+      "sha256": "2e32c7611eb4a1a92c87014dc1f6b3ef088868bc15f80682c670a1e9d9f420bb"
+    },
+    {
+      "path": "prototype/expedition-assignment.mjs",
+      "sha256": "072a76964b75c04063206293d6fb4a810dcb4e53b4ff8e7c5192dc8512097f8c"
+    },
+    {
+      "path": "prototype/expedition-base.css",
+      "sha256": "9002769b854d79e5ad16631f75399a8b53995fb7a7b0cb8cf9a01a184a727e40"
+    },
+    {
+      "path": "prototype/expedition-base.mjs",
+      "sha256": "8a9457effb0321141026cd5077ef8547e72c7df1989630e088d88a6efda72eca"
+    },
+    {
+      "path": "prototype/expedition-briefing.mjs",
+      "sha256": "c1deedebdba9fcad74e0ea912690b039a77d0f64b6717a4ac97df752c35789a2"
+    },
+    {
+      "path": "prototype/expedition-career.css",
+      "sha256": "657b31dfdc68d61be5abd762b54a1fed8b957e2f5a16fb639a863f2e39f049b3"
+    },
+    {
+      "path": "prototype/expedition-career.mjs",
+      "sha256": "2fa41a414a06e0847d08117c716d43a7bf312912fbdb142ab5312be71a3d1f8f"
+    },
+    {
+      "path": "prototype/expedition-hadley.mjs",
+      "sha256": "12efaadc6c9c7a0a9fe52326bc95de77296c1e3823f3ca66bb87abc65723dfa6"
+    },
+    {
+      "path": "prototype/expedition-hud.css",
+      "sha256": "39b784e43f11508abc372a1f3258219b15d74caba0f35fb3afa93e16ff4e79e0"
+    },
+    {
+      "path": "prototype/expedition-interventions.mjs",
+      "sha256": "c886fa62e996c0e31132aa534b99800ddae0e5ac61168fb3d475abe8d98713c7"
+    },
+    {
+      "path": "prototype/expedition-pad.mjs",
+      "sha256": "cca24bdbf52da7b6d2620dda723ac0e4bf73aa4896d8d1c36384968e5511957d"
+    },
+    {
+      "path": "prototype/expedition-performance.mjs",
+      "sha256": "1f48fb0c4ea27298cd9e99b11db1d360cd2e8fad25270f276f2004e22abfb439"
+    },
+    {
+      "path": "prototype/expedition-rescue.mjs",
+      "sha256": "32aa74609cccbd11a969e83edfbcd625ded9c08f41679679da952b6d2113b95d"
+    },
+    {
+      "path": "prototype/expedition-support.mjs",
+      "sha256": "2a25b189a37296a660854ea5d5192fadc32c85cad55a280b0789d08174bd599f"
+    },
+    {
+      "path": "prototype/expedition.html",
+      "sha256": "116b3d4b4fa2b90901035cd296b1450444824ad9feb6adb0d34d239a9dbb56a4"
+    },
+    {
+      "path": "prototype/extraction-hold.mjs",
+      "sha256": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8"
+    },
+    {
+      "path": "prototype/field-audio.mjs",
+      "sha256": "c41612163b9e9ddb9ae781194db8cb11dd1bbfaf69133b449bd63712d88436a8"
+    },
+    {
+      "path": "prototype/field-case.mjs",
+      "sha256": "01870a2a1a00abc7ed217b199977942572a24b41a17c603300a77156739e47fb"
+    },
+    {
+      "path": "prototype/field-cues.mjs",
+      "sha256": "82f7465a3a08a6c0ef478709d2a860bcd718c2716860853a5044bb0bd8c5364e"
+    },
+    {
+      "path": "prototype/field-fx.mjs",
+      "sha256": "1f791a0266b3619fe32ebc6a2dcb8fbd9ab9bccecd7791dc006b21155c9693df"
+    },
+    {
+      "path": "prototype/film-creature-loader.mjs",
+      "sha256": "3eef950f7956d1c2961b85f9e95ad57255446be0f4847e70bf1580953ca4acc5"
+    },
+    {
+      "path": "prototype/film-creatures.mjs",
+      "sha256": "0dbb2bf11ff3cf8f7a099126e57997822c8724ef08a6e89e72cd8ac406837c3b"
+    },
+    {
+      "path": "prototype/film-layouts.mjs",
+      "sha256": "48734d0f7ebd76abd7b7304a704aea511fbc934bfd9adc2914c1d3cc180d1d7c"
+    },
+    {
+      "path": "prototype/film-sector-art.mjs",
+      "sha256": "4401bde97fa1b04d5e1da32818db7445c68f382d44051dc4606cc7d1d9cfb7d7"
+    },
+    {
+      "path": "prototype/film-sectors.mjs",
+      "sha256": "4a3d50df07bc7661678902f4aa81ca41f31d15ba9d6d037ea1aa1ffcb8f927e8"
+    },
+    {
+      "path": "prototype/franchise-arsenal.mjs",
+      "sha256": "a283a56673c19d3a93bd04e2b66b71999f289360d6de2d9a03644e3c79093b3e"
+    },
+    {
+      "path": "prototype/franchise-art.mjs",
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    {
+      "path": "prototype/franchise-reused-sprites-v145.mjs",
+      "sha256": "4186236dc59518ba4cf3046e999354cec407e03ebd2a0b331ac3fdfb27421543"
+    },
+    {
+      "path": "prototype/franchise-roster.mjs",
+      "sha256": "5b1c464051c91b1b3574d821cbb30d8d80a1dc797a8e484afbc4493cb7f6fe41"
+    },
+    {
+      "path": "prototype/galerie-creatures.css",
+      "sha256": "c780028320e6b947f283ac2e2a10c244e0294bc0bf4178fea4f7b897ca8ce834"
+    },
+    {
+      "path": "prototype/galerie-creatures.html",
+      "sha256": "d5870f9528a7211fd66e2f9fd8d00b8d01d0280f40c66282e54b908f17e1a270"
+    },
+    {
+      "path": "prototype/galerie-creatures.mjs",
+      "sha256": "8462131b79561deefdfac65843b31b5751f98888ad1e7e8436205f8e7765c108"
+    },
+    {
+      "path": "prototype/galerie-guerrier.html",
+      "sha256": "21515b14d980cd4159f8f3eed9b366e2c9f9dce6891a1372f46ba96864775ec5"
+    },
+    {
+      "path": "prototype/galerie-individuels.html",
+      "sha256": "93aee5dc4dc800751c12a3437fbaaedf1a56700ddc780f18c616a17fb3d9e1b3"
+    },
+    {
+      "path": "prototype/galerie-individuels.mjs",
+      "sha256": "4f7880128be1d3a13379e965422d1f3ffa44438cc6309362e3f9dc931facb19b"
+    },
+    {
+      "path": "prototype/galerie-marine.html",
+      "sha256": "d60458a31d6f44659163075811628031438cd6a237b2e0b1b7b7f708f3928112"
+    },
+    {
+      "path": "prototype/galerie-marine.mjs",
+      "sha256": "0f5f712b9b31005034eb2691c68dcffe501d64d4a27ee037aa83a0141a4f59bf"
+    },
+    {
+      "path": "prototype/gamepad.mjs",
+      "sha256": "32bb3b56c2f53e46496d54c551add20107014694538b3e3259bdd7c4f3145edf"
+    },
+    {
+      "path": "prototype/generator-art-v161.mjs",
+      "sha256": "889bada8cc20720ec52ec8c3423e6d2f78d87f0cdca1b4efe6abb6b6342a41b1"
+    },
+    {
+      "path": "prototype/grille-v144.mjs",
+      "sha256": "411453affc720ef62adf78ae6a31feba2d8348afee7cf61b0649b07c4fe02f28"
+    },
+    {
+      "path": "prototype/hangar-art.mjs",
+      "sha256": "c869fbb27f5697fcad1fd0091657dd5d1f083b3d26c59f6a00f0bb72fbac6ec8"
+    },
+    {
+      "path": "prototype/hero-art-v168.mjs",
+      "sha256": "e8c060ea9fead514c0e61eee8fa3466aa3e5eec73870394913ecc9f99a670a41"
+    },
+    {
+      "path": "prototype/hero-art-v169.mjs",
+      "sha256": "b08d36d68603225962a25d369cf247ccde0d60831e895f22d77feb4f0823e04c"
+    },
+    {
+      "path": "prototype/heroes.mjs",
+      "sha256": "8af58f3221800574255f022601b1c38f00a4ee36d3f660b249bd4e2230e611b4"
+    },
+    {
+      "path": "prototype/hive-modules.mjs",
+      "sha256": "db170414207f9e40fa7e67c27933aabf3466e8892bb819a34695c95904879ea8"
+    },
+    {
+      "path": "prototype/horde-navigation.mjs",
+      "sha256": "f244866d10ffdecce503c45d68fa0a86c5355fdda17270380534c0dff05130bc"
+    },
+    {
+      "path": "prototype/hugger-grab.mjs",
+      "sha256": "3b4598fc7f35f531c8aced705864efe95e37e73730d2e3564611364c7abf6cc6"
+    },
+    {
+      "path": "prototype/human-squad.mjs",
+      "sha256": "3e6ccfd130898bda83f46d78d2baacd3ff837becd44243c64327152e8571f883"
+    },
+    {
+      "path": "prototype/hunt.mjs",
+      "sha256": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25"
+    },
+    {
+      "path": "prototype/index.html",
+      "sha256": "cf76fba5b426ab318fd64ba20b395ef4eaf06531d73e694067a39ff6e77dbbff"
+    },
+    {
+      "path": "prototype/individual-scenery-v145.mjs",
+      "sha256": "a658792892fd863e9430573c6b2692e1a691fd3db89090bcd27ba1c9420c24f4"
+    },
+    {
+      "path": "prototype/individual-sprite-missions-v151.mjs",
+      "sha256": "fb8b96f03f3032ef224ad715e2d2d126319d5d28d8decc6abec3207d6b873fa5"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "98b4704d811e4ba0f302be0d5996dfd6c9e1d2be2eabfb19d3184311f484c184"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v145.mjs",
+      "sha256": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v146.mjs",
+      "sha256": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v147.mjs",
+      "sha256": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v148.mjs",
+      "sha256": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v149.mjs",
+      "sha256": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v150.mjs",
+      "sha256": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v151.mjs",
+      "sha256": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v152.mjs",
+      "sha256": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v153.mjs",
+      "sha256": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v154.mjs",
+      "sha256": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v155.mjs",
+      "sha256": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v156.mjs",
+      "sha256": "62b382e99dc156f781fe9ddb731b4c64d94a00a5425299f86a4b3acd8c90fbe0"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v157.mjs",
+      "sha256": "09c688c16b927ca6e0b163bb63e567a7afef56760bbf6df138077d5fd306bc9d"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v158.mjs",
+      "sha256": "e08f2eb578869550f5a35ce567e3313566380b253aa262ce43e1c541d26d8c33"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v159.mjs",
+      "sha256": "c858d39c2505761a64d72dfcff1d3e34054b59ba93811d167c3be329588a14fd"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v160.mjs",
+      "sha256": "3d99265c716ee3becb017dfa2cc341ab2b5e156e4f6a729c90cfa4143c5a71b4"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v161.mjs",
+      "sha256": "8e34c45ab58b0fc97158c42ee5e651a8612edee2355524fb7256e97f5b1161d4"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v162.mjs",
+      "sha256": "84ebc184ec686bd158d5905d779c8444e42aef7cb4f106059036437099a4e55f"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v163.mjs",
+      "sha256": "71cfa982d718451af0a0b422932b31c1946b86d5709d665d47978eed218ae369"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v164.mjs",
+      "sha256": "eba95762ae569f1f1ebd0b7aaf0c7615bd81e6df57f14c58dced3f357eaa589e"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v165.mjs",
+      "sha256": "4db05a8b9cf0f3ebc8f5bc802c0b3e925182dd4dab37e081223a95d46f1d7435"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v166.mjs",
+      "sha256": "d2ea762f552041f474d770c447fe58937ced7e34290695ab1664b48c2a627507"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v167.mjs",
+      "sha256": "32a719571bd717da111bc4583151f4a06ab0ab980806c7948deb9da9ffff8233"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v168.mjs",
+      "sha256": "6489926f18e842c352d2ad8facda0ebc9ebe32fa000d406ea3be749104880120"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v169.mjs",
+      "sha256": "a76ce2a8267bf22cb7d9e521c9b7d8f32f1bf101b917ec4019f93e3401aa4442"
+    },
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "0f8eb84f399712cc9057e47e02c40bd1ade80b4c6052cb2baf94060f94710107"
+    },
+    {
+      "path": "prototype/interactive-prop-art-v164.mjs",
+      "sha256": "8576da02490fdb5992d3910241130d7b39742620051640523b6a20b009772719"
+    },
+    {
+      "path": "prototype/interactive-prop-art-v165.mjs",
+      "sha256": "4d573203c94674970b8ddca8c52a12bd271c5e72476525f967b525c03f559bc0"
+    },
+    {
+      "path": "prototype/kestrel-art.mjs",
+      "sha256": "fa19cc0fb84c8fd5041223057395a094742f018d4d5092b1ff1c375ff4daaadd"
+    },
+    {
+      "path": "prototype/lisibilite-v143.mjs",
+      "sha256": "fb31fe08aaae762e45d2e6e8c5ce1c196786f9264636df18ead7dd1724457684"
+    },
+    {
+      "path": "prototype/m577-viewer.mjs",
+      "sha256": "aecb692c973f9a64dd1c50c61d6f62d57c5a8f3f8326ff07dc5244d5d94da83a"
+    },
+    {
+      "path": "prototype/marine.mjs",
+      "sha256": "80efab3b87627b026bb7d63ecae3873b17aa3daa1a024b0312678d049a10f6d6"
+    },
+    {
+      "path": "prototype/meta-panel.mjs",
+      "sha256": "61168bfdaf44f6ac2028ddc2b510e51afeb072af5d05c2a3d6967e584b142e9c"
+    },
+    {
+      "path": "prototype/meta.mjs",
+      "sha256": "21b8faea238b3820956666d409fe69e905adcfe2883a81f97572241bae334d38"
+    },
+    {
+      "path": "prototype/mission-frame.mjs",
+      "sha256": "1198b7bf72f35c468d1d06c55f1b15df593b3435a80c9436e6195fe2218789ec"
+    },
+    {
+      "path": "prototype/mission-projection.mjs",
+      "sha256": "a97897d66ee04dc82a1f7a3121bcefd52ac82d0274a09725a73b0df3d2f32ddd"
+    },
+    {
+      "path": "prototype/mission-view-ui.mjs",
+      "sha256": "281c0e13fd02156b3338aad43e285855cbe14b4edae2917f615026f65065725b"
+    },
+    {
+      "path": "prototype/mobility-audio.mjs",
+      "sha256": "1f08d758ec8689cdd156008911fe80c726377ae52c3044a3b23f54b637b8248c"
+    },
+    {
+      "path": "prototype/monde-quartiers-v144.mjs",
+      "sha256": "c7e650b2fbd0d47b3d721159b9b4a9e26736877008730fc5b7669ddbbd5edb28"
+    },
+    {
+      "path": "prototype/montages-v143.mjs",
+      "sha256": "4f156c57162739997508bde4c574d9c087de9e5828bcfc9a2aed57ff22aa002b"
+    },
+    {
+      "path": "prototype/noisemaker.mjs",
+      "sha256": "fd2ceb9cda8b9bdac7479e40fe1d13b54c150d512ebfba15b3cb05a69d8f9e9e"
+    },
+    {
+      "path": "prototype/npc-art-v162.mjs",
+      "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+    },
+    {
+      "path": "prototype/offline-navigation.mjs",
+      "sha256": "5c15ea42221c73fe6dfcafa3de8aaa1e8f35f19d4512a68c1f35722627c5e6fe"
+    },
+    {
+      "path": "prototype/operation-stats.mjs",
+      "sha256": "753878b02c780f44d0f3f738241cfbd6abd07944ccd521d98f08d45401a8b512"
+    },
+    {
+      "path": "prototype/ordnance-art.mjs",
+      "sha256": "ed08bdbf581a36b5121143523bd56b83e7bb730c49fe268e69e8d8e9a9d676d1"
+    },
+    {
+      "path": "prototype/outpost-contacts.mjs",
+      "sha256": "395230e6f839dd2360656770c1addb6b58af15407bc11f3d07e43b18c3b5e544"
+    },
+    {
+      "path": "prototype/outpost-fixtures.mjs",
+      "sha256": "f45d61041ba032cccc098902a115f937f57c2fe09ae0f8bf0959534fce05a7b6"
+    },
+    {
+      "path": "prototype/outpost-structure.mjs",
+      "sha256": "3d98756f8b636c1faf3766a4efa6ae25a0b4a046c949e88cfe89bba29b158863"
+    },
+    {
+      "path": "prototype/ovomorph.mjs",
+      "sha256": "ea38ba9e809eb60df130c295706add3654cf36b62075536bf72a080eb74e590c"
+    },
+    {
+      "path": "prototype/passives.mjs",
+      "sha256": "6b1f86e979b563c2897ad438d8d450d4ce1c3a6db18986f1a874db320a41eda7"
+    },
+    {
+      "path": "prototype/pattern-audio.mjs",
+      "sha256": "149f52a63da9ba1250b1141010b811ada3a70e5fe6bf4e7d74d6c5a1643c1816"
+    },
+    {
+      "path": "prototype/progression.mjs",
+      "sha256": "f8006de2bc0017306c72a7a827f1af99be498604d76d3dfcefa10f8178947f18"
+    },
+    {
+      "path": "prototype/quartiers-art-v144.mjs",
+      "sha256": "e8f9fce4e352bfa6832d1ecb12f541fe7327710606c059a85789b6ce8111b45d"
+    },
+    {
+      "path": "prototype/quartiers-cartes-v144.mjs",
+      "sha256": "85a138a0274c21690ca4641ec43ce1b33de40613a0b480d81679170c0d81f921"
+    },
+    {
+      "path": "prototype/quartiers-derelict-v144.mjs",
+      "sha256": "7c14062b2b618ea1007eed797fafef95f4941f3f7de52f14f615740cbdb9b453"
+    },
+    {
+      "path": "prototype/quartiers-survies-v144.mjs",
+      "sha256": "bdabcb87236f9590f4aa54306ae13faeac710ac83bae7a4d639ac8a6d124f423"
+    },
+    {
+      "path": "prototype/quartiers-v144.mjs",
+      "sha256": "d1ac19ebab910b156d6eb4df90f066bca62e17d803bd8976abba4d55768cffda"
+    },
+    {
+      "path": "prototype/queen-art.mjs",
+      "sha256": "f4504266cf3abbf2fdabc4877b06df7af12e0c26b429576e0caf8cfdc3b82368"
+    },
+    {
+      "path": "prototype/queen-chamber.mjs",
+      "sha256": "455a0ca6b569969bf0e3d23c6312157ce5cda29ba3546006d0c0f5b89a7b6a3c"
+    },
+    {
+      "path": "prototype/queen-site.mjs",
+      "sha256": "d6a7bcc54c62bfbaa56ba7ad6135cb72ce089a702913f6cb98afc50c2192a13b"
+    },
+    {
+      "path": "prototype/radar.mjs",
+      "sha256": "560f3cb1f7f5ed4b1fbfbd85b79f5b1c48419a47bcbf9c977d3e2d65731571ee"
+    },
+    {
+      "path": "prototype/radio-audio.mjs",
+      "sha256": "d9016f9150dbab9c967ed7ebade8f794df8ee1b979ab3775fd6ef0382bb33c68"
+    },
+    {
+      "path": "prototype/rain.mjs",
+      "sha256": "700ae1f4b4e48becc31c1cb3e9c49510b3dfcf10dc11ad0fbf64efec140c51af"
+    },
+    {
+      "path": "prototype/render-bounds.mjs",
+      "sha256": "30dfccf9ec6af830638539c3019a010935b97af177e5d313d571e68588f25a33"
+    },
+    {
+      "path": "prototype/requisitions.mjs",
+      "sha256": "007e72d718b438cf44b148dfa714bdfee9b5e41976c31eca5a1ff4e6d9653d77"
+    },
+    {
+      "path": "prototype/rules.mjs",
+      "sha256": "5994ca5ea387d50aa90e825377bdf9c12d9f66015e0d5f60e70b99e654afee52"
+    },
+    {
+      "path": "prototype/save.mjs",
+      "sha256": "8a46b2371ad51284009363eb6c9e08b9c9e6c4b15d9f28193cf50dc355762e66"
+    },
+    {
+      "path": "prototype/seegson-art.mjs",
+      "sha256": "3cef01bdc9fd05b618fed9d6366a9b269b98e4c703a42fc39e25ca77cd04c386"
+    },
+    {
+      "path": "prototype/seegson-contract.mjs",
+      "sha256": "e56a48ace9422d29a25677908e27e7f57ac7fa0ee0bb471b6a6f3ce34bef8df2"
+    },
+    {
+      "path": "prototype/sensing-view.mjs",
+      "sha256": "4304fece6c93ddc6949275362720d1e94858158971db03573d8a924e9aaefbd1"
+    },
+    {
+      "path": "prototype/sensing.mjs",
+      "sha256": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407"
+    },
+    {
+      "path": "prototype/sentry.mjs",
+      "sha256": "363f34ab9ae895d755a1db0e60941817e2cc7256f9a47c20cebca0d89a777e54"
+    },
+    {
+      "path": "prototype/smartgun-crew.mjs",
+      "sha256": "432c55f066abd674d79c580e62be911e22aab6359cc3e847e0a6d69a455e5d12"
+    },
+    {
+      "path": "prototype/spitter-art.mjs",
+      "sha256": "d03b773510d5926b66ca659943badb0f4d72bf2f4832b68a52f60200c1e097d5"
+    },
+    {
+      "path": "prototype/success-stats.mjs",
+      "sha256": "28781ab2b6d09536c5b0b8d3449c6e749d04a70c49597685d4e1e0f456eae1d3"
+    },
+    {
+      "path": "prototype/survie-butin-v143.mjs",
+      "sha256": "3a59156f39972da6d8afcea5527d8ede5fbb06871107d83115a96531ca68836b"
+    },
+    {
+      "path": "prototype/survie-courte-v143.mjs",
+      "sha256": "b72ed994d79cb8e3e64203e1ccc7231fe6e81405923c5de05654e5bd4f9ceb0a"
+    },
+    {
+      "path": "prototype/survie-evenements-v143.mjs",
+      "sha256": "302e529c06cee4e4d3187a13148ca088556d7e25fe244adbb811206b3f144468"
+    },
+    {
+      "path": "prototype/survie-genre2-v143.mjs",
+      "sha256": "5df1424479271d29039cd1aa0333a63992adfc2c29689893c500d67b3bfe3ea6"
+    },
+    {
+      "path": "prototype/survie-largage-v143.mjs",
+      "sha256": "958ccccdbf43262248dfcdfc991847f0660a16470d76a81ee09bd130bf52349a"
+    },
+    {
+      "path": "prototype/survie-lieux-v143.mjs",
+      "sha256": "ceb66ce6250c79e8edb18903b69a2cf25e1b7cdb7392e8db483a1833c8ebc367"
+    },
+    {
+      "path": "prototype/survie-ordres-v143.mjs",
+      "sha256": "8249aba614af9de31908bad89cac6790874029146a2e56be5d7666f8961a0aaa"
+    },
+    {
+      "path": "prototype/survie-purge-v143.mjs",
+      "sha256": "7107f760ed3dd3087d761629a01f39b218ed04fe7f56f98f2fcc71a63220e7b0"
+    },
+    {
+      "path": "prototype/survie-v143-panel.mjs",
+      "sha256": "9e60ca1c927f29c4c5f9d44212a69dffa74e80b887fe10ce075b134fe0bc3ca0"
+    },
+    {
+      "path": "prototype/survival-guide.mjs",
+      "sha256": "260c479e338ea6f60d0d1f3db9ba13f4e7a0aec759365b2553ca96234a158e1f"
+    },
+    {
+      "path": "prototype/survival-offers.mjs",
+      "sha256": "60db1a43701624f4655dfed53c44e173fab13098f2b7bb4075e9f19c2b2dbf1f"
+    },
+    {
+      "path": "prototype/survival-report.mjs",
+      "sha256": "5bcaf17996e5dd3c46ac0fdee500983b3d31ac62c3ccfca21f1d9e6f5ea63892"
+    },
+    {
+      "path": "prototype/survival-samples.mjs",
+      "sha256": "dce376a96672b4bd6dbd9745d27b6d1963a653d0f526b3def46678258a41e4d3"
+    },
+    {
+      "path": "prototype/survival-sector.mjs",
+      "sha256": "ee332544246a8c78b8f1f48bf695c39dafb143bb00504b629a263adb8f6e7f47"
+    },
+    {
+      "path": "prototype/survival.mjs",
+      "sha256": "8ee965014d992115669a2275c2de898523773a0c0892abab97a891ad7043bd26"
+    },
+    {
+      "path": "prototype/tactical-targeting.mjs",
+      "sha256": "f3cfbdf2df7c84db40c9b00882d72ca1f899c1b612c007630024eebf660b608f"
+    },
+    {
+      "path": "prototype/terrain-cache.mjs",
+      "sha256": "9a95da89e403beee6ebf7b934985b2bb5bfedad29cda9ebd5054b9e209509161"
+    },
+    {
+      "path": "prototype/terrain-v144.mjs",
+      "sha256": "9477c010b54380e4462ff530fcec3c441abc91a6697379e89476ba56812c4684"
+    },
+    {
+      "path": "prototype/utility-art.mjs",
+      "sha256": "fb2f88aea710f5df592aff0c4c975f8375b922a95c10b037137cad15e9bbfa33"
+    },
+    {
+      "path": "prototype/utility-evolutions.mjs",
+      "sha256": "0f75ec3c69eed07e45335a973161ff186c2603ed41e6167aeea17354e025f72d"
+    },
+    {
+      "path": "prototype/vehicle-audio-v156.mjs",
+      "sha256": "916f638df91e962620f38495485df05671b587e5191f514d5e204225cb61c92d"
+    },
+    {
+      "path": "prototype/view.mjs",
+      "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+    },
+    {
+      "path": "prototype/warrior.mjs",
+      "sha256": "16ff6ecac36e4fbcbed06915eb30477595494a6b40722936d91b2bd7e8a75d88"
+    },
+    {
+      "path": "prototype/weapon-evolutions.mjs",
+      "sha256": "54aad275db3daf820ca0771b1a37111f22772b4d8952f4e43e5a3021f67f6cbb"
+    },
+    {
+      "path": "prototype/weather-audio-v155.mjs",
+      "sha256": "ca071b0bf0ac5f3dd920e23d43a93ff2306da4800c29b5d8e43c6d82bb3c5d14"
+    },
+    {
+      "path": "prototype/world-alert.mjs",
+      "sha256": "b2d38f4785392f2d270859c383673c1df94ef3c22ca493f4768de570b4f0e45b"
+    },
+    {
+      "path": "prototype/world-apres-v1.mjs",
+      "sha256": "2aefc006da457f7d7efe0f44d50d4dc1e35e86316f24c582e72e2f8ca6cafcca"
+    },
+    {
+      "path": "prototype/world-apres.mjs",
+      "sha256": "caae3b1581429ee3531d4751eeb690fadfe9b19deb4cb3805fdcf7a4047fa8e0"
+    },
+    {
+      "path": "prototype/world-atmosphere-art.mjs",
+      "sha256": "9d2356ce4f20871f8fee456d6b02d97a556bde678638e95994dd903255dee992"
+    },
+    {
+      "path": "prototype/world-atmosphere.mjs",
+      "sha256": "d3ed15350b64b678b48bd01419348da5656a3d2b5c9c5d166c7fcc9338dbe384"
+    },
+    {
+      "path": "prototype/world-auriga.mjs",
+      "sha256": "74977d8eac295fe8095ad5a6e43e8cd5b8b8adc275e107648358ee09262a5094"
+    },
+    {
+      "path": "prototype/world-base.mjs",
+      "sha256": "4711b6799f0adaecf7f81175c4c541a3fb2c07ee41ff13591658d5ea8cae81eb"
+    },
+    {
+      "path": "prototype/world-boarding-art.mjs",
+      "sha256": "ab6fc413124111630b88a462441f82ee4140b1a27a1a88d9fabcb7bd2b6796af"
+    },
+    {
+      "path": "prototype/world-career.mjs",
+      "sha256": "20a2ea17204b212bbd3db7070758f2e0b177804e755c1c0499879b82e274c0d5"
+    },
+    {
+      "path": "prototype/world-civilian-art.mjs",
+      "sha256": "2173d0c01906546622591c6a00a79f711aa91cd0ea74ea53856b7502a7ed38c0"
+    },
+    {
+      "path": "prototype/world-civilians.mjs",
+      "sha256": "e95e2e578a8045151c7d374d160c5ff8a9a56fb4363a9f448f638bb764d2daa6"
+    },
+    {
+      "path": "prototype/world-colony-art.mjs",
+      "sha256": "fc780fbddff69f674006cf2961bf156ef81db1515d413c5255f75c20b0dd7b9d"
+    },
+    {
+      "path": "prototype/world-colony.mjs",
+      "sha256": "a80246cf206f2feec35426e8f682df18c3328ae83d78f7e20f7af222e31a86bc"
+    },
+    {
+      "path": "prototype/world-contacts.mjs",
+      "sha256": "29d7e603b621d729a00e0c5d357722fe2bfef07e983a8a7bd2f313602af4f7c5"
+    },
+    {
+      "path": "prototype/world-convoy-art.mjs",
+      "sha256": "3ffb5e648ec1df69aaeed0205a6676e618f17e452435c13a55dc183fc0993497"
+    },
+    {
+      "path": "prototype/world-convoy.mjs",
+      "sha256": "2145884d6ff7beba5031e49dbdb46de4941769b10981363f6177e3dce3518cc9"
+    },
+    {
+      "path": "prototype/world-cooling-v156.mjs",
+      "sha256": "bc06ef8362ba27fd2eaadb61b02c49429b528b391f98bfbbb25a4701bca20561"
+    },
+    {
+      "path": "prototype/world-crew-art.mjs",
+      "sha256": "42cc567e3c0939b46ffc2131469a276fd883d9747730466cc566517625c803da"
+    },
+    {
+      "path": "prototype/world-crowd-art.mjs",
+      "sha256": "a2fdc2be2d4a875f07a1c77bd439b6010c3179887322d750d96257b282feb3d3"
+    },
+    {
+      "path": "prototype/world-defense-art.mjs",
+      "sha256": "c9c6f51869647c6904be45287a19443192946c372b9f148e9eeac59b15a57837"
+    },
+    {
+      "path": "prototype/world-defense.mjs",
+      "sha256": "97d599e4b498dcda9624aad8fd08eacdceccdf6e306cebc20698bc51f7a43fec"
+    },
+    {
+      "path": "prototype/world-director.mjs",
+      "sha256": "87d8bc895bd55cb0ee36f00c837ea0d992c58a37bcf36214e04e9bf0c07e0949"
+    },
+    {
+      "path": "prototype/world-driver-art.mjs",
+      "sha256": "c2adaca114fac99ef5ff9148c25d6b49aae8ed5af6290bd4279eb5578ba01698"
+    },
+    {
+      "path": "prototype/world-driver.mjs",
+      "sha256": "05dda9ab43683be99057c2dd76c5e779e73155b111162f564c09f49e6c8cba28"
+    },
+    {
+      "path": "prototype/world-ending-art.mjs",
+      "sha256": "08ec88a97e29a797db1ec793d901b96f861a727e936cec894eac0b464e03edca"
+    },
+    {
+      "path": "prototype/world-ending.mjs",
+      "sha256": "d6add7cc3d89b12e89277d49bc23b4e18c7c963e865315b95e437b51ad5acc5b"
+    },
+    {
+      "path": "prototype/world-engine.mjs",
+      "sha256": "7c6cc7a808acb0aaaf19dd1a9e95961bc3f071406d7db42a85af17d85f66f417"
+    },
+    {
+      "path": "prototype/world-freeplay.mjs",
+      "sha256": "b8b6609bb2b81128bb52eaa7bd55e2679bff8ae527d8e380459e7a1aa05aac4c"
+    },
+    {
+      "path": "prototype/world-freight-art.mjs",
+      "sha256": "588978564024b4a73f4510487e2d3e4056d25fb3dcaa6489f47852271614afcd"
+    },
+    {
+      "path": "prototype/world-freight-passage.mjs",
+      "sha256": "1dc90f195806c52d435f5c50a898a6266d39b6e2b28a3091e55e8d0f6b9e71b6"
+    },
+    {
+      "path": "prototype/world-freight.mjs",
+      "sha256": "41b22932530d19d3e3640509ed289f1b42b9238ffbe6a0f23d27dcc2badb1879"
+    },
+    {
+      "path": "prototype/world-frontier-art.mjs",
+      "sha256": "f4314041393cec487868b167ad32946c5aefdf0b8b4e6592f0632343704e6e19"
+    },
+    {
+      "path": "prototype/world-frontier.mjs",
+      "sha256": "14591af5b2709adab7b87cfe50641ebd0c21402f3098f79860183db600fb39ff"
+    },
+    {
+      "path": "prototype/world-generator-art.mjs",
+      "sha256": "75e0d0c4b4c471de2a0d0043595cb6adceef4efd5c50075cb63464457c0fe124"
+    },
+    {
+      "path": "prototype/world-generator.mjs",
+      "sha256": "91f03d53d8a3b1e91b157beddaa346d1b9bece16223b65ee905b1a3c93a92620"
+    },
+    {
+      "path": "prototype/world-grid-art.mjs",
+      "sha256": "67677bf49616a6439a6a36db6c2cf1cb6e59b876971afb283cde8c0ee7034886"
+    },
+    {
+      "path": "prototype/world-grid.mjs",
+      "sha256": "ff849a352142102370967a8c259da9f538e90a1b236d4980bfa51bd43257b4c5"
+    },
+    {
+      "path": "prototype/world-hadley.mjs",
+      "sha256": "cbd70092e602477bc89d36723f501e2ff80259e961429ae616cabd6d71e9feab"
+    },
+    {
+      "path": "prototype/world-horde.mjs",
+      "sha256": "54fa5df727d912886c68fc55a31b9ad85aab5286a459822214c0e3061970b10e"
+    },
+    {
+      "path": "prototype/world-incident-art.mjs",
+      "sha256": "3a7714ff54b0cb957d0f9360d39e36f9ec1bf961cecb814f3c6156921b564f97"
+    },
+    {
+      "path": "prototype/world-incident.mjs",
+      "sha256": "05e7e79093d7ba9cb46bfba7138a6457a078bc415e3d6e8a6655cd84022ffb98"
+    },
+    {
+      "path": "prototype/world-loader-art.mjs",
+      "sha256": "9b3e7a8fc64b2faec68a79a326e72408c2d03d8617f709a0d188f6ac04cfc530"
+    },
+    {
+      "path": "prototype/world-loader-combat.mjs",
+      "sha256": "53088aae286e4bbb72fc01b1422e9cef461b6a5d799a4b97ceea55adf43875ab"
+    },
+    {
+      "path": "prototype/world-maintenance.mjs",
+      "sha256": "86ea194b907fa4b09762daf1401fa0840a9db3798bb7262cc9670e131cc3e0e2"
+    },
+    {
+      "path": "prototype/world-medevac-art.mjs",
+      "sha256": "0fde22d54f35e0b98f066a8b4909c2b1350cea667d15431955f9448a5f5a698a"
+    },
+    {
+      "path": "prototype/world-medevac.mjs",
+      "sha256": "2c869a13c09dce86d1b83fe037e27a309f96ca79ea637518779c05cca8bb3955"
+    },
+    {
+      "path": "prototype/world-morale.mjs",
+      "sha256": "5d7a1b36628c6f9bdac8d4822bff8e3b9f15db44d858c49c977122ed34d879bb"
+    },
+    {
+      "path": "prototype/world-pack.mjs",
+      "sha256": "a96885b6bf2a2bebc4bd7ec9ada9dda8ec4b80c5b22afa081b479b4ec553b283"
+    },
+    {
+      "path": "prototype/world-progression.mjs",
+      "sha256": "c588d950b3623ad5a554500d0b206a05cecea6fce3945ae4a16f1f169bcfbea0"
+    },
+    {
+      "path": "prototype/world-prometheus.mjs",
+      "sha256": "71f14d0638944970b144876857dc8953de706830154d55eaba2dd6b35c80a509"
+    },
+    {
+      "path": "prototype/world-recovery.mjs",
+      "sha256": "35f3c5d94f30ae18e73dc4eeca398f76c7be44ab0c8a8fa5f9538e3e47b8e87c"
+    },
+    {
+      "path": "prototype/world-relief-art.mjs",
+      "sha256": "9b9462c6402fd015e493fab2c13ba932591a7d9d19a9f60baabd3a370a6607df"
+    },
+    {
+      "path": "prototype/world-relief.mjs",
+      "sha256": "35fa501d6cb5fd2ac3372f21bac76ceab0995585e418c64f4ab2475b95fce724"
+    },
+    {
+      "path": "prototype/world-renaissance.mjs",
+      "sha256": "6f8bbfc1953d5e9c65f6308b656ac2dab2bcefd538982587200826cd5734b40a"
+    },
+    {
+      "path": "prototype/world-render.mjs",
+      "sha256": "77f47b6661053d2cad318c9a54aee31b6edd2e2224008b4d11bca9700d3fe69e"
+    },
+    {
+      "path": "prototype/world-rewards.mjs",
+      "sha256": "9760b2affdf1e98e193a6c9840e3c3a8cabeb41d0681ecc2d65344ea488a6919"
+    },
+    {
+      "path": "prototype/world-romulus-huggers.mjs",
+      "sha256": "0fef72f125fbf79669dc8fdcb6799dd137c40509d6baad76175d0d4fdb95efdc"
+    },
+    {
+      "path": "prototype/world-settlement.mjs",
+      "sha256": "a7a689f7a657fc3fc736c20b94c2653f0c7c5b4e027dcbbdc01a5ac4cb3081a2"
+    },
+    {
+      "path": "prototype/world-signals.mjs",
+      "sha256": "546335d8e5f79bf92c8fbe692ec6cf5e5f7bb34359645cb650999d2fff793b8f"
+    },
+    {
+      "path": "prototype/world-site-layout.mjs",
+      "sha256": "98b70d58ad6d7f813a9f545255ff6843dc50c8e49767532bcf148228225a2d0b"
+    },
+    {
+      "path": "prototype/world-sites.mjs",
+      "sha256": "2a572b0ff742ffd3d0623cf6ceb746be94d7d90151d85fb9e633605f6b828ddf"
+    },
+    {
+      "path": "prototype/world-space-audio.mjs",
+      "sha256": "b143a2aa8fd59a3b91ae6b7164fe8061736b1222110303cae975cf35ce027ead"
+    },
+    {
+      "path": "prototype/world-specialists.mjs",
+      "sha256": "32a0da485de2fb2f9d6f27ba66cca6fdb78c20e58306ca636a1a7411cbb5a5fa"
+    },
+    {
+      "path": "prototype/world-squad.mjs",
+      "sha256": "fe96a8b66977d39e191e7ac9ca80f516c370271eb256b36ec3acd8846299cfa9"
+    },
+    {
+      "path": "prototype/world-storm-art.mjs",
+      "sha256": "56686b706b907d941ad2ad5f10208bf3e4ba630d417f4e7ac3fba05fd3df3faa"
+    },
+    {
+      "path": "prototype/world-stretcher-art.mjs",
+      "sha256": "908c4025d30b193cf37d2cd659427c9d21faa835c617694c8f3a972863951c18"
+    },
+    {
+      "path": "prototype/world-stretcher.mjs",
+      "sha256": "1b19ac75a33e74899840ef84378e5e7105fd04cd2e5af2e3ef93ad3040da22c4"
+    },
+    {
+      "path": "prototype/world-swimmer.mjs",
+      "sha256": "4423ff30d5473956e94247c3a340aa73b60d50672bb3c177c2face3ced580dc6"
+    },
+    {
+      "path": "prototype/world-team-art.mjs",
+      "sha256": "60b1ff3180698b2ea01242d77d4a4380e2a293b92e0a377013402c59d9bde7ef"
+    },
+    {
+      "path": "prototype/world-tracker.mjs",
+      "sha256": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8"
+    },
+    {
+      "path": "prototype/world-uplink-v155.mjs",
+      "sha256": "8b2b6f6b1dd8fa5096aa163e5d0a764f769fa82d72c440c9d19ef47ec3396840"
+    },
+    {
+      "path": "prototype/world-vehicle-fx-v156.mjs",
+      "sha256": "9486c756ab8d7c4f9c6bd3c1bf123d0cd42b202036edb8c8924f15f75ab12fa7"
+    },
+    {
+      "path": "prototype/world-vehicles.mjs",
+      "sha256": "a3fec744696c62a13d951b8faa41afb1fff1a970daae9407e816ddfd141b3f37"
+    },
+    {
+      "path": "prototype/world-view.mjs",
+      "sha256": "755d288686d3f7026609b712c13d42e91aa784282501f87b317007c2ce72090f"
+    },
+    {
+      "path": "prototype/world-works-art.mjs",
+      "sha256": "7811392d1e680758d952fccf4e19c3ebea8358935ebb2a24db0c01b004f99d7b"
+    },
+    {
+      "path": "prototype/world-works.mjs",
+      "sha256": "a16d247ed758f1982eff70a5272b5d68a722167c9bb28d65e4503f86ead6efe2"
+    },
+    {
+      "path": "scripts/build_standalone.py",
+      "sha256": "8dbef733512f191acf457a9814a3aab9f10ae7f120372b176dfc10a48f463b92"
+    },
+    {
+      "path": "scripts/build_web.py",
+      "sha256": "1579e213839a78975bb07bf4f1044dd691cf3be7d8640b3c92cec55a47ba16b7"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/build_web.py"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.793,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 3.057,
+      "stdout": "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Accueil.html — 162 modules, 276 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 2.839,
+      "stdout": "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Marine.html — 112 modules, 305 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.069,
+      "stdout": "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.636,
+      "stdout": "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Individuels.html — 72 modules, 253 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.996,
+      "stdout": "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor.html — 162 modules, 749 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.982,
+      "stdout": "/workspace/scratch/7cd5a431ff17/v169-build/Aliens-Survivor-Expeditions.html — 215 modules, 518 ressources de module\n",
+      "stderr": ""
+    }
+  ],
+  "browserValidated": false,
+  "changedInputs": [],
+  "sequentialBuildChildPeakRssKiB": 452772,
+  "pages": [
+    {
+      "entry": "accueil.html",
+      "file": "Aliens-Survivor-Accueil.html",
+      "bytes": 374382252
+    },
+    {
+      "entry": "galerie-marine.html",
+      "file": "Aliens-Survivor-Marine.html",
+      "bytes": 366139038
+    },
+    {
+      "entry": "galerie-creatures.html",
+      "file": "Aliens-Survivor-Creatures.html",
+      "bytes": 6290004
+    },
+    {
+      "entry": "galerie-individuels.html",
+      "file": "Aliens-Survivor-Individuels.html",
+      "bytes": 362118681
+    },
+    {
+      "entry": "index.html",
+      "file": "Aliens-Survivor.html",
+      "bytes": 440617107
+    },
+    {
+      "entry": "expedition.html",
+      "file": "Aliens-Survivor-Expeditions.html",
+      "bytes": 414858952
+    }
+  ],
+  "standaloneTotalBytes": 1964406034
+}

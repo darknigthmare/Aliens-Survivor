@@ -1,0 +1,158 @@
+{
+  "version": 169,
+  "baseCommit": "1e7af1d78674fe41b3b3af18d73e1fb4721b2d95",
+  "baseTree": "d8d287b19663dd13b0319fe533c6695169d6c52b",
+  "passed": true,
+  "method": "Read every original tool PNG and every ordered input from disk; hash input and output bytes; compare selected source and repository copies directly as byte strings. PIL was used read-only for alpha/dimension measurements.",
+  "checksPerformed": {
+    "originalOutputsRead": 9,
+    "selectedByteComparisons": 7,
+    "orderedReferenceReads": 32,
+    "historicalFilesRead": 392
+  },
+  "historicalBaseVerification": {
+    "matchedGitBlobs": 392,
+    "method": "The baseline pin capture compared each file to the V168 Git blob using sha1(blob header plus file bytes), then retained its SHA256. The SHA256 values were checked again at assembly.",
+    "baselinePinRecordSha256": "9303630f969a09da904bb352a73b5759f4956fc9bd4d6fbf52f0a04f173ae784"
+  },
+  "deliveryReceipts": [
+    {
+      "name": "v169-root-delivery.json",
+      "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-root-delivery.json",
+      "sha256": "4c53d554e9e69a4bddef814459a9cc031672a699436b7a9bba92890f77c78da9",
+      "bytes": 40437
+    },
+    {
+      "name": "v169-synth-delivery.json",
+      "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-synth-delivery.json",
+      "sha256": "1eca5c60cc42d3c994354bc8e6cac338bd2735a0c838be73abd417390327a84c",
+      "bytes": 32023
+    },
+    {
+      "name": "v169-colon-delivery.json",
+      "originalLocalPath": "/workspace/scratch/7cd5a431ff17/v169-colon-delivery.json",
+      "sha256": "ce763652251f8ecda434bfa3d78cd15e4bccece3668f5caab71731e9584d19df",
+      "bytes": 19286
+    }
+  ],
+  "attempts": [
+    {
+      "attemptId": "v169-apone-east-01",
+      "orderedReferenceSha256": [
+        "cfdcf9003417c2220ec4ac29b532b691e446039eb1105a065ca30acd99f5b8f9",
+        "ab65e6d83c6170f621d5442b765fb74b158cbee3e9f35962b49f166e4645eebc",
+        "c48720010d90d226c56970299e0280683d4da9a3101201f39026aaa446736497",
+        "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519",
+        "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e"
+      ],
+      "sourceOutputSha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f",
+      "sourceOutputBytes": 1082899,
+      "selectedPath": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "selectedSha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f",
+      "bytesEqual": true
+    },
+    {
+      "attemptId": "v169-apone-west-01",
+      "orderedReferenceSha256": [
+        "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f",
+        "ab65e6d83c6170f621d5442b765fb74b158cbee3e9f35962b49f166e4645eebc",
+        "c48720010d90d226c56970299e0280683d4da9a3101201f39026aaa446736497",
+        "ebbfdabc2206f7257e53e68a587008e5b293ffa9b88312b57fc197eb6dbe75c6",
+        "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4"
+      ],
+      "sourceOutputSha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5",
+      "sourceOutputBytes": 1219866,
+      "selectedPath": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "selectedSha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5",
+      "bytesEqual": true
+    },
+    {
+      "attemptId": "v169-synth-east-01",
+      "orderedReferenceSha256": [
+        "6b07f94da4528be516ba9ae15b033b0dea5ada1e3250af5b58e2b6534ab8bd83",
+        "d14231558032d83961af3e1ec144fb507f231cdfc668f44a56e99498b02fcaeb",
+        "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+        "e2c0e45116e9c61ab5eedd3b1f5f3321a208f8567232e05da756e5b6b8855152"
+      ],
+      "sourceOutputSha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+      "sourceOutputBytes": 1827988,
+      "selectedPath": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "selectedSha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+      "bytesEqual": true
+    },
+    {
+      "attemptId": "v169-synth-west-01",
+      "orderedReferenceSha256": [
+        "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+        "6b07f94da4528be516ba9ae15b033b0dea5ada1e3250af5b58e2b6534ab8bd83",
+        "d14231558032d83961af3e1ec144fb507f231cdfc668f44a56e99498b02fcaeb",
+        "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c"
+      ],
+      "sourceOutputSha256": "3fc674dc5ed5fa0f4ce6397ba21a616aeba763cd11b803b7f9459075349c8238",
+      "sourceOutputBytes": 1843738,
+      "selectedPath": null
+    },
+    {
+      "attemptId": "v169-synth-west-02",
+      "orderedReferenceSha256": [
+        "3fc674dc5ed5fa0f4ce6397ba21a616aeba763cd11b803b7f9459075349c8238",
+        "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+      ],
+      "sourceOutputSha256": "509ddf601a22b137c6aa352cf98c727639a49dd38b3f0797f90f9c474ffde7b7",
+      "sourceOutputBytes": 1886251,
+      "selectedPath": null
+    },
+    {
+      "attemptId": "v169-synth-west-03",
+      "orderedReferenceSha256": [
+        "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa",
+        "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c",
+        "d14231558032d83961af3e1ec144fb507f231cdfc668f44a56e99498b02fcaeb"
+      ],
+      "sourceOutputSha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad",
+      "sourceOutputBytes": 1856406,
+      "selectedPath": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "selectedSha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad",
+      "bytesEqual": true
+    },
+    {
+      "attemptId": "v169-colon-east-01",
+      "orderedReferenceSha256": [
+        "cb85a4cec1b3fa2c380af481b9f3ea1be572e1a7a2c633ec0f6c01bd2ae0dea3",
+        "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f"
+      ],
+      "sourceOutputSha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34",
+      "sourceOutputBytes": 1682995,
+      "selectedPath": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "selectedSha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34",
+      "bytesEqual": true
+    },
+    {
+      "attemptId": "v169-colon-west-01",
+      "orderedReferenceSha256": [
+        "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34",
+        "cb85a4cec1b3fa2c380af481b9f3ea1be572e1a7a2c633ec0f6c01bd2ae0dea3",
+        "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c"
+      ],
+      "sourceOutputSha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee",
+      "sourceOutputBytes": 1734959,
+      "selectedPath": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "selectedSha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee",
+      "bytesEqual": true
+    },
+    {
+      "attemptId": "v169-mantis-west-01",
+      "orderedReferenceSha256": [
+        "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d",
+        "0d4cc0964042d841f7a512ce470dd67a18bf9e618bc541228a6eabf540ad6dd1",
+        "a6dadc19b69a0a2ab0333505ebadb7df824b127e997622e118e44c7adf98c871",
+        "172cdcc085f2c3619dc0a878fbb70cbbe561f459db84e72a02d91abe1baeee48"
+      ],
+      "sourceOutputSha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150",
+      "sourceOutputBytes": 1753986,
+      "selectedPath": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "selectedSha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150",
+      "bytesEqual": true
+    }
+  ]
+}

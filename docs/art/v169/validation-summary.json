@@ -1,0 +1,154 @@
+{
+  "version": 169,
+  "passed": true,
+  "baseCommit": "1e7af1d78674fe41b3b3af18d73e1fb4721b2d95",
+  "baseTree": "d8d287b19663dd13b0319fe533c6695169d6c52b",
+  "prototypeSha256": "0c261e1b3921baacb317ea500a4ce91523454e6434f8267b868e3a0f6b77c0c3",
+  "results": {
+    "localNodeTests": 1988,
+    "localNodeFiles": 231,
+    "localNodeFailures": 0,
+    "localNodeLogSha256": "feba0f4ef7ce56b0e30375e2b2771fb32d23b58fdba871623a161904a6447b53",
+    "pythonIndividualValidations": 25,
+    "pythonDocumentValidations": 2,
+    "pythonValidations": 27,
+    "nativeScenes": 17,
+    "nativeLoadingTransitions": 4,
+    "galleryCases": 14,
+    "webBuilds": 1,
+    "standalonePages": 6,
+    "standaloneBytes": 1964406034,
+    "newAssetHashChecks": 42,
+    "standaloneModuleSourceChecks": 729,
+    "webRuntimeModuleChecks": 14,
+    "bundledDestinationChecks": 323,
+    "historicalDestinationsPreserved": 314,
+    "historicalFileHashChecks": 392,
+    "exactPromptAndOutputChecks": 9,
+    "orderedReferenceChecks": 32,
+    "localDocumentLinks": 499
+  },
+  "generation": {
+    "toolCalls": 9,
+    "generatedOutputs": 9,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 7,
+    "newRuntimePngs": 7,
+    "notSelectedAfterQa": 2,
+    "pendingReviewOutputs": 0
+  },
+  "accounting": {
+    "entries": 266,
+    "distinctSubjects": 176,
+    "uniquePaths": 253,
+    "runtimeEligibleEntries": 258,
+    "inspectionOnlyEntries": 7,
+    "briefingEntries": 1,
+    "routedEntries": 265,
+    "unroutedEntries": 1,
+    "assetPngs": 831,
+    "newPngs": 7,
+    "heroThreeQuarter": [
+      4,
+      25
+    ],
+    "npcThreeQuarter": [
+      6,
+      16
+    ],
+    "enemyThreeQuarter": [
+      40,
+      94
+    ]
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v169/node-validation.json",
+      "sha256": "063203d36c109d4e543a216e229edbf7fa45a62dff4b1ee744eeed663b844732"
+    },
+    {
+      "path": "docs/art/v169/python-validation.json",
+      "sha256": "24e366bc9afb126a28d2588031b20033bfd128a73752625e820f151ecbf02929"
+    },
+    {
+      "path": "docs/art/v169/document-validation.json",
+      "sha256": "01f10fb596541abbc5a98332f73fb4184af3b579a72956234102e57e84411e12"
+    },
+    {
+      "path": "docs/art/v169/runtime-audit-current.json",
+      "sha256": "0d4e2c4f093c8cbf750b487462ab2ba26171c6a97560f2a4d9ed5480181aa369"
+    },
+    {
+      "path": "docs/art/v169/characters-runtime-review.json",
+      "sha256": "16a1e0bd26b9a846a76d389a5fb947ee47d4e3f356266e10f15ad1ecb22fcfe9"
+    },
+    {
+      "path": "docs/art/v169/build-execution.json",
+      "sha256": "0f10198e72fe4b308f47f7bfeb2543ee1dff51094e64f18bf9f6eefaf745f5e1"
+    },
+    {
+      "path": "docs/art/v169/build-validation.json",
+      "sha256": "240001f814129bc4354f1b5099891d03e4bb04d3c5e691ac3ea2544912e36c58"
+    },
+    {
+      "path": "docs/art/v169/navigation-bundled.json",
+      "sha256": "9460e2642326fb9c9ade16c51e351d45ac2871718a69dc17e5d6adc04a1799a6"
+    },
+    {
+      "path": "docs/art/v169/gallery-dom-checks.json",
+      "sha256": "003951d8a6cfeabbe207e2439c3debcd3ae5ca084564ddbf7f241ea45e205542"
+    },
+    {
+      "path": "docs/art/v169/gallery-visual-review.json",
+      "sha256": "8494b076ec4e468d9f70cb057e065a9f2a39ebe645edebbe4957bb1af878d301"
+    },
+    {
+      "path": "docs/art/v169/delivery-proof-execution.json",
+      "sha256": "a9eb6aa06ac05c413654305d5993bb48b2a2a6cb777d433a8d7430b592752aa2"
+    },
+    {
+      "path": "docs/art/v169/workflow-validation.json",
+      "sha256": "25c2416974e4b9bbb48f8bd9f3a6be45f420aa3abc90e05dfae7af617e0634c0"
+    },
+    {
+      "path": "docs/art/v169/source-output-verification.json",
+      "sha256": "74187caf9390eecde5755f30f62490569fafc5fdcc1451e20bf2451424a7570a"
+    },
+    {
+      "path": "docs/art/v169/selection-review.json",
+      "sha256": "cfb6c6b0690eeeebe7c92ab2e5caa0c77289820769d44f4cfa64a8715cfc30a2"
+    },
+    {
+      "path": "docs/art/v169/references.json",
+      "sha256": "385e983512c15b4fd0bcf9ce034df4d9b1945435745b9a855ee376e4d6fda08c"
+    }
+  ],
+  "rootVisualReview": {
+    "inspected": [
+      "hero-apone-states.png",
+      "hero-synth2122-states.png",
+      "colon-rescue-states.png",
+      "mantis-directions.png"
+    ],
+    "findings": [
+      "Seven authored silhouettes rendered with their native ratio and useful-height targets.",
+      "Apone keeps the rifle flash at the emitted muzzle; the synthetic holds the prod without a duplicate weapon.",
+      "Idle depth probes separated after review; final hero boards re-inspected.",
+      "Rescue/loss markers and old/new/fallback Mantis views inspected.",
+      "Electric arc remains a ground-plane gameplay effect; no new tip-following bolt or full action animation claimed."
+    ]
+  },
+  "retainedInitialFindings": [
+    "document-validation-initial.json records a missing summary link before that file was written; final document validation passes.",
+    "delivery-proof-execution.json retains a wrong expected mission identifier in the first navigation fixture and the corrected successful check.",
+    "characters-runtime-review.json records the idle-scene fixture adjustment; runtime sources remained unchanged during the full suite and builds."
+  ],
+  "scope": "Fresh local validation of rebuilt V169 from verified V168; no prior unrecovered V169 result reused.",
+  "limitations": [
+    "Seven static views; no new complete animation cycle or artistic 1:1 approval.",
+    "Camera targets and contact landmarks are visual approximations, not calibrated 3D or canonical metres.",
+    "Native Canvas and declared DOM fixtures; no browser/device/human playtest.",
+    "These receipts validate local sources and builds. GitHub CI and live deployment status are checked separately."
+  ]
+}

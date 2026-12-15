@@ -21,7 +21,7 @@ import {SEEGSON_MISSION, BATON, SEEGSON_UPGRADES, STATION, stationGrid, stationI
 import {crewAllowed,defaultCrew} from "./smartgun-crew.mjs";
 import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,replenishFieldCase} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
-import {signalField} from "./field-cues.mjs";
+import {signalField,rememberPrimaryMeleeEffect} from "./field-cues.mjs";
 import {UTILITY_EVOLUTIONS,isEmpTarget,isAcidShot,acidShieldActive,expireUtilityState,empChain,addUtilityEffect} from "./utility-evolutions.mjs";
 import {GENERAL_PASSIVES,GENERAL_PASSIVE_IDS,generalRank,generalDamageFactor,mentorshipFactor,pickupFactor,awarenessTicks,composureFactor,mobilityFactor,generalIntervalFactor,healingAmount,tacticalCharges,logisticsReloadFactor,logisticsCrateFactor,ricochetChance,initialPassiveState,recoveryPerTick,defensiveTerrainFactor,precisionRangeFactor,precisionPierce,stabilizerSpreadFactor} from "./passives.mjs";
 import {SENSING,sensorDetects,sensingRange,beginSensorTick,finishSensorTick} from "./sensing.mjs";
@@ -1288,7 +1288,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
       if(evolved)launchFlareOrbit(s,power,rank,point=>floor(s.grid,point.x,point.y)&&clearLine(s.grid,p,point));
       else s.zones.push({x:target.x,y:target.y,r:36,damage:power,until:s.tick+180+rank*30,nextTick:s.tick+1,kind:"flare",lightRadius:100});
     }else if(w.pattern){
-      firePattern(s,w,target,power,a,range,rank,evolved,id);
+      firePattern(s,w,target,power,a,range,rank,evolved,id,state===p);
     }else{
       const offsets=id==="weapon_m41a"&&evolved?[-.12,0,.12]:[0];
       const spread=id==="weapon_m56"?(random(s)-.5)*.18*stabilizerSpreadFactor(rank):0;
@@ -1299,7 +1299,7 @@ function fireWeapon(s,id,state,evolved,manualReload=false){
   if(!state.ammo&&!state.reload)state.reload=reloadTicks(s,w,id);
 }
 // v1.25 : motifs de tir des armes de la franchise (franchise-arsenal.mjs). Adaptation de gameplay.
-function firePattern(s,w,target,power,a,range,rank,evolved,id){
+function firePattern(s,w,target,power,a,range,rank,evolved,id,isPrimary=false){
   const p=s.p,precision=w.passive==="passive_precision"?precisionPierce(rank):0;
   const shot=(q,speed,extra={})=>{
     const pierce=(extra.pierce??0)+precision;
@@ -1324,7 +1324,11 @@ function firePattern(s,w,target,power,a,range,rank,evolved,id){
     if(evolved&&s.zones.length<300)s.zones.push({x:target.x,y:target.y,r:30,damage:Math.ceil(power/2),until:s.tick+90,nextTick:s.tick+1,sourceWeapon:id});
   }else if(w.pattern==="melee"){
     const half=w.half+(evolved?.6:0),reach=range+(evolved?24:0);
-    if(s.effects.length<300)s.effects.push({x:p.x,y:p.y,angle:a,range:reach,half,until:s.tick+10,kind:"prod"});
+    if(s.effects.length<300){
+      const effect={x:p.x,y:p.y,angle:a,range:reach,half,until:s.tick+10,kind:"prod"};
+      s.effects.push(effect);
+      if(isPrimary&&id==="weapon_cattle_prod")rememberPrimaryMeleeEffect(s,effect,id);
+    }
     for(const e of s.enemies){const delta=Math.atan2(Math.sin(Math.atan2(e.y-p.y,e.x-p.x)-a),Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a));
       if(e.dead||dist(p,e)>reach+e.r||Math.abs(delta)>half||!clearLine(s.grid,p,e))continue;
       hurtEnemy(s,e,power,p);
