@@ -13,7 +13,7 @@ import {APRES_WORLDS} from "./world-apres.mjs";
 import {MONDE_QUARTIERS, GRAMMAIRES_MONDE, MONDES_QUARTIERS_IDS, mondeQuartiersAdmis, mondePlan, mondeQuartier, validerMondeQuartiers,
   activerMondeQuartiers, activerMondeQuartiersVue, mondeQuartiersParDefaut, mondeQuartiersCreer, mondeQuartiersValide, mondeAcces, mondeObscur,
   mondeProche, mondeGeste, mondeParcours, mondePorteBloque, scellementMondeRefus, stepMondeQuartiers, mondeQuartiersRegistre, dessinerMondeQuartiers,
-  demiLargeursMesurees} from "./monde-quartiers-v144.mjs";
+  demiLargeursMesurees, activerMondeAppuis, mondeAppuisParDefaut, appuiEnService} from "./monde-quartiers-v144.mjs";
 
 const MONDES = [hadley, hadleyHorde, ...otherWorlds, ...APRES_WORLDS];
 const monde = id => MONDES.find(w => w.id === id);
@@ -80,8 +80,8 @@ test("chaque monde de campagne a un plan en quartiers valide : noyau, grammaire 
 
 test("le registre est celui du code", () => {
   assert.deepEqual(data.worlds, mondeQuartiersRegistre(MONDES));
-  const {source, status, visual, ...valeurs} = R;
-  assert.deepEqual(data.values, valeurs); assert.deepEqual(data.source_values, source);
+  const {source, sourceMoteur, status, visual, ...valeurs} = R;
+  assert.deepEqual(data.values, valeurs); assert.deepEqual(data.source_engine_values, sourceMoteur); assert.deepEqual(data.source_values, source);
   assert.deepEqual(data.grammars, GRAMMAIRES_MONDE);
   assert.equal(data.productionReady, false); assert.equal(data.browser_status, "not_seen_in_browser");
   const portes = data.worlds.flatMap(w => w.zones.flatMap(k => k.doors.map(() => w.id)));
@@ -422,14 +422,13 @@ const fury = monde("fury161");
 const seuls = (s, zone, garder = []) => { for (const e of s.enemies) if (e.zone === zone && !garder.includes(e)) e.hp = 0; };
 const sceller = (s, id) => s.mondeQuartiers.scellees.push({id, pv: R.portePv, reste: R.porteTenue});
 
-test("décision 64 : chiffres des flaques et de la vapeur, ceux du registre de terrain convertis ; aucun point d'appui", () => {
+test("décision 64 : chiffres des flaques et de la vapeur, ceux du registre de terrain convertis", () => {
   const S = R.source, m = WARRIOR_METRES_PER_PIXEL;
   assert.deepEqual([R.flaqueChance, R.flaqueMax, R.flaqueDegatsJoueur, R.flaqueDegatsEnnemi], [S.flaqueChance, S.flaqueMax, S.flaqueDegatsJoueur, S.flaqueDegatsEnnemi]);
   assert.deepEqual([R.flaqueRayon, R.flaqueExclusion, R.flaqueDuree, R.flaqueIntervalle], [S.flaqueRayon * m, S.flaqueExclusion * m, S.flaqueTicks / TICK, S.flaqueIntervalle / TICK]);
   assert.deepEqual([R.vapeurDuree, R.vapeurDelai, R.vapeurIntervalle, R.vapeurPortee, R.vapeurPoussee, R.conduiteDemi],
     [S.vapeurTicks / TICK, S.vapeurDelaiTicks / TICK, S.vapeurIntervalle / TICK, S.vapeurPortee * m, S.vapeurPoussee * m, S.conduiteDemi * m]);
   assert.deepEqual([R.vapeurDemiAngle, R.vapeurDegatsJoueur, R.vapeurDegatsEnnemi], [S.vapeurDemiAngle, S.vapeurDegatsJoueur, S.vapeurDegatsEnnemi]);
-  assert.equal(Object.hasOwn(S, "soclePortee"), false);
 });
 
 test("décision 64 : portes de Fiorina 161, de l'Auriga, de la Renaissance et de Hadley ; ni épave, ni ruche, ni « Après »", () => {
@@ -571,4 +570,85 @@ test("décision 64 : dessin BLOCKOUT des flaques, des conduites et du jet, sans 
   const noms = t.appels.map(a => a[0]), textes = t.appels.filter(a => a[0] === "fillText").map(a => a[1]);
   assert.ok(noms.includes("ellipse")); assert.ok(noms.includes("arc")); assert.ok(!noms.includes("drawImage"));
   assert.ok(textes.some(x => /^ACIDE · 5 s/.test(x))); assert.ok(textes.some(x => /^VAPEUR · 2 s/.test(x))); assert.ok(textes.some(x => /^CONDUITE · PRESSION 3 s/.test(x)));
+});
+
+// ---- Points d'appui (§12, 15 décembre 2026) --------------------------------------------------------------
+// Partie avec plan et points d'appui allumés, comme le fait la vue.
+const partieAppuis = world => { activerMondeQuartiers(true); activerMondeAppuis(true); try { return beginWorld(world); } finally { activerMondeQuartiers(false); activerMondeAppuis(false); } };
+const avecAppuis = f => { activerMondeAppuis(true); try { return f(); } finally { activerMondeAppuis(false); } };
+
+test("point d'appui : chiffres de la sentinelle des Survies (socle du registre de terrain, tir de core.mjs), convertis", () => {
+  const S = R.source, m = WARRIOR_METRES_PER_PIXEL, valeurs = Object.assign({}, ...terrain.elements.map(e => e.values));
+  assert.deepEqual([S.soclePortee, S.sentinelleTicks, S.sentinelleMunitions], [valeurs.soclePortee, valeurs.sentinelleTicks, valeurs.sentinelleMunitions]);
+  assert.deepEqual([R.appuiPortee, R.appuiDuree, R.appuiMunitions], [S.soclePortee * m, S.sentinelleTicks / TICK, S.sentinelleMunitions]);
+  const core = fs.readFileSync(new URL("./core.mjs", import.meta.url), "utf8");
+  assert.ok(core.includes("damage:turret.damage ?? 7") && core.includes("turret.interval??18") && core.includes("const turnPerTick = Math.PI / 30"));
+  assert.deepEqual([R.appuiDegats, R.appuiIntervalle, R.appuiRotation], [R.sourceMoteur.sentinelleDegats, R.sourceMoteur.sentinelleIntervalleTicks / TICK, R.sourceMoteur.sentinelleRotationParPas * TICK]);
+  assert.deepEqual(data.source_engine_values, {...R.sourceMoteur});
+});
+
+test("point d'appui : posé sur un lieu nommé du plan, hors noyau, dans un bloc ou un dédale, loin des accès", () => {
+  const poses = MONDES.flatMap(w => (mondePlan(w)?.appuis ?? []).map(a => [w.id, a.id, a.nom]));
+  assert.deepEqual(poses.map(([w]) => w).filter((v, i, l) => l.indexOf(v) === i), ["hadley", "hadley-horde", "fury161", "nostromo", "sevastopol", "auriga"]);
+  for (const w of MONDES) for (const a of mondePlan(w)?.appuis ?? []) assert.ok(getZone(w, a.zone).landmarks.some(l => l.label === a.nom && l.x === a.x && l.y === a.y), a.id);
+  assert.match(refuse(nostromo, p => { p.zones.find(q => q.id === "nostromo-b").appui.x = 0; p.zones.find(q => q.id === "nostromo-b").appui.y = 0; }), /point d'appui dans un mur|collé/);
+  assert.match(refuse(nostromo, p => { const a = p.zones.find(q => q.id === "nostromo-b").appui; p.zones.find(q => q.noyau).appui = a; }), /point d'appui hors d'un bloc ou d'un dédale, ou dans le noyau/);
+  const reg = data.worlds.flatMap(w => w.zones.filter(z => z.strongpoint).map(z => z.strongpoint.name));
+  assert.ok(reg.includes("Atelier") && reg.includes("Opérations"));
+});
+
+test("point d'appui : option appuis=0 et interrupteur éteint par défaut ; rien proposé sans lui", () => {
+  assert.equal(mondeAppuisParDefaut(), false);
+  const vue = q => { const r = activerMondeQuartiersVue(new URLSearchParams(q)); const a = mondeAppuisParDefaut(); activerMondeQuartiers(false); activerMondeAppuis(false); return [r, a]; };
+  assert.deepEqual(vue(""), [true, true]); assert.deepEqual(vue("appuis=0"), [true, false]); assert.deepEqual(vue("quartiers=0"), [false, false]);
+  const s = partie(nostromo), a = mondePlan(nostromo).appuis.find(k => k.zone === "nostromo-b");
+  placer(s, "nostromo-b", a.x + 1, a.y);
+  assert.notEqual(mondeProche(nostromo, s)?.genre, "appui");
+  assert.equal(mondeGeste(nostromo, s, {type: "quartier", genre: "appui", id: a.id}), "");
+  assert.equal(s.mondeQuartiers.appuis, undefined);
+});
+
+test("point d'appui : activé d'un geste, il tire sur la créature proche, puis s'arrête épuisé après sa durée", () => {
+  const s = partieAppuis(nostromo), q = s.mondeQuartiers, a = mondePlan(nostromo).appuis.find(k => k.zone === "nostromo-b");
+  const modele = structuredClone(ennemiDe(s, "nostromo-b"));
+  placer(s, "nostromo-b", a.x + 1, a.y); seuls(s, "nostromo-b");
+  const action = avecAppuis(() => nearbyAction(nostromo, s));
+  assert.equal(action.genre, "appui"); assert.match(action.label, /^Activer · Point d'appui · Atelier/);
+  avecAppuis(() => interact(nostromo, s));
+  assert.equal(q.appuis.length, 1); assert.ok(appuiEnService(q.appuis[0]));
+  assert.equal(q.appuis[0].reste, R.appuiDuree); assert.equal(q.appuis[0].munitions, R.appuiMunitions);
+  // Une créature à portée et en vue : la sentinelle se tourne, puis tire à sa cadence.
+  const e = {...modele, x: a.x - 3, y: a.y, hp: 1000, zone: "nostromo-b"}; s.enemies.push(e);
+  avecAppuis(() => avancer(nostromo, s, 1));
+  const tirs = R.appuiMunitions - q.appuis[0].munitions;
+  assert.ok(tirs >= 2 && tirs <= Math.ceil(1 / R.appuiIntervalle), "cadence " + tirs);
+  assert.equal(e.hp, 1000 - tirs * R.appuiDegats);
+  // Hors de portée (au-delà de appuiPortee) : aucun tir, même aligné et prêt.
+  Object.assign(q.appuis[0], {prochain: 0}); e.zone = "ailleurs"; const avant = q.appuis[0].munitions;
+  avecAppuis(() => stepMondeQuartiers(nostromo, s, 1 / 60)); assert.equal(q.appuis[0].munitions, avant, "créature hors de sa zone");
+  e.zone = "nostromo-b";
+  // La sauvegarde relit l'état ; un état abîmé est refusé (points de vie de la créature remis dans les bornes du moteur).
+  // (la créature ajoutée à la main est retirée : le moteur refuse une liste d'ennemis qui n'est pas celle du monde)
+  s.enemies = s.enemies.filter(k => k !== e);
+  assert.deepEqual(decodeWorld(encodeWorld(s), nostromo).mondeQuartiers, q);
+  const abime = modifier => { const k = JSON.parse(encodeWorld(s)); modifier(k.mondeQuartiers); return decodeWorld(JSON.stringify(k), nostromo); };
+  assert.equal(abime(k => { k.appuis[0].munitions = R.appuiMunitions + 1; }), null);
+  assert.equal(abime(k => { k.appuis[0].id = "inconnu"; }), null);
+  assert.equal(abime(k => { k.appuis = []; }), null);
+  // Fin de la durée : épuisé, plus aucun tir, et pas de seconde activation.
+  e.hp = 0; avecAppuis(() => avancer(nostromo, s, R.appuiDuree));
+  assert.equal(appuiEnService(q.appuis[0]), false);
+  assert.match(avecAppuis(() => mondeProche(nostromo, s)).label, /épuisé$/);
+  avecAppuis(() => interact(nostromo, s)); assert.equal(q.appuis.length, 1); assert.equal(q.appuis[0].reste, 0);
+});
+
+test("point d'appui : une ancienne sauvegarde reprend sans point d'appui en service ; dessin BLOCKOUT sans image", () => {
+  const s = partieAppuis(nostromo);
+  const relue = decodeWorld(encodeWorld(s), nostromo);
+  assert.equal(Object.hasOwn(relue.mondeQuartiers, "appuis"), false, "sans point d'appui en service");
+  const a = mondePlan(nostromo).appuis.find(k => k.zone === "nostromo-b"); placer(s, "nostromo-b", a.x, a.y + 2);
+  s.mondeQuartiers.appuis = [{id: a.id, reste: 42, munitions: 30, cap: 0.5, prochain: 0}];
+  const t = toile(); dessinerMondeQuartiers(t, {x: 0, y: 0, w: 80, h: 60, scale: 10}, nostromo, s, 800, 600);
+  const noms = t.appels.map(x => x[0]), textes = t.appels.filter(x => x[0] === "fillText").map(x => x[1]);
+  assert.ok(!noms.includes("drawImage")); assert.ok(textes.includes("POINT D'APPUI · Atelier · 42 s · 30 tirs"));
 });

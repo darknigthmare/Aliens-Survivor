@@ -10,7 +10,7 @@ qu'une partie créée sans l'interrupteur de la vue ne porte pas les quartiers, 
 champ se relit, et que les tests du lot existent. Aucune dépendance externe.
 Ce validateur ne déclare ni équilibrage, ni performance, ni fidélité visuelle, ni essai en navigateur.
 """
-import json, re, subprocess, sys
+import json, math, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +34,7 @@ for path in data.get("modules", []) + data.get("tests", []) + [data.get("source_
 if data.get("save", {}).get("fields") != ["mondeQuartiers"]: errors.append("SAUVEGARDE : CHAMP mondeQuartiers")
 if len(data.get("limits", [])) < 6 or len(data.get("not_coded", [])) < 3: errors.append("LIMITES ET PARTS NON CODÉES À DÉCLARER")
 if len(data.get("validation", {}).get("checks", [])) < 6: errors.append("VALIDATION : SIX CONTRÔLES AU MOINS")
-if [r.get("id") for r in data.get("rules", [])] != ["porte", "obscurite", "generateur", "acces", "repere", "flaque", "vapeur"]: errors.append("RÈGLES : SEPT ATTENDUES")
+if [r.get("id") for r in data.get("rules", [])] != ["porte", "obscurite", "generateur", "acces", "repere", "flaque", "vapeur", "appui"]: errors.append("RÈGLES : HUIT ATTENDUES")
 
 # ---- Règles chiffrées : celles du registre de terrain, converties ---------------------------------------
 source = {k: v for e in terrain.get("elements", []) for k, v in e.get("values", {}).items()}
@@ -54,7 +54,16 @@ attendu = {"gestePortee": src.get("gestePortee", 0) * 0.048, "generateurPortee":
            "vapeurDuree": src.get("vapeurTicks", 0) / 60, "vapeurDelai": src.get("vapeurDelaiTicks", 0) / 60, "vapeurIntervalle": src.get("vapeurIntervalle", 0) / 60,
            "vapeurPortee": src.get("vapeurPortee", 0) * 0.048, "vapeurPoussee": src.get("vapeurPoussee", 0) * 0.048, "conduiteDemi": src.get("conduiteDemi", 0) * 0.048,
            "vapeurDemiAngle": src.get("vapeurDemiAngle"), "vapeurDegatsJoueur": src.get("vapeurDegatsJoueur"), "vapeurDegatsEnnemi": src.get("vapeurDegatsEnnemi")}
-if "soclePortee" in src or "soclePortee" in values: errors.append("POINT D'APPUI : NON PORTÉ, AUCUN CHIFFRE ATTENDU")
+# Points d'appui (15 décembre 2026) : sentinelle fixe sur socle des Survies (registre de terrain) et tir de la
+# sentinelle du moteur des Survies (core.mjs), relus dans le code source.
+core = (ROOT / "prototype/core.mjs").read_text(encoding="utf8")
+moteur = data.get("source_engine_values", {})
+for key, needle in (("sentinelleDegats", "damage:turret.damage ?? 7"), ("sentinelleIntervalleTicks", "circuitInterval(turret.interval??18"), ("sentinelleRotationParPas", "const turnPerTick = Math.PI / 30")):
+    if needle not in core: errors.append(f"SENTINELLE DES SURVIES : « {needle} » ABSENT DE core.mjs")
+if moteur.get("sentinelleDegats") != 7 or moteur.get("sentinelleIntervalleTicks") != 18 or not proche(moteur.get("sentinelleRotationParPas"), math.pi / 30):
+    errors.append("SENTINELLE DES SURVIES : CHIFFRES DU MOTEUR")
+attendu.update({"appuiPortee": src.get("soclePortee", 0) * 0.048, "appuiDuree": src.get("sentinelleTicks", 0) / 60, "appuiMunitions": src.get("sentinelleMunitions"),
+                "appuiDegats": moteur.get("sentinelleDegats"), "appuiIntervalle": moteur.get("sentinelleIntervalleTicks", 0) / 60, "appuiRotation": moteur.get("sentinelleRotationParPas", 0) * 60})
 for key, value in attendu.items():
     if not proche(values.get(key), value): errors.append(f"VALEUR {key} : {values.get(key)}, ATTENDU {value}")
 if set(values) - set(attendu) - {"revision", "metresParPixel", "pasParSeconde"}: errors.append("VALEURS : CHIFFRE SANS ORIGINE DÉCLARÉE")
@@ -77,8 +86,8 @@ const reprises = anciennes.filter(([id, texte]) => { const s = decodeWorld(texte
 const neuves = mondes.filter(w => JSON.stringify(beginWorld(w).mondeQuartiers) !== JSON.stringify(mondeQuartiersCreer(w))).map(w => w.id);
 const relues = mondes.filter(w => !w.apres).filter(w => !decodeWorld(encodeWorld(beginWorld(w)), w)?.mondeQuartiers).map(w => w.id);
 activerMondeQuartiers(false);
-const {source, status, visual, ...values} = MONDE_QUARTIERS;
-console.log(JSON.stringify({worlds: mondeQuartiersRegistre(mondes), values, source, status, visual, grammars: GRAMMAIRES_MONDE, ids: mondes.map(w => w.id),
+const {source, sourceMoteur, status, visual, ...values} = MONDE_QUARTIERS;
+console.log(JSON.stringify({worlds: mondeQuartiersRegistre(mondes), values, source, sourceMoteur, status, visual, grammars: GRAMMAIRES_MONDE, ids: mondes.map(w => w.id),
   invalides: mondes.map(w => [w.id, validerMondeQuartiers(w).raisons]).filter(([, r]) => r.length), defaut, reference, reprises, neuves, relues,
   vehicules: mondes.flatMap(w => w.vehicles.map(v => v.zone)), constantes: [WARRIOR_METRES_PER_PIXEL, TICK]}));
 """], cwd=ROOT, capture_output=True, text=True)
@@ -88,7 +97,7 @@ if probe.returncode != 0:
 else:
     code = json.loads(probe.stdout)
     if code["worlds"] != worlds: errors.append("MONDES : REGISTRE ET CODE DIFFÈRENT")
-    if code["values"] != values or code["source"] != src: errors.append("VALEURS : REGISTRE ET CODE DIFFÈRENT")
+    if code["values"] != values or code["source"] != src or code.get("sourceMoteur") != data.get("source_engine_values"): errors.append("VALEURS : REGISTRE ET CODE DIFFÈRENT")
     if code["status"] != "PROVISOIRE" or code["visual"] != "BLOCKOUT": errors.append("STATUTS DU CODE")
     if code["grammars"] != data.get("grammars") or list(code["grammars"]) != terrain.get("grammaires"): errors.append("GRAMMAIRES : CELLES DU REGISTRE DE TERRAIN")
     if code["constantes"] != [mpp, pas]: errors.append("UNITÉS : CONSTANTES DU DÉPÔT DIFFÉRENTES")
@@ -160,7 +169,7 @@ tests = "".join((ROOT / p).read_text(encoding="utf8") for p in data.get("tests",
 for needle in ("registre de terrain", "ancienne sauvegarde", "decodeWorld(encodeWorld(", "parties de référence", "un état abîmé est refusé", "le noyau est toujours éclairé",
                "la ruche est toujours éteinte", "porte sans la largeur du passage", "porte dans un mur", "pas de chemin du noyau à l'extraction", "quartier jamais relié au noyau",
                "aucune issue", "Passage occupé", "trois comptés", "trente secondes", "le retour n'est jamais verrouillé", "quartiers=0", "Extraction réussie", "evenodd", "drawImage",
-               "décision 64", "créature retenue", "ne frappe plus à travers", "flaqueChance", "n'en laisse pas", "conduite hors d'un dédale industriel", "pas de porte dans une épave", "jetsRepos", "ellipse"):
+               "décision 64", "créature retenue", "ne frappe plus à travers", "flaqueChance", "n'en laisse pas", "conduite hors d'un dédale industriel", "pas de porte dans une épave", "jetsRepos", "ellipse", "point d'appui", "appuis=0", "épuisé", "sans point d'appui"):
     if needle not in tests: errors.append(f"TESTS : « {needle} » NON COUVERT")
 
 if errors:

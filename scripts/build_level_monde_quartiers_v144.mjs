@@ -11,8 +11,9 @@ import {MONDE_QUARTIERS, GRAMMAIRES_MONDE, mondeQuartiersRegistre} from "../prot
 
 const url = new URL("../data/level-monde-quartiers.v144.json", import.meta.url);
 const data = JSON.parse(fs.readFileSync(url, "utf8"));
-const {source, status, visual, ...values} = MONDE_QUARTIERS;
+const {source, sourceMoteur, status, visual, ...values} = MONDE_QUARTIERS;
 data.source_values = source;
+data.source_engine_values = sourceMoteur;
 data.values = values;
 data.grammars = GRAMMAIRES_MONDE;
 data.worlds = mondeQuartiersRegistre([hadley, hadleyHorde, ...otherWorlds, ...APRES_WORLDS]);

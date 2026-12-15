@@ -29,8 +29,10 @@
 // la collision du moteur (escouade, civils, nageur, parasites, meute) : ils sont remis à leur place du pas
 // précédent, et un ennemi ne frappe plus à travers elle ; (e) flaques d'acide laissées par une part des
 // créatures tuées, hors grammaire « extérieur » ; (f) conduites de vapeur des dédales industriels, qu'un
-// tir perce. Point d'appui : non porté, ce moteur n'a pas de sentinelle (world-defense.mjs : barricade,
-// générateur, verrou).
+// tir perce. (g) Points d'appui : un socle de sentinelle posé sur un lieu nommé du plan ; le joueur l'active
+// d'un geste (E) et il tire seul sur les créatures de sa zone pendant une durée. Mêmes chiffres que la
+// sentinelle fixe des Survies en quartiers (terrain-v144.mjs, socle) et que le tir de sentinelle de
+// core.mjs, convertis en mètres. Option propre (&appuis=0 pour s'en passer), allumée par la vue.
 import {blocked, clearSight, getZone} from "./world-engine.mjs";
 import {worldContacts, damageWorldContact} from "./world-contacts.mjs";
 import {signalField} from "./field-cues.mjs";
@@ -46,7 +48,11 @@ export const MONDE_QUARTIERS = fige({
     porteLargeurMax: 5, obscurRayon: 150, obscurVoile: 0.72, generateurTicks: 180, generateurPortee: 56,
     flaqueChance: 0.25, flaqueMax: 14, flaqueRayon: 26, flaqueTicks: 720, flaqueIntervalle: 20, flaqueDegatsJoueur: 3, flaqueDegatsEnnemi: 4, flaqueExclusion: 72,
     vapeurTicks: 240, vapeurDelaiTicks: 600, vapeurPortee: 112, vapeurDemiAngle: 0.5, vapeurIntervalle: 15, vapeurDegatsJoueur: 4, vapeurDegatsEnnemi: 6,
-    vapeurPoussee: 14, conduiteDemi: 14}),
+    vapeurPoussee: 14, conduiteDemi: 14,
+    soclePortee: 420, sentinelleTicks: 3600, sentinelleMunitions: 45}),
+  // Valeurs de tir de la sentinelle du moteur des Survies (core.mjs, trackAndFireSentry : dégâts et cadence
+  // par défaut, rotation par pas), qui ne sont pas dans le registre de terrain.
+  sourceMoteur: fige({sentinelleDegats: 7, sentinelleIntervalleTicks: 18, sentinelleRotationParPas: Math.PI / 30}),
   // Valeurs converties, utilisées par le moteur des mondes.
   gestePortee: 56 * 0.048,          // 2,688 m
   portePv: 480,
@@ -76,7 +82,14 @@ export const MONDE_QUARTIERS = fige({
   vapeurDegatsJoueur: 4,
   vapeurDegatsEnnemi: 6,
   vapeurPoussee: 14 * 0.048,        // 0,672 m par blessure
-  conduiteDemi: 14 * 0.048          // 0,672 m
+  conduiteDemi: 14 * 0.048,         // 0,672 m
+  // (g) Point d'appui : sentinelle fixe sur socle des Survies en quartiers.
+  appuiPortee: 420 * 0.048,         // 20,16 m (soclePortee)
+  appuiDuree: 3600 / 60,            // 60 s (sentinelleTicks)
+  appuiMunitions: 45,               // tirs (sentinelleMunitions)
+  appuiDegats: 7,                   // par tir (core.mjs, damage par défaut)
+  appuiIntervalle: 18 / 60,         // 0,3 s entre deux tirs (core.mjs, interval par défaut)
+  appuiRotation: Math.PI / 30 * 60  // 2π rad/s (core.mjs, π/30 par pas)
 });
 export const GRAMMAIRES_MONDE = fige({bloc: "Bloc de vie", exterieur: "Extérieur", dedale: "Dédale industriel", ruche: "Ruche", epave: "Épave"});
 const RAYON_JOUEUR = 0.43, RAYON_ENNEMI = 0.32, RAYON_ALLIE = 0.34; // rayons de collision du moteur des mondes (escouade et civils : 0,34)
@@ -86,12 +99,13 @@ const RAYON_JOUEUR = 0.43, RAYON_ENNEMI = 0.32, RAYON_ALLIE = 0.34; // rayons de
 // axe "v" = battant vertical. La largeur est celle du passage, mesurée de mur à mur sur le plan.
 // conduite : [id, x, y, dx, dy], (dx, dy) = sens du jet, un seul des deux vaut ±1 ; dédale industriel seulement.
 // generateur : [x, y, nom]. repere : [x, y, nom] (ajout v1.44, dessiné en BLOCKOUT).
-const z = (grammaire, extra = {}) => fige({grammaire, eteint: false, generateur: null, portes: fige([]), conduites: fige([]), reperes: fige([]), ...extra});
+// appui : nom d'un lieu nommé du plan, qui devient point d'appui (position lue sur le plan, aucune inventée).
+const z = (grammaire, extra = {}) => fige({grammaire, eteint: false, generateur: null, portes: fige([]), conduites: fige([]), reperes: fige([]), appui: null, ...extra});
 const ZONES = fige({
   // Hadley's Hope (expédition, Survie d'expédition et campagne) : les portes y sont déjà celles du
   // module de défense (verrous posés sur les accès), le courant celui du réseau de la colonie.
   "lv426": z("exterieur"), "traffic": z("bloc"), "block-a": z("bloc", {portes: fige([fige(["block-a-1", "Porte nord de la coursive A", 29.35, 21, "h", 4.9]), fige(["block-a-2", "Porte sud de la coursive A", 29.35, 50, "h", 4.9])])}), "block-b": z("bloc", {portes: fige([fige(["block-b-1", "Porte nord de la coursive B", 29.35, 21, "h", 4.9]), fige(["block-b-2", "Porte sud de la coursive B", 29.35, 50, "h", 4.9])])}), "block-c": z("bloc"),
-  "block-d": z("bloc"), "block-e": z("bloc", {portes: fige([fige(["block-e-1", "Porte nord de la coursive E", 35.35, 20, "h", 4.9]), fige(["block-e-2", "Porte sud de la coursive E", 35.35, 60, "h", 4.9])])}), "operations": z("bloc", {portes: fige([fige(["operations-1", "Porte nord de la coursive des opérations", 35.35, 20, "h", 4.9]), fige(["operations-2", "Porte sud de la coursive des opérations", 35.35, 60, "h", 4.9])])}), "post": z("bloc"), "casino": z("bloc"),
+  "block-d": z("bloc"), "block-e": z("bloc", {portes: fige([fige(["block-e-1", "Porte nord de la coursive E", 35.35, 20, "h", 4.9]), fige(["block-e-2", "Porte sud de la coursive E", 35.35, 60, "h", 4.9])])}), "operations": z("bloc", {appui: "Opérations", portes: fige([fige(["operations-1", "Porte nord de la coursive des opérations", 35.35, 20, "h", 4.9]), fige(["operations-2", "Porte sud de la coursive des opérations", 35.35, 60, "h", 4.9])])}), "post": z("bloc"), "casino": z("bloc"),
   "billy": z("bloc", {reperes: fige([fige([9.5, 5, "Comptoir"]), fige([9.5, 13, "Salle du fond"])])}),
   "service": z("dedale", {conduites: fige([fige(["service-c1", 11, 1.5, 0, 1]), fige(["service-c2", 1.5, 8.5, 1, 0])])}),
   "processor": z("dedale", {conduites: fige([fige(["processor-c1", 70, 1.5, 0, 1]), fige(["processor-c2", 144.5, 98, -1, 0])])}),
@@ -99,7 +113,7 @@ const ZONES = fige({
   "derelict-entry": z("epave", {eteint: true}), "pilot": z("epave", {eteint: true}), "eggs": z("epave", {eteint: true}),
   // Fiorina 161
   "fury-coast": z("exterieur"), "fury-yard": z("exterieur"),
-  "fury-ward": z("bloc", {portes: fige([
+  "fury-ward": z("bloc", {appui: "Réfectoire", portes: fige([
     fige(["fury-ward-1", "Porte du réfectoire", 18.5, 23, "h", 3]),
     fige(["fury-ward-2", "Porte des communications", 43.5, 23, "h", 3])])}),
   "fury-foundry": z("dedale", {eteint: true, generateur: fige([40, 25, "Tableau de la fonderie"]),
@@ -112,7 +126,7 @@ const ZONES = fige({
     fige(["nostromo-a-1", "Porte de l’hypersommeil", 16, 26, "v", 4]),
     fige(["nostromo-a-2", "Porte ouest de l’infirmerie", 33.5, 36, "h", 3]),
     fige(["nostromo-a-3", "Porte est de l’infirmerie", 48, 33, "h", 4])])}),
-  "nostromo-b": z("dedale", {portes: fige([
+  "nostromo-b": z("dedale", {appui: "Atelier", portes: fige([
     fige(["nostromo-b-1", "Porte de l’échelle", 10, 20, "h", 4]),
     fige(["nostromo-b-2", "Porte de l’atelier", 38.5, 28, "h", 5]),
     fige(["nostromo-b-3", "Porte de la réserve", 59, 20, "h", 4])]),
@@ -128,7 +142,7 @@ const ZONES = fige({
     fige(["sev-transit-1", "Porte ouest des quais", 15, 24, "h", 4]),
     fige(["sev-transit-2", "Porte nord de la salle d’attente", 41.5, 17, "h", 5]),
     fige(["sev-transit-3", "Porte sud de la salle d’attente", 41.5, 30, "h", 5])])}),
-  "sev-med": z("bloc", {portes: fige([
+  "sev-med": z("bloc", {appui: "Soins", portes: fige([
     fige(["sev-med-1", "Porte nord des soins", 24, 18, "h", 4]),
     fige(["sev-med-2", "Porte sud des soins", 24, 33, "h", 4]),
     fige(["sev-med-3", "Porte de la morgue", 64, 40, "h", 4])])}),
@@ -141,7 +155,7 @@ const ZONES = fige({
   "prom-airlock": z("bloc"), "prom-basin": z("exterieur"), "prom-gallery": z("epave", {eteint: true}), "prom-chamber": z("epave"),
   // USM Auriga et Betty : accès déjà verrouillés par objectif dans le plan d'origine.
   "auriga-lab": z("bloc"), "auriga-ward": z("bloc"), 
-  "auriga-galley": z("bloc", {portes: fige([fige(["auriga-galley-1", "Porte du puits de l’ascenseur", 42, 16.5, "v", 5])])}),
+  "auriga-galley": z("bloc", {appui: "Poche d’air de service", portes: fige([fige(["auriga-galley-1", "Porte du puits de l’ascenseur", 42, 16.5, "v", 5])])}),
   "auriga-dock": z("dedale", {conduites: fige([fige(["auriga-dock-c1", 9.5, 13.5, 0, 1]), fige(["auriga-dock-c2", 32.5, 21, 1, 0])])}),
   "betty-cargo": z("bloc"), "betty-cockpit": z("bloc"),
   // Station Renaissance : idem.
@@ -196,11 +210,13 @@ export function mondePlan(world) {
         generateur: d.generateur ? {x: d.generateur[0], y: d.generateur[1], nom: d.generateur[2], zone: zone.id} : null,
         portes: d.portes.map(p => porteObjet(p, zone.id)),
         conduites: d.conduites.map(([id, x, y, dx, dy]) => ({id, x, y, dx, dy, zone: zone.id})),
+        appui: d.appui ? (l => l ? {id: zone.id + "-appui", nom: d.appui, x: l.x, y: l.y, zone: zone.id} : {id: zone.id + "-appui", nom: d.appui, x: NaN, y: NaN, zone: zone.id})((zone.landmarks ?? []).find(l => l.label === d.appui)) : null,
         reperes: [...(zone.landmarks ?? []).map(l => ({x: l.x, y: l.y, nom: l.label, origine: "plan"})), ...d.reperes.map(([x, y, nom]) => ({x, y, nom, origine: "v1.44"}))]};
     })
   };
   plan.portes = plan.zones.flatMap(q => q.portes);
   plan.conduites = plan.zones.flatMap(q => q.conduites);
+  plan.appuis = plan.zones.flatMap(q => q.appui ? [q.appui] : []);
   plans.set(world, plan);
   return plan;
 }
@@ -291,6 +307,15 @@ export function validerMondeQuartiers(world, plan = mondePlan(world)) {
       if (blocked(zone, g.x, g.y, RAYON_JOUEUR)) raisons.push(q.id + " : générateur dans un mur");
       if (points.some(p => Math.hypot(p.x - g.x, p.y - g.y) < 3)) raisons.push(q.id + " : générateur collé à un accès ou à un objectif");
     }
+    if (q.appui) {
+      const a = q.appui;
+      if (!Number.isFinite(a.x)) raisons.push(a.id + " : point d'appui sur un lieu nommé absent du plan");
+      else {
+        if (!["bloc", "dedale"].includes(q.grammaire) || q.noyau) raisons.push(a.id + " : point d'appui hors d'un bloc ou d'un dédale, ou dans le noyau");
+        if (blocked(zone, a.x, a.y, RAYON_JOUEUR)) raisons.push(a.id + " : point d'appui dans un mur");
+        if (points.some(p => Math.hypot(p.x - a.x, p.y - a.y) < 3) || q.portes.some(p => distanceSegment(a, ...extremites(p)) < 3)) raisons.push(a.id + " : point d'appui collé à un accès, un objectif ou une porte");
+      }
+    }
     for (const c of q.conduites ?? []) {
       if (ids.has(c.id)) raisons.push(c.id + " : identifiant en double");
       ids.add(c.id); conduites++;
@@ -341,13 +366,19 @@ export function validerMondeQuartiers(world, plan = mondePlan(world)) {
 }
 
 // ---- État -----------------------------------------------------------------------------------------------
-let actif = false;
+let actif = false, appuisActifs = false;
 const mondes = new WeakMap(); // état → monde
 // La vue allume le plan en quartiers ; les simulations et les tests ne l'allument jamais par défaut.
-export const activerMondeQuartiers = reglage => { actif = reglage === true; };
+export const activerMondeQuartiers = reglage => { actif = reglage === true; if (!actif) appuisActifs = false; };
 export const mondeQuartiersParDefaut = () => actif;
+// (g) Points d'appui : option distincte, éteinte par défaut, que la vue allume avec le plan (&appuis=0 pour
+// s'en passer). Éteinte, aucun point d'appui n'est proposé : les parties en quartiers déjà jouées en tests
+// ne changent pas.
+export const activerMondeAppuis = reglage => { appuisActifs = reglage === true; };
+export const mondeAppuisParDefaut = () => appuisActifs;
 export function activerMondeQuartiersVue(query = null) {
   activerMondeQuartiers(query?.get?.("quartiers") !== "0");
+  activerMondeAppuis(actif && query?.get?.("appuis") !== "0");
   return actif;
 }
 export const mondeQuartiersCreer = world => mondeQuartiersAdmis(world) ? {revision: MONDE_QUARTIERS.revision, scellees: [], repos: [], allumes: [], relance: 0} : null;
@@ -363,7 +394,7 @@ const propre = (o, cles) => !!o && typeof o === "object" && !Array.isArray(o) &&
 export function mondeQuartiersValide(world, s) {
   if (!Object.hasOwn(s, "mondeQuartiers")) return true;
   const q = s.mondeQuartiers, plan = mondePlan(world), R = MONDE_QUARTIERS, fini = Number.isFinite;
-  const base = ["revision", "scellees", "repos", "allumes", "relance"], facultatifs = ["flaques", "jets", "jetsRepos"];
+  const base = ["revision", "scellees", "repos", "allumes", "relance"], facultatifs = ["flaques", "jets", "jetsRepos", "appuis"];
   if (!plan || !q || typeof q !== "object" || Array.isArray(q) || !base.every(k => Object.hasOwn(q, k)) ||
       Object.keys(q).some(k => !base.includes(k) && !facultatifs.includes(k)) || q.revision !== R.revision ||
       !Array.isArray(q.scellees) || !Array.isArray(q.repos) || !Array.isArray(q.allumes) ||
@@ -396,6 +427,17 @@ export function mondeQuartiersValide(world, s) {
     for (const j of q[champ]) {
       if (!propre(j, ["id", "reste"]) || percees.has(j.id) || !plan.conduites.some(c => c.id === j.id) || !fini(j.reste) || j.reste <= 0 || j.reste > borne) return false;
       percees.add(j.id);
+    }
+  }
+  // (g) Points d'appui : champ absent d'une sauvegarde antérieure ; sinon une fiche par point déjà activé.
+  if (Object.hasOwn(q, "appuis")) {
+    if (!Array.isArray(q.appuis) || !q.appuis.length) return false;
+    const vus = new Set();
+    for (const a of q.appuis) {
+      if (!propre(a, ["id", "reste", "munitions", "cap", "prochain"]) || vus.has(a.id) || !plan.appuis.some(k => k.id === a.id) ||
+          !fini(a.reste) || a.reste < 0 || a.reste > R.appuiDuree || !Number.isSafeInteger(a.munitions) || a.munitions < 0 || a.munitions > R.appuiMunitions ||
+          !fini(a.cap) || Math.abs(a.cap) > Math.PI || !fini(a.prochain) || a.prochain < 0 || a.prochain > R.appuiIntervalle) return false;
+      vus.add(a.id);
     }
   }
   // Le joueur ne reprend jamais à cheval sur une porte scellée.
@@ -472,6 +514,13 @@ export function mondeProche(world, s) {
     choix = {type: "quartier", genre: "porte", id: porte.id, x: porte.x, y: porte.y, d,
       label: scellee ? "Rouvrir · " + porte.nom : repos ? porte.nom + " · réarmement " + Math.ceil(repos.reste) + " s" : "Sceller · " + porte.nom};
   }
+  const a = appuisActifs && fiche.appui;
+  if (a) {
+    const d = Math.hypot(a.x - p.x, a.y - p.y), etat = q.appuis?.find(k => k.id === a.id);
+    if (d <= R.gestePortee && (!choix || d < choix.d) && clearSight(zone, p, a))
+      choix = {type: "quartier", genre: "appui", id: a.id, x: a.x, y: a.y, d,
+        label: !etat ? "Activer · Point d'appui · " + a.nom : appuiEnService(etat) ? "Point d'appui · " + a.nom + " · en service " + Math.ceil(etat.reste) + " s" : "Point d'appui · " + a.nom + " · épuisé"};
+  }
   const g = fiche.generateur;
   if (g && !q.allumes.includes(s.zone)) {
     const d = Math.hypot(g.x - p.x, g.y - p.y);
@@ -492,6 +541,14 @@ export function mondeGeste(world, s, action) {
   const q = s.mondeQuartiers;
   if (!q || action?.type !== "quartier") return "";
   if (action.genre === "generateur") return action.label;
+  if (action.genre === "appui") {
+    const a = appuisActifs && mondeQuartier(world, s.zone)?.appui;
+    if (!a || a.id !== action.id || q.appuis?.some(k => k.id === a.id)) return a ? action.label : "";
+    // Une seule mise en service par point d'appui et par partie, comme la sentinelle fixe des Survies.
+    (q.appuis ??= []).push({id: a.id, reste: MONDE_QUARTIERS.appuiDuree, munitions: MONDE_QUARTIERS.appuiMunitions, cap: 0, prochain: 0});
+    signalField(s, "power", a.x, a.y);
+    return "Point d'appui · " + a.nom + " en service : " + MONDE_QUARTIERS.appuiDuree + " s, " + MONDE_QUARTIERS.appuiMunitions + " tirs au plus.";
+  }
   const porte = mondePlan(world).portes.find(p => p.id === action.id && p.zone === s.zone);
   if (!porte) return "";
   if (q.scellees.some(e => e.id === porte.id)) { ouvrir(s, q, porte, true); return porte.nom + " rouverte."; }
@@ -549,6 +606,42 @@ function morts(world, s) {
     if (sansFlaque.has(e) || tirageMondeFlaque(s, e) >= R.flaqueChance || !flaqueMondeAdmise(world, s, e.zone, e.x, e.y)) continue;
     (q.flaques ??= []).push({zone: e.zone, x: e.x, y: e.y, reste: R.flaqueDuree});
     if (e.zone === s.zone) signalField(s, "acid", e.x, e.y);
+  }
+}
+// (g) Point d'appui en service : tant qu'il lui reste du temps et des tirs. La fiche reste ensuite (épuisé).
+export const appuiEnService = a => a.reste > 0 && a.munitions > 0;
+const tirsAppui = new WeakMap(); // fiche → dernier tir {x, y, age} pour le trait du dessin (jamais sauvegardé)
+// Règles de tir de la sentinelle des Survies (core.mjs, trackAndFireSentry) : créature vivante la plus
+// proche à portée et en vue directe (une porte scellée coupe la vue), rotation bornée, un tir quand le
+// canon est aligné et la cadence le permet. Le tir porte à l'instant (pas de projectile : écart déclaré).
+// Le temps court partout ; le tir n'a lieu que dans la zone du joueur, comme les flaques et la vapeur.
+function stepAppuis(world, s, dt) {
+  const q = s.mondeQuartiers, R = MONDE_QUARTIERS;
+  if (!q.appuis) return;
+  const plan = mondePlan(world), zone = getZone(world, s.zone);
+  for (const etat of q.appuis) {
+    const trace = tirsAppui.get(etat);
+    if (trace) trace.age += dt;
+    if (!appuiEnService(etat)) continue;
+    etat.reste = Math.max(0, etat.reste - dt);
+    etat.prochain = Math.max(0, etat.prochain - dt);
+    const a = plan.appuis.find(k => k.id === etat.id);
+    if (a.zone !== s.zone || !etat.reste) continue;
+    let cible = null, proche = R.appuiPortee;
+    for (const contact of worldContacts(s)) {
+      const e = contact.enemy, d = Math.hypot(e.x - a.x, e.y - a.y);
+      if (e.zone !== a.zone || e.hp <= 0 || d >= proche || !clearSight(zone, a, e) || mondePorteCoupe(s, zone, a, e)) continue;
+      cible = contact; proche = d;
+    }
+    if (!cible) continue;
+    const e = cible.enemy, voulu = Math.atan2(e.y - a.y, e.x - a.x), arc = Math.atan2(Math.sin(voulu - etat.cap), Math.cos(voulu - etat.cap)), pas = R.appuiRotation * dt;
+    if (Math.abs(arc) > pas) { const c = etat.cap + Math.sign(arc) * pas; etat.cap = Math.atan2(Math.sin(c), Math.cos(c)); continue; }
+    etat.cap = voulu;
+    if (etat.prochain > 0) continue;
+    damageWorldContact(s, cible, R.appuiDegats);
+    etat.munitions--; etat.prochain = R.appuiIntervalle;
+    tirsAppui.set(etat, {x: e.x, y: e.y, age: 0});
+    signalField(s, "sentry", a.x, a.y, voulu);
   }
 }
 const battement = (avant, apres, intervalle) => Math.floor(avant / intervalle + 1e-9) !== Math.floor(apres / intervalle + 1e-9);
@@ -640,6 +733,7 @@ export function stepMondeQuartiers(world, s, dt) {
   } else q.relance = 0;
   stepFlaques(world, s, dt);
   stepVapeur(world, s, dt);
+  stepAppuis(world, s, dt);
 }
 
 // ---- Registre ---------------------------------------------------------------------------------------------
@@ -654,6 +748,7 @@ export function mondeQuartiersRegistre(worlds) {
         generator: k.generateur ? {name: k.generateur.nom, x: k.generateur.x, y: k.generateur.y} : null,
         doors: k.portes.map(p => ({id: p.id, name: p.nom, x: p.x, y: p.y, axis: p.axe, width: p.largeur})),
         pipes: k.conduites.map(c => ({id: c.id, x: c.x, y: c.y, dx: c.dx, dy: c.dy})),
+        strongpoint: k.appui ? {id: k.appui.id, name: k.appui.nom, x: k.appui.x, y: k.appui.y} : null,
         landmarks: k.reperes.map(r => r.nom), added_landmarks: k.reperes.filter(r => r.origine === "v1.44").map(r => ({name: r.nom, x: r.x, y: r.y}))}))};
   });
 }
@@ -737,6 +832,25 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
         ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R.vapeurPortee*e,angle-R.vapeurDemiAngle,angle+R.vapeurDemiAngle);ctx.closePath();ctx.fill();ctx.restore();}
     }
     dessus.push(() => plaque(jet ? "VAPEUR · " + Math.ceil(jet.reste) + " s" : repos ? "CONDUITE · PRESSION " + Math.ceil(repos.reste) + " s" : "CONDUITE", x, y - 14, jet ? "#f4f8fa" : "#bfe2ea"));
+  }
+  // (g) Point d'appui (BLOCKOUT) : salle cadrée autour du lieu nommé, socle carré, canon orienté, trait du
+  // dernier tir ; libellé écrit après le voile.
+  const a = fiche.appui;
+  if (a && Number.isFinite(a.x)) {
+    const etat = q.appuis?.find(k => k.id === a.id), sert = etat && appuiEnService(etat), x = X(a.x), y = Y(a.y), c = sert ? "#7fe0ff" : etat ? "#8a9391" : "#c9b458";
+    if (sert) {
+      ctx.strokeStyle = "rgba(127,224,255,0.25)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.ellipse(x, y, R.appuiPortee * e, R.appuiPortee * e * sy, 0, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.strokeRect(x - 26, y - 20, 52, 40);
+    ctx.fillStyle = "#1d2a30"; ctx.fillRect(x - 7, y - 7, 14, 14);
+    ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.strokeRect(x - 7, y - 7, 14, 14);
+    const cap = etat?.cap ?? 0;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(cap) * 13, y + Math.sin(cap) * 13 * sy); ctx.stroke();
+    const tir = etat && tirsAppui.get(etat);
+    if (sert && tir && tir.age < 0.12) { ctx.strokeStyle = "#fff2a8"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(X(tir.x), Y(tir.y)); ctx.stroke(); }
+    dessus.push(() => plaque(sert ? "POINT D'APPUI · " + a.nom + " · " + Math.ceil(etat.reste) + " s · " + etat.munitions + " tirs"
+      : etat ? "POINT D'APPUI · " + a.nom + " · épuisé" : "POINT D'APPUI · " + a.nom + (appuisActifs ? " · E pour activer" : ""), x, y - 24, c));
   }
   const g = fiche.generateur;
   if (g) {

@@ -8,7 +8,7 @@
     60,
     64
   ],
-  "notes": "Grammaire de quartiers appliquée au moteur des mondes de campagne et d'expédition (world-engine.mjs, world-view.mjs). Aucun plan existant n'est modifié : le module déclare une grammaire par zone, ajoute des repères, pose des portes à sceller dans des goulets des plans existants, éteint certaines zones et verrouille des accès par objectif. Positions et noms sont des créations originales du jeu, choisis d'après la fonction des lieux ; aucun plan publié n'est repris. Toutes les valeurs sont PROVISOIRES. Visuel BLOCKOUT : traits, cadres et libellés. Décision 64 (terrain en campagne) : portes sur Fiorina 161, l'Auriga, la station Renaissance et Hadley ; flaques d'acide hors grammaire « extérieur » ; conduites de vapeur des dédales industriels.",
+  "notes": "Grammaire de quartiers appliquée au moteur des mondes de campagne et d'expédition (world-engine.mjs, world-view.mjs). Aucun plan existant n'est modifié : le module déclare une grammaire par zone, ajoute des repères, pose des portes à sceller dans des goulets des plans existants, éteint certaines zones et verrouille des accès par objectif. Positions et noms sont des créations originales du jeu, choisis d'après la fonction des lieux ; aucun plan publié n'est repris. Toutes les valeurs sont PROVISOIRES. Visuel BLOCKOUT : traits, cadres et libellés. Décision 64 (terrain en campagne) : portes sur Fiorina 161, l'Auriga, la station Renaissance et Hadley ; flaques d'acide hors grammaire « extérieur » ; conduites de vapeur des dédales industriels. Points d'appui (§12, codés le 15 décembre 2026) : cinq lieux nommés du plan (Hadley · Opérations, Fiorina 161 · Réfectoire, Nostromo · Atelier, Sévastopol · Soins, Auriga · Poche d'air de service) reçoivent un socle de sentinelle que le joueur active d'un geste ; option &appuis=0.",
   "status": "PROVISOIRE",
   "visual_status": "BLOCKOUT",
   "rules_status": "tested",
@@ -22,14 +22,14 @@
   "tests": [
     "prototype/monde-quartiers-v144.test.mjs"
   ],
-  "activation": "La vue appelle activerMondeQuartiersVue(query) avant toute création de partie ; beginWorld ajoute alors s.mondeQuartiers. Paramètre d'adresse &quartiers=0 pour s'en passer. Sans cet appel (tests, simulations, validateurs historiques), le champ n'existe pas et aucun crochet n'agit.",
+  "activation": "La vue appelle activerMondeQuartiersVue(query) avant toute création de partie ; beginWorld ajoute alors s.mondeQuartiers. Paramètre d'adresse &quartiers=0 pour s'en passer. Sans cet appel (tests, simulations, validateurs historiques), le champ n'existe pas et aucun crochet n'agit. Points d'appui : option distincte activerMondeAppuis, allumée par activerMondeQuartiersVue sauf &appuis=0 ; éteinte, aucun point d'appui n'est proposé ni activable.",
   "determinism": "Ni générateur de la partie, ni horloge réelle. Positions fixes. Seul tirage : une flaque d'acide pour une part des morts (flaqueChance), par hachage de l'état (pas de la partie, éliminations, position de la mort) ; ce moteur n'a pas de graine de partie.",
   "save": {
     "fields": [
       "mondeQuartiers"
     ],
-    "shape": "{revision, scellees:[{id,pv,reste}], repos:[{id,reste}], allumes:[zone], relance, flaques?:[{zone,x,y,reste}], jets?:[{id,reste}], jetsRepos?:[{id,reste}]}",
-    "legacy": "Une sauvegarde sans le champ est acceptée telle quelle et reprend sans quartiers : ni porte, ni zone éteinte, ni accès verrouillé par ce module. Les verrous d'accès n'ont pas d'état propre : ils se lisent sur les objectifs déjà faits. Les champs flaques, jets et jetsRepos sont facultatifs et n'existent que non vides : une sauvegarde faite avant la décision 64 ne les porte pas et reprend sans flaque ni jet."
+    "shape": "{revision, scellees:[{id,pv,reste}], repos:[{id,reste}], allumes:[zone], relance, flaques?:[{zone,x,y,reste}], jets?:[{id,reste}], jetsRepos?:[{id,reste}], appuis?:[{id,reste,munitions,cap,prochain}]}",
+    "legacy": "Une sauvegarde sans le champ est acceptée telle quelle et reprend sans quartiers : ni porte, ni zone éteinte, ni accès verrouillé par ce module. Les verrous d'accès n'ont pas d'état propre : ils se lisent sur les objectifs déjà faits. Les champs flaques, jets et jetsRepos sont facultatifs et n'existent que non vides : une sauvegarde faite avant la décision 64 ne les porte pas et reprend sans flaque ni jet. Le champ appuis est facultatif et n'existe qu'après la première activation : une sauvegarde antérieure reprend sans point d'appui en service."
   },
   "units": {
     "rule": "Le moteur des mondes travaille en mètres et en secondes. Les règles de data/level-terrain.v144.json sont en pixels et en pas ; elles sont converties par deux constantes du dépôt.",
@@ -71,7 +71,10 @@
     "vapeurDegatsJoueur": 4,
     "vapeurDegatsEnnemi": 6,
     "vapeurPoussee": 14,
-    "conduiteDemi": 14
+    "conduiteDemi": 14,
+    "soclePortee": 420,
+    "sentinelleTicks": 3600,
+    "sentinelleMunitions": 45
   },
   "values": {
     "revision": 1,
@@ -105,7 +108,13 @@
     "vapeurDegatsJoueur": 4,
     "vapeurDegatsEnnemi": 6,
     "vapeurPoussee": 0.672,
-    "conduiteDemi": 0.672
+    "conduiteDemi": 0.672,
+    "appuiPortee": 20.16,
+    "appuiDuree": 60,
+    "appuiMunitions": 45,
+    "appuiDegats": 7,
+    "appuiIntervalle": 0.3,
+    "appuiRotation": 6.283185307179586
   },
   "grammars": {
     "bloc": "Bloc de vie",
@@ -184,6 +193,20 @@
       "name": "Conduite de vapeur",
       "rule": "Un tir du joueur qui traverse une conduite la perce : cône qui blesse et repousse joueur à pied et ennemis en vue directe, à intervalle fixe, pendant vapeurDuree ; puis vapeurDelai avant de la percer à nouveau. Le projectile n'est pas arrêté. Le cône dessiné cache ce qu'il recouvre.",
       "limit": "Grammaire « dédale industriel » seulement ; positions fixes."
+    },
+    {
+      "id": "appui",
+      "name": "Point d'appui",
+      "rule": "Un lieu nommé du plan, dans un bloc ou un dédale hors noyau, porte un socle de sentinelle. Geste d'interaction (E) à portée, à pied, en vue directe : la sentinelle se met en service une fois par partie. Elle vise la créature vivante la plus proche de sa zone, à portée et en vue directe (une porte scellée coupe la vue), tourne vers elle à vitesse bornée et tire quand elle est alignée. Elle s'arrête après sa durée ou sa dernière munition et reste « épuisée ».",
+      "limit": "Un point d'appui par zone au plus, aucun dans le noyau, une ruche, une épave ni à l'extérieur ; à plus de 3 m de tout accès, objectif ou porte. Tir instantané, sans projectile. Ne tire que dans la zone du joueur.",
+      "worlds": [
+        "hadley",
+        "hadley-horde",
+        "fury161",
+        "nostromo",
+        "sevastopol",
+        "auriga"
+      ]
     }
   ],
   "validation": {
@@ -197,7 +220,8 @@
       "chaque quartier relié au noyau une fois ses accès ouverts",
       "les objectifs s'enchaînent sans impasse ; l'extraction est joignable",
       "aucune porte dans une épave",
-      "conduite dans un dédale industriel seulement, sur du sol, jet dégagé sur toute sa portée, à plus de trois mètres de tout accès ou objectif"
+      "conduite dans un dédale industriel seulement, sur du sol, jet dégagé sur toute sa portée, à plus de trois mètres de tout accès ou objectif",
+      "point d'appui sur un lieu nommé existant, dans un bloc ou un dédale hors noyau, sur du sol, à plus de trois mètres de tout accès, objectif ou porte"
     ],
     "seeds": "sans objet : plans fixes, aucun tirage"
   },
@@ -238,6 +262,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Plateforme d’atterrissage",
             "Porte du brise-vent",
@@ -266,6 +291,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Trafic aérien",
             "Liaison orbitale"
@@ -298,6 +324,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Appartements nord",
             "Habitation A1",
@@ -334,6 +361,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Administration",
             "Officiers de permanence",
@@ -353,6 +381,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Magasin de pièces",
             "Bureaux commerciaux",
@@ -372,6 +401,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Réfectoire",
             "Salle de détente",
@@ -408,6 +438,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Bureau Weyland-Yutani",
             "Bureau des concessions",
@@ -446,6 +477,12 @@
             }
           ],
           "pipes": [],
+          "strongpoint": {
+            "id": "operations-appui",
+            "name": "Opérations",
+            "x": 17.5,
+            "y": 81.27000000000001
+          },
           "landmarks": [
             "Chirurgie",
             "Bureau médical",
@@ -469,6 +506,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Guichet",
             "Tri du fret"
@@ -484,6 +522,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Comptoir",
             "Salle du fond"
@@ -510,6 +549,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Salle de jeu",
             "Passerelle du bloc E"
@@ -540,6 +580,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Canalisation · 250 m",
             "Canalisation · 500 m",
@@ -575,6 +616,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Accès de service",
             "Échangeurs de chaleur",
@@ -592,6 +634,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Niveau des conduites",
             "Chambre des cocons",
@@ -608,6 +651,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Ouverture dans la coque",
             "Galerie du pilote"
@@ -623,6 +667,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Siège du pilote fossile",
             "Brèche vers la soute"
@@ -638,6 +683,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Voile au-dessus de la couvée",
             "Alvéoles enfouies"
@@ -682,6 +728,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Plateforme d’atterrissage",
             "Porte du brise-vent",
@@ -710,6 +757,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Trafic aérien",
             "Liaison orbitale"
@@ -742,6 +790,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Appartements nord",
             "Habitation A1",
@@ -778,6 +827,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Administration",
             "Officiers de permanence",
@@ -797,6 +847,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Magasin de pièces",
             "Bureaux commerciaux",
@@ -816,6 +867,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Réfectoire",
             "Salle de détente",
@@ -852,6 +904,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Bureau Weyland-Yutani",
             "Bureau des concessions",
@@ -890,6 +943,12 @@
             }
           ],
           "pipes": [],
+          "strongpoint": {
+            "id": "operations-appui",
+            "name": "Opérations",
+            "x": 17.5,
+            "y": 81.27000000000001
+          },
           "landmarks": [
             "Chirurgie",
             "Bureau médical",
@@ -913,6 +972,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Guichet",
             "Tri du fret"
@@ -928,6 +988,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Comptoir",
             "Salle du fond"
@@ -954,6 +1015,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Salle de jeu",
             "Passerelle du bloc E"
@@ -984,6 +1046,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Canalisation · 250 m",
             "Canalisation · 500 m",
@@ -1019,6 +1082,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Accès de service",
             "Échangeurs de chaleur",
@@ -1036,6 +1100,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Niveau des conduites",
             "Chambre des cocons",
@@ -1052,6 +1117,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Ouverture dans la coque",
             "Galerie du pilote"
@@ -1067,6 +1133,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Siège du pilote fossile",
             "Brèche vers la soute"
@@ -1082,6 +1149,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Voile au-dessus de la couvée",
             "Alvéoles enfouies"
@@ -1132,6 +1200,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Épave de l’EEV",
             "Piste des derricks",
@@ -1148,6 +1217,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Sas météo",
             "Quartier des détenus",
@@ -1181,6 +1251,12 @@
             }
           ],
           "pipes": [],
+          "strongpoint": {
+            "id": "fury-ward-appui",
+            "name": "Réfectoire",
+            "x": 17,
+            "y": 29
+          },
           "landmarks": [
             "Décontamination",
             "Dortoir",
@@ -1227,6 +1303,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Entrée des galeries",
             "Moule à plomb",
@@ -1272,6 +1349,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Rive du lac",
             "Blés cultivés",
@@ -1290,6 +1368,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Porte de la cité",
             "Place des Ingénieurs",
@@ -1306,6 +1385,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Brèche dans la coque",
             "Passerelle"
@@ -1321,6 +1401,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Nef",
             "Études de David",
@@ -1398,6 +1479,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Hypersommeil",
             "Carré de l’équipage",
@@ -1457,6 +1539,12 @@
               "dy": 0
             }
           ],
+          "strongpoint": {
+            "id": "nostromo-b-appui",
+            "name": "Atelier",
+            "x": 28,
+            "y": 15
+          },
           "landmarks": [
             "Échelle du pont A",
             "Atelier",
@@ -1518,6 +1606,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Échelle du pont B",
             "Machines",
@@ -1535,6 +1624,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Sas",
             "Poste de pilotage"
@@ -1590,6 +1680,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Towerlink",
             "Salle d’attente",
@@ -1632,6 +1723,12 @@
             }
           ],
           "pipes": [],
+          "strongpoint": {
+            "id": "sev-med-appui",
+            "name": "Soins",
+            "x": 33,
+            "y": 17
+          },
           "landmarks": [
             "Accueil",
             "Soins",
@@ -1693,6 +1790,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Accès de service",
             "Usine de fluide synthétique",
@@ -1739,6 +1837,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Baie de retour",
             "Rampe extérieure"
@@ -1754,6 +1853,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Rampe du Prometheus",
             "Sous le vent du premier éperon",
@@ -1772,6 +1872,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Porche de la pyramide",
             "Bifurcation des galeries",
@@ -1788,6 +1889,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Seuil monumental",
             "Perspective de la tête sculptée"
@@ -1847,6 +1949,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Registre des cuves",
             "Vestiaire"
@@ -1862,6 +1965,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Commande de quarantaine",
             "Cellules d’observation"
@@ -1886,6 +1990,12 @@
             }
           ],
           "pipes": [],
+          "strongpoint": {
+            "id": "auriga-galley-appui",
+            "name": "Poche d’air de service",
+            "x": 29,
+            "y": 19
+          },
           "landmarks": [
             "Poche d’air de service",
             "Puits de l’ascenseur"
@@ -1916,6 +2026,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Verrou de la passerelle",
             "Embarquement sur la Betty"
@@ -1931,6 +2042,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Treuil des attaches",
             "Rampe du quai"
@@ -1946,6 +2058,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Console de séparation",
             "Fauteuil du pilote"
@@ -2011,6 +2124,7 @@
               "dy": 0
             }
           ],
+          "strongpoint": null,
           "landmarks": [
             "Réserve de cryocarburant",
             "Cadres cryogéniques"
@@ -2035,6 +2149,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Andy · Régulation thermique",
             "Sas de Romulus"
@@ -2059,6 +2174,7 @@
             }
           ],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Rappel du monte-charge",
             "Cabine de fret"
@@ -2090,6 +2206,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Aire de pose",
             "Balise de détresse",
@@ -2111,6 +2228,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Brèche de la coque",
             "Fond de soute",
@@ -2129,6 +2247,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Sas de la navette",
             "Tableau d’alimentation",
@@ -2153,6 +2272,7 @@
           },
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Cloison du hangar",
             "Registre des capsules",
@@ -2194,6 +2314,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Aire de pose",
             "Balise de détresse",
@@ -2215,6 +2336,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Brèche de la coque",
             "Fond de soute",
@@ -2233,6 +2355,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Sas de la navette",
             "Tableau d’alimentation",
@@ -2257,6 +2380,7 @@
           },
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Cloison du hangar",
             "Registre des capsules",
@@ -2298,6 +2422,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Aire de pose",
             "Balise de détresse",
@@ -2319,6 +2444,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Brèche de la coque",
             "Fond de soute",
@@ -2337,6 +2463,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Sas de la navette",
             "Tableau d’alimentation",
@@ -2361,6 +2488,7 @@
           },
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Cloison du hangar",
             "Registre des capsules",
@@ -2402,6 +2530,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Aire de pose",
             "Balise de détresse",
@@ -2423,6 +2552,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Brèche de la coque",
             "Fond de soute",
@@ -2441,6 +2571,7 @@
           "generator": null,
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Sas de la navette",
             "Tableau d’alimentation",
@@ -2465,6 +2596,7 @@
           },
           "doors": [],
           "pipes": [],
+          "strongpoint": null,
           "landmarks": [
             "Cloison du hangar",
             "Registre des capsules",
@@ -2478,7 +2610,7 @@
     }
   ],
   "not_coded": [
-    "Point d'appui : ce moteur n'a pas de défense posable à portée (world-defense.mjs : barricade, générateur, verrou ; aucune sentinelle). Le chiffre du registre (soclePortee) étend la portée d'une sentinelle : rien à étendre ici.",
+    "Point d'appui : la portée étendue d'une sentinelle posée par le joueur (soclePortee appliquée à une sentinelle du joueur) ; ce moteur n'a pas de sentinelle posable. Le socle porte ici sa propre sentinelle, à la portée soclePortee.",
     "Bouche à souder, cuve inflammable, sentinelle fixe réveillée par le générateur : ni bouches de conduit génériques, ni zone de feu, ni sentinelle dans ce moteur.",
     "Ouverture d'un accès à une minute fixe avec annonce : la campagne n'a pas d'horloge de partie.",
     "Accès verrouillés sur Hadley et Sévastopol : monde ouvert pour l'un, deux ailes au choix pour l'autre.",
@@ -2502,7 +2634,9 @@
     "Flaque et vapeur n'agissent que dans la zone où se trouve le joueur ; leurs minuteries courent partout. Leurs blessures ignorent la courte invulnérabilité qui suit un coup.",
     "Le tirage d'une flaque dépend de l'état (pas, éliminations, position) : il est reproductible, mais pas dérivé d'une graine, ce moteur n'en ayant pas.",
     "Vapeur : « gêne la vue » est un dessin opaque posé sur la scène ; ni les ennemis ni l'escouade ne sont gênés.",
-    "Hadley : les portes des coursives s'ajoutent aux verrous du module de défense ; les deux se cumulent sans se connaître."
+    "Hadley : les portes des coursives s'ajoutent aux verrous du module de défense ; les deux se cumulent sans se connaître.",
+    "Points d'appui : rien n'a été vu en jeu ; le choix des cinq lieux, l'activation unique par partie et les dégâts de la sentinelle des Survies (7 par tir) appliqués tels quels aux points de vie des créatures de campagne sont PROVISOIRES, jamais joués.",
+    "Points d'appui : tir instantané (la sentinelle des Survies tire un projectile à 8 px par pas) ; pas de tir hors de la zone du joueur ; la sentinelle ne tient pas compte de la dissimulation des créatures (isEnemyConcealed des Survies)."
   ],
   "hook_uses": {
     "prototype/world-engine.mjs": "La fonction locale voit(s,zone,a,b) (vue directe et aucune porte scellée entre deux points) remplace clearSight dans cinq lignes de coup porté : guerrier de Hadley (déclenchement et coup), ennemi générique, parasite thermique, nageur. Ces cinq lignes ne nomment pas le module et ne sont pas comptées comme crochets."
@@ -2512,5 +2646,11 @@
     "doors": "x, y, axe, largeur de chaque porte : worlds[].zones[].doors",
     "pipes": "x, y et sens du jet de chaque conduite : worlds[].zones[].pipes",
     "radius": "0,34 m : rayon de collision de l'escouade et des civils, repris de world-squad.mjs et world-civilians.mjs"
+  },
+  "source_engine_register": "prototype/core.mjs (trackAndFireSentry : damage par défaut 7, interval par défaut 18 pas, rotation Math.PI / 30 par pas)",
+  "source_engine_values": {
+    "sentinelleDegats": 7,
+    "sentinelleIntervalleTicks": 18,
+    "sentinelleRotationParPas": 0.10471975511965977
   }
 }
