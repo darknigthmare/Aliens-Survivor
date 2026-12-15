@@ -29,3 +29,12 @@ Le nom et les assets de la franchise nécessitent une revue de droits avant tout
 - La PR Alien_base #32 est le parent documentaire ; **ne pas** importer directement les statistiques d'un autre moteur, les cartes TCG comme canon, ni les visuels protégés.
 - Après ajout de contenu, lancer les deux validations : `python3 scripts/validate_bible.py` et `python3 scripts/validate_expansion.py`. Les nouveaux objets doivent rester `planned/spec_only` tant que le jeu et les assets ne sont pas audités.
 
+<!-- BEGIN:assistant-skills -->
+## Compétences de projet
+
+- Appliquer [Ponytail](.agents/skills/ponytail/SKILL.md) aux tâches de code et de revue. Chercher la solution complète la plus simple et la vérifier.
+- Suivre [Caveman](.agents/skills/caveman/SKILL.md) pour des réponses de travail concises dans la langue demandée. Préserver la précision, les explications demandées et le style des livrables.
+- Pour retrouver une décision antérieure, consulter [Claude-Mem](.agents/skills/claude-mem/SKILL.md) dans le projet courant si le service est disponible. Sinon, utiliser la documentation et l’historique Git.
+
+Respecter les préférences explicites de la session et les consignes du projet. Voir les [sources et conditions d’activation locale](.ai-tools/assistant-skills/README.md).
+<!-- END:assistant-skills -->
