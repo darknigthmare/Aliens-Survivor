@@ -1,14 +1,17 @@
 // v1.26 (BL-COH-34, BL-COH-06c) : fiches de Dossiers et Dossiers de lieux.
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {create, step, WEAPON_DEFS, MISSION_DEFS} from "./core.mjs";
 import {runDossiers, newProfile, recordPlaceDossiers, validProfile, DOSSIER_CAP} from "./meta.mjs";
-import {ROSTER_IDS, FILM_MISSIONS} from "./franchise-roster.mjs";
+import {ROSTER, ROSTER_IDS, FILM_MISSIONS} from "./franchise-roster.mjs";
+import {NEW_WEAPON_DEFS} from "./franchise-arsenal.mjs";
 import {reachableDossiers, dossierSheet, CANON_CLASSES, WORLD_ZONES, WORLD_PLACES, worldDossier, zoneDossier} from "./dossier-sheets.mjs";
 import {hadley} from "./world-hadley.mjs";
 import {otherWorlds} from "./world-sites.mjs";
 import {hadleyHorde} from "./world-horde.mjs";
 import {starterWeapon} from "./survival.mjs";
+import {ENDLESS_MISSION} from "./endless.mjs";
 
 const RE = /^(enemy|weapon|evolution|place):[a-z0-9_:]{1,60}$/;
 
@@ -21,13 +24,61 @@ test("une fiche par identifiant atteignable, classée et sous le plafond du prof
     assert.ok(CANON_CLASSES.includes(f.canon), id);
     assert.ok(f.title && f.text.length > 20 && f.sourceLabel, id);
     assert.equal(f.review, "à revoir");
+    assert.equal(f.visualReview, "not_assessed");
+    assert.equal(f.gameplayStatus, "adapted_gameplay");
     if (id.startsWith("place:")) assert.equal(f.layout, "ori", id);
   }
   for (const id of ROSTER_IDS) assert.ok(dossierSheet("enemy:" + id), id);
   for (const id of Object.keys(WEAPON_DEFS)) assert.ok(dossierSheet("weapon:" + id) && dossierSheet("evolution:" + id), id);
-  for (const id of Object.keys(MISSION_DEFS)) assert.ok(dossierSheet("place:" + id), id);
+  for (const id of Object.keys(MISSION_DEFS)) {
+    if (id === ENDLESS_MISSION) continue; // Infini ne décerne que du score, aucun Dossier.
+    assert.ok(dossierSheet("place:" + id), id);
+  }
+  assert.equal(dossierSheet("place:" + ENDLESS_MISSION), null);
+  assert.ok(!ids.includes("place:" + ENDLESS_MISSION));
   assert.equal(dossierSheet("evolution:weapon_m41a").canon, "ori");
   assert.equal(dossierSheet("enemy:fr_big_chap").canon, "canon_film");
+});
+
+test("la source du lieu de la Betty reste distincte de la horde et les Archives restent une simulation", () => {
+  const betty = dossierSheet("place:mission_betty_route");
+  assert.equal(betty.source, "F97");
+  assert.equal(betty.encounterSource, "F86");
+  assert.match(betty.text, /mélange ne représente pas une scène/);
+  const archives = dossierSheet("place:mission_salvage");
+  assert.equal(archives.canon, "ori");
+  assert.match(archives.text, /mélange de continuités/);
+});
+
+test("les sources du registre gardent leur incertitude et les copies originales ne deviennent pas filmiques", () => {
+  for (const r of ROSTER) {
+    const f = dossierSheet("enemy:" + r.id);
+    assert.match(f.text, /ne décrivent pas une scène/);
+    if (r.source === "ORI") assert.equal(f.sourceStatus, "original", r.id);
+    else assert.equal(f.sourceStatus, r.sourceStatus, r.id);
+    if (r.source === "G21") assert.equal(f.sourceLabel, "Aliens: Fireteam Elite (2021)");
+  }
+  for (const [id, w] of Object.entries(NEW_WEAPON_DEFS)) {
+    const f = dossierSheet("weapon:" + id);
+    assert.equal(f.sourceStatus, w.sourceStatus, id);
+    if (w.sourceStatus === "to_verify") assert.match(f.text, /Attribution à vérifier/, id);
+    assert.match(f.text, /adaptations de jeu/, id);
+  }
+  assert.match(dossierSheet("enemy:fr_praetorian").text, /Attribution à vérifier/);
+});
+
+test("la revue documentaire v1.27 trace ses corrections sans certification de références primaires ni d'art", () => {
+  const review = JSON.parse(readFileSync(new URL("../data/dossier-review.v127.json", import.meta.url), "utf8"));
+  assert.equal(review.status, "partial_documentary_review");
+  assert.equal(review.certifiedVisualAssets, 0);
+  assert.ok(review.corrections.length >= 5);
+  for (const c of review.corrections) {
+    assert.ok(c.evidence.length > 0 && c.scope.length > 0 && c.finding);
+    for (const id of c.scope) {
+      assert.ok(dossierSheet(id), id);
+      assert.equal(dossierSheet(id).review, "à revoir", id);
+    }
+  }
 });
 
 test("les Dossiers produits par des parties réelles ont tous une fiche", () => {

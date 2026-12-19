@@ -1,0 +1,88 @@
+{
+  "version": "v1.32",
+  "classification": "adapted_gameplay",
+  "implementation": "prototype_integrated_tested",
+  "source": "docs/bible/07_ABILITIES.md#3-arsenal",
+  "scope": "Two original utility evolution protocols; no film-equipment statistics, new identity or new PNG.",
+  "emp": {
+    "weapon": "weapon_em_pulse",
+    "evolution": "Réseau perturbateur",
+    "targetsMaximum": 5,
+    "linkRangePixels": 160,
+    "firstContact": "Existing automatic acquisition, including sensing/occlusion rules; no synthetic means no shot or ammunition used.",
+    "nextContact": "Nearest unseen living synthetic reachable by line of sight from the preceding link; distance ties resolved by stable ID.",
+    "eligible": "security_synth or family synthetic only",
+    "damage": 0,
+    "stun": "Existing utilityProfile duration; never shortens a stronger existing stun; interrupts synthetic attack windups.",
+    "ordinaryMode": "Existing local area pulse preserved.",
+    "visualLinksMaximum": 4,
+    "visualLifetimeTicks": 20
+  },
+  "neutralizer": {
+    "weapon": "weapon_acid_neutralizer",
+    "evolution": "Voile anti-corrosion",
+    "immunityTicks": 120,
+    "activation": "Only after an active acid puddle within the existing purge radius and line of sight is actually removed.",
+    "protected": [
+      "acid puddle damage",
+      "enemy projectile with absent kind",
+      "enemy projectile kind gland_acid"
+    ],
+    "unprotected": [
+      "kinetic",
+      "scrap",
+      "spore",
+      "other contact or blast damage"
+    ],
+    "boundary": "Active while tick < acidShieldUntil; expiry at the exact boundary resets the field to zero before any early return.",
+    "ordinaryMode": "Purge only, no immunity. Expired or occluded puddles do not consume ammunition or grant a shield.",
+    "stats": "Prevented acid damage contributes zero actual acid injury; unrelated damage still counts normally.",
+    "limit": "An incoming acid projectile alone does not trigger a purge; the shield follows a successful puddle purge."
+  },
+  "persistence": {
+    "schemaVersion": 5,
+    "field": "acidShieldUntil",
+    "legacyDefault": 0,
+    "validation": "Nonnegative safe integer; either zero or strictly future within 120 ticks with an equipped evolved neutralizer.",
+    "pauseAndChoices": "Simulation time is frozen; active remaining duration is preserved.",
+    "terminalAndChoiceCleanup": "Expiry runs at each advanced tick and through the shared expired-source cleanup."
+  },
+  "budgets": {
+    "effectsMaximum": 300,
+    "newProjectileSources": 0,
+    "damageSources": 0,
+    "runtimeChainTargets": 5
+  },
+  "visuals": {
+    "newPNG": 0,
+    "provenance": "Original procedural link lines and shield outline using existing EMP/neutralizer colors.",
+    "reducedMotion": "Steady line instead of the link zigzag; shield does not flash.",
+    "artistic1to1": "not_assessed",
+    "humanVisualReview": "not_run"
+  },
+  "validation": {
+    "targetedNode": {
+      "tests": 171,
+      "passed": 171,
+      "failed": 0,
+      "newTests": 14,
+      "log": "/tmp/v132-utilities-final.log"
+    },
+    "filmGoldenHashes": "All six unchanged after removing only additive acidShieldUntil=0, alongside previously documented fields.",
+    "densityPureHelper": [
+      1,
+      100,
+      500
+    ],
+    "python": [
+      "validate_bible.py PASS",
+      "validate_expansion.py PASS"
+    ],
+    "syntax": "view.mjs PASS",
+    "diffCheck": "PASS",
+    "fullQA": "not_run_per_parent_coordination",
+    "browser": "not_run_in_isolated_lot",
+    "performanceBenchmark": "not_run",
+    "humanPlaytest": "not_run"
+  }
+}

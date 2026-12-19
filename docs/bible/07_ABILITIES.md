@@ -1,6 +1,6 @@
 # 07 — Armes, passifs, évolutions et héros (gameplay)
 
-**Version :** v1.21. Il s'agit des **compétences en jeu**, distinctes des skills d'agents IA de `.agents/skills/`.
+**Version :** v1.32 (protocoles et passifs liés ; base v1.21). Il s'agit des **compétences en jeu**, distinctes des skills d'agents IA de `.agents/skills/`.
 Le mot « évolution » désigne un système roguelite créé pour *Aliens: Survivor*, **jamais une arme vue à l'écran**. Les valeurs **[proto]** viennent de `WEAPON_DEFS` dans `prototype/core.mjs` (v1.20) ; elles ne sont pas équilibrées.
 
 ## 1. Règles d'arsenal
@@ -14,9 +14,13 @@ Le mot « évolution » désigne un système roguelite créé pour *Aliens: Surv
 ## 2. Emplacements et économie
 
 - 6 armes, 6 passifs, 1 capacité de héros, 1 objet tactique.
-- Caisses : **commune** (soin, XP, crédits), **élite** (rangs ou évolution), **boss** (évolution + déblocage).
-- Évolution : arme rang 8 + passif lié rang ≥ 3 + caisse d'élite. Si plusieurs armes sont admissibles, le joueur choisit **[cible]** ; **[proto]** la première arme admissible est prioritaire.
+- Caisses : **commune** (soin, XP, crédits), **élite** (rangs ou évolution), **boss** (type et récompense distincts, prototype v1.31 testé). Les effets de profil respectent les restrictions du mode.
+- Évolution : arme rang 8 + passif lié rang ≥ 3 + caisse d'élite. **Prototype v1.31 testé** : choix explicite dans tous les contrats concernés, Extraction et Archives comprises ; pages donnant accès aux six armes, annulation et reprise sans double consommation.
 - Tout build majeur doit pouvoir finir une partie : balistique, incendiaire, fortification, explosif, soutien.
+
+Le coffre de boss `boss` donne une évolution admissible en priorité, sinon jusqu'à trois rangs disponibles. Sa consommation réserve un bonus de 50 crédits au règlement dans les modes économiques autorisés. La distinction ORI Réquisition prioritaire est aussi possible en Archives et quotidien sans crédits ; Infini n’attribue ni ce bonus ni la distinction.
+
+Quand le build ne reçoit plus de rang ni d'évolution utile, le lot v1.31 propose un soin de base de 25 PV (Secourisme appliqué), crédits 25 si permis ou score 250, et +1 % dégâts de partie jusqu'à dix achats. Au plafond de dégâts, le repli est score dans les modes économiques, sinon munitions. **Aucun crédit en Infini.** Annuler rend le coffre réservé sans gain ; la reprise conserve le choix et la consommation reste unique. Les anciens panneaux réservés deviennent des coffres d'élite ordinaires. [Règles et contrôles](164_V131_GAMEPLAY_COMPLET.md).
 
 ## 3. Arsenal
 
@@ -40,6 +44,21 @@ Le mot « évolution » désigne un système roguelite créé pour *Aliens: Surv
 
 60 ticks = 1 s. Les noms d'évolutions sont ceux du prototype ; leurs descriptions sont des **cibles de design**, le comportement codé peut encore différer. La matraque électrique (Transit de maintenance) est une arme de contrat, hors de cet arsenal.
 **Écart registre :** `weapon_f44aa` n'est pas dans `data/weapons.json` ni dans `data/skills.json` (BL-COH-11).
+
+### Protocoles v1.31 — simulation principale testée
+
+Les cinq évolutions cibles suivantes passent dans la simulation : M41A en éventail de trois projectiles à une pénétration supplémentaire ; M56 alternant trois contacts visibles avec une seule balle par cadence ; M240 ajoutant trois nappes de feu persistantes ; trois grenades avec trois fragments chacune ; trois fusées en orbite. Ce sont des protocoles **ORI**, sans nouveau modèle d'arme ni PNG. Les caps, durées, états sauvegardés et preuves sont détaillés dans [164](164_V131_GAMEPLAY_COMPLET.md). Cette intégration concerne les contrats de `core.mjs` ; l'expédition à modèle de combat séparé ne reçoit pas automatiquement ces règles.
+
+### Protocoles complémentaires v1.32 — moteur principal testé
+
+- **Tir de couverture** : le pistolet évolué réserve une riposte aux sources de contact dans une file bornée à 16 IDs/600 ticks. Il consomme une balle et sa cadence normales ; parasite agrippé prioritaire, perception/parois/portée et rechargement conservés. Précision ajoute sa pénétration indépendamment de l'évolution.
+- **Réseau de sentinelles** : deux sites réservés ensemble à ±36 px sur la perpendiculaire de visée, une charge si les deux sont valides. Circuits permet jusqu'à trois tourelles au rang 5 ; corrosion cumulée 180 ticks, protection future au rang 3.
+- **Maillage de mines** : pose automatique quand l'arme est prête et le déplacement réel, sans cible ; plafond 12 et espacement 24 px, aucune pose contre un mur ou à l'arrêt.
+- **Tir de barrage** : trois points −56/0/+56 px, impacts après 90/105/120 ticks, réservation atomique sous le cap de six frappes.
+- **Réseau perturbateur** : IEM évolué en chaîne de cinq synthétiques maximum, liens de 160 px avec visibilité, zéro dégât. La version ordinaire garde l'onde ; la version évoluée utilise la chaîne.
+- **Voile anti-corrosion** : après une flaque active réellement purgée, protection de 120 ticks contre flaques/tirs acides ; sans purge, aucune charge ou immunité ; cinétique, spores et débris restent dommageables.
+
+Ces six protocoles ORI réutilisent les équipements et sprites existants. Le [chapitre 165](165_V132_CIBLAGE_PROTOCOLES.md) précise caps, migrations, ciblage, pauses et limites des contrôles. L'expédition garde son système de combat distinct ; le partage de ses contacts ne lui transfère pas ces évolutions.
 
 ### 3.2 Prévu (non implémenté)
 
@@ -68,32 +87,36 @@ Le mot « évolution » désigne un système roguelite créé pour *Aliens: Surv
 | ID | Passif | Effet par rang (cible) | Plafond | État |
 | --- | --- | --- | --- | --- |
 | passive_cadence | Cadence | −6 % d'intervalle de tir | −30 % | **[proto]** |
-| passive_stabilizer | Stabilisateur | −10 % de dispersion, +1 cible verrouillée au rang 3 | −50 % | **[proto]** |
+| passive_stabilizer | Stabilisateur | −10 % de dispersion, +1 contact dans l’alternance M56 au rang 3 | −50 %, deux contacts ordinaires ou quatre évolués au seuil | prototype v1.32 testé |
 | passive_fuel | Réservoir | +12 % durée et portée des flammes | +60 % | **[proto]** |
-| passive_circuits | Circuits | +10 % durée et cadence des déployables | +50 %, +1 tourelle au rang 5 | **[proto]** |
+| passive_circuits | Circuits | Durée × (1 + 0,1 × rang) à la pose, intervalle de tir divisé par le facteur ; protège de la corrosion dès le rang 3 | +50 %, trois emplacements de tourelle au rang 5 | prototype v1.32 testé |
 | passive_magazine | Chargeur tactique | +1 charge tous les 2 rangs | +2 | **[proto]** |
-| passive_precision | Optique de précision | +8 % portée, +1 pénétration au rang 3 | +40 % | **[proto]** |
+| passive_precision | Optique de précision | +8 % portée des armes liées, +1 pénétration compatible au rang 3 | +40 %, une pénétration supplémentaire | prototype v1.32 testé |
 | passive_processor | Analyseur | +8 % portée et durée des capteurs | +40 % | **[proto]** |
 | passive_phosphor | Phosphore | +15 % durée des zones lumineuses | +75 % | **[proto]** |
 | passive_logistics | Logistique | −8 % recharge des soutiens, +5 % caisses communes | −40 % | **[proto]** |
 | passive_filter | Filtre anticorrosion | −1 dégât d'acide tous les 2 rangs | −2 | **[proto]** |
 | passive_acquisition | Optique de poursuite | Arme liée du F44AA | — | **[proto]** |
 | passive_armor | Blindage | −1 dégât de contact par rang | −5, jamais contre l'acide | **[proto]** |
-| passive_damage | Puissance | +6 % dégâts | +30 % | Prévu |
-| passive_mobility | Mobilité | +5 % vitesse | +25 % | Prévu |
-| passive_pickup | Ramassage | +20 % rayon de ramassage | +100 % | Prévu |
-| passive_mentorship | Mentorat | +5 % XP | +25 % | Prévu |
-| passive_endurance | Endurance | +10 PV max | +50 | Prévu |
-| passive_recovery | Récupération | +0,2 PV/s hors combat | +1 PV/s | Prévu |
-| passive_awareness | Vigilance | Annonce des conduits 0,3 s plus tôt | +1,5 s | Prévu |
-| passive_composure | Sang-froid | −10 % durée des immobilisations | −50 % | Prévu |
-| passive_adrenaline | Adrénaline | +4 % vitesse et cadence sous 30 % PV | +20 % | Prévu |
-| passive_terrain | Terrain défensif | Ralentit de 5 % près des déployables | −25 % | Prévu |
-| passive_ricochet | Déviation | 5 % de chances de rebond balistique | 25 % | Prévu |
-| passive_firstaid | Secourisme | +10 % soins reçus | +50 % | Prévu |
-| passive_second_wind | Second souffle | 1 relevé par partie à 30 % PV (rang 5 seulement) | 1 | Prévu, méta |
+| passive_damage | Puissance | +6 % dégâts | +30 % | prototype v1.31 testé |
+| passive_mobility | Mobilité | +5 % vitesse | +25 % | prototype v1.31 testé |
+| passive_pickup | Ramassage | +20 % rayon de ramassage | +100 % | prototype v1.31 testé |
+| passive_mentorship | Mentorat | +5 % XP | +25 % | prototype v1.31 testé |
+| passive_endurance | Endurance | +10 PV max | +50 | prototype v1.31 testé |
+| passive_recovery | Récupération | +0,2 PV/s après 3 s sans blessure | +1 PV/s | prototype v1.31 testé |
+| passive_awareness | Vigilance | Annonce des conduits 0,3 s plus tôt | +1,5 s | prototype v1.31 testé |
+| passive_composure | Sang-froid | −10 % durée des immobilisations | −50 % | prototype v1.31 testé |
+| passive_adrenaline | Adrénaline | +4 % vitesse et cadence sous 30 % PV | +20 % | prototype v1.31 testé |
+| passive_terrain | Terrain défensif | Ralentit de 5 % dans 120 px des sentinelles actives/mines armées | −25 %, hors élites et Reine, sans cumul de zones | prototype v1.31 testé |
+| passive_ricochet | Déviation | 5 % de chances d'un rebond balistique sur paroi | 25 %, un seul rebond, hors grenade/fragment | prototype v1.31 testé |
+| passive_firstaid | Secourisme | +10 % soins reçus | +50 % | prototype v1.31 testé |
+| passive_second_wind | Second souffle de terrain | 1 relevé par partie à 30 % PV (rang 5 seulement) | 1 | prototype v1.31 testé, partie |
 
 Chaque passif doit avoir une info-bulle chiffrée, 5 rangs, une limite de cumul et un test contre les immunités.
+
+**Lot v1.31** : Chargeur tactique augmente la capacité de toutes les armes de capacité positive de `floor(rang/2)`, sans donner de munitions avant rechargement. Logistique réduit les recharges des armes secondaires et des soutiens principaux de 8 % par rang et multiplie relativement la chance des caisses par `1 + 0,05 × rang`. Les autres bonus du tableau conservent leurs cibles lorsqu'aucun contrôle de ce lot ne les couvre.
+
+Le relevé du **passif de terrain**, une fois au rang 5 à 30 % PV, est distinct de la **réquisition permanente** : celle-ci est consommée d'abord et relève à 15 % (7,5 % en Cauchemar). Le passif de partie n'est pas réduit en Cauchemar. Les deux consommations sont sauvegardées séparément. Mentorat agit sur le seuil d'XP au changement de niveau ; Secourisme s'applique aux soins réellement rendus et à la régénération.
 
 ## 5. Héros
 
@@ -125,7 +148,7 @@ Les héros dont l'arme est un M56 se choisissent via l'opérateur **[proto]** ; 
 ## 6. Réactions et contraintes
 
 - Le feu inflige des dégâts au sol mais n'immobilise pas tous les Xénomorphes.
-- L'acide corrode une sentinelle sauf avec Circuits ≥ 3 ; il n'abîme jamais un mur indestructible.
+- **[proto v1.32]** L'acide visible corrode une sentinelle après 180 ticks cumulés ; Circuits ≥ 3 bloque l'usure future sans réparation rétroactive. Il n'abîme jamais un mur indestructible.
 - Le détecteur n'inflige pas de dégâts ; ses évolutions amplifient les autres armes.
 - La prise du facehugger est courte, annoncée et interruptible par un tir.
 - Les dégâts aux PNJ affectent l'objectif ; personne ne disparaît hors écran sans raison.

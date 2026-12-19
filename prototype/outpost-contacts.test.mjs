@@ -73,7 +73,9 @@ test("guard poses follow the kinetic discharge, walking distance and locked aim 
   assert.equal(s.enemyShots[0].kind,"kinetic");
   assert.equal(s.enemyShots[0].damage,7);
   assert.equal(securitySynthPose(guard,s.tick),"security_fire");
-  assert.deepEqual(serializeRun(legacy),serializeRun(s));
+  // Migrated motion can be inserted after the additive birth-alert metadata.
+  // Compare every saved value; object-key insertion order is not simulation state.
+  assert.deepEqual(JSON.parse(serializeRun(legacy)),JSON.parse(serializeRun(s)));
   for(let n=0;n<8;n++)step(s);
   assert.equal(securitySynthPose(guard,s.tick),"security_aim");
 

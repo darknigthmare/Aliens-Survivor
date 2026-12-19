@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101918"><title>Atelier des créatures · Aliens: Survivor</title><link rel="stylesheet" href="./galerie-creatures.css"></head>
+<body><main>
+<header><div><p class="eyebrow">ALIENS: SURVIVOR / ATELIER</p><h1>Créatures par œuvre</h1></div><a id="gallery-return" href="./accueil.html?menu=1">Menu principal</a></header>
+<div class="workbench"><section class="preview" aria-label="Aperçu de la créature"><div class="preview-head"><h2 id="specimen-name"></h2><span id="pose-caption"></span></div><canvas id="specimen" aria-label="Sprite de la créature sélectionnée"></canvas><p class="readout" id="inspection-status" role="status"></p><canvas id="contact-sheet" aria-label="Comparaison des poses disponibles"></canvas></section>
+<aside aria-label="Commandes d'inspection">
+<label for="creature">Œuvre et créature<select id="creature"><option value="runner">Alien³ · Runner</option><option value="big_chap">Alien · Big Chap</option><option value="protomorph">Covenant · Protomorphe</option><option value="stompy">Isolation · Xénomorphe</option></select></label>
+<label for="pose">Pose<select id="pose"></select></label>
+<div class="transport"><button id="play" type="button" aria-pressed="false">Lire les appuis</button><button id="step" type="button">Pose suivante</button></div>
+<label for="zoom">Zoom <output id="zoom-label" for="zoom">×3</output><input id="zoom" type="range" min="1" max="5" step="0.25" value="3"></label>
+<label class="check"><input id="west" type="checkbox"> Miroir vers l’ouest</label><label class="check"><input id="show-pivot" type="checkbox" checked> Afficher l’ancrage au sol</label>
+<p class="status" id="production-status"></p><p id="cycle-status" class="muted"></p>
+<dl><div><dt>Vue dessinée</dt><dd>Est, oblique</dd></div><div><dt>Échelle de contrôle</dt><dd>Cellule de 96 px à zoom ×1</dd></div><div><dt>Fidélité artistique</dt><dd>À valider</dd></div></dl>
+<a id="source-link" target="_blank" rel="noopener">Référence documentaire ↗</a>
+<p class="muted">Le miroir n’est pas une autre vue dessinée. Les poses écartées du cycle restent consultables. La projection, l’anatomie et les autres directions demandent encore une revue artistique.</p>
+</aside></div>
+</main><script type="module" src="./galerie-creatures.mjs"></script></body></html>

@@ -1,0 +1,341 @@
+{
+  "version": "1.29",
+  "date": "2026-12-10",
+  "scope": "Motion sampling, incomplete draft pose cycles and per-pose rendering anchors for the9 existing v1.28 PNGs",
+  "sourceRevision": "6faec6e",
+  "sourceFiles": {
+    "module": "prototype/film-creatures.mjs",
+    "moduleSha256": "ced0a7d3fcfc2db63f1513cd661a864461d955533626a5e2ff755543a757fa11",
+    "baselineModuleSha256": "25c6bfb1d60d4dadd3dfdc4de40d7bab4c5e55f30c9a9aaaf939e7ada131f858",
+    "loader": "prototype/film-creature-loader.mjs",
+    "loaderSha256": "513baafc6d1025c5577d9ec39a9dc07fa0499ad4a6d43800f56a3fec7897addf"
+  },
+  "newImageCount": 0,
+  "editedImageCount": 0,
+  "generationAttempts": 0,
+  "certified1to1Assets": 0,
+  "simulationFieldsAdded": 0,
+  "references": [
+    {
+      "path": "data/protomorph-art.v128.json",
+      "sha256": "740f06eebe704d44a54d380dcb3d9bec29dad65c98ba93fd6ea3dce2f6748fca",
+      "scope": "Existing per-pose estimated mean-foot point; inherited24px uncertainty, no new anatomy certification."
+    },
+    {
+      "path": "data/runner-art.v128.json",
+      "sha256": "f1b7c1f9b7383a4c54911aafe3602cb23a3433f4917c789fb4e958de67cabe89",
+      "scope": "Existing common manual pivot, preserved."
+    },
+    {
+      "path": "data/stompy-art.v128.json",
+      "sha256": "f176c7959d8895f41f2ec0a5d92ff3a641d839bfd9f540fba37e6b3b5955c339",
+      "scope": "Existing common manual pivot, preserved; lower alpha bounds alone do not prove a stable planted foot."
+    }
+  ],
+  "profiles": {
+    "runner": {
+      "cycle": [
+        "alert",
+        "stalk_a"
+      ],
+      "excluded": [],
+      "status": "draft_two_pose",
+      "pivots": {
+        "alert": [
+          0.36,
+          0.74
+        ],
+        "stalk_a": [
+          0.36,
+          0.74
+        ]
+      }
+    },
+    "big_chap": {
+      "cycle": [],
+      "excluded": [],
+      "status": "missing",
+      "pivots": {}
+    },
+    "protomorph": {
+      "cycle": [
+        "alert",
+        "passing",
+        "stalk_a",
+        "passing"
+      ],
+      "excluded": [
+        "stalk_b"
+      ],
+      "status": "draft_no_opposite_stride",
+      "pivots": {
+        "alert": [
+          0.539317091273129,
+          0.818359375
+        ],
+        "stalk_a": [
+          0.5219205850654848,
+          0.8001302083333334
+        ],
+        "passing": [
+          0.5136659678651866,
+          0.796875
+        ],
+        "stalk_b": [
+          0.4956764307191022,
+          0.8033854166666666
+        ]
+      }
+    },
+    "stompy": {
+      "cycle": [
+        "alert",
+        "stalk_a"
+      ],
+      "excluded": [
+        "stalk_b"
+      ],
+      "status": "draft_no_opposite_stride",
+      "pivots": {
+        "alert": [
+          0.55,
+          0.75
+        ],
+        "stalk_a": [
+          0.55,
+          0.75
+        ],
+        "stalk_b": [
+          0.55,
+          0.75
+        ]
+      }
+    }
+  },
+  "excludedPosePolicy": {
+    "protomorph_stalk_b": "Existing image has the same near-leg stride phase as stalk_a; remove from automatic locomotion, retain forced inspection and its original loader entry.",
+    "stompy_stalk_b": "Existing generated stride is not established as complementary to stalk_a; use alert/stalk_a as an explicitly incomplete draft, keep stalk_b for inspection."
+  },
+  "anchorReview": {
+    "method": "Use the four estimatedPivotXY points already recorded in the Protomorph v1.28 manifest; subtract each normalized point in drawImage coordinates. No pixels transformed or re-exported.",
+    "unit": "Source768px cell, arithmetic registration offset, not physical foot-slip distance",
+    "sourceAnchors": [
+      {
+        "pose": "alert",
+        "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+        "sourceSha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+        "pivotXY": [
+          0.539317091273129,
+          0.818359375
+        ],
+        "previousCommonPivotXY": [
+          0.52,
+          0.81
+        ],
+        "sourceFootEstimateOffsetBeforePx": [
+          14.83552609776305,
+          6.419999999999959
+        ],
+        "renderedMeanFootEstimateOffsetAfterPx": [
+          0,
+          0
+        ]
+      },
+      {
+        "pose": "stalk_a",
+        "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+        "sourceSha256": "a338454abfe11a5e0abb82f2672c571a20be64bf6524374d172c441f201869e2",
+        "pivotXY": [
+          0.5219205850654848,
+          0.8001302083333334
+        ],
+        "previousCommonPivotXY": [
+          0.52,
+          0.81
+        ],
+        "sourceFootEstimateOffsetBeforePx": [
+          1.4750093302922949,
+          -7.5800000000000125
+        ],
+        "renderedMeanFootEstimateOffsetAfterPx": [
+          0,
+          0
+        ]
+      },
+      {
+        "pose": "passing",
+        "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+        "sourceSha256": "0bc6c60faaf35c5ffb91e14eda5e9e115baf3f520b19267004d7a0ca11ae4bf8",
+        "pivotXY": [
+          0.5136659678651866,
+          0.796875
+        ],
+        "previousCommonPivotXY": [
+          0.52,
+          0.81
+        ],
+        "sourceFootEstimateOffsetBeforePx": [
+          -4.864536679536712,
+          -10.080000000000041
+        ],
+        "renderedMeanFootEstimateOffsetAfterPx": [
+          0,
+          0
+        ]
+      },
+      {
+        "pose": "stalk_b",
+        "sourcePath": "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png",
+        "sourceSha256": "b531f639d0fb94a3d950ef11895a1e6e6b2c64e5f20c79dd4490b3329b871221",
+        "pivotXY": [
+          0.4956764307191022,
+          0.8033854166666666
+        ],
+        "previousCommonPivotXY": [
+          0.52,
+          0.81
+        ],
+        "sourceFootEstimateOffsetBeforePx": [
+          -18.680501207729506,
+          -5.080000000000069
+        ],
+        "renderedMeanFootEstimateOffsetAfterPx": [
+          0,
+          0
+        ]
+      }
+    ],
+    "uncertaintyPx": 24,
+    "physicalFootSliding": "NOT_SOLVED: sparse poses and missing opposite contacts prevent a certified gait. A held raster still translates with the actor between poses; these controls align only the estimated common ground point."
+  },
+  "stateContract": {
+    "sampleStorage": "WeakMap per actor; one borrowed sample object reused, no fields added to saved actor.",
+    "stride": "Real displacement / (render width ×0.12), modulo4 phase slots. Species cycles declared once; no runtime filter according to decode completion.",
+    "pause": "Same simulation tick holds pose and stride. No displacement at next tick returns alert without advancing stride.",
+    "lowFrameRate": "Ordinary repaint gaps up to12 ticks preserve accumulated travelled distance;30/60fps phase equality tested with floating-point boundary tolerance.",
+    "reset": "Tick rewind, gap above12 ticks, unit/width change or displacement at least one render width reset to alert/zero; restored actor identity starts fresh.",
+    "reducedMotion": "Render alert at its own pivot; still sample travelled distance for a coherent phase when preference changes.",
+    "lateTexture": "Missing chosen pose falls back to alert for that draw, with the alert pivot. Never shorten/reorder the cycle asynchronously.",
+    "inspection": "Forced pose uses the original768px source and may show an excluded pose; mirroring stays east/west only."
+  },
+  "allocationProfile": {
+    "environment": {
+      "node": "v24.22.3",
+      "platform": "linux",
+      "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+      "logicalCpuCount": 5
+    },
+    "baselineCommit": "6faec6e",
+    "fixture": "500actors,100warm-up frames,240sampled frames,Canvas method stubs,all4pose keys supplied; movement0.09units/draw,width4; allthree existing species alternate.",
+    "method": "Node inspector HeapProfiler.startSampling interval512B; includeObjectsCollectedByMajorGC and includeObjectsCollectedByMinorGC; totals attributed to source file stack, not process memory.",
+    "before": {
+      "file": "/tmp/film-creatures-before-v129.mjs",
+      "method": "Node inspector sampled allocations, sampling512B, include collected objects;500actors240drawframes,no Canvas painting",
+      "node": "v24.22.3",
+      "actors": 500,
+      "frames": 240,
+      "attributedAllocationBytes": 41875840,
+      "attributedBytesPerFrame": 174482.66666666666,
+      "attributedBytesPerDraw": 348.9653333333333,
+      "allocationByFunction": {
+        "drawFilmCreature": 41875840
+      },
+      "meanCpuMs": 0.916544254166667,
+      "p95CpuMs": 1.9354600000000062,
+      "limits": "Synthetic Canvas stub; allocation estimates are sampled, CPU includes profiler overhead; no browser FPS claim."
+    },
+    "after": {
+      "file": "/workspace/Aliens-Survivor/prototype/film-creatures.mjs",
+      "method": "Node inspector sampled allocations, sampling512B, include collected objects;500actors240drawframes,no Canvas painting",
+      "node": "v24.22.3",
+      "actors": 500,
+      "frames": 240,
+      "attributedAllocationBytes": 1929360,
+      "attributedBytesPerFrame": 8039,
+      "attributedBytesPerDraw": 16.078,
+      "allocationByFunction": {
+        "sampleFilmCreature": 1929360
+      },
+      "meanCpuMs": 0.12324556666666649,
+      "p95CpuMs": 0.24332599999999616,
+      "limits": "Synthetic Canvas stub; allocation estimates are sampled, CPU includes profiler overhead; no browser FPS claim."
+    },
+    "attributedAllocationReductionFraction": 0.9539266555608198,
+    "profilingScriptSha256": "ded3e7697a99fef1087264e52666ed06a7bd3b06f592b8cdde6b9cce53ff2284",
+    "limits": [
+      "Sampling estimate, not exact allocations or retained heap.",
+      "All4test pose keys present to exercise the old full-cycle allocation path; actual9-PNG loader covered separately.",
+      "Canvas calls stubbed; no drawImage, native DOMMatrix, browser FPS or GPU cost measured.",
+      "CPU timings include sampling overhead and one sequential Cloud sample; do not treat as end-user speedup.",
+      "Native getTransform may still allocate DOMMatrix in real Canvas automatic rendering."
+    ]
+  },
+  "validation": {
+    "nodeTests": {
+      "command": "node prototype/film-creatures.test.mjs",
+      "passed": 11,
+      "failed": 0,
+      "coverage": [
+        "Identity-specific selection",
+        "Displacement, wall idle and pause",
+        "Reused sample, culling/rewind/teleport/unit reset",
+        "30/60fps phase agreement",
+        "Fixed cycle during asynchronous decode",
+        "Excluded poses available for forced inspection",
+        "Per-pose estimate registration and mirroring",
+        "Reduced-motion toggle",
+        "Nine-image loader cache and no missing-image requests",
+        "Procedural fallback and combat telegraph layering"
+      ]
+    },
+    "browserFixture": {
+      "command": "node scripts/check_film_creature_render.cjs http://127.0.0.1:8765 /usr/bin/chromium /tmp/film-creatures-v129-motion",
+      "browser": "Chromium156.0.8078.79 headless",
+      "viewport": "1440x900",
+      "poseSheetVisuallyInspected": true,
+      "sourceScriptReportVersion": "1.28 historical fixture label; module is current v1.29",
+      "scenes": [
+        {
+          "worldId": "fury161",
+          "zone": "fury-coast",
+          "enemy": "warrior",
+          "saveUnchanged": true
+        },
+        {
+          "worldId": "nostromo",
+          "zone": "nostromo-b",
+          "enemy": "warrior",
+          "saveUnchanged": true
+        },
+        {
+          "worldId": "planet4",
+          "zone": "p4-valley",
+          "enemy": "warrior",
+          "saveUnchanged": true
+        },
+        {
+          "worldId": "sevastopol",
+          "zone": "sev-med",
+          "enemy": "warrior",
+          "saveUnchanged": true
+        }
+      ],
+      "errors": [],
+      "limits": "Static pose sheet and scene renderer checks; not a human run or an animation approval."
+    }
+  },
+  "publicApi": {
+    "FILM_CREATURE_MOTION": "Readonly profiles{id:{cycle,excluded,status,pivots}}",
+    "filmCreaturePivot": "(id,pose) returns readonly normalized point",
+    "resetFilmCreatureMotion": "(body) clears optional cosmetic WeakMap state",
+    "filmCreaturePose": "(moving,stride,reduced=false,id?) preserves3-argument legacy helper; id selects draft species sequence",
+    "sampleFilmCreature": "(body,tick,width) retains shape{moving,stride}, returns borrowed mutable sample reused between calls"
+  },
+  "remaining": [
+    "Missing image poses remain missing after previous tool refusals; no new generation attempts.",
+    "Only east-view painting plus runtime mirror; no8-direction animation.",
+    "No primary-reference anatomical or gait comparison.",
+    "Opposite planted-foot contacts and pelvis trajectory still need production/review.",
+    "Full-browser performance report and target-device/human playtest remain separate."
+  ]
+}

@@ -1,0 +1,1620 @@
+{
+  "version": "1.38",
+  "startedAt": "2026-12-12T11:40:50.341Z",
+  "mode": "offline",
+  "entry": "http://127.0.0.1:8765/offline/Aliens-Survivor-Expeditions.html?monde=hadley",
+  "careerEntry": "http://127.0.0.1:8765/offline/Aliens-Survivor-Expeditions.html?monde=hadley&campagne=1",
+  "command": "node scripts/test_command_v138.cjs http://127.0.0.1:8765 /usr/bin/chromium --offline",
+  "method": [
+    "Hadley free exploration and the optional campaign in independent local save slots. Real keyboard, pointer or emulated touch commands with unmodified game code.",
+    "Preparation saves use the production encoder in an inactive exploration slot. The support check sets Neri down next to Orin, their bond to 52, medic on cooldown and APC drive to 45. A second save places the player by traffic control and damage to an already built barricade is staged for repair.",
+    "A clock checkpoint and an Operations breaker checkpoint shorten travel. Noise, the vent warning and pursuit come from live game input. Purchases, reinforcements, construction and campaign progress are never injected.",
+    "Each opening of the packaged HTML downloads one document via HTTP, then the context goes offline. The campaign is reopened in the same profile to test restore. No direct file:// test.",
+    "Headless Chromium, keyboard and mouse or emulated touch. No hardware or human playtest, performance benchmark or artistic approval."
+  ],
+  "screens": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "reducedMotion": false,
+      "controls": "keyboard and mouse",
+      "captures": [
+        "/tmp/command-v138-offline-1440x900-welcome.png",
+        "/tmp/command-v138-offline-1440x900-settings.png",
+        "/tmp/command-v138-offline-1440x900-weather.png",
+        "/tmp/command-v138-offline-1440x900-weather-toggle.png",
+        "/tmp/command-v138-offline-1440x900-call.png",
+        "/tmp/command-v138-offline-1440x900-team.png",
+        "/tmp/command-v138-offline-1440x900-engineer.png",
+        "/tmp/command-v138-offline-1440x900-pilot.png",
+        "/tmp/command-v138-offline-1440x900-synthetic.png",
+        "/tmp/command-v138-offline-1440x900-bond.png",
+        "/tmp/command-v138-offline-1440x900-transport.png",
+        "/tmp/command-v138-offline-1440x900-fortified.png",
+        "/tmp/command-v138-offline-1440x900-seal.png",
+        "/tmp/command-v138-offline-1440x900-damage.png",
+        "/tmp/command-v138-offline-1440x900-reopened.png",
+        "/tmp/command-v138-offline-1440x900-breaker.png",
+        "/tmp/command-v138-offline-1440x900-warning.png",
+        "/tmp/command-v138-offline-1440x900-vent-map.png",
+        "/tmp/command-v138-offline-1440x900-pursuit.png",
+        "/tmp/command-v138-offline-1440x900-tracker.png",
+        "/tmp/command-v138-offline-1440x900-briefing.png",
+        "/tmp/command-v138-offline-1440x900-base.png",
+        "/tmp/command-v138-offline-1440x900-clinic.png",
+        "/tmp/command-v138-offline-1440x900-hangar.png",
+        "/tmp/command-v138-offline-1440x900-quarters.png",
+        "/tmp/command-v138-offline-1440x900-supply.png",
+        "/tmp/command-v138-offline-1440x900-base-access.png",
+        "/tmp/command-v138-offline-1440x900-rest.png",
+        "/tmp/command-v138-offline-1440x900-paz-order.png",
+        "/tmp/command-v138-offline-1440x900-remote.png"
+      ],
+      "requests": 3,
+      "openings": 3,
+      "layout": {
+        "#noise-status": {
+          "x": 181.28125,
+          "y": 799.265625,
+          "width": 56.3125,
+          "height": 11.4375,
+          "overflow": 0
+        },
+        "#radio-caption": {
+          "x": 1163.703125,
+          "y": 80.3125,
+          "width": 187.09375,
+          "height": 15,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 290,
+          "y": 114.765625,
+          "width": 860,
+          "height": 670.453125,
+          "overflow": 0
+        },
+        "details:has(#radio-voice) > summary": {
+          "x": 787.796875,
+          "y": 468.71875,
+          "width": 309.203125,
+          "height": 38.78125,
+          "overflow": 0
+        },
+        "#radio-voice": {
+          "x": 791.796875,
+          "y": 585.09375,
+          "width": 13,
+          "height": 13,
+          "overflow": 0
+        },
+        "#reduced": {
+          "x": 791.796875,
+          "y": 557.296875,
+          "width": 13,
+          "height": 13,
+          "overflow": 0
+        },
+        "#squad-panel": {
+          "x": 330,
+          "y": 16,
+          "width": 780,
+          "height": 876,
+          "overflow": 0
+        },
+        "#mobilize": {
+          "x": 362,
+          "y": 150.765625,
+          "width": 354.796875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 362,
+          "y": 406.96875,
+          "width": 325.609375,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-order=\"hold\"]": {
+          "x": 894.953125,
+          "y": 236.984375,
+          "width": 183.046875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#squad-summary": {
+          "x": 358,
+          "y": 102,
+          "width": 724,
+          "height": 37.578125,
+          "overflow": 0
+        },
+        "[data-member=\"engineer\"]": {
+          "x": 362,
+          "y": 405.359375,
+          "width": 325.609375,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#member-profile": {
+          "x": 706.796875,
+          "y": 236.984375,
+          "width": 371.203125,
+          "height": 18.125,
+          "overflow": 0
+        },
+        "#member-bond": {
+          "x": 706.796875,
+          "y": 260.21875,
+          "width": 371.203125,
+          "height": 16.6875,
+          "overflow": 0
+        },
+        "[data-member=\"pilot\"]": {
+          "x": 362,
+          "y": 517.609375,
+          "width": 325.609375,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "[data-member=\"synthetic\"]": {
+          "x": 362,
+          "y": 461.484375,
+          "width": 325.609375,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#collective-orders": {
+          "x": 869.484375,
+          "y": 478.109375,
+          "width": 208.515625,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-order=\"follow\"]": {
+          "x": 706.796875,
+          "y": 236.984375,
+          "width": 183.046875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#defense-summary": {
+          "x": 362,
+          "y": 313.953125,
+          "width": 233.96875,
+          "height": 18.125,
+          "overflow": 0
+        },
+        "[data-defense=\"barricade\"]": {
+          "x": 362,
+          "y": 440.484375,
+          "width": 234.1875,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-defense=\"generator\"]": {
+          "x": 602.90625,
+          "y": 404.65625,
+          "width": 234.1875,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-defense=\"seal\"]": {
+          "x": 843.8125,
+          "y": 404.65625,
+          "width": 234.1875,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "#defense-hint": {
+          "x": 362,
+          "y": 331.953125,
+          "width": 716,
+          "height": 34.75,
+          "overflow": 0
+        },
+        "[data-route=\"defense-1\"]": {
+          "x": 362,
+          "y": 612.984375,
+          "width": 235.25,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-defense=\"repair\"]": {
+          "x": 602.90625,
+          "y": 473.34375,
+          "width": 234.1875,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-defense=\"recycle\"]": {
+          "x": 843.8125,
+          "y": 486.5625,
+          "width": 234.1875,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-defense=\"open\"]": {
+          "x": 362,
+          "y": 486.5625,
+          "width": 234.1875,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "#defense-back": {
+          "x": 929.921875,
+          "y": 279.953125,
+          "width": 148.078125,
+          "height": 40,
+          "overflow": 0
+        },
+        "#tracker-readout": {
+          "x": 1235.21875,
+          "y": 807.609375,
+          "width": 179.1875,
+          "height": 32,
+          "overflow": 0
+        },
+        "#career-panel": {
+          "x": 310,
+          "y": 128.0625,
+          "width": 820,
+          "height": 643.859375,
+          "overflow": 0
+        },
+        "#career-base": {
+          "x": 704.734375,
+          "y": 718.140625,
+          "width": 160.828125,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#base-panel": {
+          "x": 262.5,
+          "y": 134.19056701660156,
+          "width": 915,
+          "height": 638.265625,
+          "overflow": 0
+        },
+        "#base-close": {
+          "x": 1074.28125,
+          "y": 161.89369201660156,
+          "width": 77.21875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "[data-room=\"clinic\"]": {
+          "x": 490.375,
+          "y": 284.46875,
+          "width": 174.890625,
+          "height": 148.390625,
+          "overflow": 0
+        },
+        "[data-base=\"upgrade\"]": {
+          "x": 703.265625,
+          "y": 566.953125,
+          "width": 448.21875,
+          "height": 63.125,
+          "overflow": 0
+        },
+        "#base-room-title": {
+          "x": 703.265625,
+          "y": 271.46875,
+          "width": 448.21875,
+          "height": 24,
+          "overflow": 0
+        },
+        "[data-room=\"hangar\"]": {
+          "x": 301.5,
+          "y": 446.859375,
+          "width": 174.875,
+          "height": 148.390625,
+          "overflow": 0
+        },
+        "#base-details": {
+          "x": 703.265625,
+          "y": 298.6875,
+          "width": 448.21875,
+          "height": 155.875,
+          "overflow": 0
+        },
+        "[data-room=\"quarters\"]": {
+          "x": 490.375,
+          "y": 446.859375,
+          "width": 174.890625,
+          "height": 148.390625,
+          "overflow": 0
+        },
+        "[data-base=\"mobilize\"]": {
+          "x": 703.265625,
+          "y": 452.390625,
+          "width": 448.21875,
+          "height": 81.328125,
+          "overflow": 0
+        },
+        "[data-room=\"ops\"]": {
+          "x": 301.5,
+          "y": 284.46875,
+          "width": 174.875,
+          "height": 148.390625,
+          "overflow": 0
+        },
+        "[data-base=\"supply\"]": {
+          "x": 703.265625,
+          "y": 337.265625,
+          "width": 448.21875,
+          "height": 63.125,
+          "overflow": 0
+        },
+        "#base-readout": {
+          "x": 703.265625,
+          "y": 303.5625,
+          "width": 448.21875,
+          "height": 20.203125,
+          "overflow": 0
+        },
+        "#career-launch": {
+          "x": 875.953125,
+          "y": 811.921875,
+          "width": 223.046875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#base-open": {
+          "x": 844.953125,
+          "y": 52,
+          "width": 57.5625,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-base=\"rest\"]": {
+          "x": 703.265625,
+          "y": 589.09375,
+          "width": 448.21875,
+          "height": 81.328125,
+          "overflow": 0
+        },
+        "[data-member-order=\"hold\"]": {
+          "x": 894.953125,
+          "y": 342.296875,
+          "width": 183.046875,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-member-order=\"group\"]": {
+          "x": 894.953125,
+          "y": 432.515625,
+          "width": 183.046875,
+          "height": 40,
+          "overflow": 0
+        },
+        "#base-review": {
+          "x": 343,
+          "y": 439.21875,
+          "width": 348.203125,
+          "height": 42,
+          "overflow": 0
+        },
+        "#base-options": {
+          "x": 703.265625,
+          "y": 489.390625,
+          "width": 448.21875,
+          "height": 240.5,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "welcome": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "pilot": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "fortified": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "ambush": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "pursuit": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "tracker": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "atmosphere": {
+        "greeting": "Veille Liaison ouverte. Restez groupés.",
+        "weatherCheckpoint": 80,
+        "effectsToggledAndRestored": true,
+        "voiceOptInAndOut": true
+      },
+      "specialists": {
+        "profiles": {
+          "engineer": "Méthodique · Répare en priorité la pièce la plus abîmée.",
+          "pilot": "Réactive · Rattrape le groupe plus vite et économise le carburant à bord.",
+          "synthetic": "Dévoué · Relève un équipier à terre, son binôme en priorité."
+        },
+        "downedMarineHp": 25,
+        "apcDrive": 55,
+        "partner": "marine",
+        "level": "Binôme",
+        "score": 60,
+        "passengers": 6,
+        "savedFraction": 0.19999999999771123,
+        "persisted": true
+      },
+      "defenses": {
+        "materials": [
+          10,
+          7,
+          3,
+          1
+        ],
+        "powered": true,
+        "repair": 120,
+        "recycled": 2,
+        "openedFromPanel": true,
+        "sealedAcrossLoad": true,
+        "reopenedWithoutCrossing": true,
+        "entered": "traffic"
+      },
+      "pressure": {
+        "peak": "Bruit 90 %",
+        "warning": "Conduit · 2,3 s · E 12 m",
+        "radio": "Veille Mouvement dans le conduit.",
+        "echo": "Écho · 9,6 m · droit devant",
+        "remainingAtSave": 1.5333333333333368,
+        "arrival": {
+          "zone": "operations",
+          "x": 63,
+          "y": 58,
+          "kind": "ambush",
+          "remaining": 1.5333333333333368
+        },
+        "enemy": {
+          "zone": "operations",
+          "x": 57.01500000000058,
+          "y": 58
+        },
+        "noiseAfter": 0,
+        "persisted": true
+      },
+      "contrast": {
+        "#career-launch": 10.61215969027966
+      },
+      "base": {
+        "initial": 12,
+        "stockAtLaunch": 6,
+        "afterRest": 4,
+        "materials": 15,
+        "purchases": [
+          "clinic upgrade",
+          "mobilize",
+          "supply",
+          "rest"
+        ],
+        "persistent": true,
+        "remoteReadOnly": true,
+        "selectionAfterPurchase": "Paz",
+        "individualOrders": [
+          "hold",
+          "group"
+        ],
+        "explorationIntact": true,
+        "roomLevels": {
+          "ops": 1,
+          "clinic": 2,
+          "hangar": 1,
+          "quarters": 1
+        },
+        "support": "supply"
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "reducedMotion": true,
+      "controls": "touch",
+      "captures": [
+        "/tmp/command-v138-offline-390x844-welcome.png",
+        "/tmp/command-v138-offline-390x844-settings.png",
+        "/tmp/command-v138-offline-390x844-weather.png",
+        "/tmp/command-v138-offline-390x844-weather-toggle.png",
+        "/tmp/command-v138-offline-390x844-call.png",
+        "/tmp/command-v138-offline-390x844-team.png",
+        "/tmp/command-v138-offline-390x844-engineer.png",
+        "/tmp/command-v138-offline-390x844-pilot.png",
+        "/tmp/command-v138-offline-390x844-synthetic.png",
+        "/tmp/command-v138-offline-390x844-bond.png",
+        "/tmp/command-v138-offline-390x844-transport.png",
+        "/tmp/command-v138-offline-390x844-fortified.png",
+        "/tmp/command-v138-offline-390x844-seal.png",
+        "/tmp/command-v138-offline-390x844-damage.png",
+        "/tmp/command-v138-offline-390x844-reopened.png",
+        "/tmp/command-v138-offline-390x844-breaker.png",
+        "/tmp/command-v138-offline-390x844-warning.png",
+        "/tmp/command-v138-offline-390x844-vent-map.png",
+        "/tmp/command-v138-offline-390x844-pursuit.png",
+        "/tmp/command-v138-offline-390x844-tracker.png",
+        "/tmp/command-v138-offline-390x844-briefing.png",
+        "/tmp/command-v138-offline-390x844-base.png",
+        "/tmp/command-v138-offline-390x844-clinic.png",
+        "/tmp/command-v138-offline-390x844-hangar.png",
+        "/tmp/command-v138-offline-390x844-quarters.png",
+        "/tmp/command-v138-offline-390x844-supply.png",
+        "/tmp/command-v138-offline-390x844-base-access.png",
+        "/tmp/command-v138-offline-390x844-rest.png",
+        "/tmp/command-v138-offline-390x844-paz-order.png",
+        "/tmp/command-v138-offline-390x844-remote.png"
+      ],
+      "requests": 3,
+      "openings": 3,
+      "layout": {
+        "#noise-status": {
+          "x": 125.515625,
+          "y": 665.796875,
+          "width": 53.6875,
+          "height": 10.90625,
+          "overflow": 0
+        },
+        "#radio-caption": {
+          "x": 77.296875,
+          "y": 205.3125,
+          "width": 187.09375,
+          "height": 15,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 15.59375,
+          "y": 12,
+          "width": 358.796875,
+          "height": 820,
+          "overflow": 0
+        },
+        "details:has(#radio-voice) > summary": {
+          "x": 36.59375,
+          "y": 569.53125,
+          "width": 316.796875,
+          "height": 38.78125,
+          "overflow": 0
+        },
+        "#radio-voice": {
+          "x": 40.59375,
+          "y": 685.90625,
+          "width": 13,
+          "height": 13,
+          "overflow": 0
+        },
+        "#reduced": {
+          "x": 40.59375,
+          "y": 658.109375,
+          "width": 13,
+          "height": 13,
+          "overflow": 0
+        },
+        "#squad-panel": {
+          "x": 12,
+          "y": 12,
+          "width": 366,
+          "height": 820,
+          "overflow": 0
+        },
+        "#mobilize": {
+          "x": 30,
+          "y": 113.625,
+          "width": 161.796875,
+          "height": 46.5,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 30,
+          "y": 326.671875,
+          "width": 330,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-order=\"hold\"]": {
+          "x": 197.546875,
+          "y": 374.4375,
+          "width": 162.453125,
+          "height": 47.796875,
+          "overflow": 0
+        },
+        "#squad-summary": {
+          "x": 26,
+          "y": 70,
+          "width": 338,
+          "height": 35.953125,
+          "overflow": 0
+        },
+        "[data-member=\"engineer\"]": {
+          "x": 197.546875,
+          "y": 239.90625,
+          "width": 162.453125,
+          "height": 45.0625,
+          "overflow": 0
+        },
+        "#member-profile": {
+          "x": 30,
+          "y": 364.75,
+          "width": 330,
+          "height": 36.25,
+          "overflow": 0
+        },
+        "#member-bond": {
+          "x": 30,
+          "y": 406.109375,
+          "width": 330,
+          "height": 16.6875,
+          "overflow": 0
+        },
+        "[data-member=\"pilot\"]": {
+          "x": 197.546875,
+          "y": 290.078125,
+          "width": 162.453125,
+          "height": 45.0625,
+          "overflow": 0
+        },
+        "[data-member=\"synthetic\"]": {
+          "x": 30,
+          "y": 290.078125,
+          "width": 162.4375,
+          "height": 45.0625,
+          "overflow": 0
+        },
+        "#collective-orders": {
+          "x": 174.03125,
+          "y": 620.78125,
+          "width": 185.96875,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-order=\"follow\"]": {
+          "x": 30,
+          "y": 364.75,
+          "width": 162.4375,
+          "height": 47.796875,
+          "overflow": 0
+        },
+        "[data-hold=\"up\"]": {
+          "x": 52,
+          "y": 755,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"brake\"]": {
+          "x": 298,
+          "y": 755,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        },
+        "#defense-open": {
+          "x": 198.1875,
+          "y": 113.625,
+          "width": 161.8125,
+          "height": 61.609375,
+          "overflow": 0
+        },
+        "#defense-summary": {
+          "x": 30,
+          "y": 181.171875,
+          "width": 199.25,
+          "height": 15.453125,
+          "overflow": 0
+        },
+        "[data-defense=\"barricade\"]": {
+          "x": 30,
+          "y": 349.546875,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-defense=\"generator\"]": {
+          "x": 198.359375,
+          "y": 307.453125,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-defense=\"seal\"]": {
+          "x": 30,
+          "y": 389.359375,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "#defense-hint": {
+          "x": 30,
+          "y": 197.84375,
+          "width": 330,
+          "height": 52.875,
+          "overflow": 0
+        },
+        "[data-route=\"defense-1\"]": {
+          "x": 30,
+          "y": 573.3125,
+          "width": 162.4375,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-defense=\"repair\"]": {
+          "x": 30,
+          "y": 439.265625,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-defense=\"recycle\"]": {
+          "x": 198.359375,
+          "y": 452.484375,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-defense=\"open\"]": {
+          "x": 198.359375,
+          "y": 389.359375,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "#defense-back": {
+          "x": 238.640625,
+          "y": 177.453125,
+          "width": 121.359375,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-hold=\"fire\"]": {
+          "x": 215,
+          "y": 795,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        },
+        "#tracker-readout": {
+          "x": 267,
+          "y": 671.203125,
+          "width": 107,
+          "height": 32,
+          "overflow": 0
+        },
+        "#career-panel": {
+          "x": 12,
+          "y": 56.53125,
+          "width": 366,
+          "height": 730.9375,
+          "overflow": 0
+        },
+        "#career-base": {
+          "x": 239.71875,
+          "y": 701.984375,
+          "width": 123.28125,
+          "height": 34.25,
+          "overflow": 0
+        },
+        "#base-panel": {
+          "x": 12,
+          "y": 10,
+          "width": 366,
+          "height": 824,
+          "overflow": 0
+        },
+        "#base-close": {
+          "x": 285.78125,
+          "y": 34.921875,
+          "width": 77.21875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "[data-room=\"clinic\"]": {
+          "x": 199.5,
+          "y": 140.796875,
+          "width": 155.5,
+          "height": 52.9375,
+          "overflow": 0
+        },
+        "[data-base=\"upgrade\"]": {
+          "x": 27,
+          "y": 691.015625,
+          "width": 336,
+          "height": 80.328125,
+          "overflow": 0
+        },
+        "#base-room-title": {
+          "x": 27,
+          "y": 382.328125,
+          "width": 336,
+          "height": 24,
+          "overflow": 0
+        },
+        "[data-room=\"hangar\"]": {
+          "x": 35,
+          "y": 202.734375,
+          "width": 155.5,
+          "height": 52.9375,
+          "overflow": 0
+        },
+        "#base-details": {
+          "x": 27,
+          "y": 413.015625,
+          "width": 336,
+          "height": 155.875,
+          "overflow": 0
+        },
+        "[data-room=\"quarters\"]": {
+          "x": 199.5,
+          "y": 232.796875,
+          "width": 155.5,
+          "height": 52.9375,
+          "overflow": 0
+        },
+        "[data-base=\"mobilize\"]": {
+          "x": 27,
+          "y": 567.25,
+          "width": 336,
+          "height": 80.328125,
+          "overflow": 0
+        },
+        "[data-room=\"ops\"]": {
+          "x": 35,
+          "y": 140.796875,
+          "width": 155.5,
+          "height": 52.9375,
+          "overflow": 0
+        },
+        "[data-base=\"supply\"]": {
+          "x": 27,
+          "y": 472.328125,
+          "width": 336,
+          "height": 62.125,
+          "overflow": 0
+        },
+        "#base-readout": {
+          "x": 27,
+          "y": 399.421875,
+          "width": 336,
+          "height": 40.40625,
+          "overflow": 0
+        },
+        "#career-launch": {
+          "x": 189.953125,
+          "y": 787.15625,
+          "width": 173.046875,
+          "height": 34.25,
+          "overflow": 0
+        },
+        "#base-open": {
+          "x": 183.3125,
+          "y": 29,
+          "width": 41.921875,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-base=\"rest\"]": {
+          "x": 27,
+          "y": 691.40625,
+          "width": 336,
+          "height": 80.328125,
+          "overflow": 0
+        },
+        "[data-member-order=\"hold\"]": {
+          "x": 197.546875,
+          "y": 513.5625,
+          "width": 162.453125,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-member-order=\"group\"]": {
+          "x": 197.546875,
+          "y": 628.65625,
+          "width": 162.453125,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-hold=\"right\"]": {
+          "x": 92,
+          "y": 795,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#base-review": {
+          "x": 36.59375,
+          "y": 242.9375,
+          "width": 316.796875,
+          "height": 42,
+          "overflow": 0
+        },
+        "#base-options": {
+          "x": 27,
+          "y": 533.6875,
+          "width": 336,
+          "height": 237.5,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "welcome": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "pilot": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "fortified": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "ambush": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "pursuit": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "tracker": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "atmosphere": {
+        "greeting": "Veille Liaison ouverte. Restez groupés.",
+        "weatherCheckpoint": 80,
+        "effectsToggledAndRestored": true,
+        "voiceOptInAndOut": true
+      },
+      "specialists": {
+        "profiles": {
+          "engineer": "Méthodique · Répare en priorité la pièce la plus abîmée.",
+          "pilot": "Réactive · Rattrape le groupe plus vite et économise le carburant à bord.",
+          "synthetic": "Dévoué · Relève un équipier à terre, son binôme en priorité."
+        },
+        "downedMarineHp": 25,
+        "apcDrive": 55,
+        "partner": "marine",
+        "level": "Binôme",
+        "score": 60,
+        "passengers": 6,
+        "savedFraction": 0.1999999999987705,
+        "persisted": true
+      },
+      "defenses": {
+        "materials": [
+          10,
+          7,
+          3,
+          1
+        ],
+        "powered": true,
+        "repair": 120,
+        "recycled": 2,
+        "openedFromPanel": true,
+        "sealedAcrossLoad": true,
+        "reopenedWithoutCrossing": true,
+        "entered": "traffic"
+      },
+      "pressure": {
+        "peak": "Bruit 85 %",
+        "warning": "Conduit · 2,2 s · E 12 m",
+        "radio": "Veille Mouvement dans le conduit.",
+        "echo": "Écho · 10 m · droit devant",
+        "remainingAtSave": 1.8333333333333357,
+        "arrival": {
+          "zone": "operations",
+          "x": 63,
+          "y": 58,
+          "kind": "ambush",
+          "remaining": 1.8333333333333357
+        },
+        "enemy": {
+          "zone": "operations",
+          "x": 58.69500000000042,
+          "y": 58
+        },
+        "noiseAfter": 0,
+        "persisted": true
+      },
+      "contrast": {
+        "#career-launch": 10.61215969027966
+      },
+      "base": {
+        "initial": 12,
+        "stockAtLaunch": 6,
+        "afterRest": 4,
+        "materials": 15,
+        "purchases": [
+          "clinic upgrade",
+          "mobilize",
+          "supply",
+          "rest"
+        ],
+        "persistent": true,
+        "remoteReadOnly": true,
+        "selectionAfterPurchase": "Paz",
+        "individualOrders": [
+          "hold",
+          "group"
+        ],
+        "explorationIntact": true,
+        "roomLevels": {
+          "ops": 1,
+          "clinic": 2,
+          "hangar": 1,
+          "quarters": 1
+        },
+        "support": "supply"
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "reducedMotion": true,
+      "controls": "touch",
+      "captures": [
+        "/tmp/command-v138-offline-844x390-welcome.png",
+        "/tmp/command-v138-offline-844x390-settings.png",
+        "/tmp/command-v138-offline-844x390-weather.png",
+        "/tmp/command-v138-offline-844x390-weather-toggle.png",
+        "/tmp/command-v138-offline-844x390-call.png",
+        "/tmp/command-v138-offline-844x390-team.png",
+        "/tmp/command-v138-offline-844x390-engineer.png",
+        "/tmp/command-v138-offline-844x390-pilot.png",
+        "/tmp/command-v138-offline-844x390-synthetic.png",
+        "/tmp/command-v138-offline-844x390-bond.png",
+        "/tmp/command-v138-offline-844x390-transport.png",
+        "/tmp/command-v138-offline-844x390-fortified.png",
+        "/tmp/command-v138-offline-844x390-seal.png",
+        "/tmp/command-v138-offline-844x390-damage.png",
+        "/tmp/command-v138-offline-844x390-reopened.png",
+        "/tmp/command-v138-offline-844x390-breaker.png",
+        "/tmp/command-v138-offline-844x390-warning.png",
+        "/tmp/command-v138-offline-844x390-vent-map.png",
+        "/tmp/command-v138-offline-844x390-pursuit.png",
+        "/tmp/command-v138-offline-844x390-tracker.png",
+        "/tmp/command-v138-offline-844x390-briefing.png",
+        "/tmp/command-v138-offline-844x390-base.png",
+        "/tmp/command-v138-offline-844x390-clinic.png",
+        "/tmp/command-v138-offline-844x390-hangar.png",
+        "/tmp/command-v138-offline-844x390-quarters.png",
+        "/tmp/command-v138-offline-844x390-supply.png",
+        "/tmp/command-v138-offline-844x390-base-access.png",
+        "/tmp/command-v138-offline-844x390-rest.png",
+        "/tmp/command-v138-offline-844x390-paz-order.png",
+        "/tmp/command-v138-offline-844x390-remote.png"
+      ],
+      "requests": 3,
+      "openings": 3,
+      "layout": {
+        "#noise-status": {
+          "x": 127.734375,
+          "y": 230.453125,
+          "width": 56.3125,
+          "height": 11.4375,
+          "overflow": 0
+        },
+        "#radio-caption": {
+          "x": 622.609375,
+          "y": 60.671875,
+          "width": 159,
+          "height": 12,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 33.765625,
+          "y": 12,
+          "width": 776.46875,
+          "height": 366,
+          "overflow": 0
+        },
+        "details:has(#radio-voice) > summary": {
+          "x": 448,
+          "y": 275.59375,
+          "width": 339.234375,
+          "height": 38.78125,
+          "overflow": 0
+        },
+        "#radio-voice": {
+          "x": 452,
+          "y": 235.96875,
+          "width": 13,
+          "height": 13,
+          "overflow": 0
+        },
+        "#reduced": {
+          "x": 452,
+          "y": 364.171875,
+          "width": 13,
+          "height": 13,
+          "overflow": 0
+        },
+        "#squad-panel": {
+          "x": 32,
+          "y": 12,
+          "width": 780,
+          "height": 366,
+          "overflow": 0
+        },
+        "#mobilize": {
+          "x": 53,
+          "y": 70.625,
+          "width": 365.796875,
+          "height": 32,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 53,
+          "y": 241.640625,
+          "width": 335.890625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-order=\"hold\"]": {
+          "x": 602.09375,
+          "y": 128.703125,
+          "width": 188.90625,
+          "height": 39.453125,
+          "overflow": 0
+        },
+        "#squad-summary": {
+          "x": 313.078125,
+          "y": 32.90625,
+          "width": 225.21875,
+          "height": 28.1875,
+          "overflow": 0
+        },
+        "[data-member=\"engineer\"]": {
+          "x": 53,
+          "y": 268.21875,
+          "width": 335.890625,
+          "height": 32,
+          "overflow": 0
+        },
+        "#member-profile": {
+          "x": 408.078125,
+          "y": 128.703125,
+          "width": 382.921875,
+          "height": 18.125,
+          "overflow": 0
+        },
+        "#member-bond": {
+          "x": 408.078125,
+          "y": 151.9375,
+          "width": 382.921875,
+          "height": 16.6875,
+          "overflow": 0
+        },
+        "[data-member=\"pilot\"]": {
+          "x": 53,
+          "y": 314.25,
+          "width": 335.890625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-member=\"synthetic\"]": {
+          "x": 53,
+          "y": 277.140625,
+          "width": 335.890625,
+          "height": 32,
+          "overflow": 0
+        },
+        "#collective-orders": {
+          "x": 579.421875,
+          "y": 319.265625,
+          "width": 211.578125,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-order=\"follow\"]": {
+          "x": 408.078125,
+          "y": 113.703125,
+          "width": 188.90625,
+          "height": 39.453125,
+          "overflow": 0
+        },
+        "[data-hold=\"up\"]": {
+          "x": 52,
+          "y": 301,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"brake\"]": {
+          "x": 752,
+          "y": 301,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        },
+        "#defense-open": {
+          "x": 425.1875,
+          "y": 70.625,
+          "width": 365.8125,
+          "height": 32,
+          "overflow": 0
+        },
+        "#defense-summary": {
+          "x": 53,
+          "y": 88.703125,
+          "width": 233.96875,
+          "height": 18.125,
+          "overflow": 0
+        },
+        "[data-defense=\"barricade\"]": {
+          "x": 53,
+          "y": 169.015625,
+          "width": 243.328125,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "[data-defense=\"generator\"]": {
+          "x": 300.328125,
+          "y": 172.8125,
+          "width": 243.328125,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "[data-defense=\"seal\"]": {
+          "x": 547.65625,
+          "y": 172.8125,
+          "width": 243.328125,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "#defense-hint": {
+          "x": 53,
+          "y": 111.9375,
+          "width": 738,
+          "height": 26.125,
+          "overflow": 0
+        },
+        "[data-route=\"defense-1\"]": {
+          "x": 53,
+          "y": 315.234375,
+          "width": 242.59375,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-defense=\"repair\"]": {
+          "x": 300.328125,
+          "y": 199.015625,
+          "width": 243.328125,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "[data-defense=\"recycle\"]": {
+          "x": 547.65625,
+          "y": 227.6875,
+          "width": 243.328125,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "[data-defense=\"open\"]": {
+          "x": 53,
+          "y": 227.6875,
+          "width": 243.328125,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "#defense-back": {
+          "x": 659.828125,
+          "y": 71.921875,
+          "width": 131.171875,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-hold=\"fire\"]": {
+          "x": 669,
+          "y": 341,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        },
+        "#tracker-readout": {
+          "x": 724,
+          "y": 222.203125,
+          "width": 104,
+          "height": 32,
+          "overflow": 0
+        },
+        "#career-panel": {
+          "x": 16.875,
+          "y": 12,
+          "width": 810.234375,
+          "height": 366,
+          "overflow": 0
+        },
+        "#career-base": {
+          "x": 406.53125,
+          "y": 331.09375,
+          "width": 160.828125,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#base-panel": {
+          "x": 16.875,
+          "y": 10,
+          "width": 810.234375,
+          "height": 370,
+          "overflow": 0
+        },
+        "#base-close": {
+          "x": 728.640625,
+          "y": 21,
+          "width": 77.21875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "[data-room=\"clinic\"]": {
+          "x": 218.953125,
+          "y": 130.203125,
+          "width": 153.828125,
+          "height": 100.390625,
+          "overflow": 0
+        },
+        "[data-base=\"upgrade\"]": {
+          "x": 406.03125,
+          "y": 240.890625,
+          "width": 399.8125,
+          "height": 81.328125,
+          "overflow": 0
+        },
+        "#base-room-title": {
+          "x": 406.03125,
+          "y": 117.203125,
+          "width": 399.8125,
+          "height": 24,
+          "overflow": 0
+        },
+        "[data-room=\"hangar\"]": {
+          "x": 51.125,
+          "y": 241.59375,
+          "width": 153.828125,
+          "height": 100.390625,
+          "overflow": 0
+        },
+        "#base-details": {
+          "x": 406.03125,
+          "y": 127.59375,
+          "width": 399.8125,
+          "height": 155.875,
+          "overflow": 0
+        },
+        "[data-room=\"quarters\"]": {
+          "x": 218.953125,
+          "y": 241.59375,
+          "width": 153.828125,
+          "height": 100.390625,
+          "overflow": 0
+        },
+        "[data-base=\"mobilize\"]": {
+          "x": 406.03125,
+          "y": 260.125,
+          "width": 399.8125,
+          "height": 81.328125,
+          "overflow": 0
+        },
+        "[data-room=\"ops\"]": {
+          "x": 51.125,
+          "y": 130.203125,
+          "width": 153.828125,
+          "height": 100.390625,
+          "overflow": 0
+        },
+        "[data-base=\"supply\"]": {
+          "x": 406.03125,
+          "y": 145,
+          "width": 399.8125,
+          "height": 63.125,
+          "overflow": 0
+        },
+        "#base-readout": {
+          "x": 406.03125,
+          "y": 112,
+          "width": 399.8125,
+          "height": 20.203125,
+          "overflow": 0
+        },
+        "#career-launch": {
+          "x": 577.75,
+          "y": 331.09375,
+          "width": 223.046875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#base-open": {
+          "x": 584.875,
+          "y": 28.40625,
+          "width": 50.5625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-base=\"rest\"]": {
+          "x": 406.03125,
+          "y": 169.984375,
+          "width": 399.8125,
+          "height": 81.328125,
+          "overflow": 0
+        },
+        "[data-member-order=\"hold\"]": {
+          "x": 602.09375,
+          "y": 250.640625,
+          "width": 188.90625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-member-order=\"group\"]": {
+          "x": 602.09375,
+          "y": 318.859375,
+          "width": 188.90625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-hold=\"right\"]": {
+          "x": 92,
+          "y": 341,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#base-review": {
+          "x": 56.765625,
+          "y": 231.96875,
+          "width": 356.234375,
+          "height": 34,
+          "overflow": 0
+        },
+        "#base-options": {
+          "x": 406.03125,
+          "y": 85.265625,
+          "width": 399.8125,
+          "height": 240.5,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "welcome": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "pilot": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "fortified": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "ambush": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "pursuit": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "tracker": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "atmosphere": {
+        "greeting": "Veille Liaison ouverte. Restez groupés.",
+        "weatherCheckpoint": 80,
+        "effectsToggledAndRestored": true,
+        "voiceOptInAndOut": true
+      },
+      "specialists": {
+        "profiles": {
+          "engineer": "Méthodique · Répare en priorité la pièce la plus abîmée.",
+          "pilot": "Réactive · Rattrape le groupe plus vite et économise le carburant à bord.",
+          "synthetic": "Dévoué · Relève un équipier à terre, son binôme en priorité."
+        },
+        "downedMarineHp": 25,
+        "apcDrive": 55,
+        "partner": "marine",
+        "level": "Binôme",
+        "score": 60,
+        "passengers": 6,
+        "savedFraction": 0.19999999999771123,
+        "persisted": true
+      },
+      "defenses": {
+        "materials": [
+          10,
+          7,
+          3,
+          1
+        ],
+        "powered": true,
+        "repair": 120,
+        "recycled": 2,
+        "openedFromPanel": true,
+        "sealedAcrossLoad": true,
+        "reopenedWithoutCrossing": true,
+        "entered": "traffic"
+      },
+      "pressure": {
+        "peak": "Bruit 90 %",
+        "warning": "Conduit · 2,3 s · E 12 m",
+        "radio": "Veille Mouvement dans le conduit.",
+        "echo": "Écho · 10 m · droit devant",
+        "remainingAtSave": 1.816666666666669,
+        "arrival": {
+          "zone": "operations",
+          "x": 63,
+          "y": 58,
+          "kind": "ambush",
+          "remaining": 1.816666666666669
+        },
+        "enemy": {
+          "zone": "operations",
+          "x": 58.625000000000426,
+          "y": 58
+        },
+        "noiseAfter": 0,
+        "persisted": true
+      },
+      "contrast": {
+        "#career-launch": 10.61215969027966
+      },
+      "base": {
+        "initial": 12,
+        "stockAtLaunch": 6,
+        "afterRest": 4,
+        "materials": 15,
+        "purchases": [
+          "clinic upgrade",
+          "mobilize",
+          "supply",
+          "rest"
+        ],
+        "persistent": true,
+        "remoteReadOnly": true,
+        "selectionAfterPurchase": "Paz",
+        "individualOrders": [
+          "hold",
+          "group"
+        ],
+        "explorationIntact": true,
+        "roomLevels": {
+          "ops": 1,
+          "clinic": 2,
+          "hangar": 1,
+          "quarters": 1
+        },
+        "support": "supply"
+      },
+      "status": "PASS"
+    }
+  ],
+  "hashes": {
+    "/offline/Aliens-Survivor-Expeditions.html": "d8a3ff05cdee074e24c17aa0024f72912296375eaf6efd412c0d0969c9d7c4fd"
+  },
+  "errors": [],
+  "browser": "156.0.8078.79",
+  "bytes": 48197136,
+  "captures": 90,
+  "status": "PASS",
+  "finishedAt": "2026-12-12T11:42:49.007Z"
+}

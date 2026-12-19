@@ -3,6 +3,7 @@
 
 import {FILM_MISSIONS, isFilmSurvival, filmOf} from "./franchise-roster.mjs";
 import {WEAPON_SOURCES, CREW_SOURCES, F86_SPHERE, FILM_STARTERS} from "./franchise-arsenal.mjs";
+import {ENDLESS_MISSION,ENDLESS,ENDLESS_ELITE_TIMES,isEndless,endlessClock,endlessPressure} from "./endless.mjs";
 export {isFilmSurvival};
 
 export const SURVIVAL_MISSION = "mission_survival";
@@ -27,13 +28,16 @@ export const SURVIVAL_ELITE_TIMES = Object.freeze(
 export const SURVIVAL_APC_MISSION = "mission_survival_apc";
 export const SURVIVAL_APC = Object.freeze({...SURVIVAL, duration: 2400, bossAt: 2040, extractAt: 2100, bossHp: 1100, creditFactor: 1.2});
 export const SURVIVAL_APC_ELITE_TIMES = Object.freeze(Array.from({length: 16}, (_, i) => 180 + i * 120));
+// Infini keeps a finite 30-minute director template. Its local cycle repeats; the run clock,
+// build and first-leader victory never reset. The core owns voluntary withdrawal, not this timer.
+export const SURVIVAL_ENDLESS = Object.freeze({...SURVIVAL,duration:ENDLESS.cycleSeconds,extractAt:ENDLESS.withdrawAt,endless:true});
 // v1.25 : une Survie de 30 min par film (franchise-roster.mjs). Même chronologie, horde du film.
-export const isSurvival = missionId => missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION || isFilmSurvival(missionId);
-export const survivalTimeline = missionId => missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC : SURVIVAL;
-export const survivalEliteTimes = missionId => missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC_ELITE_TIMES : SURVIVAL_ELITE_TIMES;
+export const isSurvival = missionId => missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION || isEndless(missionId) || isFilmSurvival(missionId);
+export const survivalTimeline = missionId => isEndless(missionId)?SURVIVAL_ENDLESS:missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC : SURVIVAL;
+export const survivalEliteTimes = missionId => isEndless(missionId)?ENDLESS_ELITE_TIMES:missionId === SURVIVAL_APC_MISSION ? SURVIVAL_APC_ELITE_TIMES : SURVIVAL_ELITE_TIMES;
 
 // Missions that run the full build loop (bible 00_VISION §6, ranks 1–3).
-export const RUN_MISSIONS = Object.freeze(new Set(["mission_extract", "mission_salvage", SURVIVAL_MISSION, SURVIVAL_APC_MISSION, ...FILM_MISSIONS]));
+export const RUN_MISSIONS = Object.freeze(new Set(["mission_extract", "mission_salvage", SURVIVAL_MISSION, SURVIVAL_APC_MISSION, ENDLESS_MISSION, "mission_hunt_lv426", ...FILM_MISSIONS]));
 
 // Extraction and Survie stay inside Aliens (1986); Archives is the mixed simulation.
 export const F86_TYPES = Object.freeze(new Set(["warrior", "hugger", "egg", "elite", "chestburster", "queen"]));
@@ -43,7 +47,7 @@ export const ARCHIVE_ONLY_WEAPONS = Object.freeze(new Set(Object.keys(WEAPON_SOU
 export const ARCHIVE_ONLY_CREW = Object.freeze(new Set(Object.keys(CREW_SOURCES).filter(id => !F86_SPHERE.has(CREW_SOURCES[id]))));
 
 // Contrats de la seule continuité Aliens (1986).
-export const singleContinuity = missionId => missionId === "mission_extract" || missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION;
+export const singleContinuity = missionId => missionId === "mission_extract" || missionId === "mission_hunt_lv426" || missionId === SURVIVAL_MISSION || missionId === SURVIVAL_APC_MISSION || isEndless(missionId);
 
 export function weaponAllowedIn(missionId, weaponId) {
   const sources = WEAPON_SOURCES[weaponId];
@@ -70,6 +74,7 @@ export function survivalNeeded(level) {
 
 // Respiration (00_VISION §5): build-up, peak, lull. Returns a multiplier on the spawn interval.
 export function breathPhase(seconds, timeline = SURVIVAL) {
+  if(timeline.endless)seconds=endlessClock(seconds);
   if (seconds >= timeline.bossAt - 60) return "pic";
   const t = seconds % SURVIVAL.cycle;
   if (t >= SURVIVAL.lullAt) return "accalmie";
@@ -86,9 +91,9 @@ export function breathIntervalFactor(seconds, timeline = SURVIVAL) {
 }
 
 export function survivalSpawnInterval(seconds, timeline = SURVIVAL) {
-  if (seconds >= timeline.duration) return 8;
+  if (!timeline.endless && seconds >= timeline.duration) return 8;
   const base = Math.max(14, 100 - Math.floor(seconds / 18));
-  return Math.max(8, Math.round(base * breathIntervalFactor(seconds, timeline)));
+  return Math.max(8, Math.round(base * breathIntervalFactor(seconds, timeline)/(timeline.endless?endlessPressure(seconds):1)));
 }
 
 // Extra XP per kill every ten minutes, so the longer curve keeps a steady pace.

@@ -1,0 +1,71 @@
+{
+  "version": "1.28",
+  "browser": "156.0.8078.79",
+  "viewport": "1440x900",
+  "scope": "renderer fixture, not a human playtest or 1:1 approval",
+  "summary": [
+    {
+      "id": "runner",
+      "poses": [
+        "alert",
+        "stalk_a"
+      ],
+      "pivot": [
+        0.36,
+        0.74
+      ]
+    },
+    {
+      "id": "protomorph",
+      "poses": [
+        "alert",
+        "stalk_a",
+        "passing",
+        "stalk_b"
+      ],
+      "pivot": [
+        0.52,
+        0.81
+      ]
+    },
+    {
+      "id": "stompy",
+      "poses": [
+        "alert",
+        "stalk_a",
+        "stalk_b"
+      ],
+      "pivot": [
+        0.55,
+        0.75
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "worldId": "fury161",
+      "zone": "fury-coast",
+      "enemy": "warrior",
+      "saveUnchanged": true
+    },
+    {
+      "worldId": "nostromo",
+      "zone": "nostromo-b",
+      "enemy": "warrior",
+      "saveUnchanged": true
+    },
+    {
+      "worldId": "planet4",
+      "zone": "p4-valley",
+      "enemy": "warrior",
+      "saveUnchanged": true
+    },
+    {
+      "worldId": "sevastopol",
+      "zone": "sev-med",
+      "enemy": "warrior",
+      "saveUnchanged": true
+    }
+  ],
+  "errors": []
+}

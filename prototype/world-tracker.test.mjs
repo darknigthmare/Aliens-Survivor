@@ -4,6 +4,8 @@ import {hadley} from "./world-hadley.mjs";
 import {beginWorld,boardOrLeave,decodeWorld,encodeWorld,stepWorld} from "./world-engine.mjs";
 import {observeField,consumeField} from "./field-cues.mjs";
 import {toggleTracker,advanceTracker,trackerScan,trackerReadout} from "./world-tracker.mjs";
+import {hadleyHorde} from "./world-horde.mjs";
+import {worldContacts} from "./world-contacts.mjs";
 
 function actorWithContacts() {
   const s=beginWorld(hadley);
@@ -73,4 +75,50 @@ test("the rifle and APC stow the handheld instrument; a civilian survey cannot e
   assert.equal(toggleTracker(hadley,s),"");
   const civilian=beginWorld(hadley);
   toggleTracker({survey:true},civilian);assert.equal(civilian.trackerOn,false);
+});
+
+test("v1.32: the M314 sweeps both authored and horde contacts, filtering each by motion, bearing, sector, life and range",()=>{
+  const s=actorWithContacts();
+  // Deliberately give two distinct actors the same numeric ID. Sources must never be merged.
+  s.enemies[0].id=1;
+  s.horde={enemies:[
+    {id:1,zone:s.zone,x:8,y:0,hp:30,moving:true},
+    {id:2,zone:s.zone,x:-4,y:0,hp:30,moving:true},
+    {id:3,zone:s.zone,x:3,y:0,hp:30,moving:false},
+    {id:4,zone:s.zone,x:31,y:0,hp:30,moving:true},
+    {id:5,zone:"hive",x:2,y:0,hp:30,moving:true},
+    {id:6,zone:s.zone,x:2,y:0,hp:0,moving:true},
+    {id:7,zone:s.zone,x:0,y:10,hp:30,moving:true}
+  ]};
+  scanFor(s,.1);
+  assert.deepEqual(trackerScan(s).contacts,[],"neither source leaks a return before the sweep arrives");
+  scanFor(s,.75);
+  const echoes=trackerScan(s).contacts;
+  assert.deepEqual(echoes.map(e=>e.key),["static:0","horde:1","horde:7","static:1"]);
+  assert.deepEqual(echoes.map(e=>e.dist),[6,8,10,Math.hypot(10,10)]);
+  assert.equal(consumeField(s).filter(e=>e.id==="trackerContact").length,1,"one audible announcement for a mixed sweep");
+});
+
+test("v1.32: namespaced contact identities survive a horde save while radar samples remain transient",()=>{
+  const s=beginWorld(hadleyHorde);
+  for(const e of s.enemies)e.hp=0;
+  Object.assign(s.enemies[0],{id:1,x:s.player.x+6,y:s.player.y,hp:45,moving:true});
+  s.horde.enemies=[{id:1,kind:"warrior",zone:s.zone,x:s.player.x+8,y:s.player.y,hp:30,
+    heading:0,moving:true,elite:false}];
+  s.horde.nextId=2;
+  toggleTracker(hadleyHorde,s);
+  scanFor(s,.8);
+  assert.deepEqual(trackerScan(s).contacts.map(e=>[e.key,e.dist]),[["static:0",6],["horde:1",8]]);
+  const keys=[...worldContacts(s)].map(c=>c.key);
+  const restored=decodeWorld(encodeWorld(s),hadleyHorde);
+  assert.ok(restored);
+  assert.equal(restored.trackerOn,true);
+  assert.deepEqual([...worldContacts(restored)].map(c=>c.key),keys);
+  assert.equal(trackerScan(restored),undefined,"the saved run carries no old scan or last-contact sample");
+  restored.horde.enemies[0].x=restored.player.x+12;
+  scanFor(restored,.1);
+  assert.deepEqual(trackerScan(restored).contacts,[],"restoration starts a fresh wave");
+  scanFor(restored,.6);
+  assert.deepEqual(trackerScan(restored).contacts.map(e=>[e.key,e.dist]),[["static:0",6],["horde:1",12]],
+    "the stable horde identity reports its current position instead of its pre-save position");
 });

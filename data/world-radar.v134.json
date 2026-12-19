@@ -1,0 +1,67 @@
+{
+  "version": "1.34",
+  "regressionSince": "1.32",
+  "browser": "156.0.8078.79",
+  "generatedAt": "2026-12-12T09:31:40.432Z",
+  "origin": "http://127.0.0.1:8765",
+  "sourceHashes": {
+    "prototype/core.mjs": "9ff8eb741c3f9d75fae7c4fdadc2573d7444e0894e4a217f234e8983ab7d1eb5",
+    "prototype/world-engine.mjs": "bc1522908427cd64dfd3d7df6eb8ac95360fb41ce70bd3655522012919bcf83f",
+    "prototype/world-horde.mjs": "d01c36ef186a896ad8e2f0d3dc9ab249dd6355f3abba2c541b77a3176144e706",
+    "prototype/world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "prototype/world-contacts.mjs": "5daf6f35446a4a319b186194841c1065fbde362fc9c2e359c2d740db8f34e970",
+    "prototype/world-view.mjs": "964b40c7ecaf6d4845acae86acf6dd90ed6c218dc4b8109421a1309c9c183929",
+    "prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "prototype/meta.mjs": "504d74d10e2811acf7e10518b6080407f91db1c0496935cc567834d9c944afca"
+  },
+  "fixture": "Profile v4 seeded with a synthetic F86 victory. Save starts at 7201 seconds with one moving horde contact, static contacts disabled and automatic rifle/spawn timers delayed. Existing game UI with no runtime instrumentation.",
+  "limits": [
+    "Does not simulate two continuous hours",
+    "No human calibration or difficulty result",
+    "Does not test core-contract combat or standalone HTML"
+  ],
+  "rows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "movingHordeEcho": "Écho · 15,8 m · droit devant",
+      "restoredEcho": "Écho · 9,5 m · droit devant",
+      "elapsedBefore": 7203.566666666629,
+      "elapsedAfter": 7204.349999999951,
+      "tickBefore": 432214,
+      "tickAfter": 432261,
+      "reload": "PASS",
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "movingHordeEcho": "Écho · 16,4 m · droit devant",
+      "restoredEcho": "Écho · 12,4 m · droit devant",
+      "elapsedBefore": 7202.683333333309,
+      "elapsedAfter": 7203.649999999961,
+      "tickBefore": 432161,
+      "tickAfter": 432219,
+      "reload": "PASS",
+      "errors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "movingHordeEcho": "Écho · 16,8 m · droit devant",
+      "restoredEcho": "Écho · 11,8 m · droit devant",
+      "elapsedBefore": 7202.8666666666395,
+      "elapsedAfter": 7203.599999999962,
+      "tickBefore": 432172,
+      "tickAfter": 432216,
+      "reload": "PASS",
+      "errors": []
+    }
+  ]
+}

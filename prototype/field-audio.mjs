@@ -1,4 +1,6 @@
-import {isFieldAlert} from "./field-cues.mjs";
+import {HORDE_SOUNDS,isFieldAlert} from "./field-cues.mjs";
+import {mechanicalBank} from "./mobility-audio.mjs";
+import {localRadio,radioBank} from "./radio-audio.mjs";
 
 // Offsets are in source samples, independent of the device's AudioContext rate.
 // This original 24 kHz mono bank is addressed in seconds after decoding.
@@ -36,10 +38,29 @@ const rainRifleBank={cues:{f44aa:[0,6720]},url:()=>new URL("../assets/audio/f44a
 const additionalBanks=[rainRifleBank,hive,stationBank,floodedBank,pursuitBank,lureBank,renaissanceBank];
 const bankFor=name=>additionalBanks.find(bank=>Object.hasOwn(bank.cues,name)) || field;
 const sampleRate = 24000;
-const voices = new Set(), lastCue = new Map();
+const voices = new Set(), nextCue = new Map();
+const radio=localRadio();
 let context, master, limiter, background, ambient, ambientName, requestedBed;
-let volume = .65, reduced = false, nextSettings = -Infinity;
-let initialized = false, interfaceGeneration = 0, interfaceVoice;
+let volume = .65, reduced = false, spoken = false, nextSettings = -Infinity;
+let initialized = false, interfaceGeneration = 0, interfaceVoice, radioVoice;
+let detail,nextDetail=0;
+function cancelDetail(){
+  nextDetail=0;
+  if(!detail)return;
+  const {source,gain}=detail;
+  detail=undefined;
+  gain.gain.setTargetAtTime(0,context.currentTime,.014);
+  source.stop(context.currentTime+.075);
+}
+
+function cancelRadio(){
+  radio.stop();
+  if(!radioVoice)return;
+  const {source,gain}=radioVoice;
+  radioVoice=undefined;
+  gain.gain.setTargetAtTime(0,context.currentTime,.004);
+  source.stop(context.currentTime+.025);
+}
 
 function cancelInterface() {
   interfaceGeneration++;
@@ -55,10 +76,17 @@ export function refreshFieldSettings(force = false) {
   const now = performance.now();
   if (force || now >= nextSettings) {
     nextSettings = now + 250;
-    let storedVolume, fx;
-    try { storedVolume = localStorage.getItem("as-volume"); fx = localStorage.getItem("as-reduced-fx"); } catch {}
+    let storedVolume, fx, voice;
+    try {
+      storedVolume = localStorage.getItem("as-volume"); fx = localStorage.getItem("as-reduced-fx");
+      voice = localStorage.getItem("as-radio-voice");
+    } catch {}
     const n = storedVolume == null || storedVolume === "" ? .65 : Number(storedVolume);
-    volume = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : .65;
+    const nextVolume = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : .65;
+    spoken=voice==="1";
+    if(!nextVolume){cancelRadio();cancelDetail();}
+    else if(!spoken||nextVolume!==volume)radio.stop();
+    volume=nextVolume;
     reduced = fx === "1" || (fx !== "0" && !!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
     if (master) master.gain.setTargetAtTime(volume * .85, context.currentTime, .022);
   }
@@ -85,7 +113,7 @@ function syncBed() {
 }
 export function setFieldAmbience(name) {
   const next = name === "duct" || name === "wind" || name === "hive" || name === "seegson" || name === "aurigaFlooded" || name === "renaissanceAir" ? name : null;
-  if (requestedBed && next !== requestedBed) cancelInterface();
+  if (requestedBed && next !== requestedBed) { cancelInterface(); cancelRadio(); cancelDetail(); }
   if (next && requestedBed!==next && context) loadBank(bankFor(next));
   requestedBed = next;
   syncBed();
@@ -125,7 +153,7 @@ function unlock(name=requestedBed) {
   return Promise.all([resume, ready]).then(syncBed);
 }
 function quiet() {
-  cancelInterface(); endBed();
+  cancelInterface(); cancelRadio(); cancelDetail(); endBed();
   for (const source of voices) source.stop();
   if (context?.state === "running") context.suspend().catch(() => {});
 }
@@ -144,15 +172,20 @@ export function prepareFieldAudio() {
   addEventListener("storage",() => refreshFieldSettings(true));
 }
 export function playFieldSound(name, pan = 0, strength = 1) {
-  const bank = bankFor(name);
-  if (!bank.buffer || !Object.hasOwn(bank.cues, name) || context.state !== "running" || document.hidden || !volume || strength < .025) return;
+  const horde = Object.hasOwn(HORDE_SOUNDS,name);
+  const sample = horde ? HORDE_SOUNDS[name] : name;
+  const bank = mechanicalBank(context,sample) ?? radioBank(context,sample) ?? bankFor(sample);
+  if (!bank.buffer || !Object.hasOwn(bank.cues, sample) || context.state !== "running" || document.hidden || !volume || strength < .025) return;
   const now = context.currentTime;
-  const minGap = name === "acid" ? .085 : (name === "step" || name === "gravel") ? .15 : .028;
-  const alert = isFieldAlert(name);
-  if (now - (lastCue.get(name) ?? -Infinity) < minGap || voices.size >= (alert ? 16 : 13)) return;
-  lastCue.set(name, now);
-  const [offset, length] = bank.cues[name], src = context.createBufferSource(), gain = context.createGain();
+  const minGap = horde ? .65 : name === "acid" ? .085 : (name === "step" || name === "gravel") ? .15 : .028;
+  const alert = isFieldAlert(name) || name==="radioAlarm";
+  // Aliases share a sample cooldown, including simultaneous elite/finale alarms.
+  if (now < (nextCue.get(sample) ?? -Infinity) || voices.size >= (alert ? 16 : 13)) return;
+  nextCue.set(sample, now + minGap);
+  const [offset, length] = bank.cues[sample], src = context.createBufferSource(), gain = context.createGain();
   src.buffer = bank.buffer; gain.gain.value = Math.min(1,strength);
+  const rate = name === "hordeFinale" ? 1.2 : 1;
+  if (rate !== 1) src.playbackRate.value = rate;
   const bus = alert ? limiter : background;
   if (alert && strength > .12) {
     // Reserve headroom in rapid gunfire. Leave the critical sound itself dry.
@@ -160,7 +193,7 @@ export function playFieldSound(name, pan = 0, strength = 1) {
     if (duck.cancelAndHoldAtTime) duck.cancelAndHoldAtTime(now);
     else { duck.cancelScheduledValues(now); duck.setValueAtTime(duck.value, now); }
     duck.linearRampToValueAtTime(.57, now + .025);
-    duck.setTargetAtTime(1, now + Math.min(length / sampleRate * .62, .50), .13);
+    duck.setTargetAtTime(1, now + Math.min(length / sampleRate / rate * .62, .50), .13);
   }
   const stereo = context.createStereoPanner?.();
   src.connect(gain);
@@ -169,10 +202,41 @@ export function playFieldSound(name, pan = 0, strength = 1) {
   voices.add(src);
   src.onended = () => {
     if (interfaceVoice?.source === src) interfaceVoice = undefined;
+    if (radioVoice?.source === src) radioVoice = undefined;
+    if (detail?.source === src) detail=undefined;
     voices.delete(src); src.disconnect(); gain.disconnect(); stereo?.disconnect();
   };
   src.start(now, offset / sampleRate, length / sampleRate);
-  return {source:src, gain};
+  return {source:src, gain, stereo};
+}
+// Une seule texture de proximité en plus du fond. On déplace cette voix avec
+// l'auditeur, dans le budget d'ambiance et en amont du ducking des alertes.
+export function spatialDetail(name,pan=0,strength=0){
+  if(!requestedBed||!fieldSynthBus()||!document.hasFocus())return;
+  const now=context.currentTime;
+  if(detail&&detail.name!==name)cancelDetail();
+  if(!name)return;
+  if(detail){
+    detail.stereo?.pan.setTargetAtTime?.(pan,now,.08);
+    detail.gain.gain.setTargetAtTime(strength,now,.08);
+  }else if(now>=nextDetail&&voices.size<10&&context.createBuffer){
+    const call=playFieldSound(name,pan,strength);
+    if(call){
+      detail={...call,name};
+      nextDetail=now+(name==="groundMotor"?1.5:name==="ductHiss"?2.45:name==="rainGust"?3.8:1.9);
+    }
+  }
+}
+export function playFieldRadio(text,alarm=false,pan=0,signal){
+  if(!requestedBed||!fieldSynthBus()||!document.hasFocus())return;
+  const sample=signal??(alarm?"radioAlarm":"radioLink");
+  const call=playFieldSound(sample,pan,.8);
+  if(!call)return;
+  nextCue.set(sample,context.currentTime+(alarm?1.5:3.4));
+  if(alarm)cancelRadio();
+  radioVoice=call;
+  if(spoken)radio.say(text,volume);
+  return true;
 }
 export function playInterfaceCue(name) {
   prepareFieldAudio();

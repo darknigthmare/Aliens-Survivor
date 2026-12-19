@@ -1,4 +1,34 @@
-import {WARRIOR} from "./core.mjs";
+import {WARRIOR,WARRIOR_REMAINS} from "./core.mjs";
+
+export function loadWarriorRemainsSprites() {
+  const sprites={};
+  for (const pose of ["fall","collapse","grounded"]) {
+    const image=new Image();
+    image.src=new URL(`../assets/enemies/xeno_warrior/aliens_1986/remains/${pose}.png`,import.meta.url);
+    sprites[pose]=image;
+  }
+  return sprites;
+}
+
+export function warriorRemainsPose(age,reduced=false) {
+  if (reduced) return "grounded";
+  return age<WARRIOR_REMAINS.fall ? "fall" : age<WARRIOR_REMAINS.collapse ? "collapse" : "grounded";
+}
+
+export function drawWarriorRemains(ctx,bodies,tick,sprites,reduced=false) {
+  for (const body of bodies) {
+    const age=tick-body.at;
+    if (age<0 || age>=WARRIOR_REMAINS.lifetime) continue;
+    const image=sprites[warriorRemainsPose(age,reduced)];
+    if (!image.complete || !image.naturalWidth) continue;
+    ctx.save();ctx.translate(body.x,body.y);
+    // One authored oblique view, mirrored east/west only; eight death directions remain open.
+    ctx.scale(Math.cos(body.heading)>=0?1:-1,1);
+    ctx.globalAlpha*=Math.min(1,(WARRIOR_REMAINS.lifetime-age)/60);
+    ctx.drawImage(image,-45,-72*.85,90,72);
+    ctx.restore();
+  }
+}
 
 export function loadWarriorSprites(onDemand=false) {
   const sprites = {};

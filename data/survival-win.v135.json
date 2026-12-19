@@ -1,0 +1,129 @@
+{
+  "version": "1.35",
+  "startedAt": "2026-12-12T10:01:06.911Z",
+  "mode": "web",
+  "entry": "http://127.0.0.1:8765/prototype/index.html?contrat=mission_survival&reprendre=1",
+  "command": "node scripts/test_survival_v135.cjs http://127.0.0.1:8765 /usr/bin/chromium --win",
+  "method": [
+    "Fresh v4 profiles and paused checkpoints using create, serializeRun and restoreRun. Ordinary spawns postponed. Browser inputs drive the live game.",
+    "Desktop Hadley save at 25:29, extraction active for 29 s, player on pad. Relay, earlier milestones and boss defeat are fixtures. No win or payout is injected.",
+    "The browser completes the remaining 60 ticks twice from the same paused checkpoint across a page reload. Check profile, report, replay rights and absence of duplicate credit.",
+    "Automated threshold test only. No human campaign, balancing or artistic certification."
+  ],
+  "screens": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": "keyboard and mouse",
+      "captures": [
+        "/tmp/survival-v135-web-1440x900-win.png",
+        "/tmp/survival-v135-web-1440x900-win-reload.png"
+      ],
+      "guidance": [
+        {
+          "stage": "hold",
+          "phase": "pic",
+          "clock": "25:29",
+          "signal": "Extraction en cours",
+          "objective": "Rester sur le pad",
+          "command": "",
+          "distance": "1 s",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 169.296875,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "hold",
+          "phase": "pic",
+          "clock": "25:29",
+          "signal": "Extraction en cours",
+          "objective": "Rester sur le pad",
+          "command": "",
+          "distance": "1 s",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 169.296875,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "35 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 220.375,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        }
+      ],
+      "requests": 590,
+      "win": {
+        "checkpointTicks": 1740,
+        "missionTime": "25:30",
+        "credits": 700,
+        "earned": 700,
+        "profileRuns": 1,
+        "progression": {
+          "version": 1,
+          "grants": [],
+          "survived15": [
+            "F86"
+          ],
+          "wins": [
+            "F86"
+          ],
+          "colonialWins": [
+            "F86"
+          ]
+        },
+        "identicalAfterReload": true,
+        "retrySeed": 135
+      },
+      "status": "PASS"
+    }
+  ],
+  "hashes": {
+    "/prototype/index.html": "d2fb9268d0e06bb203e9e5947797718f8c51526e49adb8afb5e25c2589f12137",
+    "/prototype/combat-console.css": "dbc256d76a0c4c2436ce2a45bdbd9cbdda93e02c0130aaeb19cb7e422582a9e1",
+    "/prototype/view.mjs": "7659d8185d49f0cc88a6a6d591a50d068cb0392875f21c4421c547a8dfc3415c",
+    "/prototype/core.mjs": "975310708237421c603620c8c251bf33272c2110ec9065c45a488e511aae7bdd",
+    "/prototype/save.mjs": "152416f45a4e2e079cde73e6bcc230ba4004e43214a8a9bda2c215aea33c0f7b",
+    "/prototype/survival.mjs": "87e5b1e7fc5eccdfea14ee1c944ac466cecdcef6b3e4b52b57b56ff87601ba9a",
+    "/prototype/survival-offers.mjs": "60db1a43701624f4655dfed53c44e173fab13098f2b7bb4075e9f19c2b2dbf1f",
+    "/prototype/survival-samples.mjs": "fc1f95d6e4814262b9dd32f959c6b9290089de208fa5cd4b3fe6c06f8e98c319",
+    "/prototype/survival-report.mjs": "4033ea819685822e94323ee994faf3af1465387138d76e8a47eaa61485d84b37",
+    "/prototype/survival-guide.mjs": "eff612e976afce7651bb4dd4fef76131819f16a54c16e3834d9156844db0bd37",
+    "/prototype/meta.mjs": "504d74d10e2811acf7e10518b6080407f91db1c0496935cc567834d9c944afca",
+    "/prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "/prototype/requisitions.mjs": "007e72d718b438cf44b148dfa714bdfee9b5e41976c31eca5a1ff4e6d9653d77",
+    "/prototype/chest-choice.mjs": "2f8297d5b0fb0590621db70f66ec0b59a8a5144aacc3ef88d6e0f114994040c6",
+    "/prototype/render-bounds.mjs": "30dfccf9ec6af830638539c3019a010935b97af177e5d313d571e68588f25a33",
+    "/prototype/franchise-art.mjs": "0da9367682e65fc81f249635e3defec658c9f9842d92e573196cc51441768d98"
+  },
+  "errors": [],
+  "browser": "156.0.8078.79",
+  "captures": 2,
+  "status": "PASS",
+  "finishedAt": "2026-12-12T10:01:15.992Z"
+}

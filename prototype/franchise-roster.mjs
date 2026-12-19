@@ -1,3 +1,4 @@
+import {sensorDetects,sensingRange} from "./sensing.mjs";
 // Registre de la franchise (prototype v1.25) : xénomorphes, organismes du pathogène, synthétiques et
 // humains hostiles des films et des jeux licenciés, intégrés comme ENNEMIS par archétypes de comportement.
 //
@@ -139,11 +140,11 @@ export const ROSTER_TIMINGS = TIMINGS;
 export const STALKER_REVEAL = 130;
 
 // Embuscade : contact dissimulé hors portée de révélation et hors champ du détecteur.
-export function rosterConcealed(s, e, observer) {
+export function rosterConcealed(s, e, observer, visible) {
   if (!e.cloak || e.rTicks > 0 || e.rWindup > 0) return false;
   const d = Math.hypot(e.x - observer.x, e.y - observer.y);
-  const radar = s.tick < s.radarUntil && Math.hypot(e.x - s.p.x, e.y - s.p.y) < s.radarRange;
-  return d > STALKER_REVEAL && !radar;
+  const radar = sensorDetects(s,e,visible);
+  return d > sensingRange(s,STALKER_REVEAL,e,visible) && !radar;
 }
 
 // Garde frontale (Prétorien, Crusher, Raven) : −50 % des dégâts venus de l'avant.
@@ -155,7 +156,7 @@ export function rosterHurtFactor(s, e, source) {
 }
 
 // Un pas de comportement d'archétype. Retourne true si l'ennemi a agi (pas de déplacement standard).
-// ctx : {clearLine, damage, move, spawnNear, kill, effect, shoot, tick}
+// ctx : {clearLine, damage(amount, sourceEnemy), move, spawnNear, kill, effect, shoot, tick}
 export function stepRoster(s, e, d, ctx) {
   const p = s.p, kind = e.archetype, contact = () => d < e.r + p.r + 3 && s.tick >= e.nextHit && ctx.clearLine(e, p);
   const t = TIMINGS[kind];
@@ -166,7 +167,7 @@ export function stepRoster(s, e, d, ctx) {
       ctx.move(e, Math.cos(e.rAngle) * step, Math.sin(e.rAngle) * step);
       if (Math.hypot(e.x - ox, e.y - oy) < step * .3) e.rTicks = 0;
       if (Math.hypot(e.x - p.x, e.y - p.y) < e.r + p.r + 3 && s.tick >= e.nextHit && ctx.clearLine(e, p)) {
-        ctx.damage(Math.max(1, e.damage - p.armor)); e.nextHit = s.tick + 50; e.rTicks = 0;
+        ctx.damage(Math.max(1, e.damage - p.armor),e); e.nextHit = s.tick + 50; e.rTicks = 0;
         if (kind === "charger") ctx.push(e, 26);
       }
       return true;
@@ -199,7 +200,7 @@ export function stepRoster(s, e, d, ctx) {
   }
   if (kind === "exploder") {
     if (d < e.r + p.r + 10 && ctx.clearLine(e, p)) {
-      ctx.damage(Math.max(1, e.damage - p.armor));
+      ctx.damage(Math.max(1, e.damage - p.armor),e);
       ctx.effect(e.x, e.y, 46, "grenade_burst");
       ctx.kill(e);
       return true;
@@ -207,7 +208,7 @@ export function stepRoster(s, e, d, ctx) {
     return false;
   }
   if (kind === "brute") {
-    if (contact()) { ctx.damage(Math.max(1, e.damage - p.armor)); e.nextHit = s.tick + 60; ctx.push(e, 22); return true; }
+    if (contact()) { ctx.damage(Math.max(1, e.damage - p.armor),e); e.nextHit = s.tick + 60; ctx.push(e, 22); return true; }
     return false;
   }
   if (kind === "spawner") {
@@ -242,7 +243,7 @@ export const FILM_SURVIVALS = Object.freeze({
   mission_survival_p12: {film: "P12", label: "Survie : LV-223 (Prometheus, 2012)", boss: {name: "Trilobite", look: "trilobite"},
     horde: [{type: "fr_deacon", from: 300, weight: 1}, {type: "fr_hammerpede", from: 0, weight: .5}, {type: "fr_infected_fifield", from: 480, weight: .08}]},
     // David n'est pas dans cette horde : ses invocations sont des bloodbursters, créatures d'Alien: Covenant.
-  mission_survival_c17: {film: "C17", label: "Survie : Origae-6 (Alien: Covenant, 2017)", boss: {name: "Protomorphe alpha", look: "protomorph"},
+  mission_survival_c17: {film: "C17", label: "Survie : Planète 4 (Alien: Covenant, 2017)", boss: {name: "Protomorphe alpha", look: "protomorph"},
     horde: [{type: "fr_neomorph", from: 0, weight: 1}, {type: "fr_bloodburster", from: 0, weight: .3}, {type: "fr_spore_pod", from: 60, weight: .1}, {type: "fr_protomorph", from: 600, weight: .25}, {type: "egg", from: 900, weight: .06}, {type: "hugger", from: 900, weight: .06}, {type: "fr_david", from: 1200, weight: .02}]},
   mission_survival_f24: {film: "F24", label: "Survie : Renaissance (Alien: Romulus, 2024)", boss: {name: "Offspring", look: "offspring"},
     horde: [{type: "fr_romulus_warrior", from: 0, weight: 1}, {type: "hugger", from: 0, weight: .35}, {type: "egg", from: 180, weight: .1}, {type: "fr_andy_reprogrammed", from: 600, weight: .03}, {type: "fr_rook", from: 900, weight: .03}]}

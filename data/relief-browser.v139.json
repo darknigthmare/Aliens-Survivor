@@ -1,0 +1,1613 @@
+{
+  "version": "1.39",
+  "startedAt": "2026-12-12T12:09:38.215Z",
+  "mode": "web",
+  "entry": "http://127.0.0.1:8765/prototype/expedition.html?monde=hadley&campagne=1",
+  "careerEntry": "http://127.0.0.1:8765/prototype/expedition.html?monde=hadley&campagne=1",
+  "command": "node scripts/test_relief_v139.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "method": [
+    "Hadley campaign. The deterministic v1.37 pilot plays the first three shifts in Node at 30 Hz. Its third debrief is re-encoded in the v1.38 shape without relief fields and passed through normal browser storage, migration, preview and confirmation.",
+    "After confirming the extension, one preparation save sets Neri to 80 stress and 30 morale, the APC left side to 42 and loader drive to 10. No positioning, extension decision, rescued passenger, convoy delivery or victory is injected.",
+    "Desktop uses keyboard and mouse plus an emulated standard Gamepad API. Mobile uses Chromium touch emulation and CDP for held controls. Native station select changes use Playwright selectOption. No game code is replaced.",
+    "Served modules are checked against local SHA-256 digests.",
+    "Headless Chromium. No physical device or human playtest, performance benchmark, audible output assessment or artistic approval."
+  ],
+  "screens": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "reducedMotion": false,
+      "controls": "keyboard, mouse and emulated standard gamepad",
+      "captures": [
+        "/tmp/relief-v139-web-1440x900-legacy.png",
+        "/tmp/relief-v139-web-1440x900-preview.png",
+        "/tmp/relief-v139-web-1440x900-deployment.png",
+        "/tmp/relief-v139-web-1440x900-support.png",
+        "/tmp/relief-v139-web-1440x900-strained.png",
+        "/tmp/relief-v139-web-1440x900-quarters.png",
+        "/tmp/relief-v139-web-1440x900-recovered.png",
+        "/tmp/relief-v139-web-1440x900-stations.png",
+        "/tmp/relief-v139-web-1440x900-boarding.png",
+        "/tmp/relief-v139-web-1440x900-winch.png",
+        "/tmp/relief-v139-web-1440x900-towing.png",
+        "/tmp/relief-v139-web-1440x900-disembarking.png",
+        "/tmp/relief-v139-web-1440x900-alarm.png",
+        "/tmp/relief-v139-web-1440x900-alarm-map.png",
+        "/tmp/relief-v139-web-1440x900-hatch.png",
+        "/tmp/relief-v139-web-1440x900-lift.png",
+        "/tmp/relief-v139-web-1440x900-passengers.png",
+        "/tmp/relief-v139-web-1440x900-shelter.png",
+        "/tmp/relief-v139-web-1440x900-saved.png",
+        "/tmp/relief-v139-web-1440x900-lift-report.png",
+        "/tmp/relief-v139-web-1440x900-loader.png",
+        "/tmp/relief-v139-web-1440x900-patient.png",
+        "/tmp/relief-v139-web-1440x900-carried.png",
+        "/tmp/relief-v139-web-1440x900-clinic.png",
+        "/tmp/relief-v139-web-1440x900-loading.png",
+        "/tmp/relief-v139-web-1440x900-transit.png",
+        "/tmp/relief-v139-web-1440x900-transport-map.png",
+        "/tmp/relief-v139-web-1440x900-triage.png",
+        "/tmp/relief-v139-web-1440x900-delivered.png",
+        "/tmp/relief-v139-web-1440x900-final.png"
+      ],
+      "requests": 1320,
+      "openings": 6,
+      "checkpoints": [
+        {
+          "reason": "Legacy third debrief, converted to v1.38 save fields",
+          "tick": 6470,
+          "stage": 2,
+          "sha256": "3611a7c9163aeacf05359df6c47b29929e0a6e5f039e77dcb3369b0175324419"
+        },
+        {
+          "reason": "Neri under pressure, APC left side at 42%, loader drive at 10%",
+          "tick": 0,
+          "stage": 3,
+          "sha256": "764e12cefab792f6e00569856fb928573feab41e6365a76e4940f43749794acf"
+        }
+      ],
+      "pad": [
+        4,
+        0,
+        0,
+        0,
+        1,
+        10,
+        15,
+        0,
+        2,
+        10,
+        10
+      ],
+      "layout": {
+        "#career-review": {
+          "x": 343,
+          "y": 518.796875,
+          "width": 348.203125,
+          "height": 42,
+          "overflow": 0
+        },
+        "#career-extend": {
+          "x": 932.828125,
+          "y": 763.03125,
+          "width": 166.171875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#career-confirm": {
+          "x": 993.359375,
+          "y": 777.609375,
+          "width": 105.640625,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#career-cancel": {
+          "x": 898.625,
+          "y": 777.609375,
+          "width": 84.34375,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "[data-stance=\"quiet\"]": {
+          "x": 832.234375,
+          "y": 500.125,
+          "width": 120.328125,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-stance=\"balanced\"]": {
+          "x": 706.796875,
+          "y": 500.125,
+          "width": 120.328125,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-stance=\"support\"]": {
+          "x": 957.671875,
+          "y": 500.125,
+          "width": 120.328125,
+          "height": 40,
+          "overflow": 0
+        },
+        "#stance-hint": {
+          "x": 706.796875,
+          "y": 547.3125,
+          "width": 371.203125,
+          "height": 17.6875,
+          "overflow": 0
+        },
+        "[data-member=\"marine\"]": {
+          "x": 362,
+          "y": 236.984375,
+          "width": 325.609375,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "#member-morale": {
+          "x": 706.796875,
+          "y": 286.171875,
+          "width": 371.203125,
+          "height": 57.71875,
+          "overflow": 0
+        },
+        "#base-open": {
+          "x": 844.953125,
+          "y": 52,
+          "width": 57.5625,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-room=\"quarters\"]": {
+          "x": 490.375,
+          "y": 450.859375,
+          "width": 174.890625,
+          "height": 148.390625,
+          "overflow": 0
+        },
+        "[data-base=\"upgrade\"]": {
+          "x": 703.265625,
+          "y": 611.5625,
+          "width": 448.21875,
+          "height": 63.125,
+          "overflow": 0
+        },
+        "[data-base=\"rest\"]": {
+          "x": 703.265625,
+          "y": 541.078125,
+          "width": 448.21875,
+          "height": 63.125,
+          "overflow": 0
+        },
+        "#base-details": {
+          "x": 703.265625,
+          "y": 354.875,
+          "width": 448.21875,
+          "height": 83.734375,
+          "overflow": 0
+        },
+        "#recovery-summary": {
+          "x": 362,
+          "y": 309.875,
+          "width": 257.359375,
+          "height": 18.125,
+          "overflow": 0
+        },
+        "[data-station=\"mechanic\"]": {
+          "x": 614.78125,
+          "y": 473.796875,
+          "width": 210.4375,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-station=\"navigation\"]": {
+          "x": 373.875,
+          "y": 473.796875,
+          "width": 210.4375,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-station=\"medic\"]": {
+          "x": 855.6875,
+          "y": 473.796875,
+          "width": 210.4375,
+          "height": 40,
+          "overflow": 0
+        },
+        "#recovery-stations": {
+          "x": 362,
+          "y": 433.015625,
+          "width": 716,
+          "height": 121.46875,
+          "overflow": 0
+        },
+        "[data-recovery=\"repair\"]": {
+          "x": 723.359375,
+          "y": 590.875,
+          "width": 354.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "#recovery-back": {
+          "x": 929.921875,
+          "y": 308.3125,
+          "width": 148.078125,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-recovery=\"tow\"]": {
+          "x": 362,
+          "y": 590.875,
+          "width": 354.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-recovery=\"release\"]": {
+          "x": 362,
+          "y": 590.875,
+          "width": 354.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 290,
+          "y": 114.765625,
+          "width": 860,
+          "height": 670.453125,
+          "overflow": 0
+        },
+        "#career-relief": {
+          "x": 341,
+          "y": 370.765625,
+          "width": 758,
+          "height": 45.328125,
+          "overflow": 0
+        },
+        "#career-advance": {
+          "x": 853.75,
+          "y": 772.203125,
+          "width": 245.25,
+          "height": 39.1875,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "deployment": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "aboard": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "winch": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "alarm": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "lift": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "shelter": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "patient": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "carried": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "clinic": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loading": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "transit": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "triage": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "delivered": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "extension": {
+        "legacyStage": 2,
+        "cancelIntact": true,
+        "confirmedStage": 3,
+        "thirdHistory": {
+          "stage": 2,
+          "won": true,
+          "home": 3,
+          "lost": 0,
+          "rescued": 0
+        },
+        "marine": {
+          "xp": 190,
+          "injured": false,
+          "lost": false,
+          "specialty": "veteran"
+        }
+      },
+      "morale": {
+        "stances": [
+          "quiet",
+          "balanced",
+          "support"
+        ],
+        "before": {
+          "stress": 80,
+          "morale": 30
+        },
+        "after": {
+          "stress": 60,
+          "morale": 40
+        },
+        "stockAfter": 24
+      },
+      "transport": {
+        "reassigned": true,
+        "stations": {
+          "navigation": "marine",
+          "mechanic": "scout",
+          "medic": "medic"
+        },
+        "left": 100,
+        "released": true,
+        "winchDistance": 3.3000000000000336,
+        "drive": 35,
+        "reserveRetained": true
+      },
+      "incident": {
+        "visits": [
+          {
+            "label": "valve",
+            "x": 1043.6833333333266,
+            "y": 481.91666666666816,
+            "notice": "Fuite isolée."
+          },
+          {
+            "label": "fire",
+            "x": 1053.2083333333323,
+            "y": 481.91666666666816,
+            "notice": "Incendie maîtrisé."
+          },
+          {
+            "label": "hatch",
+            "x": 1047.8833333333291,
+            "y": 471.7916666666697,
+            "notice": "Capot brisé · Accès au relais dégagé."
+          },
+          {
+            "label": "power",
+            "x": 1053.6583333333326,
+            "y": 471.7916666666697,
+            "notice": "Courant rétabli · Rappelez la cabine."
+          },
+          {
+            "label": "call",
+            "x": 1061.0833333333371,
+            "y": 476.66666666666896,
+            "notice": "Remontée de la cabine · 6 s."
+          }
+        ],
+        "callTick": 2111,
+        "reloadTick": 2111,
+        "exposure": 4.791666666666696,
+        "evacuees": 3,
+        "returned": {
+          "x": 999.3083333333334,
+          "y": 453.2583333333323,
+          "heading": 3.141592653589793,
+          "travelHeading": 3.141592653589793,
+          "stride": 30.583333333641804,
+          "moving": false
+        },
+        "successor": 4
+      },
+      "stops": [
+        {
+          "vehicle": "loader",
+          "x": 1025.558366656033,
+          "y": 451
+        },
+        {
+          "vehicle": "loader",
+          "x": 1019.9565520612317,
+          "y": 451
+        },
+        {
+          "vehicle": "apc",
+          "x": 1017.0675,
+          "y": 445
+        },
+        {
+          "vehicle": "apc",
+          "x": 1104.638583333332,
+          "y": 445
+        },
+        {
+          "vehicle": "apc",
+          "x": 1006.4598166666049,
+          "y": 445
+        }
+      ],
+      "speedWarning": "Ralentissez · 64 km/h max · arrêt 6 s",
+      "convoy": {
+        "loaded": {
+          "rescued": 3,
+          "phase": "transit",
+          "carrier": "apc",
+          "elapsed": 0,
+          "stability": 100
+        },
+        "elapsedAtRestart": 1.4666666666666663,
+        "delivered": {
+          "rescued": 3,
+          "phase": "delivered",
+          "carrier": "apc",
+          "elapsed": 0,
+          "stability": 81.66851999999984
+        },
+        "summary": "4 personnes transférées · APC · Stable · 82 %",
+        "restored": true,
+        "returned": {
+          "x": 998.9598166666003,
+          "y": 452.74999999999926,
+          "heading": 3.141592653589793,
+          "travelHeading": 3.141592653589793,
+          "stride": 28.70000000026812,
+          "moving": false
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "reducedMotion": true,
+      "controls": "touch",
+      "captures": [
+        "/tmp/relief-v139-web-390x844-legacy.png",
+        "/tmp/relief-v139-web-390x844-preview.png",
+        "/tmp/relief-v139-web-390x844-deployment.png",
+        "/tmp/relief-v139-web-390x844-support.png",
+        "/tmp/relief-v139-web-390x844-strained.png",
+        "/tmp/relief-v139-web-390x844-quarters.png",
+        "/tmp/relief-v139-web-390x844-recovered.png",
+        "/tmp/relief-v139-web-390x844-stations.png",
+        "/tmp/relief-v139-web-390x844-boarding.png",
+        "/tmp/relief-v139-web-390x844-winch.png",
+        "/tmp/relief-v139-web-390x844-towing.png",
+        "/tmp/relief-v139-web-390x844-disembarking.png",
+        "/tmp/relief-v139-web-390x844-alarm.png",
+        "/tmp/relief-v139-web-390x844-alarm-map.png",
+        "/tmp/relief-v139-web-390x844-hatch.png",
+        "/tmp/relief-v139-web-390x844-lift.png",
+        "/tmp/relief-v139-web-390x844-passengers.png",
+        "/tmp/relief-v139-web-390x844-shelter.png",
+        "/tmp/relief-v139-web-390x844-saved.png",
+        "/tmp/relief-v139-web-390x844-lift-report.png",
+        "/tmp/relief-v139-web-390x844-loader.png",
+        "/tmp/relief-v139-web-390x844-patient.png",
+        "/tmp/relief-v139-web-390x844-carried.png",
+        "/tmp/relief-v139-web-390x844-clinic.png",
+        "/tmp/relief-v139-web-390x844-loading.png",
+        "/tmp/relief-v139-web-390x844-transit.png",
+        "/tmp/relief-v139-web-390x844-transport-map.png",
+        "/tmp/relief-v139-web-390x844-triage.png",
+        "/tmp/relief-v139-web-390x844-delivered.png",
+        "/tmp/relief-v139-web-390x844-final.png"
+      ],
+      "requests": 1320,
+      "openings": 6,
+      "checkpoints": [
+        {
+          "reason": "Legacy third debrief, converted to v1.38 save fields",
+          "tick": 6470,
+          "stage": 2,
+          "sha256": "3611a7c9163aeacf05359df6c47b29929e0a6e5f039e77dcb3369b0175324419"
+        },
+        {
+          "reason": "Neri under pressure, APC left side at 42%, loader drive at 10%",
+          "tick": 0,
+          "stage": 3,
+          "sha256": "764e12cefab792f6e00569856fb928573feab41e6365a76e4940f43749794acf"
+        }
+      ],
+      "pad": [],
+      "layout": {
+        "#career-review": {
+          "x": 36.59375,
+          "y": 274.90625,
+          "width": 316.796875,
+          "height": 42,
+          "overflow": 0
+        },
+        "#career-extend": {
+          "x": 235.4375,
+          "y": 787.15625,
+          "width": 127.5625,
+          "height": 34.25,
+          "overflow": 0
+        },
+        "#career-confirm": {
+          "x": 283.84375,
+          "y": 787.15625,
+          "width": 79.15625,
+          "height": 34.25,
+          "overflow": 0
+        },
+        "#career-cancel": {
+          "x": 215.34375,
+          "y": 787.15625,
+          "width": 62.109375,
+          "height": 34.25,
+          "overflow": 0
+        },
+        "#squad-panel": {
+          "x": 12,
+          "y": 12,
+          "width": 366,
+          "height": 820,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 30,
+          "y": 380.859375,
+          "width": 330,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-stance=\"quiet\"]": {
+          "x": 141.703125,
+          "y": 674.140625,
+          "width": 106.59375,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-stance=\"balanced\"]": {
+          "x": 30,
+          "y": 674.140625,
+          "width": 106.59375,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-stance=\"support\"]": {
+          "x": 253.40625,
+          "y": 674.140625,
+          "width": 106.59375,
+          "height": 40,
+          "overflow": 0
+        },
+        "#stance-hint": {
+          "x": 30,
+          "y": 721.328125,
+          "width": 330,
+          "height": 17.6875,
+          "overflow": 0
+        },
+        "[data-member=\"marine\"]": {
+          "x": 30,
+          "y": 236.125,
+          "width": 330,
+          "height": 47.796875,
+          "overflow": 0
+        },
+        "#member-morale": {
+          "x": 30,
+          "y": 445.140625,
+          "width": 330,
+          "height": 57.71875,
+          "overflow": 0
+        },
+        "#base-open": {
+          "x": 183.3125,
+          "y": 29,
+          "width": 41.921875,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-room=\"quarters\"]": {
+          "x": 199.5,
+          "y": 202.734375,
+          "width": 155.5,
+          "height": 52.9375,
+          "overflow": 0
+        },
+        "[data-base=\"upgrade\"]": {
+          "x": 27,
+          "y": 695.09375,
+          "width": 336,
+          "height": 62.125,
+          "overflow": 0
+        },
+        "[data-base=\"rest\"]": {
+          "x": 27,
+          "y": 627.40625,
+          "width": 336,
+          "height": 80.328125,
+          "overflow": 0
+        },
+        "#base-details": {
+          "x": 27,
+          "y": 411.71875,
+          "width": 336,
+          "height": 115.203125,
+          "overflow": 0
+        },
+        "#recovery-open": {
+          "x": 198.1875,
+          "y": 160.015625,
+          "width": 161.8125,
+          "height": 46.5,
+          "overflow": 0
+        },
+        "#recovery-summary": {
+          "x": 30,
+          "y": 141.84375,
+          "width": 199.375,
+          "height": 30.90625,
+          "overflow": 0
+        },
+        "[data-station=\"mechanic\"]": {
+          "x": 213.734375,
+          "y": 422.4375,
+          "width": 137.265625,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-station=\"navigation\"]": {
+          "x": 213.734375,
+          "y": 334.515625,
+          "width": 137.265625,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-station=\"medic\"]": {
+          "x": 213.734375,
+          "y": 510.359375,
+          "width": 137.265625,
+          "height": 40,
+          "overflow": 0
+        },
+        "#recovery-stations": {
+          "x": 30,
+          "y": 321.203125,
+          "width": 330,
+          "height": 259.609375,
+          "overflow": 0
+        },
+        "[data-recovery=\"repair\"]": {
+          "x": 198.359375,
+          "y": 634.890625,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "#recovery-back": {
+          "x": 238.640625,
+          "y": 176.28125,
+          "width": 121.359375,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-recovery=\"tow\"]": {
+          "x": 30,
+          "y": 634.890625,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "[data-recovery=\"release\"]": {
+          "x": 30,
+          "y": 625.828125,
+          "width": 161.640625,
+          "height": 75.1875,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 15.59375,
+          "y": 12,
+          "width": 358.796875,
+          "height": 820,
+          "overflow": 0
+        },
+        "[data-hold=\"right\"]": {
+          "x": 92,
+          "y": 795,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"down\"]": {
+          "x": 52,
+          "y": 795,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"up\"]": {
+          "x": 52,
+          "y": 755,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"left\"]": {
+          "x": 12,
+          "y": 795,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#career-relief": {
+          "x": 27,
+          "y": 274.5625,
+          "width": 336,
+          "height": 45.328125,
+          "overflow": 0
+        },
+        "#career-advance": {
+          "x": 172.1875,
+          "y": 784.703125,
+          "width": 190.8125,
+          "height": 34.25,
+          "overflow": 0
+        },
+        "[data-hold=\"brake\"]": {
+          "x": 298,
+          "y": 755,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "deployment": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "aboard": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "winch": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "alarm": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "lift": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "shelter": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "patient": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "carried": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "clinic": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loading": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "transit": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "triage": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "delivered": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "extension": {
+        "legacyStage": 2,
+        "cancelIntact": true,
+        "confirmedStage": 3,
+        "thirdHistory": {
+          "stage": 2,
+          "won": true,
+          "home": 3,
+          "lost": 0,
+          "rescued": 0
+        },
+        "marine": {
+          "xp": 190,
+          "injured": false,
+          "lost": false,
+          "specialty": "veteran"
+        }
+      },
+      "morale": {
+        "stances": [
+          "quiet",
+          "balanced",
+          "support"
+        ],
+        "before": {
+          "stress": 80,
+          "morale": 30
+        },
+        "after": {
+          "stress": 60,
+          "morale": 40
+        },
+        "stockAfter": 24
+      },
+      "transport": {
+        "reassigned": true,
+        "stations": {
+          "navigation": "marine",
+          "mechanic": "scout",
+          "medic": "medic"
+        },
+        "left": 100,
+        "released": true,
+        "winchDistance": 3.3000000000000336,
+        "drive": 35,
+        "reserveRetained": true
+      },
+      "incident": {
+        "visits": [
+          {
+            "label": "valve",
+            "x": 1044.1083333333263,
+            "y": 481.9083333333348,
+            "notice": "Fuite isolée."
+          },
+          {
+            "label": "fire",
+            "x": 1053.333333333332,
+            "y": 481.9083333333348,
+            "notice": "Incendie maîtrisé."
+          },
+          {
+            "label": "hatch",
+            "x": 1048.0083333333287,
+            "y": 472.30833333333624,
+            "notice": "Capot brisé · Accès au relais dégagé."
+          },
+          {
+            "label": "power",
+            "x": 1054.3833333333325,
+            "y": 472.30833333333624,
+            "notice": "Courant rétabli · Rappelez la cabine."
+          },
+          {
+            "label": "call",
+            "x": 1060.7583333333364,
+            "y": 477.0333333333355,
+            "notice": "Remontée de la cabine · 6 s."
+          }
+        ],
+        "callTick": 1947,
+        "reloadTick": 1947,
+        "exposure": 5.233333333333384,
+        "evacuees": 3,
+        "returned": {
+          "x": 998.1749999999986,
+          "y": 452.2499999999989,
+          "heading": 3.141592653589793,
+          "travelHeading": 3.141592653589793,
+          "stride": 26.733333333646556,
+          "moving": false
+        },
+        "successor": 4
+      },
+      "stops": [
+        {
+          "vehicle": "loader",
+          "x": 1025.8970172427548,
+          "y": 451
+        },
+        {
+          "vehicle": "loader",
+          "x": 1019.9051628625107,
+          "y": 451
+        },
+        {
+          "vehicle": "apc",
+          "x": 1019.1814055555554,
+          "y": 445
+        },
+        {
+          "vehicle": "apc",
+          "x": 1108.9524888888873,
+          "y": 445
+        },
+        {
+          "vehicle": "apc",
+          "x": 1006.7737222221566,
+          "y": 445
+        }
+      ],
+      "speedWarning": "Ralentissez · 64 km/h max · arrêt 6 s",
+      "convoy": {
+        "loaded": {
+          "rescued": 3,
+          "phase": "transit",
+          "carrier": "apc",
+          "elapsed": 0,
+          "stability": 100
+        },
+        "elapsedAtRestart": 0.5333333333333333,
+        "delivered": {
+          "rescued": 3,
+          "phase": "delivered",
+          "carrier": "apc",
+          "elapsed": 0,
+          "stability": 80.86851999999983
+        },
+        "summary": "4 personnes transférées · APC · Stable · 81 %",
+        "restored": true,
+        "returned": {
+          "x": 998.9737222221519,
+          "y": 452.89999999999924,
+          "heading": 3.141592653589793,
+          "travelHeading": 3.141592653589793,
+          "stride": 8.50000000027137,
+          "moving": false
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "reducedMotion": true,
+      "controls": "touch",
+      "captures": [
+        "/tmp/relief-v139-web-844x390-legacy.png",
+        "/tmp/relief-v139-web-844x390-preview.png",
+        "/tmp/relief-v139-web-844x390-deployment.png",
+        "/tmp/relief-v139-web-844x390-support.png",
+        "/tmp/relief-v139-web-844x390-strained.png",
+        "/tmp/relief-v139-web-844x390-quarters.png",
+        "/tmp/relief-v139-web-844x390-recovered.png",
+        "/tmp/relief-v139-web-844x390-stations.png",
+        "/tmp/relief-v139-web-844x390-boarding.png",
+        "/tmp/relief-v139-web-844x390-winch.png",
+        "/tmp/relief-v139-web-844x390-towing.png",
+        "/tmp/relief-v139-web-844x390-disembarking.png",
+        "/tmp/relief-v139-web-844x390-alarm.png",
+        "/tmp/relief-v139-web-844x390-alarm-map.png",
+        "/tmp/relief-v139-web-844x390-hatch.png",
+        "/tmp/relief-v139-web-844x390-lift.png",
+        "/tmp/relief-v139-web-844x390-passengers.png",
+        "/tmp/relief-v139-web-844x390-shelter.png",
+        "/tmp/relief-v139-web-844x390-saved.png",
+        "/tmp/relief-v139-web-844x390-lift-report.png",
+        "/tmp/relief-v139-web-844x390-loader.png",
+        "/tmp/relief-v139-web-844x390-patient.png",
+        "/tmp/relief-v139-web-844x390-carried.png",
+        "/tmp/relief-v139-web-844x390-clinic.png",
+        "/tmp/relief-v139-web-844x390-loading.png",
+        "/tmp/relief-v139-web-844x390-transit.png",
+        "/tmp/relief-v139-web-844x390-transport-map.png",
+        "/tmp/relief-v139-web-844x390-triage.png",
+        "/tmp/relief-v139-web-844x390-delivered.png",
+        "/tmp/relief-v139-web-844x390-final.png"
+      ],
+      "requests": 1320,
+      "openings": 6,
+      "checkpoints": [
+        {
+          "reason": "Legacy third debrief, converted to v1.38 save fields",
+          "tick": 6470,
+          "stage": 2,
+          "sha256": "3611a7c9163aeacf05359df6c47b29929e0a6e5f039e77dcb3369b0175324419"
+        },
+        {
+          "reason": "Neri under pressure, APC left side at 42%, loader drive at 10%",
+          "tick": 0,
+          "stage": 3,
+          "sha256": "764e12cefab792f6e00569856fb928573feab41e6365a76e4940f43749794acf"
+        }
+      ],
+      "pad": [],
+      "layout": {
+        "#career-review": {
+          "x": 56.765625,
+          "y": 271.125,
+          "width": 356.234375,
+          "height": 34,
+          "overflow": 0
+        },
+        "#career-extend": {
+          "x": 634.625,
+          "y": 331.09375,
+          "width": 166.171875,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#career-confirm": {
+          "x": 695.15625,
+          "y": 331.09375,
+          "width": 105.640625,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#career-cancel": {
+          "x": 600.421875,
+          "y": 331.09375,
+          "width": 84.34375,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "#squad-panel": {
+          "x": 32,
+          "y": 12,
+          "width": 780,
+          "height": 366,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 53,
+          "y": 278.28125,
+          "width": 335.890625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-stance=\"quiet\"]": {
+          "x": 537.421875,
+          "y": 213.109375,
+          "width": 124.234375,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-stance=\"balanced\"]": {
+          "x": 408.078125,
+          "y": 213.109375,
+          "width": 124.234375,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-stance=\"support\"]": {
+          "x": 666.765625,
+          "y": 213.109375,
+          "width": 124.234375,
+          "height": 32,
+          "overflow": 0
+        },
+        "#stance-hint": {
+          "x": 408.078125,
+          "y": 252.296875,
+          "width": 382.921875,
+          "height": 17.6875,
+          "overflow": 0
+        },
+        "[data-member=\"marine\"]": {
+          "x": 53,
+          "y": 165.34375,
+          "width": 335.890625,
+          "height": 32,
+          "overflow": 0
+        },
+        "#member-morale": {
+          "x": 408.078125,
+          "y": 214.53125,
+          "width": 382.921875,
+          "height": 57.71875,
+          "overflow": 0
+        },
+        "#base-open": {
+          "x": 584.875,
+          "y": 28.40625,
+          "width": 50.5625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-room=\"quarters\"]": {
+          "x": 218.953125,
+          "y": 241.59375,
+          "width": 153.828125,
+          "height": 100.390625,
+          "overflow": 0
+        },
+        "[data-base=\"upgrade\"]": {
+          "x": 406.03125,
+          "y": 259.296875,
+          "width": 399.8125,
+          "height": 63.125,
+          "overflow": 0
+        },
+        "[data-base=\"rest\"]": {
+          "x": 406.03125,
+          "y": 188.8125,
+          "width": 399.8125,
+          "height": 81.328125,
+          "overflow": 0
+        },
+        "#base-details": {
+          "x": 406.03125,
+          "y": 69.59375,
+          "width": 399.8125,
+          "height": 83.734375,
+          "overflow": 0
+        },
+        "#recovery-open": {
+          "x": 549.265625,
+          "y": 98.8125,
+          "width": 241.734375,
+          "height": 40.453125,
+          "overflow": 0
+        },
+        "#recovery-summary": {
+          "x": 53,
+          "y": 116.890625,
+          "width": 257.359375,
+          "height": 18.125,
+          "overflow": 0
+        },
+        "[data-station=\"mechanic\"]": {
+          "x": 308.6875,
+          "y": 232.5,
+          "width": 226.609375,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-station=\"navigation\"]": {
+          "x": 61.359375,
+          "y": 232.5,
+          "width": 226.609375,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-station=\"medic\"]": {
+          "x": 556.015625,
+          "y": 232.5,
+          "width": 226.609375,
+          "height": 32,
+          "overflow": 0
+        },
+        "#recovery-stations": {
+          "x": 53,
+          "y": 201,
+          "width": 738,
+          "height": 94.90625,
+          "overflow": 0
+        },
+        "[data-recovery=\"repair\"]": {
+          "x": 424,
+          "y": 299.859375,
+          "width": 367,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "#recovery-back": {
+          "x": 659.828125,
+          "y": 100.109375,
+          "width": 131.171875,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-recovery=\"tow\"]": {
+          "x": 53,
+          "y": 299.859375,
+          "width": 367,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "[data-recovery=\"release\"]": {
+          "x": 53,
+          "y": 299.859375,
+          "width": 367,
+          "height": 50.875,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 33.765625,
+          "y": 12,
+          "width": 776.46875,
+          "height": 366,
+          "overflow": 0
+        },
+        "[data-hold=\"right\"]": {
+          "x": 92,
+          "y": 341,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"down\"]": {
+          "x": 52,
+          "y": 341,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"up\"]": {
+          "x": 52,
+          "y": 301,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"left\"]": {
+          "x": 12,
+          "y": 341,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#career-relief": {
+          "x": 43.1875,
+          "y": 167.96875,
+          "width": 757.609375,
+          "height": 45.328125,
+          "overflow": 0
+        },
+        "#career-advance": {
+          "x": 555.546875,
+          "y": 331.09375,
+          "width": 245.25,
+          "height": 39.1875,
+          "overflow": 0
+        },
+        "[data-hold=\"brake\"]": {
+          "x": 752,
+          "y": 301,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        }
+      },
+      "hud": {
+        "deployment": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "aboard": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "winch": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "alarm": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "lift": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "shelter": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "patient": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "carried": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "clinic": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loading": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "transit": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "triage": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "delivered": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "extension": {
+        "legacyStage": 2,
+        "cancelIntact": true,
+        "confirmedStage": 3,
+        "thirdHistory": {
+          "stage": 2,
+          "won": true,
+          "home": 3,
+          "lost": 0,
+          "rescued": 0
+        },
+        "marine": {
+          "xp": 190,
+          "injured": false,
+          "lost": false,
+          "specialty": "veteran"
+        }
+      },
+      "morale": {
+        "stances": [
+          "quiet",
+          "balanced",
+          "support"
+        ],
+        "before": {
+          "stress": 80,
+          "morale": 30
+        },
+        "after": {
+          "stress": 60,
+          "morale": 40
+        },
+        "stockAfter": 24
+      },
+      "transport": {
+        "reassigned": true,
+        "stations": {
+          "navigation": "marine",
+          "mechanic": "scout",
+          "medic": "medic"
+        },
+        "left": 100,
+        "released": true,
+        "winchDistance": 3.3000000000000336,
+        "drive": 35,
+        "reserveRetained": true
+      },
+      "incident": {
+        "visits": [
+          {
+            "label": "valve",
+            "x": 1043.7749999999926,
+            "y": 482.1666666666683,
+            "notice": "Fuite isolée."
+          },
+          {
+            "label": "fire",
+            "x": 1052.9249999999981,
+            "y": 482.1666666666683,
+            "notice": "Incendie maîtrisé."
+          },
+          {
+            "label": "hatch",
+            "x": 1048.0499999999952,
+            "y": 472.1916666666698,
+            "notice": "Capot brisé · Accès au relais dégagé."
+          },
+          {
+            "label": "power",
+            "x": 1053.7499999999986,
+            "y": 472.1916666666698,
+            "notice": "Courant rétabli · Rappelez la cabine."
+          },
+          {
+            "label": "call",
+            "x": 1060.6500000000028,
+            "y": 477.14166666666904,
+            "notice": "Remontée de la cabine · 6 s."
+          }
+        ],
+        "callTick": 1652,
+        "reloadTick": 1652,
+        "exposure": 4.108333333333329,
+        "evacuees": 3,
+        "returned": {
+          "x": 999.2666666666653,
+          "y": 452.6333333333325,
+          "heading": 3.141592653589793,
+          "travelHeading": 3.141592653589793,
+          "stride": 27.683333333624546,
+          "moving": false
+        },
+        "successor": 4
+      },
+      "stops": [
+        {
+          "vehicle": "loader",
+          "x": 1025.7615804164934,
+          "y": 451
+        },
+        {
+          "vehicle": "loader",
+          "x": 1019.99602152074,
+          "y": 451
+        },
+        {
+          "vehicle": "apc",
+          "x": 1017.3595611111112,
+          "y": 445
+        },
+        {
+          "vehicle": "apc",
+          "x": 1103.8306444444434,
+          "y": 445
+        },
+        {
+          "vehicle": "apc",
+          "x": 1006.3185444443835,
+          "y": 445
+        }
+      ],
+      "speedWarning": "Ralentissez · 64 km/h max · arrêt 6 s",
+      "convoy": {
+        "loaded": {
+          "rescued": 3,
+          "phase": "transit",
+          "carrier": "apc",
+          "elapsed": 0,
+          "stability": 100
+        },
+        "elapsedAtRestart": 0.44999999999999996,
+        "delivered": {
+          "rescued": 3,
+          "phase": "delivered",
+          "carrier": "apc",
+          "elapsed": 0,
+          "stability": 82.06851999999985
+        },
+        "summary": "4 personnes transférées · APC · Stable · 83 %",
+        "restored": true,
+        "returned": {
+          "x": 999.1185444443792,
+          "y": 452.89999999999924,
+          "heading": 3.141592653589793,
+          "travelHeading": 3.141592653589793,
+          "stride": 17.150000000254863,
+          "moving": false
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "hashes": {
+    "/prototype/accueil.html": "375272d07529b94be9222008ce1f3b9af40f2dc4e908dff3f533e79e39695384",
+    "/prototype/accueil.mjs": "6a775da1d12534f87c081f8ec7e8ccc915bd6be5ad2f3307ffd638c5891c42f3",
+    "/prototype/expedition.html": "e67d0c78291c0d8a4ff0d110d59fbc589a171db3965d276e9b8550be10b19395",
+    "/prototype/expedition-hud.css": "60364cf6b7f9ba851c7f8b02535e51dfd6fc954a34607d00ffa6ddfb4e44fa5a",
+    "/prototype/world-view.mjs": "166eac4cfbfb7b424ea0fe52dc565b21c2533c184bfb027c0e7db592704e9cfb",
+    "/prototype/world-engine.mjs": "591fd71275b32a53efb18d1b62dc998d4f6a11febf9ea8e3af531b3237e02261",
+    "/prototype/world-hadley.mjs": "5ee85a5e2c399591ca837ac6ecd793504bbb870e561a53501794083d68992f01",
+    "/prototype/expedition-pad.mjs": "cca24bdbf52da7b6d2620dda723ac0e4bf73aa4896d8d1c36384968e5511957d",
+    "/prototype/expedition-briefing.mjs": "0045d8afa3d335ec174dabe3085c0d033c2ecf05300437df561b03b92c9e94fe",
+    "/prototype/world-loader-art.mjs": "df20a58847e259982d23e32e76d3a9e4e16347c040d3efe561b16206971f7cbe",
+    "/prototype/world-team-art.mjs": "79f90520622cec4b6541598eabd5b520f0df4fbdab1261a1fcf62b7facb2471e",
+    "/prototype/world-freight-art.mjs": "798c298c5160c955672d2bb39c191035ff8043e6f200c412662cd0ea95e2a48f",
+    "/prototype/world-horde.mjs": "e033eac48d180f510c8a26e6bbae433d35c395d4a7715642d053387c9122e053",
+    "/prototype/world-sites.mjs": "2a572b0ff742ffd3d0623cf6ceb746be94d7d90151d85fb9e633605f6b828ddf",
+    "/prototype/field-audio.mjs": "61776c337b012c5c64dfc96c5a368daba87d29a5c7081dcc7f4a41027861d7a4",
+    "/prototype/mobility-audio.mjs": "ca20b4118b1c1d7e6d838c5f51f8b7eef5bb6e224d77da9c56e0482f0e3214ff",
+    "/prototype/world-vehicles.mjs": "9ec43197c14d1e0f60d41a52fc168536806e1c574acdb1b8f0769394c254bc09",
+    "/prototype/world-render.mjs": "2221921952c9c91d429ae08d2c52bfea7dd2f6c294a2fe17bde9900fb97baed4",
+    "/prototype/world-squad.mjs": "7549383ca338bc5a38770d946ed1dc5d1d8d2c0e1c2a0c1d286a84dd1914c13e",
+    "/prototype/world-freight.mjs": "8ca91283ead92b15beb8fdf520b9e103a9c4176ce415d66d17cfda819a42fd1d",
+    "/prototype/world-civilians.mjs": "e95e2e578a8045151c7d374d160c5ff8a9a56fb4363a9f448f638bb764d2daa6",
+    "/prototype/world-maintenance.mjs": "86ea194b907fa4b09762daf1401fa0840a9db3798bb7262cc9670e131cc3e0e2",
+    "/prototype/world-career.mjs": "e628e90379f6cc0cc63179de57bab4968d6c214e97e02b8eed34c61aa123ce1d",
+    "/prototype/world-freight-passage.mjs": "1dc90f195806c52d435f5c50a898a6266d39b6e2b28a3091e55e8d0f6b9e71b6",
+    "/prototype/expedition-assignment.mjs": "b238f2ef43aa7aaec1f5b5ad35331c411ba34a6e28a41e07b8cc4f804c1090bf",
+    "/prototype/world-civilian-art.mjs": "b9781f23c8d671fa7d0feb7a5d72467a7a6ab4432ff5b71dd3c2d71bdda111f1",
+    "/prototype/expedition-career.css": "81a7dc8776d009eaf55c9edd7e475634e97e67f4f4a76ba12a9126aa2bd075f4",
+    "/prototype/expedition-career.mjs": "a35670ddd462269809fee3e625165c986b20967ab9bd62946c097a30fbb91e0b",
+    "/prototype/world-specialists.mjs": "7777bb68f9b4f3e9270f80011677c204908d4a9c1ff516225040634032dffc9e",
+    "/prototype/world-defense.mjs": "97d599e4b498dcda9624aad8fd08eacdceccdf6e306cebc20698bc51f7a43fec",
+    "/prototype/world-pack.mjs": "106bcfa85f7974b3fe038e87ebd1ad3914d71a53721cf3ba0892b99256cf4d11",
+    "/prototype/expedition-support.mjs": "bd855ba095c3ecac347f179ef269c47e88e35d430490681252f0fac1cb44ec0c",
+    "/prototype/world-atmosphere.mjs": "d8e10c44a915f17f8a1208fcf50f898ece4aa9d9abc7481efbec0c3ad98dd615",
+    "/prototype/world-base.mjs": "3f20c9c5bed5fbe84d7a09a2d36e3d86d5f223db580d7037c56d8994b0518841",
+    "/prototype/radio-audio.mjs": "cb9cdfc7784943dc2878eef79630b1cba311c65ed702fdee744d90a1530e1a3a",
+    "/prototype/world-defense-art.mjs": "c9c6f51869647c6904be45287a19443192946c372b9f148e9eeac59b15a57837",
+    "/prototype/world-contacts.mjs": "29d7e603b621d729a00e0c5d357722fe2bfef07e983a8a7bd2f313602af4f7c5",
+    "/prototype/field-fx.mjs": "6d89006142415940b67d60502f091947639255274fda3b2d08612c3988dc0786",
+    "/prototype/expedition-base.css": "e9d8d34def63f13ab5bc77cad35a9f39f49df32af08b45c3bdc0138728decc9a",
+    "/prototype/expedition-base.mjs": "fdeea75d2864581eeaa389a80dbf6cf1112ad6c24e306cff5be61f8b8e09fb48",
+    "/prototype/world-atmosphere-art.mjs": "ec6f45706bbc1ec7ca918638152212e5622ed76e0a9fcc8060e479f5b2f6e458",
+    "/prototype/world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "/prototype/radar.mjs": "1b8b6037fafb8f7ea900a8096bd7c0ac4895fff8a27c71b9b6ff278fa57e9762",
+    "/prototype/gamepad.mjs": "32bb3b56c2f53e46496d54c551add20107014694538b3e3259bdd7c4f3145edf",
+    "/prototype/field-cues.mjs": "d9642e036b52f033153369ba9255d33323d959fc44e58bed3227edb261f5b276",
+    "/prototype/expedition-rescue.mjs": "824b6254b0899e9410272b8917e91e7bedfb3c456b48c73c5acb1be838240448",
+    "/prototype/world-boarding-art.mjs": "e178c13c7ba1659a141dc60247e06a847cbc815aff863171e5e9da9f273a45b2",
+    "/prototype/world-crew-art.mjs": "f288bbf3b634a06fe5c67dd15c2d8a8aadf0f13ae099e698ad00b67d7be4fdaa",
+    "/prototype/world-incident-art.mjs": "3a7714ff54b0cb957d0f9360d39e36f9ec1bf961cecb814f3c6156921b564f97",
+    "/prototype/world-space-audio.mjs": "220d74682fe09d66e9f2a12706c01c73bcd20e53b094e1f1aab5f886bffc5e09",
+    "/prototype/world-relief.mjs": "35fa501d6cb5fd2ac3372f21bac76ceab0995585e418c64f4ab2475b95fce724",
+    "/prototype/world-relief-art.mjs": "9b9462c6402fd015e493fab2c13ba932591a7d9d19a9f60baabd3a370a6607df",
+    "/prototype/world-morale.mjs": "5d7a1b36628c6f9bdac8d4822bff8e3b9f15db44d858c49c977122ed34d879bb",
+    "/prototype/world-incident.mjs": "05e7e79093d7ba9cb46bfba7138a6457a078bc415e3d6e8a6655cd84022ffb98",
+    "/prototype/world-recovery.mjs": "36ebc0d2db82ea236791a2674bd748a281369abe3cca87f1be10f88db3713516"
+  },
+  "errors": [],
+  "browser": "156.0.8078.79",
+  "preparation": {
+    "pilot": "scripts/sim_career_v137.mjs",
+    "hz": 30,
+    "rows": [
+      {
+        "stage": 1,
+        "seconds": 29.27,
+        "hp": 100,
+        "rescued": 1,
+        "aboard": null,
+        "passage": 3,
+        "loaderEnergy": 100,
+        "experience": [
+          70,
+          70,
+          70
+        ],
+        "home": 3,
+        "losses": 0
+      },
+      {
+        "stage": 2,
+        "seconds": 53.67,
+        "hp": 100,
+        "rescued": 1,
+        "aboard": "A",
+        "passage": 0,
+        "loaderEnergy": 83.56,
+        "experience": [
+          60,
+          60,
+          60
+        ],
+        "home": 3,
+        "losses": 0
+      },
+      {
+        "stage": 3,
+        "seconds": 215.67,
+        "hp": 100,
+        "rescued": 1,
+        "aboard": null,
+        "passage": 0,
+        "loaderEnergy": 83.56,
+        "experience": [
+          60,
+          60,
+          60
+        ],
+        "home": 3,
+        "losses": 0
+      }
+    ]
+  },
+  "captures": 90,
+  "status": "PASS",
+  "finishedAt": "2026-12-12T12:16:26.092Z"
+}

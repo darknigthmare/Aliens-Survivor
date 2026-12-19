@@ -14,18 +14,23 @@ const cache = new WeakMap();
 const squadMembers = s => {
   let c = cache.get(s);
   if (!c || c.tick !== s.tick || c.count !== s.enemies.length) {
-    c = {tick: s.tick, count: s.enemies.length, list: s.enemies.filter(x => !x.dead && x.family === "human" && x.archetype === "ranged")};
+    // IDs stay fixed during a tick. Sort the common list once; positions and deaths are
+    // deliberately read by each query after earlier squadmates have moved or fired.
+    c = {tick: s.tick, count: s.enemies.length, list: s.enemies.filter(x => !x.dead && x.family === "human" && x.archetype === "ranged").sort((a,b) => a.id-b.id)};
     cache.set(s, c);
   }
   return c.list;
 };
-export function squadOf(s, e) {
-  return squadMembers(s).filter(x => !x.dead && Math.hypot(x.x - e.x, x.y - e.y) < SQUAD.radius).sort((a, b) => a.id - b.id);
-}
+const nearby = (x,e) => !x.dead && Math.abs(x.x-e.x) < SQUAD.radius && Math.abs(x.y-e.y) < SQUAD.radius
+  && Math.hypot(x.x-e.x,x.y-e.y) < SQUAD.radius;
+export function squadOf(s, e) { return squadMembers(s).filter(x => nearby(x,e)); }
 export function squadRole(s, e) {
-  const squad = squadOf(s, e);
-  if (squad.length < 2) return "solo";
-  const i = squad.indexOf(e);
+  let count=0,i=-1;
+  for (const member of squadMembers(s)) if (nearby(member,e)) {
+    if (member===e) i=count;
+    count++;
+  }
+  if (count < 2) return "solo";
   return i === 0 ? "leader" : SQUAD_ROLES[1 + (i - 1) % 3];
 }
 const bearing = (from, to) => Math.atan2(to.y - from.y, to.x - from.x);
@@ -74,7 +79,7 @@ export function stepSquad(s, e, d, ctx, t, fire) {
   }
   if (s.tick >= e.rReady && d > 70) {
     if (role === "flank_left" || role === "flank_right") {
-      const leader = squadOf(s, e)[0], side = role === "flank_left" ? -1 : 1;
+      const leader = squadMembers(s).find(member => nearby(member,e)), side = role === "flank_left" ? -1 : 1;
       const spread = Math.abs(wrap(bearing(p, e) - bearing(p, leader)));
       // Contournement borné : passé 90 ticks d'attente, le flanqueur tire d'où il est.
       if (spread < SQUAD.flankAngle && s.tick - e.rReady < SQUAD.flankPatience) {

@@ -1,0 +1,875 @@
+{
+  "version": "1.36",
+  "startedAt": "2026-12-12T10:36:25.390Z",
+  "mode": "web",
+  "entry": "http://127.0.0.1:8765/prototype/expedition.html?monde=hadley",
+  "command": "node scripts/test_solo_v136.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "method": [
+    "Hadley free exploration in a fresh browser context. Recruitment, squad commands, walking, vehicle controls and cargo are exercised through the UI. Further recruitment checks in Fiorina 161 and Planet 4.",
+    "A saved squad is positioned near the dropship with one member down. A second checkpoint positions the same squad by the Power Loader. The care check places an injured player at the dock with 50 HP and medic aid on cooldown. No rescue, boarding, freight state or delivery is injected.",
+    "Accelerator and brake are held simultaneously using keyboard events or two emulated touch points. Travel and saved states are read from the live HUD and the production save decoder.",
+    "Desktop and mobile web include full page reloads. Served modules are checked against local SHA-256 digests.",
+    "Headless Chromium, emulated touch and a synthetic standard controller sample on desktop. No hardware or human playtest, performance benchmark or artistic approval."
+  ],
+  "screens": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": "keyboard and mouse",
+      "captures": [
+        "/tmp/solo-v136-web-1440x900-menu.png",
+        "/tmp/solo-v136-web-1440x900-recruit.png",
+        "/tmp/solo-v136-web-1440x900-squad.png",
+        "/tmp/solo-v136-web-1440x900-formation.png",
+        "/tmp/solo-v136-web-1440x900-logistics.png",
+        "/tmp/solo-v136-web-1440x900-follow.png",
+        "/tmp/solo-v136-web-1440x900-apc.png",
+        "/tmp/solo-v136-web-1440x900-apc-brake.png",
+        "/tmp/solo-v136-web-1440x900-unboard.png",
+        "/tmp/solo-v136-web-1440x900-rescue.png",
+        "/tmp/solo-v136-web-1440x900-airborne.png",
+        "/tmp/solo-v136-web-1440x900-dropship-brake.png",
+        "/tmp/solo-v136-web-1440x900-loader.png",
+        "/tmp/solo-v136-web-1440x900-carrying.png",
+        "/tmp/solo-v136-web-1440x900-loader-brake.png",
+        "/tmp/solo-v136-web-1440x900-delivered.png",
+        "/tmp/solo-v136-web-1440x900-cargo.png",
+        "/tmp/solo-v136-web-1440x900-fury161.png",
+        "/tmp/solo-v136-web-1440x900-planet4.png"
+      ],
+      "requests": 1291,
+      "layout": {
+        "#main-solo": {
+          "x": 89.265625,
+          "y": 357.765625,
+          "width": 338.59375,
+          "height": 53.015625,
+          "overflow": 0
+        },
+        "#squad": {
+          "x": 1204.03125,
+          "y": 21.59375,
+          "width": 120,
+          "height": 38,
+          "overflow": 0
+        },
+        "#squad-panel": {
+          "x": 330,
+          "y": 137.15625,
+          "width": 780,
+          "height": 633.671875,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 358,
+          "y": 465.921875,
+          "width": 329.34375,
+          "height": 40,
+          "overflow": 0
+        },
+        "#squad-summary": {
+          "x": 358,
+          "y": 234.078125,
+          "width": 724,
+          "height": 37.578125,
+          "overflow": 0
+        },
+        "[data-order=\"hold\"]": {
+          "x": 896.8125,
+          "y": 306.859375,
+          "width": 185.1875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "[data-order=\"cover\"]": {
+          "x": 706.53125,
+          "y": 362.984375,
+          "width": 185.171875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "[data-order=\"retreat\"]": {
+          "x": 896.8125,
+          "y": 362.984375,
+          "width": 185.1875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "[data-order=\"follow\"]": {
+          "x": 706.53125,
+          "y": 309.765625,
+          "width": 185.171875,
+          "height": 51.015625,
+          "overflow": 0
+        },
+        "[data-formation=\"line\"]": {
+          "x": 833.390625,
+          "y": 449.203125,
+          "width": 121.75,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-formation=\"file\"]": {
+          "x": 706.53125,
+          "y": 449.203125,
+          "width": 121.75,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-formation=\"triangle\"]": {
+          "x": 960.25,
+          "y": 449.203125,
+          "width": 121.75,
+          "height": 40,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 290,
+          "y": 177.109375,
+          "width": 860,
+          "height": 545.765625,
+          "overflow": 0
+        },
+        "#expedition-logistics": {
+          "x": 343,
+          "y": 373.796875,
+          "width": 348.203125,
+          "height": 36.6875,
+          "overflow": 0
+        },
+        "#vehicle-status": {
+          "x": 21.59375,
+          "y": 861.609375,
+          "width": 230.390625,
+          "height": 16.796875,
+          "overflow": 0
+        },
+        "#cargo-summary": {
+          "x": 358,
+          "y": 564.296875,
+          "width": 724,
+          "height": 17.390625,
+          "overflow": 0
+        }
+      },
+      "vehicles": [
+        {
+          "kind": "apc",
+          "speedBeforeBrake": 2.1333333333333337,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            1005.35,
+            445
+          ],
+          "airborne": false,
+          "aboard": 3
+        },
+        {
+          "kind": "dropship",
+          "speedBeforeBrake": 3.816666666666667,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            979.4691666666666,
+            437
+          ],
+          "airborne": true,
+          "aboard": 3
+        },
+        {
+          "kind": "loader",
+          "speedBeforeBrake": 2.7300000000000004,
+          "distanceToDockBeforeBrake": 1.5,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            1017.7730833333214,
+            451
+          ],
+          "airborne": false,
+          "aboard": 0
+        }
+      ],
+      "hud": {
+        "start": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "apc": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "dropship": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "squad": {
+        "roles": [
+          "marine",
+          "medic",
+          "scout"
+        ],
+        "orders": [
+          "hold",
+          "cover",
+          "retreat",
+          "follow"
+        ],
+        "formations": [
+          "line",
+          "file",
+          "triangle"
+        ],
+        "panelFrozen": true,
+        "savedWithHold": true,
+        "stayedBehindWhenOrdered": true,
+        "followedMetres": [
+          8.845116587486919,
+          7.961840413989126,
+          5.280686508403705
+        ],
+        "recoveredHp": 48,
+        "airborneExitBlocked": true
+      },
+      "syntheticController": {
+        "openLB": true,
+        "closeB": true,
+        "brakeRB": true
+      },
+      "freight": {
+        "droppedAndRecovered": true,
+        "heldAcrossLoad": true,
+        "routeToRemainingCrate": true,
+        "escortDistances": [
+          2.7717499999999973,
+          4.392795813886705,
+          4.442504298753704
+        ],
+        "distanceAtDelivery": 1.2269166666785623,
+        "travelMetres": 11.273083333321438,
+        "delivered": "A",
+        "supplies": 1,
+        "persisted": true,
+        "unrelatedObjectivesUnchanged": true,
+        "healing": 35
+      },
+      "otherSites": [
+        {
+          "id": "fury161",
+          "kind": "apc",
+          "recruited": 1,
+          "cargoVisible": false
+        },
+        {
+          "id": "planet4",
+          "kind": "dropship",
+          "recruited": 1,
+          "cargoVisible": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "controls": "touch",
+      "captures": [
+        "/tmp/solo-v136-web-390x844-menu.png",
+        "/tmp/solo-v136-web-390x844-recruit.png",
+        "/tmp/solo-v136-web-390x844-squad.png",
+        "/tmp/solo-v136-web-390x844-formation.png",
+        "/tmp/solo-v136-web-390x844-logistics.png",
+        "/tmp/solo-v136-web-390x844-follow.png",
+        "/tmp/solo-v136-web-390x844-apc.png",
+        "/tmp/solo-v136-web-390x844-apc-brake.png",
+        "/tmp/solo-v136-web-390x844-unboard.png",
+        "/tmp/solo-v136-web-390x844-rescue.png",
+        "/tmp/solo-v136-web-390x844-airborne.png",
+        "/tmp/solo-v136-web-390x844-dropship-brake.png",
+        "/tmp/solo-v136-web-390x844-loader.png",
+        "/tmp/solo-v136-web-390x844-carrying.png",
+        "/tmp/solo-v136-web-390x844-loader-brake.png",
+        "/tmp/solo-v136-web-390x844-delivered.png",
+        "/tmp/solo-v136-web-390x844-cargo.png",
+        "/tmp/solo-v136-web-390x844-fury161.png",
+        "/tmp/solo-v136-web-390x844-planet4.png"
+      ],
+      "requests": 1291,
+      "layout": {
+        "#main-solo": {
+          "x": 24,
+          "y": 344.65625,
+          "width": 228.078125,
+          "height": 44,
+          "overflow": 0
+        },
+        "#squad": {
+          "x": 290.8125,
+          "y": 55,
+          "width": 87.1875,
+          "height": 43,
+          "overflow": 0
+        },
+        "#squad-panel": {
+          "x": 12,
+          "y": 12,
+          "width": 366,
+          "height": 820,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 26,
+          "y": 274.5,
+          "width": 338,
+          "height": 40,
+          "overflow": 0
+        },
+        "#squad-summary": {
+          "x": 26,
+          "y": 72,
+          "width": 338,
+          "height": 35.953125,
+          "overflow": 0
+        },
+        "[data-order=\"hold\"]": {
+          "x": 197.546875,
+          "y": 322.265625,
+          "width": 166.453125,
+          "height": 47.796875,
+          "overflow": 0
+        },
+        "[data-order=\"cover\"]": {
+          "x": 26,
+          "y": 375.171875,
+          "width": 166.4375,
+          "height": 47.796875,
+          "overflow": 0
+        },
+        "[data-order=\"retreat\"]": {
+          "x": 197.546875,
+          "y": 375.171875,
+          "width": 166.453125,
+          "height": 47.796875,
+          "overflow": 0
+        },
+        "[data-order=\"follow\"]": {
+          "x": 26,
+          "y": 308.734375,
+          "width": 166.4375,
+          "height": 47.796875,
+          "overflow": 0
+        },
+        "[data-formation=\"line\"]": {
+          "x": 140.359375,
+          "y": 452.578125,
+          "width": 109.265625,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-formation=\"file\"]": {
+          "x": 26,
+          "y": 452.578125,
+          "width": 109.25,
+          "height": 40,
+          "overflow": 0
+        },
+        "[data-formation=\"triangle\"]": {
+          "x": 254.734375,
+          "y": 452.578125,
+          "width": 109.25,
+          "height": 40,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 15.59375,
+          "y": 16.6875,
+          "width": 358.796875,
+          "height": 810.625,
+          "overflow": 0
+        },
+        "#expedition-logistics": {
+          "x": 36.59375,
+          "y": 119.859375,
+          "width": 316.796875,
+          "height": 36.6875,
+          "overflow": 0
+        },
+        "[data-hold=\"right\"]": {
+          "x": 92,
+          "y": 795,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"left\"]": {
+          "x": 12,
+          "y": 795,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#vehicle-status": {
+          "x": 12,
+          "y": 725.203125,
+          "width": 131,
+          "height": 16.796875,
+          "overflow": 0
+        },
+        "[data-hold=\"up\"]": {
+          "x": 52,
+          "y": 755,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"brake\"]": {
+          "x": 215,
+          "y": 795,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        },
+        "#cargo-summary": {
+          "x": 26,
+          "y": 545.65625,
+          "width": 338,
+          "height": 15.765625,
+          "overflow": 0
+        }
+      },
+      "vehicles": [
+        {
+          "kind": "apc",
+          "speedBeforeBrake": 1.6333333333333335,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            1005.3005555555555,
+            445
+          ],
+          "airborne": false,
+          "aboard": 3
+        },
+        {
+          "kind": "dropship",
+          "speedBeforeBrake": 2.716666666666667,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            979.5633333333333,
+            437
+          ],
+          "airborne": true,
+          "aboard": 3
+        },
+        {
+          "kind": "loader",
+          "speedBeforeBrake": 2.7300000000000004,
+          "distanceToDockBeforeBrake": 1.6,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            1017.8185833333214,
+            451
+          ],
+          "airborne": false,
+          "aboard": 0
+        }
+      ],
+      "hud": {
+        "start": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "apc": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "dropship": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "squad": {
+        "roles": [
+          "marine",
+          "medic",
+          "scout"
+        ],
+        "orders": [
+          "hold",
+          "cover",
+          "retreat",
+          "follow"
+        ],
+        "formations": [
+          "line",
+          "file",
+          "triangle"
+        ],
+        "panelFrozen": true,
+        "savedWithHold": true,
+        "stayedBehindWhenOrdered": true,
+        "followedMetres": [
+          8.81873378309897,
+          7.8910726633221,
+          5.247389297972874
+        ],
+        "recoveredHp": 40,
+        "airborneExitBlocked": true
+      },
+      "freight": {
+        "droppedAndRecovered": true,
+        "heldAcrossLoad": true,
+        "routeToRemainingCrate": true,
+        "escortDistances": [
+          2.7875000000000227,
+          4.418303548874886,
+          4.459768274529597
+        ],
+        "distanceAtDelivery": 1.181416666678615,
+        "travelMetres": 11.318583333321385,
+        "delivered": "A",
+        "supplies": 1,
+        "persisted": true,
+        "unrelatedObjectivesUnchanged": true,
+        "healing": 35
+      },
+      "otherSites": [
+        {
+          "id": "fury161",
+          "kind": "apc",
+          "recruited": 1,
+          "cargoVisible": false
+        },
+        {
+          "id": "planet4",
+          "kind": "dropship",
+          "recruited": 1,
+          "cargoVisible": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": "touch",
+      "captures": [
+        "/tmp/solo-v136-web-844x390-menu.png",
+        "/tmp/solo-v136-web-844x390-recruit.png",
+        "/tmp/solo-v136-web-844x390-squad.png",
+        "/tmp/solo-v136-web-844x390-formation.png",
+        "/tmp/solo-v136-web-844x390-logistics.png",
+        "/tmp/solo-v136-web-844x390-follow.png",
+        "/tmp/solo-v136-web-844x390-apc.png",
+        "/tmp/solo-v136-web-844x390-apc-brake.png",
+        "/tmp/solo-v136-web-844x390-unboard.png",
+        "/tmp/solo-v136-web-844x390-rescue.png",
+        "/tmp/solo-v136-web-844x390-airborne.png",
+        "/tmp/solo-v136-web-844x390-dropship-brake.png",
+        "/tmp/solo-v136-web-844x390-loader.png",
+        "/tmp/solo-v136-web-844x390-carrying.png",
+        "/tmp/solo-v136-web-844x390-loader-brake.png",
+        "/tmp/solo-v136-web-844x390-delivered.png",
+        "/tmp/solo-v136-web-844x390-cargo.png",
+        "/tmp/solo-v136-web-844x390-fury161.png",
+        "/tmp/solo-v136-web-844x390-planet4.png"
+      ],
+      "requests": 1291,
+      "layout": {
+        "#main-solo": {
+          "x": 42.1875,
+          "y": 135.296875,
+          "width": 202.703125,
+          "height": 34,
+          "overflow": 0
+        },
+        "#squad": {
+          "x": 617.625,
+          "y": 12,
+          "width": 120,
+          "height": 38,
+          "overflow": 0
+        },
+        "#squad-panel": {
+          "x": 32,
+          "y": 14.78125,
+          "width": 780,
+          "height": 360.4375,
+          "overflow": 0
+        },
+        "#squad-near": {
+          "x": 49,
+          "y": 205.703125,
+          "width": 339.625,
+          "height": 32,
+          "overflow": 0
+        },
+        "#squad-summary": {
+          "x": 297.515625,
+          "y": 37.109375,
+          "width": 239.09375,
+          "height": 29.125,
+          "overflow": 0
+        },
+        "[data-order=\"hold\"]": {
+          "x": 603.953125,
+          "y": 94.1875,
+          "width": 191.046875,
+          "height": 39.453125,
+          "overflow": 0
+        },
+        "[data-order=\"cover\"]": {
+          "x": 407.8125,
+          "y": 138.75,
+          "width": 191.03125,
+          "height": 39.453125,
+          "overflow": 0
+        },
+        "[data-order=\"retreat\"]": {
+          "x": 603.953125,
+          "y": 138.75,
+          "width": 191.046875,
+          "height": 39.453125,
+          "overflow": 0
+        },
+        "[data-order=\"follow\"]": {
+          "x": 407.8125,
+          "y": 94.1875,
+          "width": 191.03125,
+          "height": 39.453125,
+          "overflow": 0
+        },
+        "[data-formation=\"line\"]": {
+          "x": 538.578125,
+          "y": 204.28125,
+          "width": 125.65625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-formation=\"file\"]": {
+          "x": 407.8125,
+          "y": 204.28125,
+          "width": 125.65625,
+          "height": 32,
+          "overflow": 0
+        },
+        "[data-formation=\"triangle\"]": {
+          "x": 669.34375,
+          "y": 204.28125,
+          "width": 125.65625,
+          "height": 32,
+          "overflow": 0
+        },
+        "#field-pause": {
+          "x": 33.765625,
+          "y": 12,
+          "width": 776.46875,
+          "height": 366,
+          "overflow": 0
+        },
+        "#expedition-logistics": {
+          "x": 56.765625,
+          "y": 112.203125,
+          "width": 356.234375,
+          "height": 36.6875,
+          "overflow": 0
+        },
+        "[data-hold=\"right\"]": {
+          "x": 92,
+          "y": 341,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"left\"]": {
+          "x": 12,
+          "y": 341,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "#vehicle-status": {
+          "x": 12,
+          "y": 276.203125,
+          "width": 170,
+          "height": 16.796875,
+          "overflow": 0
+        },
+        "[data-hold=\"up\"]": {
+          "x": 52,
+          "y": 301,
+          "width": 37,
+          "height": 37,
+          "overflow": 0
+        },
+        "[data-hold=\"brake\"]": {
+          "x": 669,
+          "y": 341,
+          "width": 80,
+          "height": 37,
+          "overflow": 0
+        },
+        "#cargo-summary": {
+          "x": 255.015625,
+          "y": 249.0625,
+          "width": 180.625,
+          "height": 17.390625,
+          "overflow": 0
+        }
+      },
+      "vehicles": [
+        {
+          "kind": "apc",
+          "speedBeforeBrake": 1.8000000000000003,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            1005.3005555555555,
+            445
+          ],
+          "airborne": false,
+          "aboard": 3
+        },
+        {
+          "kind": "dropship",
+          "speedBeforeBrake": 3.816666666666667,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            979.77875,
+            437
+          ],
+          "airborne": true,
+          "aboard": 3
+        },
+        {
+          "kind": "loader",
+          "speedBeforeBrake": 2.7300000000000004,
+          "distanceToDockBeforeBrake": 1.7,
+          "stoppedWithThrottle": true,
+          "stoppedAt": [
+            1017.6365833333216,
+            451
+          ],
+          "airborne": false,
+          "aboard": 0
+        }
+      ],
+      "hud": {
+        "start": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "apc": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "dropship": {
+          "overlaps": [],
+          "clipped": []
+        },
+        "loader": {
+          "overlaps": [],
+          "clipped": []
+        }
+      },
+      "squad": {
+        "roles": [
+          "marine",
+          "medic",
+          "scout"
+        ],
+        "orders": [
+          "hold",
+          "cover",
+          "retreat",
+          "follow"
+        ],
+        "formations": [
+          "line",
+          "file",
+          "triangle"
+        ],
+        "panelFrozen": true,
+        "savedWithHold": true,
+        "stayedBehindWhenOrdered": true,
+        "followedMetres": [
+          9.267310889624031,
+          8.31679191622808,
+          5.655309452191109
+        ],
+        "recoveredHp": 40,
+        "airborneExitBlocked": true
+      },
+      "freight": {
+        "droppedAndRecovered": true,
+        "heldAcrossLoad": true,
+        "routeToRemainingCrate": true,
+        "escortDistances": [
+          2.8317500000000564,
+          4.459768274529597,
+          4.403558000356099
+        ],
+        "distanceAtDelivery": 1.363416666678404,
+        "travelMetres": 11.136583333321596,
+        "delivered": "A",
+        "supplies": 1,
+        "persisted": true,
+        "unrelatedObjectivesUnchanged": true,
+        "healing": 35
+      },
+      "otherSites": [
+        {
+          "id": "fury161",
+          "kind": "apc",
+          "recruited": 1,
+          "cargoVisible": false
+        },
+        {
+          "id": "planet4",
+          "kind": "dropship",
+          "recruited": 1,
+          "cargoVisible": false
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "hashes": {
+    "/prototype/accueil.html": "72199ec7e3c180295d2213d80efb47bf89b0d3816a0f1a999b005cb69b29741d",
+    "/prototype/accueil.mjs": "723ec3808ed58c6d0a3cc6028b3be7fc989facec46979c1aa3ee0cd825e975a0",
+    "/prototype/expedition.html": "6fcbd78dbcc7ffcfdab9fea3149c791c7623dd7290e6b7773b6017304a6c2ac0",
+    "/prototype/expedition-hud.css": "cd2f2fbb1d499484a2204a1ab6d506a71546cd9177a808e524bdc10f328cc91a",
+    "/prototype/world-view.mjs": "03ffc8ebe6f60ea09f737396cb1c3767bc12f7a6738262cc2a9580f33517f918",
+    "/prototype/world-engine.mjs": "6512466f571c161296821ca2322b99f8a2b210a442f2fcffbe43f3dabdaf8baf",
+    "/prototype/world-hadley.mjs": "5ee85a5e2c399591ca837ac6ecd793504bbb870e561a53501794083d68992f01",
+    "/prototype/expedition-pad.mjs": "a80e74690be8475b0612f20ce1740f3b02f142557067011f6a41b8a550f88a77",
+    "/prototype/expedition-briefing.mjs": "d9bb3062d886812b7db2d361360f380a334b2264a019ca154c74869623d3f990",
+    "/prototype/world-loader-art.mjs": "f3ad5ae2886a4c8f2be216ddaa518be4837ac7d51af3085f8f9e025582796627",
+    "/prototype/world-team-art.mjs": "4c9bf4cbcc6e63bab2fa620487d2d7400af96eb0021f58d953e8571d7ef224de",
+    "/prototype/world-freight-art.mjs": "95964ed6079a59a9ff103b33d78aab7abe657bf185d51e359a17b9f4c9777cf6",
+    "/prototype/world-horde.mjs": "0f2c904d88f4ea893c70ae94ebc8efe39037f76f232f86731617512e7534fb97",
+    "/prototype/world-sites.mjs": "2a572b0ff742ffd3d0623cf6ceb746be94d7d90151d85fb9e633605f6b828ddf",
+    "/prototype/field-audio.mjs": "1e512f56d20e213a8b9647e9117529a5026d0c6e16e30f2019de423ae5ac6dd0",
+    "/prototype/mobility-audio.mjs": "c821f1bd7a316e41314d978c176ade46f1eee18e7560f4615625c798a03534ee",
+    "/prototype/world-vehicles.mjs": "ff4d63c888268e81826546ddb68a2750a0d9708be89554a825ae935d058a821b",
+    "/prototype/world-render.mjs": "4cca9e0542e7fbcc891b5371ce6d05126dd87cf886519e480777d10d072095fa",
+    "/prototype/world-squad.mjs": "9d748dc9beb156fae4ec5e6e4269c31a462d5462efb1681dc51245e609763b6c",
+    "/prototype/world-freight.mjs": "d3c4de2496c41476c05d3a4b15af26dab0cff71dde482994764fc67cce6cc04e"
+  },
+  "errors": [],
+  "browser": "156.0.8078.79",
+  "captures": 57,
+  "status": "PASS",
+  "finishedAt": "2026-12-12T10:38:16.332Z"
+}

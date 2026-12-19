@@ -1,0 +1,23 @@
+{
+  "version": "v1.37",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "7c06ad370735eb803bf1dce7727d49abec499cce01bf12eb81f8bdfb99c4cbad",
+  "validation": {"method": "control_only_simulation_and_fixtures", "humanPlaytests": 0, "artistic1to1": "not_assessed"},
+  "parameters": {
+    "key": "aliens-survivor-career-1-hadley",
+    "fieldVersion": 137,
+    "shifts": ["Signaux de détresse", "La voie de service", "Dernière transmission"],
+    "specialtyXp": 60,
+    "clearance": 3,
+    "gauges": {"fuel": 100, "drive": 100, "steering": 100},
+    "civilians": {"hadley": 2, "hadley-horde": 2, "fury161": 1, "planet4": 1}
+  },
+  "minimumTests": {
+    "world-orders": 10, "world-career": 9, "world-civilians": 7,
+    "world-maintenance": 15, "world-freight-passage": 7, "world-freight-art": 2,
+    "expedition-assignment": 3, "expedition-briefing": 8, "world-team-art": 4
+  }
+}

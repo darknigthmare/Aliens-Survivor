@@ -1,7 +1,7 @@
 import {floor} from "./core.mjs";
+import {SENSING,projector} from "./sensing.mjs";
 
-const throwLength = 146;
-const shoulderOffset = 5;
+const throwLength = SENSING.projectorRange;
 
 // Feather the lamp in its own small texture once. World-space clipping below
 // makes the light stop at the same bulkheads that stop the Marine.
@@ -31,17 +31,15 @@ function lampTexture() {
 }
 
 export function drawShoulderLamp(ctx, run) {
-  const {p, grid, crewId} = run;
-  if (crewId === "rain_carradine" || crewId === "ellen_ripley") return;
-  const heading = p.marineHeading;
-  const x = p.x + Math.sin(heading) * shoulderOffset;
-  const y = p.y - Math.cos(heading) * shoulderOffset;
+  const {grid} = run,lamp=projector(run);
+  if (!lamp) return;
+  const {x,y,heading}=lamp;
   const image = lampTexture();
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(x, y);
   for (let ray = -8; ray <= 8; ray++) {
-    const angle = heading + ray * .065;
+    const angle = heading + ray * SENSING.projectorHalf/8;
     const dx = Math.cos(angle), dy = Math.sin(angle);
     let distance = 0;
     while (distance < throwLength + 9 && floor(grid, x + dx * distance, y + dy * distance)) distance += 5;

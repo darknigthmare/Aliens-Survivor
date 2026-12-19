@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {create, step, choose, addEnemy, layout, eligibleEvolutions, openSurvivalChest, upgradeOffers, enemyCap, ENEMY_CAP, TICK, COLS, ROWS, center} from "./core.mjs";
+import {create, step, choose, addEnemy, layout, eligibleEvolutions, openSurvivalChest, upgradeOffers, enemyCap, ENEMY_CAP, TICK, COLS, ROWS, center, field, fits} from "./core.mjs";
 import {serializeRun, restoreRun} from "./save.mjs";
 import {generateSector, validSector, buildSector, reachable, SECTOR_MODULES, SECTOR_ANCHORS, MODULE_IDS, BARRICADE_SITES, moduleSpawnPoints} from "./survival-sector.mjs";
 import {SURVIVAL_MISSION, SURVIVAL_ELITE_TIMES, SURVIVAL_ENEMY_CAP, survivalPackSize, survivalEliteCount, survivalDropXp, AMBUSH, ENRAGE, CRATE, NEST_FROM, eggCap} from "./survival.mjs";
@@ -16,6 +16,11 @@ test("the sector generator is deterministic, valid on 1000 seeds and never falls
     assert.ok(!a.fallback, "seed " + seed);
     assert.ok(a.modules.length >= 3 && a.modules.length <= 5 && a.barricades.length >= 2 && a.barricades.length <= 4);
     assert.ok(validSector(base, a.modules, a.barricades));
+    const grid = buildSector(base, a.modules, a.barricades), nav = field(grid, 21 * COLS + 7, 17);
+    for (let j = 0; j < grid.length; j++) {
+      const c = center(j % COLS, (j / COLS) | 0);
+      if (fits(grid, c.x, c.y, 17)) assert.ok(nav[j] >= 0, "large-body pocket seed " + seed);
+    }
     a.modules.forEach(m => used.add(m));
   }
   assert.deepEqual([...used].sort(), [...MODULE_IDS].sort(), "every module is reachable by the draw");

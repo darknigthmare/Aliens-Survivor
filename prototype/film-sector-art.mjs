@@ -2,11 +2,19 @@
 // PROTOTYPE : palette, motif de sol et accessoires dessinés à la main en code ; aucune image, aucune
 // reproduction de plan de décor. Les couches de jeu du bloc fixe (zones inondées, conduits, sas,
 // relais, extraction) restent dessinées par les modules habituels pour garder la lisibilité.
-import {FILM_SECTORS} from "./film-sectors.mjs";
+import {FILM_SECTORS,planOfSector} from "./film-sectors.mjs";
 
 const TILE = 32;
 
-export const filmSectorDef = missionId => FILM_SECTORS[missionId] ?? null;
+const definitions=new WeakMap();
+export function filmSectorDef(missionId,sector) {
+  const legacy=FILM_SECTORS[missionId];
+  if(!legacy)return null;
+  const plan=planOfSector(missionId,sector);
+  if(!plan.site)return legacy;
+  if(!definitions.has(plan))definitions.set(plan,Object.freeze({...legacy,site:plan.site,modules:plan.modules,props:plan.site.props}));
+  return definitions.get(plan);
+}
 
 const hash = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
 
@@ -82,7 +90,37 @@ export function drawFilmSector(ctx, def, sector, tick, labels = true) {
     ctx.font = "13px monospace"; ctx.fillStyle = def.palette.label;
     for (const id of sector?.modules ?? []) { const m = def.modules[id]; if (m?.room) ctx.fillText(m.label, m.room[0] * TILE + 10, m.room[1] * TILE + 20); }
     ctx.fillStyle = def.palette.accent; ctx.font = "11px monospace";
-    ctx.fillText(def.place.toUpperCase() + " — PROTOTYPE", 2 * TILE + 10, 13 * TILE + 36);
+    const [x,y]=def.site?.rooms[0]??[2,13];
+    ctx.fillText(def.place.toUpperCase() + " — AGENCEMENT ORIGINAL · PROTOTYPE", x * TILE + 10, y * TILE + 36);
+  }
+  ctx.restore();
+}
+
+// Every footprint comes from the same revisioned scene as collisions and enemy behaviours.
+// Texture reuse is functional prototype dressing, not a reconstruction of any film set.
+export function drawFilmFixtures(ctx,site,sprites,structures) {
+  ctx.save();
+  for(const [zones,tint] of [[site.flood,"#315b7077"],[site.coolant,"#a8c4ce38"],[site.heat,"#9f583f77"]]) {
+    ctx.fillStyle=tint;
+    for(const z of zones)ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);
+  }
+  for(const z of site.freight) {
+    const image=sprites.freight_stack;
+    if(image.complete&&image.naturalWidth)ctx.drawImage(image,z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);
+    else {ctx.fillStyle="#48545f";ctx.fillRect(z.x*TILE,z.y*TILE,z.w*TILE,z.h*TILE);}
+  }
+  const fixture=(image,p,w,h)=>{
+    if(image.complete&&image.naturalWidth)ctx.drawImage(image,p.x-w/2,p.y-h/2,w,h);
+    else {ctx.strokeStyle="#9bada4";ctx.strokeRect(p.x-w/2,p.y-h/2,w,h);}
+  };
+  for(const p of site.vents)fixture(sprites.vent_grille,p,24,14);
+  for(const p of site.tunnels)fixture(structures.tunnel,p,29,28);
+  for(const p of site.scaffolds)fixture(structures.scaffold,p,34,26);
+  fixture(structures.hatch,site.hatch,39,31);
+  for(const rail of site.rails) {
+    ctx.strokeStyle="#7e8987";ctx.lineWidth=3;
+    const dx=rail.to.x-rail.from.x,dy=rail.to.y-rail.from.y,l=Math.hypot(dx,dy),ox=dy/l*5,oy=-dx/l*5;
+    for(const sign of [-1,1]){ctx.beginPath();ctx.moveTo(rail.from.x+ox*sign,rail.from.y+oy*sign);ctx.lineTo(rail.to.x+ox*sign,rail.to.y+oy*sign);ctx.stroke();}
   }
   ctx.restore();
 }

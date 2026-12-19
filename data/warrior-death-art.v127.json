@@ -1,0 +1,149 @@
+{
+  "version": "1.27",
+  "date": "2026-12-10",
+  "entity": "xeno_warrior_1986",
+  "work": "Aliens (1986)",
+  "supersedesGap": "data/sprite-production-gaps.v122.json#warrior_remains",
+  "referenceRegistry": "data/franchise/references/aliens-1986-warrior-multiview-v110.json",
+  "referenceRegistrySha256": "6a586815991114c0da90b6427bb340363c0618fa5eb88631aa645da2cb52e118",
+  "sourceRecord": "f86-warrior-multiview-v110",
+  "styleReference": "assets/enemies/xeno_warrior/aliens_1986/prowl_a/east_000.png",
+  "method": "image_gen edits of the existing authored Warrior, then sequential edits fall → collapse → grounded; deterministic resize only for runtime PNGs",
+  "imageCount": 3,
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "authoredDirections": [
+    "east"
+  ],
+  "runtimeMirroring": [
+    "west"
+  ],
+  "sizePx": [
+    640,
+    512
+  ],
+  "worldSizePx": [
+    90,
+    72
+  ],
+  "pivotXY": [
+    0.5,
+    0.85
+  ],
+  "timingTicks": {
+    "fall": 12,
+    "collapse": 26,
+    "lifetime": 420,
+    "cap": 24
+  },
+  "generationStatus": "generated",
+  "sprites": [
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "fall",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/fall.png",
+      "master": "masters/warrior_remains/v127/fall.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "7ec4432b6b631f314e9d57473865ebf64a0bf090254a5f51c2e66af5a880ad4f",
+      "masterSha256": "f17a882ad623412eeb8a31e4478e8b6e7ed5e89f4f30098da82c8cd16cc0f2c7",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        43,
+        162,
+        524,
+        435
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "collapse",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/collapse.png",
+      "master": "masters/warrior_remains/v127/collapse.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "012cf8d68c946c28bb0792e9c011a8dc17cb7644932ea5e12b2bf1fdf10985e8",
+      "masterSha256": "d4607437386297d8a472aa4c0c40015901f2641b50d3cdbb053e6cd37c66ade2",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        22,
+        252,
+        562,
+        437
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "grounded",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/grounded.png",
+      "master": "masters/warrior_remains/v127/grounded.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "06ce09d47c46ceabb5a5af4f21c4978ea33dd8aab87edc34db24ca0def35fc0f",
+      "masterSha256": "e34bba9bd836c3b4d5e836cc92de93999a14ab978fafbee3b1d23f3427c66da4",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        31,
+        274,
+        609,
+        423
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    }
+  ],
+  "visualReview": {
+    "inspected": "Three generated images visually inspected at source size; coherent ribbed head, dorsal tubes, ribcage and tail; no injury effects or ground baked into frames.",
+    "limits": [
+      "One oblique view plus runtime mirroring; no front/back or other authored death directions.",
+      "Death timing and pose are original gameplay adaptation; not film frame recreation.",
+      "Generated head and dorsal proportions differ slightly between frames and from the live Blender model; human silhouette/scale review pending.",
+      "Alpha has low-opacity residue below 8/255 outside the main silhouette; no alpha cleanup performed.",
+      "Primary film/prop references were inherited from the source register; no new frame-by-frame comparison."
+    ],
+    "technicalChecks": [
+      "RGBA PNG dimensions, alpha channel, SHA-256, source masters",
+      "Bounded cosmetic bodies; pause, expiry, unique IDs, legacy save migration and rejection tests"
+    ],
+    "inGameCapture": "docs/art/warrior-death-in-game-v127.png",
+    "inGameCheck": "Three poses inspected at game scale in a paused restored Extraction run, Chromium 156 headless 1440x900; no JS or HTTP errors. Reproduce: node scripts/check_warrior_render.cjs <origin> <chromium>. Human artistic certification remains pending."
+  },
+  "status": "INTEGRATED"
+}

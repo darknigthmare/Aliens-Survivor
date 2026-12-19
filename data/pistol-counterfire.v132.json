@@ -1,0 +1,42 @@
+{
+  "version": "1.32",
+  "id": "weapon_pistol_counterfire",
+  "name": "Tir de couverture",
+  "source": "docs/bible/07_ABILITIES.md §3, weapon_pistol",
+  "classification": "ORI gameplay interpretation; no film behavior or visual fidelity certification",
+  "gameplay_status": "tested",
+  "runtime": "prototype/counterfire.mjs + core.mjs contact provenance and firing hooks",
+  "save_field": "optional evolved pistol slot.counterfire: [{enemyId, at}]",
+  "limits": {
+    "pending_distinct_attackers_per_slot": 16,
+    "event_lifetime_ticks": 600,
+    "simulation_ticks_per_second": 60,
+    "projectiles_shared_max": 1500,
+    "pistol_base_magazine": 12,
+    "pistol_base_interval_ticks": 24,
+    "pistol_base_reload_ticks": 60
+  },
+  "contract": [
+    "A successful geometric contact attack queues its live source ID even when temporary invulnerability absorbs HP damage.",
+    "FIFO order follows attack resolution order. An already-pending source keeps its original timestamp. A full queue rejects the new source; a later contact may enqueue it again.",
+    "At the next ordinary firing opportunity, a pending attacker overrides general targeting. One reaction consumes one ordinary round, cooldown, reload and the shared projectile budget.",
+    "An attached Facehugger has absolute priority and postpones other entries. If it has its own pending contact, that priority shot consumes that entry too. Normal ballistic impacts may be intercepted by another enemy.",
+    "A dead, missing or expired source is purged. At firing time an out-of-range, concealed or wall-occluded source is discarded. Range and local sensing rules remain active.",
+    "Only the evolution's former pistol penetration is removed. Independent passive penetration is outside this isolated branch's contract.",
+    "Projectiles, acid and environmental damage cannot manufacture a contact source. The anchored pre-breach Queen has no targetable enemy ID and cannot queue a shot.",
+    "Pause and upgrade stop simulation, including queue age. Death, revival and an incompatible slot clear reactions. No action input is added.",
+    "Legacy saves without a queue remain empty. Present queues require exact keys, unique live source IDs, safe nondecreasing timestamps, legal slot/evolution and valid capacity/age; invalid queues are rejected."
+  ],
+  "evidence": {
+    "targeted": "node prototype/counterfire.test.mjs: 14 PASS",
+    "regressions": "180 PASS across core, warrior, hugger-grab, weapon-evolutions, passives, franchise, hunt and seegson tests; see docs/qa/PISTOL_COUNTERFIRE_V132.md",
+    "document_validation": "python3 scripts/validate_bible.py and python3 scripts/validate_expansion.py: PASS",
+    "independent_review": "Read-only review identified impossible decreasing FIFO dates; validation and corruption coverage added. No other concrete defect identified."
+  },
+  "not_assessed": [
+    "Human playability and balancing of the 16-source/10-second limits",
+    "Browser visual review, 30/60 draw schedules, density benchmarks and whole-game QA",
+    "Merged v1.32 general-targeting, passive-precision and deployment changes"
+  ],
+  "visual_change": "none; existing pistol silhouette, muzzle cue and ordinary projectile are retained"
+}

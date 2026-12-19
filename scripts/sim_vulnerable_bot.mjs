@@ -9,8 +9,9 @@ import {create, step, choose, TICK} from "../prototype/core.mjs";
 import {survivalTimeline, starterWeapon} from "../prototype/survival.mjs";
 import {FILM_MISSIONS, FILM_SURVIVALS} from "../prototype/franchise-roster.mjs";
 import {defaultCrew} from "../prototype/smartgun-crew.mjs";
-import {beginWorld, stepWorld} from "../prototype/world-engine.mjs";
-import {hadleyHorde, chooseHorde, HORDE} from "../prototype/world-horde.mjs";
+import {beginWorld, stepWorld, interact} from "../prototype/world-engine.mjs";
+import {hadleyHorde, chooseHorde, HORDE, onHordePad} from "../prototype/world-horde.mjs";
+import {nearbyChest,chooseChest} from "../prototype/world-rewards.mjs";
 
 const FILM_SEEDS = Number(process.argv[2] ?? 3), HORDE_SEEDS = Number(process.argv[3] ?? 5);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -51,6 +52,8 @@ function horde(seed) {
   const ex = world.extraction;
   while (s.result === "playing" && s.horde.elapsed < HORDE.duration + 120) {
     if (s.horde.offers.length) { chooseHorde(s, 0); continue; }
+    if (s.horde.rewards.pending) { chooseChest(s,0); continue; }
+    if ((!s.horde.hold && onHordePad(world,s)) || (!s.horde.hold && nearbyChest(s))) interact(world,s);
     const a = s.horde.elapsed / 9, ready = s.horde.elapsed >= HORDE.duration;
     const goal = ready ? ex : {x: ex.x + Math.cos(a) * 14, y: ex.y + Math.sin(a) * 10};
     let x = goal.x - s.player.x, y = goal.y - s.player.y;
@@ -63,24 +66,26 @@ function horde(seed) {
     const n = Math.hypot(x, y) || 1;
     stepWorld(world, s, {x: x / n, y: y / n, fire: false}, 1 / 60);
   }
-  return {seed, result: s.result, seconds: Math.round(s.horde.elapsed), level: s.horde.level, kills: s.horde.kills, hp: s.hp};
+  return {seed, result: s.result, seconds: Math.round(s.horde.elapsed), level: s.horde.level, kills: s.horde.kills, hp: s.hp,
+    hold:s.horde.hold,evolutions:s.horde.rewards.evolutions};
 }
 
 // Référence : la Survie de Hadley's Hope avec le même bot, pour lire les films par comparaison.
 const ONLY = process.argv.find(a => a.startsWith("--only="))?.slice(7);
-const films = ["mission_survival", ...FILM_MISSIONS].filter(m => !ONLY || ONLY.split(",").includes(m)).map(mission => {
+const films = FILM_SEEDS===0 ? [] : ["mission_survival", ...FILM_MISSIONS].filter(m => !ONLY || ONLY.split(",").includes(m)).map(mission => {
   const runs = Array.from({length: FILM_SEEDS}, (_, i) => survie(mission, 2000 + i * 7919));
   return {mission, film: FILM_SURVIVALS[mission]?.film ?? "F86 (référence Hadley)", survived: runs.filter(r => r.survived).length, runs};
 });
 const hordeRuns = ONLY ? [] : Array.from({length: HORDE_SEEDS}, (_, i) => horde(11 + i * 7919));
 const hordeDone = hordeRuns.filter(r => r.result === "complete").length;
 console.log(JSON.stringify({
-  version: "v1.26", node: process.version, seedsPerFilm: FILM_SEEDS, hordeSeeds: HORDE_SEEDS,
+  version: "v1.35", node: process.version, seedsPerFilm: FILM_SEEDS, hordeSeeds: HORDE_SEEDS,
+  expeditionMethod:"60 Hz, sans soin injecté, première offre de niveau et premier choix des coffres à portée, appel à pied après 15 min, maintien de 30 s sous la horde.",
   method: "Bot vulnérable (jamais soigné par le script), pas de côté sur télégraphie (bond, charge, tir), répulsion des contacts à moins de 220 px (6 unités en monde ouvert), ramassage quand la voie est dégagée, capacité toutes les 50 s, offres classées vers l'évolution, tir automatique seul.",
   limits: "Un bot n'est pas un joueur : il ne vise pas, n'utilise ni portes ni objets, et son esquive est grossière. Le résultat indique un ordre de grandeur de difficulté, pas un équilibrage. Les playtests humains restent à faire (BL-COH-24/31/33).",
   acceptance: {
-    "BL-COH-32 (bot)": {criterion: "horde en monde ouvert : au moins 3 seeds sur 5 terminées par le bot vulnérable", passed: hordeDone >= 3, measured: hordeDone + "/" + HORDE_SEEDS},
-    "BL-COH-37 (bot)": {criterion: "mesure rapportée sur 3 seeds par Survie de film (pas de seuil fixé par la bible)", passed: films.every(f => f.runs.length === FILM_SEEDS), measured: films.map(f => f.film + " " + f.survived + "/" + FILM_SEEDS).join(", ")}
+    "BL-COH-32 (bot)": {criterion: "horde en monde ouvert : au moins 3 seeds sur 5 terminées par le bot vulnérable", passed: hordeRuns.length ? hordeDone >= 3 : null, measured: hordeRuns.length ? hordeDone + "/" + HORDE_SEEDS : "Non exécuté"},
+    "BL-COH-37 (bot)": {criterion: "mesure rapportée sur 3 seeds par Survie de film (pas de seuil fixé par la bible)", passed: films.length ? films.every(f => f.runs.length === FILM_SEEDS) : null, measured: films.length ? films.map(f => f.film + " " + f.survived + "/" + FILM_SEEDS).join(", ") : "Non exécuté"}
   },
   films, horde: hordeRuns
 }, null, 2));

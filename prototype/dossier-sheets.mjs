@@ -1,11 +1,13 @@
+import {isEndless} from "./endless.mjs";
 // Fiches des Dossiers (prototype v1.26, BL-COH-34 et BL-COH-06c). Une fiche par identifiant
 // atteignable dans le jeu : ennemis, armes, évolutions, lieux (contrats, modules de secteur, galeries
 // de la Chambre, mondes et zones de l'Exploration libre).
 //
 // CLASSEMENT (bible 03, 06) : `canon` qualifie le SUJET (canon_film, licensed_game, extended, ori) ;
 // `layout` qualifie l'agencement de jeu d'un lieu (toujours « ori » : aucun plan de décor n'est
-// reproduit). Le texte est rédigé à partir des données du prototype ; la revue 03_CANON fiche par
-// fiche reste à faire (`review: "à revoir"`), rien ici n'est une validation de fidélité.
+// reproduit). La revue documentaire ciblée v1.27 corrige les attributions démontrables localement
+// (data/dossier-review.v127.json). La revue des références primaires et des images fiche par fiche
+// reste à faire (`review: "à revoir"`), rien ici n'est une validation de fidélité.
 import {WEAPON_DEFS, MISSION_DEFS} from "./core.mjs";
 import {ROSTER} from "./franchise-roster.mjs";
 import {WEAPON_SOURCES} from "./franchise-arsenal.mjs";
@@ -17,6 +19,7 @@ export const CANON_CLASSES = Object.freeze(["canon_film", "licensed_game", "exte
 export const SOURCE_LABELS = Object.freeze({
   F79: "Alien (1979)", F86: "Aliens (1986)", F92: "Alien 3 (1992)", F97: "Alien Resurrection (1997)", P12: "Prometheus (2012)",
   C17: "Alien: Covenant (2017)", F24: "Alien: Romulus (2024)", G13: "Aliens: Colonial Marines (2013)", G14: "Alien: Isolation (2014)",
+  G21: "Aliens: Fireteam Elite (2021)",
   EXT: "Univers étendu (à vérifier)", ORI: "Création originale du projet"
 });
 export const canonOfSource = code => /^(F|P|C)\d\d$/.test(code) ? "canon_film" : /^G\d\d$/.test(code) ? "licensed_game" : code === "EXT" ? "extended" : "ori";
@@ -24,7 +27,7 @@ export const canonOfSource = code => /^(F|P|C)\d\d$/.test(code) ? "canon_film" :
 // Ennemis historiques du prototype (hors registre fr_).
 const CORE_ENEMIES = Object.freeze({
   drone: {name: "Drone xénomorphe", source: "F86", text: "Adulte de la ruche, rapide au contact. Base des vagues de Hadley's Hope."},
-  warrior: {name: "Guerrier xénomorphe", source: "F86", text: "Adulte d'assaut, télégraphie son bond avant de frapper."},
+  warrior: {name: "Guerrier xénomorphe", source: "F86", text: "Adulte d'assaut, annonce sa griffe avant de frapper."},
   hugger: {name: "Facehugger", source: "F79", text: "Bondit depuis l'œuf ; un saut raté le laisse vulnérable."},
   egg: {name: "Ovomorphe", source: "F79", text: "S'ouvre à l'approche et libère un facehugger. Le détruire avant éclosion."},
   chestburster: {name: "Chestburster", source: "F79", text: "Jeune créature fuyante ; ne blesse pas, grandit si on la laisse partir."},
@@ -38,8 +41,8 @@ const ORI_ENEMY_TEXT = "Variante originale du prototype (ORI), créée pour un l
 
 // Lieux des contrats (sujet) ; l'agencement de jeu est toujours ORI.
 const MISSION_PLACES = Object.freeze({
-  mission_seegson_lockdown: "G14", mission_queen_lv426: "F86", mission_queen_operation: "F86", mission_betty_route: "F86",
-  mission_survival: "F86", mission_survival_apc: "F86", mission_extract: "F86", mission_salvage: "F86", mission_hangar_patrol: "F86",
+  mission_seegson_lockdown: "G14", mission_queen_lv426: "F86", mission_queen_operation: "F86", mission_hunt_lv426: "F86", mission_betty_route: "F97",
+  mission_survival: "F86", mission_survival_apc: "F86", mission_extract: "F86", mission_salvage: "ORI", mission_hangar_patrol: "F86",
   mission_egg_drill: "F86", mission_sentry_drill: "F86", mission_warrior_drill: "F86", mission_containment: "F86",
   mission_survival_f79: "F79", mission_survival_f92: "F92", mission_survival_f97: "F97", mission_survival_p12: "P12",
   mission_survival_c17: "C17", mission_survival_f24: "F24"
@@ -63,22 +66,35 @@ export const WORLD_ZONES = Object.freeze({
 export const zoneDossier = zoneId => "place:zone:" + zoneId.replaceAll("-", "_");
 export const worldDossier = worldId => "place:world:" + worldId.replace(/-horde$/, "").replaceAll("-", "_");
 
-const sheet = (id, title, source, text, extra = {}) => Object.freeze({id, title, canon: canonOfSource(source), source, sourceLabel: SOURCE_LABELS[source] ?? source, text, review: "à revoir", ...extra});
+const sheet = (id, title, source, text, extra = {}) => Object.freeze({id, title, canon: canonOfSource(source), source, sourceLabel: SOURCE_LABELS[source] ?? source, text, review: "à revoir", gameplayStatus: "adapted_gameplay", visualReview: "not_assessed", ...extra});
+const sourceCaution = status => status === "to_verify" ? " Attribution à vérifier sur référence primaire avant production visuelle." : "";
 
 function buildSheets() {
   const out = new Map(), add = s => out.set(s.id, s);
-  for (const [type, d] of Object.entries(CORE_ENEMIES)) add(sheet("enemy:" + type, d.name, d.source, d.text));
+  for (const [type, d] of Object.entries(CORE_ENEMIES)) add(sheet("enemy:" + type, d.name, d.source, `Dans le prototype : ${d.text} Ces comportements sont des adaptations de jeu.`));
   for (const type of ORI_TYPES) add(sheet("enemy:" + type, type.slice(4).replaceAll("_", " "), "ORI", ORI_ENEMY_TEXT));
-  for (const r of ROSTER)
-    add(Object.freeze({...sheet("enemy:" + r.id, r.name, r.source, `${r.name} : ${ARCHETYPE_TEXT[r.archetype] ?? r.archetype}. ${r.hp} PV, vitesse ${r.speed}.`), canon: r.canon, sourceStatus: r.sourceStatus}));
+  for (const r of ROSTER) {
+    // Les copies ORI du registre ne deviennent pas « vues au cinéma » par héritage de sourceStatus.
+    const sourceStatus = r.source === "ORI" ? "original" : r.sourceStatus;
+    add(sheet("enemy:" + r.id, r.name, r.source,
+      `Dans le prototype : ${ARCHETYPE_TEXT[r.archetype] ?? r.archetype}. ${r.hp} PV, vitesse ${r.speed} px/s. Rôle hostile, attaques et statistiques adaptés pour le jeu ; ils ne décrivent pas une scène de l'œuvre.${sourceCaution(sourceStatus)}`,
+      {canon: r.canon, sourceStatus}));
+  }
   for (const [id, w] of Object.entries(WEAPON_DEFS)) {
     const src = (WEAPON_SOURCES[id] ?? ["ORI"])[0];
-    add(sheet("weapon:" + id, w.label, src, `${w.label}${w.pattern ? " — motif « " + w.pattern + " »" : ""}. Rang 1 à 8 ; évolution : ${w.evolution}.`));
+    const sourceStatus = src === "ORI" ? "original" : w.sourceStatus ?? "documentary_link";
+    add(sheet("weapon:" + id, w.label, src, `Dans le prototype : ${w.label}${w.pattern ? " — motif « " + w.pattern + " »" : ""}. Rangs, dégâts et évolution (${w.evolution}) sont des adaptations de jeu.${sourceCaution(sourceStatus)}`, {sourceStatus}));
     if (w.evolution) add(sheet("evolution:" + id, w.evolution, "ORI", `Évolution de jeu de ${w.label} (rang 8 + passif associé). Mécanique originale, non canonique.`));
   }
   for (const [id, m] of Object.entries(MISSION_DEFS)) {
+    if(isEndless(id))continue; // Infini grants score only; no unreachable Dossier sheet.
     const src = MISSION_PLACES[id] ?? "ORI";
-    add(sheet("place:" + id, m.label, src, `Contrat « ${m.label} ». Le lieu vient de ${SOURCE_LABELS[src] ?? src} ; l'agencement de la carte est original.`, {layout: "ori"}));
+    const text = id === "mission_betty_route"
+      ? "L'Auriga et la Betty viennent d'Alien Resurrection (1997). Le parcours, les objectifs et la horde Aliens (1986) de cette Opération sont une adaptation originale ; ce mélange ne représente pas une scène du film."
+      : id === "mission_salvage"
+        ? "Simulation Archives : contrat et carte originaux, avec mélange de continuités. Aucun film unique n'est la source de cette mission."
+        : `Contrat de jeu original « ${m.label} », inspiré du cadre de ${SOURCE_LABELS[src] ?? src}. L'agencement, les objectifs et les règles de la mission sont des adaptations de jeu.`;
+    add(sheet("place:" + id, m.label, src, text, {layout: "ori", ...(id === "mission_betty_route" ? {encounterSource: "F86"} : {})}));
   }
   for (const [id, m] of Object.entries(SECTOR_MODULES))
     add(sheet("place:module:" + id, m.label, "ORI", "Module de secteur de Survie autour de Hadley's Hope (agencement original, bible 18).", {layout: "ori"}));

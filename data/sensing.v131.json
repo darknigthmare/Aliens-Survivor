@@ -1,0 +1,96 @@
+{
+  "version": "v1.31",
+  "ids": [
+    "BL-COH-50",
+    "BL-COH-51"
+  ],
+  "classification": "adapted_gameplay",
+  "source": [
+    "docs/bible/01_GAMEPLAY.md#11-systèmes-propres-à-lunivers-alien",
+    "docs/bible/16_UI_AUDIO_ACCESSIBILITE.md"
+  ],
+  "implementation": "prototype_integrated_tested",
+  "visualReview": "not_assessed_1to1",
+  "newVisualAssets": 0,
+  "sensor": {
+    "baseRangePixels": 500,
+    "hemisphereDegrees": 180,
+    "facing": "marineHeading",
+    "boundary": "distance and +/-90 degrees included",
+    "eligibility": "equipped primary/support tracker, Hudson passive or Bishop diagnostic; Silence radio disables all",
+    "contacts": "measured displacement only; stationary eggs, dead and stunned agents excluded",
+    "sound": "real mobile contact only, at most once per 60 ticks; empty sweeps remain silent",
+    "offscreen": "1–3 s constant-velocity estimate for a real incoming contact; attack/duct telegraphs remain independent",
+    "hudson": {
+      "passivePixels": 350,
+      "activePixels": 900
+    },
+    "bishopDiagnosticPixels": 900
+  },
+  "darkness": {
+    "factor": 0.7,
+    "appliesTo": [
+      "radar contact range",
+      "automatic acquisition",
+      "F44AA retained lock",
+      "sentry acquisition",
+      "natural concealed-enemy reveal"
+    ],
+    "localRestoration": "target inside active light radius or shoulder projector, with line of sight; never beyond nominal range",
+    "shoulderProjector": {
+      "pixels": 146,
+      "halfRadians": 0.52,
+      "absentFor": [
+        "ellen_ripley",
+        "rain_carradine"
+      ]
+    },
+    "zoneContract": "lightRadius > 0, until > tick, active !== false; resin emits no light; legacy untyped incendiary zones default to 100 px",
+    "renderCache": "fixed source polygon reused until source geometry or any grid cell changes; live projector geometry"
+  },
+  "save": {
+    "schemaVersion": 5,
+    "addition": "optional per-enemy sensorMotion {tick,vx,vy}; validated and saved for deterministic reveal/marking on resume",
+    "legacy": "absent samples do not invent a contact; first real movement supplies one"
+  },
+  "validation": {
+    "scope": "Targeted counts and sensing-browser fixtures belong to the isolated sensing lot; final combined evidence is linked separately in integrationFinal.",
+    "targetedNode": {
+      "tests": 185,
+      "pass": 185,
+      "fail": 0,
+      "logs": [
+        "/tmp/v131-sensors-final-tests.log",
+        "/tmp/v131-sensors-heroes.log"
+      ]
+    },
+    "python": [
+      "validate_bible.py PASS",
+      "validate_expansion.py PASS"
+    ],
+    "browser": "data/sensing-browser.v131.json",
+    "presentationDensity": [
+      1,
+      100,
+      500
+    ],
+    "presentationCadenceHz": [
+      30,
+      60
+    ],
+    "performanceBenchmark": "not_run",
+    "humanPlaytest": "not_run"
+  },
+  "integrationHooks": [
+    "The integrated evolved-M56 target pool applies per-contact sensingRange; the final dark-target/lit-target regression is recorded in data/gameplay-simulation.v131.json.",
+    "Integrated flare/fire/orbit zones supply lightRadius and active consistently with their simulation damage and rendered position."
+  ],
+  "integrationFinal": {
+    "status": "prototype_integrated_tested",
+    "qa": "data/qa.v131.json",
+    "simulation": "data/gameplay-simulation.v131.json",
+    "browser": "data/gameplay-browser.v131.json",
+    "scope": "Final integrated fixtures verify tracker eligibility, mobile front contacts, darkness/light restoration, evolved M56 dark reach and save/resume. Isolated targeted counts and sensing-browser results above remain separate.",
+    "limits": ["30/60 schedules in the structural report use a fixed simulation and stub Canvas; they are not browser FPS measurements.", "Human balance and primary-reference artistic fidelity remain unassessed."]
+  }
+}

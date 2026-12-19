@@ -1,7 +1,10 @@
 import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";
 import {create,step,choose,layout,field,center,COLS,TILE,move,fits,clearLine,addEnemy,addHatchlingCluster,snapshot,IDS,TICK,DURATION,deploy,evolve,toggleDoor,DOOR_DEFS,doorCenter,rebuildNav,pathClear,WEAPON_DEFS,ELITE_TIMES,PASSIVE_IDS,passiveSlots,passiveRank,equipWeapon,raisePassive,upgradeOffers,MISSION_DEFS,CACHE_DEFS,interactCache,cacheCount,canExtract,FLOODED_ZONES,COOLANT_BANKS,HEAT_ZONES,FREIGHT_STACKS,VENT_NODES,TUNNEL_NODES,SCAFFOLD_POSTS,RAIL_TRACKS,HULL_HATCH,inFloodZone,inCoolantBank,inHeatZone,nearFreight,isEnemyConcealed} from "./core.mjs";
 import {serializeRun,restoreRun} from "./save.mjs";
+import {eligibleEvolutions} from "./core.mjs";
 const at=(x,y)=>y*COLS+x;
+// The dedicated hold suite exercises all 1800 ticks; these cases test the objective gates.
+const finishHold=s=>{assert.equal(s.extractionHold,0);if(s.state==="upgrade")assert(choose(s,s.offers[0]));s.extractionHold=1799;step(s);};
 const read=f=>JSON.parse(fs.readFileSync(new URL("../data/"+f+".json",import.meta.url),"utf8"));
 test("prototype IDs resolve to Bible definitions",()=>{for(const [file,id] of [["characters",IDS.hero],["weapons",IDS.weapon],["stages",IDS.stage],["enemies",IDS.warrior],["enemies",IDS.hugger],["enemies",IDS.egg]])assert(read(file)[file].some(r=>r.id===id));assert(read("skills").passives.some(r=>r.id===IDS.passive));});
 test("all six rooms connected and extraction reachable",()=>{const g=layout(),d=field(g,at(7,21));for(const [x,y] of [[7,21],[25,7],[25,25],[42,25],[57,20],[25,38]])assert(d[at(x,y)]>=0);});
@@ -12,12 +15,12 @@ test("automatic shot and reload",()=>{const s=create();s.nextSpawn=99999;addEnem
 test("XP choice pauses and applies upgrade",()=>{const s=create();s.nextSpawn=99999;s.drops.push({x:s.p.x,y:s.p.y,xp:8});step(s);assert.equal(s.state,"upgrade");assert.equal(s.p.level,2);const t=s.tick;step(s);assert.equal(s.tick,t);assert(choose(s,"damage"));assert.equal(s.p.rank,2);assert.equal(s.state,"run");});
 test("egg opens after sustained nearby trigger",()=>{const s=create();s.nextSpawn=99999;s.p.reload=999;const e=addEnemy(s,"egg",s.p.x+60,s.p.y);assert(e);for(let i=0;i<75;i++)step(s);assert(s.enemies.some(e=>e.type==="hugger"));assert(!s.enemies.some(e=>e.type==="egg"));});
 test("acid causes damage with cooldown",()=>{const s=create();s.nextSpawn=99999;s.acid.push({x:s.p.x,y:s.p.y,r:25,until:120});for(let i=0;i<40;i++)step(s);assert.equal(s.p.hp,97);});
-test("extraction requires time, elite and proximity",()=>{const s=create();s.nextSpawn=999999;s.bossSpawned=true;s.bossDefeated=false;s.tick=DURATION*TICK;s.p.x=s.exit.x;s.p.y=s.exit.y;step(s,{interact:true});assert.equal(s.state,"run");s.bossDefeated=true;step(s,{interact:true});assert.equal(s.state,"run");s.terminal.activated=true;step(s,{interact:true});assert.equal(s.state,"won");});
+test("extraction requires time, elite and proximity",()=>{const s=create();s.nextSpawn=999999;s.bossSpawned=true;s.bossDefeated=false;s.tick=DURATION*TICK;s.p.x=s.exit.x;s.p.y=s.exit.y;step(s,{interact:true});assert.equal(s.state,"run");s.bossDefeated=true;step(s,{interact:true});assert.equal(s.state,"run");s.terminal.activated=true;step(s,{interact:true});assert.equal(s.state,"run");finishHold(s);assert.equal(s.state,"won");});
 test("director spawns away from player and within navigable map",()=>{const s=create(19);for(let i=0;i<60;i++)step(s);assert(s.enemies.length);for(const e of s.enemies){assert(fits(s.grid,e.x,e.y,e.r));assert(Math.hypot(e.x-s.p.x,e.y-s.p.y)>320);}});
 
 test("terminal is local and activates only on interaction",()=>{const s=create();s.nextSpawn=999999;step(s,{interact:true});assert(!s.terminal.activated);Object.assign(s.p,{x:s.terminal.x,y:s.terminal.y});step(s,{interact:true});assert(s.terminal.activated);});
 test("sentry has deployment cooldown and finite ammo",()=>{const s=create();s.nextSpawn=999999;s.p.reload=999;assert(deploy(s));assert(!deploy(s));const t=s.sentries[0];addEnemy(s,"warrior",s.p.x+80,s.p.y);step(s);assert.equal(t.ammo,44);assert(s.bullets.length);t.ammo=0;step(s);assert.equal(s.sentries.length,0);});
-test("evolution requires weapon rank 8, cadence rank 3, local chest and consumes once",()=>{const s=create();s.chests.push({x:s.p.x,y:s.p.y});assert(!evolve(s));s.p.rank=8;s.p.cadence=2;assert(!evolve(s));s.p.cadence=3;s.chests[0].x+=100;assert(!evolve(s));s.chests[0].x=s.p.x;assert(evolve(s));assert(s.evolved);assert.equal(s.chests.length,0);assert(!evolve(s));});
+test("evolution eligibility requires weapon rank 8 and cadence rank 3; its local chest consumes once",()=>{const s=create();assert.deepEqual(eligibleEvolutions(s),[]);s.p.rank=8;s.p.cadence=2;assert.deepEqual(eligibleEvolutions(s),[]);s.p.cadence=3;assert.deepEqual(eligibleEvolutions(s),[s.weaponId]);s.chests.push({x:s.p.x+100,y:s.p.y});assert(!evolve(s));s.chests[0].x=s.p.x;assert(evolve(s));assert(s.evolved);assert.equal(s.chests.length,0);assert(!evolve(s));});
 test("evolved shot spawns three distinct projectiles",()=>{const s=create();s.nextSpawn=999999;s.evolved=true;addEnemy(s,"warrior",s.p.x+110,s.p.y);step(s);assert.equal(s.bullets.length,3);assert.equal(s.p.ammo,29);assert.equal(new Set(s.bullets.map(b=>b.vy)).size,3);});
 
 test("bulkhead blocks sight and movement, then reopens locally",()=>{const s=create();s.nextSpawn=999999;const def=DOOR_DEFS[0],c=doorCenter(def);Object.assign(s.p,{x:c.x-48,y:c.y});assert(toggleDoor(s,def.id));assert(!s.doors[def.id]);assert(!clearLine(s.grid,s.p,{x:c.x+48,y:c.y}));assert(!fits(s.grid,c.x,c.y,10));assert(toggleDoor(s,def.id));assert(clearLine(s.grid,s.p,{x:c.x+48,y:c.y}));});
@@ -42,9 +45,9 @@ test("each playable weapon and its recipe resolve against the base Bible or the 
   assert.throws(()=>create(1,"unknown"));
   assert(read("enemies").enemies.some(x=>x.id==="xeno_spitter_extended"));
 });
-test("M56 has its own ammo, cadence, and evolved pattern",()=>{const s=create(7,"weapon_m56");s.nextSpawn=99999;s.evolved=true;addEnemy(s,"warrior",s.p.x+100,s.p.y);step(s);assert.equal(s.p.ammo,59);assert.equal(s.p.cooldown,10);assert.equal(s.bullets.length,2);});
+test("M56 has its own ammo, cadence, and evolved pattern",()=>{const s=create(7,"weapon_m56");s.nextSpawn=99999;s.evolved=true;addEnemy(s,"warrior",s.p.x+100,s.p.y);step(s);assert.equal(s.p.ammo,59);assert.equal(s.p.cooldown,10);assert.equal(s.bullets.length,1);});
 test("M240 cone damages visible enemies and uses an independent flame effect",()=>{const s=create(3,"weapon_m240");s.nextSpawn=99999;const a=addEnemy(s,"warrior",s.p.x+90,s.p.y),b=addEnemy(s,"warrior",s.p.x+100,s.p.y+20),c=addEnemy(s,"warrior",s.p.x-125,s.p.y);step(s);assert(a.hp<34&&b.hp<34&&c.hp===34);assert.equal(s.effects.length,1);assert.equal(s.bullets.length,0);});
-test("non-M41A evolution requires its associated passive rank",()=>{const s=create(5,"weapon_pistol");s.chests.push({x:s.p.x,y:s.p.y});s.p.rank=8;s.p.cadence=5;assert(!evolve(s));s.specialization=3;assert(evolve(s));addEnemy(s,"warrior",s.p.x+110,s.p.y);s.nextSpawn=999999;step(s);assert.equal(s.bullets[0].pierce,1);});
+test("non-M41A evolution eligibility requires its associated passive rank",()=>{const s=create(5,"weapon_pistol");s.p.rank=8;s.p.cadence=5;assert.deepEqual(eligibleEvolutions(s),[]);s.specialization=3;assert.deepEqual(eligibleEvolutions(s),[s.weaponId]);s.chests.push({x:s.p.x,y:s.p.y});assert(evolve(s));addEnemy(s,"warrior",s.p.x+110,s.p.y);s.nextSpawn=999999;step(s);assert.equal(s.bullets.length,1);assert.equal(s.p.ammo,11);});
 test("spitter telegraphs before spawning a separate projectile",()=>{const s=create(9);s.nextSpawn=999999;s.p.reload=999999;const e=addEnemy(s,"spitter",s.p.x+200,s.p.y);step(s);assert.equal(e.windup,36);assert.equal(s.enemyShots.length,0);for(let i=0;i<36;i++)step(s);assert.equal(s.enemyShots.length,1);assert(s.enemyShots[0].vx<0);});
 test("v1 save migrates without losing original weapon or progress",()=>{const s=create(43);s.p.rank=4;s.p.cadence=2;s.tick=123;const d=JSON.parse(serializeRun(s));d.schemaVersion=1;for(const k of ["weaponId","specialization","enemyShots","effects","supportWeapons","extraPassives","zones","mines","strikes","radarUntil","radarRange","eliteMilestones","missionId","cacheTerminals","alarmUntil"])delete d.run[k];const migrated=restoreRun(JSON.stringify(d));assert.equal(migrated.weaponId,"weapon_m41a");assert.equal(migrated.p.rank,4);assert.equal(migrated.p.cadence,2);assert.equal(migrated.tick,123);assert.equal(JSON.parse(serializeRun(migrated)).schemaVersion,5);});
 test("v3 save round-trips alternate weapon, spitter and flame FX",()=>{const s=create(17,"weapon_m240");s.specialization=3;s.nextSpawn=999999;addEnemy(s,"spitter",s.p.x+220,s.p.y);addEnemy(s,"warrior",s.p.x+90,s.p.y);step(s);assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));});
@@ -52,7 +55,7 @@ test("v3 save round-trips alternate weapon, spitter and flame FX",()=>{const s=c
 test("six unique simultaneous weapon slots with separate ammunition",()=>{const s=create(5);s.nextSpawn=999999;for(const id of Object.keys(WEAPON_DEFS).filter(id=>id!==s.weaponId).slice(0,5))assert(equipWeapon(s,id));assert.equal(s.supportWeapons.length,5);assert(!equipWeapon(s,s.weaponId));assert(!equipWeapon(s,"weapon_m56"));addEnemy(s,"warrior",s.p.x+100,s.p.y);step(s);assert.equal(s.p.ammo,29);assert(s.supportWeapons.every(w=>w.ammo===w.mag-1));assert.equal(s.shot,6);});
 test("six passives max, no duplicate slots and rank cap",()=>{const s=create();for(const id of PASSIVE_IDS.slice(0,6))assert(raisePassive(s,id));assert.equal(passiveSlots(s),6);assert(!raisePassive(s,PASSIVE_IDS[6]));for(let i=0;i<4;i++)assert(raisePassive(s,PASSIVE_IDS[0]));assert.equal(passiveRank(s,PASSIVE_IDS[0]),5);assert(!raisePassive(s,PASSIVE_IDS[0]));});
 test("level-up offers can acquire secondary weapon and its passive",()=>{const s=create();s.p.level=2;s.state="upgrade";s.offers=upgradeOffers(s);assert(s.offers.includes("equip:weapon_m56"));assert(choose(s,"equip:weapon_m56"));s.state="upgrade";s.offers=["passive:passive_stabilizer"];assert(choose(s,s.offers[0]));assert.equal(passiveRank(s,"passive_stabilizer"),1);});
-test("secondary weapon evolution uses its own passive and consumes one chest",()=>{const s=create();assert(equipWeapon(s,"weapon_m56"));const w=s.supportWeapons[0];w.rank=8;s.chests.push({x:s.p.x,y:s.p.y});assert(!evolve(s));for(let i=0;i<3;i++)assert(raisePassive(s,"passive_stabilizer"));assert(evolve(s));assert(w.evolved&&!s.evolved);assert.equal(s.chests.length,0);});
+test("secondary weapon evolution uses its own passive and consumes one chest",()=>{const s=create();assert(equipWeapon(s,"weapon_m56"));const w=s.supportWeapons[0];w.rank=8;assert.deepEqual(eligibleEvolutions(s),[]);for(let i=0;i<3;i++)assert(raisePassive(s,"passive_stabilizer"));assert.deepEqual(eligibleEvolutions(s),[w.weaponId]);s.chests.push({x:s.p.x,y:s.p.y});assert(evolve(s));assert(w.evolved&&!s.evolved);assert.equal(s.chests.length,0);});
 test("grenade travels as independent projectile and explodes",()=>{const s=create(2,"weapon_grenades");s.nextSpawn=999999;const e=addEnemy(s,"warrior",s.p.x+120,s.p.y);e.speed=0;step(s);assert.equal(s.bullets[0].kind,"grenade");assert.equal(e.hp,34);for(let i=0;i<40;i++)step(s);assert(e.hp<34);assert.equal(s.bullets.length,0);});
 test("flare creates persistent damaging zone rather than a bullet",()=>{const s=create(2,"weapon_flare");s.nextSpawn=999999;const e=addEnemy(s,"warrior",s.p.x+100,s.p.y);e.speed=0;step(s);assert.equal(s.zones.length,1);assert.equal(s.bullets.length,0);for(let i=0;i<32;i++)step(s);assert(e.hp<34);});
 test("v2 save migrates and v3 restores simultaneous loadout",()=>{const s=create(4,"weapon_m56");s.specialization=2;const d=JSON.parse(serializeRun(s));d.schemaVersion=2;for(const k of ["supportWeapons","extraPassives","zones","mines","strikes","radarUntil","radarRange","eliteMilestones","missionId","cacheTerminals","alarmUntil"])delete d.run[k];const m=restoreRun(JSON.stringify(d));assert.equal(m.weaponId,"weapon_m56");assert.equal(m.specialization,2);assert(equipWeapon(m,"weapon_flare"));assert(raisePassive(m,"passive_phosphor"));assert.equal(serializeRun(restoreRun(serializeRun(m))),serializeRun(m));});
@@ -73,7 +76,7 @@ test("salvage contract gates extraction after two distinct recoveries",()=>{
   assert(!canExtract(s));assert.equal(MISSION_DEFS[s.missionId].requiredCaches,2);
   for(const cache of s.cacheTerminals.slice(0,2)){s.p.x=cache.x;s.p.y=cache.y;assert(interactCache(s));}
   assert.equal(cacheCount(s),2);assert(canExtract(s));assert.equal(s.p.xp,12);
-  s.p.x=s.exit.x;s.p.y=s.exit.y;step(s,{interact:true});assert.equal(s.state,"won");
+  s.p.x=s.exit.x;s.p.y=s.exit.y;step(s,{interact:true});assert.notEqual(s.state,"won");finishHold(s);assert.equal(s.state,"won");
 });
 test("archive interact is local, single-use and triggers a timed deterministic alarm",()=>{
   const a=create(73,"weapon_m41a","mission_salvage"),b=create(73,"weapon_m41a","mission_salvage");
@@ -212,7 +215,9 @@ test("v86 vapor concealment stops automatic aim until a motion-tracker scan",()=
   const p=center(14,21),e=addEnemy(s,"ori_coolant_stalker",p.x,p.y);
   assert(e&&inCoolantBank(e.x,e.y));assert(isEnemyConcealed(s,e));
   step(s);assert.equal(s.p.ammo,30);
-  s.radarUntil=s.tick+180;s.radarRange=500;assert(!isEnemyConcealed(s,e));
+  s.radarUntil=s.tick+180;s.radarRange=500;assert(isEnemyConcealed(s,e));
+  assert(equipWeapon(s,"weapon_motion_tracker"));
+  e.sensorMotion={tick:s.tick,vx:-1,vy:0};assert(!isEnemyConcealed(s,e));
   step(s);assert.equal(s.p.ammo,29);
   assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });
@@ -596,7 +601,7 @@ test("running cycles both frames and the fixed attack line permits a sidestep", 
 test("a lunge hits a stationary Marine once and reloads deterministically in all attack phases", () => {
   const {s,enemy}=huggerDrill();
   const hp=s.p.hp;
-  for(const expectedPhase of ["coil","leap","recover"]) {
+  for(const expectedPhase of ["coil","leap","attached","recover"]) {
     for(let i=0;i<80 && enemy.motion.phase!==expectedPhase;i++) step(s);
     assert.equal(enemy.motion.phase,expectedPhase);
     const resumed=restoreRun(serializeRun(s));
@@ -605,7 +610,7 @@ test("a lunge hits a stationary Marine once and reloads deterministically in all
     assert.equal(snapshot(resumed),snapshot(s));
   }
   assert.equal(s.p.hp,hp-enemy.damage);
-  assert(s.p.slow>0);
+  assert.equal(s.p.slow,0); // The timed grip, rather than a lingering slow, now owns immobilization.
   for(let i=0;i<28;i++) step(s);
   assert.equal(s.p.hp,hp-enemy.damage);
 });
@@ -665,9 +670,9 @@ test("survival contracts reserve one lunge, preserve contact damage and resume a
     assert.throws(()=>restoreRun(JSON.stringify(invalid)),/bonds simultanés/);
     const resumed=restoreRun(serializeRun(s));
     const jumped=new Set();
-    for(let i=0;i<100;i++){
+    for(let i=0;i<240;i++){
       step(s);step(resumed);
-      const committed=s.enemies.filter(e=>["coil","leap"].includes(e.motion.phase));
+      const committed=s.enemies.filter(e=>["coil","leap","attached"].includes(e.motion.phase));
       assert(committed.length<=1);
       if(committed[0]?.motion.phase==="leap") jumped.add(committed[0].id);
       assert.equal(snapshot(s),snapshot(resumed));

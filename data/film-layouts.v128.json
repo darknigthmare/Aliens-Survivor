@@ -1,0 +1,615 @@
+{
+  "version": "v1.28",
+  "sectorRevision": 3,
+  "date": "2026-12-10",
+  "ticket": "BL-COH-44",
+  "classification": "ori",
+  "scope": "Six architectures de Survie originales inspirées des lieux des films ; aucun plan de tournage reproduit ni certification 1:1.",
+  "layoutSource": "prototype/film-layouts.mjs",
+  "legacy": "Sans révision : plan historique exact. Révision 2 : grilles et 600 ticks comparés aux empreintes du commit 12dfa7e. Hadley reste en révision 2.",
+  "tests": [
+    "prototype/film-sectors.test.mjs",
+    "prototype/film-layouts.test.mjs"
+  ],
+  "generation": [
+    {
+      "mission": "mission_survival_f79",
+      "revision": 3,
+      "seeds": 1000,
+      "meanAttempts": 8.521,
+      "maxAttempts": 55,
+      "fallback": 0,
+      "modulesUsed": 6
+    },
+    {
+      "mission": "mission_survival_f92",
+      "revision": 3,
+      "seeds": 1000,
+      "meanAttempts": 14.57,
+      "maxAttempts": 132,
+      "fallback": 0,
+      "modulesUsed": 6
+    },
+    {
+      "mission": "mission_survival_f97",
+      "revision": 3,
+      "seeds": 1000,
+      "meanAttempts": 1.347,
+      "maxAttempts": 6,
+      "fallback": 0,
+      "modulesUsed": 6
+    },
+    {
+      "mission": "mission_survival_p12",
+      "revision": 3,
+      "seeds": 1000,
+      "meanAttempts": 3.744,
+      "maxAttempts": 31,
+      "fallback": 0,
+      "modulesUsed": 6
+    },
+    {
+      "mission": "mission_survival_c17",
+      "revision": 3,
+      "seeds": 1000,
+      "meanAttempts": 2.623,
+      "maxAttempts": 15,
+      "fallback": 0,
+      "modulesUsed": 6
+    },
+    {
+      "mission": "mission_survival_f24",
+      "revision": 3,
+      "seeds": 1000,
+      "meanAttempts": 3.796,
+      "maxAttempts": 20,
+      "fallback": 0,
+      "modulesUsed": 6
+    }
+  ],
+  "simulations": {
+    "version": "v1.28",
+    "node": "v24.22.3",
+    "seedsPerFilm": 2,
+    "method": "Même bot que BL-COH-01 (invulnérable, offres classées vers l'évolution, relais activé d'office, élite finale comptée vaincue 30 s après son apparition), Marine (Rain pour le F44AA) avec l'arme de départ du film.",
+    "limits": "Prouve la tenue structurelle (25:00 sans blocage, horde du seul film, boss du film à 24:00) ; ne mesure ni difficulté, ni plaisir, ni lisibilité, ni fidélité visuelle.",
+    "acceptance": {
+      "Survie par film": {
+        "criterion": "chaque film et chaque seed : 25:00 atteint, élite finale à 24:00 avec la silhouette du boss du film, extraction à 25:00, aucune menace hors du film",
+        "passed": true
+      }
+    },
+    "films": [
+      {
+        "mission": "mission_survival_f79",
+        "film": "F79",
+        "weaponId": "weapon_nostromo_incinerator",
+        "crewId": "marine",
+        "passed": true,
+        "runs": [
+          {
+            "seed": 1000,
+            "reachedSeconds": 1501,
+            "finalLevel": 54,
+            "kills": 7504,
+            "peakEnemiesByWindow": {
+              "0-5": 45,
+              "5-10": 79,
+              "10-15": 126,
+              "15-20": 191,
+              "20-25": 259
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 4,
+            "firstEvolutionAt": 333,
+            "seenTypes": [
+              "egg",
+              "elite",
+              "fr_ash",
+              "fr_big_chap",
+              "hugger"
+            ],
+            "bossSkin": "fr_big_chap",
+            "wallMs": 23599
+          },
+          {
+            "seed": 8919,
+            "reachedSeconds": 1501,
+            "finalLevel": 47,
+            "kills": 7096,
+            "peakEnemiesByWindow": {
+              "0-5": 52,
+              "5-10": 91,
+              "10-15": 120,
+              "15-20": 259,
+              "20-25": 259
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 4,
+            "firstEvolutionAt": 321,
+            "seenTypes": [
+              "egg",
+              "elite",
+              "fr_ash",
+              "fr_big_chap",
+              "hugger"
+            ],
+            "bossSkin": "fr_big_chap",
+            "wallMs": 26457
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f92",
+        "film": "F92",
+        "weaponId": "weapon_fiorina_lead",
+        "crewId": "marine",
+        "passed": true,
+        "runs": [
+          {
+            "seed": 1000,
+            "reachedSeconds": 1501,
+            "finalLevel": 47,
+            "kills": 7777,
+            "peakEnemiesByWindow": {
+              "0-5": 35,
+              "5-10": 64,
+              "10-15": 98,
+              "15-20": 148,
+              "20-25": 259
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 3,
+            "firstEvolutionAt": 434,
+            "seenTypes": [
+              "elite",
+              "fr_runner",
+              "fr_wy_commando",
+              "hugger"
+            ],
+            "bossSkin": "fr_runner",
+            "wallMs": 25373
+          },
+          {
+            "seed": 8919,
+            "reachedSeconds": 1501,
+            "finalLevel": 41,
+            "kills": 7575,
+            "peakEnemiesByWindow": {
+              "0-5": 32,
+              "5-10": 65,
+              "10-15": 91,
+              "15-20": 145,
+              "20-25": 260
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 3,
+            "firstEvolutionAt": 437,
+            "seenTypes": [
+              "elite",
+              "fr_runner",
+              "fr_wy_commando",
+              "hugger"
+            ],
+            "bossSkin": "fr_runner",
+            "wallMs": 26567
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f97",
+        "film": "F97",
+        "weaponId": "weapon_johner_gun",
+        "crewId": "marine",
+        "passed": true,
+        "runs": [
+          {
+            "seed": 1000,
+            "reachedSeconds": 1501,
+            "finalLevel": 44,
+            "kills": 7127,
+            "peakEnemiesByWindow": {
+              "0-5": 50,
+              "5-10": 86,
+              "10-15": 140,
+              "15-20": 259,
+              "20-25": 260
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 4,
+            "firstEvolutionAt": 403,
+            "seenTypes": [
+              "egg",
+              "elite",
+              "fr_resurrection_warrior",
+              "hugger"
+            ],
+            "bossSkin": "fr_newborn",
+            "wallMs": 35965
+          },
+          {
+            "seed": 8919,
+            "reachedSeconds": 1501,
+            "finalLevel": 43,
+            "kills": 6669,
+            "peakEnemiesByWindow": {
+              "0-5": 46,
+              "5-10": 102,
+              "10-15": 149,
+              "15-20": 248,
+              "20-25": 259
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 2,
+            "firstEvolutionAt": 357,
+            "seenTypes": [
+              "egg",
+              "elite",
+              "fr_resurrection_warrior",
+              "hugger"
+            ],
+            "bossSkin": "fr_newborn",
+            "wallMs": 29742
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_p12",
+        "film": "P12",
+        "weaponId": "weapon_prometheus_flamethrower",
+        "crewId": "marine",
+        "passed": true,
+        "runs": [
+          {
+            "seed": 1000,
+            "reachedSeconds": 1501,
+            "finalLevel": 48,
+            "kills": 7721,
+            "peakEnemiesByWindow": {
+              "0-5": 31,
+              "5-10": 80,
+              "10-15": 90,
+              "15-20": 160,
+              "20-25": 259
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 3,
+            "firstEvolutionAt": 466,
+            "seenTypes": [
+              "elite",
+              "fr_deacon",
+              "fr_hammerpede",
+              "fr_infected_fifield"
+            ],
+            "bossSkin": "fr_trilobite",
+            "wallMs": 29555
+          },
+          {
+            "seed": 8919,
+            "reachedSeconds": 1501,
+            "finalLevel": 45,
+            "kills": 7408,
+            "peakEnemiesByWindow": {
+              "0-5": 41,
+              "5-10": 85,
+              "10-15": 109,
+              "15-20": 204,
+              "20-25": 260
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 4,
+            "firstEvolutionAt": 358,
+            "seenTypes": [
+              "elite",
+              "fr_deacon",
+              "fr_hammerpede",
+              "fr_infected_fifield"
+            ],
+            "bossSkin": "fr_trilobite",
+            "wallMs": 31163
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_c17",
+        "film": "C17",
+        "weaponId": "weapon_covenant_rifle",
+        "crewId": "marine",
+        "passed": true,
+        "runs": [
+          {
+            "seed": 1000,
+            "reachedSeconds": 1501,
+            "finalLevel": 45,
+            "kills": 5779,
+            "peakEnemiesByWindow": {
+              "0-5": 35,
+              "5-10": 73,
+              "10-15": 173,
+              "15-20": 242,
+              "20-25": 260
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 2,
+            "firstEvolutionAt": 468,
+            "seenTypes": [
+              "egg",
+              "elite",
+              "fr_bloodburster",
+              "fr_david",
+              "fr_neomorph",
+              "fr_protomorph",
+              "fr_spore_pod",
+              "hugger"
+            ],
+            "bossSkin": "fr_protomorph",
+            "wallMs": 23303
+          },
+          {
+            "seed": 8919,
+            "reachedSeconds": 1501,
+            "finalLevel": 46,
+            "kills": 5653,
+            "peakEnemiesByWindow": {
+              "0-5": 40,
+              "5-10": 93,
+              "10-15": 174,
+              "15-20": 258,
+              "20-25": 260
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 2,
+            "firstEvolutionAt": 457,
+            "seenTypes": [
+              "egg",
+              "elite",
+              "fr_bloodburster",
+              "fr_david",
+              "fr_neomorph",
+              "fr_protomorph",
+              "fr_spore_pod",
+              "hugger"
+            ],
+            "bossSkin": "fr_protomorph",
+            "wallMs": 23632
+          }
+        ]
+      },
+      {
+        "mission": "mission_survival_f24",
+        "film": "F24",
+        "weaponId": "weapon_f44aa",
+        "crewId": "rain_carradine",
+        "passed": true,
+        "runs": [
+          {
+            "seed": 1000,
+            "reachedSeconds": 1501,
+            "finalLevel": 45,
+            "kills": 7173,
+            "peakEnemiesByWindow": {
+              "0-5": 38,
+              "5-10": 92,
+              "10-15": 127,
+              "15-20": 200,
+              "20-25": 259
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 2,
+            "firstEvolutionAt": 385,
+            "seenTypes": [
+              "egg",
+              "elite",
+              "fr_andy_reprogrammed",
+              "fr_romulus_warrior",
+              "fr_rook",
+              "hugger"
+            ],
+            "bossSkin": "fr_offspring",
+            "wallMs": 35914
+          },
+          {
+            "seed": 8919,
+            "reachedSeconds": 1501,
+            "finalLevel": 43,
+            "kills": 7165,
+            "peakEnemiesByWindow": {
+              "0-5": 34,
+              "5-10": 86,
+              "10-15": 111,
+              "15-20": 199,
+              "20-25": 259
+            },
+            "finalEliteSpawnedAt": 1440,
+            "extractionOpenAt": 1500,
+            "evolutions": 4,
+            "firstEvolutionAt": 378,
+            "seenTypes": [
+              "egg",
+              "elite",
+              "fr_andy_reprogrammed",
+              "fr_romulus_warrior",
+              "fr_rook",
+              "hugger"
+            ],
+            "bossSkin": "fr_offspring",
+            "wallMs": 30504
+          }
+        ]
+      }
+    ],
+    "sectorRevision": 3
+  },
+  "browser": {
+    "engine": "Chromium headless",
+    "method": "Fichiers du dépôt servis par interception locale, pause/reprise via boutons réels.",
+    "rows": [
+      {
+        "film": "f79",
+        "viewport": [
+          1440,
+          900
+        ],
+        "canvasLabel": "Carte de Survie — USCSS Nostromo",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "f79",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvasLabel": "Carte de Survie — USCSS Nostromo",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "f92",
+        "viewport": [
+          1440,
+          900
+        ],
+        "canvasLabel": "Carte de Survie — Fiorina 161",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "f92",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvasLabel": "Carte de Survie — Fiorina 161",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "f97",
+        "viewport": [
+          1440,
+          900
+        ],
+        "canvasLabel": "Carte de Survie — USM Auriga",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "f97",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvasLabel": "Carte de Survie — USM Auriga",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "p12",
+        "viewport": [
+          1440,
+          900
+        ],
+        "canvasLabel": "Carte de Survie — LV-223, installation des Ingénieurs",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "p12",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvasLabel": "Carte de Survie — LV-223, installation des Ingénieurs",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "f24",
+        "viewport": [
+          1440,
+          900
+        ],
+        "canvasLabel": "Carte de Survie — Station Renaissance (Romulus et Remus)",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "f24",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvasLabel": "Carte de Survie — Station Renaissance (Romulus et Remus)",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "c17",
+        "viewport": [
+          1440,
+          900
+        ],
+        "canvasLabel": "Carte de Survie — Planète 4 (monde des Ingénieurs)",
+        "errors": [],
+        "httpErrors": []
+      },
+      {
+        "film": "c17",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvasLabel": "Carte de Survie — Planète 4 (monde des Ingénieurs)",
+        "errors": [],
+        "httpErrors": []
+      }
+    ],
+    "standalone": {
+      "method": "HTML autonome de 71 Mio chargé depuis un serveur HTTP local temporaire, puis réseau coupé dans Chromium. Accès file:// refusé par la politique du navigateur.",
+      "rows": [
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "errors": [],
+          "externalRequests": []
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "errors": [],
+          "externalRequests": []
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "errors": [],
+          "externalRequests": []
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Aucun playtest humain",
+    "Aucune certification artistique 1:1",
+    "Le bot est invulnérable ; ses mesures ne sont pas un équilibrage.",
+    "Cartes originales de survivor, pas une reconstruction métrique des décors de cinéma."
+  ]
+}

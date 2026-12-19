@@ -1,0 +1,93 @@
+{
+  "version": "1.34",
+  "date": "2026-12-12",
+  "reference": "a68508f79853b61d48d4388c1f9374c05062697a",
+  "scope": "BL-COH-81 à 89, prototype Hadley, ciblage et consultation des équipements. Tests locaux automatisés.",
+  "node": {
+    "command": "node --test --test-isolation=none prototype/*.test.mjs",
+    "version": "v24.22.3",
+    "tests": 670,
+    "passed": 670,
+    "skipped": 0,
+    "failed": 0,
+    "subset134": 44
+  },
+  "python": {
+    "scripts": "scripts/validate_*.py",
+    "passed": 50,
+    "failed": 0,
+    "integrated": "scripts/validate_expedition_v134.py"
+  },
+  "chromium": {
+    "version": "156.0.8078.79",
+    "viewport": [
+      "1440x900",
+      "390x844",
+      "844x390"
+    ],
+    "expeditionWeb": 3,
+    "expeditionStandalone": 3,
+    "arsenalWebAndStandalone": 3,
+    "hordeUI": 3,
+    "radar": 3,
+    "coreChecks": 27,
+    "worldAccessChecks": 18,
+    "offlineContexts": 33,
+    "localLauncher": {
+      "script": "scripts/test_offline_launcher.cjs",
+      "pages": 5,
+      "localStorageShared": true,
+      "errors": [],
+      "pageSHA256": {
+        "Aliens-Survivor-Accueil.html": "b7eaf33c659988fb8c044d217eace0e638c4b37e528f66a7880d2af807d51c7f",
+        "Aliens-Survivor-Creatures.html": "78f6f398ab5bc21d54130c26a30c667fc980587ab9bb93616cfad5412494a676",
+        "Aliens-Survivor-Expeditions.html": "bc7f44bc3b5313640e21e012673a0485af9e53315eef07a55e80221a4574b450",
+        "Aliens-Survivor-Marine.html": "270ea4e114f51a08046c0cc33be14bccd64fc7af098f8dd4dafea0bb9895d3cc",
+        "Aliens-Survivor.html": "dea0244b03b4648f3a02f2bf94bb951eb63ddaaa6176b0e917b950f70df09d21"
+      }
+    }
+  },
+  "simulation": {
+    "hadleyExpedition": {
+      "vulnerableExtracted": 5,
+      "vulnerableRuns": 5,
+      "assistedExtracted": 5,
+      "assistedRuns": 5
+    },
+    "classicAndFilmSurvivals": {
+      "difficulty": "colonial",
+      "runs": 21,
+      "aliveAtThreshold": 0,
+      "sameReportedOutcomesAsReference": true,
+      "note": "Ancienne stratégie du bot, relais activé au départ, pas de collecte ciblée des orbes. Aucun succès de Survie classique démontré."
+    }
+  },
+  "performance": {
+    "browserRuns": 20,
+    "browserErrors": 0,
+    "worldQueriesPerRun": 50000,
+    "exactParity": true,
+    "notes": "À 260 contacts, baisse de 57,9 à 53,2 images/s sur machine partagée. Les timings de géométrie concernent uniquement le moteur des expéditions."
+  },
+  "reports": [
+    "arsenal-browser.v134.json",
+    "expedition-browser.v134.json",
+    "expedition-horde.v134.json",
+    "expedition-offline.v134.json",
+    "gameplay-browser.v134.json",
+    "geometry.v134.json",
+    "horde-interface.v134.json",
+    "offline-bundle.v134.json",
+    "render-comparison.v134.json",
+    "vulnerable-bot.v134.json",
+    "world-gate.v134.json",
+    "world-radar.v134.json"
+  ],
+  "limits": [
+    "Manette et écrans tactiles simulés, scénarios avec horloges et sauvegardes préparées.",
+    "Les cinq pages utilisent le même serveur HTTP local. Le navigateur de test bloque le protocole file.",
+    "Les mesures de rendu concernent le moteur principal et précèdent la dernière modification du bilan de l’expédition.",
+    "Aucun playtest humain, aucune validation artistique 1:1, sonore ou matérielle."
+  ],
+  "productionReady": false
+}

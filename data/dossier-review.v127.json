@@ -1,0 +1,65 @@
+{
+  "version": "1.27",
+  "date": "2026-12-10",
+  "ticket": "BL-COH-46",
+  "status": "partial_documentary_review",
+  "method": "Comparaison des fiches visibles aux chapitres 06, 08 et 157 et aux registres locaux épinglés. Pas de nouvelle attestation sur film, image ou son.",
+  "certifiedVisualAssets": 0,
+  "corrections": [
+    {
+      "id": "warrior_attack_description",
+      "scope": ["enemy:warrior"],
+      "finding": "La fiche décrivait un bond, alors que le Guerrier historique arme et déclenche une griffe.",
+      "evidence": ["prototype/warrior.mjs", "prototype/warrior.test.mjs", "prototype/README.md"],
+      "result": "description de la griffe télégraphiée, toujours classée adaptation de jeu"
+    },
+    {
+      "id": "betty_place_source",
+      "scope": ["place:mission_betty_route"],
+      "finding": "La source du lieu était F86, confondue avec la horde. L'Auriga et la Betty relèvent de F97 ; la horde F86 et les objectifs restent une adaptation de jeu.",
+      "evidence": ["docs/bible/157_V124_CONTRATS_META.md#5-opération--route-de-la-betty-contrat-mission_betty_route", "docs/bible/06_CANON.md"],
+      "result": "source F97, encounterSource F86, mélange explicite dans le texte"
+    },
+    {
+      "id": "archives_not_single_film",
+      "scope": ["place:mission_salvage"],
+      "finding": "Le contrat Archives mixte était attribué à F86. Le sujet est une simulation et une mission originales, pas un lieu filmique identifié.",
+      "evidence": ["docs/bible/06_CANON.md", "prototype/core.mjs"],
+      "result": "source ORI, texte de simulation mixte"
+    },
+    {
+      "id": "fireteam_elite_source_label",
+      "scope": ["enemy:fr_praetorian", "enemy:fr_prowler", "enemy:fr_burster", "enemy:fr_fte_runner"],
+      "finding": "Le code G21 était visible sans titre d'œuvre, alors que la bible l'identifie comme Aliens: Fireteam Elite (2021).",
+      "evidence": ["docs/bible/06_CANON.md", "prototype/franchise-roster.mjs"],
+      "result": "titre et année affichés, classement licensed_game conservé"
+    },
+    {
+      "id": "original_copies_source_status",
+      "scope": ["enemy:fr_wy_combat_synth", "enemy:fr_bishop_copy", "enemy:fr_call_copy", "enemy:fr_walter_copy"],
+      "finding": "Les créations ORI héritaient de film_seen dans les données sources. Une copie hostile originale ne prouve pas une scène de film.",
+      "evidence": ["docs/bible/06_CANON.md", "prototype/franchise-roster.mjs", "docs/bible/158_V125_FRANCHISE.md"],
+      "result": "sourceStatus original dans les Dossiers, canon ori conservé ; registre gameplay inchangé"
+    },
+    {
+      "id": "weapon_reference_uncertainty",
+      "scope": ["weapon:weapon_m42a", "weapon:weapon_m83_sadar", "weapon:weapon_johner_gun", "weapon:weapon_auriga_pistol", "weapon:weapon_covenant_rifle"],
+      "finding": "Les fiches perdaient sourceStatus to_verify et affichaient les rangs comme si l'attribution suffisait à valider l'objet.",
+      "evidence": ["data/franchise-arsenal.v125.json", "prototype/franchise-arsenal.mjs", "docs/bible/08_ALIEN_BASE.md"],
+      "result": "incertitude conservée et visible ; rangs, dégâts et évolutions explicitement adaptés"
+    },
+    {
+      "id": "subject_vs_gameplay",
+      "scope": ["enemy:fr_trilobite", "enemy:fr_david", "enemy:fr_rook", "enemy:fr_andy_reprogrammed"],
+      "finding": "Le sujet peut provenir d'un film tandis que son rôle hostile, ses invocations, ses tirs et ses statistiques sont inventés pour le jeu. Le classement du sujet ne doit pas authentifier ces comportements.",
+      "evidence": ["docs/bible/06_CANON.md", "prototype/franchise-roster.mjs"],
+      "result": "texte séparant le sujet des comportements et statistiques ; gameplayStatus adapted_gameplay et visualReview not_assessed sur toutes les fiches"
+    }
+  ],
+  "remaining": [
+    "Revue sur références primaires de chaque sujet et variante, en particulier sourceStatus to_verify.",
+    "Vérification multivue, animation, échelle et rendu en jeu des sprites ; aucune approbation 1:1 accordée.",
+    "Revue des zones et modules inspirés des films : layout ori reste obligatoire.",
+    "Le champ review reste à revoir pour toutes les fiches. Ce lot corrige des erreurs documentaires, sans clôturer BL-COH-46."
+  ]
+}

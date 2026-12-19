@@ -1,0 +1,193 @@
+{
+  "version": "1.40",
+  "node": "v24.22.3",
+  "hashes": {
+    "world-engine": "c1376c1d0fd4e26a758f49806268ec8e43ecca68a134d06d5cecc3d682236d71",
+    "world-horde": "e033eac48d180f510c8a26e6bbae433d35c395d4a7715642d053387c9122e053",
+    "world-squad": "ff4dcc83fa86786013116d228ed921ce9f45a7504e8775528ded8776dfc04444",
+    "world-specialists": "f5d0cd0760ef868248c72ad76f894282237aa33fae0d24f4f675b3e99048060d",
+    "world-defense": "97d599e4b498dcda9624aad8fd08eacdceccdf6e306cebc20698bc51f7a43fec",
+    "world-pack": "28c15960ccb05284ed31f75b270e0655ac6533e9cc18d1e504d087827e9db6e7",
+    "world-contacts": "29d7e603b621d729a00e0c5d357722fe2bfef07e983a8a7bd2f313602af4f7c5",
+    "world-morale": "5d7a1b36628c6f9bdac8d4822bff8e3b9f15db44d858c49c977122ed34d879bb",
+    "world-recovery": "36ebc0d2db82ea236791a2674bd748a281369abe3cca87f1be10f88db3713516",
+    "world-incident": "05e7e79093d7ba9cb46bfba7138a6457a078bc415e3d6e8a6655cd84022ffb98",
+    "world-driver": "f864937c44fc9869f0c7b23758b68895d185a72922caa3c0aa527250dd4db79f",
+    "world-grid": "ff849a352142102370967a8c259da9f538e90a1b236d4980bfa51bd43257b4c5",
+    "world-stretcher": "0034f924650e2e34f24b8e342d1b98edb311f86455a0234bdf3c9013b6c98d26",
+    "world-frontier": "14591af5b2709adab7b87cfe50641ebd0c21402f3098f79860183db600fb39ff",
+    "world-career": "9202ba864bf8c292c8ee8132125e129a732dea353e1541a71bb37f5b021be102",
+    "world-civilians": "e95e2e578a8045151c7d374d160c5ff8a9a56fb4363a9f448f638bb764d2daa6"
+  },
+  "method": "Moteur de Hadley à 60 pas par seconde. Départ avec une barricade, un générateur et 110 contacts autour du joueur. Deux séquences de chauffe puis dix de 120 pas par effectif à partir de la même sauvegarde. Vérification du rechargement après chaque séquence. Trois processus indépendants. Les colonnes p50 et p95 donnent la médiane des trois mesures en version 1.40.",
+  "limits": "Chronométrage Node sur machine partagée, hors rendu, réseau, audio et interface. Le nombre de contacts baisse à mesure des éliminations. Les valeurs sont des millisecondes par pas de simulation. Les mesures de la 1.39 proviennent du rapport publié, sur une autre session. Les variations ne sont pas attribuables au seul code.",
+  "rows": [
+    {
+      "size": 0,
+      "contacts": 110,
+      "steps": 1200,
+      "p50Ms": 0.07,
+      "p95Ms": 0.221
+    },
+    {
+      "size": 3,
+      "contacts": 110,
+      "steps": 1200,
+      "p50Ms": 0.12,
+      "p95Ms": 0.277
+    },
+    {
+      "size": 6,
+      "contacts": 110,
+      "steps": 1200,
+      "p50Ms": 0.119,
+      "p95Ms": 0.258
+    }
+  ],
+  "reference": "data/relief-cost.v139.json",
+  "repeats": 3,
+  "samplesByVersion": {
+    "1.39": [
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.069,
+          "p95Ms": 0.235
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.105,
+          "p95Ms": 0.258
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.119,
+          "p95Ms": 0.259
+        }
+      ],
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.065,
+          "p95Ms": 0.147
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.101,
+          "p95Ms": 0.257
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.12,
+          "p95Ms": 0.276
+        }
+      ],
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.066,
+          "p95Ms": 0.189
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.106,
+          "p95Ms": 0.304
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.121,
+          "p95Ms": 0.295
+        }
+      ]
+    ],
+    "1.40": [
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.068,
+          "p95Ms": 0.221
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.103,
+          "p95Ms": 0.264
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.119,
+          "p95Ms": 0.304
+        }
+      ],
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.077,
+          "p95Ms": 0.294
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.122,
+          "p95Ms": 0.308
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.119,
+          "p95Ms": 0.258
+        }
+      ],
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.07,
+          "p95Ms": 0.188
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.12,
+          "p95Ms": 0.277
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.117,
+          "p95Ms": 0.229
+        }
+      ]
+    ]
+  }
+}

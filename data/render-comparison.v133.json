@@ -1,0 +1,1086 @@
+{
+  "version": "1.33",
+  "browser": "156.0.8078.79",
+  "viewport": "1280x900 DPR1",
+  "cpus": 5,
+  "availableParallelism": 4,
+  "cpuQuota": "400000 100000",
+  "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+  "warmupMs": 2000,
+  "sampleMs": 4000,
+  "rounds": 2,
+  "scope": "headless Cloud A/B in alternating order; identical debug counters, RAF plus JS command submission and CDP metrics; no GPU/flush cost claimed",
+  "limits": [
+    "Shared Cloud machine, not reference hardware or human playtest.",
+    "RenderSubmitMs measures JS command submission and may defer raster work.",
+    "Diagonal key input is measured separately; it is not guaranteed uninterrupted camera travel.",
+    "Before is commit dee6514 (v1.32), using its existing live density scene and debug counters; After contains the integrated v1.33 gameplay. New mechanics may change combat interactions; no per-system gain is isolated."
+  ],
+  "rows": [
+    {
+      "variant": "before",
+      "requested": 100,
+      "placed": 100,
+      "movement": "stationary",
+      "repeat": 1,
+      "elapsedMs": 4004.7907349999996,
+      "frameCount": 241,
+      "fps": 60.0024897298643,
+      "frameMs": {
+        "mean": 16.665975103734443,
+        "p95": 16.700000000000728,
+        "max": 16.800000000000182
+      },
+      "simulationSubmitMs": {
+        "mean": 0.29917012448751085,
+        "p95": 0.5999999977648258,
+        "max": 1.7000000029802322
+      },
+      "renderSubmitMs": {
+        "mean": 1.7385892116800878,
+        "p95": 4,
+        "max": 8.600000001490116
+      },
+      "steps": 241,
+      "tickStart": 181,
+      "tickEnd": 422,
+      "enemies": {
+        "start": 104,
+        "end": 102,
+        "min": 102,
+        "max": 104
+      },
+      "cdp": {
+        "taskMs": 2087.5090000000005,
+        "scriptMs": 513.0810000000001,
+        "heapStartBytes": 7971200,
+        "heapEndBytes": 6317992
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 11,
+        "hits": 219,
+        "direct": 11,
+        "bytes": 2494464,
+        "avoidedTiles": 124460
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 100,
+      "placed": 100,
+      "movement": "stationary",
+      "repeat": 1,
+      "elapsedMs": 4001.324009,
+      "frameCount": 241,
+      "fps": 60.00099586715132,
+      "frameMs": {
+        "mean": 16.666390041493777,
+        "p95": 16.799999999999272,
+        "max": 16.800000000000182
+      },
+      "simulationSubmitMs": {
+        "mean": 0.30539419083117947,
+        "p95": 0.5999999977648258,
+        "max": 4.5
+      },
+      "renderSubmitMs": {
+        "mean": 1.6726141078900005,
+        "p95": 4.5,
+        "max": 9.200000002980232
+      },
+      "steps": 241,
+      "tickStart": 166,
+      "tickEnd": 407,
+      "enemies": {
+        "start": 104,
+        "end": 102,
+        "min": 102,
+        "max": 104
+      },
+      "cdp": {
+        "taskMs": 2011.886,
+        "scriptMs": 497.646,
+        "heapStartBytes": 6398064,
+        "heapEndBytes": 5648480
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 12,
+        "hits": 216,
+        "direct": 13,
+        "bytes": 2494464,
+        "avoidedTiles": 122920
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 100,
+      "placed": 100,
+      "movement": "stationary",
+      "repeat": 2,
+      "elapsedMs": 4004.568263000001,
+      "frameCount": 241,
+      "fps": 60.0024897298643,
+      "frameMs": {
+        "mean": 16.665975103734443,
+        "p95": 16.799999999999272,
+        "max": 16.800000000000182
+      },
+      "simulationSubmitMs": {
+        "mean": 0.3186721992659618,
+        "p95": 0.6999999992549419,
+        "max": 2.2999999970197678
+      },
+      "renderSubmitMs": {
+        "mean": 1.8323651450489071,
+        "p95": 4.600000001490116,
+        "max": 9
+      },
+      "steps": 241,
+      "tickStart": 170,
+      "tickEnd": 411,
+      "enemies": {
+        "start": 104,
+        "end": 102,
+        "min": 102,
+        "max": 104
+      },
+      "cdp": {
+        "taskMs": 2157.105,
+        "scriptMs": 540.5559999999999,
+        "heapStartBytes": 6127232,
+        "heapEndBytes": 5546340
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 12,
+        "hits": 216,
+        "direct": 13,
+        "bytes": 2494464,
+        "avoidedTiles": 122808
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 100,
+      "placed": 100,
+      "movement": "stationary",
+      "repeat": 2,
+      "elapsedMs": 4005.9950690000005,
+      "frameCount": 234,
+      "fps": 58.259678824847505,
+      "frameMs": {
+        "mean": 17.164529914529915,
+        "p95": 16.700000000000728,
+        "max": 116.69999999999982
+      },
+      "simulationSubmitMs": {
+        "mean": 0.323076923051451,
+        "p95": 0.6000000014901161,
+        "max": 6.800000000745058
+      },
+      "renderSubmitMs": {
+        "mean": 1.747008547011731,
+        "p95": 4.800000000745058,
+        "max": 12.199999999254942
+      },
+      "steps": 240,
+      "tickStart": 162,
+      "tickEnd": 402,
+      "enemies": {
+        "start": 105,
+        "end": 102,
+        "min": 102,
+        "max": 105
+      },
+      "cdp": {
+        "taskMs": 2057.607,
+        "scriptMs": 500.3979999999999,
+        "heapStartBytes": 6891232,
+        "heapEndBytes": 4707796
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 12,
+        "hits": 209,
+        "direct": 13,
+        "bytes": 2494464,
+        "avoidedTiles": 118944
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 260,
+      "placed": 260,
+      "movement": "stationary",
+      "repeat": 1,
+      "elapsedMs": 4001.782514999999,
+      "frameCount": 234,
+      "fps": 58.259678824847505,
+      "frameMs": {
+        "mean": 17.164529914529915,
+        "p95": 16.800000000000182,
+        "max": 33.400000000000546
+      },
+      "simulationSubmitMs": {
+        "mean": 0.6256410256983378,
+        "p95": 1.300000000745058,
+        "max": 2.599999997764826
+      },
+      "renderSubmitMs": {
+        "mean": 3.192307692275852,
+        "p95": 7.600000001490116,
+        "max": 15.599999997764826
+      },
+      "steps": 241,
+      "tickStart": 162,
+      "tickEnd": 402,
+      "enemies": {
+        "start": 256,
+        "end": 249,
+        "min": 249,
+        "max": 256
+      },
+      "cdp": {
+        "taskMs": 3833.7729999999997,
+        "scriptMs": 909.101,
+        "heapStartBytes": 7116208,
+        "heapEndBytes": 4940424
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 13,
+        "hits": 204,
+        "direct": 17,
+        "bytes": 2613248,
+        "avoidedTiles": 116676
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 260,
+      "placed": 260,
+      "movement": "stationary",
+      "repeat": 1,
+      "elapsedMs": 4003.1827149999954,
+      "frameCount": 227,
+      "fps": 56.5168679198307,
+      "frameMs": {
+        "mean": 17.69383259911894,
+        "p95": 33.29999999999927,
+        "max": 49.90000000000009
+      },
+      "simulationSubmitMs": {
+        "mean": 0.6806167401865716,
+        "p95": 1.3999999985098839,
+        "max": 6
+      },
+      "renderSubmitMs": {
+        "mean": 3.4960352422480803,
+        "p95": 7.300000000745058,
+        "max": 28.599999997764826
+      },
+      "steps": 241,
+      "tickStart": 163,
+      "tickEnd": 402,
+      "enemies": {
+        "start": 255,
+        "end": 249,
+        "min": 249,
+        "max": 255
+      },
+      "cdp": {
+        "taskMs": 3889.3740000000003,
+        "scriptMs": 972.994,
+        "heapStartBytes": 7785380,
+        "heapEndBytes": 5414980
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 13,
+        "hits": 198,
+        "direct": 16,
+        "bytes": 2613248,
+        "avoidedTiles": 113280
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 260,
+      "placed": 260,
+      "movement": "stationary",
+      "repeat": 2,
+      "elapsedMs": 4003.2670419999995,
+      "frameCount": 233,
+      "fps": 57.77193721950857,
+      "frameMs": {
+        "mean": 17.309442060085836,
+        "p95": 16.800000000000182,
+        "max": 50
+      },
+      "simulationSubmitMs": {
+        "mean": 0.671673819902373,
+        "p95": 1.5,
+        "max": 5.199999999254942
+      },
+      "renderSubmitMs": {
+        "mean": 3.2321888412241004,
+        "p95": 7.100000001490116,
+        "max": 15.600000001490116
+      },
+      "steps": 242,
+      "tickStart": 161,
+      "tickEnd": 402,
+      "enemies": {
+        "start": 256,
+        "end": 249,
+        "min": 249,
+        "max": 256
+      },
+      "cdp": {
+        "taskMs": 3884.4230000000002,
+        "scriptMs": 927.9920000000001,
+        "heapStartBytes": 8145888,
+        "heapEndBytes": 7772036
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 13,
+        "hits": 203,
+        "direct": 17,
+        "bytes": 2613248,
+        "avoidedTiles": 116192
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 260,
+      "placed": 260,
+      "movement": "stationary",
+      "repeat": 2,
+      "elapsedMs": 4001.1744340000005,
+      "frameCount": 231,
+      "fps": 57.041262315727096,
+      "frameMs": {
+        "mean": 17.53116883116883,
+        "p95": 33.19999999999982,
+        "max": 33.40000000000009
+      },
+      "simulationSubmitMs": {
+        "mean": 0.7337662337339802,
+        "p95": 1.300000000745058,
+        "max": 9
+      },
+      "renderSubmitMs": {
+        "mean": 3.320779220769545,
+        "p95": 7.199999999254942,
+        "max": 13.800000000745058
+      },
+      "steps": 243,
+      "tickStart": 162,
+      "tickEnd": 405,
+      "enemies": {
+        "start": 256,
+        "end": 249,
+        "min": 249,
+        "max": 256
+      },
+      "cdp": {
+        "taskMs": 3874.371,
+        "scriptMs": 947.82,
+        "heapStartBytes": 9158448,
+        "heapEndBytes": 6071736
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 13,
+        "hits": 201,
+        "direct": 17,
+        "bytes": 2613248,
+        "avoidedTiles": 115003
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 500,
+      "placed": 500,
+      "movement": "stationary",
+      "repeat": 1,
+      "elapsedMs": 4001.5838030000014,
+      "frameCount": 133,
+      "fps": 32.97711437851777,
+      "frameMs": {
+        "mean": 30.32406015037594,
+        "p95": 50,
+        "max": 50.09999999999991
+      },
+      "simulationSubmitMs": {
+        "mean": 2.0819548869547537,
+        "p95": 3.5,
+        "max": 17.5
+      },
+      "renderSubmitMs": {
+        "mean": 5.782706766956506,
+        "p95": 11.099999997764826,
+        "max": 24.899999998509884
+      },
+      "steps": 242,
+      "tickStart": 160,
+      "tickEnd": 402,
+      "enemies": {
+        "start": 495,
+        "end": 489,
+        "min": 489,
+        "max": 495
+      },
+      "cdp": {
+        "taskMs": 3991.4210000000003,
+        "scriptMs": 1054.141,
+        "heapStartBytes": 8297116,
+        "heapEndBytes": 6888384
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 10,
+        "hits": 111,
+        "direct": 12,
+        "bytes": 2613248,
+        "avoidedTiles": 64260
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 500,
+      "placed": 500,
+      "movement": "stationary",
+      "repeat": 1,
+      "elapsedMs": 4000.33568199999,
+      "frameCount": 141,
+      "fps": 34.81653414983456,
+      "frameMs": {
+        "mean": 28.72198581560284,
+        "p95": 33.400000000000546,
+        "max": 50
+      },
+      "simulationSubmitMs": {
+        "mean": 1.9546099289564798,
+        "p95": 3.5,
+        "max": 10.300000000745058
+      },
+      "renderSubmitMs": {
+        "mean": 5.534751772959816,
+        "p95": 8.800000000745058,
+        "max": 25.199999999254942
+      },
+      "steps": 243,
+      "tickStart": 160,
+      "tickEnd": 402,
+      "enemies": {
+        "start": 495,
+        "end": 489,
+        "min": 489,
+        "max": 495
+      },
+      "cdp": {
+        "taskMs": 4008.2500000000005,
+        "scriptMs": 1060.7730000000001,
+        "heapStartBytes": 8972376,
+        "heapEndBytes": 7236796
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 10,
+        "hits": 119,
+        "direct": 12,
+        "bytes": 2613248,
+        "avoidedTiles": 68964
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 500,
+      "placed": 500,
+      "movement": "stationary",
+      "repeat": 2,
+      "elapsedMs": 4004.4988290000038,
+      "frameCount": 127,
+      "fps": 31.359573312262334,
+      "frameMs": {
+        "mean": 31.888188976377954,
+        "p95": 50,
+        "max": 100
+      },
+      "simulationSubmitMs": {
+        "mean": 2.233858267681336,
+        "p95": 4.100000001490116,
+        "max": 29.5
+      },
+      "renderSubmitMs": {
+        "mean": 5.709448818733373,
+        "p95": 11.099999997764826,
+        "max": 17
+      },
+      "steps": 243,
+      "tickStart": 160,
+      "tickEnd": 403,
+      "enemies": {
+        "start": 495,
+        "end": 489,
+        "min": 489,
+        "max": 495
+      },
+      "cdp": {
+        "taskMs": 3953.4930000000004,
+        "scriptMs": 1017.6630000000002,
+        "heapStartBytes": 8738248,
+        "heapEndBytes": 5612336
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 10,
+        "hits": 105,
+        "direct": 12,
+        "bytes": 2613248,
+        "avoidedTiles": 60760
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 500,
+      "placed": 500,
+      "movement": "stationary",
+      "repeat": 2,
+      "elapsedMs": 4003.233336999998,
+      "frameCount": 128,
+      "fps": 31.347962382445143,
+      "frameMs": {
+        "mean": 31.9,
+        "p95": 50,
+        "max": 50.09999999999991
+      },
+      "simulationSubmitMs": {
+        "mean": 2.371875000069849,
+        "p95": 4.799999997019768,
+        "max": 12.800000000745058
+      },
+      "renderSubmitMs": {
+        "mean": 5.960937499767169,
+        "p95": 11.300000000745058,
+        "max": 16.599999997764826
+      },
+      "steps": 245,
+      "tickStart": 161,
+      "tickEnd": 405,
+      "enemies": {
+        "start": 495,
+        "end": 489,
+        "min": 489,
+        "max": 495
+      },
+      "cdp": {
+        "taskMs": 4007.6540000000005,
+        "scriptMs": 1072.873,
+        "heapStartBytes": 8809040,
+        "heapEndBytes": 6162536
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 10,
+        "hits": 106,
+        "direct": 12,
+        "bytes": 2613248,
+        "avoidedTiles": 61376
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 1500,
+      "placed": 1500,
+      "movement": "stationary",
+      "repeat": 1,
+      "elapsedMs": 4002.9992860000057,
+      "frameCount": 42,
+      "fps": 10.12096968528604,
+      "frameMs": {
+        "mean": 98.80476190476189,
+        "p95": 116.69999999999982,
+        "max": 150
+      },
+      "simulationSubmitMs": {
+        "mean": 17.997619047760963,
+        "p95": 23.199999999254942,
+        "max": 28.700000002980232
+      },
+      "renderSubmitMs": {
+        "mean": 13.95714285703642,
+        "p95": 18.900000002235174,
+        "max": 28.300000000745058
+      },
+      "steps": 242,
+      "tickStart": 144,
+      "tickEnd": 382,
+      "enemies": {
+        "start": 1480,
+        "end": 1467,
+        "min": 1467,
+        "max": 1480
+      },
+      "cdp": {
+        "taskMs": 4012.9470000000006,
+        "scriptMs": 1311.391,
+        "heapStartBytes": 9449552,
+        "heapEndBytes": 7816224
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 11,
+        "hits": 19,
+        "direct": 12,
+        "bytes": 2494464,
+        "avoidedTiles": 11060
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 1500,
+      "placed": 1500,
+      "movement": "stationary",
+      "repeat": 1,
+      "elapsedMs": 4002.5027659999905,
+      "frameCount": 40,
+      "fps": 9.562514941429596,
+      "frameMs": {
+        "mean": 104.575,
+        "p95": 133.30000000000018,
+        "max": 150
+      },
+      "simulationSubmitMs": {
+        "mean": 19.807499999552967,
+        "p95": 28.800000000745058,
+        "max": 42.399999998509884
+      },
+      "renderSubmitMs": {
+        "mean": 14.970000000391156,
+        "p95": 28.100000001490116,
+        "max": 32.899999998509884
+      },
+      "steps": 235,
+      "tickStart": 139,
+      "tickEnd": 369,
+      "enemies": {
+        "start": 1481,
+        "end": 1469,
+        "min": 1469,
+        "max": 1481
+      },
+      "cdp": {
+        "taskMs": 4069.2840000000006,
+        "scriptMs": 1360.225,
+        "heapStartBytes": 12735068,
+        "heapEndBytes": 8748296
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 10,
+        "hits": 17,
+        "direct": 13,
+        "bytes": 2613248,
+        "avoidedTiles": 9912
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 1500,
+      "placed": 1500,
+      "movement": "stationary",
+      "repeat": 2,
+      "elapsedMs": 4004.5580950000003,
+      "frameCount": 38,
+      "fps": 9.157288478685206,
+      "frameMs": {
+        "mean": 109.20263157894736,
+        "p95": 133.39999999999964,
+        "max": 150
+      },
+      "simulationSubmitMs": {
+        "mean": 20.092105262863793,
+        "p95": 26.199999999254942,
+        "max": 27.900000002235174
+      },
+      "renderSubmitMs": {
+        "mean": 16.342105263648065,
+        "p95": 28.400000002235174,
+        "max": 36.900000002235174
+      },
+      "steps": 226,
+      "tickStart": 145,
+      "tickEnd": 366,
+      "enemies": {
+        "start": 1480,
+        "end": 1469,
+        "min": 1469,
+        "max": 1480
+      },
+      "cdp": {
+        "taskMs": 4031.2830000000004,
+        "scriptMs": 1366.006,
+        "heapStartBytes": 11445888,
+        "heapEndBytes": 8585652
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 10,
+        "hits": 16,
+        "direct": 12,
+        "bytes": 2613248,
+        "avoidedTiles": 9268
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 1500,
+      "placed": 1500,
+      "movement": "stationary",
+      "repeat": 2,
+      "elapsedMs": 4003.691433999993,
+      "frameCount": 41,
+      "fps": 9.87999421658875,
+      "frameMs": {
+        "mean": 101.21463414634147,
+        "p95": 133.39999999999964,
+        "max": 133.40000000000055
+      },
+      "simulationSubmitMs": {
+        "mean": 17.246341463269257,
+        "p95": 23.600000001490116,
+        "max": 29.900000002235174
+      },
+      "renderSubmitMs": {
+        "mean": 14.217073170967945,
+        "p95": 23,
+        "max": 29.700000002980232
+      },
+      "steps": 234,
+      "tickStart": 144,
+      "tickEnd": 374,
+      "enemies": {
+        "start": 1480,
+        "end": 1467,
+        "min": 1467,
+        "max": 1480
+      },
+      "cdp": {
+        "taskMs": 4002.23,
+        "scriptMs": 1265.357,
+        "heapStartBytes": 8777476,
+        "heapEndBytes": 9032948
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 10,
+        "hits": 19,
+        "direct": 12,
+        "bytes": 2613248,
+        "avoidedTiles": 11060
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 500,
+      "placed": 500,
+      "movement": "alternating diagonal inputs",
+      "repeat": 1,
+      "elapsedMs": 4057.083043000006,
+      "frameCount": 126,
+      "fps": 30.732456889192417,
+      "frameMs": {
+        "mean": 32.53888888888889,
+        "p95": 50,
+        "max": 116.69999999999982
+      },
+      "simulationSubmitMs": {
+        "mean": 2.1976190474593924,
+        "p95": 6,
+        "max": 11.699999999254942
+      },
+      "renderSubmitMs": {
+        "mean": 5.501587301551822,
+        "p95": 9.800000000745058,
+        "max": 14.600000001490116
+      },
+      "steps": 245,
+      "tickStart": 161,
+      "tickEnd": 402,
+      "enemies": {
+        "start": 495,
+        "end": 484,
+        "min": 484,
+        "max": 495
+      },
+      "cdp": {
+        "taskMs": 4042.5760000000005,
+        "scriptMs": 1046.224,
+        "heapStartBytes": 9123884,
+        "heapEndBytes": 6566604
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 7,
+        "hits": 25,
+        "direct": 94,
+        "bytes": 2613248,
+        "avoidedTiles": 14644
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 500,
+      "placed": 500,
+      "movement": "alternating diagonal inputs",
+      "repeat": 1,
+      "elapsedMs": 4124.746573000011,
+      "frameCount": 125,
+      "fps": 30.000480007680125,
+      "frameMs": {
+        "mean": 33.3328,
+        "p95": 50,
+        "max": 66.69999999999982
+      },
+      "simulationSubmitMs": {
+        "mean": 2.499199999690056,
+        "p95": 4.600000001490116,
+        "max": 11.800000000745058
+      },
+      "renderSubmitMs": {
+        "mean": 6.38480000025034,
+        "p95": 11.300000000745058,
+        "max": 40
+      },
+      "steps": 250,
+      "tickStart": 161,
+      "tickEnd": 409,
+      "enemies": {
+        "start": 495,
+        "end": 480,
+        "min": 480,
+        "max": 495
+      },
+      "cdp": {
+        "taskMs": 4119.713000000001,
+        "scriptMs": 1112.067,
+        "heapStartBytes": 9055332,
+        "heapEndBytes": 7462012
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 9,
+        "hits": 5,
+        "direct": 111,
+        "bytes": 2613248,
+        "avoidedTiles": 2884
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "requested": 500,
+      "placed": 500,
+      "movement": "alternating diagonal inputs",
+      "repeat": 2,
+      "elapsedMs": 4067.6172660000157,
+      "frameCount": 118,
+      "fps": 28.78118978511671,
+      "frameMs": {
+        "mean": 34.74491525423729,
+        "p95": 50,
+        "max": 116.60000000000036
+      },
+      "simulationSubmitMs": {
+        "mean": 2.699152542404452,
+        "p95": 5.699999999254942,
+        "max": 10.900000002235174
+      },
+      "renderSubmitMs": {
+        "mean": 5.961864406779661,
+        "p95": 10.300000000745058,
+        "max": 22.800000000745058
+      },
+      "steps": 245,
+      "tickStart": 160,
+      "tickEnd": 403,
+      "enemies": {
+        "start": 495,
+        "end": 489,
+        "min": 489,
+        "max": 495
+      },
+      "cdp": {
+        "taskMs": 4062.976000000001,
+        "scriptMs": 1034.8359999999998,
+        "heapStartBytes": 8795748,
+        "heapEndBytes": 6411484
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 8,
+        "hits": 22,
+        "direct": 88,
+        "bytes": 2613248,
+        "avoidedTiles": 12880
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "requested": 500,
+      "placed": 500,
+      "movement": "alternating diagonal inputs",
+      "repeat": 2,
+      "elapsedMs": 4048.9596620000084,
+      "frameCount": 125,
+      "fps": 30.613244514106587,
+      "frameMs": {
+        "mean": 32.6656,
+        "p95": 50,
+        "max": 83.30000000000018
+      },
+      "simulationSubmitMs": {
+        "mean": 2.4016000000536444,
+        "p95": 6.5,
+        "max": 11.199999999254942
+      },
+      "renderSubmitMs": {
+        "mean": 5.572800000101328,
+        "p95": 8.699999999254942,
+        "max": 15
+      },
+      "steps": 245,
+      "tickStart": 159,
+      "tickEnd": 403,
+      "enemies": {
+        "start": 495,
+        "end": 484,
+        "min": 484,
+        "max": 495
+      },
+      "cdp": {
+        "taskMs": 3986.188,
+        "scriptMs": 1006.1960000000001,
+        "heapStartBytes": 7823136,
+        "heapEndBytes": 7081424
+      },
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "terrain": {
+        "builds": 8,
+        "hits": 26,
+        "direct": 91,
+        "bytes": 2613248,
+        "avoidedTiles": 15232
+      },
+      "errors": []
+    }
+  ],
+  "sourceEvidence": {
+    "beforeCommit": "dee651456d638f76f4450bcdd52f33e1a2cc3f4c",
+    "afterRuntimeCommit": "6a01c171cbee256440017f5243c52ed6ae8cf184",
+    "before": {
+      "prototype/core.mjs": "b9841584e9e2e9d85c2b5b66fd919181e9f3fd30675af6f3d94fb26d3ca27a81",
+      "prototype/view.mjs": "e3b8951987274705c423e97f7148c4708af19a2b90ce97da9c5ae1993aa518a8",
+      "prototype/save.mjs": "84ae8a6049277a04b36f3d20e8458ee88dc34d8d02eb72a77daa0e53ba4fad96",
+      "prototype/meta.mjs": "4593423e95792db8d86fdcdb58a91a3b0796f16f58229b618a5303b3e36bcce3",
+      "prototype/meta-panel.mjs": "d2e5eb097605d6073521faae035d16ad2a94f81f79f77564c0ecaa9ecac9d573",
+      "prototype/combat-console.css": "2d495205c28f8ee7e22089800198027bf998a23e9e6442bb4aa5ceb65197e512"
+    },
+    "after": {
+      "prototype/core.mjs": "1c5322afcf868d68e3546c76e4df2d4151ed963dd20374435b3dd011c3fa972b",
+      "prototype/view.mjs": "820e20a7e000aba18dbe1300ac0573e2993df5f65cc0378dcaddbef0e553c9e7",
+      "prototype/save.mjs": "d6bf2b3fb8181ec5cd694d1688bd513e34efeb705f84fad8ebff54c4a29e0326",
+      "prototype/dynamic-alert.mjs": "e10d2b8824d34070fa3dde04d2f2a9faf9918d2e83b376e5e8e4cefaa0e51cc8",
+      "prototype/success-stats.mjs": "28781ab2b6d09536c5b0b8d3449c6e749d04a70c49597685d4e1e0f456eae1d3",
+      "prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+      "prototype/meta.mjs": "14f137f66d29dc37aa0a8d60450e4a60d9d49c219856ed6d76f92bf0eb0c2828",
+      "prototype/meta-panel.mjs": "8caf4c0c6fe1cc84e7bef09d51cf407df09b6f5793d31c926938d2b09ddff9b1",
+      "prototype/combat-console.css": "1992ebc785e829feec2862d9744fd0b4553713a8739a5707611b4034d21d54a9"
+    },
+    "afterPresentationCommit": "3ab3f80575aee9022d572fdbf641424cd94378aa"
+  },
+  "otherConcurrentBrowserOrTestSuites": 0
+}

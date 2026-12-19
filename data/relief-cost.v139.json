@@ -1,0 +1,175 @@
+{
+  "version": "1.39",
+  "node": "v24.22.3",
+  "method": "Moteur de Hadley à 60 pas par seconde. Départ avec une barricade, un générateur et 110 contacts autour du joueur. Deux séquences de chauffe puis dix de 120 pas par effectif à partir de la même sauvegarde. Vérification du rechargement après chaque séquence. Le même script tourne trois fois par révision pour comparer le moteur historique et le moteur actuel. Les colonnes p50 et p95 indiquent la médiane des trois mesures correspondantes pour la v1.39.",
+  "limits": "Chronométrage Node sur machine partagée, hors rendu, réseau, audio et interface. Le nombre de contacts baisse à mesure des éliminations. Les valeurs sont des millisecondes par pas de simulation.",
+  "rows": [
+    {
+      "size": 0,
+      "contacts": 110,
+      "steps": 1200,
+      "p50Ms": 0.066,
+      "p95Ms": 0.189
+    },
+    {
+      "size": 3,
+      "contacts": 110,
+      "steps": 1200,
+      "p50Ms": 0.105,
+      "p95Ms": 0.258
+    },
+    {
+      "size": 6,
+      "contacts": 110,
+      "steps": 1200,
+      "p50Ms": 0.12,
+      "p95Ms": 0.276
+    }
+  ],
+  "reference": "48412e2513f0db9aed87a880065e17b8b36a1e53",
+  "repeats": 3,
+  "samplesByVersion": {
+    "1.38": [
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.453,
+          "p95Ms": 2.334
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.682,
+          "p95Ms": 2.792
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.75,
+          "p95Ms": 2.987
+        }
+      ],
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.492,
+          "p95Ms": 2.601
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.702,
+          "p95Ms": 2.748
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.764,
+          "p95Ms": 2.412
+        }
+      ],
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.455,
+          "p95Ms": 2.54
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.7,
+          "p95Ms": 3.207
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 1.801,
+          "p95Ms": 2.821
+        }
+      ]
+    ],
+    "1.39": [
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.069,
+          "p95Ms": 0.235
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.105,
+          "p95Ms": 0.258
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.119,
+          "p95Ms": 0.259
+        }
+      ],
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.065,
+          "p95Ms": 0.147
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.101,
+          "p95Ms": 0.257
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.12,
+          "p95Ms": 0.276
+        }
+      ],
+      [
+        {
+          "size": 0,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.066,
+          "p95Ms": 0.189
+        },
+        {
+          "size": 3,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.106,
+          "p95Ms": 0.304
+        },
+        {
+          "size": 6,
+          "contacts": 110,
+          "steps": 1200,
+          "p50Ms": 0.121,
+          "p95Ms": 0.295
+        }
+      ]
+    ]
+  }
+}

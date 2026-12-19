@@ -1,0 +1,106 @@
+{
+  "version": "v1.31",
+  "status": "PASS",
+  "rows": [
+    {
+      "width": 1440,
+      "height": 900,
+      "status": "PASS",
+      "facts": [
+        {
+          "mode": "absent",
+          "contacts": 0,
+          "available": false,
+          "range": 0,
+          "darkRange": 0,
+          "unchanged": true
+        },
+        {
+          "mode": "dark",
+          "contacts": 0,
+          "available": true,
+          "range": 500,
+          "darkRange": 350,
+          "unchanged": true
+        },
+        {
+          "mode": "lit",
+          "contacts": 1,
+          "available": true,
+          "range": 500,
+          "darkRange": 350,
+          "unchanged": true
+        }
+      ],
+      "errors": [],
+      "screenshot": "/tmp/sensing-v131-1440x900.png"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": "PASS",
+      "facts": [
+        {
+          "mode": "absent",
+          "contacts": 0,
+          "available": false,
+          "range": 0,
+          "darkRange": 0,
+          "unchanged": true
+        },
+        {
+          "mode": "dark",
+          "contacts": 0,
+          "available": true,
+          "range": 500,
+          "darkRange": 350,
+          "unchanged": true
+        },
+        {
+          "mode": "lit",
+          "contacts": 1,
+          "available": true,
+          "range": 500,
+          "darkRange": 350,
+          "unchanged": true
+        }
+      ],
+      "errors": [],
+      "screenshot": "/tmp/sensing-v131-390x844.png"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "status": "PASS",
+      "facts": [
+        {
+          "mode": "absent",
+          "contacts": 0,
+          "available": false,
+          "range": 0,
+          "darkRange": 0,
+          "unchanged": true
+        },
+        {
+          "mode": "dark",
+          "contacts": 0,
+          "available": true,
+          "range": 500,
+          "darkRange": 350,
+          "unchanged": true
+        },
+        {
+          "mode": "lit",
+          "contacts": 1,
+          "available": true,
+          "range": 500,
+          "darkRange": 350,
+          "unchanged": true
+        }
+      ],
+      "errors": [],
+      "screenshot": "/tmp/sensing-v131-844x390.png"
+    }
+  ],
+  "method": "Isolated fixtures through public simulation/render APIs after live deployment smoke."
+}

@@ -1,3 +1,4 @@
+import {HUGGER_GRAB,attachedHugger} from "./hugger-grab.mjs";
 import { EGG_HATCH_TICKS, HUGGER_MOTION } from "./core.mjs";
 
 // Ticks of proximity are stored by the simulation, including while the player backs away.
@@ -56,6 +57,7 @@ export function loadFacehuggerSprites() {
   return sprites;
 }
 export function facehuggerPose(motion) {
+  if(motion.phase==="attached")return "leap"; // Existing pose only; a dedicated clasp drawing remains missing.
   if (motion.phase === "crawl") return motion.stride < HUGGER_MOTION.strideTicks/2 ? "crawl_a" : "crawl_b";
   if (motion.phase === "recover") {
     return motion.remaining > HUGGER_MOTION.recover / 2 ? "landing" : "rise";
@@ -96,4 +98,17 @@ export function drawFacehugger(ctx, enemy, sprites) {
     ctx.strokeStyle = "#a0adab";
     ctx.stroke();
   }
+}
+
+// Call after the Marine painter, and skip attached huggers in the ordinary actor pass.
+// This overlay keeps the existing separate parasite sprite, never changes hitboxes and
+// visibly identifies the timed gameplay grip. It is not a certified clasp animation.
+export function drawHuggerGrab(ctx,run,sprites){
+  const enemy=attachedHugger(run);if(!enemy)return false;
+  drawFacehugger(ctx,{...enemy,y:enemy.y-HUGGER_GRAB.headLift},sprites);
+  ctx.save();ctx.strokeStyle="#ffd798";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(enemy.x,enemy.y-HUGGER_GRAB.headLift,19,-Math.PI/2,
+    -Math.PI/2+Math.PI*2*enemy.motion.remaining/HUGGER_GRAB.ticks);ctx.stroke();
+  ctx.fillStyle="#ffe4b2";ctx.font="bold 10px monospace";ctx.textAlign="center";
+  ctx.fillText("AGRIPPÉ",enemy.x,enemy.y-36);ctx.restore();return true;
 }

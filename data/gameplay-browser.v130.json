@@ -1,0 +1,64 @@
+{
+  "version": "1.30",
+  "browser": "156.0.8078.79",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "difficultyChoices": 4,
+      "savedDifficulty": "nightmare",
+      "practice": "colonial",
+      "endlessLocked": true,
+      "lockedSavePreservesRun": true,
+      "directUrlLocked": true,
+      "gamepad": "NOT_ASSESSED",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "difficultyChoices": 4,
+      "savedDifficulty": "nightmare",
+      "practice": "colonial",
+      "endlessLocked": true,
+      "lockedSavePreservesRun": true,
+      "directUrlLocked": true,
+      "gamepad": "NOT_ASSESSED",
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "difficultyChoices": 4,
+      "savedDifficulty": "nightmare",
+      "practice": "colonial",
+      "endlessLocked": true,
+      "lockedSavePreservesRun": true,
+      "directUrlLocked": true,
+      "gamepad": "PASS",
+      "errors": []
+    },
+    {
+      "unlockedEndless": true,
+      "scoreOnly": [
+        {
+          "state": "dead",
+          "scoreOnly": true,
+          "score": 54000,
+          "credits": 0
+        },
+        {
+          "state": "won",
+          "scoreOnly": true,
+          "score": 56000,
+          "credits": 0
+        }
+      ],
+      "infiniteDifficulty": "veteran",
+      "dailyDifficulty": "colonial",
+      "dailyStartsLive": true,
+      "errors": []
+    }
+  ],
+  "scope": "automated browser acceptance with fresh local fixtures, not a balance playtest"
+}

@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.28",
+  "date": "2026-12-10",
+  "assetId": "xeno_protomorph",
+  "variant": "covenant_2017",
+  "mediaId": "C17",
+  "worldId": "planet4",
+  "sourceRevision": "12dfa7e",
+  "artStatus": "DRAWN",
+  "runtimeIntegrationStatus": "integrated_v128",
+  "fidelityStatus": "adapted_not_1to1",
+  "generatedNewPngCount": 4,
+  "historicalAttempt": {
+    "registry": "data/sprite-production-gaps.v122.json",
+    "entryId": "protomorph",
+    "status": "base_image_moderation_blocked",
+    "unchanged": true
+  },
+  "reference": {
+    "id": "mpc_covenant",
+    "title": "MPC — Alien: Covenant",
+    "url": "https://www.mpcvfx.com/en/filmography/alien-covenant/",
+    "type": "primary_production_studio",
+    "consultedAt": "2026-12-10",
+    "consultation": "Texte de production relu ; aucune image ou frame de film importée comme référence d'entrée.",
+    "verifiedText": "MPC décrit des proportions non humaines, une signature physique distincte du costume humain de 1979 et des mouvements animaux.",
+    "limits": "La page nomme la créature Xenomorph ; Protomorph reste l'identifiant local. Ni cette lecture ni le prompt ne certifient l'anatomie de chaque sprite."
+  },
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "base": "text_to_image",
+    "derived": "image_edit_from_alert_master",
+    "transparentBackground": true,
+    "successfulCalls": 4,
+    "rejectedCalls": 1,
+    "rejectedAttempt": {
+      "pose": "stalk_b",
+      "purpose": "Inverser réellement la phase des membres, trop similaire à stalk_a dans la première sortie.",
+      "status": "moderation_blocked",
+      "stage": "output",
+      "requestId": "69976ed4-cf1d-4ac9-8a3a-e0a55ea003f0",
+      "prompt": "Edit this same adult Protomorph Xenomorph from Alien: Covenant (2017), preserving its head facing SCREEN RIGHT, identity, smooth dome, body anatomy, materials, lighting, image framing, overall scale, entire tail, and transparent background. Change ONLY its four limb positions into the OPPOSITE stride phase: the LARGE NEAR-CAMERA LEG currently stretching diagonally DOWN AND LEFT must instead lift its thigh FORWARD to SCREEN RIGHT, knee bent in front, with that near foot planted under and ahead of the chest at image x=0.73,y=0.76. The FAR LEG, currently forward, must instead extend behind to SCREEN LEFT with its foot at image x=0.28,y=0.77. Clearly show the near-camera thigh occluding the rear thigh as it steps FORWARD, and the rear leg extending BACK. The large near-camera arm currently reaching to screen right must swing BACK towards screen left; the far arm swings forward. Keep head and pelvis at their current coordinates. No horizontal mirroring: the head still faces SCREEN RIGHT. One isolated full-body sprite including hands, toes, complete tail; no floor, no shadow plane, no text.",
+      "imageOutputCount": 0,
+      "action": "Génération arrêtée ; sortie précédente conservée et limite documentée."
+    }
+  },
+  "export": {
+    "method": "sharp resize contain 768x768 + ensureAlpha PNG RGBA ; aucune retouche anatomique, recadrage, translation ni inversion.",
+    "targetSizePx": [
+      768,
+      768
+    ],
+    "preserveMasters": true
+  },
+  "requestedPivotXY": [
+    0.5,
+    0.68
+  ],
+  "recommendedPivotXY": [
+    0.52,
+    0.81
+  ],
+  "pivotReview": {
+    "status": "estimated_requires_in_game_check",
+    "method": "Mesure des pixels alpha dans la région basse : extrémité de chaque pied, puis moyenne des deux appuis. Inspection visuelle des quatre exports. Une jambe levée n'est pas un appui physique ; les valeurs sont des estimations de calage.",
+    "uncertaintyPx": 24,
+    "note": "Le pivot demandé dans le prompt n'est pas réalisé. Utiliser .52/.81 comme point initial commun, à tester sur grille et cercle de collision ; ne pas déduire le pivot du centre de la boîte alpha (queue asymétrique)."
+  },
+  "sprites": [
+    {
+      "pose": "alert",
+      "master": "masters/xeno_protomorph/v128/alert.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+      "generatedSource": "generated_images/exec-e8de5db7-4074-4436-80ad-b3465c93b9a2.png",
+      "masterSha256": "b74710514920afc881626f263b52017a64949c447e56510058a2a536ba7faeca",
+      "sha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        23,
+        59,
+        620,
+        648
+      ],
+      "transparentPixels": 479217,
+      "footExtremaEstimatePx": [
+        {
+          "x": 306.5882352941176,
+          "y": 648
+        },
+        {
+          "x": 521.8028169014085,
+          "y": 609
+        }
+      ],
+      "estimatedPivotXY": [
+        0.539317091273129,
+        0.818359375
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Create one original painted HD 2D game sprite of the adult Protomorph Xenomorph specifically from Alien: Covenant (2017), using that film creature's anatomy, not the ridged-headed Warrior from Aliens (1986). Full creature including entire long tail, hands and feet within the image, no cropped parts. Smooth elongated domed head, lean muscular organic black-grey body, long non-human limbs and high angular haunches, long sinewy arms, slender elongated torso with exposed anatomical rib structure, long segmented tail curling behind, physical proportions and animal movement characteristic of Covenant's adult Xenomorph. This is the ALERT standing pose for a top-down three-quarter 2D game. Orthographic camera looking down at roughly 35 degrees, creature faces east (screen right), visibly see its back and upper head, grounded alert stance with both feet planted, arms slightly bent beside the body. Entire body centered around canvas position x0.5 y0.5, foot contact anchor x0.5 y0.68, generous clear padding around tail. Single isolated sprite on transparent background, soft neutral top-left light, clearly legible silhouette and subtle material detail; no scenery, no floor, no shadow plane, no text, no labels, no border, no extra characters. It must remain a new game illustration, not a film frame. Square composition.",
+      "inputReference": null,
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "stalk_a",
+      "master": "masters/xeno_protomorph/v128/stalk_a.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+      "generatedSource": "generated_images/exec-4e628eb1-4446-46fa-b338-64f8838cfc29.png",
+      "masterSha256": "54e6a213d05b2f28fedd27581bb93a5eac8139ea2fede0cc344b7ceb5fdebb7c",
+      "sha256": "a338454abfe11a5e0abb82f2672c571a20be64bf6524374d172c441f201869e2",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        25,
+        58,
+        705,
+        624
+      ],
+      "transparentPixels": 470018,
+      "footExtremaEstimatePx": [
+        {
+          "x": 193.86813186813185,
+          "y": 624
+        },
+        {
+          "x": 607.8018867924528,
+          "y": 605
+        }
+      ],
+      "estimatedPivotXY": [
+        0.5219205850654848,
+        0.8001302083333334
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. First deliberate stalking step: left leg (near camera) advances towards screen right, left knee bent, right leg extends behind to screen left, right arm swings forward and left arm back. Shoulders slightly forward. Tail balances behind without changing its length.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "passing",
+      "master": "masters/xeno_protomorph/v128/passing.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+      "generatedSource": "generated_images/exec-a9ee7f5f-e1c7-4ab1-ae00-c73060b79dbe.png",
+      "masterSha256": "d85b0216e9c69db0bbb0111272feff0eb10abfeeb1e9bf94c29213fd678d9551",
+      "sha256": "0bc6c60faaf35c5ffb91e14eda5e9e115baf3f520b19267004d7a0ca11ae4bf8",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        25,
+        58,
+        633,
+        638
+      ],
+      "transparentPixels": 482994,
+      "footExtremaEstimatePx": [
+        {
+          "x": 302.64092664092664,
+          "y": 638
+        },
+        {
+          "x": 486.35,
+          "y": 586
+        }
+      ],
+      "estimatedPivotXY": [
+        0.5136659678651866,
+        0.796875
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. Mid-step passing position between the two opposing steps: rear leg swings forward under the pelvis, knees closer beneath torso, weight on the planted leg, arms halfway through their counter-swing. Do not copy the alert stationary stance. Keep the same head, pelvis position and total size.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "stalk_b",
+      "master": "masters/xeno_protomorph/v128/stalk_b.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png",
+      "generatedSource": "generated_images/exec-70b95d29-2eea-4b12-8568-8bed20b9eb46.png",
+      "masterSha256": "c4a25e9a84fd2713fbfdffb40d89ec64fcaf3e7d7b27d5788fc75c04b60c5f88",
+      "sha256": "b531f639d0fb94a3d950ef11895a1e6e6b2c64e5f20c79dd4490b3329b871221",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        24,
+        58,
+        691,
+        638
+      ],
+      "transparentPixels": 474291,
+      "footExtremaEstimatePx": [
+        {
+          "x": 172.99305555555554,
+          "y": 638
+        },
+        {
+          "x": 588.3659420289855,
+          "y": 596
+        }
+      ],
+      "estimatedPivotXY": [
+        0.4956764307191022,
+        0.8033854166666666
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. Opposite deliberate stalking step: right leg (far camera) advances towards screen right, right knee bent, left leg extends behind to screen left, left arm swings forward and right arm back. It is the inverse limb phase of stalk_a, NOT a horizontal mirror: the head still faces screen right. Tail balances behind without changing length.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "opposite_stride_not_achieved",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    }
+  ],
+  "audit": {
+    "performed": [
+      "Inspection des quatre PNG sources et exports avec view_image.",
+      "Corps, tête, mains, pieds et queue complets, marges transparentes mesurées.",
+      "Dôme lisse, corps élancé, membres longs conservés entre poses.",
+      "Formats RGBA, dimensions, empreintes SHA-256 et boîte alpha contrôlés."
+    ],
+    "notPerformed": [
+      "Comparaison multivue à des images primaires approuvées.",
+      "Validation des huit directions et des attaques.",
+      "Test en jeu, échelle réelle, hitbox, stabilité de boucle et occlusion.",
+      "Validation artistique humaine, certification 1:1, revue des droits de diffusion."
+    ]
+  },
+  "limitations": [
+    "Projection obtenue plus latérale que les 35 degrés demandés ; perspective de jeu à harmoniser.",
+    "Les deux poses stalk_a et stalk_b ont presque la même phase de jambes. La seconde n'est pas l'appui opposé validé ; la correction a été refusée et n'a pas été retentée.",
+    "Pieds et bras varient légèrement en proportion et position. La continuité de la démarche n'est pas validée.",
+    "La queue, les membres et l'ombre ne sont pas segmentés pour animation indépendante.",
+    "Une seule orientation vers l'est ; une inversion ou une rotation runtime ne remplace pas huit directions peintes."
+  ],
+  "technicalStatus": "integrated_in_prototype",
+  "runtimeStatus": "integrated_v128",
+  "integrationReport": "data/film-creature-integration.v128.json"
+}

@@ -1,0 +1,73 @@
+{
+  "version": "1.32",
+  "browser": "156.0.8078.79",
+  "fixture": "Only one moving horde contact; static contacts disabled. Existing game UI, no runtime instrumentation.",
+  "rows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "movingHordeEcho": "Écho · 4 m · droit devant",
+      "elapsedBefore": 7201.93333333332,
+      "elapsedAfter": 7202.233333333315,
+      "tickBefore": 432116,
+      "tickAfter": 432134,
+      "reload": "PASS",
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "movingHordeEcho": "Écho · 4,1 m · droit devant",
+      "elapsedBefore": 7201.633333333324,
+      "elapsedAfter": 7201.93333333332,
+      "tickBefore": 432098,
+      "tickAfter": 432116,
+      "reload": "PASS",
+      "errors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "movingHordeEcho": "Écho · 4,2 m · droit devant",
+      "elapsedBefore": 7201.6499999999905,
+      "elapsedAfter": 7202.033333333318,
+      "tickBefore": 432099,
+      "tickAfter": 432122,
+      "reload": "PASS",
+      "errors": []
+    }
+  ],
+  "recordedAt": "2026-12-10T20:57:39.738812+00:00",
+  "executedCommand": "node /tmp/test-world-radar-v132.cjs (isolated worktree served on127.0.0.1:8767)",
+  "reproductionCommand": "node scripts/test_world_v132.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "testedCommit": "bca361ee9cd68886db0ae5f5e067a0401077a640",
+  "mergedCommit": "10c260d",
+  "testedSourceHashes": {
+    "prototype/core.mjs": "24b63d612aeeca2b12dd8f2ee94c85ef7c82380a8758ea7932c5a571e7f3af79",
+    "prototype/world-engine.mjs": "b426addceb5add0610a9d0f4cb46150bdeaeba45c6923e2bf69b3d6e7028544d",
+    "prototype/world-horde.mjs": "fb3517ce0184bd9517d06410775a5200c534203f4ccafe36723fd3bd20b090b2",
+    "prototype/world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "prototype/world-contacts.mjs": "57efc7a628e36740af137574c5c4140f19c3335b1646ab8551decf742c0bff3a"
+  },
+  "mergedSourceHashes": {
+    "prototype/core.mjs": "d72ff985e4d6e04a66e4b470a923881e56589ee8f8114c324150520726d19eab",
+    "prototype/world-engine.mjs": "b426addceb5add0610a9d0f4cb46150bdeaeba45c6923e2bf69b3d6e7028544d",
+    "prototype/world-horde.mjs": "fb3517ce0184bd9517d06410775a5200c534203f4ccafe36723fd3bd20b090b2",
+    "prototype/world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "prototype/world-contacts.mjs": "57efc7a628e36740af137574c5c4140f19c3335b1646ab8551decf742c0bff3a"
+  },
+  "mergedWorldSourcesMatchTested": true,
+  "mergedCoreSourceMatchesTested": false,
+  "limits": [
+    "Synthetic save begins at7201 seconds, one moving horde contact, static contacts disabled, rifle and spawn timers delayed.",
+    "No continuous two-hour endurance run, human playtest or difficulty calibration.",
+    "The merged world sources match the tested worktree. Main core also contains targeting/deployment changes; these are not browser-tested by this earlier world-only report.",
+    "No browser was relaunched while packaging this report; no standalone HTML coverage here."
+  ]
+}

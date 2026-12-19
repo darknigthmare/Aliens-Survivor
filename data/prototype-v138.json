@@ -1,0 +1,29 @@
+{
+  "version": "v1.38",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "cbdece9ca9719d26057cb6bff667ac3d3ba34bccb08f719be37218c650c57924",
+  "validation": {"method": "control_only_simulation_and_fixtures", "humanPlaytests": 0, "artistic1to1": "not_assessed"},
+  "parameters": {
+    "commandVersion": 138,
+    "stock": 12,
+    "rooms": {"ops": 1, "clinic": 1, "hangar": 1, "quarters": 1},
+    "packages": ["supply", "medevac", "logistics"],
+    "roles": ["marine", "medic", "scout", "engineer", "synthetic", "pilot"],
+    "initialTeam": 3,
+    "materials": 10,
+    "sites": ["hadley", "hadley-horde"],
+    "hordeLimit": 110
+  },
+  "minimumTests": {
+    "world-base": 12,
+    "world-defense": 13,
+    "world-specialists": 11,
+    "world-civilians": 8,
+    "world-pack": 10,
+    "world-atmosphere": 7,
+    "expedition-support": 4
+  }
+}

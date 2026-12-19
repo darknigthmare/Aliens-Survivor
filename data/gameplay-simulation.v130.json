@@ -1,0 +1,1769 @@
+{
+  "version": "1.30",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "source": "scripts/qa_difficulty_endless_v130.mjs",
+  "limits": [
+    "Bots are diagnostics, not human balance/playtest evidence.",
+    "Vulnerable probes use only normal progression and game healing; structural and density fixtures explicitly disclose injected setup.",
+    "30/60 labels are draw schedules with fixed60Hz simulation and Canvas stubs, not measured browserFPS."
+  ],
+  "checks": [
+    {
+      "id": "Infini score-only settlement",
+      "status": "PASS",
+      "result": {
+        "method": "terminal-state reward fixtures with all unlock thresholds present, not played runs",
+        "results": [
+          {
+            "state": "dead",
+            "reward": {
+              "credits": 0,
+              "score": 27000,
+              "unlocked": [],
+              "dossiers": [],
+              "daily": null
+            }
+          },
+          {
+            "state": "won",
+            "reward": {
+              "credits": 0,
+              "score": 29000,
+              "unlocked": [],
+              "dossiers": [],
+              "daily": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "Infini jumped boundary saves30/60/90/200min",
+      "status": "PASS",
+      "result": {
+        "method": "explicit jumped-time fixtures; first mandatory leader weakened and killed, relay preactivated; not continuous 200-minute run",
+        "rows": [
+          {
+            "checkpointMinutes": 30,
+            "seconds": 1802,
+            "cycle": 1,
+            "cycleClock": 2,
+            "milestones": 0,
+            "state": "run",
+            "withdrawEligible": true,
+            "saveHash": "b6c4bba77af18a359f3c323fee3b4cb0bb816b0812a06eb3c66165f0fd6f0875",
+            "continuedTicks": 120
+          },
+          {
+            "checkpointMinutes": 60,
+            "seconds": 3602,
+            "cycle": 2,
+            "cycleClock": 2,
+            "milestones": 0,
+            "state": "run",
+            "withdrawEligible": true,
+            "saveHash": "4f4669f4299b9567acb892057a88c160d9b0b81c886230b9cf617e5bce057ad6",
+            "continuedTicks": 120
+          },
+          {
+            "checkpointMinutes": 90,
+            "seconds": 5402,
+            "cycle": 3,
+            "cycleClock": 2,
+            "milestones": 0,
+            "state": "run",
+            "withdrawEligible": true,
+            "saveHash": "590b33e06545efb64e38cbd8138973231bf34407f8a3f77a669117bc5f5396d2",
+            "continuedTicks": 120
+          },
+          {
+            "checkpointMinutes": 200,
+            "seconds": 12002,
+            "cycle": 6,
+            "cycleClock": 1202,
+            "milestones": 9,
+            "state": "run",
+            "withdrawEligible": true,
+            "saveHash": "36b18819ba58c72ef03ddde7a0468eef05d3325c7eaba40092bc1c9812849d65",
+            "continuedTicks": 120
+          }
+        ]
+      }
+    },
+    {
+      "id": "Infini synthetic XP/chest persistence bounds",
+      "status": "PASS",
+      "result": {
+        "method": "synthetic pile12000 XP drops and100 unclaimed chests, then actual projectile kills; not a natural run",
+        "drops": 3,
+        "xpBefore": 36000,
+        "xpAfter": 36002,
+        "chests": 100,
+        "saveAccepted": true
+      }
+    },
+    {
+      "id": "determinism recruit/ballistic/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism recruit/ballistic/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism recruit/fire/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism recruit/fire/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism recruit/fortify/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism recruit/fortify/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism colonial/ballistic/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism colonial/ballistic/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism colonial/fire/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism colonial/fire/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism colonial/fortify/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism colonial/fortify/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism veteran/ballistic/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 86.81666666666666
+      }
+    },
+    {
+      "id": "determinism veteran/ballistic/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 99.06666666666666
+      }
+    },
+    {
+      "id": "determinism veteran/fire/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism veteran/fire/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism veteran/fortify/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 100.95
+      }
+    },
+    {
+      "id": "determinism veteran/fortify/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 93.81666666666666
+      }
+    },
+    {
+      "id": "determinism nightmare/ballistic/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 79.23333333333333
+      }
+    },
+    {
+      "id": "determinism nightmare/ballistic/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 81.76666666666667
+      }
+    },
+    {
+      "id": "determinism nightmare/fire/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism nightmare/fire/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 120
+      }
+    },
+    {
+      "id": "determinism nightmare/fortify/13030",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 106.63333333333334
+      }
+    },
+    {
+      "id": "determinism nightmare/fortify/20949",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "seconds": 89.03333333333333
+      }
+    },
+    {
+      "id": "density 1: 30/60 draw schedules",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "actual": 1
+      }
+    },
+    {
+      "id": "density 100: 30/60 draw schedules",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "actual": 100
+      }
+    },
+    {
+      "id": "density 500: 30/60 draw schedules",
+      "status": "PASS",
+      "result": {
+        "same": true,
+        "actual": 500
+      }
+    }
+  ],
+  "vulnerable": [
+    {
+      "difficulty": "recruit",
+      "build": "ballistic",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 149.73333333333332,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 65,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 27,
+      "maxDrops": 65,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m41a"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 378
+    },
+    {
+      "difficulty": "recruit",
+      "build": "ballistic",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 159.26666666666668,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 68,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 43,
+      "maxDrops": 68,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m41a"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 235
+    },
+    {
+      "difficulty": "recruit",
+      "build": "fire",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 299.9,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 157,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 33,
+      "maxDrops": 157,
+      "maxChests": 1,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m240"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 620
+    },
+    {
+      "difficulty": "recruit",
+      "build": "fire",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 183.38333333333333,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 105,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 32,
+      "maxDrops": 105,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m240"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 292
+    },
+    {
+      "difficulty": "recruit",
+      "build": "fortify",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 158.83333333333334,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 71,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 37,
+      "maxDrops": 71,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m56"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 231
+    },
+    {
+      "difficulty": "recruit",
+      "build": "fortify",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 149.18333333333334,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 63,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 31,
+      "maxDrops": 63,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m56"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 203
+    },
+    {
+      "difficulty": "colonial",
+      "build": "ballistic",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 127.8,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 63,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 15,
+      "maxDrops": 63,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m41a"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 168
+    },
+    {
+      "difficulty": "colonial",
+      "build": "ballistic",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 142.63333333333333,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 73,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 30,
+      "maxDrops": 73,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m41a"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 326
+    },
+    {
+      "difficulty": "colonial",
+      "build": "fire",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 164.7,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 106,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 40,
+      "maxDrops": 106,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m240"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 301
+    },
+    {
+      "difficulty": "colonial",
+      "build": "fire",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 247.46666666666667,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 167,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 44,
+      "maxDrops": 167,
+      "maxChests": 1,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m240"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 501
+    },
+    {
+      "difficulty": "colonial",
+      "build": "fortify",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 131.41666666666666,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 67,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 16,
+      "maxDrops": 67,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m56"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 188
+    },
+    {
+      "difficulty": "colonial",
+      "build": "fortify",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 146.85,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 74,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 37,
+      "maxDrops": 74,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m56"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 257
+    },
+    {
+      "difficulty": "veteran",
+      "build": "ballistic",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 86.81666666666666,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 41,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 13,
+      "maxDrops": 41,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m41a"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 130
+    },
+    {
+      "difficulty": "veteran",
+      "build": "ballistic",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 99.06666666666666,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 51,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 13,
+      "maxDrops": 51,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m41a"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 144
+    },
+    {
+      "difficulty": "veteran",
+      "build": "fire",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 133.61666666666667,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 78,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 18,
+      "maxDrops": 78,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m240"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 208
+    },
+    {
+      "difficulty": "veteran",
+      "build": "fire",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 168.95,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 138,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 52,
+      "maxDrops": 138,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m240"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 463
+    },
+    {
+      "difficulty": "veteran",
+      "build": "fortify",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 100.95,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 52,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 16,
+      "maxDrops": 52,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m56"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 191
+    },
+    {
+      "difficulty": "veteran",
+      "build": "fortify",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 93.81666666666666,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 48,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 13,
+      "maxDrops": 48,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m56"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 141
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "ballistic",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 79.23333333333333,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 40,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 16,
+      "maxDrops": 40,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m41a"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 186
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "ballistic",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 81.76666666666667,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 43,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 15,
+      "maxDrops": 43,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m41a"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 126
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "fire",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 162.51666666666668,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 138,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 61,
+      "maxDrops": 138,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m240"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 414
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "fire",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 146,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 102,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 43,
+      "maxDrops": 102,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m240"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 263
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "fortify",
+      "seed": 13030,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 106.63333333333334,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 63,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 17,
+      "maxDrops": 63,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m56"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 207
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "fortify",
+      "seed": 20949,
+      "method": "vulnerable bot, no health/armor/maxHP injection, no forced objective or victory",
+      "seconds": 89.03333333333333,
+      "state": "dead",
+      "hp": 0,
+      "level": 1,
+      "upgrades": 0,
+      "kills": 48,
+      "relayActivated": false,
+      "firstLeaderAt": null,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 15,
+      "maxDrops": 48,
+      "maxChests": 0,
+      "saveCheckpoints": [],
+      "weapons": [
+        "weapon_m56"
+      ],
+      "healedByFixture": 0,
+      "wallMs": 137
+    }
+  ],
+  "structuralRuns": [
+    {
+      "difficulty": "colonial",
+      "build": "ballistic",
+      "seed": 13030,
+      "method": "continuous structural bot, hero health restored before each step and counted; no fake boss victory",
+      "seconds": 3600,
+      "state": "run",
+      "hp": 100,
+      "level": 35,
+      "upgrades": 34,
+      "kills": 36331,
+      "relayActivated": false,
+      "firstLeaderAt": 1440,
+      "withdrawalEligibleAt": null,
+      "peakEnemies": 260,
+      "maxDrops": 12000,
+      "maxChests": 42,
+      "saveCheckpoints": [
+        900,
+        1800,
+        2700,
+        3600
+      ],
+      "weapons": [
+        "weapon_m41a",
+        "weapon_acid_neutralizer",
+        "weapon_ithaca37",
+        "weapon_u1_launcher",
+        "weapon_m42a",
+        "weapon_m56"
+      ],
+      "healedByFixture": 33704,
+      "wallMs": 138483
+    }
+  ],
+  "determinism": [
+    {
+      "difficulty": "recruit",
+      "build": "ballistic",
+      "seed": 13030,
+      "fps30": {
+        "hash": "28a0b49076567198ca46236de80b6b0488b5a480abf50953737687f094e2e1d8",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "28a0b49076567198ca46236de80b6b0488b5a480abf50953737687f094e2e1d8",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "recruit",
+      "build": "ballistic",
+      "seed": 20949,
+      "fps30": {
+        "hash": "1cfca3d683b96f74164537020345d22ac6e24a81584c6a3afd4815ae4ece4ed9",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "1cfca3d683b96f74164537020345d22ac6e24a81584c6a3afd4815ae4ece4ed9",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "recruit",
+      "build": "fire",
+      "seed": 13030,
+      "fps30": {
+        "hash": "f7fa6cf0b4b1d66513adeed9f692a4540ec842b3b78a33b9cd8d376a8eab2aa2",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "f7fa6cf0b4b1d66513adeed9f692a4540ec842b3b78a33b9cd8d376a8eab2aa2",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "recruit",
+      "build": "fire",
+      "seed": 20949,
+      "fps30": {
+        "hash": "e8443c8378f12d9924ccb3e5e1bd1fe6ff3e0b59d2f5fd48a15580a7f1e38485",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "e8443c8378f12d9924ccb3e5e1bd1fe6ff3e0b59d2f5fd48a15580a7f1e38485",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "recruit",
+      "build": "fortify",
+      "seed": 13030,
+      "fps30": {
+        "hash": "5f12b5db483061874390fb0d98ec86898a288e65d48aa126d3a41467956565be",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "5f12b5db483061874390fb0d98ec86898a288e65d48aa126d3a41467956565be",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "recruit",
+      "build": "fortify",
+      "seed": 20949,
+      "fps30": {
+        "hash": "ca435be80faa960bc0b9948e4c0f4894a40a1110690ca80d6a49a6d4d32c1edb",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "ca435be80faa960bc0b9948e4c0f4894a40a1110690ca80d6a49a6d4d32c1edb",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "colonial",
+      "build": "ballistic",
+      "seed": 13030,
+      "fps30": {
+        "hash": "fe8fd6a0d0e94996b7954f6730117da0620bf9cce3b0d26ca44a50429908000d",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "fe8fd6a0d0e94996b7954f6730117da0620bf9cce3b0d26ca44a50429908000d",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "colonial",
+      "build": "ballistic",
+      "seed": 20949,
+      "fps30": {
+        "hash": "a103ed1e3d1df818b78a269b264d4c2fb511ccc8afbdc5f494527e84bac11f11",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "a103ed1e3d1df818b78a269b264d4c2fb511ccc8afbdc5f494527e84bac11f11",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "colonial",
+      "build": "fire",
+      "seed": 13030,
+      "fps30": {
+        "hash": "d92ce1d911952b9ecddfd6891b2c680f443d131da4406c06f60274f98b4de429",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "d92ce1d911952b9ecddfd6891b2c680f443d131da4406c06f60274f98b4de429",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "colonial",
+      "build": "fire",
+      "seed": 20949,
+      "fps30": {
+        "hash": "7b3dc3298791524ea8afb0f0490141790556f2e75a607d12864d5ff20d139d37",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "7b3dc3298791524ea8afb0f0490141790556f2e75a607d12864d5ff20d139d37",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "colonial",
+      "build": "fortify",
+      "seed": 13030,
+      "fps30": {
+        "hash": "bc9219ad10f28bec4b337a934d14573ed40cc39d9cad8b33bdb35315dc3cfdc9",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "bc9219ad10f28bec4b337a934d14573ed40cc39d9cad8b33bdb35315dc3cfdc9",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "colonial",
+      "build": "fortify",
+      "seed": 20949,
+      "fps30": {
+        "hash": "99226f0ac63d9d3ba62948a1bf9c9105a72a5979c3d9ccbd2b754605e6635b8b",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "99226f0ac63d9d3ba62948a1bf9c9105a72a5979c3d9ccbd2b754605e6635b8b",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "veteran",
+      "build": "ballistic",
+      "seed": 13030,
+      "fps30": {
+        "hash": "74fd728ec21e979850d004876da5311c4756afb459b108fc7863d8020ac26833",
+        "seconds": 86.81666666666666,
+        "state": "dead",
+        "steps": 5209,
+        "renders": 2604,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "74fd728ec21e979850d004876da5311c4756afb459b108fc7863d8020ac26833",
+        "seconds": 86.81666666666666,
+        "state": "dead",
+        "steps": 5209,
+        "renders": 5209,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "veteran",
+      "build": "ballistic",
+      "seed": 20949,
+      "fps30": {
+        "hash": "eb7a18f543650b17e90f69a5ffd543de499fca098e9462ae92dc0abe108ca020",
+        "seconds": 99.06666666666666,
+        "state": "dead",
+        "steps": 5944,
+        "renders": 2972,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "eb7a18f543650b17e90f69a5ffd543de499fca098e9462ae92dc0abe108ca020",
+        "seconds": 99.06666666666666,
+        "state": "dead",
+        "steps": 5944,
+        "renders": 5944,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "veteran",
+      "build": "fire",
+      "seed": 13030,
+      "fps30": {
+        "hash": "8c37d8604e1ae72f29b966c3b25009ea6e2b8de6a1b084f919595dd6bbb118e7",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "8c37d8604e1ae72f29b966c3b25009ea6e2b8de6a1b084f919595dd6bbb118e7",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "veteran",
+      "build": "fire",
+      "seed": 20949,
+      "fps30": {
+        "hash": "d3df0544964a5855aff46c6f8ee9c15b70e6e3a6c6d8568cdffe5612aec8073d",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "d3df0544964a5855aff46c6f8ee9c15b70e6e3a6c6d8568cdffe5612aec8073d",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "veteran",
+      "build": "fortify",
+      "seed": 13030,
+      "fps30": {
+        "hash": "c99b501cda8995e814fc9471ab2dbb391aa945770b9f65dc214b45cdae2add12",
+        "seconds": 100.95,
+        "state": "dead",
+        "steps": 6057,
+        "renders": 3028,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "c99b501cda8995e814fc9471ab2dbb391aa945770b9f65dc214b45cdae2add12",
+        "seconds": 100.95,
+        "state": "dead",
+        "steps": 6057,
+        "renders": 6057,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "veteran",
+      "build": "fortify",
+      "seed": 20949,
+      "fps30": {
+        "hash": "7cedb078fe90e8cb44edc5b557c9b9860f7a307f2906698b17e5e316de5af68c",
+        "seconds": 93.81666666666666,
+        "state": "dead",
+        "steps": 5629,
+        "renders": 2814,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "7cedb078fe90e8cb44edc5b557c9b9860f7a307f2906698b17e5e316de5af68c",
+        "seconds": 93.81666666666666,
+        "state": "dead",
+        "steps": 5629,
+        "renders": 5629,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "ballistic",
+      "seed": 13030,
+      "fps30": {
+        "hash": "b8a81ed7dbfd6736d0fa092744284068c155584e16028b8d5e7b898f7af68901",
+        "seconds": 79.23333333333333,
+        "state": "dead",
+        "steps": 4754,
+        "renders": 2377,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "b8a81ed7dbfd6736d0fa092744284068c155584e16028b8d5e7b898f7af68901",
+        "seconds": 79.23333333333333,
+        "state": "dead",
+        "steps": 4754,
+        "renders": 4754,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "ballistic",
+      "seed": 20949,
+      "fps30": {
+        "hash": "b4deab0aa48cc753ee43ec26979516e178eacbd3b479b99c4d275a2d8bcdd814",
+        "seconds": 81.76666666666667,
+        "state": "dead",
+        "steps": 4906,
+        "renders": 2453,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "b4deab0aa48cc753ee43ec26979516e178eacbd3b479b99c4d275a2d8bcdd814",
+        "seconds": 81.76666666666667,
+        "state": "dead",
+        "steps": 4906,
+        "renders": 4906,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "fire",
+      "seed": 13030,
+      "fps30": {
+        "hash": "ec2cf6c637e1b0df2b226e51bea11d8c682b3e105ee3f0a8c0fa69cb791c6ae9",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "ec2cf6c637e1b0df2b226e51bea11d8c682b3e105ee3f0a8c0fa69cb791c6ae9",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "fire",
+      "seed": 20949,
+      "fps30": {
+        "hash": "8eb5a138294ec0dba3da311766306ff98214200e7f1f4065db546e81f764f727",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 3600,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "8eb5a138294ec0dba3da311766306ff98214200e7f1f4065db546e81f764f727",
+        "seconds": 120,
+        "state": "run",
+        "steps": 7200,
+        "renders": 7200,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "fortify",
+      "seed": 13030,
+      "fps30": {
+        "hash": "18a836c732485f18335e430ef03ac243178b9ae28659868182bec6ffb5dc6764",
+        "seconds": 106.63333333333334,
+        "state": "dead",
+        "steps": 6398,
+        "renders": 3199,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "18a836c732485f18335e430ef03ac243178b9ae28659868182bec6ffb5dc6764",
+        "seconds": 106.63333333333334,
+        "state": "dead",
+        "steps": 6398,
+        "renders": 6398,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    },
+    {
+      "difficulty": "nightmare",
+      "build": "fortify",
+      "seed": 20949,
+      "fps30": {
+        "hash": "55c674d06ff2ca975af366ec7d54c307189586f3f73fcabbb1acb99b04e97ca6",
+        "seconds": 89.03333333333333,
+        "state": "dead",
+        "steps": 5342,
+        "renders": 2671,
+        "resumed": true,
+        "pauseChecked": true
+      },
+      "fps60": {
+        "hash": "55c674d06ff2ca975af366ec7d54c307189586f3f73fcabbb1acb99b04e97ca6",
+        "seconds": 89.03333333333333,
+        "state": "dead",
+        "steps": 5342,
+        "renders": 5342,
+        "resumed": true,
+        "pauseChecked": true
+      }
+    }
+  ],
+  "density": [
+    {
+      "requested": 1,
+      "actual": 1,
+      "renderScheduleFps": 30,
+      "simulatedSeconds": 11,
+      "meanSimulationMs": 0.044228776666666456,
+      "p95SimulationMs": 0.20988600000001156,
+      "renders": 330,
+      "hash": "614befa51a18668ee91d9d5ba671c6f2d16b008348c35ed4484e23c8fa8e9fd1",
+      "scope": "synthetic immortal density fixture; actual Canvas painting stubbed; not measured FPS"
+    },
+    {
+      "requested": 1,
+      "actual": 1,
+      "renderScheduleFps": 60,
+      "simulatedSeconds": 11,
+      "meanSimulationMs": 0.032883996666666464,
+      "p95SimulationMs": 0.20900500000000477,
+      "renders": 660,
+      "hash": "614befa51a18668ee91d9d5ba671c6f2d16b008348c35ed4484e23c8fa8e9fd1",
+      "scope": "synthetic immortal density fixture; actual Canvas painting stubbed; not measured FPS"
+    },
+    {
+      "requested": 100,
+      "actual": 100,
+      "renderScheduleFps": 30,
+      "simulatedSeconds": 11,
+      "meanSimulationMs": 0.14889976999999946,
+      "p95SimulationMs": 0.3494869999999537,
+      "renders": 330,
+      "hash": "d19890f9c81153f07a333e3441bddb41fd26cf60cf1bdbfc90213a3a30e86277",
+      "scope": "synthetic immortal density fixture; actual Canvas painting stubbed; not measured FPS"
+    },
+    {
+      "requested": 100,
+      "actual": 100,
+      "renderScheduleFps": 60,
+      "simulatedSeconds": 11,
+      "meanSimulationMs": 0.08695331333333485,
+      "p95SimulationMs": 0.19398200000000543,
+      "renders": 660,
+      "hash": "d19890f9c81153f07a333e3441bddb41fd26cf60cf1bdbfc90213a3a30e86277",
+      "scope": "synthetic immortal density fixture; actual Canvas painting stubbed; not measured FPS"
+    },
+    {
+      "requested": 500,
+      "actual": 500,
+      "renderScheduleFps": 30,
+      "simulatedSeconds": 11,
+      "meanSimulationMs": 0.7329237033333341,
+      "p95SimulationMs": 1.017261999999846,
+      "renders": 330,
+      "hash": "addc0719ad1efa880e616021e13bea1171d37b637de83adc6c8677f5c78e2f4e",
+      "scope": "synthetic immortal density fixture; actual Canvas painting stubbed; not measured FPS"
+    },
+    {
+      "requested": 500,
+      "actual": 500,
+      "renderScheduleFps": 60,
+      "simulatedSeconds": 11,
+      "meanSimulationMs": 0.4222140766666636,
+      "p95SimulationMs": 0.7092580000000908,
+      "renders": 660,
+      "hash": "addc0719ad1efa880e616021e13bea1171d37b637de83adc6c8677f5c78e2f4e",
+      "scope": "synthetic immortal density fixture; actual Canvas painting stubbed; not measured FPS"
+    }
+  ],
+  "fixtureRerun": {
+    "command": "node scripts/qa_difficulty_endless_v130.mjs --seeds=0 --seconds=0",
+    "checks": [
+      {
+        "id": "Infini score-only settlement",
+        "status": "PASS",
+        "result": {
+          "method": "terminal-state reward fixtures with all unlock thresholds present, not played runs",
+          "results": [
+            {
+              "state": "dead",
+              "reward": {
+                "credits": 0,
+                "score": 27000,
+                "unlocked": [],
+                "dossiers": [],
+                "daily": null
+              }
+            },
+            {
+              "state": "won",
+              "reward": {
+                "credits": 0,
+                "score": 29000,
+                "unlocked": [],
+                "dossiers": [],
+                "daily": null
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "Infini jumped boundary saves30/60/90/200min",
+        "status": "PASS",
+        "result": {
+          "method": "explicit jumped-time fixtures; first mandatory leader weakened and killed, relay preactivated; not continuous 200-minute run",
+          "rows": [
+            {
+              "checkpointMinutes": 30,
+              "seconds": 1802,
+              "cycle": 1,
+              "cycleClock": 2,
+              "milestones": 0,
+              "state": "run",
+              "withdrawEligible": true,
+              "saveHash": "b6c4bba77af18a359f3c323fee3b4cb0bb816b0812a06eb3c66165f0fd6f0875",
+              "continuedTicks": 120
+            },
+            {
+              "checkpointMinutes": 60,
+              "seconds": 3602,
+              "cycle": 2,
+              "cycleClock": 2,
+              "milestones": 0,
+              "state": "run",
+              "withdrawEligible": true,
+              "saveHash": "4f4669f4299b9567acb892057a88c160d9b0b81c886230b9cf617e5bce057ad6",
+              "continuedTicks": 120
+            },
+            {
+              "checkpointMinutes": 90,
+              "seconds": 5402,
+              "cycle": 3,
+              "cycleClock": 2,
+              "milestones": 0,
+              "state": "run",
+              "withdrawEligible": true,
+              "saveHash": "590b33e06545efb64e38cbd8138973231bf34407f8a3f77a669117bc5f5396d2",
+              "continuedTicks": 120
+            },
+            {
+              "checkpointMinutes": 200,
+              "seconds": 12002,
+              "cycle": 6,
+              "cycleClock": 1202,
+              "milestones": 9,
+              "state": "run",
+              "withdrawEligible": true,
+              "saveHash": "36b18819ba58c72ef03ddde7a0468eef05d3325c7eaba40092bc1c9812849d65",
+              "continuedTicks": 120
+            }
+          ]
+        }
+      },
+      {
+        "id": "Infini synthetic XP/chest persistence bounds",
+        "status": "PASS",
+        "result": {
+          "method": "synthetic pile12000 XP drops and100 unclaimed chests, then actual projectile kills; not a natural run",
+          "drops": 3,
+          "xpBefore": 36000,
+          "xpAfter": 36002,
+          "chests": 100,
+          "saveAccepted": true
+        }
+      }
+    ]
+  },
+  "commands": [
+    "node scripts/qa_difficulty_endless_v130.mjs --seeds=2 --seconds=2100 --structural-seconds=3600",
+    "node scripts/qa_difficulty_endless_v130.mjs --seeds=0 --seconds=0",
+    "node scripts/qa_difficulty_endless_v130.mjs --density-only"
+  ],
+  "date": "2026-12-10",
+  "densityStatus": "PASS_isolated_cpu_simulation_only",
+  "vulnerableSummary": {
+    "recruit": {
+      "runs": 6,
+      "deaths": 6,
+      "withdrawals": 0,
+      "minSeconds": 149.18333333333334,
+      "medianSeconds": 159.05,
+      "maxSeconds": 299.9,
+      "fixtureHealing": 0
+    },
+    "colonial": {
+      "runs": 6,
+      "deaths": 6,
+      "withdrawals": 0,
+      "minSeconds": 127.8,
+      "medianSeconds": 144.74166666666667,
+      "maxSeconds": 247.46666666666667,
+      "fixtureHealing": 0
+    },
+    "veteran": {
+      "runs": 6,
+      "deaths": 6,
+      "withdrawals": 0,
+      "minSeconds": 86.81666666666666,
+      "medianSeconds": 100.00833333333333,
+      "maxSeconds": 168.95,
+      "fixtureHealing": 0
+    },
+    "nightmare": {
+      "runs": 6,
+      "deaths": 6,
+      "withdrawals": 0,
+      "minSeconds": 79.23333333333333,
+      "medianSeconds": 97.83333333333334,
+      "maxSeconds": 162.51666666666668,
+      "fixtureHealing": 0
+    }
+  },
+  "sourceRevision": "00085329ffc935516b08aaecaf73fdc7e8e6ec16",
+  "sourceFiles": {
+    "prototype/core.mjs": "dbc62ae1ea00f211555863de1fcd2e484ad0f92e1a2f39e7f4807a1485cf02c5",
+    "prototype/save.mjs": "4a94b699f1af22ad320f2b6c9dfd6ee0a853a1cb5be4fd39858a08f338c2aad7",
+    "prototype/difficulty.mjs": "0927f90a37dfa5da44166b37fd487b1ddb5b3f8c7cbba5a8812b2211d143074e",
+    "prototype/endless.mjs": "179936d8d3ab2f4fdcdab6d0312240d0e5ef8cd447726521b8db2c26ee7f8cd1",
+    "prototype/meta.mjs": "205261d400aaa34de7e02d083333850e6757ccb4603b93ffb6b958d434545f2f",
+    "prototype/survival.mjs": "fb140c770c3bcdc790bed37e3caf6778a855e158ab0d250da42e5aee288de0f2",
+    "scripts/qa_difficulty_endless_v130.mjs": "9f3aca81c806cd9ac0a99834705e6fe1554c105ecdfb6903f8ad5e9efcf4751e"
+  },
+  "evidenceKinds": {
+    "vulnerable": "24 natural-progression probes, no injected healing or objective completion; all ended in death before withdrawal",
+    "structuralContinuous": "1 real-time simulated60-minute loop, hero HP restored before each tick; enemies/objectives not faked; relay not reached",
+    "structuralFixtures": "Explicit time-jumps30/60/90/200min and synthetic loot/reward states; never continuous200-minute gameplay",
+    "determinism": "24 paired30/60 draw schedules, fixed60Hz simulation, Canvasstubs, pause/save/resume"
+  },
+  "densityEnvironment": {
+    "node": "v24.22.3",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "method": "Counts1/100/500;60warm-up+600measured60Hz simulation ticks each; Canvasstubs drawn on30/60 schedules; six sequential samples, no other test or benchmark active.",
+    "notAssessed": [
+      "browserFPS",
+      "GPU",
+      "actualCanvaspainting",
+      "targetDevicePerformance"
+    ],
+    "varianceNote": "Single sequential samples with JIT/GC variance; do not infer a performance advantage from the draw schedule comparison."
+  },
+  "postProbeSourceChanges": [
+    {
+      "path": "prototype/meta.mjs",
+      "reportedBy": "parent integration coordination",
+      "change": "Stricter legacy profile migration validation",
+      "exactLoadedHashBeforeChange": "not_recorded_at_import",
+      "observedSha256AfterOriginalProbe": "205261d400aaa34de7e02d083333850e6757ccb4603b93ffb6b958d434545f2f",
+      "currentSha256": "205261d400aaa34de7e02d083333850e6757ccb4603b93ffb6b958d434545f2f",
+      "scope": "These probes create new runs/profiles and do not call legacy migrateProfile. The final project suite separately validates the changed migration; long-run results are not a migration test."
+    }
+  ],
+  "densitySourceFiles": {
+    "prototype/core.mjs": "dbc62ae1ea00f211555863de1fcd2e484ad0f92e1a2f39e7f4807a1485cf02c5",
+    "prototype/save.mjs": "4a94b699f1af22ad320f2b6c9dfd6ee0a853a1cb5be4fd39858a08f338c2aad7",
+    "prototype/difficulty.mjs": "0927f90a37dfa5da44166b37fd487b1ddb5b3f8c7cbba5a8812b2211d143074e",
+    "prototype/endless.mjs": "179936d8d3ab2f4fdcdab6d0312240d0e5ef8cd447726521b8db2c26ee7f8cd1",
+    "prototype/meta.mjs": "205261d400aaa34de7e02d083333850e6757ccb4603b93ffb6b958d434545f2f",
+    "prototype/survival.mjs": "fb140c770c3bcdc790bed37e3caf6778a855e158ab0d250da42e5aee288de0f2",
+    "scripts/qa_difficulty_endless_v130.mjs": "9f3aca81c806cd9ac0a99834705e6fe1554c105ecdfb6903f8ad5e9efcf4751e"
+  },
+  "summary": {
+    "checksPassed": 30,
+    "checksFailed": 0,
+    "vulnerableRuns": 24,
+    "vulnerableWithdrawals": 0,
+    "structuralContinuousSeconds": 3600,
+    "densityCounts": [
+      1,
+      100,
+      500
+    ],
+    "humanBalance": "NOT_ASSESSED"
+  },
+  "sourceHashCapture": {
+    "phase": "Hashes recorded after continuous/vulnerable probes, before isolated density pass; not captured by module import instrumentation.",
+    "coreAndSave": "Parent confirmed core/save identical to the sources used by the long probes.",
+    "legacyMeta": "Parent reported stricter legacy profile migration after the probes imported modules. Its exact earlier loaded hash was not recorded; no SHA is fabricated."
+  }
+}

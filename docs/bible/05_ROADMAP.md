@@ -1,5 +1,107 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.41 — 12 décembre 2026
+
+Les [interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) ajoutent le transport médical, le trajet libre de l’APC, trois travaux et une évacuation de six habitants. La cadence est consultable en jeu. Les [tickets BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026) distinguent la couverture du prototype et les essais sur appareils physiques.
+
+### Cinq priorités proposées après Interventions de Hadley
+
+1. **Après la dixième sortie.** Proposer une nouvelle mission depuis chacun des quatre bilans, en tenant compte des liaisons, des logements et des pertes. Tester le refus, la reprise et la première extraction sans remplacer le bilan avant confirmation.
+2. **Médecins et évacuation aérienne d’un groupe.** Laisser un médecin établir l’ordre des soins entre plusieurs blessés, proposer un choix au joueur puis suivre les personnes jusqu’au Cheyenne. Simuler une aire d’atterrissage occupée, un médecin blessé et un retour en deux rotations.
+3. **Chantier à plusieurs étages.** Acheminer une charge depuis le quai jusqu’à un niveau supérieur avec un monte-charge. Reprendre une partie en cours de transfert, vérifier les dégagements à chaque palier et maintenir une commande de secours à pied.
+4. **Mobilité en formation.** Coordonner deux engins au sol et une équipe à pied dans un passage étroit. Ordonner une mise en file, une halte et un regroupement après franchissement. Mesurer les collisions et les retardataires à la sortie.
+5. **Audit sur appareils physiques.** Sur Android et iOS, comparer deux séquences de 30 secondes après dix minutes de jeu sous la pluie. Relever cadence, intervalles longs, lisibilité, erreurs tactiles et reprise après rotation, avec puis sans résolution allégée. Refaire le trajet avec une manette physique et le son coupé.
+
+## Suivi v1.40 — 12 décembre 2026
+
+[Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) propose cinq sorties après le bilan du convoi médical. Les [tickets BL-COH-139 à 148](14_BACKLOG_EXECUTION.md#suivi-v140--12-décembre-2026) couvrent le brancard, l’escorte sur rail, le réseau, les choix radio et les dénouements. La campagne se joue toujours seul. L’absence de recrues laisse possibles le portage et la conduite manuels.
+
+### Cinq priorités proposées après Dernière fréquence
+
+1. **Évacuation médicalisée.** Transférer le brancard dans l’APC ou le Cheyenne et laisser le médecin surveiller la stabilité en route. Vérifier la dépose d’urgence et la reprise sans duplication du blessé.
+2. **Convois hors piste.** Poser des étapes sur la carte, répartir plusieurs véhicules et demander au conducteur de recalculer son trajet si une voie se ferme. Comparer les détours et les reprises manuelles.
+3. **Travaux au Power Loader.** Enlever les décombres lourds, déplacer des groupes de secours et étayer une cloison. Vérifier l’encombrement de la charge en virage et conserver une solution à pied.
+4. **Propagation dans les bâtiments.** Relier le réseau aux salles habitées, aux portes et aux ventilateurs. Observer l’évacuation des civils après fermeture d’un sas et la persistance des dommages après un changement de secteur.
+5. **Lisibilité et fluidité sur appareil.** Mesurer les temps par image sur téléphones réels sous la pluie avec l’équipe complète. Observer les manœuvres au brancard et la compréhension des deux appels au toucher, à la manette et sans son.
+
+## Suivi v1.39 — 12 décembre 2026
+
+Le [guide de la relève](172_V139_RELEVE_ET_CONVOI.md) relie deux sorties facultatives au bilan de la troisième. La première demande de maîtriser un incident puis de protéger une escorte. Le nombre de personnes secourues détermine l’effectif du convoi médical suivant. Le treuil, les postes à bord, le moral et les secours à l’extraction concernent aussi les expéditions indépendantes à Hadley.
+
+Les [tickets BL-COH-129 à 138](14_BACKLOG_EXECUTION.md#suivi-v139--12-décembre-2026) séparent le parcours des missions, les commandes, les conséquences pour l’équipe et les contrôles du prototype. Les mesures de la horde doivent distinguer la réussite du joueur du nombre d’équipiers effectivement évacués.
+
+### Cinq priorités proposées après la relève
+
+1. **Accueil et apprentissage.** Observer un premier départ sans aide. Mesurer si les joueurs trouvent le bouton de continuation et comprennent les risques d’une extraction précipitée.
+2. **Escorte et soins.** Comparer le temps de prise en charge en solo, avec le trio et à six. Observer les abandons de poste et les détours autour d’un obstacle mobile.
+3. **Convoi.** Vérifier les manœuvres en Cheyenne et en APC sur écran tactile. Évaluer comment mieux signaler la vitesse et la stabilité sans masquer le prochain virage.
+4. **Rythme et accessibilité.** Rejouer les phases chargées à 30 et 60 Hz. Comparer les temps par image et la lecture simultanée des sous-titres, du plan et des alertes sans son.
+5. **Direction artistique.** Filmer les transitions de marche, d’embarquement et de secours à la taille de jeu. Auditer les pivots, la lisibilité des rôles et les références autorisées.
+
+## Suivi v1.38 — 12 décembre 2026
+
+Les [dix tickets BL-COH-119 à 128](14_BACKLOG_EXECUTION.md#suivi-v138--12-décembre-2026) couvrent cinq chantiers à Hadley. La base permet de préparer une sortie. Les spécialistes et les liens modifient les choix d’équipe. Les fortifications protègent les passages. La meute réagit au bruit. La radio et les indices visuels aident à anticiper les arrivées. Le [guide de commandement](171_V138_BASE_ET_DEFENSE.md) sépare les règles de campagne des fonctions accessibles dans les trois parcours.
+
+### Cinq axes proposés pour la suite
+
+1. **Équilibre.** Comparer des parties humaines sans recrue, avec le trio et à six. Relever les délais d’évacuation, les pertes, les soins dépensés et les causes d’échec.
+2. **Accessibilité et fluidité.** Vérifier les alertes sans son et avec effets réduits. Mesurer le 95ᵉ percentile du temps par image sur mobile et ordinateur pendant une horde avec six équipiers, sous la pluie.
+3. **Secours et itinéraires.** Tester les escortes quand un verrou ferme le chemin le plus court. Prévoir un retour à pied avant d’introduire la destruction d’un engin nécessaire à la mission.
+4. **Campagne.** Prototyper une quatrième mission originale et un historique des transmissions. Vérifier la reprise après interruption, les pertes et les effets d’une évacuation partielle.
+5. **Animations et provenance.** Revoir les poses de secours, les transitions d’embarquement et les silhouettes des six rôles aux tailles de jeu. Consigner pour chaque révision les références, les droits et les écarts connus.
+
+## Suivi v1.37 — 12 décembre 2026
+
+La [campagne facultative de Hadley](170_V137_CAMPAGNE_SECOURS.md) relie trois missions par un dossier d’équipe. Chaque bilan indique les évacuations, les pertes et les blessures. Les expéditions avec escouade accueillent les ordres individuels, le secours aux civils et l’entretien des engins. À Hadley, le Power Loader peut aussi dégager le passage sud et charger les soutes.
+
+Les [tickets BL-COH-109 à 118](14_BACKLOG_EXECUTION.md#suivi-v137--12-décembre-2026) couvrent les règles, leur reprise et les contrôles du parcours. Les prochains essais humains doivent vérifier le rappel des retardataires, la lisibilité de l’avertissement de perte, les manœuvres en espace étroit et la difficulté après un échec. La coopération, la destruction des engins et la validation artistique restent ouvertes.
+
+## Suivi v1.36 — 12 décembre 2026
+
+Le [mode solo des expéditions](169_V136_ESCOUADE_VEHICULES.md) permet de recruter une escouade et de lui donner des ordres à Hadley, sur Fiorina et sur Planète 4. Les véhicules transportent les équipiers qui les rejoignent. Le Power Loader ajoute à Hadley un trajet de fret facultatif pour constituer une réserve de soins.
+
+Les [tickets BL-COH-99 à 108](14_BACKLOG_EXECUTION.md#suivi-v136--12-décembre-2026) couvrent ce premier périmètre solo. Il reste à observer les regroupements dans les couloirs et la difficulté de la horde avec une équipe complète. La v1.37 ajoute les [civils](26_SQUADS_COMPANIONS.md) et les [dégâts des véhicules](27_VEHICLES_DEPLOYABLES.md).
+
+## Suivi v1.35 — 12 décembre 2026
+
+Le [guide de Survie](168_V135_SURVIE_GUIDAGE.md) accompagne le joueur du relais à l’extraction. L’accalmie facilite la collecte d’XP. Les réquisitions tiennent compte de l’équipement, des blessures et des réserves. Fermer un coffre laisse le joueur repartir. Le bilan explique le coup fatal et propose de rejouer le même secteur si le profil y donne encore accès.
+
+Les [tickets BL-COH-90 à 98](14_BACKLOG_EXECUTION.md#suivi-v135--12-décembre-2026) couvrent aussi les commandes tactiles, les sas, le rendu des hordes et les essais automatisés. Les prochaines validations concernent la lisibilité sous pression, la difficulté en partie réelle et la fluidité sur les appareils visés. La conformité graphique par pose et direction reste ouverte.
+
+## Suivi v1.34 — 12 décembre 2026
+
+L’[expédition de survie de Hadley](167_V134_EXPEDITION_HADLEY.md) alterne assauts et accalmies. Le joueur récupère des coffres, active trois évolutions possibles et défend la plateforme avant l’évacuation. Le profil reçoit les crédits de fin de partie. Les [tickets BL-COH-81 à 89](14_BACKLOG_EXECUTION.md) couvrent aussi les repères visuels et sonores, le ciblage du moteur principal, la consultation de l’arsenal en pause et le coût des collisions sur les grandes cartes.
+
+La difficulté reste à mesurer en conditions de jeu, notamment à pied pendant la dernière ruée. Les tests sur appareils cibles, la revue du mixage et les validations artistiques par pose et direction restent ouverts.
+
+## Suivi v1.33 — 10 décembre 2026
+
+[Alerte, succès et progression](166_V133_ALERTE_SUCCES_PROGRESSION.md) : BL-COH-72 à 80 implémentés et testés dans le prototype. Alerte par objectifs sans revalorisation rétroactive, compteurs de brûlure/défense, accès aux Opérations et Archives, ordre ORI des chapitres, Rain et Horde Hadley sont reliés au profil 4. Les permissions historiques restent distinctes des nouvelles preuves ; Betty demande aussi F97. **629 tests Node, 49 validateurs Python, 58 sous-tests ciblés et 16 contrôles intégrés passent** ; neuf registres historiques et six références de film sont conservés. Les 18 replays de 30 s et les dix fixtures déclarent les kits/PV, positions et ennemis injectés. 27 groupes navigateur, 18 contrôles monde/menu et 33 contextes hors ligne passent ; les cinq exports sont vérifiés après le correctif portrait du profil. L’A/B de 20 mesures reste non conclusif sur un gain par système, sans garantie de 60 FPS ; plafond 260 conservé. L'équilibre humain et la fidélité artistique 1:1 ne sont pas homologués.
+
+## Suivi v1.32 — 10 décembre 2026
+
+[Ciblage, protocoles et contacts d'expédition](165_V132_CIBLAGE_PROTOCOLES.md) : BL-COH-61 à 71 implémentés et testés. Le lot relie priorités et rétention de 250 ms, groupes denses, Précision/Stabilisateur, Circuits/corrosion, déploiements évolués, chaîne IEM, protection après purge et riposte du pistolet. Radar, auto-tir et canon d'expédition partagent leurs contacts, et la sauvegarde franchit 7 200 s. **579 tests Node, 49 validateurs Python, 64 sous-tests de registre et 8 contrôles intégrés passent** ; six références de film et huit registres historiques sont conservés selon la normalisation documentée. Les essais courts accordent kits, ennemis et PV ; le test de longue horloge part d'une fixture près du seuil. Navigateur, hors ligne et charge sont suivis dans le chapitre. Alerte dynamique, succès spécifiques, progression des chapitres/modes et autres écarts de l'expédition restent ouverts. Aucun asset ni certificat 1:1 ajouté.
+
+## Suivi v1.31 — 10 décembre 2026
+
+[Capteurs, combat, extraction et Chasse](164_V131_GAMEPLAY_COMPLET.md) : les onze écarts BL-COH-50 à 60 sont implémentés et testés dans le moteur principal. Le lot relie demi-disque et lumière aux portées réelles, prise interruptible du facehugger, pression sur sas et maintien d'extraction, Chasse courte de la Reine, treize passifs généraux, Chargeur/Logistique, cinq protocoles d'évolution et les choix/récompenses des coffres. **525 tests Node, 49 validateurs Python et six références de cartes de film passent** ; 13 contrôles de simulation distinguent replays sans intervention et parcours structurels avec soins/étapes injectés. Les rapports navigateur, hors ligne et performance sont suivis dans le chapitre. Les expéditions à systèmes séparés restent hors périmètre. Aucun nouvel asset, aucun statut artistique promu ; les playtests humains, l'équilibre et la pose de prise dédiée restent ouverts.
+
+## Suivi v1.30 — 10 décembre 2026
+
+[Quatre difficultés et Infini](163_V130_DIFFICULTES_INFINI.md) : BL-COH-48 et 49 implémentés et testés dans le prototype. Les difficultés règlent horde, composition, élites et conduits ; Colonial Marine conserve la référence historique. L'Infini de Hadley's Hope se débloque après victoire en Survie, poursuit la horde après 30 min et permet un retrait volontaire ; seul le score local est récompensé. Plafond 260, migrations et restriction de récompenses contrôlés ; simulation structurelle de 60 min et sauvegardes intermédiaires réussies. Les 24 sondes vulnérables meurent avant 5 min : équilibrage non validé. Les écarts audités du radar, de la pénombre, de la prise du facehugger, des sas, du maintien d'extraction et du mode Chasse deviennent BL-COH-50 à 55. Aucun nouvel asset ni équilibrage humain validé.
+
+## Suivi v1.29 — 10 décembre 2026
+
+[Appuis, atelier et performance mesurée](162_V129_MOTION_GALERIE_PERFORMANCE.md) : BL-COH-38 avance avec une galerie réelle et des cycles stabilisés sur les neuf PNG existants ; les appuis douteux restent inspectables. La simulation garde 17 scénarios identiques à v1.28. Le terrain stable est mis en cache et les corps hors écran évités, avec comparaisons pixel publiées. Le banc de densité historique était en pause : ses FPS portaient sur un rendu figé. La comparaison active est refaite en ordre alterné ; le plafond reste à 260. Big Chap, cycles complets, directions, approbation 1:1, machine cible et playtests humains restent ouverts.
+
+## Suivi v1.28 — 10 décembre 2026
+
+[Six architectures de film et neuf PNG intégrés](161_V128_CARTES_CREATURES.md) : BL-COH-44 implémenté et testé, anciennes cartes conservées ; BL-COH-38 partiel (Runner, Protomorphe, Isolation), Big Chap toujours manquant. 397 tests, 6 000 seeds et douze simulations longues passent. Agencements ORI, poses générées de prototype ; aucun certificat 1:1 ni playtest humain.
+
+## Suivi du 10 décembre 2026 — v1.27
+
+[Lot livré et limites](160_V127_NAVIGATION_BISHOP_GUERRIER.md) : BL-COH-42 implémenté et testé ; BL-COH-47 résolu pour les nouveaux secteurs avec compatibilité historique ; interface BL-COH-32 livrée ; revue BL-COH-46 partielle ; trois poses de mort du Guerrier intégrées. 387 tests réussis, 7 000 seeds, contrôles navigateur clavier/tactile/manette simulée. La fidélité artistique 1:1 et les playtests humains restent ouverts.
+
 ## État au 5 décembre 2026 (prototype v1.20)
 
 Le dépôt n'est plus une bible seule (constat initial du 29/11/2026). Il contient un prototype web jouable, ses tests Node et des sprites intégrés. Rien n'est certifié 1:1, équilibré ni testé en playtest externe.
@@ -33,7 +135,7 @@ Tant que les lots R1–R3 ne sont pas livrés, **aucun nouveau contrat narratif,
 **État prototype v1.21** ([154](154_SURVIE_CAPACITES_V121.md)) :
 - **R1** : contrat Survie (30 min) implémenté ; en v1.22, 10 seeds simulées tiennent la densité (259 actifs en fin de partie) et la courbe d'XP (niveau 39–45 à 25:00) de 11. Secteur modulaire, embuscades, élites groupées ([155](155_SECTEUR_HORDE_V122.md)). Playtests filmés : 0/3.
 - **R2** : 7 passifs et 7 capacités actives implémentés et testés. Hudson part au M314 avec un M41A de secours. Partie complète par héros : non faite.
-- **R3** : simulation et rendu mesurés (v1.22) : 300 Guerriers à 60 im/s en Chromium sans écran ; plafond Survie relevé à 260, 180 ailleurs. Machine de référence : à faire.
+- **R3** : simulation mesurée ; plafond Survie 260, 180 ailleurs. **Correction v1.29** : le banc navigateur historique restait en pause, ses 60 im/s à 300 Guerriers décrivaient un rendu figé. La comparaison active et ses limites sont dans [162](162_V129_MOTION_GALERIE_PERFORMANCE.md) ; machine de référence à faire.
 - **R7** : Extraction et Survie limitées à *Aliens* (1986) ; Archives marquées « SIMULATION ». Revue de contenu : à faire.
 - **R2 (v1.23)** : partie complète simulée pour les 6 héros jouables en Survie ; Hudson subit 5 à 10 fois plus de dégâts (BL-COH-29).
 - **R4 (v1.23)** : profil local, crédits, 9 réquisitions remboursables sous plafond +35 %, déblocages, score ; Écarter et Passer. Dossiers, directives et alerte à faire ([156](156_META_OPERATION_V123.md)).

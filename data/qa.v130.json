@@ -1,0 +1,45 @@
+{
+  "node": {
+    "tests": 436,
+    "suites": 0,
+    "pass": 436,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 20647.989132
+  },
+  "python": {
+    "total": 49,
+    "passed": 49,
+    "failed": [],
+    "seconds": 1.21
+  },
+  "diffCheck": "PASS",
+  "dossierSheetsTargeted": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "browser": {
+    "viewports": [
+      "1440x900",
+      "390x844",
+      "844x390"
+    ],
+    "status": "PASS",
+    "report": "data/gameplay-browser.v130.json"
+  },
+  "logs": {
+    "node": "/tmp/v130-final-qa.node.log",
+    "python": "/tmp/v130-final-qa.python.json",
+    "dossierSheets": "/tmp/v130-final-qa.dossier-sheets.log",
+    "filmLayouts": "/tmp/v130-final-qa.film-layouts.log",
+    "browser": "/tmp/v130-final-qa.browser.json"
+  },
+  "notes": [
+    "Film golden hashes are unchanged after removing only the additive colonial difficulty field from the legacy comparison.",
+    "Infini explicitly has no Dossier sheet and is absent from reachableDossiers; all other mission sheet requirements remain.",
+    "No product files were changed by these two test contract updates."
+  ]
+}

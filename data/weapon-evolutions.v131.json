@@ -1,0 +1,103 @@
+{
+  "version": "1.31",
+  "date": "2026-12-10",
+  "backlogId": "BL-COH-58",
+  "classification": "ORI",
+  "source": "docs/bible/07_ABILITIES.md#31-implémenté-dans-le-prototype",
+  "scope": "Five original field protocols, independently simulated projectiles and effects, existing weapon shapes unchanged",
+  "newImageCount": 0,
+  "editedImageCount": 0,
+  "certified1to1Assets": 0,
+  "codeStatus": "integrated_tested",
+  "visualStatus": "browser_fixture_integration_tested_not_art_approved",
+  "protocols": [
+    {
+      "weaponId": "weapon_m41a",
+      "behavior": "Three-round fan, each round pierces one additional distinct body; one volley consumes one charge",
+      "state": "Existing bullets.pierce/hitIds; no new actor state"
+    },
+    {
+      "weaponId": "weapon_m56",
+      "behavior": "One cannon and one round per firing cadence; alternate the nearest three currently visible contacts, stable distance/ID priority",
+      "state": "Optional weapon-local smartgunTarget last ID; survives reload/save; older evolved saves start with nearest contact"
+    },
+    {
+      "weaponId": "weapon_m240",
+      "behavior": "Forward cone plus three persistent fire patches behind recent travel or stationary aim; maximum12 patches, oldest replaced; shared30-tick pulse does not multiply damage across overlapping patches",
+      "state": "zones kind fire with lightRadius100; no new weapon shape"
+    },
+    {
+      "weaponId": "weapon_grenades",
+      "behavior": "Three distinct parent grenades in a fan; each impact emits exactly three ballistic fragments, maximum9 per complete volley; fragments cannot explode or emit descendants",
+      "state": "Parent bullets.fragments=3; child kind fragment, lifetime24ticks, speed260; global projectile budget may suppress children at saturation"
+    },
+    {
+      "weaponId": "weapon_flare",
+      "behavior": "Three separately simulated flares orbit the hero at65px, with18px damage radius and120px light radius; wall-occluded sources inactive; new halo waits for previous halo expiry",
+      "state": "zones kind flare_orbit, orbitPhase, orbitRadius, bornAt, active; current x/y are simulation state"
+    }
+  ],
+  "caps": {
+    "playerProjectiles": 1500,
+    "allZones": 300,
+    "fireZones": 12,
+    "orbitalFlares": 3,
+    "childrenPerParent": 3,
+    "recursiveChildren": 0,
+    "effects": 300
+  },
+  "lightingContract": {
+    "sources": "zones fire/flare/flare_orbit carry lightRadius; until > tick and active !== false; caller must also enforce line of sight",
+    "ordinaryFlares": "New ordinary zones use kind flare/lightRadius100; old untyped zones remain valid",
+    "orbitPosition": "Coordinates update only inside core.step, before targeting and after body separation; paused/upgrade renders never advance the orbit"
+  },
+  "rendererHooks": {
+    "module": "prototype/ordnance-art.mjs",
+    "zone": "drawEvolutionZone(ctx,zone,tick,flareImage,reduced) returns true when handled; call before legacy resin/flare path",
+    "projectile": "drawEvolutionProjectile(ctx,bullet,reduced) returns true for fragments; call before grenade/ordinary projectile path"
+  },
+  "saveCompatibility": {
+    "schemaVersionChanged": false,
+    "newOptionalWeaponField": "smartgunTarget only on evolved M56, valid historical enemy ID",
+    "newProjectiles": "Parent fragments value fixed3; child kind fragment rejects recursive fields and out-of-budget lifetime/speed",
+    "newZones": "Known kind/light radius/count/lifetime/orbit properties validated; legacy untyped zones retained",
+    "tests": "Deterministic save/restart inside penetration, alternating target, active fire, grenade flight/fragments and moving orbit"
+  },
+  "integrationNotes": [
+    "The two ordnance renderer hooks are integrated in view.mjs before legacy zone/projectile paths.",
+    "Sensors consume lightRadius/active; the evolved M56 candidate filter applies per-contact sensingRange. The final dark-target/lit-target regression is recorded in data/gameplay-simulation.v131.json.",
+    "Magazine/reload effects are integrated with weaponMagazine/reloadTicks; raising tactical-magazine ranks does not generate ammunition.",
+    "The integrated ricochet helper excludes kind fragment; fragments use ordinary wall collision and never bounce.",
+    "Grenade parent blast and its distinct fragments can each damage a surviving target as separate munitions. A single projectile never repeatedly hits the same target; fire patches share one damage pulse per target."
+  ],
+  "validation": {
+    "scope": "Results below belong to the isolated evolution worktree; final combined QA/browser/simulation evidence is linked separately in integrationFinal.",
+    "targeted": {
+      "command": "node prototype/weapon-evolutions.test.mjs",
+      "passed": 16,
+      "failed": 0
+    },
+    "regression": {
+      "command": "node --test prototype/*.test.mjs",
+      "status": "PASS",
+      "passedTestFiles": 61,
+      "failedTestFiles": 0
+    },
+    "browser": "NOT_ASSESSED_in_this_worktree",
+    "performance": "Not measured in the isolated lot or final integration; structural simulation and render schedules are not a CPU/FPS benchmark."
+  },
+  "remaining": [
+    "Human balance of volleys/fire damage and halo duration",
+    "Primary-reference artistic comparison of evolved VFX, game-scale silhouettes and reduced-effects presentation",
+    "No artistic1:1 approval is established by these original mechanics"
+  ],
+  "runtimeScope": "Core-based Survie, Infini, Extraction, Archives, Operation and Chasse contracts; expedition horde has its own separate combat model",
+  "integrationFinal": {
+    "status": "prototype_integrated_tested",
+    "qa": "data/qa.v131.json",
+    "simulation": "data/gameplay-simulation.v131.json",
+    "browser": "data/gameplay-browser.v131.json",
+    "scope": "Combined six-weapon and tracker/light fixtures exercise evolved projectiles, fire/orbits, caps and save/resume. Final browser fixtures cover evolution selection and the integrated presentation; isolated worktree results above remain unchanged.",
+    "limits": ["Fixture builds, durable enemies and injected health in structural checks are declared in the simulation report.", "No human balance, primary visual fidelity or measured browser FPS is established; no artistic 1:1 approval is claimed."]
+  }
+}

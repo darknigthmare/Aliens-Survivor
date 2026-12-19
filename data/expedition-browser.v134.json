@@ -1,0 +1,204 @@
+{
+  "version": "1.34",
+  "startedAt": "2026-12-12T09:31:17.830Z",
+  "viewports": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": "keyboard and mouse",
+      "captures": [
+        "/tmp/hadley-v134-1440x900-level.png",
+        "/tmp/hadley-v134-1440x900-drop.png",
+        "/tmp/hadley-v134-1440x900-map.png",
+        "/tmp/hadley-v134-1440x900-chest.png",
+        "/tmp/hadley-v134-1440x900-recipes.png",
+        "/tmp/hadley-v134-1440x900-hold.png",
+        "/tmp/hadley-v134-1440x900-warning.png",
+        "/tmp/hadley-v134-1440x900-finale.png",
+        "/tmp/hadley-v134-1440x900-complete.png",
+        "/tmp/hadley-v134-1440x900-lost.png"
+      ],
+      "syntheticPadNavigation": "PASS",
+      "chest": {
+        "eliteKills": 1,
+        "level": 5,
+        "xp": 17,
+        "levelChoices": 3,
+        "mappedUntilClaimed": true,
+        "cancelledWithoutConsumption": true,
+        "pendingSavedAndRestored": true,
+        "evolutions": [
+          "fan"
+        ]
+      },
+      "extraction": {
+        "waitedForInteraction": true,
+        "savedActiveSeconds": 1.883333333333332,
+        "resumed": true,
+        "interrupted": true,
+        "interruptionToast": true,
+        "warningAndFinaleObserved": true,
+        "secondHoldSeconds": 30,
+        "clockFixtureSeconds": null,
+        "credits": 360,
+        "expeditionSerial": 1,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "defeat": {
+        "oneTickBeforeEvacuation": true,
+        "health": 0,
+        "hold": 0,
+        "credits": 180,
+        "expeditionSerial": 2,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "controls": "touch",
+      "captures": [
+        "/tmp/hadley-v134-390x844-level.png",
+        "/tmp/hadley-v134-390x844-drop.png",
+        "/tmp/hadley-v134-390x844-map.png",
+        "/tmp/hadley-v134-390x844-chest.png",
+        "/tmp/hadley-v134-390x844-recipes.png",
+        "/tmp/hadley-v134-390x844-hold.png",
+        "/tmp/hadley-v134-390x844-complete.png",
+        "/tmp/hadley-v134-390x844-lost.png"
+      ],
+      "chest": {
+        "eliteKills": 1,
+        "level": 5,
+        "xp": 17,
+        "levelChoices": 3,
+        "mappedUntilClaimed": true,
+        "cancelledWithoutConsumption": true,
+        "pendingSavedAndRestored": true,
+        "evolutions": [
+          "fan"
+        ]
+      },
+      "extraction": {
+        "waitedForInteraction": true,
+        "savedActiveSeconds": 1.0500000000000016,
+        "resumed": true,
+        "interrupted": true,
+        "interruptionToast": true,
+        "warningAndFinaleObserved": false,
+        "secondHoldSeconds": 30,
+        "clockFixtureSeconds": 29,
+        "credits": 360,
+        "expeditionSerial": 1,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "defeat": {
+        "oneTickBeforeEvacuation": true,
+        "health": 0,
+        "hold": 0,
+        "credits": 180,
+        "expeditionSerial": 2,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": "touch",
+      "captures": [
+        "/tmp/hadley-v134-844x390-level.png",
+        "/tmp/hadley-v134-844x390-drop.png",
+        "/tmp/hadley-v134-844x390-map.png",
+        "/tmp/hadley-v134-844x390-chest.png",
+        "/tmp/hadley-v134-844x390-recipes.png",
+        "/tmp/hadley-v134-844x390-hold.png",
+        "/tmp/hadley-v134-844x390-complete.png",
+        "/tmp/hadley-v134-844x390-lost.png"
+      ],
+      "chest": {
+        "eliteKills": 1,
+        "level": 5,
+        "xp": 17,
+        "levelChoices": 3,
+        "mappedUntilClaimed": true,
+        "cancelledWithoutConsumption": true,
+        "pendingSavedAndRestored": true,
+        "evolutions": [
+          "fan"
+        ]
+      },
+      "extraction": {
+        "waitedForInteraction": true,
+        "savedActiveSeconds": 1.1000000000000014,
+        "resumed": true,
+        "interrupted": true,
+        "interruptionToast": true,
+        "warningAndFinaleObserved": false,
+        "secondHoldSeconds": 30,
+        "clockFixtureSeconds": 29,
+        "credits": 360,
+        "expeditionSerial": 1,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "defeat": {
+        "oneTickBeforeEvacuation": true,
+        "health": 0,
+        "hold": 0,
+        "credits": 180,
+        "expeditionSerial": 2,
+        "reloadIdempotent": true,
+        "progressionUnchanged": true
+      },
+      "status": "PASS"
+    }
+  ],
+  "sourceHashes": {
+    "prototype/accueil.html": "f6f7207a9ccd474c790049a8fb61be01ad478509a3d101aef56f59671c77596c",
+    "prototype/accueil.mjs": "c149a37cf85e18c7340683ee954d0fd312106875622ebf10b25aa354bc5c49ba",
+    "prototype/expedition.html": "f7eaf5e4319c3a8a2a93c45e1fbec96dd06d5ce11bd91f83d60a45b5b2b8d33a",
+    "prototype/expedition-hud.css": "c63d567ae56c59e5f905e449dbd37b51f07827da1532d25cc8610c6c630051ab",
+    "prototype/world-view.mjs": "964b40c7ecaf6d4845acae86acf6dd90ed6c218dc4b8109421a1309c9c183929",
+    "prototype/world-engine.mjs": "bc1522908427cd64dfd3d7df6eb8ac95360fb41ce70bd3655522012919bcf83f",
+    "prototype/world-horde.mjs": "d01c36ef186a896ad8e2f0d3dc9ab249dd6355f3abba2c541b77a3176144e706",
+    "prototype/world-director.mjs": "87d8bc895bd55cb0ee36f00c837ea0d992c58a37bcf36214e04e9bf0c07e0949",
+    "prototype/world-contacts.mjs": "5daf6f35446a4a319b186194841c1065fbde362fc9c2e359c2d740db8f34e970",
+    "prototype/world-rewards.mjs": "9760b2affdf1e98e193a6c9840e3c3a8cabeb41d0681ecc2d65344ea488a6919",
+    "prototype/world-render.mjs": "cd127e305283dbe7b8f2d50da28802b0923f1d4fc9d5707c8b5133ee8ec53633",
+    "prototype/world-signals.mjs": "05bd06562f319b76bc89bdc333c5955e05c5dd950b09ddcd30bf17f8be50f485",
+    "prototype/world-settlement.mjs": "a7a689f7a657fc3fc736c20b94c2653f0c7c5b4e027dcbbdc01a5ac4cb3081a2",
+    "prototype/horde-navigation.mjs": "f244866d10ffdecce503c45d68fa0a86c5355fdda17270380534c0dff05130bc",
+    "prototype/field-audio.mjs": "c115ec1ad472288984a79202b51c571f7f63397825a71673b3b50e7cd88530db",
+    "prototype/field-cues.mjs": "d4064f7239bbadc5cca746c4186d3b8f12fdb959528e13816e60e06c6be24439",
+    "prototype/field-fx.mjs": "9d3d160bfa663b1f6c6d2f0d5b91da895ae921dbbb570942671850b198492e77",
+    "prototype/meta.mjs": "504d74d10e2811acf7e10518b6080407f91db1c0496935cc567834d9c944afca",
+    "prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d"
+  },
+  "errors": [],
+  "command": "node scripts/test_expedition_v134.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "scope": "Web build, including the campaign map link and full page reloads.",
+  "method": [
+    "A fresh profile records a synthetic Recruit win in F86 via recordProgress. No legacy grants or bypass of menu gates.",
+    "A level 4 fixture grants damage 2, multishot 1 and XP one point below level 5. One elite with 1 HP is placed within reach. Its lethal hit, XP, level choice, chest and evolution are handled by the running game.",
+    "The saved expedition is moved to the landing pad just before 900 s. Further ordinary spawns and elites are deferred. The player starts evacuation, walks outside, then returns and restarts it.",
+    "The web desktop case waits the full 30 s of the second evacuation. Small viewports and standalone cases resume the active hold at 29 s using a clock fixture. Every case settles and reloads the completed save.",
+    "A second expedition resumes the checkpoint one tick before evacuation with 1 HP and a nearby hostile. No credits, receipt or terminal state are injected.",
+    "Playwright Chromium with touch emulation on the small viewports and a synthetic standard Gamepad API sample for desktop dialog navigation. No physical device or controller, human campaign, balancing, benchmark or artistic approval."
+  ],
+  "browser": "156.0.8078.79",
+  "captures": 26,
+  "status": "PASS",
+  "finishedAt": "2026-12-12T09:32:44.964Z"
+}

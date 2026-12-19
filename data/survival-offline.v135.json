@@ -1,0 +1,1006 @@
+{
+  "version": "1.35",
+  "startedAt": "2026-12-12T09:59:07.175Z",
+  "mode": "offline",
+  "entry": "http://127.0.0.1:8765/offline/Aliens-Survivor.html?contrat=mission_survival&reprendre=1",
+  "command": "node scripts/test_survival_v135.cjs http://127.0.0.1:8765 /usr/bin/chromium --offline",
+  "method": [
+    "Fresh v4 profiles and paused checkpoints using create, serializeRun and restoreRun. Ordinary spawns postponed. Browser inputs drive the live game.",
+    "Start one point below level 2. Two fixed XP samples at 90 and 290 pixels. The Marine remains still.",
+    "An elite chest and two complete recipes are placed at the start for the cancellation, reload, exit and return test.",
+    "A closed hangar door, relay, wave, boss and extraction boundaries use positioned saves. One sample begins 160 pixels away before the lull. Earlier elite milestones and the final defeat of the boss are fixtures. The 30-minute campaign is not played.",
+    "An active extraction resumes at 1 HP over an acid pool before a damage tick. No death, win, credit award or end screen is injected.",
+    "The packaged HTML is loaded once per screen over localhost. Network is then disabled. Loading uses the pause menu, not file://.",
+    "Headless Chromium, emulated touch and a keyboard. No physical device, performance benchmark, human balancing or artistic certification."
+  ],
+  "screens": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": "keyboard and mouse",
+      "captures": [
+        "/tmp/survival-v135-offline-1440x900-choices.png",
+        "/tmp/survival-v135-offline-1440x900-guide.png",
+        "/tmp/survival-v135-offline-1440x900-chest.png",
+        "/tmp/survival-v135-offline-1440x900-deferred.png",
+        "/tmp/survival-v135-offline-1440x900-door.png",
+        "/tmp/survival-v135-offline-1440x900-relay.png",
+        "/tmp/survival-v135-offline-1440x900-peak.png",
+        "/tmp/survival-v135-offline-1440x900-lull.png",
+        "/tmp/survival-v135-offline-1440x900-boss.png",
+        "/tmp/survival-v135-offline-1440x900-extract.png",
+        "/tmp/survival-v135-offline-1440x900-hold.png",
+        "/tmp/survival-v135-offline-1440x900-report.png",
+        "/tmp/survival-v135-offline-1440x900-retry.png"
+      ],
+      "guidance": [
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "35 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 220.375,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Ouvrir le sas",
+          "command": "G · Sas",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 169.40625,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:02",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "21 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 220.375,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "02:08",
+          "signal": "Montée · Pic dans 2 s",
+          "objective": "Activer le relais",
+          "command": "E · Interagir",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 231.4375,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "survive",
+          "phase": "pic",
+          "clock": "02:10",
+          "signal": "Pic",
+          "objective": "Survivre · Chef à 24:00",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 174.96875,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "survive",
+          "phase": "accalmie",
+          "clock": "02:40",
+          "signal": "Accalmie · XP proche à vue",
+          "objective": "Survivre · Chef à 24:00",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 202.640625,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "boss",
+          "phase": "pic",
+          "clock": "24:00",
+          "signal": "Chef actif",
+          "objective": "Neutraliser le chef",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 145.390625,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "wait",
+          "phase": "pic",
+          "clock": "24:58",
+          "signal": "Extraction dans 2 s",
+          "objective": "Pad atteint",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 154.546875,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "extract",
+          "phase": "pic",
+          "clock": "25:00",
+          "signal": "Pic",
+          "objective": "Extraction · 30 s",
+          "command": "E · Interagir",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 236.078125,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "hold",
+          "phase": "pic",
+          "clock": "25:01",
+          "signal": "Extraction en cours",
+          "objective": "Rester sur le pad",
+          "command": "",
+          "distance": "30 s",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 176.515625,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "hold",
+          "phase": "pic",
+          "clock": "25:02",
+          "signal": "Extraction en cours",
+          "objective": "Rester sur le pad",
+          "command": "",
+          "distance": "29 s",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 176.515625,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "35 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 40.3125,
+            "y": 102.3125,
+            "width": 220.375,
+            "height": 49.390625,
+            "overflow": 0
+          }
+        }
+      ],
+      "requests": 1,
+      "samples": {
+        "startDistance": 90,
+        "partialTick": 6,
+        "partialDistance": 66,
+        "remainingDistance": 290,
+        "playerStationary": true,
+        "level": 2,
+        "xp": 1,
+        "offers": [
+          "damage",
+          "equip:weapon_m56",
+          "cadence"
+        ],
+        "selectedOnSeparateLoads": [
+          "equip:weapon_m56",
+          "cadence"
+        ],
+        "lullPickupDistance": 160
+      },
+      "movementCardClicks": [],
+      "chest": {
+        "offers": [
+          "evolve:weapon_m41a",
+          "evolve:weapon_m56"
+        ],
+        "stayedClosedAfterLoad": true,
+        "reopenedManually": true,
+        "walkedPixels": 162,
+        "returned": true,
+        "evolution": "evolve:weapon_m41a",
+        "chestsLeft": 0
+      },
+      "hold": {
+        "savedTicks": 86,
+        "resumedTicks": 96
+      },
+      "report": {
+        "cause": "Flaque d’acide",
+        "tip": "Contournez les flaques. Les échantillons ambrés proches viennent à vous en terrain dégagé.",
+        "retrySeed": 135,
+        "kitPreserved": true,
+        "checkpointPreservedUntilManualSave": true,
+        "profileRuns": 1,
+        "wins": []
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "controls": "touch",
+      "captures": [
+        "/tmp/survival-v135-offline-390x844-choices.png",
+        "/tmp/survival-v135-offline-390x844-guide.png",
+        "/tmp/survival-v135-offline-390x844-chest.png",
+        "/tmp/survival-v135-offline-390x844-deferred.png",
+        "/tmp/survival-v135-offline-390x844-door.png",
+        "/tmp/survival-v135-offline-390x844-relay.png",
+        "/tmp/survival-v135-offline-390x844-peak.png",
+        "/tmp/survival-v135-offline-390x844-lull.png",
+        "/tmp/survival-v135-offline-390x844-boss.png",
+        "/tmp/survival-v135-offline-390x844-extract.png",
+        "/tmp/survival-v135-offline-390x844-hold.png",
+        "/tmp/survival-v135-offline-390x844-report.png",
+        "/tmp/survival-v135-offline-390x844-retry.png"
+      ],
+      "guidance": [
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "35 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 198.171875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Ouvrir le sas",
+          "command": "Sas",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 125.65625,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "21 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 198.171875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "02:08",
+          "signal": "Montée · Pic dans 2 s",
+          "objective": "Activer le relais",
+          "command": "Interagir",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 182.734375,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "survive",
+          "phase": "pic",
+          "clock": "02:10",
+          "signal": "Pic",
+          "objective": "Survivre · Chef à 24:00",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 160.1875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "survive",
+          "phase": "accalmie",
+          "clock": "02:40",
+          "signal": "Accalmie · XP proche à vue",
+          "objective": "Survivre · Chef à 24:00",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 189.546875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "boss",
+          "phase": "pic",
+          "clock": "24:00",
+          "signal": "Chef actif",
+          "objective": "Neutraliser le chef",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 132.71875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "wait",
+          "phase": "pic",
+          "clock": "24:58",
+          "signal": "Extraction dans 2 s",
+          "objective": "Pad atteint",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 143.890625,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "extract",
+          "phase": "pic",
+          "clock": "25:00",
+          "signal": "Pic",
+          "objective": "Extraction · 30 s",
+          "command": "Interagir",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 187.046875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "hold",
+          "phase": "pic",
+          "clock": "25:00",
+          "signal": "Extraction en cours",
+          "objective": "Rester sur le pad",
+          "command": "",
+          "distance": "30 s",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 159,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "hold",
+          "phase": "pic",
+          "clock": "25:01",
+          "signal": "Extraction en cours",
+          "objective": "Rester sur le pad",
+          "command": "",
+          "distance": "30 s",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 159,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "35 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 14,
+            "y": 62,
+            "width": 198.171875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        }
+      ],
+      "requests": 1,
+      "samples": {
+        "startDistance": 90,
+        "partialTick": 1,
+        "partialDistance": 86,
+        "remainingDistance": 290,
+        "playerStationary": true,
+        "level": 2,
+        "xp": 1,
+        "offers": [
+          "damage",
+          "equip:weapon_m56",
+          "cadence"
+        ],
+        "selectedOnSeparateLoads": [
+          "equip:weapon_m56",
+          "cadence"
+        ],
+        "lullPickupDistance": 160
+      },
+      "movementCardClicks": [],
+      "chest": {
+        "offers": [
+          "evolve:weapon_m41a",
+          "evolve:weapon_m56"
+        ],
+        "stayedClosedAfterLoad": true,
+        "reopenedManually": true,
+        "walkedPixels": 105,
+        "returned": true,
+        "evolution": "evolve:weapon_m41a",
+        "chestsLeft": 0
+      },
+      "pad": {
+        "buttons": [
+          {
+            "id": "reload",
+            "x": 221,
+            "y": 605.4375,
+            "right": 297,
+            "bottom": 637.625
+          },
+          {
+            "id": "interact",
+            "x": 300,
+            "y": 605.4375,
+            "right": 376,
+            "bottom": 637.625
+          },
+          {
+            "id": "deploy",
+            "x": 221,
+            "y": 640.625,
+            "right": 297,
+            "bottom": 672.625
+          },
+          {
+            "id": "door",
+            "x": 300,
+            "y": 640.625,
+            "right": 376,
+            "bottom": 672.625
+          },
+          {
+            "id": "noisemaker",
+            "x": 221,
+            "y": 675.625,
+            "right": 297,
+            "bottom": 707.625
+          },
+          {
+            "id": "medical",
+            "x": 300,
+            "y": 675.625,
+            "right": 376,
+            "bottom": 707.625
+          },
+          {
+            "id": "ability",
+            "x": 221,
+            "y": 710.625,
+            "right": 297,
+            "bottom": 742.8125
+          }
+        ],
+        "center": [
+          195,
+          422
+        ],
+        "radius": 34.670089858793325,
+        "clearance": 150.60083718117698
+      },
+      "hold": {
+        "savedTicks": 27,
+        "resumedTicks": 45
+      },
+      "report": {
+        "cause": "Flaque d’acide",
+        "tip": "Contournez les flaques. Les échantillons ambrés proches viennent à vous en terrain dégagé.",
+        "retrySeed": 135,
+        "kitPreserved": true,
+        "checkpointPreservedUntilManualSave": true,
+        "profileRuns": 1,
+        "wins": []
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": "touch",
+      "captures": [
+        "/tmp/survival-v135-offline-844x390-choices.png",
+        "/tmp/survival-v135-offline-844x390-guide.png",
+        "/tmp/survival-v135-offline-844x390-chest.png",
+        "/tmp/survival-v135-offline-844x390-deferred.png",
+        "/tmp/survival-v135-offline-844x390-door.png",
+        "/tmp/survival-v135-offline-844x390-relay.png",
+        "/tmp/survival-v135-offline-844x390-peak.png",
+        "/tmp/survival-v135-offline-844x390-lull.png",
+        "/tmp/survival-v135-offline-844x390-boss.png",
+        "/tmp/survival-v135-offline-844x390-extract.png",
+        "/tmp/survival-v135-offline-844x390-hold.png",
+        "/tmp/survival-v135-offline-844x390-report.png",
+        "/tmp/survival-v135-offline-844x390-retry.png"
+      ],
+      "guidance": [
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "35 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 198.171875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Ouvrir le sas",
+          "command": "Sas",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 125.65625,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "21 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 198.171875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "02:08",
+          "signal": "Montée · Pic dans 2 s",
+          "objective": "Activer le relais",
+          "command": "Interagir",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 182.734375,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "survive",
+          "phase": "pic",
+          "clock": "02:10",
+          "signal": "Pic",
+          "objective": "Survivre · Chef à 24:00",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 160.1875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "survive",
+          "phase": "accalmie",
+          "clock": "02:40",
+          "signal": "Accalmie · XP proche à vue",
+          "objective": "Survivre · Chef à 24:00",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 189.546875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "boss",
+          "phase": "pic",
+          "clock": "24:00",
+          "signal": "Chef actif",
+          "objective": "Neutraliser le chef",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 132.71875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "wait",
+          "phase": "pic",
+          "clock": "24:58",
+          "signal": "Extraction dans 2 s",
+          "objective": "Pad atteint",
+          "command": "",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 143.890625,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "extract",
+          "phase": "pic",
+          "clock": "25:00",
+          "signal": "Pic",
+          "objective": "Extraction · 30 s",
+          "command": "Interagir",
+          "distance": "",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 187.046875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "hold",
+          "phase": "pic",
+          "clock": "25:01",
+          "signal": "Extraction en cours",
+          "objective": "Rester sur le pad",
+          "command": "",
+          "distance": "30 s",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 159,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "hold",
+          "phase": "pic",
+          "clock": "25:01",
+          "signal": "Extraction en cours",
+          "objective": "Rester sur le pad",
+          "command": "",
+          "distance": "30 s",
+          "arrow": "",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 159,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        },
+        {
+          "stage": "relay",
+          "phase": "montée",
+          "clock": "00:00",
+          "signal": "Montée",
+          "objective": "Activer le relais",
+          "command": "",
+          "distance": "35 cases",
+          "arrow": "À droite",
+          "overlaps": [],
+          "box": {
+            "x": 9,
+            "y": 57,
+            "width": 198.171875,
+            "height": 45.046875,
+            "overflow": 0
+          }
+        }
+      ],
+      "requests": 1,
+      "samples": {
+        "startDistance": 90,
+        "partialTick": 1,
+        "partialDistance": 86,
+        "remainingDistance": 290,
+        "playerStationary": true,
+        "level": 2,
+        "xp": 1,
+        "offers": [
+          "damage",
+          "equip:weapon_m56",
+          "cadence"
+        ],
+        "selectedOnSeparateLoads": [
+          "equip:weapon_m56",
+          "cadence"
+        ],
+        "lullPickupDistance": 160
+      },
+      "movementCardClicks": [],
+      "chest": {
+        "offers": [
+          "evolve:weapon_m41a",
+          "evolve:weapon_m56"
+        ],
+        "stayedClosedAfterLoad": true,
+        "reopenedManually": true,
+        "walkedPixels": 99,
+        "returned": true,
+        "evolution": "evolve:weapon_m41a",
+        "chestsLeft": 0
+      },
+      "pad": {
+        "buttons": [
+          {
+            "id": "reload",
+            "x": 759,
+            "y": 294.8125,
+            "right": 835,
+            "bottom": 327
+          },
+          {
+            "id": "interact",
+            "x": 759,
+            "y": 197.625,
+            "right": 835,
+            "bottom": 229.8125
+          },
+          {
+            "id": "deploy",
+            "x": 680,
+            "y": 232.8125,
+            "right": 756,
+            "bottom": 260.8125
+          },
+          {
+            "id": "door",
+            "x": 759,
+            "y": 232.8125,
+            "right": 835,
+            "bottom": 260.8125
+          },
+          {
+            "id": "noisemaker",
+            "x": 680,
+            "y": 263.8125,
+            "right": 756,
+            "bottom": 291.8125
+          },
+          {
+            "id": "medical",
+            "x": 759,
+            "y": 263.8125,
+            "right": 835,
+            "bottom": 291.8125
+          },
+          {
+            "id": "ability",
+            "x": 680,
+            "y": 294.8125,
+            "right": 756,
+            "bottom": 327
+          }
+        ],
+        "center": [
+          678.3849056603774,
+          195
+        ],
+        "radius": 25.47924528301887,
+        "clearance": 12.367731953953182
+      },
+      "hold": {
+        "savedTicks": 22,
+        "resumedTicks": 34
+      },
+      "report": {
+        "cause": "Flaque d’acide",
+        "tip": "Contournez les flaques. Les échantillons ambrés proches viennent à vous en terrain dégagé.",
+        "retrySeed": 135,
+        "kitPreserved": true,
+        "checkpointPreservedUntilManualSave": true,
+        "profileRuns": 1,
+        "wins": []
+      },
+      "status": "PASS"
+    }
+  ],
+  "hashes": {
+    "/offline/Aliens-Survivor.html": "387491e591e4a0d148fdaf70dbd49a70fdf5859b1cf7597ed082b76c79e7761f"
+  },
+  "errors": [],
+  "browser": "156.0.8078.79",
+  "bytes": 74652021,
+  "captures": 39,
+  "status": "PASS",
+  "finishedAt": "2026-12-12T10:00:59.285Z"
+}

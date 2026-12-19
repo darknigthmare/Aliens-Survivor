@@ -1,0 +1,101 @@
+{
+  "version": "1.33",
+  "browser": "156.0.8078.79",
+  "helperOverlay": false,
+  "fixture": "Synthetic fresh/winner/v3 profiles and current/legacy horde saves; no victory simulated.",
+  "rows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "menuReasonAndKeyboard": "PASS",
+      "directUrlAndForgedOfflineLabel": "PASS",
+      "lockedSavePreserved": "PASS",
+      "legacyResumeOnly": "PASS",
+      "profileRevocation": "PASS",
+      "legacyProfilePermissionsWithoutWins": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "menuReasonAndKeyboard": "PASS",
+      "directUrlAndForgedOfflineLabel": "PASS",
+      "lockedSavePreserved": "PASS",
+      "legacyResumeOnly": "PASS",
+      "profileRevocation": "PASS",
+      "legacyProfilePermissionsWithoutWins": "PASS"
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "menuReasonAndKeyboard": "PASS",
+      "directUrlAndForgedOfflineLabel": "PASS",
+      "lockedSavePreserved": "PASS",
+      "legacyResumeOnly": "PASS",
+      "profileRevocation": "PASS",
+      "legacyProfilePermissionsWithoutWins": "PASS"
+    }
+  ],
+  "generatedAt": "2026-12-10T22:52:11.183657+00:00",
+  "browserTestCommit": "ed80b48",
+  "packagingCommit": "6a01c171cbee256440017f5243c52ed6ae8cf184",
+  "command": "node scripts/test_world_gate_v133.cjs http://127.0.0.1:8765 /usr/bin/chromium .",
+  "testedServedHashes": {
+    "prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "prototype/meta.mjs": "14f137f66d29dc37aa0a8d60450e4a60d9d49c219856ed6d76f92bf0eb0c2828",
+    "prototype/save.mjs": "81f328db8194cd4b9afe0c25c4a245d0ef9043f16eba474576c59468bb23733b",
+    "prototype/core.mjs": "1c5322afcf868d68e3546c76e4df2d4151ed963dd20374435b3dd011c3fa972b",
+    "prototype/world-engine.mjs": "7e0180717a2a44cfc3a3695adfb8ed7f163d11b7826336f809f7f2b3edabe04d",
+    "prototype/world-view.mjs": "3ec37b28f388afa14331b1d8a989bdfaa49cc32cb302b034057b9c7098836c0e",
+    "prototype/accueil.mjs": "c149a37cf85e18c7340683ee954d0fd312106875622ebf10b25aa354bc5c49ba",
+    "prototype/accueil.html": "9d7120a930f6fda4b29e2a6b54f599653e582ab29cdc6733b5582cccf48ec8b4",
+    "prototype/accueil.css": "3d75d7d8ef8419ccd2d2252f7833636743e9f1cbef80626689e483e2e26b0dc8",
+    "prototype/expedition.html": "981d7f4c728c4aa874b1ed411a1df15c90e1f286d0e23da61a9cc24ac8b7d434",
+    "prototype/expedition-hud.css": "eb0ed623cddccfaf357a98496d676f81b31bb1cc40bcca542d6850e90d523c56"
+  },
+  "finalSourceHashes": {
+    "prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "prototype/meta.mjs": "14f137f66d29dc37aa0a8d60450e4a60d9d49c219856ed6d76f92bf0eb0c2828",
+    "prototype/save.mjs": "d6bf2b3fb8181ec5cd694d1688bd513e34efeb705f84fad8ebff54c4a29e0326",
+    "prototype/core.mjs": "1c5322afcf868d68e3546c76e4df2d4151ed963dd20374435b3dd011c3fa972b",
+    "prototype/world-engine.mjs": "7e0180717a2a44cfc3a3695adfb8ed7f163d11b7826336f809f7f2b3edabe04d",
+    "prototype/world-view.mjs": "3ec37b28f388afa14331b1d8a989bdfaa49cc32cb302b034057b9c7098836c0e",
+    "prototype/accueil.mjs": "c149a37cf85e18c7340683ee954d0fd312106875622ebf10b25aa354bc5c49ba",
+    "prototype/accueil.html": "9d7120a930f6fda4b29e2a6b54f599653e582ab29cdc6733b5582cccf48ec8b4",
+    "prototype/accueil.css": "3d75d7d8ef8419ccd2d2252f7833636743e9f1cbef80626689e483e2e26b0dc8",
+    "prototype/expedition.html": "981d7f4c728c4aa874b1ed411a1df15c90e1f286d0e23da61a9cc24ac8b7d434",
+    "prototype/expedition-hud.css": "eb0ed623cddccfaf357a98496d676f81b31bb1cc40bcca542d6850e90d523c56"
+  },
+  "finalServedHashes": {
+    "prototype/progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "prototype/meta.mjs": "14f137f66d29dc37aa0a8d60450e4a60d9d49c219856ed6d76f92bf0eb0c2828",
+    "prototype/save.mjs": "d6bf2b3fb8181ec5cd694d1688bd513e34efeb705f84fad8ebff54c4a29e0326",
+    "prototype/core.mjs": "1c5322afcf868d68e3546c76e4df2d4151ed963dd20374435b3dd011c3fa972b",
+    "prototype/world-engine.mjs": "7e0180717a2a44cfc3a3695adfb8ed7f163d11b7826336f809f7f2b3edabe04d",
+    "prototype/world-view.mjs": "3ec37b28f388afa14331b1d8a989bdfaa49cc32cb302b034057b9c7098836c0e",
+    "prototype/accueil.mjs": "c149a37cf85e18c7340683ee954d0fd312106875622ebf10b25aa354bc5c49ba",
+    "prototype/accueil.html": "9d7120a930f6fda4b29e2a6b54f599653e582ab29cdc6733b5582cccf48ec8b4",
+    "prototype/accueil.css": "3d75d7d8ef8419ccd2d2252f7833636743e9f1cbef80626689e483e2e26b0dc8",
+    "prototype/expedition.html": "981d7f4c728c4aa874b1ed411a1df15c90e1f286d0e23da61a9cc24ac8b7d434",
+    "prototype/expedition-hud.css": "eb0ed623cddccfaf357a98496d676f81b31bb1cc40bcca542d6850e90d523c56"
+  },
+  "summary": {
+    "viewportConfigurations": 3,
+    "behaviorChecksPerViewport": 6,
+    "passedBehaviorChecks": 18,
+    "browserContexts": 15,
+    "pageErrors": 0,
+    "httpErrorsExcludingFavicon": 0
+  },
+  "limits": [
+    "Synthetic fresh/winner/v3 profiles and current/legacy saved games; no victory simulated.",
+    "Direct file:// behavior is not tested. Five standalone HTML files were separately verified through local HTTP followed by disconnection; see data/offline-bundle.v133.json.",
+    "Real merged meta/progression modules, no overlay.",
+    "After these world/menu checks, save.mjs gained F44AA in its ballistic-source allowlist (commit6a01c17). That independent fix was not browser-retested here. Other listed source bytes are unchanged; final source and dist hashes match."
+  ]
+}

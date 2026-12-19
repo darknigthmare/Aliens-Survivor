@@ -1,0 +1,165 @@
+{
+  "version": "1.36",
+  "date": "2026-12-12",
+  "reference": "3a32abba32a624415cbbae9e1e6d43921d951456",
+  "scope": "BL-COH-99 à 108. Expéditions en solo sur quatre départs. Fret à Hadley.",
+  "node": {
+    "command": "node --test --test-isolation=none prototype/*.test.mjs",
+    "version": "v24.22.3",
+    "summary": {
+      "tests": 745,
+      "pass": 745,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "subset136": 40
+  },
+  "validators": {
+    "python": "3.12.14",
+    "passed": 52,
+    "command": "python3 scripts/validate_solo_v136.py",
+    "registry": "data/prototype-v136.json",
+    "umbrella": "scripts/validate_prototype_v121.py"
+  },
+  "simulation": {
+    "report": "data/solo-simulation.v136.json",
+    "script": "scripts/sim_solo_v136.mjs",
+    "runs": 24,
+    "restores": 120,
+    "hz": [
+      30,
+      60
+    ],
+    "seeds": [
+      11,
+      7930,
+      15849
+    ],
+    "withThreeRecruits": {
+      "attempts": 18,
+      "completedWithAll": 17
+    },
+    "withoutRecruits": {
+      "attempts": 6,
+      "completed": 5
+    },
+    "stillPlayingAt17Minutes": [
+      {
+        "hz": 30,
+        "seed": 7930,
+        "formation": null,
+        "result": "playing",
+        "seconds": 1020,
+        "hp": 100,
+        "evacuated": 0,
+        "attempts": 7,
+        "longestHold": 4.53,
+        "distanceToPad": 19.95
+      },
+      {
+        "hz": 30,
+        "seed": 15849,
+        "formation": "triangle",
+        "result": "playing",
+        "seconds": 1020,
+        "hp": 100,
+        "evacuated": 0,
+        "attempts": 11,
+        "longestHold": 3.83,
+        "distanceToPad": 14.83
+      }
+    ],
+    "separateRetries": [
+      {
+        "hz": 30,
+        "seed": 7930,
+        "formation": null,
+        "result": "lost",
+        "seconds": 917,
+        "hp": 0,
+        "evacuated": 0,
+        "attempts": 1,
+        "longestHold": 13.77,
+        "distanceToPad": 4.33
+      },
+      {
+        "hz": 30,
+        "seed": 15849,
+        "formation": "triangle",
+        "result": "complete",
+        "seconds": 934,
+        "hp": 91.49999999999775,
+        "evacuated": 1,
+        "attempts": 1,
+        "longestHold": 30,
+        "distanceToPad": 4.24
+      }
+    ],
+    "retryMethod": "Hors série. Pour les essais encore en cours à 17 min, même partie depuis le départ. Dès 15 min, le pilote marche vers le centre au-delà de 85 % du rayon de la plateforme, même si un contact est proche."
+  },
+  "browser": {
+    "chromium": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "web": "data/solo-browser.v136.json",
+    "offline": "data/solo-offline.v136.json",
+    "script": "scripts/test_solo_v136.cjs",
+    "soloRoutesPassed": 6,
+    "webCaptures": 57,
+    "standaloneCaptures": 54,
+    "regressions": {
+      "test_gameplay_v133.cjs": 27,
+      "test_world_gate_v133.cjs": 18,
+      "test_expedition_v134.cjs": {
+        "web": 3,
+        "standalone": 3
+      },
+      "test_offline_bundle.cjs": {
+        "rows": 15,
+        "endlessRows": 3,
+        "huntRows": 3,
+        "chestRows": 3,
+        "protocolRows": 3,
+        "gateRows": 6
+      },
+      "test_offline_launcher.cjs": [
+        "Aliens-Survivor-Accueil.html",
+        "Aliens-Survivor.html",
+        "Aliens-Survivor-Expeditions.html",
+        "Aliens-Survivor-Marine.html",
+        "Aliens-Survivor-Creatures.html"
+      ]
+    }
+  },
+  "package": {
+    "sha256": "280a9cca756afab114372e401e6b40e7b7bedb4bca3018fbf1a8c3a4135d26fe",
+    "standaloneHtmlSha256": {
+      "Aliens-Survivor-Accueil.html": "140dff0c8ecca585aa5f67908c6ec5b061bc66cd7ebbccfc656840724aa62941",
+      "Aliens-Survivor-Creatures.html": "978efb0a7b2ef85565b98441776119af6eaf1d1643506ed0ad2a98c96e641c71",
+      "Aliens-Survivor-Expeditions.html": "18170568fd2c23b870824e5be218edc3da5b22322800bcbf222304ea588d8711",
+      "Aliens-Survivor-Marine.html": "35b2e0e502c152423541486d64076e88d46ea7c28d4dc3d1d3bd8470d0616b08",
+      "Aliens-Survivor.html": "7652cd41b2b808b8677db7477235427b1866e0e1016e559d03086e7332ab1cc3"
+    },
+    "launcherSha256": "603a85bdc49f8af0fc6d24e8e73e72ed6a77e6f9410207fca68a75db96ec3ad4"
+  },
+  "limits": [
+    "Trois graines à pied, avec lecture des positions des contacts. Les deux reprises de diagnostic sont exclues des 24 essais.",
+    "Chromium automatisé avec tactile et manette simulés. Des sauvegardes préparées placent le groupe près des engins et le blessé au quai. Les missions de régression utilisent aussi des sauvegardes préparées.",
+    "HTML autonome chargé sur HTTP local avant déconnexion, hors protocole file. Le ZIP extrait a aussi été testé avec son lanceur Python.",
+    "Aucune session humaine, mesure de performances sur appareil physique, revue artistique 1:1, validation du mixage ni autorisation de diffusion commerciale."
+  ]
+}

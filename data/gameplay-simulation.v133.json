@@ -1,0 +1,2503 @@
+{
+  "version": "v1.33",
+  "date": "2026-12-10T22:53:29.089Z",
+  "phase": "all",
+  "node": "v24.22.3",
+  "sourceHashesBefore": {
+    "accueil.mjs": "c149a37cf85e18c7340683ee954d0fd312106875622ebf10b25aa354bc5c49ba",
+    "acid.mjs": "6611da8cab308bdf6c0bfdbe80db37215b6408cd91b0e8eecbbf8446c3cee6f1",
+    "betty.mjs": "8eec7cbf1c0192168d9617ee6237682741b2b77eb9a30cb7b2300270cdec6ea8",
+    "chest-choice.mjs": "2f8297d5b0fb0590621db70f66ec0b59a8a5144aacc3ef88d6e0f114994040c6",
+    "containment.mjs": "977ee500af09e29801b8ffaa2caec47596bf94530ce933503a3b1b6ad0cd7802",
+    "core.mjs": "1c5322afcf868d68e3546c76e4df2d4151ed963dd20374435b3dd011c3fa972b",
+    "counterfire.mjs": "77df374f288f616fd3c9f69197af27e1ddeba692c219c955024b1bb248942205",
+    "deck-light.mjs": "c919e6bb732c8e748b90750eba075d51eda06a956857020665d64ef4431dbcfc",
+    "density-bench.mjs": "c8f0ecefb24069fc0eef1692f9c033364b433b0bd5ee90811acab911c6a6fb16",
+    "deployment-evolutions.mjs": "3d60413e3b8f12526678219aca20233b03c0c8cca242b1c2ba3730cb5d4ca4f9",
+    "difficulty.mjs": "4283cb2d84790b1c648bf9cb9a9beb980f1afdff12f7c0d803a00561fbe2eb1d",
+    "display-mode.mjs": "69a56f2652a45b97d56a135a9e8617c5965528389a2e6c848f9d2a8329e1b0bb",
+    "door-pressure.mjs": "b734c91ec526a8ca6c6a453608b0f7b646d3bdd6be59f29199698517f180965f",
+    "dossier-sheets.mjs": "767e53e44eb18b385f80b00da174298bcb92173df8bd8a04831000971e87f3c9",
+    "dynamic-alert.mjs": "e10d2b8824d34070fa3dde04d2f2a9faf9918d2e83b376e5e8e4cefaa0e51cc8",
+    "endless.mjs": "179936d8d3ab2f4fdcdab6d0312240d0e5ef8cd447726521b8db2c26ee7f8cd1",
+    "expedition-pad.mjs": "6c5d1486c172bb5f9308ce04289c3a11c7ebef4e695df865754db8e212631572",
+    "extraction-hold.mjs": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8",
+    "field-audio.mjs": "eb39afc95f66a9581e362a1bd48cc4106de030093c13b214287f6a30c7656b11",
+    "field-case.mjs": "7ec3b8ee32aee18589900ef8844279174c692d1deaee3b8616532a1ba2f4d2db",
+    "field-cues.mjs": "742fea9a3db78e9fe56008d94e602832876b89a142aff1ae07849e4742ac0f75",
+    "field-fx.mjs": "769f962e4d8dda6ee53d2e5fcb882f9f763f19d6e2f8ec068e36abc16e9456de",
+    "film-creature-loader.mjs": "513baafc6d1025c5577d9ec39a9dc07fa0499ad4a6d43800f56a3fec7897addf",
+    "film-creatures.mjs": "ced0a7d3fcfc2db63f1513cd661a864461d955533626a5e2ff755543a757fa11",
+    "film-layouts.mjs": "48734d0f7ebd76abd7b7304a704aea511fbc934bfd9adc2914c1d3cc180d1d7c",
+    "film-sector-art.mjs": "4401bde97fa1b04d5e1da32818db7445c68f382d44051dc4606cc7d1d9cfb7d7",
+    "film-sectors.mjs": "4a3d50df07bc7661678902f4aa81ca41f31d15ba9d6d037ea1aa1ffcb8f927e8",
+    "franchise-arsenal.mjs": "3d94b02cac2df5d4c9e1742ad6eca516eeeecb840e007b2c1f12417e0cc287af",
+    "franchise-art.mjs": "cd46657ae72f5e9cfa48bc3fcbbd1a7b5b1d8a519e0be5c38af216263e748c6a",
+    "franchise-roster.mjs": "69b2c6cc22384d7b4c3b92553a90424389b46b1efb4ad4d9a9cec0d8356e1dc9",
+    "galerie-creatures.mjs": "8462131b79561deefdfac65843b31b5751f98888ad1e7e8436205f8e7765c108",
+    "galerie-marine.mjs": "0f5f712b9b31005034eb2691c68dcffe501d64d4a27ee037aa83a0141a4f59bf",
+    "gamepad.mjs": "32bb3b56c2f53e46496d54c551add20107014694538b3e3259bdd7c4f3145edf",
+    "hangar-art.mjs": "63e2a3b4f5499600e06dd66bbb4569b593653961408a94585dab889b4da5d26b",
+    "heroes.mjs": "41642903116f101a10eda0b36597e6756fe839944426725a49cf22a5510f1863",
+    "hive-modules.mjs": "db170414207f9e40fa7e67c27933aabf3466e8892bb819a34695c95904879ea8",
+    "horde-navigation.mjs": "5972bc7d4ae8a2c63f49cc7cb51d71185f86f2278faf55b24b2079277e985ef0",
+    "hugger-grab.mjs": "3b4598fc7f35f531c8aced705864efe95e37e73730d2e3564611364c7abf6cc6",
+    "human-squad.mjs": "3e6ccfd130898bda83f46d78d2baacd3ff837becd44243c64327152e8571f883",
+    "hunt.mjs": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25",
+    "kestrel-art.mjs": "fa19cc0fb84c8fd5041223057395a094742f018d4d5092b1ff1c375ff4daaadd",
+    "m577-viewer.mjs": "aecb692c973f9a64dd1c50c61d6f62d57c5a8f3f8326ff07dc5244d5d94da83a",
+    "marine.mjs": "cca084c4aafd25e2bf0c2739135a41ee727a81deae7b725a1909899140cf4d14",
+    "meta-panel.mjs": "3c550ef9383f0b5f69ad881ac50dddee5610d65af25f8d739a40359c248ea7d8",
+    "meta.mjs": "14f137f66d29dc37aa0a8d60450e4a60d9d49c219856ed6d76f92bf0eb0c2828",
+    "noisemaker.mjs": "c84f0c31284a16393c27db407eae58ffcd2c27aaf26a2836439935dc324b341b",
+    "offline-navigation.mjs": "5c15ea42221c73fe6dfcafa3de8aaa1e8f35f19d4512a68c1f35722627c5e6fe",
+    "operation-stats.mjs": "753878b02c780f44d0f3f738241cfbd6abd07944ccd521d98f08d45401a8b512",
+    "ordnance-art.mjs": "ed08bdbf581a36b5121143523bd56b83e7bb730c49fe268e69e8d8e9a9d676d1",
+    "outpost-contacts.mjs": "395230e6f839dd2360656770c1addb6b58af15407bc11f3d07e43b18c3b5e544",
+    "outpost-fixtures.mjs": "09d893b926e0e5fea42589e082559746d96eb96c8b26d771ead16d42af36e7db",
+    "outpost-structure.mjs": "3d98756f8b636c1faf3766a4efa6ae25a0b4a046c949e88cfe89bba29b158863",
+    "ovomorph.mjs": "ea38ba9e809eb60df130c295706add3654cf36b62075536bf72a080eb74e590c",
+    "passives.mjs": "72940574cd19d8429bd83389f86e9a1ccd1a3201edd65ac082c5a2aaddf07609",
+    "pattern-audio.mjs": "149f52a63da9ba1250b1141010b811ada3a70e5fe6bf4e7d74d6c5a1643c1816",
+    "progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "queen-art.mjs": "1ae572620a681af02d0d4c7d2100d34b0e982d23c7d98d6b67b4cbb45af2026b",
+    "queen-chamber.mjs": "455a0ca6b569969bf0e3d23c6312157ce5cda29ba3546006d0c0f5b89a7b6a3c",
+    "queen-site.mjs": "d6a7bcc54c62bfbaa56ba7ad6135cb72ce089a702913f6cb98afc50c2192a13b",
+    "radar.mjs": "1b8b6037fafb8f7ea900a8096bd7c0ac4895fff8a27c71b9b6ff278fa57e9762",
+    "rain.mjs": "700ae1f4b4e48becc31c1cb3e9c49510b3dfcf10dc11ad0fbf64efec140c51af",
+    "render-bounds.mjs": "f1647f63f89aa410899c04e6e1b4f757107b2856b083eae79bc3819c66c20680",
+    "requisitions.mjs": "574a01875325d5d89ceae7c2b39a56d67e076bf818ea6f32f44d1d5a1ba48255",
+    "rules.mjs": "2234110403aac3cb69274cdaad47c9bc11b29cde7e46508514a2368d5b43a42d",
+    "save.mjs": "d6bf2b3fb8181ec5cd694d1688bd513e34efeb705f84fad8ebff54c4a29e0326",
+    "seegson-art.mjs": "0af38c423b4d14a4b4fe44af7e9fa09fdecec5d687d94c5afe5cf1632445e1df",
+    "seegson-contract.mjs": "ffe934418c967dfd6627745502a3a998d754f6d4eccccf9250de08ba2b15e0b0",
+    "sensing-view.mjs": "4304fece6c93ddc6949275362720d1e94858158971db03573d8a924e9aaefbd1",
+    "sensing.mjs": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407",
+    "sentry.mjs": "363f34ab9ae895d755a1db0e60941817e2cc7256f9a47c20cebca0d89a777e54",
+    "smartgun-crew.mjs": "a1570f324b0c6475c1cc715679c12b5cfc8889c1568a64619a3a89c1b74ba471",
+    "spitter-art.mjs": "d03b773510d5926b66ca659943badb0f4d72bf2f4832b68a52f60200c1e097d5",
+    "success-stats.mjs": "28781ab2b6d09536c5b0b8d3449c6e749d04a70c49597685d4e1e0f456eae1d3",
+    "survival-sector.mjs": "ee332544246a8c78b8f1f48bf695c39dafb143bb00504b629a263adb8f6e7f47",
+    "survival.mjs": "87e5b1e7fc5eccdfea14ee1c944ac466cecdcef6b3e4b52b57b56ff87601ba9a",
+    "tactical-targeting.mjs": "6fa92af53bfaf13fa9ddbc2aec699ec22df861072c1c0e33b2cdf3772bbf8adb",
+    "terrain-cache.mjs": "9a95da89e403beee6ebf7b934985b2bb5bfedad29cda9ebd5054b9e209509161",
+    "utility-art.mjs": "fb2f88aea710f5df592aff0c4c975f8375b922a95c10b037137cad15e9bbfa33",
+    "utility-evolutions.mjs": "0f75ec3c69eed07e45335a973161ff186c2603ed41e6167aeea17354e025f72d",
+    "view.mjs": "820e20a7e000aba18dbe1300ac0573e2993df5f65cc0378dcaddbef0e553c9e7",
+    "warrior.mjs": "16ff6ecac36e4fbcbed06915eb30477595494a6b40722936d91b2bd7e8a75d88",
+    "weapon-evolutions.mjs": "54aad275db3daf820ca0771b1a37111f22772b4d8952f4e43e5a3021f67f6cbb",
+    "world-auriga.mjs": "74977d8eac295fe8095ad5a6e43e8cd5b8b8adc275e107648358ee09262a5094",
+    "world-contacts.mjs": "57efc7a628e36740af137574c5c4140f19c3335b1646ab8551decf742c0bff3a",
+    "world-engine.mjs": "7e0180717a2a44cfc3a3695adfb8ed7f163d11b7826336f809f7f2b3edabe04d",
+    "world-hadley.mjs": "044175c7fed3aad70b9a335aa7ddd3b47772f281daea2022c2ab38d57b40e1b3",
+    "world-horde.mjs": "fb3517ce0184bd9517d06410775a5200c534203f4ccafe36723fd3bd20b090b2",
+    "world-prometheus.mjs": "71f14d0638944970b144876857dc8953de706830154d55eaba2dd6b35c80a509",
+    "world-renaissance.mjs": "6f8bbfc1953d5e9c65f6308b656ac2dab2bcefd538982587200826cd5734b40a",
+    "world-render.mjs": "4ada8e769a4be374e33236f33f5380568a7ed771224172fec5685a5e3dd6363e",
+    "world-romulus-huggers.mjs": "0fef72f125fbf79669dc8fdcb6799dd137c40509d6baad76175d0d4fdb95efdc",
+    "world-site-layout.mjs": "98b70d58ad6d7f813a9f545255ff6843dc50c8e49767532bcf148228225a2d0b",
+    "world-sites.mjs": "2a572b0ff742ffd3d0623cf6ceb746be94d7d90151d85fb9e633605f6b828ddf",
+    "world-swimmer.mjs": "4423ff30d5473956e94247c3a340aa73b60d50672bb3c177c2face3ced580dc6",
+    "world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "world-vehicles.mjs": "7df9daa3e2916dda86b1957d1f826483329e8968601c3b87c5c74a69ad9e63c2",
+    "world-view.mjs": "3ec37b28f388afa14331b1d8a989bdfaa49cc32cb302b034057b9c7098836c0e"
+  },
+  "checks": [
+    {
+      "id": "profiles v1/v2/v3 migrate and v4 persists without fabricated progress",
+      "status": "PASS",
+      "result": {
+        "rows": [
+          {
+            "from": 1,
+            "to": 4,
+            "legacyGrants": 11,
+            "credits": 37,
+            "proofs": 0
+          },
+          {
+            "from": 2,
+            "to": 4,
+            "legacyGrants": 11,
+            "credits": 37,
+            "proofs": 0
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "legacyGrants": 11,
+            "credits": 37,
+            "proofs": 0
+          },
+          {
+            "from": 4,
+            "to": 4,
+            "legacyGrants": 0,
+            "credits": 37,
+            "proofs": 0
+          }
+        ],
+        "interventions": [
+          "Historical profile shapes reconstructed explicitly, with their actual old Rain start unlock; one purchased Physique rank and37unspent credits"
+        ]
+      }
+    },
+    {
+      "id": "missing profile permits only the exact historical saved kit and preserves old Hunt/Endless gates",
+      "status": "PASS",
+      "result": {
+        "profileVersion": 4,
+        "resumedAccessVersion": 132,
+        "proofs": 0,
+        "interventions": [
+          "Current save converted to actual absent v1.33 additive histories, then validated by restoreRun"
+        ]
+      }
+    },
+    {
+      "id": "repeated relay/cache interactions checkpoint credits once without retroactive scoring or signatures",
+      "status": "PASS",
+      "result": {
+        "events": [
+          {
+            "id": "relay",
+            "tick": 1,
+            "base": 150
+          },
+          {
+            "id": "cache:cache_infirmary",
+            "tick": 1,
+            "base": 250
+          },
+          {
+            "id": "cache:cache_workshop",
+            "tick": 1,
+            "base": 250
+          },
+          {
+            "id": "cache:cache_technical",
+            "tick": 1,
+            "base": 250
+          }
+        ],
+        "credit": 265,
+        "scoreAtRelay": 1000,
+        "signatureAtRelay": "v2:mission_extract:133:marine:weapon_motion_tracker:1:0:run::colonial:0:",
+        "interventions": [
+          "Tier counters injected500then1000 to isolate the monotone reward-source ledger; teleports to authored objectives; terminal state setdead only for economic settlement"
+        ]
+      }
+    },
+    {
+      "id": "alert freezes wounded enemy resistance and old XP while only new sources receive higher risk",
+      "status": "PASS",
+      "result": {
+        "woundedHp": 9840,
+        "birthLevels": [
+          0,
+          1
+        ],
+        "oldDrop": 7,
+        "newDrop": 3.3000000000000003,
+        "threshold": 8,
+        "interventions": [
+          "Durable enemies HP10000/speed0, direct projectile fixtures of80/20000damage, preexisting XP orb and2banked XP; teleport to relay then back"
+        ]
+      }
+    },
+    {
+      "id": "thirty actual burned eggs unlock M240 once and preserve attribution across save",
+      "status": "PASS",
+      "result": {
+        "eggs": 30,
+        "burnedEggs": 30,
+        "unlocked": true,
+        "interventions": [
+          "M240 rank8 granted;30ordinary eggs placed in the actual firing cone; natural spawns disabled; terminal state setdead for settlement"
+        ]
+      }
+    },
+    {
+      "id": "actual sas60s survives alert, pause, choice and save, then records success after real death",
+      "status": "PASS",
+      "result": {
+        "defense": {
+          "doorId": null,
+          "ticks": 0,
+          "bestTicks": 3600
+        },
+        "alert": {
+          "current": 1,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 1,
+              "base": 50
+            }
+          ]
+        },
+        "unlocked": true,
+        "interventions": [
+          "Teleport to relay then authored sas; natural spawns disabled, ordinary mobile Spitter added; hero invulnerability100000ticks; one synthetic level-choice pause; final lethal projectile fixture"
+        ]
+      }
+    },
+    {
+      "id": "chest opening reconciles sas and expires sources without creating a second noisy event",
+      "status": "PASS",
+      "result": {
+        "state": "upgrade",
+        "defense": {
+          "doorId": "hangar_bulkhead",
+          "ticks": 1,
+          "bestTicks": 1
+        },
+        "alert": {
+          "current": 1,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 1,
+              "base": 50
+            }
+          ]
+        },
+        "remainingExpiredSources": 0,
+        "interventions": [
+          "Rank/passive prerequisites granted to force a real elite-chest choice; two cosmetic/damage sources injected exactly one tick before expiry; teleport to relay and sas; durable ordinary Spitter"
+        ]
+      }
+    },
+    {
+      "id": "adversarial ledger, birth and profile fields are rejected while no-progress modes remain sterile",
+      "status": "PASS",
+      "result": {
+        "rejected": 5,
+        "corruptCurrentProfileRejected": true,
+        "endlessCredits": 0,
+        "endlessNewProofs": 0,
+        "interventions": [
+          "Invalid save copies edited one field each; Endless counters/clock/terminal state set directly to test the reward exclusion gate, not a long run"
+        ]
+      }
+    },
+    {
+      "id": "counterfire source defeats a closer decoy and resumes the pending target",
+      "status": "PASS",
+      "result": {
+        "source": 1,
+        "decoy": 2,
+        "queueSaved": true,
+        "shots": 1
+      }
+    },
+    {
+      "id": "utility immunity expires on an interaction tick and has no stale timer",
+      "status": "PASS",
+      "result": {
+        "tick": 2,
+        "state": "upgrade",
+        "timer": 0,
+        "saveAccepted": true
+      }
+    },
+    {
+      "id": "paired rendering/pause/resume 13301/ballistic-counter",
+      "status": "PASS",
+      "result": {
+        "seed": 13301,
+        "build": "ballistic-counter",
+        "baseline": {
+          "hash": "b7d26840f03b206bde902e493212202c9398f3640485286377f9602e727965ea",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": false,
+          "resumed": false,
+          "peaks": {
+            "effects": 1,
+            "bullets": 6,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 1,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 59
+              }
+            ]
+          },
+          "creditUnits": 27,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz30": {
+          "hash": "b7d26840f03b206bde902e493212202c9398f3640485286377f9602e727965ea",
+          "seconds": 30,
+          "draws": 900,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 1,
+            "bullets": 6,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 1,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 59
+              }
+            ]
+          },
+          "creditUnits": 27,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz60": {
+          "hash": "b7d26840f03b206bde902e493212202c9398f3640485286377f9602e727965ea",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 1,
+            "bullets": 6,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 1,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 59
+              }
+            ]
+          },
+          "creditUnits": 27,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        }
+      }
+    },
+    {
+      "id": "paired rendering/pause/resume 13301/utility-chain",
+      "status": "PASS",
+      "result": {
+        "seed": 13301,
+        "build": "utility-chain",
+        "baseline": {
+          "hash": "e63f0db5782f3ac0e3d2460c4d9e28890a409ababaf0fcb2e22571101961c2f2",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": false,
+          "resumed": false,
+          "peaks": {
+            "effects": 7,
+            "bullets": 2,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 4,
+            "shieldTicks": 120,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 28,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz30": {
+          "hash": "e63f0db5782f3ac0e3d2460c4d9e28890a409ababaf0fcb2e22571101961c2f2",
+          "seconds": 30,
+          "draws": 900,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 7,
+            "bullets": 2,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 4,
+            "shieldTicks": 120,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 28,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz60": {
+          "hash": "e63f0db5782f3ac0e3d2460c4d9e28890a409ababaf0fcb2e22571101961c2f2",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 7,
+            "bullets": 2,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 4,
+            "shieldTicks": 120,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 28,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        }
+      }
+    },
+    {
+      "id": "paired rendering/pause/resume 13301/deployment-network",
+      "status": "PASS",
+      "result": {
+        "seed": 13301,
+        "build": "deployment-network",
+        "baseline": {
+          "hash": "75f94c622edf458e27f2a6278c9c4bd159082a8c9584b9dc2d663a2237808267",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": false,
+          "resumed": false,
+          "peaks": {
+            "effects": 2,
+            "bullets": 6,
+            "sentries": 3,
+            "mines": 7,
+            "strikes": 3,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 36,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 32,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz30": {
+          "hash": "75f94c622edf458e27f2a6278c9c4bd159082a8c9584b9dc2d663a2237808267",
+          "seconds": 30,
+          "draws": 900,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 2,
+            "bullets": 6,
+            "sentries": 3,
+            "mines": 7,
+            "strikes": 3,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 36,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 32,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz60": {
+          "hash": "75f94c622edf458e27f2a6278c9c4bd159082a8c9584b9dc2d663a2237808267",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 2,
+            "bullets": 6,
+            "sentries": 3,
+            "mines": 7,
+            "strikes": 3,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 36,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 32,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        }
+      }
+    },
+    {
+      "id": "paired rendering/pause/resume 13302/ballistic-counter",
+      "status": "PASS",
+      "result": {
+        "seed": 13302,
+        "build": "ballistic-counter",
+        "baseline": {
+          "hash": "23087d75b0dd6747ad51fffdce1e646893ef9d6b08845ca998255ddedbbcce65",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": false,
+          "resumed": false,
+          "peaks": {
+            "effects": 1,
+            "bullets": 6,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 1,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 28,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz30": {
+          "hash": "23087d75b0dd6747ad51fffdce1e646893ef9d6b08845ca998255ddedbbcce65",
+          "seconds": 30,
+          "draws": 900,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 1,
+            "bullets": 6,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 1,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 28,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz60": {
+          "hash": "23087d75b0dd6747ad51fffdce1e646893ef9d6b08845ca998255ddedbbcce65",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 1,
+            "bullets": 6,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 1,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 34,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 28,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        }
+      }
+    },
+    {
+      "id": "paired rendering/pause/resume 13302/utility-chain",
+      "status": "PASS",
+      "result": {
+        "seed": 13302,
+        "build": "utility-chain",
+        "baseline": {
+          "hash": "40c5aba4fb0d8cefd0349baa5abcb038465dee2d72bfa55f148bb9c4ba8dba06",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": false,
+          "resumed": false,
+          "peaks": {
+            "effects": 7,
+            "bullets": 2,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 4,
+            "shieldTicks": 120,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 32,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 24,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz30": {
+          "hash": "40c5aba4fb0d8cefd0349baa5abcb038465dee2d72bfa55f148bb9c4ba8dba06",
+          "seconds": 30,
+          "draws": 900,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 7,
+            "bullets": 2,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 4,
+            "shieldTicks": 120,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 32,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 24,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz60": {
+          "hash": "40c5aba4fb0d8cefd0349baa5abcb038465dee2d72bfa55f148bb9c4ba8dba06",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 7,
+            "bullets": 2,
+            "sentries": 0,
+            "mines": 0,
+            "strikes": 0,
+            "empLinks": 4,
+            "shieldTicks": 120,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 32,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 24,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        }
+      }
+    },
+    {
+      "id": "paired rendering/pause/resume 13302/deployment-network",
+      "status": "PASS",
+      "result": {
+        "seed": 13302,
+        "build": "deployment-network",
+        "baseline": {
+          "hash": "ef5f77d9420fb8dd5a3eaab3fb9694942fad21e6c6757ead098f1a3588c53c4b",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": false,
+          "resumed": false,
+          "peaks": {
+            "effects": 2,
+            "bullets": 5,
+            "sentries": 3,
+            "mines": 7,
+            "strikes": 3,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 35,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 32,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz30": {
+          "hash": "ef5f77d9420fb8dd5a3eaab3fb9694942fad21e6c6757ead098f1a3588c53c4b",
+          "seconds": 30,
+          "draws": 900,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 2,
+            "bullets": 5,
+            "sentries": 3,
+            "mines": 7,
+            "strikes": 3,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 35,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 32,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        },
+        "hz60": {
+          "hash": "ef5f77d9420fb8dd5a3eaab3fb9694942fad21e6c6757ead098f1a3588c53c4b",
+          "seconds": 30,
+          "draws": 1800,
+          "paused": true,
+          "resumed": true,
+          "peaks": {
+            "effects": 2,
+            "bullets": 5,
+            "sentries": 3,
+            "mines": 7,
+            "strikes": 3,
+            "empLinks": 0,
+            "shieldTicks": 0,
+            "counterQueue": 0,
+            "burnedEggs": 20,
+            "sasBestTicks": 0
+          },
+          "kills": 35,
+          "hp": 100,
+          "injuryEvidence": 1630,
+          "alert": {
+            "current": 4,
+            "events": [
+              {
+                "id": "relay",
+                "tick": 61,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_infirmary",
+                "tick": 301,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_workshop",
+                "tick": 601,
+                "base": 58
+              },
+              {
+                "id": "cache:cache_technical",
+                "tick": 901,
+                "base": 58
+              }
+            ]
+          },
+          "creditUnits": 32,
+          "interventions": [
+            "Equipment granted rank8/evolved through existing state/API fixtures",
+            "Affinities granted through raisePassive",
+            "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+            "Hero HP restored every tick",
+            "No natural spawns; utility fixture injects three acid puddles",
+            "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+          ]
+        }
+      }
+    }
+  ],
+  "replays": [
+    {
+      "seed": 13301,
+      "build": "ballistic-counter",
+      "baseline": {
+        "hash": "b7d26840f03b206bde902e493212202c9398f3640485286377f9602e727965ea",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": false,
+        "resumed": false,
+        "peaks": {
+          "effects": 1,
+          "bullets": 6,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 1,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 59
+            }
+          ]
+        },
+        "creditUnits": 27,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz30": {
+        "hash": "b7d26840f03b206bde902e493212202c9398f3640485286377f9602e727965ea",
+        "seconds": 30,
+        "draws": 900,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 1,
+          "bullets": 6,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 1,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 59
+            }
+          ]
+        },
+        "creditUnits": 27,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz60": {
+        "hash": "b7d26840f03b206bde902e493212202c9398f3640485286377f9602e727965ea",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 1,
+          "bullets": 6,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 1,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 59
+            }
+          ]
+        },
+        "creditUnits": 27,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      }
+    },
+    {
+      "seed": 13301,
+      "build": "utility-chain",
+      "baseline": {
+        "hash": "e63f0db5782f3ac0e3d2460c4d9e28890a409ababaf0fcb2e22571101961c2f2",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": false,
+        "resumed": false,
+        "peaks": {
+          "effects": 7,
+          "bullets": 2,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 4,
+          "shieldTicks": 120,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 28,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz30": {
+        "hash": "e63f0db5782f3ac0e3d2460c4d9e28890a409ababaf0fcb2e22571101961c2f2",
+        "seconds": 30,
+        "draws": 900,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 7,
+          "bullets": 2,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 4,
+          "shieldTicks": 120,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 28,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz60": {
+        "hash": "e63f0db5782f3ac0e3d2460c4d9e28890a409ababaf0fcb2e22571101961c2f2",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 7,
+          "bullets": 2,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 4,
+          "shieldTicks": 120,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 28,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      }
+    },
+    {
+      "seed": 13301,
+      "build": "deployment-network",
+      "baseline": {
+        "hash": "75f94c622edf458e27f2a6278c9c4bd159082a8c9584b9dc2d663a2237808267",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": false,
+        "resumed": false,
+        "peaks": {
+          "effects": 2,
+          "bullets": 6,
+          "sentries": 3,
+          "mines": 7,
+          "strikes": 3,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 36,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 32,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz30": {
+        "hash": "75f94c622edf458e27f2a6278c9c4bd159082a8c9584b9dc2d663a2237808267",
+        "seconds": 30,
+        "draws": 900,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 2,
+          "bullets": 6,
+          "sentries": 3,
+          "mines": 7,
+          "strikes": 3,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 36,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 32,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz60": {
+        "hash": "75f94c622edf458e27f2a6278c9c4bd159082a8c9584b9dc2d663a2237808267",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 2,
+          "bullets": 6,
+          "sentries": 3,
+          "mines": 7,
+          "strikes": 3,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 36,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 32,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      }
+    },
+    {
+      "seed": 13302,
+      "build": "ballistic-counter",
+      "baseline": {
+        "hash": "23087d75b0dd6747ad51fffdce1e646893ef9d6b08845ca998255ddedbbcce65",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": false,
+        "resumed": false,
+        "peaks": {
+          "effects": 1,
+          "bullets": 6,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 1,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 28,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz30": {
+        "hash": "23087d75b0dd6747ad51fffdce1e646893ef9d6b08845ca998255ddedbbcce65",
+        "seconds": 30,
+        "draws": 900,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 1,
+          "bullets": 6,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 1,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 28,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz60": {
+        "hash": "23087d75b0dd6747ad51fffdce1e646893ef9d6b08845ca998255ddedbbcce65",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 1,
+          "bullets": 6,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 1,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 34,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 28,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      }
+    },
+    {
+      "seed": 13302,
+      "build": "utility-chain",
+      "baseline": {
+        "hash": "40c5aba4fb0d8cefd0349baa5abcb038465dee2d72bfa55f148bb9c4ba8dba06",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": false,
+        "resumed": false,
+        "peaks": {
+          "effects": 7,
+          "bullets": 2,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 4,
+          "shieldTicks": 120,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 32,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 24,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz30": {
+        "hash": "40c5aba4fb0d8cefd0349baa5abcb038465dee2d72bfa55f148bb9c4ba8dba06",
+        "seconds": 30,
+        "draws": 900,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 7,
+          "bullets": 2,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 4,
+          "shieldTicks": 120,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 32,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 24,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz60": {
+        "hash": "40c5aba4fb0d8cefd0349baa5abcb038465dee2d72bfa55f148bb9c4ba8dba06",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 7,
+          "bullets": 2,
+          "sentries": 0,
+          "mines": 0,
+          "strikes": 0,
+          "empLinks": 4,
+          "shieldTicks": 120,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 32,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 24,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      }
+    },
+    {
+      "seed": 13302,
+      "build": "deployment-network",
+      "baseline": {
+        "hash": "ef5f77d9420fb8dd5a3eaab3fb9694942fad21e6c6757ead098f1a3588c53c4b",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": false,
+        "resumed": false,
+        "peaks": {
+          "effects": 2,
+          "bullets": 5,
+          "sentries": 3,
+          "mines": 7,
+          "strikes": 3,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 35,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 32,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz30": {
+        "hash": "ef5f77d9420fb8dd5a3eaab3fb9694942fad21e6c6757ead098f1a3588c53c4b",
+        "seconds": 30,
+        "draws": 900,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 2,
+          "bullets": 5,
+          "sentries": 3,
+          "mines": 7,
+          "strikes": 3,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 35,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 32,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      },
+      "hz60": {
+        "hash": "ef5f77d9420fb8dd5a3eaab3fb9694942fad21e6c6757ead098f1a3588c53c4b",
+        "seconds": 30,
+        "draws": 1800,
+        "paused": true,
+        "resumed": true,
+        "peaks": {
+          "effects": 2,
+          "bullets": 5,
+          "sentries": 3,
+          "mines": 7,
+          "strikes": 3,
+          "empLinks": 0,
+          "shieldTicks": 0,
+          "counterQueue": 0,
+          "burnedEggs": 20,
+          "sasBestTicks": 0
+        },
+        "kills": 35,
+        "hp": 100,
+        "injuryEvidence": 1630,
+        "alert": {
+          "current": 4,
+          "events": [
+            {
+              "id": "relay",
+              "tick": 61,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_infirmary",
+              "tick": 301,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_workshop",
+              "tick": 601,
+              "base": 58
+            },
+            {
+              "id": "cache:cache_technical",
+              "tick": 901,
+              "base": 58
+            }
+          ]
+        },
+        "creditUnits": 32,
+        "interventions": [
+          "Equipment granted rank8/evolved through existing state/API fixtures",
+          "Affinities granted through raisePassive",
+          "Nine durable fixture enemies, 10000HP and speed0; twenty ordinary eggs",
+          "Hero HP restored every tick",
+          "No natural spawns; utility fixture injects three acid puddles",
+          "Teleports to authored relay and caches at ticks61/301/601/901, then restores the previous position; interactions run through step"
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Structural fixtures grant equipment/evolutions and durable enemies; they do not prove earned progression or balance.",
+    "Replay fixtures restore hero HP every simulated tick; this intervention is identical in each paired run.",
+    "30/60 are rendering schedules over the same fixed 60 Hz simulation, using real utility/ordnance render functions on stub Canvas.",
+    "No measured browser FPS, human playtest, primary-reference comparison or artistic 1:1 approval."
+  ],
+  "sourceHashesAfter": {
+    "accueil.mjs": "c149a37cf85e18c7340683ee954d0fd312106875622ebf10b25aa354bc5c49ba",
+    "acid.mjs": "6611da8cab308bdf6c0bfdbe80db37215b6408cd91b0e8eecbbf8446c3cee6f1",
+    "betty.mjs": "8eec7cbf1c0192168d9617ee6237682741b2b77eb9a30cb7b2300270cdec6ea8",
+    "chest-choice.mjs": "2f8297d5b0fb0590621db70f66ec0b59a8a5144aacc3ef88d6e0f114994040c6",
+    "containment.mjs": "977ee500af09e29801b8ffaa2caec47596bf94530ce933503a3b1b6ad0cd7802",
+    "core.mjs": "1c5322afcf868d68e3546c76e4df2d4151ed963dd20374435b3dd011c3fa972b",
+    "counterfire.mjs": "77df374f288f616fd3c9f69197af27e1ddeba692c219c955024b1bb248942205",
+    "deck-light.mjs": "c919e6bb732c8e748b90750eba075d51eda06a956857020665d64ef4431dbcfc",
+    "density-bench.mjs": "c8f0ecefb24069fc0eef1692f9c033364b433b0bd5ee90811acab911c6a6fb16",
+    "deployment-evolutions.mjs": "3d60413e3b8f12526678219aca20233b03c0c8cca242b1c2ba3730cb5d4ca4f9",
+    "difficulty.mjs": "4283cb2d84790b1c648bf9cb9a9beb980f1afdff12f7c0d803a00561fbe2eb1d",
+    "display-mode.mjs": "69a56f2652a45b97d56a135a9e8617c5965528389a2e6c848f9d2a8329e1b0bb",
+    "door-pressure.mjs": "b734c91ec526a8ca6c6a453608b0f7b646d3bdd6be59f29199698517f180965f",
+    "dossier-sheets.mjs": "767e53e44eb18b385f80b00da174298bcb92173df8bd8a04831000971e87f3c9",
+    "dynamic-alert.mjs": "e10d2b8824d34070fa3dde04d2f2a9faf9918d2e83b376e5e8e4cefaa0e51cc8",
+    "endless.mjs": "179936d8d3ab2f4fdcdab6d0312240d0e5ef8cd447726521b8db2c26ee7f8cd1",
+    "expedition-pad.mjs": "6c5d1486c172bb5f9308ce04289c3a11c7ebef4e695df865754db8e212631572",
+    "extraction-hold.mjs": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8",
+    "field-audio.mjs": "eb39afc95f66a9581e362a1bd48cc4106de030093c13b214287f6a30c7656b11",
+    "field-case.mjs": "7ec3b8ee32aee18589900ef8844279174c692d1deaee3b8616532a1ba2f4d2db",
+    "field-cues.mjs": "742fea9a3db78e9fe56008d94e602832876b89a142aff1ae07849e4742ac0f75",
+    "field-fx.mjs": "769f962e4d8dda6ee53d2e5fcb882f9f763f19d6e2f8ec068e36abc16e9456de",
+    "film-creature-loader.mjs": "513baafc6d1025c5577d9ec39a9dc07fa0499ad4a6d43800f56a3fec7897addf",
+    "film-creatures.mjs": "ced0a7d3fcfc2db63f1513cd661a864461d955533626a5e2ff755543a757fa11",
+    "film-layouts.mjs": "48734d0f7ebd76abd7b7304a704aea511fbc934bfd9adc2914c1d3cc180d1d7c",
+    "film-sector-art.mjs": "4401bde97fa1b04d5e1da32818db7445c68f382d44051dc4606cc7d1d9cfb7d7",
+    "film-sectors.mjs": "4a3d50df07bc7661678902f4aa81ca41f31d15ba9d6d037ea1aa1ffcb8f927e8",
+    "franchise-arsenal.mjs": "3d94b02cac2df5d4c9e1742ad6eca516eeeecb840e007b2c1f12417e0cc287af",
+    "franchise-art.mjs": "cd46657ae72f5e9cfa48bc3fcbbd1a7b5b1d8a519e0be5c38af216263e748c6a",
+    "franchise-roster.mjs": "69b2c6cc22384d7b4c3b92553a90424389b46b1efb4ad4d9a9cec0d8356e1dc9",
+    "galerie-creatures.mjs": "8462131b79561deefdfac65843b31b5751f98888ad1e7e8436205f8e7765c108",
+    "galerie-marine.mjs": "0f5f712b9b31005034eb2691c68dcffe501d64d4a27ee037aa83a0141a4f59bf",
+    "gamepad.mjs": "32bb3b56c2f53e46496d54c551add20107014694538b3e3259bdd7c4f3145edf",
+    "hangar-art.mjs": "63e2a3b4f5499600e06dd66bbb4569b593653961408a94585dab889b4da5d26b",
+    "heroes.mjs": "41642903116f101a10eda0b36597e6756fe839944426725a49cf22a5510f1863",
+    "hive-modules.mjs": "db170414207f9e40fa7e67c27933aabf3466e8892bb819a34695c95904879ea8",
+    "horde-navigation.mjs": "5972bc7d4ae8a2c63f49cc7cb51d71185f86f2278faf55b24b2079277e985ef0",
+    "hugger-grab.mjs": "3b4598fc7f35f531c8aced705864efe95e37e73730d2e3564611364c7abf6cc6",
+    "human-squad.mjs": "3e6ccfd130898bda83f46d78d2baacd3ff837becd44243c64327152e8571f883",
+    "hunt.mjs": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25",
+    "kestrel-art.mjs": "fa19cc0fb84c8fd5041223057395a094742f018d4d5092b1ff1c375ff4daaadd",
+    "m577-viewer.mjs": "aecb692c973f9a64dd1c50c61d6f62d57c5a8f3f8326ff07dc5244d5d94da83a",
+    "marine.mjs": "cca084c4aafd25e2bf0c2739135a41ee727a81deae7b725a1909899140cf4d14",
+    "meta-panel.mjs": "3c550ef9383f0b5f69ad881ac50dddee5610d65af25f8d739a40359c248ea7d8",
+    "meta.mjs": "14f137f66d29dc37aa0a8d60450e4a60d9d49c219856ed6d76f92bf0eb0c2828",
+    "noisemaker.mjs": "c84f0c31284a16393c27db407eae58ffcd2c27aaf26a2836439935dc324b341b",
+    "offline-navigation.mjs": "5c15ea42221c73fe6dfcafa3de8aaa1e8f35f19d4512a68c1f35722627c5e6fe",
+    "operation-stats.mjs": "753878b02c780f44d0f3f738241cfbd6abd07944ccd521d98f08d45401a8b512",
+    "ordnance-art.mjs": "ed08bdbf581a36b5121143523bd56b83e7bb730c49fe268e69e8d8e9a9d676d1",
+    "outpost-contacts.mjs": "395230e6f839dd2360656770c1addb6b58af15407bc11f3d07e43b18c3b5e544",
+    "outpost-fixtures.mjs": "09d893b926e0e5fea42589e082559746d96eb96c8b26d771ead16d42af36e7db",
+    "outpost-structure.mjs": "3d98756f8b636c1faf3766a4efa6ae25a0b4a046c949e88cfe89bba29b158863",
+    "ovomorph.mjs": "ea38ba9e809eb60df130c295706add3654cf36b62075536bf72a080eb74e590c",
+    "passives.mjs": "72940574cd19d8429bd83389f86e9a1ccd1a3201edd65ac082c5a2aaddf07609",
+    "pattern-audio.mjs": "149f52a63da9ba1250b1141010b811ada3a70e5fe6bf4e7d74d6c5a1643c1816",
+    "progression.mjs": "c39744fbfda71982df08e97d9a2e1f0b08f683ec69e534515a046997d9c7609d",
+    "queen-art.mjs": "1ae572620a681af02d0d4c7d2100d34b0e982d23c7d98d6b67b4cbb45af2026b",
+    "queen-chamber.mjs": "455a0ca6b569969bf0e3d23c6312157ce5cda29ba3546006d0c0f5b89a7b6a3c",
+    "queen-site.mjs": "d6a7bcc54c62bfbaa56ba7ad6135cb72ce089a702913f6cb98afc50c2192a13b",
+    "radar.mjs": "1b8b6037fafb8f7ea900a8096bd7c0ac4895fff8a27c71b9b6ff278fa57e9762",
+    "rain.mjs": "700ae1f4b4e48becc31c1cb3e9c49510b3dfcf10dc11ad0fbf64efec140c51af",
+    "render-bounds.mjs": "f1647f63f89aa410899c04e6e1b4f757107b2856b083eae79bc3819c66c20680",
+    "requisitions.mjs": "574a01875325d5d89ceae7c2b39a56d67e076bf818ea6f32f44d1d5a1ba48255",
+    "rules.mjs": "2234110403aac3cb69274cdaad47c9bc11b29cde7e46508514a2368d5b43a42d",
+    "save.mjs": "d6bf2b3fb8181ec5cd694d1688bd513e34efeb705f84fad8ebff54c4a29e0326",
+    "seegson-art.mjs": "0af38c423b4d14a4b4fe44af7e9fa09fdecec5d687d94c5afe5cf1632445e1df",
+    "seegson-contract.mjs": "ffe934418c967dfd6627745502a3a998d754f6d4eccccf9250de08ba2b15e0b0",
+    "sensing-view.mjs": "4304fece6c93ddc6949275362720d1e94858158971db03573d8a924e9aaefbd1",
+    "sensing.mjs": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407",
+    "sentry.mjs": "363f34ab9ae895d755a1db0e60941817e2cc7256f9a47c20cebca0d89a777e54",
+    "smartgun-crew.mjs": "a1570f324b0c6475c1cc715679c12b5cfc8889c1568a64619a3a89c1b74ba471",
+    "spitter-art.mjs": "d03b773510d5926b66ca659943badb0f4d72bf2f4832b68a52f60200c1e097d5",
+    "success-stats.mjs": "28781ab2b6d09536c5b0b8d3449c6e749d04a70c49597685d4e1e0f456eae1d3",
+    "survival-sector.mjs": "ee332544246a8c78b8f1f48bf695c39dafb143bb00504b629a263adb8f6e7f47",
+    "survival.mjs": "87e5b1e7fc5eccdfea14ee1c944ac466cecdcef6b3e4b52b57b56ff87601ba9a",
+    "tactical-targeting.mjs": "6fa92af53bfaf13fa9ddbc2aec699ec22df861072c1c0e33b2cdf3772bbf8adb",
+    "terrain-cache.mjs": "9a95da89e403beee6ebf7b934985b2bb5bfedad29cda9ebd5054b9e209509161",
+    "utility-art.mjs": "fb2f88aea710f5df592aff0c4c975f8375b922a95c10b037137cad15e9bbfa33",
+    "utility-evolutions.mjs": "0f75ec3c69eed07e45335a973161ff186c2603ed41e6167aeea17354e025f72d",
+    "view.mjs": "820e20a7e000aba18dbe1300ac0573e2993df5f65cc0378dcaddbef0e553c9e7",
+    "warrior.mjs": "16ff6ecac36e4fbcbed06915eb30477595494a6b40722936d91b2bd7e8a75d88",
+    "weapon-evolutions.mjs": "54aad275db3daf820ca0771b1a37111f22772b4d8952f4e43e5a3021f67f6cbb",
+    "world-auriga.mjs": "74977d8eac295fe8095ad5a6e43e8cd5b8b8adc275e107648358ee09262a5094",
+    "world-contacts.mjs": "57efc7a628e36740af137574c5c4140f19c3335b1646ab8551decf742c0bff3a",
+    "world-engine.mjs": "7e0180717a2a44cfc3a3695adfb8ed7f163d11b7826336f809f7f2b3edabe04d",
+    "world-hadley.mjs": "044175c7fed3aad70b9a335aa7ddd3b47772f281daea2022c2ab38d57b40e1b3",
+    "world-horde.mjs": "fb3517ce0184bd9517d06410775a5200c534203f4ccafe36723fd3bd20b090b2",
+    "world-prometheus.mjs": "71f14d0638944970b144876857dc8953de706830154d55eaba2dd6b35c80a509",
+    "world-renaissance.mjs": "6f8bbfc1953d5e9c65f6308b656ac2dab2bcefd538982587200826cd5734b40a",
+    "world-render.mjs": "4ada8e769a4be374e33236f33f5380568a7ed771224172fec5685a5e3dd6363e",
+    "world-romulus-huggers.mjs": "0fef72f125fbf79669dc8fdcb6799dd137c40509d6baad76175d0d4fdb95efdc",
+    "world-site-layout.mjs": "98b70d58ad6d7f813a9f545255ff6843dc50c8e49767532bcf148228225a2d0b",
+    "world-sites.mjs": "2a572b0ff742ffd3d0623cf6ceb746be94d7d90151d85fb9e633605f6b828ddf",
+    "world-swimmer.mjs": "4423ff30d5473956e94247c3a340aa73b60d50672bb3c177c2face3ced580dc6",
+    "world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "world-vehicles.mjs": "7df9daa3e2916dda86b1957d1f826483329e8968601c3b87c5c74a69ad9e63c2",
+    "world-view.mjs": "3ec37b28f388afa14331b1d8a989bdfaa49cc32cb302b034057b9c7098836c0e"
+  },
+  "changedDuringExecution": [],
+  "passed": 16,
+  "failed": 0
+}

@@ -1,3 +1,5 @@
+import {sentryIntegrity} from "./deployment-evolutions.mjs";
+
 export function loadSentrySprites() {
   const base = new Image();
   base.src = new URL("../assets/equipment/weapon_sentry/aliens_1986/tripod/fixed_000.png", import.meta.url);
@@ -38,5 +40,9 @@ export function drawSentry(ctx, sentry, sprites, tick) {
   ctx.fillRect(-12, -24, 24, 3);
   ctx.fillStyle = "#a3d6b8";
   ctx.fillRect(-12, -24, 24 * sentry.ammo / 45, 3);
+  if((sentry.corrosionTicks??0)>0){
+    ctx.fillStyle="#182422";ctx.fillRect(-12,-20,24,2);
+    ctx.fillStyle="#e4a364";ctx.fillRect(-12,-20,24*sentryIntegrity(sentry),2);
+  }
   ctx.restore();
 }

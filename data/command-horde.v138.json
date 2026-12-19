@@ -1,0 +1,2740 @@
+{
+  "version": "1.38",
+  "node": "v24.22.3",
+  "hashes": {
+    "world-squad": "e854a35654c11862b2fb2effda204b6e2852f62423d33f56a6d340f2d48cea18",
+    "world-engine": "e128dcc2b29171e0cbea469ceef7f505603649664aa1f7b9ed99b779bb7a970a",
+    "world-horde": "9411fdd16ad076ad558fd858839ae6e67568404b17815c82af32dd79f7f7f049",
+    "world-freight": "44d32488d064aa21769037deb1face97a436457cf6176046fb434c6f44ca64e4",
+    "world-vehicles": "2d21fadfc197d79102726ef9e9b57a8d4ec42cd1f0f200abbbf7f3b52c8e0a28",
+    "world-specialists": "af298df40dfccb7deae8ce72e795a835590be410af0c028810633ef76811f003",
+    "world-base": "26ece9bfa48f696d0c2034174ffded78f446e434eec315be93b9047a6df007af",
+    "world-defense": "e722c4da91bf4d99f3cc8a6bb611c771ea40fedebae47c866ba2503a34c83faa",
+    "world-pack": "dda6f0e25ceb951dc82140e4151d5890b35d86d3820e126fef67e9ced5b049d8",
+    "world-contacts": "29d7e603b621d729a00e0c5d357722fe2bfef07e983a8a7bd2f313602af4f7c5"
+  },
+  "method": "Expédition de survie de Hadley. Même trajet à pied sur trois graines, en solo puis avec trois ou six recrues en ordre Suivre. Premier choix de niveau ou de coffre. Secours à portée. Reprise depuis une vraie sauvegarde toutes les trois minutes.",
+  "limits": "Simulation avec accès aux positions des contacts. Aucun soin injecté. Les fréquences indiquent les pas de simulation par seconde. Aucun rendu ni joueur humain.",
+  "historyColumns": [
+    "seconds",
+    "level",
+    "hp",
+    "marineHpIfRecruited",
+    "medicHpIfRecruited",
+    "scoutHpIfRecruited",
+    "engineerHpIfRecruited",
+    "syntheticHpIfRecruited",
+    "pilotHpIfRecruited"
+  ],
+  "rows": [
+    {
+      "seed": 11,
+      "formation": null,
+      "crew": 0,
+      "hz": 30,
+      "result": "lost",
+      "seconds": 128,
+      "level": 6,
+      "kills": 94,
+      "hp": 0,
+      "netLoss": 132,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 0,
+      "longestHold": 0,
+      "distanceToPad": 13.09,
+      "checkpoints": 0,
+      "history": []
+    },
+    {
+      "seed": 11,
+      "formation": "file",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1537,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.15,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "file",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2163,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "line",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1547,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "line",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1979,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.12,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1539,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.12,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2106,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": null,
+      "crew": 0,
+      "hz": 30,
+      "result": "lost",
+      "seconds": 248,
+      "level": 9,
+      "kills": 208,
+      "hp": 0,
+      "netLoss": 116,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 0,
+      "longestHold": 0,
+      "distanceToPad": 13.18,
+      "checkpoints": 1,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "file",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1232,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.06,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "file",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1843,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.12,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "line",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1828,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1047,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.14,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "line",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1667,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.14,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1823,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1602,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1828,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1913,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.12,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": null,
+      "crew": 0,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 8,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.08,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ],
+        [
+          360,
+          12,
+          100
+        ],
+        [
+          540,
+          15,
+          100
+        ],
+        [
+          720,
+          18,
+          100
+        ],
+        [
+          900,
+          21,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "file",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 84,
+      "shotsByCompanions": 1535,
+      "rescues": 11,
+      "worstDown": 3,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          40,
+          30,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          48,
+          39,
+          40
+        ],
+        [
+          900,
+          21,
+          100,
+          80,
+          54,
+          64
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "file",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1824,
+      "hp": 100,
+      "netLoss": 27,
+      "shotsByCompanions": 2770,
+      "rescues": 14,
+      "worstDown": 5,
+      "evacuated": 2,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.08,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          30,
+          22,
+          40,
+          31,
+          0,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          29,
+          29,
+          22,
+          28,
+          29,
+          1
+        ],
+        [
+          900,
+          21,
+          100,
+          45,
+          7,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "line",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1322,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "line",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1824,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2359,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.13,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          78
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          79
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1824,
+      "hp": 100,
+      "netLoss": 20,
+      "shotsByCompanions": 1401,
+      "rescues": 2,
+      "worstDown": 1,
+      "evacuated": 2,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.09,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          42,
+          0,
+          24
+        ],
+        [
+          720,
+          18,
+          100,
+          42,
+          0,
+          24
+        ],
+        [
+          900,
+          21,
+          100,
+          42,
+          0,
+          24
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 30,
+      "result": "complete",
+      "seconds": 949,
+      "level": 22,
+      "kills": 1871,
+      "hp": 100,
+      "netLoss": 21,
+      "shotsByCompanions": 2317,
+      "rescues": 2,
+      "worstDown": 4,
+      "evacuated": 2,
+      "attempts": 2,
+      "longestHold": 30,
+      "distanceToPad": 0.13,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          39,
+          37,
+          33,
+          35,
+          51,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          63,
+          45,
+          49,
+          51,
+          67,
+          0
+        ],
+        [
+          900,
+          21,
+          100,
+          8,
+          17,
+          0,
+          14,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": null,
+      "crew": 0,
+      "hz": 60,
+      "result": "lost",
+      "seconds": 129,
+      "level": 6,
+      "kills": 97,
+      "hp": 0,
+      "netLoss": 126,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 0,
+      "longestHold": 0,
+      "distanceToPad": 13.13,
+      "checkpoints": 0,
+      "history": []
+    },
+    {
+      "seed": 11,
+      "formation": "file",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1457,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "file",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2244,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "line",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1495,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.04,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "line",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1985,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1466,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 11,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2180,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.04,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": null,
+      "crew": 0,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 8,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ],
+        [
+          360,
+          12,
+          100
+        ],
+        [
+          540,
+          15,
+          100
+        ],
+        [
+          720,
+          18,
+          100
+        ],
+        [
+          900,
+          21,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "file",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1821,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1499,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "file",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2172,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.05,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "line",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1826,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1092,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "line",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2148,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.01,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1821,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1530,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 7930,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1825,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2440,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": null,
+      "crew": 0,
+      "hz": 60,
+      "result": "lost",
+      "seconds": 889,
+      "level": 20,
+      "kills": 1496,
+      "hp": 0,
+      "netLoss": 314,
+      "shotsByCompanions": 0,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 0,
+      "attempts": 0,
+      "longestHold": 0,
+      "distanceToPad": 14.18,
+      "checkpoints": 4,
+      "history": [
+        [
+          180,
+          8,
+          100
+        ],
+        [
+          360,
+          12,
+          100
+        ],
+        [
+          540,
+          15,
+          100
+        ],
+        [
+          720,
+          18,
+          100
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "file",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 1428,
+      "rescues": 1,
+      "worstDown": 1,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          91,
+          72,
+          72
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "file",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 935,
+      "level": 22,
+      "kills": 1830,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 3041,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 2,
+      "longestHold": 30,
+      "distanceToPad": 0.01,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          59
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "line",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 21,
+      "shotsByCompanions": 1557,
+      "rescues": 3,
+      "worstDown": 1,
+      "evacuated": 3,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.03,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          35,
+          30,
+          10
+        ],
+        [
+          720,
+          18,
+          100,
+          59,
+          46,
+          50
+        ],
+        [
+          900,
+          21,
+          100,
+          91,
+          70,
+          74
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "line",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1822,
+      "hp": 100,
+      "netLoss": 0,
+      "shotsByCompanions": 2919,
+      "rescues": 0,
+      "worstDown": 0,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.04,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          74,
+          79,
+          84,
+          105,
+          70
+        ],
+        [
+          540,
+          15,
+          100,
+          100,
+          75,
+          80,
+          85,
+          95,
+          61
+        ],
+        [
+          720,
+          18,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          69
+        ],
+        [
+          900,
+          21,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "triangle",
+      "crew": 3,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1813,
+      "hp": 100,
+      "netLoss": 23,
+      "shotsByCompanions": 1543,
+      "rescues": 10,
+      "worstDown": 3,
+      "evacuated": 2,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          15,
+          0,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          40,
+          40,
+          0
+        ],
+        [
+          900,
+          21,
+          100,
+          38,
+          0,
+          40
+        ]
+      ]
+    },
+    {
+      "seed": 15849,
+      "formation": "triangle",
+      "crew": 6,
+      "hz": 60,
+      "result": "complete",
+      "seconds": 932,
+      "level": 22,
+      "kills": 1827,
+      "hp": 100,
+      "netLoss": 61,
+      "shotsByCompanions": 2422,
+      "rescues": 24,
+      "worstDown": 6,
+      "evacuated": 6,
+      "attempts": 1,
+      "longestHold": 30,
+      "distanceToPad": 0.02,
+      "checkpoints": 5,
+      "history": [
+        [
+          180,
+          8,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          360,
+          12,
+          100,
+          100,
+          75,
+          80,
+          85,
+          115,
+          80
+        ],
+        [
+          540,
+          15,
+          100,
+          40,
+          40,
+          40,
+          30,
+          0,
+          0
+        ],
+        [
+          720,
+          18,
+          100,
+          33,
+          40,
+          40,
+          40,
+          40,
+          0
+        ],
+        [
+          900,
+          21,
+          100,
+          28,
+          40,
+          40,
+          25,
+          34,
+          2
+        ]
+      ]
+    }
+  ],
+  "retryMethod": "Hors série. Pour les essais encore en cours à 17 min, même partie depuis le départ. Dès 15 min, le pilote marche vers le centre au-delà de 85 % du rayon de la plateforme, même si un contact est proche.",
+  "retries": []
+}

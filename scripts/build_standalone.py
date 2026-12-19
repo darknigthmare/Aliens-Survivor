@@ -24,6 +24,7 @@ OFFLINE_PAGES = {
     "index.html": "Aliens-Survivor.html",
     "expedition.html": "Aliens-Survivor-Expeditions.html",
     "galerie-marine.html": "Aliens-Survivor-Marine.html",
+    "galerie-creatures.html": "Aliens-Survivor-Creatures.html",
 }
 
 

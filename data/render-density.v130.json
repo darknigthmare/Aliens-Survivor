@@ -1,0 +1,107 @@
+{
+  "version": "v1.30",
+  "artMode": "painted draft sprites",
+  "browser": "Chromium 156.0.8078.79 headless",
+  "franchise": true,
+  "cpus": 5,
+  "availableParallelism": 4,
+  "cpuQuota": "400000 100000",
+  "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "linux",
+  "viewport": "1280×900, DPR 1",
+  "scope": "Simulation + rendu Canvas 2D, registre franchise immortels dans un rayon de 900 px. Chromium sans écran, machine Cloud, pas de machine de référence.",
+  "limits": [
+    "One stationary Cloud sample per density, not an A/B comparison or target-device guarantee.",
+    "Submit timers measure JavaScript commands, not complete raster/GPU work. CDP heap is JavaScript heap, not total RAM.",
+    "Synthetic immortal stress fixture, not a balance playtest."
+  ],
+  "rows": [
+    {
+      "requested": 100,
+      "placed": 100,
+      "tickStart": 156,
+      "tickEnd": 637,
+      "frames": 474,
+      "fps": 59.1,
+      "meanFrameMs": 16.91,
+      "p95FrameMs": 16.8,
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "actualEnemies": {
+        "start": 105,
+        "end": 102
+      },
+      "meanSimulationSubmitMs": 0.2841772151883016,
+      "meanRenderSubmitMs": 1.8687763713685333,
+      "cdp": {
+        "taskMs": 4435.23,
+        "scriptMs": 1060.2710000000002,
+        "heapStartBytes": 5501280,
+        "heapEndBytes": 5202604
+      },
+      "holds60": true,
+      "holds30": true,
+      "errors": []
+    },
+    {
+      "requested": 500,
+      "placed": 500,
+      "tickStart": 146,
+      "tickEnd": 630,
+      "frames": 236,
+      "fps": 29.3,
+      "meanFrameMs": 34.18,
+      "p95FrameMs": 50,
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "actualEnemies": {
+        "start": 495,
+        "end": 484
+      },
+      "meanSimulationSubmitMs": 2.145338983061897,
+      "meanRenderSubmitMs": 6.285593220348454,
+      "cdp": {
+        "taskMs": 8006.295000000002,
+        "scriptMs": 2009.118,
+        "heapStartBytes": 8632148,
+        "heapEndBytes": 8238464
+      },
+      "holds60": false,
+      "holds30": false,
+      "errors": []
+    },
+    {
+      "requested": 1500,
+      "placed": 1500,
+      "tickStart": 138,
+      "tickEnd": 586,
+      "frames": 76,
+      "fps": 9.3,
+      "meanFrameMs": 107.23,
+      "p95FrameMs": 133.3,
+      "canvas": {
+        "width": 882,
+        "height": 620
+      },
+      "actualEnemies": {
+        "start": 1480,
+        "end": 1449
+      },
+      "meanSimulationSubmitMs": 18.75789473691073,
+      "meanRenderSubmitMs": 15.461842105258256,
+      "cdp": {
+        "taskMs": 8027.426,
+        "scriptMs": 2570.245,
+        "heapStartBytes": 10525612,
+        "heapEndBytes": 10789380
+      },
+      "holds60": false,
+      "holds30": false,
+      "errors": []
+    }
+  ]
+}

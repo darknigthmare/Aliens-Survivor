@@ -1,0 +1,443 @@
+{
+  "version": "v1.29",
+  "baselineCommit": "6faec6e",
+  "machine": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "node": "v24.22.3"
+  },
+  "scope": "Simulation only; one Cloud machine, no Canvas/browser/mobile/reference hardware; normal enemy limits unchanged. Existing density helper keeps player/enemy HP high but expiring/exploding contacts can leave the scene.",
+  "commands": [
+    "node scripts/bench_density.mjs 2400 --franchise",
+    "node /tmp/aliens-compare-v128.mjs"
+  ],
+  "franchiseMeasurements": {
+    "before": {
+      "version": "v1.26",
+      "node": "v24.22.3",
+      "ticks": 2400,
+      "population": "mélange des ennemis fr_ (hors nacelles), comportements d'archétype actifs",
+      "budgetMsP95": 4.167,
+      "enemyCap": 180,
+      "survivalEnemyCap": 260,
+      "scope": "Simulation seule, une machine, sans rendu Canvas ni navigateur. Ne vaut pas mesure sur matériel cible.",
+      "rows": [
+        {
+          "requested": 100,
+          "measured": 101,
+          "meanMs": 0.271,
+          "p95Ms": 0.6,
+          "maxMs": 12.314,
+          "withinBudget": true
+        },
+        {
+          "requested": 180,
+          "measured": 172,
+          "meanMs": 0.331,
+          "p95Ms": 0.565,
+          "maxMs": 4.658,
+          "withinBudget": true
+        },
+        {
+          "requested": 260,
+          "measured": 246,
+          "meanMs": 0.513,
+          "p95Ms": 0.872,
+          "maxMs": 37.367,
+          "withinBudget": true
+        },
+        {
+          "requested": 500,
+          "measured": 472,
+          "meanMs": 0.855,
+          "p95Ms": 1.243,
+          "maxMs": 3.437,
+          "withinBudget": true
+        },
+        {
+          "requested": 1500,
+          "measured": 1414,
+          "meanMs": 2.848,
+          "p95Ms": 4.031,
+          "maxMs": 31.883,
+          "withinBudget": true
+        }
+      ],
+      "largestWithinBudget": 1414
+    },
+    "after": {
+      "version": "v1.26",
+      "node": "v24.22.3",
+      "ticks": 2400,
+      "population": "mélange des ennemis fr_ (hors nacelles), comportements d'archétype actifs",
+      "budgetMsP95": 4.167,
+      "enemyCap": 180,
+      "survivalEnemyCap": 260,
+      "scope": "Simulation seule, une machine, sans rendu Canvas ni navigateur. Ne vaut pas mesure sur matériel cible.",
+      "rows": [
+        {
+          "requested": 100,
+          "measured": 101,
+          "meanMs": 0.194,
+          "p95Ms": 0.429,
+          "maxMs": 2.979,
+          "withinBudget": true
+        },
+        {
+          "requested": 180,
+          "measured": 172,
+          "meanMs": 0.275,
+          "p95Ms": 0.463,
+          "maxMs": 3.827,
+          "withinBudget": true
+        },
+        {
+          "requested": 260,
+          "measured": 246,
+          "meanMs": 0.394,
+          "p95Ms": 0.647,
+          "maxMs": 14.29,
+          "withinBudget": true
+        },
+        {
+          "requested": 500,
+          "measured": 472,
+          "meanMs": 0.735,
+          "p95Ms": 1.108,
+          "maxMs": 3.731,
+          "withinBudget": true
+        },
+        {
+          "requested": 1500,
+          "measured": 1414,
+          "meanMs": 2.128,
+          "p95Ms": 3.105,
+          "maxMs": 12.784,
+          "withinBudget": true
+        }
+      ],
+      "largestWithinBudget": 1414
+    },
+    "before-repeat": {
+      "version": "v1.26",
+      "node": "v24.22.3",
+      "ticks": 2400,
+      "population": "mélange des ennemis fr_ (hors nacelles), comportements d'archétype actifs",
+      "budgetMsP95": 4.167,
+      "enemyCap": 180,
+      "survivalEnemyCap": 260,
+      "scope": "Simulation seule, une machine, sans rendu Canvas ni navigateur. Ne vaut pas mesure sur matériel cible.",
+      "rows": [
+        {
+          "requested": 100,
+          "measured": 101,
+          "meanMs": 0.218,
+          "p95Ms": 0.475,
+          "maxMs": 3.33,
+          "withinBudget": true
+        },
+        {
+          "requested": 180,
+          "measured": 172,
+          "meanMs": 0.34,
+          "p95Ms": 0.584,
+          "maxMs": 3.325,
+          "withinBudget": true
+        },
+        {
+          "requested": 260,
+          "measured": 246,
+          "meanMs": 0.427,
+          "p95Ms": 0.73,
+          "maxMs": 6.734,
+          "withinBudget": true
+        },
+        {
+          "requested": 500,
+          "measured": 472,
+          "meanMs": 0.92,
+          "p95Ms": 1.325,
+          "maxMs": 18.127,
+          "withinBudget": true
+        },
+        {
+          "requested": 1500,
+          "measured": 1414,
+          "meanMs": 2.954,
+          "p95Ms": 4.348,
+          "maxMs": 37.086,
+          "withinBudget": false
+        }
+      ],
+      "largestWithinBudget": 472
+    },
+    "after-repeat": {
+      "version": "v1.26",
+      "node": "v24.22.3",
+      "ticks": 2400,
+      "population": "mélange des ennemis fr_ (hors nacelles), comportements d'archétype actifs",
+      "budgetMsP95": 4.167,
+      "enemyCap": 180,
+      "survivalEnemyCap": 260,
+      "scope": "Simulation seule, une machine, sans rendu Canvas ni navigateur. Ne vaut pas mesure sur matériel cible.",
+      "rows": [
+        {
+          "requested": 100,
+          "measured": 101,
+          "meanMs": 0.187,
+          "p95Ms": 0.431,
+          "maxMs": 2.329,
+          "withinBudget": true
+        },
+        {
+          "requested": 180,
+          "measured": 172,
+          "meanMs": 0.323,
+          "p95Ms": 0.56,
+          "maxMs": 13.753,
+          "withinBudget": true
+        },
+        {
+          "requested": 260,
+          "measured": 246,
+          "meanMs": 0.371,
+          "p95Ms": 0.654,
+          "maxMs": 3.529,
+          "withinBudget": true
+        },
+        {
+          "requested": 500,
+          "measured": 472,
+          "meanMs": 0.733,
+          "p95Ms": 1.108,
+          "maxMs": 4.088,
+          "withinBudget": true
+        },
+        {
+          "requested": 1500,
+          "measured": 1414,
+          "meanMs": 2.142,
+          "p95Ms": 3.175,
+          "maxMs": 29.45,
+          "withinBudget": true
+        }
+      ],
+      "largestWithinBudget": 1414
+    }
+  },
+  "profile": {
+    "source": "6faec6e",
+    "count": 1500,
+    "ticks": 5000,
+    "selfTimeSamples": [
+      {
+        "function": "fits",
+        "file": "core.mjs",
+        "line": 196,
+        "selfTimeMs": 2709.6
+      },
+      {
+        "function": "step",
+        "file": "core.mjs",
+        "line": 1380,
+        "selfTimeMs": 2172.2
+      },
+      {
+        "function": "stepSquad",
+        "file": "human-squad.mjs",
+        "line": 51,
+        "selfTimeMs": 1971.7
+      },
+      {
+        "function": "coverPoint",
+        "file": "human-squad.mjs",
+        "line": 42,
+        "selfTimeMs": 1840.6
+      },
+      {
+        "function": "",
+        "file": "human-squad.mjs",
+        "line": 23,
+        "selfTimeMs": 1820.6
+      },
+      {
+        "function": "squadOf",
+        "file": "human-squad.mjs",
+        "line": 22,
+        "selfTimeMs": 1065.5
+      },
+      {
+        "function": "stepRoster",
+        "file": "franchise-roster.mjs",
+        "line": 159,
+        "selfTimeMs": 835.5
+      },
+      {
+        "function": "",
+        "file": "aliens-profile-v128.mjs",
+        "line": 0,
+        "selfTimeMs": 707.2
+      },
+      {
+        "function": "",
+        "file": "human-squad.mjs",
+        "line": 23,
+        "selfTimeMs": 428.3
+      },
+      {
+        "function": "fits",
+        "file": "core.mjs",
+        "line": 196,
+        "selfTimeMs": 389.5
+      },
+      {
+        "function": "dist",
+        "file": "core.mjs",
+        "line": 191,
+        "selfTimeMs": 373.2
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "line": 0,
+        "selfTimeMs": 365.3
+      },
+      {
+        "function": "clearLine",
+        "file": "core.mjs",
+        "line": 1518,
+        "selfTimeMs": 315.0
+      },
+      {
+        "function": "isRoster",
+        "file": "franchise-roster.mjs",
+        "line": 117,
+        "selfTimeMs": 224.9
+      },
+      {
+        "function": "heroEnemySpeedFactor",
+        "file": "heroes.mjs",
+        "line": 196,
+        "selfTimeMs": 158.6
+      }
+    ]
+  },
+  "saveEquivalence": {
+    "baseline": "6faec6e",
+    "rows": [
+      {
+        "franchise": false,
+        "count": 1,
+        "ticks": 600,
+        "saveSha256": "2047fcb7afe374531329821dc2c70ea53c9d775f7f824d2ce39ddc81b578d33b"
+      },
+      {
+        "franchise": false,
+        "count": 100,
+        "ticks": 600,
+        "saveSha256": "1859515f2746550f60c66ea89db9b2c9ba24f77a14a1c28e500fb60f80b7e886"
+      },
+      {
+        "franchise": false,
+        "count": 500,
+        "ticks": 600,
+        "saveSha256": "874a53103d6e2aa2c18a0f6bef3c5e55ebe87f8c09d4dcc7176ae6d335788ba3"
+      },
+      {
+        "franchise": false,
+        "count": 1500,
+        "ticks": 600,
+        "saveSha256": "7d3ea187cf083b664e15059bfebead0d2cb375ee8aa85dcd365b829684da31ac"
+      },
+      {
+        "franchise": true,
+        "count": 1,
+        "ticks": 600,
+        "saveSha256": "a493c2ff63cdbe8c72f1fb3421721c624794f68cf4bb9199a6603b5b78ead8e6"
+      },
+      {
+        "franchise": true,
+        "count": 100,
+        "ticks": 600,
+        "saveSha256": "3241f8fc313f641d1a3e831c125f527375fed3a7ae2679844d510d8e5707579e"
+      },
+      {
+        "franchise": true,
+        "count": 500,
+        "ticks": 600,
+        "saveSha256": "f845dc6bf45299ca3b8aa8c9757f8dc364d12fca1aacef2edf68234933883a12"
+      },
+      {
+        "franchise": true,
+        "count": 1500,
+        "ticks": 600,
+        "saveSha256": "470c232417ec88bb0cc7f5edc2b39ba81c10dffa3fe1e94e8aa558730641ae3b"
+      },
+      {
+        "seed": 3,
+        "weaponId": "weapon_m41a",
+        "ticks": 1800,
+        "saveSha256": "6fec199be388ed264cd7347d0e4fdcda5625d402c160d0d39c04a37e33a2c1fd"
+      },
+      {
+        "seed": 3,
+        "weaponId": "weapon_m56",
+        "ticks": 1800,
+        "saveSha256": "22fe1b3edf603a14080219528744af8b4776e42b3b09910590595763c192a2b5"
+      },
+      {
+        "seed": 3,
+        "weaponId": "weapon_grenades",
+        "ticks": 1800,
+        "saveSha256": "12f120d5e1bd17cc21c44ddf83edf29a6f3348c95d29a24de2d99f4b5360885f"
+      },
+      {
+        "seed": 199,
+        "weaponId": "weapon_m41a",
+        "ticks": 1800,
+        "saveSha256": "d627cbe0bf46c5a054aec19f61b3ef135a09e98dd951f647806b0e29899b5b4f"
+      },
+      {
+        "seed": 199,
+        "weaponId": "weapon_m56",
+        "ticks": 1800,
+        "saveSha256": "7689a349bd7380c6d52606f36697c014e7af24b580ccc944f4835e417a09da2b"
+      },
+      {
+        "seed": 199,
+        "weaponId": "weapon_grenades",
+        "ticks": 1800,
+        "saveSha256": "1d9e8c40503636d974d691fe1398cc54e37b14f13dadfa6a3d6032b8886ded24"
+      },
+      {
+        "seed": 8871,
+        "weaponId": "weapon_m41a",
+        "ticks": 1800,
+        "saveSha256": "9da19fddc2c620ef1145613e802d7f6fbe4c69f47ab5f3eabbf82d431b947f0f"
+      },
+      {
+        "seed": 8871,
+        "weaponId": "weapon_m56",
+        "ticks": 1800,
+        "saveSha256": "e4307231457d59cc22b047adef16acc8d18aea356af3043d1b2c2892c8b068fa"
+      },
+      {
+        "seed": 8871,
+        "weaponId": "weapon_grenades",
+        "ticks": 1800,
+        "saveSha256": "77ab35ddda65ecc66e9795705cc16d34f55cf405c8cea3492d5d0f7cb07f35fe"
+      }
+    ]
+  },
+  "independentQa": {
+    "fitsExactComparisons": 1005733,
+    "squadExactComparisons": 25000,
+    "scope": "Checked independently against the source before optimization; boundaries, non-finite inputs, negative radii and live squad movement/deaths included."
+  },
+  "limitations": [
+    "No frame-rate claim: isolated simulation measurements only.",
+    "Only the Cloud machine was sampled, timings fluctuate.",
+    "Full renderer, asset caches and authored film art are separate changes measured by parent.",
+    "No new character, sprite or 1:1 approval is established by these checks."
+  ]
+}

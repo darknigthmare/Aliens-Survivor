@@ -2,8 +2,8 @@
   "scope": "Sprites xéno visibles dans les comportements déjà présents",
   "date": "2026-12-04",
   "requestedIndependentPngCount": 19,
-  "deliveredNewXenoPngCount": 0,
-  "integrationStatus": "pending_assets",
+  "deliveredNewXenoPngCount": 12,
+  "integrationStatus": "partial_three_film_creatures_and_warrior_v128",
   "entries": [
     {
       "id": "runner",
@@ -14,8 +14,8 @@
         "fury-coast",
         "fury-foundry"
       ],
-      "status": "missing",
-      "currentRendering": "Guerrier Aliens 1986, prowl_a/prowl_b",
+      "status": "partially_integrated",
+      "currentRendering": "Species-specific authored draft poses, with an explicit incomplete animation cycle.",
       "sourceEvidence": [
         "prototype/world-sites.mjs",
         "prototype/world-render.mjs"
@@ -28,8 +28,8 @@
       "onePosePerFile": true,
       "projection": "Vue oblique de jeu, vers l’est. Les vues des autres directions restent à produire et auditer.",
       "pivotXY": [
-        0.5,
-        0.68
+        0.36,
+        0.74
       ],
       "proposedWorldWidthMetres": 4.1,
       "runtimePlan": "Appliquer une variante visuelle selon worldId, garder le kind et les identifiants de sauvegarde existants. Sélectionner la pose selon déplacement réel.",
@@ -38,19 +38,35 @@
           "pose": "alert",
           "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
           "description": "Appuis immobiles, tête orientée vers la droite. Corps et queue entièrement visibles.",
-          "status": "missing",
-          "generationStatus": "moderation_blocked",
-          "runtimeStatus": "planned",
-          "generationRole": "base_image"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "base_image",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "moderation_blocked",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "stalk_a",
           "path": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
           "description": "Premier appui de traque vers la droite, avec appui avant opposé à la jambe arrière.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "passing",
@@ -59,7 +75,15 @@
           "status": "missing",
           "generationStatus": "not_attempted",
           "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "stalk_b",
@@ -68,24 +92,44 @@
           "status": "missing",
           "generationStatus": "not_attempted",
           "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         }
       ],
-      "artStatus": "missing",
-      "runtimeIntegrationStatus": "pending_assets",
-      "fidelityStatus": "not_assessed_no_assets",
+      "artStatus": "generated_prototype_art",
+      "runtimeIntegrationStatus": "integrated_v128",
+      "fidelityStatus": "pending_art_approval",
       "referenceIds": [
         "neca_dog_alien_big_chap"
       ],
       "generation": {
-        "status": "base_image_moderation_blocked",
-        "confirmedBlockedDistinctBaseImageCount": 1,
-        "basePose": "alert",
-        "generatedFileCount": 0,
+        "status": "partial_refused_v128",
+        "generatedFileCount": 2,
         "plannedPoseCount": 4,
-        "derivedPoseCount": 3,
-        "derivedPoseGenerationStatus": "not_attempted"
-      }
+        "historyManifest": "data/runner-art.v128.json"
+      },
+      "generationHistory": [
+        {
+          "version": "1.22",
+          "generation": {
+            "status": "base_image_moderation_blocked",
+            "confirmedBlockedDistinctBaseImageCount": 1,
+            "basePose": "alert",
+            "generatedFileCount": 0,
+            "plannedPoseCount": 4,
+            "derivedPoseCount": 3,
+            "derivedPoseGenerationStatus": "not_attempted"
+          }
+        }
+      ],
+      "productionManifest": "data/runner-art.v128.json"
     },
     {
       "id": "big_chap",
@@ -96,7 +140,7 @@
         "nostromo-b"
       ],
       "status": "missing",
-      "currentRendering": "Guerrier Aliens 1986, prowl_a/prowl_b",
+      "currentRendering": "Species-specific procedural silhouette; no 1979 sprite available.",
       "sourceEvidence": [
         "prototype/world-sites.mjs",
         "prototype/world-render.mjs"
@@ -122,7 +166,15 @@
           "status": "missing",
           "generationStatus": "moderation_blocked",
           "runtimeStatus": "planned",
-          "generationRole": "base_image"
+          "generationRole": "base_image",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "moderation_blocked",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "stalk_a",
@@ -131,7 +183,15 @@
           "status": "missing",
           "generationStatus": "not_attempted",
           "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "passing",
@@ -140,7 +200,15 @@
           "status": "missing",
           "generationStatus": "not_attempted",
           "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "stalk_b",
@@ -149,25 +217,45 @@
           "status": "missing",
           "generationStatus": "not_attempted",
           "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         }
       ],
       "artStatus": "missing",
-      "runtimeIntegrationStatus": "pending_assets",
+      "runtimeIntegrationStatus": "procedural_fallback_v128",
       "fidelityStatus": "not_assessed_no_assets",
       "referenceIds": [
         "academy_alien_headpiece",
         "neca_dog_alien_big_chap"
       ],
       "generation": {
-        "status": "base_image_moderation_blocked",
-        "confirmedBlockedDistinctBaseImageCount": 1,
-        "basePose": "alert",
+        "status": "base_image_moderation_blocked_v128",
         "generatedFileCount": 0,
         "plannedPoseCount": 4,
-        "derivedPoseCount": 3,
-        "derivedPoseGenerationStatus": "not_attempted"
-      }
+        "historyManifest": "data/big-chap-art.v128.json"
+      },
+      "generationHistory": [
+        {
+          "version": "1.22",
+          "generation": {
+            "status": "base_image_moderation_blocked",
+            "confirmedBlockedDistinctBaseImageCount": 1,
+            "basePose": "alert",
+            "generatedFileCount": 0,
+            "plannedPoseCount": 4,
+            "derivedPoseCount": 3,
+            "derivedPoseGenerationStatus": "not_attempted"
+          }
+        }
+      ],
+      "productionManifest": "data/big-chap-art.v128.json"
     },
     {
       "id": "protomorph",
@@ -177,8 +265,8 @@
       "sectors": [
         "p4-valley"
       ],
-      "status": "missing",
-      "currentRendering": "Guerrier Aliens 1986, prowl_a/prowl_b",
+      "status": "integrated",
+      "currentRendering": "Species-specific authored draft poses, with an explicit incomplete animation cycle.",
       "sourceEvidence": [
         "prototype/world-sites.mjs",
         "prototype/world-render.mjs"
@@ -191,8 +279,8 @@
       "onePosePerFile": true,
       "projection": "Vue oblique de jeu, vers l’est. Les vues des autres directions restent à produire et auditer.",
       "pivotXY": [
-        0.5,
-        0.68
+        0.52,
+        0.81
       ],
       "proposedWorldWidthMetres": 3.7,
       "runtimePlan": "Appliquer une variante visuelle selon worldId, garder le kind et les identifiants de sauvegarde existants. Sélectionner la pose selon déplacement réel.",
@@ -201,54 +289,98 @@
           "pose": "alert",
           "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
           "description": "Appuis immobiles, tête orientée vers la droite. Corps et queue entièrement visibles.",
-          "status": "missing",
-          "generationStatus": "moderation_blocked",
-          "runtimeStatus": "planned",
-          "generationRole": "base_image"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "base_image",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "moderation_blocked",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "stalk_a",
           "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
           "description": "Premier appui de traque vers la droite, avec appui avant opposé à la jambe arrière.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "passing",
           "path": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
           "description": "Appui intermédiaire de la même démarche, bassin et point au sol identiques.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "stalk_b",
           "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png",
           "description": "Appuis inversés par rapport à stalk_a, même projection et échelle.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         }
       ],
-      "artStatus": "missing",
-      "runtimeIntegrationStatus": "pending_assets",
-      "fidelityStatus": "not_assessed_no_assets",
+      "artStatus": "generated_prototype_art",
+      "runtimeIntegrationStatus": "integrated_v128",
+      "fidelityStatus": "pending_art_approval",
       "referenceIds": [
         "mpc_covenant"
       ],
       "generation": {
-        "status": "base_image_moderation_blocked",
-        "confirmedBlockedDistinctBaseImageCount": 1,
-        "basePose": "alert",
-        "generatedFileCount": 0,
+        "status": "complete_draft_v128",
+        "generatedFileCount": 4,
         "plannedPoseCount": 4,
-        "derivedPoseCount": 3,
-        "derivedPoseGenerationStatus": "not_attempted"
-      }
+        "historyManifest": "data/protomorph-art.v128.json"
+      },
+      "generationHistory": [
+        {
+          "version": "1.22",
+          "generation": {
+            "status": "base_image_moderation_blocked",
+            "confirmedBlockedDistinctBaseImageCount": 1,
+            "basePose": "alert",
+            "generatedFileCount": 0,
+            "plannedPoseCount": 4,
+            "derivedPoseCount": 3,
+            "derivedPoseGenerationStatus": "not_attempted"
+          }
+        }
+      ],
+      "productionManifest": "data/protomorph-art.v128.json"
     },
     {
       "id": "stompy",
@@ -258,8 +390,8 @@
       "sectors": [
         "sev-med"
       ],
-      "status": "missing",
-      "currentRendering": "Guerrier Aliens 1986, prowl_a/prowl_b",
+      "status": "partially_integrated",
+      "currentRendering": "Species-specific authored draft poses, with an explicit incomplete animation cycle.",
       "sourceEvidence": [
         "prototype/world-sites.mjs",
         "prototype/world-render.mjs"
@@ -272,8 +404,8 @@
       "onePosePerFile": true,
       "projection": "Vue oblique de jeu, vers l’est. Les vues des autres directions restent à produire et auditer.",
       "pivotXY": [
-        0.5,
-        0.68
+        0.55,
+        0.75
       ],
       "proposedWorldWidthMetres": 3.65,
       "runtimePlan": "Appliquer une variante visuelle selon worldId, garder le kind et les identifiants de sauvegarde existants. Sélectionner la pose selon déplacement réel.",
@@ -282,19 +414,35 @@
           "pose": "alert",
           "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
           "description": "Appuis immobiles, tête orientée vers la droite. Corps et queue entièrement visibles.",
-          "status": "missing",
-          "generationStatus": "moderation_blocked",
-          "runtimeStatus": "planned",
-          "generationRole": "base_image"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "base_image",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "moderation_blocked",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "stalk_a",
           "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
           "description": "Premier appui de traque vers la droite, avec appui avant opposé à la jambe arrière.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "passing",
@@ -303,45 +451,73 @@
           "status": "missing",
           "generationStatus": "not_attempted",
           "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         },
         {
           "pose": "stalk_b",
           "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_b.png",
           "description": "Appuis inversés par rapport à stalk_a, même projection et échelle.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
-          "generationRole": "derived_pose"
+          "status": "integrated",
+          "generationStatus": "generated_v128",
+          "runtimeStatus": "integrated_v128",
+          "generationRole": "derived_pose",
+          "history": [
+            {
+              "version": "1.22",
+              "status": "missing",
+              "generationStatus": "not_attempted",
+              "runtimeStatus": "planned"
+            }
+          ]
         }
       ],
-      "artStatus": "missing",
-      "runtimeIntegrationStatus": "pending_assets",
-      "fidelityStatus": "not_assessed_no_assets",
+      "artStatus": "generated_prototype_art",
+      "runtimeIntegrationStatus": "integrated_v128",
+      "fidelityStatus": "pending_art_approval",
       "referenceIds": [
         "ca_isolation_animation"
       ],
       "generation": {
-        "status": "base_image_moderation_blocked",
-        "confirmedBlockedDistinctBaseImageCount": 1,
-        "basePose": "alert",
-        "generatedFileCount": 0,
+        "status": "partial_refused_v128",
+        "generatedFileCount": 3,
         "plannedPoseCount": 4,
-        "derivedPoseCount": 3,
-        "derivedPoseGenerationStatus": "not_attempted"
-      }
+        "historyManifest": "data/stompy-art.v128.json"
+      },
+      "generationHistory": [
+        {
+          "version": "1.22",
+          "generation": {
+            "status": "base_image_moderation_blocked",
+            "confirmedBlockedDistinctBaseImageCount": 1,
+            "basePose": "alert",
+            "generatedFileCount": 0,
+            "plannedPoseCount": 4,
+            "derivedPoseCount": 3,
+            "derivedPoseGenerationStatus": "not_attempted"
+          }
+        }
+      ],
+      "productionManifest": "data/stompy-art.v128.json"
     },
     {
       "id": "warrior_remains",
       "label": "Chute et dépouille du Guerrier Aliens 1986",
-      "status": "missing",
+      "status": "integrated",
       "runtimeType": "warrior",
       "sourceEvidence": [
         "prototype/core.mjs",
         "prototype/warrior.mjs",
         "prototype/outpost-contacts.mjs"
       ],
-      "currentRendering": "Le Guerrier est retiré après sa mort. Le Drone des Archives dispose déjà de sprites collapse et grounded dédiés.",
+      "currentRendering": "Three cosmetic defeat poses (fall/collapse/grounded), retained at most 420 ticks with a cap of 24 bodies.",
       "sourceSizePx": [
         640,
         512
@@ -351,7 +527,7 @@
       "projection": "Vue oblique vers l’est, silhouette de Guerrier Aliens 1986, point au sol sous le bassin.",
       "pivotXY": [
         0.5,
-        0.77734375
+        0.85
       ],
       "proposedRuntimeHeightPx": 72,
       "runtimePlan": "Retenir une dépouille uniquement cosmétique, plafonnée et temporisée, avec migration des sauvegardes anciennes. Préserver collisions, acide et récompense XP actuels.",
@@ -366,41 +542,42 @@
           "pose": "fall",
           "path": "assets/enemies/xeno_warrior/aliens_1986/remains/fall.png",
           "description": "Perte des appuis et première chute.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
+          "status": "integrated",
+          "generationStatus": "generated_v127",
+          "runtimeStatus": "integrated_v127",
           "generationRole": "warrior_fall_pose"
         },
         {
           "pose": "collapse",
           "path": "assets/enemies/xeno_warrior/aliens_1986/remains/collapse.png",
           "description": "Corps en effondrement, queue suit le sol.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
+          "status": "integrated",
+          "generationStatus": "generated_v127",
+          "runtimeStatus": "integrated_v127",
           "generationRole": "warrior_fall_pose"
         },
         {
           "pose": "grounded",
           "path": "assets/enemies/xeno_warrior/aliens_1986/remains/grounded.png",
           "description": "Dépouille au sol, lecture de la tête, du thorax et de la queue.",
-          "status": "missing",
-          "generationStatus": "not_attempted",
-          "runtimeStatus": "planned",
+          "status": "integrated",
+          "generationStatus": "generated_v127",
+          "runtimeStatus": "integrated_v127",
           "generationRole": "warrior_fall_pose"
         }
       ],
-      "artStatus": "missing",
-      "runtimeIntegrationStatus": "pending_assets",
-      "fidelityStatus": "not_assessed_no_assets",
+      "artStatus": "generated_prototype_art",
+      "runtimeIntegrationStatus": "integrated_v127",
+      "fidelityStatus": "pending_art_approval",
       "referenceIds": [
         "sws_aliens_drone"
       ],
       "generation": {
-        "status": "not_attempted",
-        "generatedFileCount": 0,
+        "status": "generated_v127",
+        "generatedFileCount": 3,
         "plannedPoseCount": 3
-      }
+      },
+      "productionManifest": "data/warrior-death-art.v127.json"
     }
   ],
   "validationEvidence": {
@@ -438,11 +615,504 @@
     },
     "newImageVisualReview": "not_run_no_assets",
     "newImageRuntimeReview": "not_run_no_assets",
-    "fidelityAcceptance": "not_assessed_no_assets"
+    "fidelityAcceptance": "not_assessed_no_assets",
+    "v127FollowUp": {
+      "manifest": "data/warrior-death-art.v127.json",
+      "checks": [
+        "node prototype/warrior-remains.test.mjs",
+        "python3 scripts/validate_warrior_remains_v127.py"
+      ],
+      "fidelityAcceptance": "pending_art_approval"
+    },
+    "v128FollowUp": {
+      "manifest": "data/film-creature-integration.v128.json",
+      "newPngCount": 9,
+      "remainingIndependentPngCount": 7,
+      "fidelityAcceptance": "pending_art_approval"
+    }
   },
   "version": "1.22",
   "kind": "production_gap_audit",
-  "sprites": [],
+  "sprites": [
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "fall",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/fall.png",
+      "master": "masters/warrior_remains/v127/fall.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "7ec4432b6b631f314e9d57473865ebf64a0bf090254a5f51c2e66af5a880ad4f",
+      "masterSha256": "f17a882ad623412eeb8a31e4478e8b6e7ed5e89f4f30098da82c8cd16cc0f2c7",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        43,
+        162,
+        524,
+        435
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "collapse",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/collapse.png",
+      "master": "masters/warrior_remains/v127/collapse.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "012cf8d68c946c28bb0792e9c011a8dc17cb7644932ea5e12b2bf1fdf10985e8",
+      "masterSha256": "d4607437386297d8a472aa4c0c40015901f2641b50d3cdbb053e6cd37c66ade2",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        22,
+        252,
+        562,
+        437
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_warrior_1986",
+      "pose": "grounded",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/grounded.png",
+      "master": "masters/warrior_remains/v127/grounded.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "pivotXY": [
+        0.5,
+        0.85
+      ],
+      "sizePx": [
+        640,
+        512
+      ],
+      "sha256": "06ce09d47c46ceabb5a5af4f21c4978ea33dd8aab87edc34db24ca0def35fc0f",
+      "masterSha256": "e34bba9bd836c3b4d5e836cc92de93999a14ab978fafbee3b1d23f3427c66da4",
+      "masterSizePx": [
+        1402,
+        1122
+      ],
+      "visibleBoundingBoxPx": [
+        31,
+        274,
+        609,
+        423
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_runner_1992",
+      "pose": "alert",
+      "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+      "master": "masters/xeno_runner/v128/alert.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "requestedPivotXY": [
+        0.5,
+        0.68
+      ],
+      "visibleBoundingBoxPx": [
+        10,
+        175,
+        734,
+        577
+      ],
+      "masterVisibleBoundingBoxPx": [
+        17,
+        285,
+        1199,
+        943
+      ],
+      "boundingBoxThreshold": 64,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "f4f46b211fabdce51a477a82a76161dedd1e75bc40525b43f22dc097ea6e2089",
+      "masterSha256": "df398bc27fd01ea812ba70673b82c8b99751f67ddd00f587bcf6276947434973",
+      "quality": "generated_prototype_art",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_runner_1992",
+      "pose": "stalk_a",
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_a.png",
+      "master": "masters/xeno_runner/v128/stalk_a.png",
+      "facing": "east",
+      "projection": "authored_oblique",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "pivotXY": [
+        0.36,
+        0.74
+      ],
+      "requestedPivotXY": [
+        0.5,
+        0.68
+      ],
+      "visibleBoundingBoxPx": [
+        21,
+        169,
+        757,
+        569
+      ],
+      "masterVisibleBoundingBoxPx": [
+        34,
+        277,
+        1235,
+        929
+      ],
+      "boundingBoxThreshold": 64,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "8eb07aa5ead63fa64680520cf34160139611acb1ac50585cd20b8239980dc415",
+      "masterSha256": "9954e304e54ba72929698f59fafa6e229969bf8f4dfbd361829b73e6cfe54bf9",
+      "quality": "generated_prototype_art",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false,
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "pose": "alert",
+      "master": "masters/xeno_protomorph/v128/alert.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+      "generatedSource": "generated_images/exec-e8de5db7-4074-4436-80ad-b3465c93b9a2.png",
+      "masterSha256": "b74710514920afc881626f263b52017a64949c447e56510058a2a536ba7faeca",
+      "sha256": "081bd35edf321a259f5ca76c11aa0f62b6f2962b624ce18ce4a4fdeef8f101fd",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        23,
+        59,
+        620,
+        648
+      ],
+      "transparentPixels": 479217,
+      "footExtremaEstimatePx": [
+        {
+          "x": 306.5882352941176,
+          "y": 648
+        },
+        {
+          "x": 521.8028169014085,
+          "y": 609
+        }
+      ],
+      "estimatedPivotXY": [
+        0.539317091273129,
+        0.818359375
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Create one original painted HD 2D game sprite of the adult Protomorph Xenomorph specifically from Alien: Covenant (2017), using that film creature's anatomy, not the ridged-headed Warrior from Aliens (1986). Full creature including entire long tail, hands and feet within the image, no cropped parts. Smooth elongated domed head, lean muscular organic black-grey body, long non-human limbs and high angular haunches, long sinewy arms, slender elongated torso with exposed anatomical rib structure, long segmented tail curling behind, physical proportions and animal movement characteristic of Covenant's adult Xenomorph. This is the ALERT standing pose for a top-down three-quarter 2D game. Orthographic camera looking down at roughly 35 degrees, creature faces east (screen right), visibly see its back and upper head, grounded alert stance with both feet planted, arms slightly bent beside the body. Entire body centered around canvas position x0.5 y0.5, foot contact anchor x0.5 y0.68, generous clear padding around tail. Single isolated sprite on transparent background, soft neutral top-left light, clearly legible silhouette and subtle material detail; no scenery, no floor, no shadow plane, no text, no labels, no border, no extra characters. It must remain a new game illustration, not a film frame. Square composition.",
+      "inputReference": null,
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "stalk_a",
+      "master": "masters/xeno_protomorph/v128/stalk_a.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_a.png",
+      "generatedSource": "generated_images/exec-4e628eb1-4446-46fa-b338-64f8838cfc29.png",
+      "masterSha256": "54e6a213d05b2f28fedd27581bb93a5eac8139ea2fede0cc344b7ceb5fdebb7c",
+      "sha256": "a338454abfe11a5e0abb82f2672c571a20be64bf6524374d172c441f201869e2",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        25,
+        58,
+        705,
+        624
+      ],
+      "transparentPixels": 470018,
+      "footExtremaEstimatePx": [
+        {
+          "x": 193.86813186813185,
+          "y": 624
+        },
+        {
+          "x": 607.8018867924528,
+          "y": 605
+        }
+      ],
+      "estimatedPivotXY": [
+        0.5219205850654848,
+        0.8001302083333334
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. First deliberate stalking step: left leg (near camera) advances towards screen right, left knee bent, right leg extends behind to screen left, right arm swings forward and left arm back. Shoulders slightly forward. Tail balances behind without changing its length.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "passing",
+      "master": "masters/xeno_protomorph/v128/passing.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/passing.png",
+      "generatedSource": "generated_images/exec-a9ee7f5f-e1c7-4ab1-ae00-c73060b79dbe.png",
+      "masterSha256": "d85b0216e9c69db0bbb0111272feff0eb10abfeeb1e9bf94c29213fd678d9551",
+      "sha256": "0bc6c60faaf35c5ffb91e14eda5e9e115baf3f520b19267004d7a0ca11ae4bf8",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        25,
+        58,
+        633,
+        638
+      ],
+      "transparentPixels": 482994,
+      "footExtremaEstimatePx": [
+        {
+          "x": 302.64092664092664,
+          "y": 638
+        },
+        {
+          "x": 486.35,
+          "y": 586
+        }
+      ],
+      "estimatedPivotXY": [
+        0.5136659678651866,
+        0.796875
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. Mid-step passing position between the two opposing steps: rear leg swings forward under the pelvis, knees closer beneath torso, weight on the planted leg, arms halfway through their counter-swing. Do not copy the alert stationary stance. Keep the same head, pelvis position and total size.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "draft_pose_requires_animation_review",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "stalk_b",
+      "master": "masters/xeno_protomorph/v128/stalk_b.png",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/stalk_b.png",
+      "generatedSource": "generated_images/exec-70b95d29-2eea-4b12-8568-8bed20b9eb46.png",
+      "masterSha256": "c4a25e9a84fd2713fbfdffb40d89ec64fcaf3e7d7b27d5788fc75c04b60c5f88",
+      "sha256": "b531f639d0fb94a3d950ef11895a1e6e6b2c64e5f20c79dd4490b3329b871221",
+      "sourceSizePx": [
+        1254,
+        1254
+      ],
+      "sizePx": [
+        768,
+        768
+      ],
+      "alphaBoundsPx": [
+        24,
+        58,
+        691,
+        638
+      ],
+      "transparentPixels": 474291,
+      "footExtremaEstimatePx": [
+        {
+          "x": 172.99305555555554,
+          "y": 638
+        },
+        {
+          "x": 588.3659420289855,
+          "y": 596
+        }
+      ],
+      "estimatedPivotXY": [
+        0.4956764307191022,
+        0.8033854166666666
+      ],
+      "artStatus": "DRAWN",
+      "onePosePerFile": true,
+      "prompt": "Edit the provided Protomorph Xenomorph from Alien: Covenant (2017) into ONE following locomotion pose for the same HD 2D game sprite animation. Preserve this exact creature identity, smooth domed head, elongated limb proportions, rib anatomy, long intact tail, materials, neutral lighting, same east-facing oblique camera, same canvas framing and same creature scale. It must remain Covenant's Protomorph, not the Aliens (1986) Warrior. Whole body, hands, feet and complete tail inside the frame. Transparent background, one sprite, no floor, no shadow plane, no text. Keep pelvis and head at the same canvas location as the base, move only joints for the requested single step. Opposite deliberate stalking step: right leg (far camera) advances towards screen right, right knee bent, left leg extends behind to screen left, left arm swings forward and right arm back. It is the inverse limb phase of stalk_a, NOT a horizontal mirror: the head still faces screen right. Tail balances behind without changing length.",
+      "inputReference": "masters/xeno_protomorph/v128/alert.png",
+      "direction": "east",
+      "view": "oblique_3_4_lateral_bias",
+      "pivotXY": [
+        0.52,
+        0.81
+      ],
+      "animationStatus": "opposite_stride_not_achieved",
+      "runtimeStatus": "integrated_v128",
+      "status": "INTEGRATED",
+      "artisticallyApproved": false
+    },
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "alert",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+      "master": "masters/xeno_stompy/v128/alert.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197",
+      "masterSha256": "e79626f3bb9072211844103db451b2519973e3b6e0f85cb8a023ec2bb50de2a4",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        163,
+        203,
+        544,
+        579
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "stalk_a",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
+      "master": "masters/xeno_stompy/v128/stalk_a.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "316f59cf2b78de4dcdffebb50a8bbb878ae34664c90112051fb621b4cbe2ffbe",
+      "masterSha256": "a104406379b21c8eb47635ea2971bbca0e9de68a795c9111b7e5a331c71d0b3d",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        68,
+        201,
+        580,
+        560
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "stalk_b",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_b.png",
+      "master": "masters/xeno_stompy/v128/stalk_b.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "35335c335829e258253d6d3a0c00a8844279baf65bcbd5d0a81483de1721edf7",
+      "masterSha256": "9fa818f2ee50ac5c6e707de07d69fa57fdad34915922b58ce679be17244e2665",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        141,
+        201,
+        580,
+        566
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    }
+  ],
   "inventoryScope": "The sprites list contains delivered runtime assets. Planned paths are recorded only in entries.",
   "generationSummary": {
     "countingUnit": "distinct planned images",
@@ -450,7 +1120,8 @@
     "generatedCreatureBaseImages": 0,
     "plannedIdentityPoseCount": 16,
     "notAttemptedDerivedIdentityPoses": 12,
-    "notAttemptedWarriorFallPoses": 3
+    "notAttemptedWarriorFallPoses": 0,
+    "generatedWarriorFallPoses": 3
   },
   "acceptanceChecks": [
     "Verify identity against the cited production or licensed-product references.",
@@ -688,5 +1359,16 @@
       "alpha": "opaque"
     }
   ],
-  "environmentTargetNote": "Ten independent runtime PNGs are exported, integrated and checked in game. Master hashes, export hashes, prompts and provenance are in data/environment-modules.v122.json. Exact 1:1 artistic fidelity is not certified."
+  "environmentTargetNote": "Ten independent runtime PNGs are exported, integrated and checked in game. Master hashes, export hashes, prompts and provenance are in data/environment-modules.v122.json. Exact 1:1 artistic fidelity is not certified.",
+  "historicalV122Result": {
+    "date": "2026-12-04",
+    "deliveredNewXenoPngCount": 0,
+    "notAttemptedWarriorFallPoses": 3,
+    "note": "Historical outcome preserved. Follow-up production is recorded separately in v1.27."
+  },
+  "lastUpdated": "2026-12-10",
+  "sizePx": [
+    640,
+    512
+  ]
 }

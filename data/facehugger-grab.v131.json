@@ -1,0 +1,96 @@
+{
+  "version": "v1.31",
+  "date": "2026-12-10",
+  "ticket": "BL-COH-52",
+  "identity": "xeno_facehugger",
+  "identitySource": "Aliens (1986)",
+  "mechanicsClassification": "original_gameplay_adaptation",
+  "productionReady": false,
+  "scope": "Core run contracts using type hugger, including film Survival hordes. Free-exploration world-romulus-huggers is a separate already-existing system and is unchanged.",
+  "source": [
+    "docs/bible/01_GAMEPLAY.md",
+    "docs/bible/07_ABILITIES.md",
+    "data/facehugger-motion.v107.json",
+    "data/facehugger-recovery.v108.json"
+  ],
+  "implementation": {
+    "module": "prototype/hugger-grab.mjs",
+    "savedState": "Existing enemy.motion phase/remaining/readyAt, no new run or player field",
+    "sequence": [
+      "coil",
+      "leap",
+      "attached",
+      "recover",
+      "alert"
+    ],
+    "warningTicks": 30,
+    "leapTicks": 14,
+    "maximumGripTicks": 60,
+    "composure": "Duration sampled at attachment: -10% per passive_composure rank, minimum30ticks at rank5; saved duration remains valid if a card is acquired while attached.",
+    "damage": "Ordinary enemy.damage once on actual leap contact; no scripted execution, implantation timer or repeated grip damage.",
+    "maxCommittedHuggers": 1,
+    "movement": "Immobilized only during the attached phase; automatic weapons, a usable hero ability and menus remain usable.",
+    "interruption": [
+      "any real damaging hit",
+      "a successfully activated existing hero ability",
+      "natural timeout",
+      "Marine defeat/revival or extraction cleanup"
+    ],
+    "notDetachmentTools": [
+      "ordinary field-case treatment",
+      "EMP against biological targets"
+    ],
+    "release": "30ticks recovery and at least120ticks before another hit/leap; displacement uses a reachable collision-valid nearby point.",
+    "priority": "Attached hugger precedes other automatic targets, including an old F44AA lock; EMP still only selects synthetic targets."
+  },
+  "art": {
+    "newImages": 0,
+    "editedImages": 0,
+    "newPoseProduced": false,
+    "borrowedPose": "Existing separate leap PNG, rendered above Marine with a timed AGRIPPÉ indicator",
+    "dedicatedClaspPose": "missing",
+    "fidelityReview": "pending_art_approval",
+    "certified1to1Assets": 0,
+    "limitations": [
+      "Borrowing a leap pose does not establish a correct wrapped-leg clasp silhouette.",
+      "The short release timing is a gameplay adaptation, not a reconstruction of movie impregnation.",
+      "Existing north source plus runtime rotation are unchanged; no new painted direction or animation is certified."
+    ]
+  },
+  "validation": {
+    "scope": "Isolated lot results; final integration evidence is linked separately in integrationFinal.",
+    "tests": "prototype/hugger-grab.test.mjs",
+    "newTests": 10,
+    "targetedAndRelatedTestsPassed": 122,
+    "covered": [
+      "real warning/leap/contact/grip/timeout",
+      "single damage event",
+      "immobilization and free movement after release",
+      "M41A/M56/F44AA hit interruption",
+      "usable/cooldown hero abilities",
+      "EMP and first-aid distinction",
+      "death/lethal shot/extraction cleanup",
+      "one committed parasite",
+      "pause/upgrade/save determinism",
+      "old saves and malformed attachment rejection",
+      "Sang-froid duration",
+      "separate non-mutating sprite overlay at30/60 draw schedules"
+    ],
+    "metadataValidators": [
+      "scripts/validate_bible.py",
+      "scripts/validate_expansion.py"
+    ],
+    "browserIntegration": "data/gameplay-browser.v131.json",
+    "hordePerformance": "not_assessed_in_this_isolated_lot",
+    "humanPlaytests": 0,
+    "artisticApproval": false
+  },
+  "integrationFinal": {
+    "status": "prototype_integrated_tested",
+    "qa": "data/qa.v131.json",
+    "simulation": "data/gameplay-simulation.v131.json",
+    "browser": "data/gameplay-browser.v131.json",
+    "scope": "Final grip fixtures cover immobilization, save/resume, ability release, passive-revival release and extraction cleanup; isolated test counts above remain separate.",
+    "limits": ["The dedicated clasp pose is still missing and artistic approval remains pending.", "Browser and structural fixtures are disclosed interventions, not a human playtest, primary visual comparison or CPU/FPS benchmark."]
+  }
+}

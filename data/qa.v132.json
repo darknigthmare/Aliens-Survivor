@@ -1,0 +1,84 @@
+{
+  "version": "v1.32",
+  "head": "ed95d1b9eb100961a4596d4fc6e8a03143952f25",
+  "coreSHA256": "b9841584e9e2e9d85c2b5b66fd919181e9f3fd30675af6f3d94fb26d3ca27a81",
+  "node": {
+    "tests": 579,
+    "suites": 0,
+    "pass": 579,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 34493.187078
+  },
+  "python": {
+    "total": 49,
+    "passed": 49,
+    "failed": [],
+    "seconds": 10.856,
+    "scriptsChangedSinceValidation": []
+  },
+  "simulation": {
+    "report": "data/gameplay-simulation.v132.json",
+    "method": "docs/qa/GAMEPLAY_SIMULATION_V132.md",
+    "checks": 8,
+    "passed": 8,
+    "failed": 0,
+    "builds": [
+      "ballistic-counter",
+      "utility-chain",
+      "deployment-network"
+    ],
+    "seeds": [
+      13201,
+      13202
+    ],
+    "replayVariants": 18,
+    "secondsEach": 15,
+    "pauseResume30And60": "PASS",
+    "changedDuringExecution": [],
+    "changedAfterSimulationAndNode": [],
+    "structuralInterventions": [
+      "Structural fixtures grant equipment/evolutions and durable enemies; they do not prove earned progression or balance.",
+      "Replay fixtures restore hero HP every simulated tick; this intervention is identical in each paired run.",
+      "30/60 are rendering schedules over the same fixed 60 Hz simulation, using real utility/ordnance render functions on stub Canvas.",
+      "No measured browser FPS, human playtest, primary-reference comparison or artistic 1:1 approval."
+    ]
+  },
+  "syntaxCheck": "PASS",
+  "diffCheck": "PASS",
+  "unchangedFilmGoldenHashes": 6,
+  "productionFilesChangedByThisQA": true,
+  "correctiveFiles": [
+    "prototype/core.mjs",
+    "prototype/effects-budget-v132.test.mjs"
+  ],
+  "correction": "Three unbounded cosmetic effect emitters (M240, cone, melee) now refuse only the visual source at the 300-effect limit; attacks, damage and ammunition costs remain.",
+  "browser": "Not run by this QA agent; coordinated separate browser acceptance belongs to root.",
+  "performance": "No browser or CPU benchmark run during this QA.",
+  "logs": {
+    "node": "/tmp/v132-final-qa.node.log",
+    "python": "/tmp/v132-final-qa.python.json",
+    "simulation": "/tmp/v132-final-qa.simulation.log",
+    "effectCapTargeted": "/tmp/v132-effects-budget-qa.log",
+    "syntax": "/tmp/v132-final-qa.syntax.log",
+    "diffCheck": "/tmp/v132-final-qa.diffcheck.log"
+  },
+  "browserReports": [
+    "data/gameplay-browser.v132.json",
+    "data/world-browser.v132.json"
+  ],
+  "finalBrowserStatus": "PASS: 27 core UI groups plus 3 isolated-world viewport checks; synthetic fixtures and exact tested source scope disclosed in reports.",
+  "offlineReport": "data/offline-bundle.v132.json",
+  "renderReport": "data/render-comparison.v132.json",
+  "finalDocumentRechecks": {
+    "scripts": [
+      "validate_bible.py",
+      "validate_expansion.py",
+      "validate_prototype_v121.py"
+    ],
+    "status": "PASS",
+    "afterFinalReports": true
+  }
+}

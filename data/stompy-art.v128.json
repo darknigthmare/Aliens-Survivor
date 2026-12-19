@@ -1,0 +1,186 @@
+{
+  "version": "1.28",
+  "date": "2026-12-10",
+  "entity": "xeno_stompy_2014",
+  "gapId": "stompy",
+  "work": "Alien: Isolation (2014)",
+  "worldId": "sevastopol",
+  "sectors": [
+    "sev-med"
+  ],
+  "runtimeKind": "warrior",
+  "imageCount": 3,
+  "requestedImageCount": 4,
+  "status": "DRAWN",
+  "technicalStatus": "integrated_in_prototype",
+  "fidelityReview": "pending_art_approval",
+  "referenceRegistry": "data/franchise/external-research.v1.json",
+  "referenceRegistrySha256": "f9e3767b4da26d9de5a177990c34e528f86f8c399b0136c2ce28c8ee7b23ca4c",
+  "sourceRecord": "lead.0134",
+  "references": [
+    {
+      "id": "ca_isolation_animation",
+      "title": "Creative Assembly — How an iconic monster was brought to life in Alien: Isolation",
+      "url": "https://blog.playstation.com/archive/2014/10/07/creative-assembly-brought-iconic-monster-life-alien-isolation",
+      "authors": [
+        "Simon Ridge",
+        "Tobias Kleanthous"
+      ],
+      "kind": "primary_creators_article",
+      "lastRepositoryReview": "2026-12-04",
+      "reviewThisPass": "existing local source record inspected; article itself not newly consulted, no frame-by-frame comparison"
+    }
+  ],
+  "method": "image_gen base generation, framing edit and three independent pose edits from the same alert master; passing refused, two pose edits succeeded; deterministic uniform resize only for exports",
+  "generationPrompts": "masters/xeno_stompy/v128/production-prompts.json",
+  "authoredDirections": [
+    "east"
+  ],
+  "projection": "authored_oblique",
+  "sizePx": [
+    768,
+    768
+  ],
+  "requestedPivotXY": [
+    0.5,
+    0.68
+  ],
+  "pivotXY": [
+    0.55,
+    0.75
+  ],
+  "plannedWorldWidthMetres": 3.65,
+  "recommendedWorldWidthMetres": 5.0,
+  "scaleNote": "Alert visible height about 49% of the square cell; a 5m cell renders around 2.45m visible stature. Prototype relative scale, not a measured licensed model dimension.",
+  "sprites": [
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "alert",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+      "master": "masters/xeno_stompy/v128/alert.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "e798b64bf268ba5bed139f3c9eaf46a5aadcf1ab0de54e2ab904bf5b62f80197",
+      "masterSha256": "e79626f3bb9072211844103db451b2519973e3b6e0f85cb8a023ec2bb50de2a4",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        163,
+        203,
+        544,
+        579
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "stalk_a",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_a.png",
+      "master": "masters/xeno_stompy/v128/stalk_a.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "316f59cf2b78de4dcdffebb50a8bbb878ae34664c90112051fb621b4cbe2ffbe",
+      "masterSha256": "a104406379b21c8eb47635ea2971bbca0e9de68a795c9111b7e5a331c71d0b3d",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        68,
+        201,
+        580,
+        560
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    },
+    {
+      "entity": "xeno_stompy_2014",
+      "pose": "stalk_b",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/stalk_b.png",
+      "master": "masters/xeno_stompy/v128/stalk_b.png",
+      "sizePx": [
+        768,
+        768
+      ],
+      "masterSizePx": [
+        1254,
+        1254
+      ],
+      "sha256": "35335c335829e258253d6d3a0c00a8844279baf65bcbd5d0a81483de1721edf7",
+      "masterSha256": "9fa818f2ee50ac5c6e707de07d69fa57fdad34915922b58ce679be17244e2665",
+      "pivotXY": [
+        0.55,
+        0.75
+      ],
+      "visibleBoundingBoxPx": [
+        141,
+        201,
+        580,
+        566
+      ],
+      "quality": "generated_prototype_art",
+      "artisticallyApproved": false,
+      "status": "INTEGRATED",
+      "runtimeStatus": "integrated_v128"
+    }
+  ],
+  "missingPoses": [
+    {
+      "pose": "passing",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+      "status": "MISSING",
+      "generationStatus": "moderation_blocked",
+      "requestId": "c792952e-7b6c-4a89-b584-ef690cc2a4bf",
+      "moderationStage": "output",
+      "category": "other",
+      "retry": "not_retried_no_reformulation"
+    }
+  ],
+  "generationHistory": {
+    "v122": "Historical alert generation moderation_blocked, retained unchanged in the gap audit",
+    "v128": [
+      "alert_initial: generated; preserved as unselected first framing",
+      "alert_reframe: generated, selected alert source",
+      "stalk_a: generated",
+      "passing: moderation_blocked, no file and no retry",
+      "stalk_b: generated in the same already-pending batch"
+    ]
+  },
+  "visualReview": {
+    "inspection": "Three selected images inspected at full source size and exported resolution; smooth dome, four dorsal tubes, rib cage, digitigrade lower legs, feet, hands and full tail visible.",
+    "limits": [
+      "Only one oblique view, not eight directions.",
+      "No primary model turntable or gameplay frame-by-frame comparison in this pass.",
+      "The two stride poses do not fully establish complementary left/right foot contact; gait remains a draft.",
+      "Pelvis, hand and tail placement vary slightly between generated frames.",
+      "Foot baseline is around y.73-.75, not the originally requested .68; common pivot .55,.75 is a measured visual working anchor.",
+      "Low-opacity alpha residue outside the silhouette is retained; no alpha cleanup or recoloring performed.",
+      "Passing pose remains missing after explicit moderation refusal.",
+      "Other behaviors, attacks, damage/death, multiviews and detached parts remain missing."
+    ],
+    "inGameCapture": "pending_parent_integration",
+    "artisticApproval": false
+  },
+  "runtimeStatus": "integrated_v128",
+  "integrationReport": "data/film-creature-integration.v128.json"
+}

@@ -2,6 +2,9 @@
 // PROTOTYPE : silhouettes lisibles par forme (`look.shape`), couleurs de famille, aucune image, aucun
 // sprite de référence. Rien ici n'est une validation de fidélité visuelle (bible 03, 04).
 import {ROSTER_BY_ID} from "./franchise-roster.mjs";
+import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
+import {loadFilmCreature} from "./film-creature-loader.mjs";
+import {refreshFieldSettings} from "./field-audio.mjs";
 
 const TAU = Math.PI * 2;
 
@@ -10,8 +13,13 @@ function ellipse(ctx, x, y, rx, ry, a, fill, stroke) {
   if (fill) { ctx.fillStyle = fill; ctx.fill(); }
   if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
 }
+// Share the style of adjacent limbs, but keep separate strokes: overlapped round caps and
+// partially concealed bodies must still composite in exactly the original order.
+function segment(ctx, x1, y1, x2, y2) {
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+}
 function line(ctx, x1, y1, x2, y2, color, width) {
-  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.strokeStyle = color; ctx.lineWidth = width; segment(ctx, x1, y1, x2, y2);
 }
 
 // Corps orienté vers +x (le contexte est tourné vers la cible). `r` = rayon de collision.
@@ -21,21 +29,24 @@ const SHAPES = {
     ctx.lineCap = "round";
     line(ctx, -r * .6, 0, -r * 2.3, r * sway, L.body, r * .28);                       // queue
     line(ctx, -r * 2.3, r * sway, -r * 2.7, r * (sway + .25), L.accent, r * .14);
-    for (const s of [-1, 1]) {                                                          // membres
-      line(ctx, r * .2, 0, r * .7, s * r * 1.05, L.body, r * .22);
-      line(ctx, -r * .3, 0, -r * .1, s * r * 1.1, L.body, r * .22);
+    ctx.strokeStyle = L.body; ctx.lineWidth = r * .22;
+    for (let s = -1; s <= 1; s += 2) {                                                  // membres
+      segment(ctx, r * .2, 0, r * .7, s * r * 1.05);
+      segment(ctx, -r * .3, 0, -r * .1, s * r * 1.1);
     }
     ellipse(ctx, 0, 0, r * .95, r * .55, 0, L.body, L.accent);                         // thorax
     if (L.swollen) ellipse(ctx, -r * .2, 0, r * .7, r * .62, 0, L.accent + "88");
     ellipse(ctx, r * 1.05, 0, r * (L.dome ? .85 : .7), r * .38, 0, L.body, L.accent);    // tête
     if (L.dome) ellipse(ctx, r * 1.15, 0, r * .55, r * .26, 0, L.accent + "55");
-    for (const s of [-1, 1]) line(ctx, -r * .5, s * r * .3, -r * 1, s * r * .75, L.accent, r * .12); // tubes dorsaux
+    ctx.lineWidth = r * .12; // tubes dorsaux, même couleur que le contour de la tête
+    for (let s = -1; s <= 1; s += 2) segment(ctx, -r * .5, s * r * .3, -r * 1, s * r * .75);
   },
   quadruped(ctx, r, L, t) {
     const step = Math.sin(t * .35) * .25;
     ctx.lineCap = "round";
     line(ctx, -r * .7, 0, -r * 1.9, r * step, L.body, r * .24);
-    for (const [x, s] of [[.5, -1], [.5, 1], [-.4, -1], [-.4, 1]]) line(ctx, r * x, 0, r * (x + step * s * .4), s * r * .95, L.body, r * .24);
+    for (const x of [.5, -.4]) for (let s = -1; s <= 1; s += 2)
+      segment(ctx, r * x, 0, r * (x + step * s * .4), s * r * .95);
     ellipse(ctx, 0, 0, r * 1.05, r * .6, 0, L.body, L.accent);
     if (L.plate) ellipse(ctx, r * .7, 0, r * .55, r * .72, 0, L.accent + "aa", L.accent);
     ellipse(ctx, r * 1.1, 0, r * .55, r * .32, 0, L.body, L.accent);
@@ -52,7 +63,11 @@ const SHAPES = {
     ctx.lineCap = "round";
     const sway = Math.sin(t * .25) * .3;
     line(ctx, -r * .5, 0, -r * (L.small ? 1.4 : 2), r * sway, L.body, r * .22);
-    for (const s of [-1, 1]) { line(ctx, r * .3, 0, r * .8, s * r * .95, L.body, r * .2); line(ctx, -r * .2, 0, -r * .1, s * r, L.body, r * .2); }
+    ctx.lineWidth = r * .2;
+    for (let s = -1; s <= 1; s += 2) {
+      segment(ctx, r * .3, 0, r * .8, s * r * .95);
+      segment(ctx, -r * .2, 0, -r * .1, s * r);
+    }
     ellipse(ctx, 0, 0, r * .85, r * .5, 0, L.body, L.accent);
     ellipse(ctx, r * .95, 0, r * .48, r * .4, 0, L.body, L.accent);
     ellipse(ctx, r * 1.15, 0, r * .14, r * .22, 0, L.accent);
@@ -64,25 +79,34 @@ const SHAPES = {
   },
   giant(ctx, r, L, t) {
     ctx.lineCap = "round";
-    if (!L.crest) for (const s of [-1, 1]) line(ctx, 0, 0, r * .8, s * r * 1.15, L.body, r * .3);
-    else for (const s of [-1, 1]) { line(ctx, r * .2, 0, r * .9, s * r * 1.05, L.body, r * .26); line(ctx, -r * .4, 0, -r * .2, s * r * 1.1, L.body, r * .26); }
-    line(ctx, -r * .6, 0, -r * 1.9, Math.sin(t * .18) * r * .3, L.body, r * .3);
+    ctx.strokeStyle = L.body; ctx.lineWidth = r * (L.crest ? .26 : .3);
+    for (let s = -1; s <= 1; s += 2) {
+      if (!L.crest) segment(ctx, 0, 0, r * .8, s * r * 1.15);
+      else {
+        segment(ctx, r * .2, 0, r * .9, s * r * 1.05);
+        segment(ctx, -r * .4, 0, -r * .2, s * r * 1.1);
+      }
+    }
+    ctx.lineWidth = r * .3;
+    segment(ctx, -r * .6, 0, -r * 1.9, Math.sin(t * .18) * r * .3);
     ellipse(ctx, 0, 0, r * 1.05, r * .75, 0, L.body, L.accent);
     if (L.crest) { ellipse(ctx, r * 1.1, 0, r * .7, r * .9, 0, L.body, L.accent); ellipse(ctx, r * .95, 0, r * .35, r * .6, 0, L.accent + "55"); }
     else ellipse(ctx, r * 1.05, 0, r * .55, r * .5, 0, L.body, L.accent);
   },
   tentacle(ctx, r, L, t) {
     ctx.lineCap = "round";
+    ctx.strokeStyle = L.accent; ctx.lineWidth = r * .18;
     for (let k = 0; k < 6; k++) {
       const a = k * TAU / 6 + Math.sin(t * .1 + k) * .25;
-      line(ctx, 0, 0, Math.cos(a) * r * 1.3, Math.sin(a) * r * 1.3, L.accent, r * .18);
+      segment(ctx, 0, 0, Math.cos(a) * r * 1.3, Math.sin(a) * r * 1.3);
     }
     ellipse(ctx, 0, 0, r * .8, r * .8, 0, L.body, L.accent);
   },
   humanoid(ctx, r, L, t) {
     ctx.lineCap = "round";
     const step = Math.sin(t * .3) * .3;
-    for (const s of [-1, 1]) line(ctx, -r * .1, s * r * .3, -r * (.1 - step * s), s * r * .55, L.body, r * .28); // jambes vues de dessus
+    ctx.strokeStyle = L.body; ctx.lineWidth = r * .28;
+    for (let s = -1; s <= 1; s += 2) segment(ctx, -r * .1, s * r * .3, -r * (.1 - step * s), s * r * .55); // jambes vues de dessus
     ellipse(ctx, 0, 0, r * .55, r * .8, 0, L.body, L.accent);                               // épaules
     if (!L.half) line(ctx, r * .2, r * .45, r * 1.15, r * .35, "#202326", r * .22);            // arme / bras
     ellipse(ctx, r * .15, 0, r * .36, r * .36, 0, L.twisted ? L.accent : L.body, L.accent);  // tête
@@ -94,15 +118,21 @@ const SHAPES = {
 function look(type) { return ROSTER_BY_ID[type]?.look ?? null; }
 
 // Ennemi de la franchise. `target` sert à l'orientation, `tick` à l'animation.
-export function drawFranchiseEnemy(ctx, e, target, tick, options = {}) {
+const NO_OVERRIDES = Object.freeze({});
+export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES) {
   const L = options.look ?? look(e.type);
   if (!L) return false;
   const r = options.radius ?? e.r;
   const a = e.rTicks > 0 ? e.rAngle : Math.atan2(target.y - e.y, target.x - e.x);
   ctx.save();
   ellipse(ctx, e.x, e.y + r * .35, r * 1.3, r * .5, 0, "#040b0d66");
-  ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
-  (SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + e.id * 7);
+  const creatureId = options.creatureId ?? filmCreatureForType(e.type);
+  const frames = options.frames ?? (creatureId && loadFilmCreature(creatureId));
+  const painted = frames && drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()});
+  if (!painted) {
+    ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
+    (SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);
+  }
   ctx.restore();
   // Télégraphie : bond, charge ou tir (rWindup) ; ligne et anneau lisibles avant l'impact.
   if (e.rWindup > 0) {
@@ -119,7 +149,7 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = {}) {
 export function drawFranchiseElite(ctx, e, target, tick) {
   const L = look(e.skin);
   if (!L) return false;
-  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15});
+  drawFranchiseEnemy(ctx, e, target, tick, {look: L, radius: e.r * 1.15, creatureId:filmCreatureForType(e.skin)});
   ellipse(ctx, e.x, e.y, e.r * 1.6, e.r * 1.6, 0, null, e.enraged ? "#ff5a4a" : "#c57c78");
   return true;
 }

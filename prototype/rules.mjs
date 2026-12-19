@@ -1,11 +1,12 @@
 import {INCENDIARY_WEAPONS} from "./franchise-arsenal.mjs";
+import {ALERT,MAX_ALERT,DYNAMIC_ALERT_MISSIONS,currentAlert,initialAlert} from "./dynamic-alert.mjs";
+export {ALERT,MAX_ALERT} from "./dynamic-alert.mjs";
 // Règles de partie choisies avant le départ (bible 22 §5–§6, prototype v1.24, BL-COH-30) :
 // directives, niveau d'alerte, défi quotidien. Elles ne s'appliquent qu'en Survie et en Extraction.
 // Aucune dépendance : core.mjs, save.mjs et meta.mjs les importent.
 
-export const RULE_MISSIONS = new Set(["mission_survival", "mission_survival_apc", "mission_extract"]);
+export const RULE_MISSIONS = new Set(DYNAMIC_ALERT_MISSIONS);
 export const MAX_DIRECTIVES = 3;
-export const MAX_ALERT = 5;
 
 // Une directive change les règles. Chacune se débloque par un succès (22 §5 : « débloquées par succès »).
 export const DIRECTIVES = Object.freeze([
@@ -21,7 +22,6 @@ export const INCENDIARY = new Set(INCENDIARY_WEAPONS);
 export const TRACKERS = new Set(["weapon_motion_tracker"]);
 
 // Niveau d'alerte (22 §6), par niveau.
-export const ALERT = Object.freeze({spawn: .12, enemyHp: .08, credits: .15, xp: .10, score: .2});
 
 export const emptyRules = () => ({directives: [], alert: 0, daily: ""});
 export const has = (s, id) => !!s.rules?.directives.includes(id);
@@ -53,9 +53,11 @@ export function dailySeed(date) {
 }
 
 // Multiplicateurs appliqués par le cœur.
-export const xpFactor = s => 1 + (s.rules?.alert ?? 0) * ALERT.xp + (has(s, "silence") ? .25 : 0);
-export const spawnFactor = s => 1 + (s.rules?.alert ?? 0) * ALERT.spawn;
-export const enemyHpFactor = s => 1 + (s.rules?.alert ?? 0) * ALERT.enemyHp;
+export const xpFactor = s => 1 + currentAlert(s) * ALERT.xp + (has(s, "silence") ? .25 : 0);
+export const initialXpFactor = s => 1 + initialAlert(s) * ALERT.xp + (has(s, "silence") ? .25 : 0);
+export const newDropXpFactor = s => xpFactor(s)/initialXpFactor(s);
+export const spawnFactor = s => 1 + currentAlert(s) * ALERT.spawn;
+export const enemyHpFactor = s => 1 + currentAlert(s) * ALERT.enemyHp;
 export const damageFactor = s => has(s, "munitions") ? 1.3 : 1;
 export const reloadFactor = s => has(s, "munitions") ? 2 : 1;
 export const eggCapFactor = s => has(s, "infestation") ? 1.5 : 1;

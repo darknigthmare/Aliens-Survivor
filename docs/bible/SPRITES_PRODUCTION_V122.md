@@ -53,3 +53,7 @@ Les pages ont été relues le 4 décembre 2026. La topographie des modules et le
 - Inventaire de production : **570 PNG vérifiés**, dont les 10 nouveaux exports; tailles, pivots, empreintes et masters contrôlés. Les anciens Marines remplacés restent inclus dans ce total historique.
 - `validate_bible.py` et `validate_expansion.py` réussis. Ces deux scripts contrôlent la cohérence documentaire, sans certifier la fidélité artistique.
 - Les quatre HTML autonomes ont été reconstruits. L’entrée hors ligne a passé le parcours menu → plein écran → expédition → pause/reprise aux trois formats, réseau bloqué, sans requête externe ni exception JavaScript.
+
+## Suivi du 10 décembre 2026 — Guerrier v1.27
+
+Les trois poses de chute du Guerrier, initialement non tentées, ont été générées et intégrées dans le prototype. Les résultats historiques ci-dessus restent ceux du 4 décembre. Le [suivi artistique v1.27](../art/WARRIOR_DEATH_V127.md) et le [manifeste des trois PNG](../../data/warrior-death-art.v127.json) décrivent la provenance, la dépouille cosmétique temporisée, les contrôles et les écarts. Une vue oblique seulement ; fidélité 1:1 et anatomie entre poses encore à approuver. Les seize poses des quatre créatures des expéditions restent manquantes.

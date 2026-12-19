@@ -1,0 +1,60 @@
+{
+  "version": "v1.31",
+  "classification": "ori",
+  "implementation": "prototype_integrated_tested",
+  "source": [
+    "docs/bible/01_GAMEPLAY.md",
+    "docs/bible/14_BACKLOG_EXECUTION.md"
+  ],
+  "sourceSections": ["01 §3", "01 §11", "BL-COH-53", "BL-COH-54"],
+  "scope": "Interprétations mécaniques originales du prototype, sans nouvelle identité ni fidélité cinématographique certifiée. Interface intégrée au prototype et vérifiée par les fixtures navigateur finales.",
+  "bulkheads": {
+    "missions": "RUN_MISSIONS : Survies, Infini, Extraction et Archives.",
+    "excluded": "Scénarios courts, sites Reine/Chasse, Betty et Seegson ; leurs cloisons restent scénarisées.",
+    "attacker": "warrior vivant, non étourdi, à portée de 16 px au-delà de son rayon et avec vue sur la face du sas.",
+    "breachTicks": 240,
+    "warningAtTicks": 180,
+    "rule": "Quatre secondes de pression ininterrompue, non accélérées par le nombre de Guerriers. Perte du contact ou manœuvre manuelle remet la pression à zéro ; pause/réquisition la fige.",
+    "geometry": "Ouverture booléenne puis reconstruction commune de la grille, des collisions et des champs de navigation. Un Guerrier isolé reçoit un chemin vers la face du sas dans la grille fermée ; aucun passage anticipé.",
+    "savedState": "doorPressure : un compteur entier 0..239 par ID de porte normale. Les champs d'approche dérivés ne sont jamais sauvegardés.",
+    "ui": "doorPressureStatus(run, def) -> active, warning, progress, secondsRemaining ; cues metal à 3 s et door à 4 s."
+  },
+  "extraction": {
+    "missions": "RUN_MISSIONS et mission_hunt_lv426. Les autres scénarios gardent leur fonctionnement prévu.",
+    "holdTicks": 1800,
+    "padRadiusPx": 40,
+    "rule": "Interagir engage à zéro, sans touche maintenue. Rester strictement dans le rayon du pad pendant trente secondes de simulation ; les interactions répétées ne réinitialisent pas le compteur.",
+    "cancellation": "Sortir du pad, perdre une condition de disponibilité ou mourir remet à -1 et impose une nouvelle interaction. Les dégâts ordinaires ne suffisent pas à interrompre.",
+    "freeze": "Pause et écran de réquisition ne consomment aucun tick ; la reprise conserve le maintien valide.",
+    "savedState": "extractionHold : -1 inactif, 0..1800 en cours/terminé. Validation du compteur, de la position et des conditions d'extraction à la reprise.",
+    "migration": "Anciennes sauvegardes : maintien -1 et pressions zéro, aucun temps rétroactif ; les anciennes victoires restent terminées.",
+    "ui": "extractionStatus(run) -> supported, active, progress, secondsRemaining ; usesExtractionHold(missionId) inclut la Chasse intégrée."
+  },
+  "validation": {
+    "scope": "Résultats ciblés du lot isolé ; les preuves de l'intégration finale sont référencées séparément dans integrationFinal.",
+    "command": "node --test --test-isolation=none prototype/core.test.mjs prototype/extraction-hold.test.mjs prototype/door-pressure.test.mjs prototype/endless-integration.test.mjs prototype/film-layouts.test.mjs prototype/survival-apc.test.mjs prototype/betty.test.mjs prototype/containment.test.mjs",
+    "targetedTestsPassed": 144,
+    "newTestsPassed": 13,
+    "checks": [
+      "Forçage à 240 ticks et alerte à 180, nav petite et grande, collision restaurée",
+      "Perte de contact, manœuvre, pause, reprise et sauvegarde au milieu du forçage",
+      "Trajet réel du core depuis une composante déconnectée, sans franchir la cloison",
+      "Deux portes de chacun des six secteurs de films",
+      "Victoire après 1800 ticks, départ/objectif/décès, réquisition et reprise déterministe",
+      "Migration conservatrice et rejet des compteurs malformés",
+      "Empreintes historiques des cartes et simulations de films rev2, hors champs additifs",
+      "validate_bible.py et validate_expansion.py PASS"
+    ],
+    "humanPlaythrough": "not_assessed",
+    "renderedTelegraph": "not_assessed_in_this_lot",
+    "huntCoreIntegration": "integrated_tested"
+  },
+  "integrationFinal": {
+    "status": "prototype_integrated_tested",
+    "qa": "data/qa.v131.json",
+    "simulation": "data/gameplay-simulation.v131.json",
+    "browser": "data/gameplay-browser.v131.json",
+    "scope": "Chasse, maintien d'extraction, reprise et rupture d'un sas figurent dans les fixtures finales ; les compteurs des tests isolés ci-dessus sont conservés.",
+    "limits": ["Les interventions des fixtures navigateur et structurelles sont déclarées dans leurs rapports.", "Aucun parcours humain, benchmark CPU/FPS ou audit artistique 1:1 n'est établi."]
+  }
+}

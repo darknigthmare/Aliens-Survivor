@@ -1,0 +1,69 @@
+{
+  "version": "1.34",
+  "scope": "Pause → Arsenal et passifs",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "fullSlots": [
+        6,
+        6
+      ],
+      "illustrations": 12,
+      "evolutionStates": 4,
+      "unchangedSave": true,
+      "overflow": {
+        "horizontal": 0,
+        "vertical": 0,
+        "clippedRows": 0
+      },
+      "exerciseExcluded": true,
+      "offlineVacant": 11
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "fullSlots": [
+        6,
+        6
+      ],
+      "illustrations": 12,
+      "evolutionStates": 4,
+      "unchangedSave": true,
+      "overflow": {
+        "horizontal": 0,
+        "vertical": 309,
+        "clippedRows": 0
+      },
+      "exerciseExcluded": true,
+      "offlineVacant": 11
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "fullSlots": [
+        6,
+        6
+      ],
+      "illustrations": 12,
+      "evolutionStates": 4,
+      "unchangedSave": true,
+      "overflow": {
+        "horizontal": 0,
+        "vertical": 275,
+        "clippedRows": 0
+      },
+      "exerciseExcluded": true,
+      "offlineVacant": 11
+    }
+  ],
+  "limits": "Local synthetic save, public core/profile APIs, simulated standard gamepad. No balance or artwork certification.",
+  "browser": "156.0.8078.79",
+  "status": "PASS"
+}

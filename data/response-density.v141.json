@@ -1,0 +1,131 @@
+{
+  "version": "1.41",
+  "browser": "156.0.8078.79",
+  "method": "Chromium avec tactile émulé et densité 2. Contrôle du compteur, de la remise à zéro, de la résolution du terrain et de la reprise du réglage. Mesures de cadence sur appareil physique non réalisées.",
+  "rows": [
+    {
+      "offline": false,
+      "width": 390,
+      "height": 844,
+      "normal": [
+        780,
+        1688,
+        390,
+        844
+      ],
+      "light": [
+        390,
+        844,
+        390,
+        844
+      ],
+      "chart": [
+        214,
+        118,
+        107,
+        59
+      ],
+      "persisted": [
+        390,
+        844,
+        390,
+        844
+      ],
+      "report": true,
+      "capture": "/tmp/density-v141-web-390x844.png"
+    },
+    {
+      "offline": false,
+      "width": 844,
+      "height": 390,
+      "normal": [
+        1688,
+        780,
+        844,
+        390
+      ],
+      "light": [
+        844,
+        390,
+        844,
+        390
+      ],
+      "chart": [
+        300,
+        150,
+        0,
+        0
+      ],
+      "persisted": [
+        844,
+        390,
+        844,
+        390
+      ],
+      "report": true,
+      "capture": "/tmp/density-v141-web-844x390.png"
+    },
+    {
+      "offline": true,
+      "width": 390,
+      "height": 844,
+      "normal": [
+        780,
+        1688,
+        390,
+        844
+      ],
+      "light": [
+        390,
+        844,
+        390,
+        844
+      ],
+      "chart": [
+        214,
+        118,
+        107,
+        59
+      ],
+      "persisted": [
+        390,
+        844,
+        390,
+        844
+      ],
+      "report": true,
+      "capture": "/tmp/density-v141-offline-390x844.png"
+    },
+    {
+      "offline": true,
+      "width": 844,
+      "height": 390,
+      "normal": [
+        1688,
+        780,
+        844,
+        390
+      ],
+      "light": [
+        844,
+        390,
+        844,
+        390
+      ],
+      "chart": [
+        300,
+        150,
+        0,
+        0
+      ],
+      "persisted": [
+        844,
+        390,
+        844,
+        390
+      ],
+      "report": true,
+      "capture": "/tmp/density-v141-offline-844x390.png"
+    }
+  ]
+}

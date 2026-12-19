@@ -1,0 +1,929 @@
+{
+  "version": "1.31",
+  "date": "2026-12-10",
+  "sourceRevisionAtAssembly": "cecf3a10a85614daf45bbbdd77a5436ccb0b8b40",
+  "script": "scripts/qa_gameplay_v131.mjs",
+  "scriptSha256": "db52a8a2ae24dc83b24082c2cd418b8bf4c8db22b14d86758e7000daca1ad56a",
+  "commands": [
+    "node scripts/qa_gameplay_v131.mjs --phase=fixtures",
+    "node scripts/qa_gameplay_v131.mjs --phase=replays",
+    "node scripts/qa_gameplay_v131.mjs --phase=structural"
+  ],
+  "summary": {
+    "passed": 13,
+    "failed": 0,
+    "pairedReplayRuns": 6,
+    "seeds": [
+      13131,
+      21050
+    ],
+    "buildStrategies": [
+      "ballistic",
+      "fire",
+      "fortify"
+    ],
+    "vulnerableProbes": 6,
+    "continuousStructuralBeforeTerminalFixtureSeconds": [
+      481.68333333333334,
+      1800
+    ],
+    "trueBrowserFpsMeasured": false,
+    "benchmarkPerformed": false,
+    "humanBalanceAssessed": false
+  },
+  "sourceHashesIdenticalAcrossPhases": true,
+  "sourceChangesDuringExecution": [],
+  "checks": [
+    {
+      "id": "Six simultaneous evolutions, load/caps/save",
+      "status": "PASS",
+      "result": {
+        "sensor": false,
+        "seconds": 10,
+        "weapons": [
+          "weapon_m41a",
+          "weapon_m56",
+          "weapon_m240",
+          "weapon_grenades",
+          "weapon_flare",
+          "weapon_sentry"
+        ],
+        "passiveSlots": 6,
+        "peaks": {
+          "bullets": 26,
+          "fire": 12,
+          "orbit": 3,
+          "sentries": 1
+        },
+        "kinds": [
+          "fire",
+          "flare_orbit"
+        ],
+        "interventions": [
+          "Six equipped weapons granted at rank8/evolved, six affinities granted rank3",
+          "Three durable fixture enemies with5000HP",
+          "Hero HP restored every step",
+          "No chest reward or transaction assertions"
+        ],
+        "saveResumeTicks": 539
+      }
+    },
+    {
+      "id": "Five evolutions plus real tracker, light/save compatibility",
+      "status": "PASS",
+      "result": {
+        "sensor": true,
+        "seconds": 10,
+        "weapons": [
+          "weapon_m41a",
+          "weapon_m56",
+          "weapon_m240",
+          "weapon_grenades",
+          "weapon_flare",
+          "weapon_motion_tracker"
+        ],
+        "passiveSlots": 6,
+        "peaks": {
+          "bullets": 24,
+          "fire": 12,
+          "orbit": 3,
+          "sentries": 0
+        },
+        "kinds": [
+          "fire",
+          "flare_orbit"
+        ],
+        "interventions": [
+          "Six equipped weapons granted at rank8/evolved, six affinities granted rank3",
+          "Three durable fixture enemies with5000HP",
+          "Hero HP restored every step",
+          "No chest reward or transaction assertions"
+        ],
+        "saveResumeTicks": 539
+      }
+    },
+    {
+      "id": "Thirteen general passives, five ranks and six slots",
+      "status": "PASS",
+      "result": {
+        "covered": [
+          "passive_damage",
+          "passive_mobility",
+          "passive_pickup",
+          "passive_mentorship",
+          "passive_endurance",
+          "passive_recovery",
+          "passive_awareness",
+          "passive_composure",
+          "passive_adrenaline",
+          "passive_terrain",
+          "passive_ricochet",
+          "passive_firstaid",
+          "passive_second_wind"
+        ],
+        "slots": 6,
+        "maxRank": 5,
+        "method": "Direct acquisition API fixtures, not earned-in-play progression; general effect tests remain in passives.test.mjs"
+      }
+    },
+    {
+      "id": "Evolved M56 obeys dark per-target reach",
+      "status": "PASS",
+      "result": {
+        "darkShotCount": 0,
+        "litShotCount": 1
+      }
+    },
+    {
+      "id": "Chasse timeout fire/orbit expiry terminal save",
+      "status": "PASS",
+      "result": {
+        "expired": 4,
+        "activePreserved": 2,
+        "terminalSaveAccepted": true
+      }
+    },
+    {
+      "id": "Paired30/60 13131/ballistic",
+      "status": "PASS",
+      "result": {
+        "seed": 13131,
+        "build": "ballistic",
+        "fps30": {
+          "hash": "97a6157b9d51bfd0d833ba053047b6c7851a95c376c31e6353d37d5128628f63",
+          "seconds": 120,
+          "state": "run",
+          "hp": 83,
+          "level": 4,
+          "kills": 63,
+          "renders": 3600,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        },
+        "fps60": {
+          "hash": "97a6157b9d51bfd0d833ba053047b6c7851a95c376c31e6353d37d5128628f63",
+          "seconds": 120,
+          "state": "run",
+          "hp": 83,
+          "level": 4,
+          "kills": 63,
+          "renders": 7200,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        }
+      }
+    },
+    {
+      "id": "Paired30/60 13131/fire",
+      "status": "PASS",
+      "result": {
+        "seed": 13131,
+        "build": "fire",
+        "fps30": {
+          "hash": "6afaaf1e6e6971e7fd2ba855c96ebbc9e47b0436922911f7de6b7c8ff6f5ab48",
+          "seconds": 120,
+          "state": "run",
+          "hp": 48,
+          "level": 4,
+          "kills": 59,
+          "renders": 3600,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        },
+        "fps60": {
+          "hash": "6afaaf1e6e6971e7fd2ba855c96ebbc9e47b0436922911f7de6b7c8ff6f5ab48",
+          "seconds": 120,
+          "state": "run",
+          "hp": 48,
+          "level": 4,
+          "kills": 59,
+          "renders": 7200,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        }
+      }
+    },
+    {
+      "id": "Paired30/60 13131/fortify",
+      "status": "PASS",
+      "result": {
+        "seed": 13131,
+        "build": "fortify",
+        "fps30": {
+          "hash": "767201e9f8602871c17bb940f3d6483a9c1a6706e57776426ef5f864d3ff447a",
+          "seconds": 120,
+          "state": "run",
+          "hp": 51,
+          "level": 4,
+          "kills": 61,
+          "renders": 3600,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        },
+        "fps60": {
+          "hash": "767201e9f8602871c17bb940f3d6483a9c1a6706e57776426ef5f864d3ff447a",
+          "seconds": 120,
+          "state": "run",
+          "hp": 51,
+          "level": 4,
+          "kills": 61,
+          "renders": 7200,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        }
+      }
+    },
+    {
+      "id": "Paired30/60 21050/ballistic",
+      "status": "PASS",
+      "result": {
+        "seed": 21050,
+        "build": "ballistic",
+        "fps30": {
+          "hash": "0cdf84efb990585ab322718693192733c1ff4f754a4eb9c6ec1e1fe1e8091444",
+          "seconds": 120,
+          "state": "run",
+          "hp": 56,
+          "level": 4,
+          "kills": 63,
+          "renders": 3600,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        },
+        "fps60": {
+          "hash": "0cdf84efb990585ab322718693192733c1ff4f754a4eb9c6ec1e1fe1e8091444",
+          "seconds": 120,
+          "state": "run",
+          "hp": 56,
+          "level": 4,
+          "kills": 63,
+          "renders": 7200,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        }
+      }
+    },
+    {
+      "id": "Paired30/60 21050/fire",
+      "status": "PASS",
+      "result": {
+        "seed": 21050,
+        "build": "fire",
+        "fps30": {
+          "hash": "8df480751640dcc53da5de475746f4343a7e649325ce7d9c611e50163e0dbb60",
+          "seconds": 120,
+          "state": "run",
+          "hp": 64,
+          "level": 5,
+          "kills": 61,
+          "renders": 3600,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        },
+        "fps60": {
+          "hash": "8df480751640dcc53da5de475746f4343a7e649325ce7d9c611e50163e0dbb60",
+          "seconds": 120,
+          "state": "run",
+          "hp": 64,
+          "level": 5,
+          "kills": 61,
+          "renders": 7200,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        }
+      }
+    },
+    {
+      "id": "Paired30/60 21050/fortify",
+      "status": "PASS",
+      "result": {
+        "seed": 21050,
+        "build": "fortify",
+        "fps30": {
+          "hash": "569cafb42a34029e8fb1879b7750ee045b481173ff63f45ff312efa405e5feb9",
+          "seconds": 120,
+          "state": "run",
+          "hp": 54,
+          "level": 4,
+          "kills": 56,
+          "renders": 3600,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        },
+        "fps60": {
+          "hash": "569cafb42a34029e8fb1879b7750ee045b481173ff63f45ff312efa405e5feb9",
+          "seconds": 120,
+          "state": "run",
+          "hp": 54,
+          "level": 4,
+          "kills": 56,
+          "renders": 7200,
+          "paused": true,
+          "resumed": true,
+          "healingInjected": 0,
+          "objectivesInjected": 0
+        }
+      }
+    },
+    {
+      "id": "Continuous structural workflow mission_hunt_lv426",
+      "status": "PASS",
+      "result": {
+        "mission": "mission_hunt_lv426",
+        "seconds": 511.73333333333335,
+        "simulatedSteps": 30704,
+        "continuousBeforeFixtureCompletionSeconds": 481.68333333333334,
+        "state": "won",
+        "upgrades": 8,
+        "level": 9,
+        "kills": 561,
+        "peakEnemies": 38,
+        "healingInjected": 41,
+        "bossDefeated": true,
+        "terminalActivated": true,
+        "extractionHold": 1800,
+        "extractionHoldElapsed": 1800,
+        "holdResumed": true,
+        "checkpoints": [
+          120,
+          240,
+          360,
+          480
+        ],
+        "interventions": [
+          {
+            "tick": 0,
+            "kind": "player_placement",
+            "reason": "Start eight-minute lift defense at actual call console"
+          },
+          {
+            "tick": 28901,
+            "kind": "lethal_projectile_fixture",
+            "target": "queen",
+            "damage": 100000
+          },
+          {
+            "tick": 28902,
+            "kind": "player_placement",
+            "reason": "Exercise real relay/safety interaction"
+          },
+          {
+            "tick": 28903,
+            "kind": "isolate_terminal_hold",
+            "removedEnemies": 31,
+            "removedShots": 0,
+            "removedAcid": 6,
+            "reason": "Separate extraction-state fixture after the continuous horde; not a combat-defense validation"
+          },
+          {
+            "tick": 28903,
+            "kind": "player_placement",
+            "reason": "Exercise actual30-second extraction hold"
+          }
+        ],
+        "method": "Every tick before completion is simulated, no time jump; hero HP restored each tick. Explicit player placements and, if needed, a lethal boss projectile are fixture interventions, not a vulnerable run or a human boss fight."
+      }
+    },
+    {
+      "id": "Continuous structural workflow mission_survival",
+      "status": "PASS",
+      "result": {
+        "mission": "mission_survival",
+        "seconds": 1830.0333333333333,
+        "simulatedSteps": 109802,
+        "continuousBeforeFixtureCompletionSeconds": 1800,
+        "state": "won",
+        "upgrades": 45,
+        "level": 46,
+        "kills": 12191,
+        "peakEnemies": 259,
+        "healingInjected": 1979,
+        "bossDefeated": true,
+        "terminalActivated": true,
+        "extractionHold": 1800,
+        "extractionHoldElapsed": 1800,
+        "holdResumed": true,
+        "checkpoints": [
+          120,
+          240,
+          360,
+          480,
+          600,
+          720,
+          840,
+          960,
+          1080,
+          1200,
+          1320,
+          1440,
+          1560,
+          1680,
+          1800
+        ],
+        "interventions": [
+          {
+            "tick": 108000,
+            "kind": "player_placement",
+            "reason": "Exercise real relay/safety interaction"
+          },
+          {
+            "tick": 108001,
+            "kind": "isolate_terminal_hold",
+            "removedEnemies": 259,
+            "removedShots": 0,
+            "removedAcid": 46,
+            "reason": "Separate extraction-state fixture after the continuous horde; not a combat-defense validation"
+          },
+          {
+            "tick": 108001,
+            "kind": "player_placement",
+            "reason": "Exercise actual30-second extraction hold"
+          }
+        ],
+        "method": "Every tick before completion is simulated, no time jump; hero HP restored each tick. Explicit player placements and, if needed, a lethal boss projectile are fixture interventions, not a vulnerable run or a human boss fight."
+      }
+    }
+  ],
+  "vulnerable": [
+    {
+      "seed": 13131,
+      "build": "ballistic",
+      "seconds": 178.66666666666666,
+      "state": "dead",
+      "hp": 0,
+      "level": 6,
+      "kills": 132,
+      "healingInjected": 0,
+      "objectivesInjected": 0,
+      "method": "Actual normal progression, automatic fire and normal game healing only; bot does not plan a relay route or use manual equipment."
+    },
+    {
+      "seed": 13131,
+      "build": "fire",
+      "seconds": 284.31666666666666,
+      "state": "dead",
+      "hp": 0,
+      "level": 7,
+      "kills": 191,
+      "healingInjected": 0,
+      "objectivesInjected": 0,
+      "method": "Actual normal progression, automatic fire and normal game healing only; bot does not plan a relay route or use manual equipment."
+    },
+    {
+      "seed": 13131,
+      "build": "fortify",
+      "seconds": 170.33333333333334,
+      "state": "dead",
+      "hp": 0,
+      "level": 4,
+      "kills": 118,
+      "healingInjected": 0,
+      "objectivesInjected": 0,
+      "method": "Actual normal progression, automatic fire and normal game healing only; bot does not plan a relay route or use manual equipment."
+    },
+    {
+      "seed": 21050,
+      "build": "ballistic",
+      "seconds": 166.18333333333334,
+      "state": "dead",
+      "hp": 0,
+      "level": 4,
+      "kills": 113,
+      "healingInjected": 0,
+      "objectivesInjected": 0,
+      "method": "Actual normal progression, automatic fire and normal game healing only; bot does not plan a relay route or use manual equipment."
+    },
+    {
+      "seed": 21050,
+      "build": "fire",
+      "seconds": 300,
+      "state": "run",
+      "hp": 10,
+      "level": 8,
+      "kills": 208,
+      "healingInjected": 0,
+      "objectivesInjected": 0,
+      "method": "Actual normal progression, automatic fire and normal game healing only; bot does not plan a relay route or use manual equipment."
+    },
+    {
+      "seed": 21050,
+      "build": "fortify",
+      "seconds": 162.06666666666666,
+      "state": "dead",
+      "hp": 0,
+      "level": 4,
+      "kills": 108,
+      "healingInjected": 0,
+      "objectivesInjected": 0,
+      "method": "Actual normal progression, automatic fire and normal game healing only; bot does not plan a relay route or use manual equipment."
+    }
+  ],
+  "replays": [
+    {
+      "seed": 13131,
+      "build": "ballistic",
+      "fps30": {
+        "hash": "97a6157b9d51bfd0d833ba053047b6c7851a95c376c31e6353d37d5128628f63",
+        "seconds": 120,
+        "state": "run",
+        "hp": 83,
+        "level": 4,
+        "kills": 63,
+        "renders": 3600,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      },
+      "fps60": {
+        "hash": "97a6157b9d51bfd0d833ba053047b6c7851a95c376c31e6353d37d5128628f63",
+        "seconds": 120,
+        "state": "run",
+        "hp": 83,
+        "level": 4,
+        "kills": 63,
+        "renders": 7200,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      }
+    },
+    {
+      "seed": 13131,
+      "build": "fire",
+      "fps30": {
+        "hash": "6afaaf1e6e6971e7fd2ba855c96ebbc9e47b0436922911f7de6b7c8ff6f5ab48",
+        "seconds": 120,
+        "state": "run",
+        "hp": 48,
+        "level": 4,
+        "kills": 59,
+        "renders": 3600,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      },
+      "fps60": {
+        "hash": "6afaaf1e6e6971e7fd2ba855c96ebbc9e47b0436922911f7de6b7c8ff6f5ab48",
+        "seconds": 120,
+        "state": "run",
+        "hp": 48,
+        "level": 4,
+        "kills": 59,
+        "renders": 7200,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      }
+    },
+    {
+      "seed": 13131,
+      "build": "fortify",
+      "fps30": {
+        "hash": "767201e9f8602871c17bb940f3d6483a9c1a6706e57776426ef5f864d3ff447a",
+        "seconds": 120,
+        "state": "run",
+        "hp": 51,
+        "level": 4,
+        "kills": 61,
+        "renders": 3600,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      },
+      "fps60": {
+        "hash": "767201e9f8602871c17bb940f3d6483a9c1a6706e57776426ef5f864d3ff447a",
+        "seconds": 120,
+        "state": "run",
+        "hp": 51,
+        "level": 4,
+        "kills": 61,
+        "renders": 7200,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      }
+    },
+    {
+      "seed": 21050,
+      "build": "ballistic",
+      "fps30": {
+        "hash": "0cdf84efb990585ab322718693192733c1ff4f754a4eb9c6ec1e1fe1e8091444",
+        "seconds": 120,
+        "state": "run",
+        "hp": 56,
+        "level": 4,
+        "kills": 63,
+        "renders": 3600,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      },
+      "fps60": {
+        "hash": "0cdf84efb990585ab322718693192733c1ff4f754a4eb9c6ec1e1fe1e8091444",
+        "seconds": 120,
+        "state": "run",
+        "hp": 56,
+        "level": 4,
+        "kills": 63,
+        "renders": 7200,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      }
+    },
+    {
+      "seed": 21050,
+      "build": "fire",
+      "fps30": {
+        "hash": "8df480751640dcc53da5de475746f4343a7e649325ce7d9c611e50163e0dbb60",
+        "seconds": 120,
+        "state": "run",
+        "hp": 64,
+        "level": 5,
+        "kills": 61,
+        "renders": 3600,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      },
+      "fps60": {
+        "hash": "8df480751640dcc53da5de475746f4343a7e649325ce7d9c611e50163e0dbb60",
+        "seconds": 120,
+        "state": "run",
+        "hp": 64,
+        "level": 5,
+        "kills": 61,
+        "renders": 7200,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      }
+    },
+    {
+      "seed": 21050,
+      "build": "fortify",
+      "fps30": {
+        "hash": "569cafb42a34029e8fb1879b7750ee045b481173ff63f45ff312efa405e5feb9",
+        "seconds": 120,
+        "state": "run",
+        "hp": 54,
+        "level": 4,
+        "kills": 56,
+        "renders": 3600,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      },
+      "fps60": {
+        "hash": "569cafb42a34029e8fb1879b7750ee045b481173ff63f45ff312efa405e5feb9",
+        "seconds": 120,
+        "state": "run",
+        "hp": 54,
+        "level": 4,
+        "kills": 56,
+        "renders": 7200,
+        "paused": true,
+        "resumed": true,
+        "healingInjected": 0,
+        "objectivesInjected": 0
+      }
+    }
+  ],
+  "structural": [
+    {
+      "mission": "mission_hunt_lv426",
+      "seconds": 511.73333333333335,
+      "simulatedSteps": 30704,
+      "continuousBeforeFixtureCompletionSeconds": 481.68333333333334,
+      "state": "won",
+      "upgrades": 8,
+      "level": 9,
+      "kills": 561,
+      "peakEnemies": 38,
+      "healingInjected": 41,
+      "bossDefeated": true,
+      "terminalActivated": true,
+      "extractionHold": 1800,
+      "extractionHoldElapsed": 1800,
+      "holdResumed": true,
+      "checkpoints": [
+        120,
+        240,
+        360,
+        480
+      ],
+      "interventions": [
+        {
+          "tick": 0,
+          "kind": "player_placement",
+          "reason": "Start eight-minute lift defense at actual call console"
+        },
+        {
+          "tick": 28901,
+          "kind": "lethal_projectile_fixture",
+          "target": "queen",
+          "damage": 100000
+        },
+        {
+          "tick": 28902,
+          "kind": "player_placement",
+          "reason": "Exercise real relay/safety interaction"
+        },
+        {
+          "tick": 28903,
+          "kind": "isolate_terminal_hold",
+          "removedEnemies": 31,
+          "removedShots": 0,
+          "removedAcid": 6,
+          "reason": "Separate extraction-state fixture after the continuous horde; not a combat-defense validation"
+        },
+        {
+          "tick": 28903,
+          "kind": "player_placement",
+          "reason": "Exercise actual30-second extraction hold"
+        }
+      ],
+      "method": "Every tick before completion is simulated, no time jump; hero HP restored each tick. Explicit player placements and, if needed, a lethal boss projectile are fixture interventions, not a vulnerable run or a human boss fight."
+    },
+    {
+      "mission": "mission_survival",
+      "seconds": 1830.0333333333333,
+      "simulatedSteps": 109802,
+      "continuousBeforeFixtureCompletionSeconds": 1800,
+      "state": "won",
+      "upgrades": 45,
+      "level": 46,
+      "kills": 12191,
+      "peakEnemies": 259,
+      "healingInjected": 1979,
+      "bossDefeated": true,
+      "terminalActivated": true,
+      "extractionHold": 1800,
+      "extractionHoldElapsed": 1800,
+      "holdResumed": true,
+      "checkpoints": [
+        120,
+        240,
+        360,
+        480,
+        600,
+        720,
+        840,
+        960,
+        1080,
+        1200,
+        1320,
+        1440,
+        1560,
+        1680,
+        1800
+      ],
+      "interventions": [
+        {
+          "tick": 108000,
+          "kind": "player_placement",
+          "reason": "Exercise real relay/safety interaction"
+        },
+        {
+          "tick": 108001,
+          "kind": "isolate_terminal_hold",
+          "removedEnemies": 259,
+          "removedShots": 0,
+          "removedAcid": 46,
+          "reason": "Separate extraction-state fixture after the continuous horde; not a combat-defense validation"
+        },
+        {
+          "tick": 108001,
+          "kind": "player_placement",
+          "reason": "Exercise actual30-second extraction hold"
+        }
+      ],
+      "method": "Every tick before completion is simulated, no time jump; hero HP restored each tick. Explicit player placements and, if needed, a lethal boss projectile are fixture interventions, not a vulnerable run or a human boss fight."
+    }
+  ],
+  "phases": [
+    {
+      "phase": "fixtures",
+      "node": "v24.22.3",
+      "sourceHashesBefore": {
+        "prototype/core.mjs": "a249ac919af1f0fb4eddb348d7a14e9f56eaddf18eed90d5e54a857c3be5beda",
+        "prototype/save.mjs": "f12f36351f3d0022a1a720c87739f88a1b48a4a084f513e7dc3939b0433ad8d9",
+        "prototype/passives.mjs": "73c19b872ace2f9d0d5c81d4e057cc1c6da295f97fd1f30fae65db3a988760ac",
+        "prototype/sensing.mjs": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407",
+        "prototype/hunt.mjs": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25",
+        "prototype/extraction-hold.mjs": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8",
+        "prototype/weapon-evolutions.mjs": "689811175ea518a399a62b8ddd4a862e3b0bf7a3f725c5b7cd4d3d59db163510"
+      },
+      "sourceHashesAfter": {
+        "prototype/core.mjs": "a249ac919af1f0fb4eddb348d7a14e9f56eaddf18eed90d5e54a857c3be5beda",
+        "prototype/save.mjs": "f12f36351f3d0022a1a720c87739f88a1b48a4a084f513e7dc3939b0433ad8d9",
+        "prototype/passives.mjs": "73c19b872ace2f9d0d5c81d4e057cc1c6da295f97fd1f30fae65db3a988760ac",
+        "prototype/sensing.mjs": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407",
+        "prototype/hunt.mjs": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25",
+        "prototype/extraction-hold.mjs": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8",
+        "prototype/weapon-evolutions.mjs": "689811175ea518a399a62b8ddd4a862e3b0bf7a3f725c5b7cd4d3d59db163510"
+      },
+      "changedDuringExecution": []
+    },
+    {
+      "phase": "replays",
+      "node": "v24.22.3",
+      "sourceHashesBefore": {
+        "prototype/core.mjs": "a249ac919af1f0fb4eddb348d7a14e9f56eaddf18eed90d5e54a857c3be5beda",
+        "prototype/save.mjs": "f12f36351f3d0022a1a720c87739f88a1b48a4a084f513e7dc3939b0433ad8d9",
+        "prototype/passives.mjs": "73c19b872ace2f9d0d5c81d4e057cc1c6da295f97fd1f30fae65db3a988760ac",
+        "prototype/sensing.mjs": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407",
+        "prototype/hunt.mjs": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25",
+        "prototype/extraction-hold.mjs": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8",
+        "prototype/weapon-evolutions.mjs": "689811175ea518a399a62b8ddd4a862e3b0bf7a3f725c5b7cd4d3d59db163510"
+      },
+      "sourceHashesAfter": {
+        "prototype/core.mjs": "a249ac919af1f0fb4eddb348d7a14e9f56eaddf18eed90d5e54a857c3be5beda",
+        "prototype/save.mjs": "f12f36351f3d0022a1a720c87739f88a1b48a4a084f513e7dc3939b0433ad8d9",
+        "prototype/passives.mjs": "73c19b872ace2f9d0d5c81d4e057cc1c6da295f97fd1f30fae65db3a988760ac",
+        "prototype/sensing.mjs": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407",
+        "prototype/hunt.mjs": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25",
+        "prototype/extraction-hold.mjs": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8",
+        "prototype/weapon-evolutions.mjs": "689811175ea518a399a62b8ddd4a862e3b0bf7a3f725c5b7cd4d3d59db163510"
+      },
+      "changedDuringExecution": []
+    },
+    {
+      "phase": "structural",
+      "node": "v24.22.3",
+      "sourceHashesBefore": {
+        "prototype/core.mjs": "a249ac919af1f0fb4eddb348d7a14e9f56eaddf18eed90d5e54a857c3be5beda",
+        "prototype/save.mjs": "f12f36351f3d0022a1a720c87739f88a1b48a4a084f513e7dc3939b0433ad8d9",
+        "prototype/passives.mjs": "73c19b872ace2f9d0d5c81d4e057cc1c6da295f97fd1f30fae65db3a988760ac",
+        "prototype/sensing.mjs": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407",
+        "prototype/hunt.mjs": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25",
+        "prototype/extraction-hold.mjs": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8",
+        "prototype/weapon-evolutions.mjs": "689811175ea518a399a62b8ddd4a862e3b0bf7a3f725c5b7cd4d3d59db163510"
+      },
+      "sourceHashesAfter": {
+        "prototype/core.mjs": "a249ac919af1f0fb4eddb348d7a14e9f56eaddf18eed90d5e54a857c3be5beda",
+        "prototype/save.mjs": "f12f36351f3d0022a1a720c87739f88a1b48a4a084f513e7dc3939b0433ad8d9",
+        "prototype/passives.mjs": "73c19b872ace2f9d0d5c81d4e057cc1c6da295f97fd1f30fae65db3a988760ac",
+        "prototype/sensing.mjs": "634c4b9acdd4c9700624af31f0f8db913375ec91025b6e7d127a79ddbc105407",
+        "prototype/hunt.mjs": "59c881753106a6b6518351328a4f89035f563ea8f04b6acc570311ba28d48d25",
+        "prototype/extraction-hold.mjs": "a0227c581cfbaac6be0358184aa8adc3f896b7c892354d5f671f12c9af6921d8",
+        "prototype/weapon-evolutions.mjs": "689811175ea518a399a62b8ddd4a862e3b0bf7a3f725c5b7cd4d3d59db163510"
+      },
+      "changedDuringExecution": []
+    }
+  ],
+  "limits": [
+    "No human playtest, primary visual comparison or balance approval.",
+    "Vulnerable probes have no injected health or build; structural fixtures list every intervention.",
+    "30/60 are draw schedules with a fixed60Hz simulation and stub Canvas, never measured browserFPS.",
+    "Chest contents/choice transactions BL-COH-59/60 are deliberately outside this report.",
+    "No CPU benchmark or200-minute continuous gameplay claimed."
+  ],
+  "fixedRegressionsObserved": [
+    {
+      "id": "qa_v131_m56_dark_reach",
+      "observation": "Integrated evolved M56 pool omitted per-contact sensingRange under Panne",
+      "resolvedBy": "parent runtime integration",
+      "evidence": "Final dark-target/lit-target fixture passes; source hash recorded in final phase"
+    },
+    {
+      "id": "qa_v131_hunt_expired_fire_save",
+      "observation": "Hunt timeout returned before removing fire sources expiring at exact deadline; terminal save was rejected",
+      "resolvedBy": "parent runtime expiry cleanup, validator remains strict",
+      "evidence": "Added regression in prototype/hunt.test.mjs plus final timeout fixture preserves two active sources, expires four and accepts before/after saves"
+    }
+  ]
+}

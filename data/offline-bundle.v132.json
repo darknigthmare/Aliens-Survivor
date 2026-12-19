@@ -1,0 +1,439 @@
+{
+  "version": "1.32",
+  "browser": "156.0.8078.79",
+  "scope": "Local HTTP load then disconnected context; direct file:// not tested. Chest and protocol setups are synthetic through embedded modules. Chest cancellation/choice and paused protocol load/save use the visible UI; protocol continuation is a deterministic embedded-module fixture.",
+  "rows": [
+    {
+      "page": "Accueil",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Accueil",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Accueil",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Game",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Expeditions",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Marine",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "page": "Creatures",
+      "viewport": [
+        844,
+        390
+      ],
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "endlessRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 11,
+      "tickAfter": 61,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 11,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "mission": "mission_survival_endless",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 11,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "huntRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 17,
+      "tickAfter": 63,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 15,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "mission": "mission_hunt_lv426",
+      "difficulty": "veteran",
+      "saveAndResume": "PASS",
+      "tickBefore": 16,
+      "tickAfter": 62,
+      "embeddedModuleRestore": "PASS",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "chestRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "embeddedModuleReservation": "PASS",
+      "reservedSaveAndResume": "PASS",
+      "cancelReturnsSameChest": "PASS",
+      "choiceConsumesOnce": "PASS",
+      "selected": "evolve:weapon_m41a",
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "protocolRows": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "embeddedProtocolImports": "PASS",
+      "activeSaveRoundTrip": "PASS",
+      "pausedUiLoadAndSave": "PASS",
+      "deterministicContinuationTicks": 30,
+      "protocols": {
+        "shieldTicks": 120,
+        "sentries": 2,
+        "channels": [
+          "A",
+          "B"
+        ],
+        "expirations": [
+          2341,
+          2341
+        ],
+        "mines": 1,
+        "strikeTimes": [
+          91,
+          106,
+          121
+        ],
+        "empLinks": 2,
+        "stunned": 3,
+        "evolved": [
+          "weapon_acid_neutralizer",
+          "weapon_sentry",
+          "weapon_mines",
+          "weapon_apc_support"
+        ]
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "embeddedProtocolImports": "PASS",
+      "activeSaveRoundTrip": "PASS",
+      "pausedUiLoadAndSave": "PASS",
+      "deterministicContinuationTicks": 30,
+      "protocols": {
+        "shieldTicks": 120,
+        "sentries": 2,
+        "channels": [
+          "A",
+          "B"
+        ],
+        "expirations": [
+          2341,
+          2341
+        ],
+        "mines": 1,
+        "strikeTimes": [
+          91,
+          106,
+          121
+        ],
+        "empLinks": 2,
+        "stunned": 3,
+        "evolved": [
+          "weapon_acid_neutralizer",
+          "weapon_sentry",
+          "weapon_mines",
+          "weapon_apc_support"
+        ]
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "embeddedProtocolImports": "PASS",
+      "activeSaveRoundTrip": "PASS",
+      "pausedUiLoadAndSave": "PASS",
+      "deterministicContinuationTicks": 30,
+      "protocols": {
+        "shieldTicks": 120,
+        "sentries": 2,
+        "channels": [
+          "A",
+          "B"
+        ],
+        "expirations": [
+          2341,
+          2341
+        ],
+        "mines": 1,
+        "strikeTimes": [
+          91,
+          106,
+          121
+        ],
+        "empLinks": 2,
+        "stunned": 3,
+        "evolved": [
+          "weapon_acid_neutralizer",
+          "weapon_sentry",
+          "weapon_mines",
+          "weapon_apc_support"
+        ]
+      },
+      "errors": [],
+      "externalOrCompanionRequests": []
+    }
+  ],
+  "generatedAt": "2026-12-10T21:14:46.666374+00:00",
+  "command": "node scripts/test_offline_bundle.cjs http://127.0.0.1:8765 /usr/bin/chromium",
+  "buildSourceCommit": "ed95d1b",
+  "repositoryHeadWhenRecorded": "ed95d1b9eb100961a4596d4fc6e8a03143952f25",
+  "summary": {
+    "checksPassed": 27,
+    "pageViewportChecks": 15,
+    "endlessSaveResumeChecks": 3,
+    "huntSaveResumeChecks": 3,
+    "reservedChestChecks": 3,
+    "savedProtocolChecks": 3,
+    "pageErrors": 0,
+    "externalOrCompanionRequests": 0
+  },
+  "bundles": [
+    {
+      "path": "dist/offline/Aliens-Survivor-Accueil.html",
+      "sizeBytes": 9967249,
+      "sha256": "16edc6991296d2d8ae5a985820c436ab53cf97c2325c323c08131ef3a17381eb"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Creatures.html",
+      "sizeBytes": 3376533,
+      "sha256": "78f6f398ab5bc21d54130c26a30c667fc980587ab9bb93616cfad5412494a676"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Expeditions.html",
+      "sizeBytes": 47762303,
+      "sha256": "0ea079d8d6d2cc02184db4173e9037d1305fb58fefd2a81ead6b4f4ad570df05"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor-Marine.html",
+      "sizeBytes": 3887136,
+      "sha256": "d045478e1f661e8aeb8ecba8e611dff88d93f13f99a3929df06c721f9c0dbe3d"
+    },
+    {
+      "path": "dist/offline/Aliens-Survivor.html",
+      "sizeBytes": 74566365,
+      "sha256": "f27328951008642007ff240f3859e7e5f6ed9b9b242bd37191c056b07baf3f08"
+    }
+  ],
+  "sourceHashes": {
+    "prototype/core.mjs": "b9841584e9e2e9d85c2b5b66fd919181e9f3fd30675af6f3d94fb26d3ca27a81",
+    "prototype/save.mjs": "84ae8a6049277a04b36f3d20e8458ee88dc34d8d02eb72a77daa0e53ba4fad96",
+    "prototype/deployment-evolutions.mjs": "3d60413e3b8f12526678219aca20233b03c0c8cca242b1c2ba3730cb5d4ca4f9",
+    "prototype/utility-evolutions.mjs": "0f75ec3c69eed07e45335a973161ff186c2603ed41e6167aeea17354e025f72d",
+    "prototype/counterfire.mjs": "77df374f288f616fd3c9f69197af27e1ddeba692c219c955024b1bb248942205",
+    "prototype/world-engine.mjs": "b426addceb5add0610a9d0f4cb46150bdeaeba45c6923e2bf69b3d6e7028544d",
+    "prototype/world-horde.mjs": "fb3517ce0184bd9517d06410775a5200c534203f4ccafe36723fd3bd20b090b2",
+    "prototype/world-tracker.mjs": "a75b58e3364abafec1b613b3dea006dc9bb5e6b6ca7c9e6912e8fd026bd186d8",
+    "prototype/world-contacts.mjs": "57efc7a628e36740af137574c5c4140f19c3335b1646ab8551decf742c0bff3a"
+  }
+}

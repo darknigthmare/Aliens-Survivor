@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "v1.28",
+  "id": "big_chap_alien_1979_v128",
+  "date": "2026-12-10",
+  "sourceCommit": "12dfa7e",
+  "sourceWork": "Alien (1979)",
+  "continuity": "F79",
+  "worldId": "nostromo",
+  "sectorIds": [
+    "nostromo-b"
+  ],
+  "artStatus": "MISSING",
+  "runtimeStatus": "unchanged_no_assets",
+  "fidelityStatus": "NOT_ASSESSED_NO_ASSETS",
+  "classification": "ADAPTED_GAMEPLAY",
+  "identityLink": "data/alien-base-links.v1.json#groups.enemies.xeno_drone_generic",
+  "identityLimit": "Generic drone identity is documentary only; the F79 Big Chap phenotype must remain separate from the F86 Warrior.",
+  "target": {
+    "masterDirectory": "masters/xeno_big_chap/v128",
+    "sizePx": [
+      768,
+      768
+    ],
+    "format": "PNG RGBA",
+    "pivotXY": [
+      0.5,
+      0.68
+    ],
+    "projection": "Orthographic oblique 3/4, east-facing; angle and scale are game reconstruction.",
+    "worldWidthMetres": 3.55,
+    "poses": [
+      {
+        "pose": "alert",
+        "path": "assets/enemies/xeno_big_chap/alien_1979/alert.png",
+        "generationStatus": "moderation_blocked_v128",
+        "runtimeStatus": "planned"
+      },
+      {
+        "pose": "stalk_a",
+        "path": "assets/enemies/xeno_big_chap/alien_1979/stalk_a.png",
+        "generationStatus": "not_attempted_v128",
+        "runtimeStatus": "planned"
+      },
+      {
+        "pose": "passing",
+        "path": "assets/enemies/xeno_big_chap/alien_1979/passing.png",
+        "generationStatus": "not_attempted_v128",
+        "runtimeStatus": "planned"
+      },
+      {
+        "pose": "stalk_b",
+        "path": "assets/enemies/xeno_big_chap/alien_1979/stalk_b.png",
+        "generationStatus": "not_attempted_v128",
+        "runtimeStatus": "planned"
+      }
+    ]
+  },
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "basePose": "alert",
+    "attemptCount": 1,
+    "status": "moderation_blocked",
+    "httpStatus": 400,
+    "moderationStage": "output",
+    "categories": [
+      "other"
+    ],
+    "requestId": "7691cae7-5b29-4c19-8cde-a7bbbb7cb986",
+    "transparentBackgroundRequested": true,
+    "prompt": "Create one production draft game sprite of Big Chap, the adult xenomorph from Alien (1979), for the 2D game Aliens: Survivor. Single full-body character, transparent RGBA background, no text, no scenery, no floor, no shadow plate, no grid and no other character. Square canvas. HD hand-painted cinematic creature art with precise readable silhouette and restrained charcoal/steel highlights. This specific 1979 creature has a long smooth smoked translucent cranial dome, a suggestion of a human skull beneath its front, narrow metallic teeth, a very lean tall upright humanoid biomechanical torso, rib cage, dorsal breathing tubes, elongated thin humanlike arms, long bony fingers and a long segmented tapering tail with small pointed end. Do not substitute the ridged uncovered Warrior head from Aliens (1986), a queen crest, a quadruped Runner, or the muscular Covenant creature. Orthographic oblique 3/4 view from above at about 30 degrees, character facing screen right/east with its near side visible. Alert standing pose, feet planted below pelvis, knees lightly bent, arms relaxed yet ready. Keep ALL appendages, fingers, dorsal tubes, feet and entire curving tail comfortably inside the canvas; no crop. Place ground contact below pelvis at normalized x0.5 y0.68, leaving generous lower space for tail. The full body and tail together occupy about 80 percent canvas width and 75 percent height. This is a new drawing interpreting the film creature, not a photograph or film still.",
+    "derivedAttempts": 0,
+    "generatedFileCount": 0,
+    "files": [],
+    "responseMessage": "Your request was rejected by the safety system.",
+    "decision": "Stopped after the explicit rejection. No alternate wording, alternate model or derived pose attempted."
+  },
+  "references": [
+    {
+      "id": "academy_alien_headpiece",
+      "title": "Academy Museum — Extraterrestrial headpiece worn in Alien (1979)",
+      "url": "https://www.academymuseum.org/collection/alien-headpiece",
+      "kind": "primary_collection",
+      "consultedAt": "2026-12-10",
+      "review": "Page text and header photograph inspected. The page identifies the 1979 headpiece and lists molded fiberglass, latex, aluminum and metal cables. The photograph shows the skull, jaw and biomechanical tubes; it does not establish a full-body turnaround, live movement or approved sprite proportions.",
+      "visualComparedToSprite": false,
+      "redistributed": false
+    },
+    {
+      "id": "neca_dog_alien_big_chap",
+      "title": "NECA — Ultimate Alien 3 Dog Alien and Ultimate Big Chap",
+      "url": "https://store.necaonline.com/blogs/san-diego-comic-con/sdcc-2019-day-3-ultimate-alien-3-dog-alien-ultimate-alien-big-chap-and-1-4-scale-big-chap",
+      "kind": "licensed_collectible_manufacturer",
+      "consultedAt": "2026-12-10",
+      "review": "Page text inspected. It distinguishes Ultimate 40th Anniversary Big Chap from Alien 3 Dog Alien and links separate 7-inch and quarter-scale products. No collectible image was used as a game export or certified as film anatomy.",
+      "visualComparedToSprite": false,
+      "redistributed": false
+    }
+  ],
+  "history": {
+    "registry": "data/sprite-production-gaps.v122.json",
+    "previousAttemptStatus": "base_image_moderation_blocked",
+    "previousAttemptPreserved": true
+  },
+  "checks": {
+    "pngDimensions": "NOT_ASSESSED_NO_FILES",
+    "alpha": "NOT_ASSESSED_NO_FILES",
+    "pivots": "PLANNED_NOT_MEASURED",
+    "animationContinuity": "NOT_ASSESSED_NO_FILES",
+    "inGame": "NOT_ASSESSED_NO_FILES",
+    "humanFidelityApproval": false
+  },
+  "limits": [
+    "No PNG, master, export or SHA-256 exists for this attempt.",
+    "No eight-direction turnaround or limb separation was produced.",
+    "Standing and stalking are gameplay adaptations, not a verified motion study of the film costume.",
+    "The current Warrior fallback is unchanged; this attempt does not improve the rendered identity.",
+    "The museum and manufacturer references convey no redistribution licence or 1:1 approval."
+  ]
+}

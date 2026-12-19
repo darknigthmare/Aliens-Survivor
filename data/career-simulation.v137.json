@@ -1,0 +1,126 @@
+{
+  "version": "1.37",
+  "hashes": {
+    "world-engine": "165ab4dd614d15d81cdd92f6feade9d29afd3c2b7408cc1dc62b7e24a4715467",
+    "world-career": "3224b2b007017df7e597741a57b4f2ac1d1499902ecd0de64776d227e703ed12",
+    "world-maintenance": "777cd555b0559792a1a29dd51a92194c823fe5575752adbdb1779c6db0d8c1a8",
+    "world-vehicles": "2d21fadfc197d79102726ef9e9b57a8d4ec42cd1f0f200abbbf7f3b52c8e0a28",
+    "world-freight": "44d32488d064aa21769037deb1face97a436457cf6176046fb434c6f44ca64e4",
+    "world-freight-passage": "1dc90f195806c52d435f5c50a898a6266d39b6e2b28a3091e55e8d0f6b9e71b6",
+    "world-squad": "554e27f58c22cfaf9eb3a2e79793ffda4b2ad40ef55b794fddb3809c6b2f0d8f",
+    "world-civilians": "292abdd2b309a0a95e021c65fdafb96c73394adbb0c31087b6e3abc8f2bc9ed4",
+    "world-hadley": "5ee85a5e2c399591ca837ac6ecd793504bbb870e561a53501794083d68992f01"
+  },
+  "method": "Parcours par commandes à 30 et 60 pas par seconde. Départ avec les trois volontaires. Sauvetage de Mina, retour à pied, choix de deux vétérans et d’un survivant. Caisse A en APC, déplacement des trois bobines puis liaison de 18 s au bloc E et extraction.",
+  "limits": "Le pilote connaît la carte et les positions. Aucun déplacement instantané ni changement de santé ou d’objectif. Les durées correspondent au temps simulé. Le stockage navigateur et le rendu font l’objet de tests séparés.",
+  "runs": [
+    {
+      "hz": 30,
+      "rows": [
+        {
+          "stage": 1,
+          "seconds": 29.27,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": null,
+          "passage": 3,
+          "loaderEnergy": 100,
+          "experience": [
+            70,
+            70,
+            70
+          ],
+          "home": 3,
+          "losses": 0
+        },
+        {
+          "stage": 2,
+          "seconds": 53.67,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": "A",
+          "passage": 0,
+          "loaderEnergy": 83.56,
+          "experience": [
+            60,
+            60,
+            60
+          ],
+          "home": 3,
+          "losses": 0
+        },
+        {
+          "stage": 3,
+          "seconds": 215.67,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": null,
+          "passage": 0,
+          "loaderEnergy": 83.56,
+          "experience": [
+            60,
+            60,
+            60
+          ],
+          "home": 3,
+          "losses": 0
+        }
+      ],
+      "restores": 16
+    },
+    {
+      "hz": 60,
+      "rows": [
+        {
+          "stage": 1,
+          "seconds": 29.32,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": null,
+          "passage": 3,
+          "loaderEnergy": 100,
+          "experience": [
+            70,
+            70,
+            70
+          ],
+          "home": 3,
+          "losses": 0
+        },
+        {
+          "stage": 2,
+          "seconds": 53.48,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": "A",
+          "passage": 0,
+          "loaderEnergy": 83.57,
+          "experience": [
+            60,
+            60,
+            60
+          ],
+          "home": 3,
+          "losses": 0
+        },
+        {
+          "stage": 3,
+          "seconds": 215.5,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": null,
+          "passage": 0,
+          "loaderEnergy": 83.57,
+          "experience": [
+            60,
+            60,
+            60
+          ],
+          "home": 3,
+          "losses": 0
+        }
+      ],
+      "restores": 16
+    }
+  ]
+}

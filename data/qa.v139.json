@@ -1,0 +1,153 @@
+{
+  "version": "1.39",
+  "date": "2026-12-12",
+  "reference": "48412e2513f0db9aed87a880065e17b8b36a1e53",
+  "scope": "BL-COH-129 à 138. Suite de campagne, monte-charge, convoi, équipage, moral, entraide, horde et ambiance.",
+  "node": {
+    "command": "node --test --test-isolation=none prototype/*.test.mjs",
+    "version": "v24.22.3",
+    "summary": {
+      "tests": 928,
+      "pass": 928,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "subset139": 67
+  },
+  "validators": {
+    "python": "3.12.14",
+    "passed": 55,
+    "command": "python3 scripts/validate_relief_v139.py",
+    "registry": "data/prototype-v139.json",
+    "umbrella": "scripts/validate_prototype_v121.py"
+  },
+  "simulation": {
+    "report": "data/relief-simulation.v139.json",
+    "script": "scripts/sim_relief_v139.mjs",
+    "hz": [
+      30,
+      60
+    ],
+    "vehicles": [
+      "apc",
+      "dropship"
+    ],
+    "tours": 4,
+    "shifts": 20,
+    "restores": 118,
+    "fullSquadExtractions": 20,
+    "horde": {
+      "report": "data/relief-horde.v139.json",
+      "command": "node scripts/sim_solo_v136.mjs --relief",
+      "runs": 42,
+      "restores": 199,
+      "completed": 38,
+      "autonomousRevives": 10,
+      "groups": [
+        {
+          "recruits": 0,
+          "runs": 6,
+          "extracted": 3,
+          "fullExtraction": 3
+        },
+        {
+          "recruits": 3,
+          "runs": 18,
+          "extracted": 17,
+          "fullExtraction": 17
+        },
+        {
+          "recruits": 6,
+          "runs": 18,
+          "extracted": 18,
+          "fullExtraction": 17
+        }
+      ]
+    },
+    "migrations": {
+      "report": "data/relief-migrations.v139.json",
+      "command": "python3 scripts/check_command_migrations_v138.py --relief",
+      "requiresLocalHistory": true,
+      "checks": 360,
+      "revisions": 13
+    },
+    "cost": {
+      "report": "data/relief-cost.v139.json",
+      "script": "scripts/bench_relief_v139.mjs",
+      "contactsAtStart": 110,
+      "rendered": false,
+      "repetitions": 3
+    }
+  },
+  "browser": {
+    "chromium": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "web": "data/relief-browser.v139.json",
+    "offline": "data/relief-offline.v139.json",
+    "script": "scripts/test_relief_v139.cjs",
+    "routesPassed": 6,
+    "webCaptures": 90,
+    "standaloneCaptures": 90,
+    "regressions": {
+      "test_world_gate_v133.cjs": 18,
+      "test_expedition_v134.cjs": {
+        "web": 3,
+        "standalone": 3
+      },
+      "test_rescue_v137.cjs": {
+        "web": 3
+      },
+      "test_command_v138.cjs": {
+        "web": 3
+      },
+      "test_offline_bundle.cjs": {
+        "rows": 15,
+        "endlessRows": 3,
+        "huntRows": 3,
+        "chestRows": 3,
+        "protocolRows": 3,
+        "gateRows": 6
+      },
+      "test_offline_launcher.cjs": [
+        "Aliens-Survivor-Accueil.html",
+        "Aliens-Survivor.html",
+        "Aliens-Survivor-Expeditions.html",
+        "Aliens-Survivor-Marine.html",
+        "Aliens-Survivor-Creatures.html"
+      ]
+    }
+  },
+  "package": {
+    "sha256": "35b094087daaab527b215dd048903103cfe7a0e329670b7b58ffd319ac62287c",
+    "standaloneHtmlSha256": {
+      "Aliens-Survivor-Accueil.html": "2f544f8dfc5aeed3f3ad83b053ac1a4052e70a0eff10f0a1d731fd42ec9f1f62",
+      "Aliens-Survivor-Creatures.html": "8e4c8903a36f099b815b337f8a1871e3301e09efb52bb3a88b7e66a3978ae761",
+      "Aliens-Survivor-Expeditions.html": "205f1280873754e3ec016ebce5ec653eb7432db0c52ab27e0e77c13ec0c68160",
+      "Aliens-Survivor-Marine.html": "0346bf78b8a3f8d6e8d837af545725a16f64e6338320e335eec4c08c2cbb31c7",
+      "Aliens-Survivor.html": "56615dc4c1b6e6a4eede2e66cb35e281814afbd97261be554ecb626d849e0a30"
+    },
+    "launcherSha256": "603a85bdc49f8af0fc6d24e8e73e72ed6a77e6f9410207fca68a75db96ec3ad4"
+  },
+  "limits": [
+    "Campagnes simulées en connaissant la carte et les positions. En horde, trois graines et un trajet fixe par formation ne permettent pas de conclure sur la difficulté humaine.",
+    "Chromium automatisé avec tactile et manette émulés. Les deux sorties de relève en APC démarrent après un bilan au format v1.38. Le test prépare le moral et le stress de Neri, un flanc de l’APC et la transmission du Power Loader. Le parcours du Cheyenne est testé dans le moteur.",
+    "La migration automatique réécrit parfois les quatre champs ajoutés pendant la lecture du bilan. Le contrôle final de l’annulation compare les états décodés, y compris les missions, l’effectif et les réserves.",
+    "HTML autonome chargé sur HTTP local avant déconnexion à chaque ouverture, hors protocole file. Le ZIP extrait a aussi été testé avec son lanceur Python.",
+    "Mesures du moteur dans Node sans affichage. Écoute sur appareil, équilibre en partie humaine et revue artistique restent à faire."
+  ]
+}

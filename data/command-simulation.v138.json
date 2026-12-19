@@ -1,0 +1,269 @@
+{
+  "version": "1.38",
+  "hashes": {
+    "prototype/world-base.mjs": "26ece9bfa48f696d0c2034174ffded78f446e434eec315be93b9047a6df007af",
+    "prototype/world-defense.mjs": "e722c4da91bf4d99f3cc8a6bb611c771ea40fedebae47c866ba2503a34c83faa",
+    "prototype/world-pack.mjs": "dda6f0e25ceb951dc82140e4151d5890b35d86d3820e126fef67e9ced5b049d8",
+    "prototype/world-engine.mjs": "e128dcc2b29171e0cbea469ceef7f505603649664aa1f7b9ed99b779bb7a970a",
+    "prototype/world-horde.mjs": "9411fdd16ad076ad558fd858839ae6e67568404b17815c82af32dd79f7f7f049",
+    "prototype/world-specialists.mjs": "af298df40dfccb7deae8ce72e795a835590be410af0c028810633ef76811f003",
+    "prototype/world-squad.mjs": "e854a35654c11862b2fb2effda204b6e2852f62423d33f56a6d340f2d48cea18",
+    "prototype/world-career.mjs": "620f56ca8f27a39d705756474597c24f61c0a6edd918085311fe6c72cc599bf7",
+    "prototype/world-contacts.mjs": "29d7e603b621d729a00e0c5d357722fe2bfef07e983a8a7bd2f313602af4f7c5",
+    "prototype/world-maintenance.mjs": "777cd555b0559792a1a29dd51a92194c823fe5575752adbdb1779c6db0d8c1a8",
+    "prototype/world-vehicles.mjs": "2d21fadfc197d79102726ef9e9b57a8d4ec42cd1f0f200abbbf7f3b52c8e0a28",
+    "prototype/world-civilians.mjs": "e95e2e578a8045151c7d374d160c5ff8a9a56fb4363a9f448f638bb764d2daa6",
+    "prototype/world-freight.mjs": "44d32488d064aa21769037deb1face97a436457cf6176046fb434c6f44ca64e4",
+    "prototype/world-hadley.mjs": "5ee85a5e2c399591ca837ac6ecd793504bbb870e561a53501794083d68992f01"
+  },
+  "method": "Trois sorties de Hadley à six. Ordres, repos, trois soutiens différents et entretien du Power Loader. Pose d’une barricade et d’un générateur pendant la liaison d’Opérations.",
+  "limits": "Itinéraire connu, commandes moteur sans modification des positions, de la santé ni des objectifs. Temps simulé, sans navigateur ni mesure du ressenti.",
+  "runs": [
+    {
+      "hz": 30,
+      "rows": [
+        {
+          "stage": 1,
+          "seconds": 29.27,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": null,
+          "passage": 3,
+          "loaderEnergy": 100,
+          "experience": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "home": 6,
+          "losses": 0
+        },
+        {
+          "stage": 2,
+          "seconds": 53.67,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": "A",
+          "passage": 0,
+          "loaderEnergy": 83.56,
+          "experience": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "home": 6,
+          "losses": 0
+        },
+        {
+          "stage": 3,
+          "seconds": 215.67,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": null,
+          "passage": 0,
+          "loaderEnergy": 100,
+          "experience": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "home": 6,
+          "losses": 0
+        }
+      ],
+      "restores": 19,
+      "shifts": [
+        {
+          "stock": 4,
+          "income": 8,
+          "rooms": {
+            "ops": 1,
+            "clinic": 1,
+            "hangar": 1,
+            "quarters": 2
+          },
+          "support": "medevac",
+          "used": false,
+          "materials": 10,
+          "bestPair": 58,
+          "remaining": []
+        },
+        {
+          "stock": 6,
+          "income": 7,
+          "rooms": {
+            "ops": 2,
+            "clinic": 1,
+            "hangar": 1,
+            "quarters": 2
+          },
+          "support": "logistics",
+          "used": false,
+          "materials": 10,
+          "bestPair": 100,
+          "remaining": []
+        },
+        {
+          "stock": 8,
+          "income": 0,
+          "rooms": {
+            "ops": 2,
+            "clinic": 1,
+            "hangar": 1,
+            "quarters": 2
+          },
+          "support": "supply",
+          "used": true,
+          "materials": 12,
+          "bestPair": 100,
+          "remaining": [
+            "barricade",
+            "generator"
+          ]
+        }
+      ],
+      "installations": [
+        {
+          "kind": "barricade",
+          "cost": 2
+        },
+        {
+          "kind": "generator",
+          "cost": 3
+        }
+      ]
+    },
+    {
+      "hz": 60,
+      "rows": [
+        {
+          "stage": 1,
+          "seconds": 29.32,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": null,
+          "passage": 3,
+          "loaderEnergy": 100,
+          "experience": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "home": 6,
+          "losses": 0
+        },
+        {
+          "stage": 2,
+          "seconds": 53.48,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": "A",
+          "passage": 0,
+          "loaderEnergy": 83.57,
+          "experience": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "home": 6,
+          "losses": 0
+        },
+        {
+          "stage": 3,
+          "seconds": 215.5,
+          "hp": 100,
+          "rescued": 1,
+          "aboard": null,
+          "passage": 0,
+          "loaderEnergy": 100,
+          "experience": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "home": 6,
+          "losses": 0
+        }
+      ],
+      "restores": 19,
+      "shifts": [
+        {
+          "stock": 4,
+          "income": 8,
+          "rooms": {
+            "ops": 1,
+            "clinic": 1,
+            "hangar": 1,
+            "quarters": 2
+          },
+          "support": "medevac",
+          "used": false,
+          "materials": 10,
+          "bestPair": 66,
+          "remaining": []
+        },
+        {
+          "stock": 6,
+          "income": 7,
+          "rooms": {
+            "ops": 2,
+            "clinic": 1,
+            "hangar": 1,
+            "quarters": 2
+          },
+          "support": "logistics",
+          "used": false,
+          "materials": 10,
+          "bestPair": 100,
+          "remaining": []
+        },
+        {
+          "stock": 8,
+          "income": 0,
+          "rooms": {
+            "ops": 2,
+            "clinic": 1,
+            "hangar": 1,
+            "quarters": 2
+          },
+          "support": "supply",
+          "used": true,
+          "materials": 12,
+          "bestPair": 100,
+          "remaining": [
+            "barricade",
+            "generator"
+          ]
+        }
+      ],
+      "installations": [
+        {
+          "kind": "barricade",
+          "cost": 2
+        },
+        {
+          "kind": "generator",
+          "cost": 3
+        }
+      ]
+    }
+  ]
+}
