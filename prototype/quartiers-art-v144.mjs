@@ -18,6 +18,8 @@ import {grilleDe, colonnesDe} from "./grille-v144.mjs";
 import {drawIndividualFloor,drawIndividualWall} from "./individual-scenery-v145.mjs";
 import {individualSpriteForView,individualSpriteReady,loadIndividualSprite} from "./individual-sprites-v145.mjs";
 import {contextProjection} from "./mission-projection.mjs";
+import {textureDeCase, dessinerTexture} from "./textures-v170.mjs";
+import {dessinerPropV170} from "./props-v170.mjs";
 import {architectureArtwork,architectureInView,architectureOpacity,drawArchitectureFace} from "./architecture-art-v163.mjs";
 
 const TILE = 32;
@@ -194,6 +196,7 @@ function mobilier(ctx, px, py, genre, b) {
     ctx.fillStyle = "#3e4c57"; ctx.fillRect(x, y, w, l);
     ctx.fillStyle = "#8795a0"; ctx.fillRect(x + 1, y + 1, long ? 6 : w - 2, long ? l - 2 : 6);
     ctx.fillStyle = "#222b32"; ctx.fillRect(x, y + l - 1, w, 1);
+  } else if (genre !== 1 && dessinerPropV170(ctx, genre === 2 ? "prop_terminal" : "prop_casier", px + 16, py + 16, genre === 2 ? 26 : 24)) { // v1.70 : poste de travail, casier
   } else if (genre === 2) { // table et deux tabourets
     ctx.fillStyle = "#4b4a40"; ctx.fillRect(x + 3, y + 3, w - 6, l - 6);
     ctx.fillStyle = "#6a685a"; ctx.fillRect(x + 3, y + 3, w - 6, 1);
@@ -276,10 +279,11 @@ function siegePiloteIllustre(ctx, s, x, y) {
 export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
   const t = decorDuPlan(plan, defs, s.seed), i = y * plan.cols + x, px = x * TILE, py = y * TILE, g = t.gram[i], h = alea(s.seed, x, y);
   if (s.grid[i]) {
-    sol(ctx, px, py, x, y, g, t.bords[i], h, s.seed);
+    const tx = textureDeCase(s, g); // v1.70 : texture générée si prête, sinon dessin procédural
+    if (!tx?.sol || !dessinerTexture(ctx, tx.sol, px, py, tx.voile, t.bords[i] & 15)) sol(ctx, px, py, x, y, g, t.bords[i], h, s.seed);
     drawIndividualFloor(ctx,g,px,py);
     if (t.meuble[i]) mobilier(ctx, px, py, t.meuble[i], t.bords[i]);
-    if (plan.sasCases?.[i]) { ctx.fillStyle = "#7fe0a030"; ctx.fillRect(px, py, TILE, TILE); }
+    if (plan.sasCases?.[i]) { dessinerPropV170(ctx, "prop_grille_sol", px + 16, py + 16, 30); ctx.fillStyle = "#7fe0a030"; ctx.fillRect(px, py, TILE, TILE); }
     return;
   }
   if (plan.base[i]) { // sol du plan muré pour l'instant : quartier fermé, porte scellée
@@ -296,7 +300,7 @@ export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
     drawIndividualFloor(ctx, 6, px, py);
     return;
   }
-  if(!drawIndividualWall(ctx,g,px,py,t.bords[i]))mur(ctx, px, py, g, t.bords[i], h);
+  if(!drawIndividualWall(ctx,g,px,py,t.bords[i])&&!(textureDeCase(s,g)?.mur&&dessinerTexture(ctx,textureDeCase(s,g).mur,px,py,.35)))mur(ctx, px, py, g, t.bords[i], h);
 }
 
 // Derived face locations are cached by plan, outside simulation/saves. Current

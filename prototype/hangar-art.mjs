@@ -1,6 +1,8 @@
 import {doorCenter, TILE} from "./core.mjs";
 import {interactivePropArtwork,drawInteractivePropArtwork} from "./interactive-prop-art-v164.mjs";
 import {equipmentPropArtwork,drawEquipmentProp} from "./interactive-prop-art-v165.mjs";
+import {dessinerBattants} from "./portes-v170.mjs";
+import {dessinerPorteV170} from "./props-v170.mjs";
 
 export function loadHangarSprites() {
   const sprites = {};
@@ -39,13 +41,16 @@ export function drawDeckTile(ctx, floor, x, y, sprites) {
   ctx.strokeRect(x*TILE, y*TILE, TILE, TILE);
 }
 
-export function drawBulkhead(ctx, def, open, sprites) {
+export function drawBulkhead(ctx, def, open, sprites, style) { // open : booléen, ou ouverture lissée dans [0,1] (portes-v170) ; style : porte générée v1.70
+  const k = open === true ? 1 : open === false ? 0 : open;
+  open = k >= 1;
   const center = doorCenter(def);
   const length = Math.max(def.w, def.h) * TILE;
   const depth = Math.min(def.w, def.h) * TILE;
   ctx.save();
   ctx.translate(center.x, center.y);
   if (def.h > def.w) ctx.rotate(Math.PI / 2);
+  if (style && dessinerPorteV170(ctx, style, length, k, depth)) { ctx.restore(); return; }
   const frame=sprites.modular?.door_frame,leaf=sprites.modular?.door_leaf;
   if(frame?.complete && frame.naturalWidth && (open || leaf?.complete && leaf.naturalWidth)){
     // The alpha opening occupies 67.9% of the frame canvas. The detached
@@ -53,7 +58,7 @@ export function drawBulkhead(ctx, def, open, sprites) {
     const width=length/.679,height=width*frame.naturalHeight/frame.naturalWidth;
     if(!open){
       const leafWidth=length/.942,leafHeight=leafWidth*leaf.naturalHeight/leaf.naturalWidth;
-      ctx.drawImage(leaf,-leafWidth/2,-leafHeight/2,leafWidth,leafHeight);
+      dessinerBattants(ctx,leaf,leafWidth,leafHeight,k,length);
     }
     ctx.drawImage(frame,-width/2,-height/2,width,height);
     ctx.restore();return;

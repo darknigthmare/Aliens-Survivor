@@ -1,11 +1,12 @@
 // Static art only. Positions follow the existing collision plan; no RNG or save mutation.
 import {drawIndividualSprite,loadIndividualSprite,individualSpriteReady,individualSpriteDefinition,individualSpriteForView} from "./individual-sprites-v145.mjs";
 import {contextProjection} from "./mission-projection.mjs";
+import {imagesSolsV170} from "./textures-v170.mjs";
 
 const TILE=32;
 const TERRAIN_IDS=Object.freeze(["prop_derelict_floor","prop_derelict_wall","prop_engineer_floor","prop_engineer_pillar","prop_engineer_niche"]);
 // TerrainCache watches image load/error revisions, including while the camera is stationary.
-export const individualTerrainImages=state=>state?.quartiers?TERRAIN_IDS.map(id=>loadIndividualSprite(id)?.image).filter(Boolean):[];
+export const individualTerrainImages=state=>state?.quartiers?[...TERRAIN_IDS.map(id=>loadIndividualSprite(id)?.image).filter(Boolean),...imagesSolsV170(state)]:[]; // v1.70 : textures et props générés du plan en cases
 
 export function drawIndividualFloor(ctx,gram,x,y){
   const id=gram===6?"prop_derelict_floor":gram===7?"prop_engineer_floor":null;

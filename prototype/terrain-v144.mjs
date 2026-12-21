@@ -27,6 +27,8 @@ import {contextProjection} from "./mission-projection.mjs";
 import {LIEU_DEFS} from "./survie-lieux-v143.mjs";
 import {GRILLE_BASE, grilleDe, colonnesDe} from "./grille-v144.mjs";
 import {dessinerAppuis, dessinerLibelleGeste, dessinerVoile, dessinerPlaqueQuartier} from "./quartiers-art-v144.mjs"; // dessin seul
+import {dessinerPorteV170, dessinerPropV170, ouvertureV170} from "./props-v170.mjs";
+import {styleDePorte} from "./textures-v170.mjs";
 import {dessinerVaguesEcranV143} from "./survie-v143-panel.mjs"; // dessin seul (défaut D3)
 
 const TICK = 60, TILE = 32; // identiques à core.mjs (vérifié par le test du module)
@@ -648,7 +650,7 @@ export function dessinerTerrain(ctx, s, paintActor, paintOverlay) {
   for (const b of k.bouches) {
     if (!vu(b)) continue;
     const c = milieu(b);
-    ctx.strokeStyle = "#8a959b"; ctx.lineWidth = 2; ctx.strokeRect(c.x - 11, c.y - 11, 22, 22);
+    if (!dessinerPropV170(ctx, "prop_bouche_acide", c.x, c.y, 30)) { ctx.strokeStyle = "#8a959b"; ctx.lineWidth = 2; ctx.strokeRect(c.x - 11, c.y - 11, 22, 22); }
     if (b.jusqua > s.tick) {
       ctx.strokeStyle = "#ffbf43"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(c.x - 11, c.y - 11); ctx.lineTo(c.x + 11, c.y + 11); ctx.moveTo(c.x + 11, c.y - 11); ctx.lineTo(c.x - 11, c.y + 11); ctx.stroke();
@@ -659,12 +661,16 @@ export function dessinerTerrain(ctx, s, paintActor, paintOverlay) {
     if (!vu(p)) continue;
     // Le battant couvre toute la largeur du passage ; la jauge reste au-dessus de la case du milieu.
     const r = rectPorte(p), x = r.x * TILE, y = r.y * TILE, w = r.w * TILE, l = r.h * TILE, h = p.axe === "h", mx = p.x * TILE, my = p.y * TILE;
+    // v1.70 : cadre et battants générés, ouverture lissée ; sans image, le BLOCKOUT ci-dessous.
+    const k = ouvertureV170("t" + p.x + "," + p.y, !(p.depuis > 0));
+    ctx.save(); ctx.translate(x + w / 2, y + l / 2); if (!h) ctx.rotate(Math.PI / 2);
+    const image = dessinerPorteV170(ctx, styleDePorte(s), h ? w : l, k, 20);
+    ctx.restore();
     if (p.depuis > 0) {
-      ctx.fillStyle = "#3d4a52"; ctx.fillRect(x, y, w, l);
-      ctx.fillStyle = "#c9a646"; ctx.fillRect(h ? x : x + 12, h ? y + 12 : y, h ? w : 8, h ? 8 : l);
+      if (!image) { ctx.fillStyle = "#3d4a52"; ctx.fillRect(x, y, w, l); ctx.fillStyle = "#c9a646"; ctx.fillRect(h ? x : x + 12, h ? y + 12 : y, h ? w : 8, h ? 8 : l); }
       ctx.fillStyle = "#10161a"; ctx.fillRect(mx + 2, my - 7, TILE - 4, 4);
       ctx.fillStyle = p.pv < T.portePv / 3 ? "#ff8a5c" : "#7fe0a0"; ctx.fillRect(mx + 2, my - 7, (TILE - 4) * p.pv / T.portePv, 4); // jauge de structure
-    } else {
+    } else if (!image || s.tick < p.pret) {
       ctx.strokeStyle = s.tick < p.pret ? "#7a6a3a" : "#c9a646"; ctx.lineWidth = 2;
       ctx.strokeRect(h ? x : x + 12, h ? y + 12 : y, h ? w : 8, h ? 8 : l);
     }
@@ -705,8 +711,10 @@ export function dessinerTerrain(ctx, s, paintActor, paintOverlay) {
     if (!vu(c)) continue;
     const o = milieu(c);
     if (!c.at) {
-      ctx.fillStyle = "#b5532a"; ctx.beginPath(); ctx.arc(o.x, o.y, T.cuveDemi, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#ffd9c4"; ctx.fillRect(o.x - 2, o.y - 7, 4, 9); ctx.fillRect(o.x - 2, o.y + 4, 4, 3);
+      if (!dessinerPropV170(ctx, "prop_cuve", o.x, o.y, T.cuveDemi * 2.4)) {
+        ctx.fillStyle = "#b5532a"; ctx.beginPath(); ctx.arc(o.x, o.y, T.cuveDemi, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#ffd9c4"; ctx.fillRect(o.x - 2, o.y - 7, 4, 9); ctx.fillRect(o.x - 2, o.y + 4, 4, 3); // marque « inflammable », gardée sur l'image
     } else {
       ctx.fillStyle = "#1a1512"; ctx.beginPath(); ctx.arc(o.x, o.y, T.cuveDemi + 4, 0, Math.PI * 2); ctx.fill();
       const age = s.tick - c.at;

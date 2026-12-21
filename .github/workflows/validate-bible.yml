@@ -22,6 +22,10 @@ jobs:
       - name: Install PNG validation dependency
         run: |
           python3 -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/requirements-art-validation.txt
+      - name: Validate V170 generated textures, doors and props
+        run: python3 scripts/validate_art_v170.py
+      - name: Validate V144 flipped map (carte retournée)
+        run: python3 scripts/validate_gameplay_retournee_v144.py
       - name: Validate V169 authored Apone, ship synthetic, colonist and Mantis views
         run: python3 scripts/validate_individual_sprites_v169.py
       - name: Preserve V168 Marine loadouts, service synthetic and collector flanks

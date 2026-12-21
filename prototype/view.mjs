@@ -89,6 +89,10 @@ prepareOfflineNavigation(()=>{
 import {loadOutpostFixtures, drawOutpostFixtures, drawOutpostFreight, drawFloorZones} from "./outpost-fixtures.mjs";
 import {environmentPropArtwork} from "./environment-prop-art-v166.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
+import {ouverturePorte} from "./portes-v170.mjs";
+import {texturesDuFilm,imagesTexturesV170} from "./textures-v170.mjs";
+import {dessinerPropV170} from "./props-v170.mjs";
+const portesVue=new Map(); // v1.70 : ouverture lissée des portes, par identifiant
 import {drawInteractivePropLabel} from "./interactive-prop-art-v164.mjs";
 import {drawEquipmentPropLabel,updateEvolutionChestPreview} from "./interactive-prop-art-v165.mjs";
 import {panneauLargage,caisseOuverte,caisseChoisie,toucheCaisseRefusee} from "./largage-panneau-v144.mjs";import {activerRetourneeVue,armerRetournee,retourneeOptions,retourneeProposee,retourneeLignes} from "./carte-retournee-v144.mjs";activerRetourneeVue(); // v1.44 : panneau du largage, carte retournée
@@ -886,6 +890,10 @@ function drawCommonCrate(crate) {
   ctx.save();
   const heal=crate.kind==="heal",x=crate.x,y=crate.y,bob=Math.sin(s.tick*.08)*1.5;
   ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(x+2,y+11,12,4,0,0,Math.PI*2);ctx.fill();
+  if(dessinerPropV170(ctx,heal?"prop_caisse_soin":"prop_caisse_munitions",x,y-1+bob,30)){ // v1.70 : caisse générée ; l'aimant reste signalé
+    if(!heal){ctx.strokeStyle="#ffd35a";ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y-2+bob,5,Math.PI,0,false);ctx.stroke();}
+    ctx.restore();return;
+  }
   const g=ctx.createLinearGradient(x-11,y-11,x+11,y+11);
   g.addColorStop(0,heal?"#e9efe9":"#5d7a94");g.addColorStop(1,heal?"#aab8ad":"#2e4357");
   ctx.fillStyle=g;ctx.fillRect(x-11,y-11+bob,22,20);
@@ -1018,7 +1026,6 @@ function render(){
     if(!station && !brood && !s.betty && !s.closed && !s.quartiers){
       if(filmDef?.site)drawFilmFixtures(target,filmDef.site,outpostFixtures,serviceStructures);
       else {drawFloorZones(target,outpostFixtures);drawOutpostFixtures(target,outpostFixtures,containment,!!freightArtwork);drawServiceStructures(target,serviceStructures);}
-      for(const def of sceneOf(s).doors)drawBulkhead(target,def,s.doors[def.id],hangarSprites);
       target.font="13px monospace";target.fillStyle=filmDef?filmDef.palette.label:"#93aaa6";
       sceneOf(s).rooms.forEach(([x,y],i)=>target.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
       if(!filmDef && s.sector)drawSector(s.sector,target);
@@ -1027,7 +1034,7 @@ function render(){
   // Terrain only: actors, props, signals, attacks and environmental animations stay live below.
   const terrainAssets=station?['deck_plate','service_grate','rubber','warning','wall_light','wall_vent','wall_power'].map(k=>stationSprites[k]):
     brood?[broodSprites.grating,broodSprites.deck,broodSprites.resin,broodSprites.nest,broodSprites.modules?.resin_floor]:
-    filmDef?[]:[hangarSprites.deck_plate,hangarSprites.deck_grate,hangarSprites.modular?.deck_plate,hangarSprites.modular?.deck_grate];
+    filmDef?imagesTexturesV170(Object.values(texturesDuFilm(filmDef)??{}).filter(v=>typeof v==="string")):[hangarSprites.deck_plate,hangarSprites.deck_grate,hangarSprites.modular?.deck_plate,hangarSprites.modular?.deck_grate];
   terrainAssets.push(...individualTerrainImages(s));
   // Readiness and validation are captured once for both passes. A change of
   // selected image also changes the terrain key at a stationary camera.
@@ -1039,6 +1046,7 @@ function render(){
     mode:s.quartiers?"quartiers":s.closed?s.missionId:station?stationSprites:brood?broodSprites:filmDef??hangarSprites,assets:terrainAssets,paint:paintTiles}))
     paintTiles(ctx,{x0:Math.floor(ox/TILE),y0:Math.floor(oy/TILE),x1:Math.min(COLS,Math.ceil((ox+W)/TILE)),y1:Math.min(ROWS,Math.ceil((oy+worldHeight)/TILE))});
   ctx.restore();
+  if(!station && !brood && !s.betty && !s.closed && ancienPlan)for(const def of sceneOf(s).doors)drawBulkhead(ctx,def,ouverturePorte(portesVue,def.id,s.doors[def.id],performance.now()/1000),hangarSprites,texturesDuFilm(filmDef)?.porte); // v1.70 : hors du cache, battants animés
   if (station) drawStationSite(ctx,s,stationSprites);
   else if (brood) drawBroodSite(ctx,s,broodSprites,hangarSprites);
   else if (s.betty) drawBettyRoute(s);
