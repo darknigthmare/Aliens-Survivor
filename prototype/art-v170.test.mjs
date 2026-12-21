@@ -6,7 +6,8 @@ import {PORTES_V170, dessinerPorteV170, dessinerPropV170} from "./props-v170.mjs
 import {FILM_SECTORS} from "./film-sectors.mjs";
 
 const lot = JSON.parse(readFileSync(new URL("../data/art-v170.json", import.meta.url), "utf8"));
-const ids = new Set(lot.entries.map(e => e.id));
+const lot171 = JSON.parse(readFileSync(new URL("../data/art-v171.json", import.meta.url), "utf8"));
+const ids = new Set([...lot.entries, ...lot171.entries].map(e => e.id)); // v1.71 : la ruche prend ses textures dans le lot suivant
 
 test("art v1.70 : chaque texture et porte nommée par le code existe dans le lot, ouvertures mesurées", () => {
   for (const t of [...Object.values(TEXTURES_QUARTIER), ...Object.values(TEXTURES_FILM)]) for (const n of [t.sol, t.mur].filter(Boolean)) assert.ok(ids.has(n), n);
@@ -21,7 +22,7 @@ test("art v1.70 : textures par lieu et style de porte par Survie", () => {
   assert.equal(textureDeCase({missionId: "mission_survival_f92"}, 0).sol, "tex_fiorina_sol");
   assert.equal(textureDeCase({missionId: "mission_survival_f92"}, 5).sol, "tex_derelict_sol", "la roche reste la roche");
   assert.equal(textureDeCase({missionId: "mission_survival"}, 0).sol, "tex_quartier_sol");
-  assert.equal(textureDeCase({missionId: "mission_survival"}, 3), undefined, "la ruche garde son dessin");
+  assert.equal(textureDeCase({missionId: "mission_survival"}, 3).sol, "tex_ruche_sol", "v1.71 : la ruche a son sol de résine");
   assert.equal(textureDeCase({missionId: "mission_survival"}, 6).sol, undefined, "le sol de coque v1.45 est gardé");
   assert.equal(styleDePorte({missionId: "mission_survival_derelict"}), "derelict");
   assert.equal(styleDePorte({missionId: "mission_survival_f79"}), "nostromo");

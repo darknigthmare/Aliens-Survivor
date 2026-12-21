@@ -4,6 +4,7 @@
 import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-current.mjs";
 import {contextProjection, groundScale, missionView} from "./mission-projection.mjs";
 import {createHeroLoadoutArt} from "./hero-art-v169.mjs";
+import {appliquerMarche, pasDeMarche} from "./marche-v171.mjs";
 
 const FACING = Object.freeze({east:0, south:Math.PI / 2, west:Math.PI, north:-Math.PI / 2});
 const EMPTY = Object.freeze({});
@@ -127,6 +128,7 @@ export function drawIndividualResource(ctx, resource, options = EMPTY) {
   ctx.translate(geometry.x, geometry.y);
   if (geometry.mirror !== undefined) ctx.scale(geometry.mirror, 1 / groundScale(contextProjection(ctx)));
   else ctx.rotate(geometry.angle);
+  appliquerMarche(ctx, options.marche, geometry.mirror !== undefined); // v1.71 : marche procédurale si l'appelant la fournit
   ctx.drawImage(renderTexture(resource,ctx,geometry.width), geometry.left, geometry.top, geometry.width, geometry.height);
   ctx.restore();
   return true;
@@ -179,7 +181,7 @@ export function drawIndividualHero(ctx, run) {
   if (contextProjection(ctx) === "three-quarter") return heroLoadoutArt.draw(ctx,run);
   const entry = individualSpriteForView(run?.crewId, "topdown"), p = run?.p;
   if (!p || entry?.category !== "hero" || !individualHeroReady(run,entry)) return false;
-  return drawIndividualSprite(ctx, run.crewId, {x:p.x,y:p.y,heading:finite(p.marineHeading,0),width:entry.drawWidth ?? 56});
+  return drawIndividualSprite(ctx, run.crewId, {x:p.x,y:p.y,heading:finite(p.marineHeading,0),width:entry.drawWidth ?? 56,marche:pasDeMarche(p,p.x,p.y,(entry.drawWidth ?? 56)*.4)});
 }
 
 // The historical BLOCKOUT records remain intact. Menus may state the current

@@ -36,6 +36,7 @@
 import {blocked, clearSight, getZone} from "./world-engine.mjs";
 import {worldContacts, damageWorldContact} from "./world-contacts.mjs";
 import {dessinerPorteV170, ouvertureV170} from "./props-v170.mjs";
+import {voyantsPorte} from "./anim-props-v171.mjs";
 import {signalField} from "./field-cues.mjs";
 
 const fige = Object.freeze;
@@ -772,7 +773,7 @@ function dessinerPorte(ctx, ax, ay, bx, by, scellee, repos, style, cle) {
   const L = Math.hypot(bx - ax, by - ay), couleur = scellee ? "#f0b040" : repos ? "#8a9391" : "#d8c460";
   ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax));
   // v1.70 : cadre et battants générés, ouverture lissée ; un battant en réarmement reste grisé.
-  ctx.save(); ctx.translate(L / 2, 0); const image = dessinerPorteV170(ctx, style, L, ouvertureV170(cle, !scellee), 16); ctx.restore();
+  ctx.save(); ctx.translate(L / 2, 0); const k = ouvertureV170(cle, !scellee), image = dessinerPorteV170(ctx, style, L, k, 16); if (image) voyantsPorte(ctx, L, k, (globalThis.performance?.now?.() ?? 0) / 1000); ctx.restore();
   if (image) { if (repos && !scellee) { ctx.fillStyle = "#8a939155"; ctx.fillRect(0, -4, L, 8); } ctx.restore(); return; }
   ctx.fillStyle = "#101a1caa"; ctx.fillRect(0, -3, L, 6);
   ctx.strokeStyle = couleur;
@@ -808,7 +809,7 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
   }
   for (const porte of fiche.portes) {
     const [a, b] = extremites(porte), scellee = q.scellees.find(k => k.id === porte.id), repos = q.repos.find(k => k.id === porte.id);
-    dessinerPorte(ctx, X(a.x), Y(a.y), X(b.x), Y(b.y), scellee, repos, /^(nostromo|fiorina)/.exec(s.zone)?.[1] ?? "quartier", "m" + porte.id);
+    dessinerPorte(ctx, X(a.x), Y(a.y), X(b.x), Y(b.y), scellee, repos, /^nostromo/.test(s.zone) ? "nostromo" : /^fury/.test(s.zone) ? "fiorina" : "quartier", "m" + porte.id);
     if (scellee) {
       const l = 44, x = X(porte.x) - l / 2, y = Y(porte.y) + 9;
       ctx.fillStyle = "#101a1ce0"; ctx.fillRect(x - 1, y - 1, l + 2, 6);

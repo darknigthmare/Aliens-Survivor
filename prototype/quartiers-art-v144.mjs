@@ -282,6 +282,7 @@ export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
     const tx = textureDeCase(s, g); // v1.70 : texture générée si prête, sinon dessin procédural
     if (!tx?.sol || !dessinerTexture(ctx, tx.sol, px, py, tx.voile, t.bords[i] & 15)) sol(ctx, px, py, x, y, g, t.bords[i], h, s.seed);
     drawIndividualFloor(ctx,g,px,py);
+    if (g === 3 && h % 19 === 0) dessinerPropV170(ctx, t.bords[i] & 15 ? "ruche_excroissance" : "ruche_flaque", px + 16, py + 16, t.bords[i] & 15 ? 24 : 28); // v1.71 : décor de ruche, rare
     if (t.meuble[i]) mobilier(ctx, px, py, t.meuble[i], t.bords[i]);
     if (plan.sasCases?.[i]) { dessinerPropV170(ctx, "prop_grille_sol", px + 16, py + 16, 30); ctx.fillStyle = "#7fe0a030"; ctx.fillRect(px, py, TILE, TILE); }
     return;

@@ -1,6 +1,7 @@
 // Rendu Canvas procédural des ennemis de la franchise (prototype v1.25).
 // PROTOTYPE : silhouettes lisibles par forme (`look.shape`), couleurs de famille, aucune image, aucun
 // sprite de référence. Rien ici n'est une validation de fidélité visuelle (bible 03, 04).
+import {pasDeMarche} from "./marche-v171.mjs";
 import {ROSTER_BY_ID,rosterUsesCamera} from "./franchise-roster.mjs";
 import {CASTE_SHAPES} from "./castes-v142.mjs"; // v1.42 : silhouettes géométriques BLOCKOUT
 import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
@@ -134,7 +135,7 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   const frames = options.frames ?? (creatureId && loadFilmCreature(creatureId));
   const spriteId = options.spriteId ?? e.type;
   const projection = options.projection ?? contextProjection(ctx);
-  const individual = () => drawIndividualSprite(ctx,spriteId,{x:e.x,y:e.y,radius:r,heading:a,projection});
+  const individual = () => drawIndividualSprite(ctx,spriteId,{x:e.x,y:e.y,radius:r,heading:a,projection,marche:pasDeMarche(e,e.x,e.y,r*1.6)}); // v1.71 : marche procédurale
   const film = () => frames && drawUpright(ctx,e.x,e.y,() => drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()}));
   // Keep the historical topdown cycles ahead of their static registry previews.
   // Explicit film frames still take priority. Oblique views never reuse a dorsal cycle.

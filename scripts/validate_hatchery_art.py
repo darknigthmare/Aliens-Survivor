@@ -674,7 +674,10 @@ assert len(paths) == v169_record["totalPngCount"] == 831
 v170_paths = {row["path"] for row in load_json("data/art-v170.json")["entries"]}
 assert len(v170_paths) == 23 and not (v170_paths & paths)
 paths |= v170_paths
-assert len(paths) == 854
+v171_paths = {row["path"] for row in load_json("data/art-v171.json")["entries"]}  # V171 : même contrôle détaillé
+assert len(v171_paths) == 16 and not (v171_paths & paths)
+paths |= v171_paths
+assert len(paths) == 870
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert paths == on_disk, paths ^ on_disk
 print(f"{len(sprites)} historical PNGs unchanged + {len(new_paths)} v145 + {len(v146_paths)} v146 + {len(v147_paths)} v147 + {len(v148_paths)} v148 + {len(v149_paths)} v149 + {len(v150_paths)} v150 + {len(v151_paths)} v151 + {len(v152_paths)} v152 + {len(v153_paths)} v153 + {len(v154_paths)} v154 + {len(v155_paths)} v155 + {len(v156_paths)} v156 + {len(v157_new_paths)} v157 + {len(v158_paths)} v158 + {len(v159_paths)} v159 + {len(v160_paths)} v160 + {len(v161_paths)} v161 + {len(v162_paths)} v162 + {len(v163_paths)} v163 + {len(v164_paths)} v164 + {len(v165_paths)} v165 + {len(v166_paths)} v166 + {len(v167_paths)} v167 + {len(v168_paths)} v168 + {len(v169_paths)} v169 + {len(v170_paths)} v170 PNGs verified ({len(paths)} total), including inspection-only art, retained historical images and explicit shared-file reuse.")

@@ -28,6 +28,7 @@ import {LIEU_DEFS} from "./survie-lieux-v143.mjs";
 import {GRILLE_BASE, grilleDe, colonnesDe} from "./grille-v144.mjs";
 import {dessinerAppuis, dessinerLibelleGeste, dessinerVoile, dessinerPlaqueQuartier} from "./quartiers-art-v144.mjs"; // dessin seul
 import {dessinerPorteV170, dessinerPropV170, ouvertureV170} from "./props-v170.mjs";
+import {bullesAcide, voyantsPorte, soupapeCuve} from "./anim-props-v171.mjs";
 import {styleDePorte} from "./textures-v170.mjs";
 import {dessinerVaguesEcranV143} from "./survie-v143-panel.mjs"; // dessin seul (défaut D3)
 
@@ -651,6 +652,7 @@ export function dessinerTerrain(ctx, s, paintActor, paintOverlay) {
     if (!vu(b)) continue;
     const c = milieu(b);
     if (!dessinerPropV170(ctx, "prop_bouche_acide", c.x, c.y, 30)) { ctx.strokeStyle = "#8a959b"; ctx.lineWidth = 2; ctx.strokeRect(c.x - 11, c.y - 11, 22, 22); }
+    else if (!(b.jusqua > s.tick)) bullesAcide(ctx, c.x, c.y, 15, s.tick / 60, b.x * 31 + b.y); // v1.71 : la bouche bouillonne tant qu'elle n'est pas soudée
     if (b.jusqua > s.tick) {
       ctx.strokeStyle = "#ffbf43"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(c.x - 11, c.y - 11); ctx.lineTo(c.x + 11, c.y + 11); ctx.moveTo(c.x + 11, c.y - 11); ctx.lineTo(c.x - 11, c.y + 11); ctx.stroke();
@@ -665,6 +667,7 @@ export function dessinerTerrain(ctx, s, paintActor, paintOverlay) {
     const k = ouvertureV170("t" + p.x + "," + p.y, !(p.depuis > 0));
     ctx.save(); ctx.translate(x + w / 2, y + l / 2); if (!h) ctx.rotate(Math.PI / 2);
     const image = dessinerPorteV170(ctx, styleDePorte(s), h ? w : l, k, 20);
+    if (image) voyantsPorte(ctx, h ? w : l, k, s.tick / 60); // v1.71
     ctx.restore();
     if (p.depuis > 0) {
       if (!image) { ctx.fillStyle = "#3d4a52"; ctx.fillRect(x, y, w, l); ctx.fillStyle = "#c9a646"; ctx.fillRect(h ? x : x + 12, h ? y + 12 : y, h ? w : 8, h ? 8 : l); }
@@ -715,6 +718,7 @@ export function dessinerTerrain(ctx, s, paintActor, paintOverlay) {
         ctx.fillStyle = "#b5532a"; ctx.beginPath(); ctx.arc(o.x, o.y, T.cuveDemi, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = "#ffd9c4"; ctx.fillRect(o.x - 2, o.y - 7, 4, 9); ctx.fillRect(o.x - 2, o.y + 4, 4, 3); // marque « inflammable », gardée sur l'image
+      soupapeCuve(ctx, o.x, o.y, s.tick / 60, c.x * 17 + c.y); // v1.71
     } else {
       ctx.fillStyle = "#1a1512"; ctx.beginPath(); ctx.arc(o.x, o.y, T.cuveDemi + 4, 0, Math.PI * 2); ctx.fill();
       const age = s.tick - c.at;

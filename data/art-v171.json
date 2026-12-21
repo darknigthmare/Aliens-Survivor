@@ -1,0 +1,410 @@
+{
+  "version": 171,
+  "date": "2026-12-21",
+  "scope": "Textures de sol et de mur (Sévastopol, Hadley, Auriga, ruche), faisceau de tuyaux et props de Sévastopol et de ruche, originaux, générés par l'API d'images OpenAI à partir d'invites écrites pour le jeu.",
+  "referencePolicy": "Aucune image de film ni photo de référence en entrée ; invites originales décrivant une fonction (porte, caisse, sol). Aucune reproduction 1:1 de décor, de créature ou de personnage des films.",
+  "status": "PROVISOIRE",
+  "count": 16,
+  "entries": [
+    {
+      "id": "ruche_excroissance",
+      "path": "assets/props/individual_v171/ruche_excroissance.png",
+      "sha256": "5ed101886d28c52d3b2479f4a15bb3a066200c08178b54d4628517e07d1e1a09",
+      "bytes": 407065,
+      "dimensions": [
+        467,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A cluster of hardened black alien resin growths seen from above at a slight three-quarter angle: lumpy glossy columns fused together with ropey strands, dark teal highlights. No bones, no skulls, no faces, no eggs.",
+        "promptSha256": "2926a547aadeb5d0d76e17ab6e4d4790faf37a92663e9cd31a2306e1d289bda1",
+        "rawSha256": "073abb6aa0986ad9a1d4776ec9bb5838b4fcec82b4b0629279b97052199d9db9",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "ruche_flaque",
+      "path": "assets/props/individual_v171/ruche_flaque.png",
+      "sha256": "77674ea98a21caffb737d55016ab7f9c58c5b6fd9b91d7dd25cb6c6afe38926d",
+      "bytes": 270167,
+      "dimensions": [
+        492,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A flat irregular puddle of thick glossy dark-teal slime seen from directly above, with a few small bubbles and stringy edges. Organic, no bones.",
+        "promptSha256": "461952baf20b30579f48d28467314b09b29cf44e989c56cdbb388a7bc6dc8165",
+        "rawSha256": "b9c4242196296c65e63ac9df6d2eb31c5d2e01278fa6431e006a23f47b3826dc",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "sev_banc",
+      "path": "assets/props/individual_v171/sev_banc.png",
+      "sha256": "06fd4ab84397a3e07bd65ffa64cc755111260c072f5d4fbf73952d0423bc16dd",
+      "bytes": 150370,
+      "dimensions": [
+        512,
+        185
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A waiting-room bench seen from above at a slight three-quarter angle: a row of four moulded orange-brown plastic seats on a chrome rail, scuffed.",
+        "promptSha256": "40d4133b4b32770de37efa6840fa284164dcd86f5d281c8a0e84c444c3d959b0",
+        "rawSha256": "5e9d2980f4c67936a26085c1dfee2ab1fa4a31c1c455e55d4a6117658f353c4f",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "sev_caisse",
+      "path": "assets/props/individual_v171/sev_caisse.png",
+      "sha256": "be70f4d8c1f2af93e1364a22ee3b476f1bb91fa928e6b7fad647816c568f00c6",
+      "bytes": 363861,
+      "dimensions": [
+        471,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A sturdy cargo crate seen from above at a slight three-quarter angle: dented off-white plastic composite shell with teal corner guards and latches, no text.",
+        "promptSha256": "cbb61b6d08e93fbe29a1a07f9d887c2be9f442c0516487806ff168b005a02b4a",
+        "rawSha256": "bb42e01c892f110378cc6abb57b68c1d0f1d09feec040523edb5977701b9cea2",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "sev_console",
+      "path": "assets/props/individual_v171/sev_console.png",
+      "sha256": "1ef4f74f6dffe955ecf78caa8d5b19995d59d5fd112b93a0dfda82cd710e0d51",
+      "bytes": 294684,
+      "dimensions": [
+        453,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A retro-futurist computer workstation seen from above at a slight three-quarter angle: chunky beige plastic housing, a small curved CRT screen glowing pale green with no readable text, many toggle switches and a keyboard.",
+        "promptSha256": "60b889bbbea6fed28269a8e6424566f6ee1d7c022ff3d5c478505fc1ea3b3205",
+        "rawSha256": "a0d00d4f68c6cbe941b28ac11905b545cc342ca44aaef72b2a5b97e97f0ffd26",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "sev_cuve",
+      "path": "assets/props/individual_v171/sev_cuve.png",
+      "sha256": "d05fff46a198f16b94cb389375f6cf0984758428a1b58ac726501269fabed6ba",
+      "bytes": 385377,
+      "dimensions": [
+        430,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A cylindrical industrial vat seen from above at a slight three-quarter angle: brushed steel with a glass window showing milky white fluid, valves, pipe stubs, amber warning band without text.",
+        "promptSha256": "227e8b414a531f5186b9c36cf64d0d9590f045e84709a6dc8079b00bee406472",
+        "rawSha256": "517ab33b8f2dd4a6ac30c6916ed37e77c356ff4288ea6071d0a0c739fac91005",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "sev_lit",
+      "path": "assets/props/individual_v171/sev_lit.png",
+      "sha256": "63f5526d4744b697e93da7657d4675db50db69169459f4b415da5066c4588cfd",
+      "bytes": 263763,
+      "dimensions": [
+        395,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A retro-futurist hospital bed seen from above at a slight three-quarter angle: white padded mattress, beige plastic frame, a folded pale blue blanket, a small side rail. Empty bed, no person.",
+        "promptSha256": "4357cd7edcb19386dd62ea15a9ebac9b4f984b4b4078d718968193e835575ef7",
+        "rawSha256": "6e63b4f20f87a9e9ccffbda4ee16caad10bfe2786dd0ca1ad63933cfbb651b5a",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_auriga_mur",
+      "path": "assets/environment/textures_v171/tex_auriga_mur.png",
+      "sha256": "893f8a4d4ddde8edfa6c1abb565fb34121a17c481e044ab0a4e2638265bd7fea",
+      "bytes": 392414,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Top of a thick military research vessel bulkhead seen from above: dark navy and gunmetal armoured plating, recessed bolts, cable runs, faint wear.",
+        "promptSha256": "d4a3fab7e4ab1462b940ab490e455fab3afd323d4230c2906b281c14eb0260a4",
+        "rawSha256": "8fa6e73c31d4d4d34d5d95cfe062bd2fe1feae1fe37056eb690bf3f0546c1f21",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_hadley_mur",
+      "path": "assets/environment/textures_v171/tex_hadley_mur.png",
+      "sha256": "6813724518b7ad6686d52d474c8908bc556a2a7696c54cae5dd192d084587f93",
+      "bytes": 466267,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Top of a thick prefabricated colony wall seen from above: blue-grey concrete and corrugated steel capping, rust streaks, bolted seams, damp grime.",
+        "promptSha256": "df38d09d4358b9c5bef871b4ed3c3dce2c4f00e3464416bf0102a14688aa1f2f",
+        "rawSha256": "7f7cb6bdda8e27a2d4bad50eb4ebf21dfb09016f7cf8018a84d8fecbb5618c65",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_ruche_mur",
+      "path": "assets/environment/textures_v171/tex_ruche_mur.png",
+      "sha256": "0b551b4a5cf46427bc044b9b11b6b9fce68892b27d3400222d0c4206bfdebc2b",
+      "bytes": 527943,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Top of a thick alien nest wall seen from above: dense layered black resin with vertical woven ridges and folds, glossy highlights, near-black teal palette. No bones, no skulls, no faces.",
+        "promptSha256": "08a1779914d16073ef4adb3721b723a881d373134b5b99ada4be7c4299f2440d",
+        "rawSha256": "aee46a683e8a9b080cc59ae15e06cb9ff6e56d5acb76c90149fe176c6a272dfb",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_ruche_sol",
+      "path": "assets/environment/textures_v171/tex_ruche_sol.png",
+      "sha256": "b946dec52efa0146ce0ff7af216495e2526febc00c426914d47788bcb34320ca",
+      "bytes": 547774,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Floor of an alien nest: dark glossy hardened resin layered over stone, ropey ridges and small bubbles, wet sheen, near-black with dark teal and brown tints. Organic, no bones, no skulls, no faces.",
+        "promptSha256": "81087cbb745c265faf70c26067985326458328aed29c91e2bdbe5861bd63a19a",
+        "rawSha256": "8ff664cd11b1ac309194788cd55d3fcadb405df502590beb945d22f878c05c16",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_sev_mur",
+      "path": "assets/environment/textures_v171/tex_sev_mur.png",
+      "sha256": "8a0ff3c4314027884de6fe673d715f286ab0f625845031de9d65a66615a0e772",
+      "bytes": 399569,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Top of a thick space station wall seen from above: moulded beige plastic wall caps with rounded edges, recessed vent slots, ribbed conduit channels, slightly yellowed and dirty.",
+        "promptSha256": "fabc64436b2c52e461415503201800b403488e81c721964d047b01f385e6bd40",
+        "rawSha256": "09f33d3ba5bcce09eba53d58842eca57697e45bccb117f39d3c790abe4bc1405",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_sev_sol_soins",
+      "path": "assets/environment/textures_v171/tex_sev_sol_soins.png",
+      "sha256": "5309bb040ccf12c6c9f67a85ca5e4e4186709a0bad0c629440f69415c4988501",
+      "bytes": 314600,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Retro-futurist space station clinic floor: small pale sea-green ceramic tiles, grout lines, faint stains and scratches, sterile but neglected, cool palette.",
+        "promptSha256": "7dbb1a8357822d6709d423a9f36b84e954ec21763d76993826a555201a90fd25",
+        "rawSha256": "28c2851882683938c0106d57d55fc8bfae01a4d1ed819e0313e87843ee4fb370",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_sev_sol_transit",
+      "path": "assets/environment/textures_v171/tex_sev_sol_transit.png",
+      "sha256": "925fd9ad08c35f49375a2fde910b6f66b703efd45654379c43767bcb603a1c17",
+      "bytes": 380973,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Retro-futurist space station transit hall floor: a regular grid of large worn off-white and pale grey square vinyl tiles with thin dark rubber seams, light scuffs and faint stains, uniform pattern with no stripes and no lines crossing the tiles, dim cool palette.",
+        "promptSha256": "c50cc847f98b094be352ca7738f12309519e3b6beacf2b3c46be06d39726b50b",
+        "rawSha256": "7a0097ee8d9e143235524682bc2a2718025506183e8d919c36a790c559695fbc",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_sev_sol_usine",
+      "path": "assets/environment/textures_v171/tex_sev_sol_usine.png",
+      "sha256": "4529ec71f1bcf24879d25322284439d61178e95176f4d5ee706055ec89872d5d",
+      "bytes": 472948,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Space station factory floor: dark grey steel plates with diamond tread, worn amber safety paint, oil stains and drain slots, industrial palette.",
+        "promptSha256": "c35ba79656ae3464376179ceb74ca1a0b69853417c49b8abc5bb2798a79fd3ff",
+        "rawSha256": "e548e5d93600b805a4f5ebac9826326f2427721af3bcb38372a9d7d50ab66094",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_tuyaux",
+      "path": "assets/environment/textures_v171/tex_tuyaux.png",
+      "sha256": "8de4cc459dbc8adf56c7c4da20b03d0425e382eac84f36f122a59bbc13883602",
+      "bytes": 447875,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. A bundle of five parallel industrial pipes running horizontally across the whole image, seen from directly above, grey and dull green steel with clamps and flanges at regular intervals, grime. Pipes must continue seamlessly off the left and right edges.",
+        "promptSha256": "7e71c2ae04422ffc62460a91ace2f514fb0a183f4a16f775b56c802423d30192",
+        "rawSha256": "21d994e8ce2c9cf6afd4f7243be1ec6b77800aefac9662e02e3f6d04871a8e9e",
+        "referenceImages": []
+      }
+    }
+  ]
+}

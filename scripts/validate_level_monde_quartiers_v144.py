@@ -161,7 +161,7 @@ for path in sorted((ROOT / "prototype").glob("*.mjs")):
 module = (ROOT / "prototype/monde-quartiers-v144.mjs").read_text(encoding="utf8")
 code_seul = re.sub(r"^\s*//.*$", "", module, flags=re.M)
 if re.search(r"\brng\b|Math\.random|Date\.now|performance\.now|from \"\./core\.mjs\"|from \"\./terrain-v144\.mjs\"", code_seul): errors.append("MODULE : TIRAGE, HORLOGE OU DÉPENDANCE INTERDITE")
-if sorted(re.findall(r"from \"(\./[\w.-]+)\"", code_seul)) != ["./field-cues.mjs", "./props-v170.mjs", "./world-contacts.mjs", "./world-engine.mjs"]: errors.append("MODULE : DÉPENDANCES INATTENDUES")  # v1.70 : props-v170, dessin seul
+if sorted(re.findall(r"from \"(\./[\w.-]+)\"", code_seul)) != ["./anim-props-v171.mjs", "./field-cues.mjs", "./props-v170.mjs", "./world-contacts.mjs", "./world-engine.mjs"]: errors.append("MODULE : DÉPENDANCES INATTENDUES")  # v1.70 : props-v170 ; v1.71 : anim-props-v171 (dessin seul)
 for needle in ("PROVISOIRE", "BLOCKOUT", "ORIGINAL"):
     if needle not in module: errors.append(f"MODULE : MENTION {needle} ATTENDUE")
 if "drawImage" in module: errors.append("MODULE : AUCUNE IMAGE, FORMES SIMPLES SEULEMENT")

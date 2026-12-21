@@ -1,3 +1,5 @@
+import {lueurConsole} from "./anim-props-v171.mjs";
+import {matiereMonde,propMonde,tuyaux} from "./monde-textures-v171.mjs";
 import {placeLabel} from "./mission-frame.mjs";
 import {loadHiveModules,drawHiveModule} from "./hive-modules.mjs";
 import {andyStation,andyAtConsole,liftWait} from "./world-renaissance.mjs";
@@ -227,12 +229,29 @@ function prop(ctx,p,art,operations){
     const r=Math.min(w,h)*.15;ctx.beginPath();ctx.moveTo(x-r/2,y-r);ctx.lineTo(x-r/2,y+r);ctx.moveTo(x+r/2,y-r);ctx.lineTo(x+r/2,y+r);ctx.moveTo(x-r/2,y);ctx.lineTo(x+r/2,y);ctx.stroke();return;
   }
   if(kind==="water"){ctx.fillStyle="#304c52";ctx.fillRect(...box);ctx.strokeStyle="#608087";ctx.lineWidth=.3;ctx.strokeRect(...box);return;}
+  if((kind==="pipe"||kind==="rail")&&tuyaux()){
+    // v1.71 : faisceau de tuyaux généré, répété le long du prop, image carrée à l'épaisseur du prop.
+    const im=tuyaux(),long=Math.max(w,h),ep=Math.min(w,h);
+    ctx.save();ctx.translate(x,y);if(h>w)ctx.rotate(Math.PI/2);
+    ctx.beginPath();ctx.rect(-long/2,-ep/2,long,ep);ctx.clip();
+    for(let u=-long/2;u<long/2;u+=ep)ctx.drawImage(im,u,-ep/2,ep,ep);
+    ctx.restore();return;
+  }
   if(kind==="pipe"||kind==="rail"){
     ctx.fillStyle="#515a59";ctx.fillRect(...box);ctx.lineWidth=Math.min(w,h)*.1;ctx.strokeStyle="#9eaaa5";ctx.strokeRect(...box);return;
   }
   let sprite=aliases[kind]||kind;
   if(kind==="operationsBreaker")sprite=operations?.phase==="idle"?"breakerOff":"breakerOn";
   if(kind==="operationsVent")sprite=operations?.elapsed>=p.opensAt?"ventOpen":"ventClosed";
+  const variante=propMonde(art.monde,sprite);
+  if(variante){
+    // v1.71 : variante du monde, proportions gardées, tournée d'un quart si l'image et la boîte se croisent.
+    const quart=(w>h)!==(variante.naturalWidth>variante.naturalHeight),bw=quart?h:w,bh=quart?w:h;
+    const k=Math.min(bw/variante.naturalWidth,bh/variante.naturalHeight)*1.08,iw=variante.naturalWidth*k,ih=variante.naturalHeight*k;
+    ctx.save();ctx.translate(x,y);if(quart)ctx.rotate(Math.PI/2);ctx.drawImage(variante,-iw/2,-ih/2,iw,ih);ctx.restore();
+    if(kind==="console")lueurConsole(ctx,x,y,Math.min(w,h)*.3,(globalThis.performance?.now?.()??0)/1000,x*.37+y);
+    return;
+  }
   const src=art.props[sprite];
   if(!ready(src)){ctx.fillStyle="#76847a";ctx.fillRect(...box);return;}
   if (kind.startsWith("lv223_") || kind.startsWith("auriga_") || ["cryofuel","thermostat","callbox"].includes(kind)) {
@@ -242,6 +261,7 @@ function prop(ctx,p,art,operations){
     return;
   }
   ctx.drawImage(src,...box);
+  if(kind==="console")lueurConsole(ctx,x,y,Math.min(w,h)*.45,(globalThis.performance?.now?.()??0)/1000,x*.37+y); // v1.71 : écran qui scintille
   if(kind==="operationsCRT" && operations && operations.phase!=="idle"){
     const left=box[0]+w*.25,top=box[1]+h*.32;
     ctx.fillStyle="#b1e49b";ctx.fillRect(left,top,w*.25,h*.025);
@@ -303,6 +323,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(world.id==="auriga" && !art.tiles.auriga_bronze)loadAurigaArt(art);
   if(!world.unarmed && !world.survey && !art.marine)loadMarineWorldArt(art);
   const zone=getZone(world,s.zone),c=cameraFor(zone,s,width,height),v=activeVehicle(s);
+  art.monde=world;const matiere=matiereMonde(world,zone); // v1.71 : sol, mur et props du monde
   const sky=(world.site??world.id)==="hadley"?hadleyWeather(s.time,refreshFieldSettings()):null;
   const transition=sky?boardingFrame(s,c,sky.reduced):null;
   const scenery=sky?sceneryFor(zone,c):zone;
@@ -319,7 +340,8 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const colonyDeck=zone.surface==="colonyDeck" || (!zone.exterior && !alien && !zone.surface);
     const module=zone.surface==="serviceGrating"?art.tiles.deck_grate:colonyDeck?art.tiles.deck_plate:null;
     if(ready(module))mat=module;
-    pattern(ctx,art,mat,mat===module?6:zone.exterior?17:alien?5:3,[c.x,c.y,c.w,c.h]);
+    if(matiere?.sol)mat=matiere.sol;
+    pattern(ctx,art,mat,mat===matiere?.sol?4:mat===module?6:zone.exterior?17:alien?5:3,[c.x,c.y,c.w,c.h]);
     if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
       ctx.fillStyle="#06111678";ctx.fillRect(c.x,c.y,c.w,c.h);
     }
@@ -337,6 +359,10 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       w===illustratedUplink.w&&h===illustratedUplink.h)continue;
     if(!visible(x+w/2,y+h/2,w,h,c))continue;
     ctx.fillStyle=zone.exterior?"#34403f":alien?"#151a18":"#1c2a2d";ctx.fillRect(x,y,w,h);
+    if(matiere?.mur){
+      pattern(ctx,art,matiere.mur,3,rect);ctx.fillStyle="#05080b40";ctx.fillRect(x,y,w,h);
+      ctx.strokeStyle="#00000099";ctx.lineWidth=.12;ctx.strokeRect(x,y,w,h);continue;
+    }
     if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
       pattern(ctx,art,art.hive.resin_floor,5,rect);
       ctx.fillStyle="#0611168c";ctx.fillRect(...rect);continue;

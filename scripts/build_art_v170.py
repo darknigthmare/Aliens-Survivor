@@ -4,7 +4,7 @@
 Entrée : un dossier de travail hors du dépôt (images brutes + journal.jsonl des appels), passé en argument.
 Textures : opaques, ramenées à 512 × 512. Sprites : fond magenta uni retiré (alpha), recadrés, plus grand
 côté 512. Portes : la part d'ouverture entre les montants est mesurée sur l'alpha du cadre.
-Usage : python3 scripts/build_art_v170.py /chemin/du/lot
+Usage : python3 scripts/build_art_v170.py /chemin/du/lot [version]   (170 par défaut ; 171 pour le lot v1.71)
 """
 import hashlib, json, sys
 from pathlib import Path
@@ -13,6 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 LOT = Path(sys.argv[1])
+V = int(sys.argv[2]) if len(sys.argv) > 2 else 170
 journal = {}
 for line in (LOT / "journal.jsonl").read_text(encoding="utf8").splitlines():
     row = json.loads(line); journal[row["id"].removesuffix("_raw")] = row  # le dernier appel d'un id l'emporte
@@ -45,11 +46,11 @@ for id_, row in sorted(journal.items()):
     if not src.exists(): src = LOT / (id_ + ".png")
     im = Image.open(src)
     if texture:
-        out = im.convert("RGB").resize((512, 512), Image.LANCZOS); dossier = "assets/environment/textures_v170"
+        out = im.convert("RGB").resize((512, 512), Image.LANCZOS); dossier = f"assets/environment/textures_v{V}"
     else:
         out = cle_magenta(im); s = 512 / max(out.size)
         if s < 1: out = out.resize((round(out.width * s), round(out.height * s)), Image.LANCZOS)
-        dossier = "assets/props/individual_v170"
+        dossier = f"assets/props/individual_v{V}"
     path = f"{dossier}/{id_}.png"; (ROOT / dossier).mkdir(parents=True, exist_ok=True)
     out.save(ROOT / path, optimize=True)
     data = (ROOT / path).read_bytes()
@@ -64,9 +65,10 @@ for id_, row in sorted(journal.items()):
     if id_.endswith("_cadre"): e["ouverture"] = ouverture(out)
     entries.append(e)
 
-record = {"version": 170, "date": "2026-12-21",
-          "scope": "Textures de sol et de mur, portes (cadre et battant) et props originaux, générés par l'API d'images OpenAI à partir d'invites écrites pour le jeu.",
+record = {"version": V, "date": "2026-12-21",
+          "scope": ("Textures de sol et de mur, portes (cadre et battant) et props originaux" if V == 170 else
+                    "Textures de sol et de mur (Sévastopol, Hadley, Auriga, ruche), faisceau de tuyaux et props de Sévastopol et de ruche, originaux") + ", générés par l'API d'images OpenAI à partir d'invites écrites pour le jeu.",
           "referencePolicy": "Aucune image de film ni photo de référence en entrée ; invites originales décrivant une fonction (porte, caisse, sol). Aucune reproduction 1:1 de décor, de créature ou de personnage des films.",
           "status": "PROVISOIRE", "count": len(entries), "entries": entries}
-(ROOT / "data/art-v170.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+(ROOT / f"data/art-v{V}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
 print(len(entries), "images ;", {e["id"]: e["ouverture"] for e in entries if "ouverture" in e})
