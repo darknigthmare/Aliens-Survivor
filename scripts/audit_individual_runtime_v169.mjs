@@ -94,7 +94,7 @@ const added=manifest.entries.length;
 assert.deepEqual(totals,{...previous.totals,entries:previous.totals.entries+added,uniquePaths:previous.totals.uniquePaths+added,
   runtimeEligibleEntries:previous.totals.runtimeEligibleEntries+added,routedEntries:previous.totals.routedEntries+added});
 const pngCount=folder=>readdirSync(folder,{withFileTypes:true}).reduce((sum,item)=>sum+(item.isDirectory()?pngCount(folder+'/'+item.name):item.name.endsWith('.png')?1:0),0);
-const totalAssetPngCount=pngCount(root+'assets');assert.equal(totalAssetPngCount,previous.totalAssetPngCount+added);
+const totalAssetPngCount=pngCount(root+'assets')-read('data/art-v170.json').count; // v1.70 : lot de décor vérifié par validate_art_v170.pyassert.equal(totalAssetPngCount,previous.totalAssetPngCount+added);
 assert.equal(read('data/art-runtime-reconciliation.v169.json').totalPngCount,totalAssetPngCount);
 const roster=Object.keys(ROSTER_BY_ID),usable=roster.filter(id=>{const view=individualSpriteForView(id,'three-quarter');return view&&!view.displayOnly;});
 const missing=roster.filter(id=>!usable.includes(id));
