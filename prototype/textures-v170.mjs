@@ -7,11 +7,9 @@ import {imagesPropsV170} from "./props-v170.mjs";
 
 const TILE = 32, PERIODE = 128; // une texture couvre 4 × 4 cases, pour que ses motifs restent lisibles
 const cache = new Map();
-export const imageV170 = nom => {
-  if (typeof Image === "undefined") return null;
-  if (!cache.has(nom)) { const im = new Image(); im.src = new URL(`../assets/environment/textures_v170/${nom}.png`, import.meta.url); cache.set(nom, im); }
-  return cache.get(nom);
-};
+// Liste explicite (préchargement) : la version autonome du jeu (scripts/build_standalone.py) l'emballe en entier.
+if (typeof Image !== "undefined") for (const nom of ["tex_derelict_mur", "tex_derelict_sol", "tex_fiorina_mur", "tex_fiorina_sol", "tex_nostromo_mur", "tex_nostromo_sol", "tex_quartier_mur", "tex_quartier_sol"]) { const im = new Image(); im.src = new URL(`../assets/environment/textures_v170/${nom}.png`, import.meta.url); cache.set(nom, im); }
+export const imageV170 = nom => cache.get(nom) ?? null;
 const prete = im => im?.complete && im.naturalWidth > 0;
 
 // Grammaires de quartiers-art-v144 : 0 bloc, 1 extérieur, 2 dédale, 3 ruche, 4 hall, 5 roche, 6 coque, 7 ingénieur.

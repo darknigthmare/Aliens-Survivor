@@ -3,11 +3,9 @@
 import {ouverturePorte, dessinerBattants} from "./portes-v170.mjs";
 
 const cache = new Map();
-export const propV170 = nom => {
-  if (typeof Image === "undefined") return null;
-  if (!cache.has(nom)) { const im = new Image(); im.src = new URL(`../assets/props/individual_v170/${nom}.png`, import.meta.url); cache.set(nom, im); }
-  return cache.get(nom);
-};
+// Liste explicite (préchargement) : la version autonome du jeu (scripts/build_standalone.py) l'emballe en entier.
+if (typeof Image !== "undefined") for (const nom of ["porte_derelict_battant", "porte_derelict_cadre", "porte_fiorina_battant", "porte_fiorina_cadre", "porte_nostromo_battant", "porte_nostromo_cadre", "porte_quartier_battant", "porte_quartier_cadre", "prop_bouche_acide", "prop_caisse_munitions", "prop_caisse_soin", "prop_casier", "prop_cuve", "prop_grille_sol", "prop_terminal"]) { const im = new Image(); im.src = new URL(`../assets/props/individual_v170/${nom}.png`, import.meta.url); cache.set(nom, im); }
+export const propV170 = nom => cache.get(nom) ?? null;
 const prete = im => im?.complete && im.naturalWidth > 0;
 
 // Prop centré en (x, y), largeur affichée `largeur`, proportions de l'image gardées.

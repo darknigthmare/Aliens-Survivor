@@ -39,7 +39,8 @@ for d in set(dossiers.values()):
     if sur_disque != attendus: errors.append(f"{d} : FICHIERS HORS REGISTRE {sorted(sur_disque ^ attendus)}")
 
 # Code : chaque image est utilisée ; ouvertures de porte égales aux mesures.
-code = "\n".join((ROOT / "prototype" / f).read_text(encoding="utf8") for f in ["textures-v170.mjs", "props-v170.mjs", "terrain-v144.mjs", "quartiers-art-v144.mjs", "view.mjs"])
+code = "\n".join(l for f in ["textures-v170.mjs", "props-v170.mjs", "terrain-v144.mjs", "quartiers-art-v144.mjs", "view.mjs"]
+                for l in (ROOT / "prototype" / f).read_text(encoding="utf8").splitlines() if "for (const nom of" not in l)  # la liste de préchargement ne compte pas comme usage
 for e in rec["entries"]:
     nom = e["id"]
     if e["kind"] == "porte": nom = nom.rsplit("_", 1)[0].removeprefix("porte_")
