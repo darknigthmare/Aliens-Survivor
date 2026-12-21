@@ -27,3 +27,13 @@ test("v1.71 voyants : vert ouverte, clignote fermée, ambre en mouvement ; bulle
   const {ctx, appels} = ctxEspion(); bullesAcide(ctx, 0, 0, 15, 1.3, 4);
   assert.equal(appels.filter(c => c[0] === "arc").length, 4);
 });
+
+test("v1.71 interpolation : la pose suivante du cycle se fond selon l'avancée du pas", async () => {
+  const {interPose} = await import("./film-creatures.mjs");
+  const im = {complete: true, naturalWidth: 8}, frames = {stalk_a: im, passing: im, stalk_b: im, alert: im};
+  assert.equal(interPose("runner", 0, "stalk_a", frames), null, "début de pas : pas de fondu");
+  const mi = interPose("runner", 0.5, "stalk_a", frames);
+  assert.equal(mi.pose, "passing"); assert.ok(Math.abs(mi.k - .5) < 1e-9);
+  assert.equal(interPose("runner", 3.9, "passing", frames).pose, "stalk_a", "le cycle reboucle");
+  assert.equal(interPose("runner", 0.5, "stalk_a", {stalk_a: im}), null, "image suivante pas prête : pas de fondu");
+});

@@ -187,5 +187,6 @@ test("the renderer selects the authored direction, respects the ground pivot and
   actor.motion.phase="prowl";
   sprites.northeast.prowl_c.naturalWidth=0;
   drawWarrior(ctx,actor,sprites);
-  assert.equal(calls.length,72);
+  // v1.71 : 8 directions × 9 poses, plus le fondu vers l'appui suivant aux pas 8 et 16 (fraction non nulle de la foulée de 28).
+  assert.equal(calls.length,72+16);
 });

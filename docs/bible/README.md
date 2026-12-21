@@ -74,7 +74,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 205 | [Marines, synthétique de service et castes V1.68](205_V168_MARINES_SYNTHETIQUE_ET_CASTES.md) | 101 |
 | 206 | [Apone, synthétique de bord, colon et Mantis V1.69](206_V169_APONE_SYNTHETIQUE_COLON_MANTIS.md) | 107 |
 | 207 | [Textures, portes animées et props générés V1.70](207_V170_TEXTURES_PORTES_PROPS.md) | 43 |
-| 208 | [Matières de campagne, props animés et marche V1.71](208_V171_MATIERES_PROPS_ANIMES_MARCHE.md) | 66 |
+| 208 | [Matières de campagne, props animés et marche V1.71](208_V171_MATIERES_PROPS_ANIMES_MARCHE.md) | 93 |
 | 196 | [Auriga, costume dorsal et orientations V1.59](196_V159_AURIGA_ET_DIRECTIONS.md) | 102 |
 | 195 | [Tenues cohérentes et soldat de l’Auriga V1.58](195_V158_TENUES_ET_AURIGA.md) | 106 |
 | 194 | [Call, récupération, flancs des véhicules et secours V1.57](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) | 115 |

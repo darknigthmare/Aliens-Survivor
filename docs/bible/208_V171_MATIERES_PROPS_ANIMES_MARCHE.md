@@ -64,3 +64,30 @@ Non vu :
 Limites :
 - le mur de station de Sévastopol est chargé en motifs ;
 - la console de Sévastopol n'apparaît que là où le plan pose un prop « console ».
+
+## Poses intermédiaires calculées (suite du 21 décembre)
+
+Demande du propriétaire : rendre les animations plus fluides que leurs 4 poses. Choix retenus :
+- interpolation gratuite plutôt que de nouvelles images payantes ;
+- pour les créatures de la franchise, interpolation seulement. Leurs images restent la seule source, aucune image nouvelle ne les reproduit.
+
+Principe : dans un cycle de marche, la pose suivante se fond par-dessus la pose courante. Sa part suit l'avancée du pas, lissée, sans palier : l'œil voit une infinité d'étapes entre deux poses au lieu de 4 images. Le moteur ne change pas, seule la vue lit la fraction du pas.
+
+| Sujets | Cycle d'origine | Ajout |
+| --- | --- | --- |
+| Guerrier (Survie d'entraînement) | 4 appuis sur 3 images, 8 directions | fondu vers l'appui suivant |
+| Créatures de film à cycle (coureur, protomorphe, troisième cycle à 4 pas) | 4 pas sur 2 ou 3 images | fondu et léger rebond (`interPose`, `film-creatures.mjs`) |
+| Cracheur de Fireteam, nuée de facehuggers | 4 pas | fondu vers le pas suivant |
+| 20 créatures originales Kestrel-9 | 1 pose de déplacement par direction | balancement et rebond de marche (`marche-v171.mjs`) |
+
+Les marines gardent leurs 8 poses de jambes, sans changement.
+
+Tests mis à jour, car le comportement change à dessein :
+- le rendu du cracheur et de la nuée admet un second dessin, à condition qu'il s'agisse du fondu vers une autre pose de marche, jamais la pose statique ;
+- le compte de dessins du guerrier inclut les fondus.
+
+Vu en navigateur : coureurs de Fiorina en meute, silhouette nette, sans dédoublement visible à la taille de jeu.
+
+Non vu : le guerrier, le protomorphe et les créatures Kestrel-9 en mouvement.
+
+Limite : un fondu reste un fondu. De près, ou ralenti, deux poses très différentes se superposent un court instant.

@@ -44,6 +44,15 @@ export function drawReusedFranchiseSprite(ctx, type, enemy, tick, heading, radiu
   const movement = sampleFilmCreature(enemy,tick,width);
   const pose = reusedFranchisePose(type,enemy,tick,movement);
   const options = {x:enemy.x,y:enemy.y,heading,width};
-  return drawIndividualResource(ctx,frames[pose],options) ||
+  const drawn = drawIndividualResource(ctx,frames[pose],options) ||
     drawIndividualResource(ctx,frames[type === "fr_fte_spitter" ? "alert" : "feel"],options);
+  // v1.71 : la pose suivante du cycle se fond par-dessus selon l'avancée du pas (étapes intermédiaires continues).
+  if (drawn && movement.moving) {
+    const f = movement.stride - Math.floor(movement.stride), k = f * f * (3 - 2 * f);
+    const next = reusedFranchisePose(type,enemy,tick,{moving:true,stride:Math.floor(movement.stride) + 1});
+    if (next && next !== pose && k > .02 && frames[next]) {
+      ctx.save(); ctx.globalAlpha *= k; drawIndividualResource(ctx,frames[next],options); ctx.restore();
+    }
+  }
+  return drawn;
 }

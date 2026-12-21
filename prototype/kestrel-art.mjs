@@ -1,4 +1,5 @@
 // KESTREL silhouettes are local designs. The simulation owns hitboxes, warning arcs and navigation.
+import {pasDeMarche, appliquerMarche} from "./marche-v171.mjs";
 const sheets = new Map();
 const motion = new WeakMap();
 const activeNests = new WeakMap();
@@ -81,6 +82,8 @@ export function drawKestrel(ctx,enemy,run) {
   const image=bank[frame.facing+"_"+frame.pose];
   ctx.save();ctx.translate(enemy.x,enemy.y);
   if (frame.flip) ctx.scale(-1,1);
+  const marche=pasDeMarche(enemy,enemy.x,enemy.y,enemy.r*1.6); // v1.71 : pose unique, balancement et rebond de marche
+  if (frame.pose==="locomotion") appliquerMarche(ctx,marche,true);
   // Ground origin follows the trunk/feet. Tail reach is deliberately outside the collision disc.
   if (image?.complete && image.naturalWidth) {
     const width=enemy.r*7.5, height=width*.75;

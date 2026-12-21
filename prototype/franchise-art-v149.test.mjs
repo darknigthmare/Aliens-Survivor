@@ -27,7 +27,9 @@ const paint = (ctx, calls, actor, tick, options) => {
   assert.equal(drawFranchiseEnemy(ctx,actor,{x:actor.x+100,y:actor.y},tick,options),true);
   assert.equal(JSON.stringify(actor),before,"drawing cannot change combat or saved state");
   const draws = calls.filter(([op]) => op === "drawImage");
-  assert.ok(draws.length <= 1,"one body image, without a static pose over the cycle");
+  // v1.71 : un second dessin n'est admis que comme fondu vers une autre pose de marche, jamais la pose statique.
+  assert.ok(draws.length <= 2,"one body image, plus at most the in-between blend");
+  if (draws.length === 2) assert.ok(draws[1][1] !== draws[0][1] && !/\/alert[/.]/.test(String(draws[1][1].src)),"the blend never lays a static pose over the cycle");
   return draws[0]?.[1];
 };
 
