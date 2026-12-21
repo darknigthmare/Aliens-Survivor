@@ -5,6 +5,7 @@ import {pasDeMarche} from "./marche-v171.mjs";
 import {ROSTER_BY_ID,rosterUsesCamera} from "./franchise-roster.mjs";
 import {CASTE_SHAPES} from "./castes-v142.mjs"; // v1.42 : silhouettes géométriques BLOCKOUT
 import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
+import {fondreFilmCreature} from "./poses-v171.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
 import {drawIndividualSprite} from "./individual-sprites-v145.mjs";
@@ -136,7 +137,12 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   const spriteId = options.spriteId ?? e.type;
   const projection = options.projection ?? contextProjection(ctx);
   const individual = () => drawIndividualSprite(ctx,spriteId,{x:e.x,y:e.y,radius:r,heading:a,projection,marche:pasDeMarche(e,e.x,e.y,r*1.6)}); // v1.71 : marche procédurale
-  const film = () => frames && drawUpright(ctx,e.x,e.y,() => drawFilmCreature(ctx,e,tick,frames,creatureId,{width:r*7,heading:a,reduced:refreshFieldSettings()}));
+  const film = () => frames && drawUpright(ctx,e.x,e.y,() => {
+    const o = {width:r*7,heading:a,reduced:refreshFieldSettings()};
+    const ok = drawFilmCreature(ctx,e,tick,frames,creatureId,o);
+    if (ok) fondreFilmCreature(ctx,e,tick,frames,creatureId,o); // v1.71 : pose intermédiaire calculée
+    return ok;
+  });
   // Keep the historical topdown cycles ahead of their static registry previews.
   // Explicit film frames still take priority. Oblique views never reuse a dorsal cycle.
   const reused = () => projection === "topdown" && drawReusedFranchiseSprite(ctx,spriteId,e,tick,a,r);

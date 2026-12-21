@@ -76,7 +76,7 @@ Principe : dans un cycle de marche, la pose suivante se fond par-dessus la pose 
 | Sujets | Cycle d'origine | Ajout |
 | --- | --- | --- |
 | Guerrier (Survie d'entraînement) | 4 appuis sur 3 images, 8 directions | fondu vers l'appui suivant |
-| Créatures de film à cycle (coureur, protomorphe, troisième cycle à 4 pas) | 4 pas sur 2 ou 3 images | fondu et léger rebond (`interPose`, `film-creatures.mjs`) |
+| Créatures de film à cycle (coureur, protomorphe, troisième cycle à 4 pas) | 4 pas sur 2 ou 3 images | fondu vers la pose suivante (`prototype/poses-v171.mjs`, appelé par `franchise-art.mjs`). `film-creatures.mjs` reste intact : son empreinte est figée par les registres v1.45 et v1.69. |
 | Cracheur de Fireteam, nuée de facehuggers | 4 pas | fondu vers le pas suivant |
 | 20 créatures originales Kestrel-9 | 1 pose de déplacement par direction | balancement et rebond de marche (`marche-v171.mjs`) |
 

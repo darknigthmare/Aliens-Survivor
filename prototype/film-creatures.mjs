@@ -39,15 +39,6 @@ export function filmCreaturePose(moving,stride,reduced=false,id) {
   return cycle?.length ? cycle[Math.floor(Math.max(0,stride)+1e-9)%cycle.length] : "alert";
 }
 
-// v1.71 : pose suivante du cycle et part de fondu (lissée) pour une avancée de pas fractionnaire.
-export function interPose(id,stride,pose,frames) {
-  const cycle=id ? FILM_CREATURE_MOTION[id]?.cycle : LEGACY_CYCLE;
-  if (!cycle?.length || !Number.isFinite(stride)) return null;
-  const s=Math.max(0,stride),f=s-Math.floor(s+1e-9),next=cycle[(Math.floor(s+1e-9)+1)%cycle.length];
-  const k=f*f*(3-2*f);
-  return next!==pose && k>.02 && ready(frames?.[next]) ? {pose:next,k} : null;
-}
-
 const motion = new WeakMap();
 const IDLE_MOVEMENT=Object.freeze({moving:false,stride:0});
 const MAX_SAMPLE_GAP=12;
@@ -106,14 +97,7 @@ export function drawFilmCreature(ctx,body,tick,frames,id,options=EMPTY_OPTIONS) 
   // Only an east view has been authored: mirroring is explicit, never eight directions.
   ctx.scale(Math.cos(heading)<0?-1:1,1);
   const pivot=filmCreaturePivot(id,pose);
-  // v1.71 : entre deux poses du cycle, la suivante se fond par-dessus selon l'avancée du pas, avec un léger rebond.
-  const inter=!options.pose&&movement.moving&&!options.reduced?interPose(id,movement.stride,pose,frames):null;
-  if(inter)ctx.translate(0,-Math.abs(Math.sin(movement.stride*Math.PI))*width*.012);
   ctx.drawImage(options.pose ? frame : renderTexture(frame,ctx,width),-width*pivot[0],-width*pivot[1],width,width);
-  if(inter){
-    const p2=filmCreaturePivot(id,inter.pose);ctx.globalAlpha*=inter.k;
-    ctx.drawImage(renderTexture(frames[inter.pose],ctx,width),-width*p2[0],-width*p2[1],width,width);
-  }
   ctx.restore();
   return true;
 }

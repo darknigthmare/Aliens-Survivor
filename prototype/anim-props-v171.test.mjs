@@ -29,7 +29,7 @@ test("v1.71 voyants : vert ouverte, clignote fermée, ambre en mouvement ; bulle
 });
 
 test("v1.71 interpolation : la pose suivante du cycle se fond selon l'avancée du pas", async () => {
-  const {interPose} = await import("./film-creatures.mjs");
+  const {interPose} = await import("./poses-v171.mjs");
   const im = {complete: true, naturalWidth: 8}, frames = {stalk_a: im, passing: im, stalk_b: im, alert: im};
   assert.equal(interPose("runner", 0, "stalk_a", frames), null, "début de pas : pas de fondu");
   const mi = interPose("runner", 0.5, "stalk_a", frames);
