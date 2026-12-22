@@ -37,6 +37,7 @@ import {blocked, clearSight, getZone} from "./world-engine.mjs";
 import {worldContacts, damageWorldContact} from "./world-contacts.mjs";
 import {dessinerPorteV170, ouvertureV170} from "./props-v170.mjs";
 import {voyantsPorte} from "./anim-props-v171.mjs";
+import {dessinerNappe, fumerolles} from "./liquides-v173.mjs";
 import {dessinerCarteLumiere, opaciteZone, sourcesDeZone} from "./lumiere-v172.mjs";
 const OMBRE_INTERIEUR = 0.3; // v1.72, PROVISOIRE
 // Lampe d'épaule : halo omnidirectionnel (600 lm : ≥ 60 % de l'ombre retirée à l'ancien rayon de 7,2 m) et faisceau avant.
@@ -825,7 +826,10 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
   // Flaques d'acide (BLOCKOUT) : disque aplati vert, bord clair. Conduites : boîtier contre le mur ; jet : cône pâle
   // qui cache ce qu'il recouvre.
   for (const f of q.flaques ?? []) if (f.zone === s.zone) {
-    ctx.fillStyle = "rgba(150,210,60,0.5)"; ctx.strokeStyle = "#d6f08a"; ctx.lineWidth = 1;
+    // v1.73 : nappe ombrée et fumerolles ; l'ellipse garde la limite de la zone de danger.
+    const r = R.flaqueRayon * e, g = f.x * 7 + f.y, fin = Math.min(1, f.reste / 2), nappe = dessinerNappe(ctx, "acide", X(f.x), Y(f.y), r * Math.min(1, .45 + (R.flaqueDuree - f.reste) * 1.4), s.time ?? 0, g, .25 + .75 * fin, .8 * sy);
+    if (nappe) fumerolles(ctx, X(f.x), Y(f.y), r, s.time ?? 0, g, fin);
+    ctx.fillStyle = nappe ? "rgba(150,210,60,0.12)" : "rgba(150,210,60,0.5)"; ctx.strokeStyle = "#d6f08a"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.ellipse(X(f.x), Y(f.y), R.flaqueRayon * e, R.flaqueRayon * e * 0.8*sy, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
     dessus.push(() => plaque("ACIDE · " + Math.ceil(f.reste) + " s", X(f.x), Y(f.y) + 4, "#d6f08a"));
   }

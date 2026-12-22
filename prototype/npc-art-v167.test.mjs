@@ -139,7 +139,7 @@ function actualMissionPass(ctx,s,calls){
     groundScale,setContextProjection,depthSorted,TILE:32,SURVIVAL_APC_MISSION:"unused",grilleDe:()=>({COLS:64,ROWS:44}),
     entryParams:new URLSearchParams(),terrainCache:{draw:()=>true},hangarSprites:{},outpostFixtures:{},serviceStructures:{},marineSprites:{},warriorRemainsSprites:{},outpostContacts:{},
     medicalSprites:{},medicalButton:{setAttribute:noop},lureSprite:{},lureCount:{},lureButton:{},fieldCaseCapacity,withinCaseReach,clearLine:()=>true,
-    individualTerrainImages:()=>[],environmentPropArtwork:()=>null,sceneOf:()=>({doors:[]}),canExtract:()=>false,
+    individualTerrainImages:()=>[],environmentPropArtwork:()=>null,sceneOf:()=>({doors:[]}),drawFloodMotion(){},canExtract:()=>false,
     extractionStatus:()=>({active:false}),refreshFieldSettings:()=>true,enemyInView:()=>true,isEnemyConcealed:()=>false,
     drawFranchiseEnemy:(_ctx,e)=>calls.push({op:"enemy",id:e.id,y:e.y}),drawLot3Pnj,drawLot4Poste,
     drawMarine:()=>calls.push({op:"player"}),drawArmeBlockout:()=>true};

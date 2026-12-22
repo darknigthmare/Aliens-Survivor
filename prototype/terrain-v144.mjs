@@ -29,6 +29,7 @@ import {GRILLE_BASE, grilleDe, colonnesDe} from "./grille-v144.mjs";
 import {dessinerAppuis, dessinerLibelleGeste, dessinerVoile, dessinerPlaqueQuartier} from "./quartiers-art-v144.mjs"; // dessin seul
 import {dessinerPorteV170, dessinerPropV170, ouvertureV170} from "./props-v170.mjs";
 import {bullesAcide, voyantsPorte, soupapeCuve} from "./anim-props-v171.mjs";
+import {dessinerNappe, fumerolles} from "./liquides-v173.mjs";
 import {styleDePorte} from "./textures-v170.mjs";
 import {dessinerVaguesEcranV143} from "./survie-v143-panel.mjs"; // dessin seul (défaut D3)
 
@@ -644,9 +645,12 @@ export function dessinerTerrain(ctx, s, paintActor, paintOverlay) {
   ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
   for (const f of k.flaques) {
     const reste = Math.min(1, (f.until - s.tick) / 120);
-    ctx.fillStyle = "rgba(168,214,62," + (.15 + .3 * reste).toFixed(3) + ")";
+    // v1.73 : nappe ombrée qui s'étale en 0,4 s, fumante ; le cercle garde le rayon exact de danger.
+    const age = T.flaqueTicks - (f.until - s.tick), g = f.x * 7 + f.y, etale = Math.min(1, .45 + age / 24 * .55), nappe = dessinerNappe(ctx, "acide", f.x, f.y, T.flaqueRayon * etale, s.tick / 60, g, .25 + .75 * reste);
+    ctx.fillStyle = "rgba(168,214,62," + ((.15 + .3 * reste) * (nappe ? .3 : 1)).toFixed(3) + ")";
     ctx.beginPath(); ctx.arc(f.x, f.y, T.flaqueRayon, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "rgba(214,240,120," + (.3 + .5 * reste).toFixed(3) + ")"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = "rgba(214,240,120," + (.3 + .5 * reste).toFixed(3) + ")"; ctx.lineWidth = nappe ? 1 : 2; ctx.stroke();
+    fumerolles(ctx, f.x, f.y, T.flaqueRayon, s.tick / 60, g, reste);
   }
   for (const b of k.bouches) {
     if (!vu(b)) continue;

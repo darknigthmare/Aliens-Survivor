@@ -1,5 +1,6 @@
 // Éclairage de pluie et traces ORI. Les repères des engins sont en mètres,
 // +x vers l’avant. Aucun état de mouvement supplémentaire dans la partie.
+import {dessinerNappe} from "./liquides-v173.mjs";
 const TAU=Math.PI*2;
 const wakes=new WeakMap();
 const lit=(p,c,d)=>p.x>c.x-d&&p.x<c.x+c.w+d&&p.y>c.y-d&&p.y<c.y+c.h+d;
@@ -66,9 +67,13 @@ export function drawWetGround(ctx,scenery,c,sky){
       if((key&3)===0)continue;
       const x=(i+.52+Math.sin(key*11)*.45)*cell,y=(j+.52+Math.cos(key*3)*.43)*cell;
       const size=.68+.64*Math.abs(Math.sin(key*7));
-      ctx.fillStyle="#accde1";ctx.globalAlpha=.025+.065*drizzle;
-      ctx.beginPath();ctx.ellipse(x,y,1.72*size,.44*size,.1,0,TAU);
-      ctx.ellipse(x+size,y+.25,1.2*size,.32*size,.04,0,TAU);ctx.fill();
+      // v1.73 : flaque ombrée (ménisque, relief, reflet du ciel) ; sans toile, l'ellipse d'origine.
+      ctx.globalAlpha=1;
+      if(!dessinerNappe(ctx,"eau",x+.4*size,y+.1,2.1*size,sky.t,key,.45+.5*drizzle,.62)){
+        ctx.fillStyle="#accde1";ctx.globalAlpha=.025+.065*drizzle;
+        ctx.beginPath();ctx.ellipse(x,y,1.72*size,.44*size,.1,0,TAU);
+        ctx.ellipse(x+size,y+.25,1.2*size,.32*size,.04,0,TAU);ctx.fill();
+      }
       const t=(phase+Math.abs(Math.sin(key)))%1;
       ctx.strokeStyle="#c8e3f0";ctx.lineWidth=.062;ctx.globalAlpha=drizzle*.3*(1-t);
       ctx.beginPath();ctx.ellipse(x,y,t*.67+.03,t*.32+.01,0,0,TAU);ctx.stroke();

@@ -1,3 +1,5 @@
+import {fumerolles} from "./liquides-v173.mjs";
+
 export function loadAcidSprites() {
   const frames = [];
   for (const pose of ["rise","swell","burst","ripple"]) {
@@ -20,7 +22,13 @@ export function drawAcid(ctx,pool,tick,frames) {
   ctx.arc(pool.x,pool.y,pool.r,0,2*Math.PI);
   if (frame.complete && frame.naturalWidth > 0) {
     const opacity = ctx.globalAlpha;
-    ctx.globalAlpha = opacity * 0.88;
+    // v1.73 : la pose suivante apparaît dessous pendant que la courante s'efface, sans saut entre les 4 dessins.
+    const next = frames[(4 - (Math.floor((remaining-1)/8) % 4)) % 4], k = remaining > 8 ? 1-((remaining-1)%8)/7 : 0;
+    if (k > 0 && next.complete && next.naturalWidth > 0) {
+      ctx.globalAlpha = opacity * 0.88;
+      ctx.drawImage(next,pool.x-pool.r,pool.y-pool.r,size,size);
+    }
+    ctx.globalAlpha = opacity * 0.88 * (1-k);
     ctx.drawImage(frame,pool.x-pool.r,pool.y-pool.r,size,size);
     ctx.globalAlpha = opacity;
   } else {
@@ -33,4 +41,5 @@ export function drawAcid(ctx,pool,tick,frames) {
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.restore();
+  fumerolles(ctx,pool.x,pool.y,pool.r,tick/60,pool.x*7+pool.y,Math.min(1,remaining/40));
 }

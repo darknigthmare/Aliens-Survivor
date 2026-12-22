@@ -1,3 +1,4 @@
+import {dessinerEau, sillage} from "./liquides-v173.mjs";
 import {CONTAINMENT, COOLANT_BANKS, FLOODED_ZONES, FREIGHT_STACKS, HEAT_ZONES, TILE, VENT_NODES} from "./core.mjs";
 import {drawEnvironmentProp} from "./environment-prop-art-v166.mjs";
 
@@ -70,5 +71,27 @@ export function drawFloorZones(ctx, sprites) {
     for (const zone of zones) {
       ctx.fillRect(zone.x*TILE, zone.y*TILE, zone.w*TILE, zone.h*TILE);
     }
+  }
+}
+
+// v1.73 : surface animée des bassins, posée chaque image au-dessus des tuiles en cache (elles, sont fixes).
+// Mètres : 0,048 m par pixel, comme la campagne. Les limites restent celles de la simulation.
+const METRE = .048, rives = new WeakMap();
+const riveDe = z => {
+  let r = rives.get(z);
+  if (!r) {
+    const [x0, y0, x1, y1] = [z.x, z.y, z.x + z.w, z.y + z.h].map(v => v * TILE * METRE);
+    rives.set(z, r = {boite: [x0, y0, x1, y1], rive: (x, y) => Math.min(x - x0, x1 - x, y - y0, y1 - y)});
+  }
+  return r;
+};
+export function drawFloodMotion(ctx, s, scene, view, still = false) {
+  const t = still ? 0 : s.tick / 60, camera = {x: view.x * METRE, y: view.y * METRE, w: view.w * METRE, h: view.h * METRE, scale: 1 / METRE, verticalScale: view.sy};
+  for (const [zones, type] of [[scene.flood, "ruissellement"], [scene.coolant, "refrigerant"]]) for (const z of zones ?? []) {
+    const {boite, rive} = riveDe(z);
+    ctx.save(); ctx.scale(1 / METRE, 1 / METRE);
+    const ok = dessinerEau(ctx, camera, boite, {t, type, rive, vent: .4, couverture: .1}, z);
+    ctx.restore();
+    if (ok && !still) for (const a of [s.p, ...s.enemies]) if (a.hp > 0 && rive(a.x * METRE, a.y * METRE) > .3) sillage(ctx, a, a.x, a.y, t, 12);
   }
 }

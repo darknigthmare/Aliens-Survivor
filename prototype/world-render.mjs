@@ -1,6 +1,7 @@
 import {lueurConsole} from "./anim-props-v171.mjs";
 import {dessinerMeteo,meteoMonde} from "./meteo-v172.mjs";
 import {imageLOD} from "./lod-v172.mjs";
+import {dessinerEauZone,dessinerNappe,eauDeZone,eauOmbree,gerbe,sillage} from "./liquides-v173.mjs";
 import {imagesMatiereZone,matiereMonde,propMonde,tuyaux} from "./monde-textures-v171.mjs";
 import {creerStreamer} from "./streaming-v172.mjs";
 import {placeLabel} from "./mission-frame.mjs";
@@ -231,7 +232,7 @@ function prop(ctx,p,art,operations){
     ctx.ellipse(x,y,Math.min(w,h)*.34,Math.min(w,h)*.34,0,0,2*Math.PI);ctx.stroke();
     const r=Math.min(w,h)*.15;ctx.beginPath();ctx.moveTo(x-r/2,y-r);ctx.lineTo(x-r/2,y+r);ctx.moveTo(x+r/2,y-r);ctx.lineTo(x+r/2,y+r);ctx.moveTo(x-r/2,y);ctx.lineTo(x+r/2,y);ctx.stroke();return;
   }
-  if(kind==="water"){ctx.fillStyle="#304c52";ctx.fillRect(...box);ctx.strokeStyle="#608087";ctx.lineWidth=.3;ctx.strokeRect(...box);return;}
+  if(kind==="water"){if(eauOmbree())return;ctx.fillStyle="#304c52";ctx.fillRect(...box);ctx.strokeStyle="#608087";ctx.lineWidth=.3;ctx.strokeRect(...box);return;}
   if((kind==="pipe"||kind==="rail")&&tuyaux()){
     // v1.71 : faisceau de tuyaux généré, répété le long du prop, image carrée à l'épaisseur du prop.
     const im=tuyaux(),long=Math.max(w,h),ep=Math.min(w,h);
@@ -264,6 +265,8 @@ function prop(ctx,p,art,operations){
     return;
   }
   ctx.drawImage(src,...box);
+  // v1.73 : métal en fusion dans le creuset de la fonderie (centre et rayon relevés sur l'image).
+  if(kind==="furnace")dessinerNappe(ctx,"fonte",x-.005*w,y-.13*h,.145*w,refreshFieldSettings()?0:(globalThis.performance?.now?.()??0)/2500,x,.9);
   if(kind==="console")lueurConsole(ctx,x,y,Math.min(w,h)*.45,(globalThis.performance?.now?.()??0)/1000,x*.37+y); // v1.71 : écran qui scintille
   if(kind==="operationsCRT" && operations && operations.phase!=="idle"){
     const left=box[0]+w*.25,top=box[1]+h*.32;
@@ -353,10 +356,11 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     roadLayer(ctx,scenery,art,s,c);
   }
   if(sky&&zone.exterior)drawWetGround(ctx,scenery,c,sky);
+  const meteo=zone.exterior?meteoMonde(world,s.time,sky,refreshFieldSettings()):null,eau=eauDeZone(world,zone);
   const uplink=scenery.props.find(isHadleyUplink);
   const illustratedUplink=uplink&&uplinkReady(uplink,contextProjection(ctx))?uplink:null;
   for(const rect of scenery.walls){
-    if(zone.scenicWalls?.has(rect))continue;
+    if(zone.scenicWalls?.has(rect)||eau?.murs.has(rect))continue;
     const [x,y,w,h]=rect;
     // The dedicated transparent tower replaces only this wall's generic paint.
     // Keep the solid rectangle in the world for collisions and the chart.
@@ -377,6 +381,12 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       continue;
     }
     ctx.strokeStyle=zone.exterior?"#515b59":alien?"#726956":"#708381";ctx.lineWidth=zone.exterior?.22:.14;ctx.strokeRect(x,y,w,h);
+  }
+  // v1.73 : mer, lac ou pont inondé, ombrés par pixel, au-dessus du sol et sous les props.
+  const temps=refreshFieldSettings()?0:s.time;
+  if(eau&&dessinerEauZone(ctx,c,eau,{t:temps,cap:meteo?.cap??.4,vent:Math.min(1,(meteo?.vitesse??5)/12),couverture:meteo?.couverture??.2,pluie:meteo?.reduit?0:meteo?.pluie??0,eclair:meteo?.eclair??0})&&zone.airWells&&temps){
+    sillage(ctx,s.player,s.player.x,s.player.y,temps,.5);
+    for(const e of s.enemies)if(e.zone===zone.id&&e.hp>0)sillage(ctx,e,e.x,e.y,temps,.6);
   }
   if(zone.hullEdges) {
     ctx.beginPath();
@@ -430,7 +440,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       ctx.restore();continue;
     }
     if(p.collectedAt!==undefined && s.checked.includes(p.collectedAt)) continue;
-    if(!["road","path","pad","landingPad","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
+    if(!["road","path","pad","landingPad","wheat","field","water"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
   }
   if(zone.theme==="hive")for(const piece of zone.hiveModules||[]){
     if(piece.kind==="cocoon" && visible(piece.x,piece.y,piece.width,piece.width*1.5,c))
@@ -569,7 +579,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   for(const draw of generatorOverlays)draw();
   ctx.lineWidth=Math.max(.07,1.4/c.scale);ctx.strokeStyle="#ffcb72";
   for(const b of s.shots){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.018,b.y-b.vy*.018);ctx.stroke();}
-  for(const hit of s.impacts){ctx.strokeStyle="#c2db6d";ctx.beginPath();ctx.arc(hit.x,hit.y,.25+(.24-hit.life)*3,0,2*Math.PI);ctx.stroke();}
+  for(const hit of s.impacts){gerbe(ctx,hit.x,hit.y,1-hit.life/.24,hit.x*7+hit.y,1.9);ctx.strokeStyle="#c2db6d";ctx.beginPath();ctx.arc(hit.x,hit.y,.25+(.24-hit.life)*3,0,2*Math.PI);ctx.stroke();}
   if(zone.airWells) {
     ctx.fillStyle="rgba(24,106,111,.12)";ctx.fillRect(c.x,c.y,c.w,c.h);
     for(const well of zone.airWells) {
@@ -582,7 +592,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   }
   drawFieldFx(ctx,s,actor(s),.052,radioSent);
   if(world.survey) drawSurveyField(ctx,world,s,c,refreshFieldSettings());
-  if(zone.exterior)dessinerMeteo(ctx,c,meteoMonde(world,s.time,sky,refreshFieldSettings()),!sky&&(ciel=>drawHadleyRain(ctx,c,s.time,ciel)));
+  if(meteo)dessinerMeteo(ctx,c,meteo,!sky&&(ciel=>drawHadleyRain(ctx,c,s.time,ciel)));
   if(sky&&zone.exterior){
     drawMist(ctx,c,sky,true);
     drawHadleyRain(ctx,c,s.time,sky);

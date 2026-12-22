@@ -86,7 +86,7 @@ prepareOfflineNavigation(()=>{
   const saved=localStorage.getItem(SAVE_KEY);
   return {queen:savedContractState(saved,QUEEN_MISSION) || "new",seegson:savedContractState(saved,SEEGSON_MISSION) || "new"};
 });
-import {loadOutpostFixtures, drawOutpostFixtures, drawOutpostFreight, drawFloorZones} from "./outpost-fixtures.mjs";
+import {loadOutpostFixtures, drawOutpostFixtures, drawOutpostFreight, drawFloorZones, drawFloodMotion} from "./outpost-fixtures.mjs";
 import {environmentPropArtwork} from "./environment-prop-art-v166.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 import {ouverturePorte} from "./portes-v170.mjs";
@@ -1046,6 +1046,7 @@ function render(){
     mode:s.quartiers?"quartiers":s.closed?s.missionId:station?stationSprites:brood?broodSprites:filmDef??hangarSprites,assets:terrainAssets,paint:paintTiles}))
     paintTiles(ctx,{x0:Math.floor(ox/TILE),y0:Math.floor(oy/TILE),x1:Math.min(COLS,Math.ceil((ox+W)/TILE)),y1:Math.min(ROWS,Math.ceil((oy+worldHeight)/TILE))});
   ctx.restore();
+  if(!station && !brood && !s.betty && !s.closed && ancienPlan)drawFloodMotion(ctx,s,sceneOf(s),{x:ox,y:oy,w:W,h:worldHeight,sy},refreshFieldSettings());
   if(!station && !brood && !s.betty && !s.closed && ancienPlan)for(const def of sceneOf(s).doors)drawBulkhead(ctx,def,ouverturePorte(portesVue,def.id,s.doors[def.id],performance.now()/1000),hangarSprites,texturesDuFilm(filmDef)?.porte); // v1.70 : hors du cache, battants animés
   if (station) drawStationSite(ctx,s,stationSprites);
   else if (brood) drawBroodSite(ctx,s,broodSprites,hangarSprites);
