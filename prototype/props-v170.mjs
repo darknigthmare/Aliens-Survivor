@@ -1,5 +1,6 @@
 // v1.70 — Props et portes générés (création originale, lot data/art-v170.json). Dessin seul : aucun
 // tirage, aucun état de partie. Une image non prête rend false et l'appelant garde son dessin procédural.
+import {imageLOD} from "./lod-v172.mjs";
 import {ouverturePorte, dessinerBattants} from "./portes-v170.mjs";
 
 const cache = new Map();
@@ -14,7 +15,7 @@ export function dessinerPropV170(ctx, nom, x, y, largeur) {
   const im = propV170(nom);
   if (!prete(im)) return false;
   const h = largeur * im.naturalHeight / im.naturalWidth;
-  ctx.drawImage(im, x - largeur / 2, y - h / 2, largeur, h);
+  ctx.drawImage(imageLOD(ctx, im, largeur), x - largeur / 2, y - h / 2, largeur, h);
   return true;
 }
 
@@ -32,7 +33,7 @@ export function dessinerPorteV170(ctx, style, longueur, k, epaisseurMax = 24) {
   const l = longueur / p.ouverture, h = Math.min(epaisseurMax * 1.6, l * cadre.naturalHeight / cadre.naturalWidth);
   const lb = longueur * 1.04, hb = Math.min(epaisseurMax, lb * battant.naturalHeight / battant.naturalWidth);
   dessinerBattants(ctx, battant, lb, hb, k, longueur);
-  ctx.drawImage(cadre, -l / 2, -h / 2, l, h);
+  ctx.drawImage(imageLOD(ctx, cadre, l), -l / 2, -h / 2, l, h);
   return true;
 }
 const portesAnim = new Map();

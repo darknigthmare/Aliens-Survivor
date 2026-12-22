@@ -1,5 +1,8 @@
 import {lueurConsole} from "./anim-props-v171.mjs";
-import {matiereMonde,propMonde,tuyaux} from "./monde-textures-v171.mjs";
+import {dessinerMeteo,meteoMonde} from "./meteo-v172.mjs";
+import {imageLOD} from "./lod-v172.mjs";
+import {imagesMatiereZone,matiereMonde,propMonde,tuyaux} from "./monde-textures-v171.mjs";
+import {creerStreamer} from "./streaming-v172.mjs";
 import {placeLabel} from "./mission-frame.mjs";
 import {loadHiveModules,drawHiveModule} from "./hive-modules.mjs";
 import {andyStation,andyAtConsole,liftWait} from "./world-renaissance.mjs";
@@ -248,7 +251,7 @@ function prop(ctx,p,art,operations){
     // v1.71 : variante du monde, proportions gardées, tournée d'un quart si l'image et la boîte se croisent.
     const quart=(w>h)!==(variante.naturalWidth>variante.naturalHeight),bw=quart?h:w,bh=quart?w:h;
     const k=Math.min(bw/variante.naturalWidth,bh/variante.naturalHeight)*1.08,iw=variante.naturalWidth*k,ih=variante.naturalHeight*k;
-    ctx.save();ctx.translate(x,y);if(quart)ctx.rotate(Math.PI/2);ctx.drawImage(variante,-iw/2,-ih/2,iw,ih);ctx.restore();
+    ctx.save();ctx.translate(x,y);if(quart)ctx.rotate(Math.PI/2);ctx.drawImage(imageLOD(ctx,variante,iw),-iw/2,-ih/2,iw,ih);ctx.restore();
     if(kind==="console")lueurConsole(ctx,x,y,Math.min(w,h)*.3,(globalThis.performance?.now?.()??0)/1000,x*.37+y);
     return;
   }
@@ -323,7 +326,9 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(world.id==="auriga" && !art.tiles.auriga_bronze)loadAurigaArt(art);
   if(!world.unarmed && !world.survey && !art.marine)loadMarineWorldArt(art);
   const zone=getZone(world,s.zone),c=cameraFor(zone,s,width,height),v=activeVehicle(s);
-  art.monde=world;const matiere=matiereMonde(world,zone); // v1.71 : sol, mur et props du monde
+  art.monde=world;const matiere=matiereMonde(world,zone);
+  (art.streamer??=creerStreamer({images:(z,w)=>[...imagesMatiereZone(w,z,k=>aliases[k]||k),
+    z.backdrop&&(art.renaissance?.[z.backdrop]||art.betty?.[z.backdrop]),...(z.props??[]).map(p=>art.props[aliases[p.kind]||p.kind])].filter(Boolean)}))(world,s.zone); // v1.71 : sol, mur et props du monde
   const sky=(world.site??world.id)==="hadley"?hadleyWeather(s.time,refreshFieldSettings()):null;
   const transition=sky?boardingFrame(s,c,sky.reduced):null;
   const scenery=sky?sceneryFor(zone,c):zone;
@@ -577,6 +582,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   }
   drawFieldFx(ctx,s,actor(s),.052,radioSent);
   if(world.survey) drawSurveyField(ctx,world,s,c,refreshFieldSettings());
+  if(zone.exterior)dessinerMeteo(ctx,c,meteoMonde(world,s.time,sky,refreshFieldSettings()),!sky&&(ciel=>drawHadleyRain(ctx,c,s.time,ciel)));
   if(sky&&zone.exterior){
     drawMist(ctx,c,sky,true);
     drawHadleyRain(ctx,c,s.time,sky);

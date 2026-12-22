@@ -1,3 +1,4 @@
+import {imageLOD} from "./lod-v172.mjs";
 import {WARRIOR,WARRIOR_REMAINS} from "./core.mjs";
 
 export function loadWarriorRemainsSprites() {
@@ -97,13 +98,13 @@ export function drawWarrior(ctx, enemy, sprites) {
     ctx.fillStyle = "#0c191b99";
     ctx.fill();
     const size = 72;
-    ctx.drawImage(image, -size/2, -size*430/512, size, size);
+    ctx.drawImage(imageLOD(ctx,image,size), -size/2, -size*430/512, size, size);
     // v1.71 : en marche, la pose suivante des quatre appuis se fond selon l'avancée du pas.
     if (pose.startsWith("prowl")) {
       const u = footfalls.length * motion.stride / WARRIOR.strideLength, f = u - Math.floor(u), k = f * f * (3 - 2 * f);
       const next = sprites[motion.facing][footfalls[(Math.floor(u) + 1) % footfalls.length]];
       if (k > .02 && next !== image && next?.complete && next.naturalWidth > 0) {
-        ctx.globalAlpha *= k; ctx.drawImage(next, -size/2, -size*430/512, size, size); ctx.globalAlpha /= k;
+        ctx.globalAlpha *= k; ctx.drawImage(imageLOD(ctx,next,size), -size/2, -size*430/512, size, size); ctx.globalAlpha /= k;
       }
     }
   } else {

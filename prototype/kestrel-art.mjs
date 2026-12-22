@@ -1,4 +1,5 @@
 // KESTREL silhouettes are local designs. The simulation owns hitboxes, warning arcs and navigation.
+import {imageLOD} from "./lod-v172.mjs";
 import {pasDeMarche, appliquerMarche} from "./marche-v171.mjs";
 const sheets = new Map();
 const motion = new WeakMap();
@@ -89,7 +90,7 @@ export function drawKestrel(ctx,enemy,run) {
     const width=enemy.r*7.5, height=width*.75;
     ctx.beginPath();ctx.ellipse(0,0,enemy.r*1.4,enemy.r*.48,0,0,Math.PI*2);
     ctx.fillStyle="#040b0d70";ctx.fill();
-    ctx.drawImage(image,-width*.5,-height*.65-frame.lift*height*.016,width,height);
+    ctx.drawImage(imageLOD(ctx,image,width),-width*.5,-height*.65-frame.lift*height*.016,width,height);
   } else {
     ctx.fillStyle="#4c5b58";ctx.strokeStyle="#a1b3a9";
     ctx.beginPath();ctx.ellipse(0,0,enemy.r,enemy.r*.74,0,0,Math.PI*2);ctx.fill();ctx.stroke();

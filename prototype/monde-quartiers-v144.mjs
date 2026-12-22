@@ -37,6 +37,10 @@ import {blocked, clearSight, getZone} from "./world-engine.mjs";
 import {worldContacts, damageWorldContact} from "./world-contacts.mjs";
 import {dessinerPorteV170, ouvertureV170} from "./props-v170.mjs";
 import {voyantsPorte} from "./anim-props-v171.mjs";
+import {dessinerCarteLumiere, opaciteZone, sourcesDeZone} from "./lumiere-v172.mjs";
+const OMBRE_INTERIEUR = 0.3; // v1.72, PROVISOIRE
+// Lampe d'épaule : halo omnidirectionnel (600 lm : ≥ 60 % de l'ombre retirée à l'ancien rayon de 7,2 m) et faisceau avant.
+const lampeJoueur = p => [{x: p.x, y: p.y, lumens: 600}, {x: p.x, y: p.y, lumens: 2400, couleur: "#8a7a5c", cone: {cap: p.heading ?? 0, demi: 0.5}}];
 import {signalField} from "./field-cues.mjs";
 
 const fige = Object.freeze;
@@ -866,8 +870,14 @@ export function dessinerMondeQuartiers(ctx, camera, world, s, largeur, hauteur) 
     dessus.push(() => plaque(allume ? g.nom + " · sous tension" : g.nom + " · hors tension", x, y - 15, allume ? "#a8e8b4" : "#f4e6a0"));
   }
   const sombre = mondeObscur(world, s);
-  if (sombre) {
-    // Zone éteinte : voile hors d'un disque autour du joueur. Effet de vue seulement.
+  // v1.72 : carte de lumière en lumens (lumiere-v172.mjs). Zone éteinte : même voile qu'avant (obscurVoile) ;
+  // intérieur sous tension : pénombre légère. La lampe du joueur garde au moins l'ancien disque lisible.
+  const zoneVue = getZone(world, s.zone);
+  const ombre = sombre ? R.obscurVoile : zoneVue && !zoneVue.exterior ? OMBRE_INTERIEUR : 0;
+  if (ombre && !dessinerCarteLumiere(ctx, largeur, hauteur, {X, Y, e, sy}, ombre,
+    [...lampeJoueur(s.player), ...sourcesDeZone(zoneVue), ...(g && q.allumes.includes(s.zone) ? [{x: g.x, y: g.y, lumens: 500, couleur: "#9dffb0"}] : [])],
+    opaciteZone(zoneVue)) && sombre) {
+    // Secours sans toile hors écran : voile hors d'un disque autour du joueur, comme avant v1.72.
     ctx.fillStyle = `rgba(2,6,8,${R.obscurVoile})`;
     ctx.beginPath(); ctx.rect(0, 0, largeur, hauteur);
     if(sy===1)ctx.arc(X(s.player.x), Y(s.player.y), R.obscurRayon * e, 0, 2 * Math.PI, true);

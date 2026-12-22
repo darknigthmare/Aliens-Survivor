@@ -28,3 +28,15 @@ export function matiereMonde(world, zone) {
 }
 export const propMonde = (world, sprite) => { const n = PROPS_MONDE[world?.id]?.[sprite]; return n ? prete(propV170(n)) : null; };
 export const tuyaux = () => prete(imageV170("tex_tuyaux"));
+// v1.72 : images d'une zone, prêtes ou non (streaming-v172.mjs les décode avant l'entrée dans la zone).
+export function imagesMatiereZone(world, zone, alias = k => k) {
+  if (!zone) return [];
+  const m = zone.exterior ? null : zone.theme === "hive" ? RUCHE : MATIERES_MONDE[world?.id]?.[zone.theme] ?? MATIERES_MONDE[world?.id]?.["*"];
+  const out = [m?.sol && imageV170(m.sol), m?.mur && imageV170(m.mur)];
+  for (const p of zone.props ?? []) {
+    if (p.kind === "pipe" || p.kind === "rail") out.push(imageV170("tex_tuyaux"));
+    const n = PROPS_MONDE[world?.id]?.[alias(p.kind)];
+    if (n) out.push(propV170(n));
+  }
+  return [...new Set(out.filter(Boolean))];
+}

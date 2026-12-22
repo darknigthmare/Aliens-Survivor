@@ -1,6 +1,7 @@
 // Individual exports supplement the historical art registries. A single painted
 // pose is deliberately static: rotation of a dorsal sprite is not an eight-view
 // animation. Loading/render state stays outside the simulation and its saves.
+import {imageLOD} from "./lod-v172.mjs";
 import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-current.mjs";
 import {contextProjection, groundScale, missionView} from "./mission-projection.mjs";
 import {createHeroLoadoutArt} from "./hero-art-v169.mjs";
@@ -90,22 +91,8 @@ export function individualViewCoverage(subject) {
   return Object.freeze({topdown:!!individualSpriteForView(subject, "topdown"), threeQuarter:!!individualSpriteForView(subject, "three-quarter")});
 }
 
-const rasterCache = new WeakMap();
-function renderTexture(resource,ctx,width) {
-  const image = resource.image, matrix = ctx.getTransform?.();
-  const pixels = width * Math.hypot(matrix?.a ?? 1,matrix?.b ?? 0);
-  if (pixels > 256 || image.naturalWidth <= 256 || (typeof OffscreenCanvas === "undefined" && typeof document === "undefined")) return image;
-  if (rasterCache.has(image)) return rasterCache.get(image);
-  const w = 256, h = Math.max(1,Math.round(w * image.naturalHeight / image.naturalWidth));
-  const canvas = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(w,h) : document.createElement("canvas");
-  canvas.width = w; canvas.height = h;
-  const paint = canvas.getContext("2d");
-  if (!paint) return image;
-  paint.imageSmoothingEnabled = true; paint.imageSmoothingQuality = "high";
-  paint.drawImage(image,0,0,w,h);
-  rasterCache.set(image,canvas);
-  return canvas;
-}
+// v1.72 : chaîne de LOD 64/128/256 (lod-v172.mjs) à la place de l'unique trame de 256 px.
+const renderTexture = (resource,ctx,width) => imageLOD(ctx,resource.image,width);
 
 export function individualSpriteGeometry(entry, image, options = EMPTY) {
   const width = options.width ?? (Number.isFinite(options.radius) ? options.radius * (entry.widthFactor ?? 6) : entry.drawWidth ?? 56);
