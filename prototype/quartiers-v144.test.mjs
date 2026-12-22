@@ -342,7 +342,7 @@ test("sauvegarde : état validé, reprise, ancienne sauvegarde lisible, état fa
   finally { activerQuartiers(false); }
   const falsifier = f => { const d = JSON.parse(texte); f(d.run.quartiers, d.run); return JSON.stringify(d); };
   for (const f of [
-    q => { q.revision = 2; },
+    q => { q.revision = 3; },
     q => { q.ouverts = [true, true]; },
     q => { q.ouverts[0] = 1; },
     q => { q.ouverts = [false, false, false, true]; },      // la ruche seule : état inatteignable

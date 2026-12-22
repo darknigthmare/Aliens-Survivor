@@ -589,7 +589,7 @@ test("point d'appui : chiffres de la sentinelle des Survies (socle du registre d
 
 test("point d'appui : posé sur un lieu nommé du plan, hors noyau, dans un bloc ou un dédale, loin des accès", () => {
   const poses = MONDES.flatMap(w => (mondePlan(w)?.appuis ?? []).map(a => [w.id, a.id, a.nom]));
-  assert.deepEqual(poses.map(([w]) => w).filter((v, i, l) => l.indexOf(v) === i), ["hadley", "hadley-horde", "fury161", "nostromo", "sevastopol", "auriga"]);
+  assert.deepEqual(poses.map(([w]) => w).filter((v, i, l) => l.indexOf(v) === i), ["hadley", "hadley-horde", "fury161", "nostromo", "sevastopol", "auriga", "apres-1", "apres-2", "apres-3", "apres-4"]);
   for (const w of MONDES) for (const a of mondePlan(w)?.appuis ?? []) assert.ok(getZone(w, a.zone).landmarks.some(l => l.label === a.nom && l.x === a.x && l.y === a.y), a.id);
   assert.match(refuse(nostromo, p => { p.zones.find(q => q.id === "nostromo-b").appui.x = 0; p.zones.find(q => q.id === "nostromo-b").appui.y = 0; }), /point d'appui dans un mur|collé/);
   assert.match(refuse(nostromo, p => { const a = p.zones.find(q => q.id === "nostromo-b").appui; p.zones.find(q => q.noyau).appui = a; }), /point d'appui hors d'un bloc ou d'un dédale, ou dans le noyau/);

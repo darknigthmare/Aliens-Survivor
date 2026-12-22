@@ -83,7 +83,8 @@ export function decorDuPlan(plan, defs, graine = 0) {
     } else {
       bords[i] = (n ? 1 : 0) | (e ? 2 : 0) | (s ? 4 : 0) | (o ? 8 : 0) | (sol(x + 1, y - 1) ? 16 : 0) | (sol(x + 1, y + 1) ? 32 : 0) | (sol(x - 1, y + 1) ? 64 : 0) | (sol(x - 1, y - 1) ? 128 : 0);
       // Un mur prend la grammaire de sa zone, sinon celle du sol voisin.
-      const zi = z[i] || zoneDe(x, y - 1) || zoneDe(x + 1, y) || zoneDe(x, y + 1) || zoneDe(x - 1, y) || zoneDe(x + 1, y + 1) || zoneDe(x - 1, y - 1) || zoneDe(x + 1, y - 1) || zoneDe(x - 1, y + 1);
+      const zi = z[i] || zoneDe(x, y - 1) || zoneDe(x + 1, y) || zoneDe(x, y + 1) || zoneDe(x - 1, y) || zoneDe(x + 1, y + 1) || zoneDe(x - 1, y - 1) || zoneDe(x + 1, y - 1) || zoneDe(x - 1, y + 1) ||
+        1 + defs.findIndex(({cases: [a, b, w, l]}) => x >= a && x < a + w && y >= b && y < b + l); // cœur d'un massif : aucun sol voisin
       gram[i] = indices[zi - 1] ?? 0;
     }
   }

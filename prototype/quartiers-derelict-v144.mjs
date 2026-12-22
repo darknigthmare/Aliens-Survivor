@@ -45,6 +45,7 @@ import {GRILLE_QUARTIERS} from "./grille-v144.mjs";
 import {QUARTIERS, atelierDePlan, generateur, quartiersGraine, grilleDuPlan, validerPlan, sortiesDeSalle, etatsAtteignables, etendreQuartiers, ouvertureTick} from "./quartiers-v144.mjs";
 import {FORMES} from "./quartiers-cartes-v144.mjs";
 import {terrainOuvrirQuartier} from "./terrain-v144.mjs";
+import {remanier, revisionPlan, revisionAdmise} from "./remaniement-v175.mjs"; // v1.75 : plans remaniés (révision 2)
 import {FRAMES} from "./mission-frame.mjs";
 import {habillageDuPilote, libelleMonde} from "./quartiers-art-v144.mjs";
 
@@ -334,21 +335,22 @@ let parDefaut = false;
 export const activerQuartiersDerelict = v => { parDefaut = !!v; };
 export const quartiersDerelictParDefaut = () => parDefaut;
 const porte = s => s?.quartiers?.lieu === DERELICT_LIEU && derelictMissionAdmise(s.missionId);
+// Plan de la partie : `d` porte la graine et la révision (1 : v1.44, 2 : remanié).
+const planDe = d => d.quartiers.revision === 1 ? derelictPlan(d.seed) : remanier(derelictPlan(d.seed), validerDerelict);
 const NOMBRE = DEFS.length - 1;
 
 // Création (appelée par quartiersCreer, avant le plan de Hadley) : null ou {etat, grille, site}.
 function creer(seed, missionId, options = {}) {
   const voulu = missionId === DERELICT_CONTRAT_ID ? options.quartiersDerelict !== false : (options.quartiersDerelict ?? parDefaut);
   if (!voulu || !quartiersDerelictAdmis(missionId, options.rules)) return null;
-  const plan = derelictPlan(seed);
-  const etat = {revision: QUARTIERS_DERELICT.revision, ouverts: Array(NOMBRE).fill(false), tenue: Array(NOMBRE).fill(0), lieu: DERELICT_LIEU};
+  const etat = {revision: revisionPlan(options), ouverts: Array(NOMBRE).fill(false), tenue: Array(NOMBRE).fill(0), lieu: DERELICT_LIEU}, plan = planDe({seed, quartiers: etat});
   return {etat, grille: grilleDuPlan(plan, etat.ouverts), site: plan.site};
 }
 
 // Un pas (appelé par quartiersStep). Un quartier s'ouvre à son heure, ou plus tôt près de l'une de ses commandes.
 function pas(s, api) {
   if (!porte(s)) return false;
-  const q = s.quartiers, plan = derelictPlan(s.seed), seuil = QUARTIERS_DERELICT.commandeSecondes * TICK;
+  const q = s.quartiers, plan = planDe(s), seuil = QUARTIERS_DERELICT.commandeSecondes * TICK;
   let change = false, soute = false;
   for (let k = 0; k < NOMBRE; k++) {
     if (q.ouverts[k]) continue;
@@ -375,7 +377,7 @@ function pas(s, api) {
 function valide(d) {
   const q = d.quartiers;
   if (!q || typeof q !== "object" || Array.isArray(q) || Object.keys(q).sort().join() !== "lieu,ouverts,revision,tenue") return false;
-  if (q.lieu !== DERELICT_LIEU || q.revision !== QUARTIERS_DERELICT.revision || !quartiersDerelictAdmis(d.missionId, d.rules)) return false;
+  if (q.lieu !== DERELICT_LIEU || !revisionAdmise(q.revision) || !quartiersDerelictAdmis(d.missionId, d.rules)) return false;
   if (!Number.isSafeInteger(d.tick) || d.tick < 0 || !Number.isSafeInteger(d.seed)) return false;
   if (!Array.isArray(q.ouverts) || q.ouverts.length !== NOMBRE || !q.ouverts.every(v => typeof v === "boolean")) return false;
   if (!Array.isArray(q.tenue) || q.tenue.length !== NOMBRE) return false;
@@ -390,7 +392,7 @@ function valide(d) {
   // Terrain utilisable présent : ses quartiers portent la même ouverture que la partie.
   const ids = DEFS.map(v => v.id);
   if (d.terrain && Array.isArray(d.terrain.quartiers) && d.terrain.quartiers.some(t => { const k = ids.indexOf(t?.id); return k >= 0 && t.ouvert !== (k === 0 || q.ouverts[k - 1]); })) return false;
-  return etatsAtteignables(derelictPlan(d.seed)).has(masque); // la soute ne s'ouvre pas avant la galerie qui porte ses commandes
+  return etatsAtteignables(planDe(d)).has(masque); // la soute ne s'ouvre pas avant la galerie qui porte ses commandes
 }
 
 // ---- Silhouette extérieure de l'épave (dessin seulement, BLOCKOUT, forme ORIGINALE) ------------------------
@@ -432,7 +434,7 @@ function dessus(ctx, s, plan, k, ouvert) {
 const quartierOuvertDerelict = (s, k) => k === 0 || !!s.quartiers?.ouverts?.[k - 1];
 
 // L'inscription n'admet le contrat que pour un état qui porte le lieu : Hadley garde son propre contrôle.
-etendreQuartiers({admet: (m, d) => derelictMissionAdmise(m) && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? derelictPlan(s.seed) : null, pas, valide, libelle: () => undefined, dessus, canal: s => porte(s) ? DERELICT_CANAL_CADRE : null});
+etendreQuartiers({admet: (m, d) => derelictMissionAdmise(m) && d?.quartiers?.lieu === DERELICT_LIEU, creer, plan: s => porte(s) ? planDe(s) : null, pas, valide, libelle: () => undefined, dessus, canal: s => porte(s) ? DERELICT_CANAL_CADRE : null});
 
 // Activation par la vue : seulement avec &lieu=derelict dans l'adresse, et jamais avec &plan=ancien.
 export function activerQuartiersDerelictVue(loc = globalThis.location) {

@@ -37,6 +37,7 @@ import {GRILLES_CARTES} from "./grille-v144.mjs";
 import {QUARTIERS, atelierDePlan, generateur, quartiersGraine, grilleDuPlan, validerPlan, etendreQuartiers} from "./quartiers-v144.mjs";
 import {CLOSED_MAPS, closedPlanSource} from "./cartes-fermees-v142.mjs";
 import {terrainOuvrirQuartier} from "./terrain-v144.mjs";
+import {remanier, revisionPlan, revisionAdmise} from "./remaniement-v175.mjs"; // v1.75 : plans remaniés (révision 2)
 
 const TILE = 32, TICK = 60;
 const centre = ([x, y]) => ({x: (x + .5) * TILE, y: (y + .5) * TILE});
@@ -279,14 +280,14 @@ let parDefaut = false;
 export const activerQuartiersCartes = v => { parDefaut = !!v; };
 export const quartiersCartesParDefaut = () => parDefaut;
 const porte = s => !!s?.quartiers && quartiersCartesAdmis(s.missionId);
-const planDe = s => cartePlan(s.missionId, s.seed);
+const planDe = s => s.quartiers.revision === 1 ? cartePlan(s.missionId, s.seed) : remanier(cartePlan(s.missionId, s.seed), validerCarte);
 export const ouvertureCarteTick = k => QUARTIERS_CARTES.minutes[k] * 60 * TICK;
 const horloge = tick => { const sec = Math.ceil(tick / TICK); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); };
 
 // Création (appelée par quartiersCreer) : null (ancien plan) ou {etat, grille, site}.
 function creer(seed, missionId, options = {}) {
   if (!quartiersCartesAdmis(missionId) || !(options.quartiersCartes ?? parDefaut) || options.rules?.daily) return null;
-  const plan = cartePlan(missionId, seed), etat = {revision: QUARTIERS_CARTES.revision, ouverts: plan.defs.slice(1).map(() => false)};
+  const etat = {revision: revisionPlan(options), ouverts: CARTES[missionId].quartiers.slice(1).map(() => false)}, plan = planDe({missionId, seed, quartiers: etat});
   return {etat, grille: grilleDuPlan(plan, etat.ouverts), site: plan.site};
 }
 
@@ -330,7 +331,7 @@ function pas(s, api) {
 function valide(d) {
   const q = d.quartiers, c = d.closed;
   if (!q || typeof q !== "object" || Array.isArray(q) || Object.keys(q).sort().join() !== "ouverts,revision") return false;
-  if (q.revision !== QUARTIERS_CARTES.revision || !quartiersCartesAdmis(d.missionId) || d.rules?.daily || !Number.isSafeInteger(d.tick) || d.tick < 0) return false;
+  if (!revisionAdmise(q.revision) || !quartiersCartesAdmis(d.missionId) || d.rules?.daily || !Number.isSafeInteger(d.tick) || d.tick < 0) return false;
   const n = CARTES[d.missionId].quartiers.length - 1;
   if (!Array.isArray(q.ouverts) || q.ouverts.length !== n || !q.ouverts.every(v => typeof v === "boolean")) return false;
   if (!c || !Number.isInteger(c.step)) return false;

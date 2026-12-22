@@ -106,16 +106,17 @@ const RAYON_JOUEUR = 0.43, RAYON_ENNEMI = 0.32, RAYON_ALLIE = 0.34; // rayons de
 // axe "v" = battant vertical. La largeur est celle du passage, mesurée de mur à mur sur le plan.
 // conduite : [id, x, y, dx, dy], (dx, dy) = sens du jet, un seul des deux vaut ±1 ; dédale industriel seulement.
 // generateur : [x, y, nom]. repere : [x, y, nom] (ajout v1.44, dessiné en BLOCKOUT).
+// v1.75 : sept lieux de plus (bible 212), mêmes règles, mêmes chiffres.
 // appui : nom d'un lieu nommé du plan, qui devient point d'appui (position lue sur le plan, aucune inventée).
 const z = (grammaire, extra = {}) => fige({grammaire, eteint: false, generateur: null, portes: fige([]), conduites: fige([]), reperes: fige([]), appui: null, ...extra});
 const ZONES = fige({
   // Hadley's Hope (expédition, Survie d'expédition et campagne) : les portes y sont déjà celles du
   // module de défense (verrous posés sur les accès), le courant celui du réseau de la colonie.
   "lv426": z("exterieur"), "traffic": z("bloc"), "block-a": z("bloc", {portes: fige([fige(["block-a-1", "Porte nord de la coursive A", 29.35, 21, "h", 4.9]), fige(["block-a-2", "Porte sud de la coursive A", 29.35, 50, "h", 4.9])])}), "block-b": z("bloc", {portes: fige([fige(["block-b-1", "Porte nord de la coursive B", 29.35, 21, "h", 4.9]), fige(["block-b-2", "Porte sud de la coursive B", 29.35, 50, "h", 4.9])])}), "block-c": z("bloc"),
-  "block-d": z("bloc"), "block-e": z("bloc", {portes: fige([fige(["block-e-1", "Porte nord de la coursive E", 35.35, 20, "h", 4.9]), fige(["block-e-2", "Porte sud de la coursive E", 35.35, 60, "h", 4.9])])}), "operations": z("bloc", {appui: "Opérations", portes: fige([fige(["operations-1", "Porte nord de la coursive des opérations", 35.35, 20, "h", 4.9]), fige(["operations-2", "Porte sud de la coursive des opérations", 35.35, 60, "h", 4.9])])}), "post": z("bloc"), "casino": z("bloc"),
+  "block-d": z("bloc", {appui: "Réfectoire"}), "block-e": z("bloc", {portes: fige([fige(["block-e-1", "Porte nord de la coursive E", 35.35, 20, "h", 4.9]), fige(["block-e-2", "Porte sud de la coursive E", 35.35, 60, "h", 4.9])])}), "operations": z("bloc", {appui: "Opérations", portes: fige([fige(["operations-1", "Porte nord de la coursive des opérations", 35.35, 20, "h", 4.9]), fige(["operations-2", "Porte sud de la coursive des opérations", 35.35, 60, "h", 4.9])])}), "post": z("bloc"), "casino": z("bloc"),
   "billy": z("bloc", {reperes: fige([fige([9.5, 5, "Comptoir"]), fige([9.5, 13, "Salle du fond"])])}),
   "service": z("dedale", {conduites: fige([fige(["service-c1", 11, 1.5, 0, 1]), fige(["service-c2", 1.5, 8.5, 1, 0])])}),
-  "processor": z("dedale", {conduites: fige([fige(["processor-c1", 70, 1.5, 0, 1]), fige(["processor-c2", 144.5, 98, -1, 0])])}),
+  "processor": z("dedale", {appui: "Passerelle inférieure", conduites: fige([fige(["processor-c1", 70, 1.5, 0, 1]), fige(["processor-c2", 144.5, 98, -1, 0])])}),
   "hive": z("ruche", {eteint: true}),
   "derelict-entry": z("epave", {eteint: true}), "pilot": z("epave", {eteint: true}), "eggs": z("epave", {eteint: true}),
   // Fiorina 161
@@ -123,7 +124,7 @@ const ZONES = fige({
   "fury-ward": z("bloc", {appui: "Réfectoire", portes: fige([
     fige(["fury-ward-1", "Porte du réfectoire", 18.5, 23, "h", 3]),
     fige(["fury-ward-2", "Porte des communications", 43.5, 23, "h", 3])])}),
-  "fury-foundry": z("dedale", {eteint: true, generateur: fige([40, 25, "Tableau de la fonderie"]),
+  "fury-foundry": z("dedale", {appui: "Moule à plomb", eteint: true, generateur: fige([40, 25, "Tableau de la fonderie"]),
     portes: fige([fige(["fury-foundry-1", "Porte des galeries", 19, 22.5, "v", 5])]),
     conduites: fige([fige(["fury-foundry-c1", 20.5, 36, 1, 0]), fige(["fury-foundry-c2", 62.5, 14, 1, 0])])}),
   // Planète 4
@@ -138,7 +139,7 @@ const ZONES = fige({
     fige(["nostromo-b-2", "Porte de l’atelier", 38.5, 28, "h", 5]),
     fige(["nostromo-b-3", "Porte de la réserve", 59, 20, "h", 4])]),
     conduites: fige([fige(["nostromo-b-c1", 7.5, 10.5, 0, -1]), fige(["nostromo-b-c2", 27.5, 25, 1, 0])])}),
-  "nostromo-c": z("dedale", {eteint: true, generateur: fige([43, 11, "Tableau des machines"]), portes: fige([
+  "nostromo-c": z("dedale", {appui: "Puits du train", eteint: true, generateur: fige([43, 11, "Tableau des machines"]), portes: fige([
     fige(["nostromo-c-1", "Porte des machines", 31, 21, "h", 4]),
     fige(["nostromo-c-2", "Porte du puits", 54.5, 35, "h", 5]),
     fige(["nostromo-c-3", "Porte du sas de la navette", 69.5, 36, "h", 5])]),
@@ -153,7 +154,7 @@ const ZONES = fige({
     fige(["sev-med-1", "Porte nord des soins", 24, 18, "h", 4]),
     fige(["sev-med-2", "Porte sud des soins", 24, 33, "h", 4]),
     fige(["sev-med-3", "Porte de la morgue", 64, 40, "h", 4])])}),
-  "sev-synth": z("dedale", {eteint: true, generateur: fige([72, 21, "Tableau de production"]), portes: fige([
+  "sev-synth": z("dedale", {appui: "Usine de fluide synthétique", eteint: true, generateur: fige([72, 21, "Tableau de production"]), portes: fige([
     fige(["sev-synth-1", "Porte de l’accès de service", 18, 25.5, "v", 5]),
     fige(["sev-synth-2", "Porte nord de l’usine", 61.5, 14, "h", 5]),
     fige(["sev-synth-3", "Porte de l’administration", 72.5, 36, "h", 5])]),
@@ -161,7 +162,7 @@ const ZONES = fige({
   // LV-223 : la chambre des ampoules reste éclairée (salle d'apparat du plan), à confirmer.
   "prom-airlock": z("bloc"), "prom-basin": z("exterieur"), "prom-gallery": z("epave", {eteint: true}), "prom-chamber": z("epave"),
   // USM Auriga et Betty : accès déjà verrouillés par objectif dans le plan d'origine.
-  "auriga-lab": z("bloc"), "auriga-ward": z("bloc"), 
+  "auriga-lab": z("bloc"), "auriga-ward": z("bloc", {appui: "Cellules d’observation"}), 
   "auriga-galley": z("bloc", {appui: "Poche d’air de service", portes: fige([fige(["auriga-galley-1", "Porte du puits de l’ascenseur", 42, 16.5, "v", 5])])}),
   "auriga-dock": z("dedale", {conduites: fige([fige(["auriga-dock-c1", 9.5, 13.5, 0, 1]), fige(["auriga-dock-c2", 32.5, 21, 1, 0])])}),
   "betty-cargo": z("bloc"), "betty-cockpit": z("bloc"),
@@ -169,7 +170,7 @@ const ZONES = fige({
   "renaissance-cryo": z("dedale", {portes: fige([fige(["renaissance-cryo-1", "Porte des cadres cryogéniques", 14, 7.35, "v", 4.9])]), conduites: fige([fige(["renaissance-cryo-c1", 8, 9, 1, 0]), fige(["renaissance-cryo-c2", 18, 5.5, 1, 0])])}), "renaissance-passage": z("bloc", {portes: fige([fige(["renaissance-passage-1", "Porte de la coursive de Romulus", 17, 7.23, "v", 3.55])])}), "renaissance-lift": z("dedale", {portes: fige([fige(["renaissance-lift-1", "Porte du monte-charge", 16, 7.2, "v", 3.3])])}),
   // Campagne « Après » : le pont du hangar emprunte la grammaire « extérieur », faute de grammaire de grand hall.
   "apres-hadley": z("exterieur"), "apres-derelict": z("epave", {eteint: true}), "apres-sulaco": z("exterieur"),
-  "apres-cryo": z("bloc", {eteint: true, generateur: fige([30, 98, "Tableau de la baie"])})
+  "apres-cryo": z("bloc", {appui: "Poste de veille", eteint: true, generateur: fige([30, 98, "Tableau de la baie"])})
 });
 
 // ---- Mondes : accès qui s'ouvrent avec les objectifs ----------------------------------------------------

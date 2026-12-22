@@ -352,7 +352,7 @@ test("sauvegarde : état validé, reprise, ancienne sauvegarde lisible, état fa
   const falsifier = f => { const d = JSON.parse(texte); f(d.run.quartiers, d.run); return JSON.stringify(d); };
   assert.ok(restoreRun(falsifier(() => {})));
   for (const f of [
-    q => { q.revision = 2; },
+    q => { q.revision = 3; },
     q => { q.ouverts = [true]; },
     q => { q.ouverts[0] = 1; },
     q => { q.ouverts = [false, true, false]; },    // un quartier ouvert sans le précédent

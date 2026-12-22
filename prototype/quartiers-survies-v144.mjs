@@ -43,6 +43,7 @@ import {GRILLES_SURVIES} from "./grille-v144.mjs";
 import {QUARTIERS, atelierDePlan, generateur, quartiersGraine, grilleDuPlan, validerPlan, etendreQuartiers, ouvertureTick} from "./quartiers-v144.mjs";
 import {FORMES, carteFiche, essaiDeCarte, carteDeRepli} from "./quartiers-cartes-v144.mjs";
 import {terrainOuvrirQuartier} from "./terrain-v144.mjs";
+import {remanier, revisionPlan, revisionAdmise} from "./remaniement-v175.mjs"; // v1.75 : plans remaniés (révision 2)
 
 const TILE = 32, TICK = 60;
 const centre = ([x, y]) => ({x: (x + .5) * TILE, y: (y + .5) * TILE});
@@ -248,7 +249,7 @@ let parDefaut = false;
 export const activerQuartiersSurvies = v => { parDefaut = !!v; };
 export const quartiersSurviesParDefaut = () => parDefaut;
 const porte = s => !!s?.quartiers && quartiersSurviesAdmis(s.missionId);
-const planDe = s => surviePlan(s.missionId, s.seed);
+const planDe = s => s.quartiers.revision === 1 ? surviePlan(s.missionId, s.seed) : remanier(surviePlan(s.missionId, s.seed), validerSurvie);
 const nombre = missionId => survieFiche(missionId).quartiers.length - 1;
 export const ouvertureSansFinTick = k => QUARTIERS_SURVIES.sansFinPaliers[k] * QUARTIERS_SURVIES.sansFinPalierSecondes * TICK;
 // Tick d'ouverture du quartier k + 1 : palier de la carte sans fin, ou minute de la Survie (moitié en Survie courte).
@@ -258,15 +259,14 @@ const horloge = tick => { const sec = Math.ceil(tick / TICK); return Math.floor(
 // Création (appelée par quartiersCreer) : null (ancien plan) ou {etat, grille, site}.
 function creer(seed, missionId, options = {}) {
   if (!quartiersSurviesAdmis(missionId) || !(options.quartiersSurvies ?? parDefaut) || options.rules?.daily) return null;
-  const plan = surviePlan(missionId, seed), n = plan.defs.length - 1;
-  const etat = {revision: QUARTIERS_SURVIES.revision, ouverts: Array(n).fill(false), tenue: Array(n).fill(0)};
+  const n = nombre(missionId), etat = {revision: revisionPlan(options), ouverts: Array(n).fill(false), tenue: Array(n).fill(0)}, plan = planDe({missionId, seed, quartiers: etat});
   return {etat, grille: grilleDuPlan(plan, etat.ouverts), site: plan.site};
 }
 
 // Carte sans fin (appelée par ouvrirSansFin sur une partie neuve) : ouverture par paliers, sans commande.
 export function quartiersSansFin(s) {
   if (!porte(s) || s.tick !== 0) return false;
-  s.quartiers = {revision: QUARTIERS_SURVIES.revision, ouverts: s.quartiers.ouverts.map(() => false), sansFin: true};
+  s.quartiers = {revision: s.quartiers.revision, ouverts: s.quartiers.ouverts.map(() => false), sansFin: true};
   return true;
 }
 
@@ -300,7 +300,7 @@ function valide(d) {
   const cles = Object.keys(q).sort().join(), sansFin = cles === "ouverts,revision,sansFin";
   if (!sansFin && cles !== "ouverts,revision,tenue") return false;
   if (sansFin && q.sansFin !== true) return false;
-  if (q.revision !== QUARTIERS_SURVIES.revision || !quartiersSurviesAdmis(d.missionId) || d.rules?.daily || !Number.isSafeInteger(d.tick) || d.tick < 0) return false;
+  if (!revisionAdmise(q.revision) || !quartiersSurviesAdmis(d.missionId) || d.rules?.daily || !Number.isSafeInteger(d.tick) || d.tick < 0) return false;
   const n = nombre(d.missionId), seuil = QUARTIERS_SURVIES.commandeSecondes * TICK;
   if (!Array.isArray(q.ouverts) || q.ouverts.length !== n || !q.ouverts.every(v => typeof v === "boolean")) return false;
   if (!sansFin && (!Array.isArray(q.tenue) || q.tenue.length !== n)) return false;

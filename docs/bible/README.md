@@ -2,7 +2,7 @@
 
 **Version v1.69 (bible, Apone, synthétique de bord, colon et Mantis).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
-**Nouveau lot :** [211 — Volume des modèles et eau à pleine résolution](211_V174_VOLUME_MODELES.md) ; précédent : [210](210_V173_LIQUIDES.md).
+**Nouveau lot :** [212 — Remaniement du level design](212_V175_REMANIEMENT_NIVEAUX.md) ; précédent : [211](211_V174_VOLUME_MODELES.md).
 
 **Lots précédents :** [205 — Marines, synthétique de service et flancs de castes](205_V168_MARINES_SYNTHETIQUE_ET_CASTES.md) · [204 — Personnel de la Compagnie et armurier](204_V167_PERSONNEL_ET_ARMURIER.md) · [203 — Clapet au sol, fret et profondeur](203_V166_CLAPET_FRET_ET_PROFONDEUR.md) · [202 — Coffres, soins et escouades en trois quarts](202_V165_COFFRES_SOINS_ET_ESCOUADES.md) · [201 — Objets interactifs et tenues d’Isolation](201_V164_OBJETS_ET_TENUES_ISOLATION.md) · [200 — Architecture, parements et profondeur](200_V163_ARCHITECTURE_ET_PAREMENTS.md).
 
@@ -78,6 +78,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 209 | [Météo, éclairage en lumens, LOD et streaming V1.72](209_V172_METEO_LUMENS_LOD_STREAMING.md) | 127 |
 | 210 | [Liquides ombrés par pixel V1.73](210_V173_LIQUIDES.md) | 73 |
 | 211 | [Volume des modèles et eau à pleine résolution V1.74](211_V174_VOLUME_MODELES.md) | 60 |
+| 212 | [Remaniement du level design V1.75](212_V175_REMANIEMENT_NIVEAUX.md) | 65 |
 | 196 | [Auriga, costume dorsal et orientations V1.59](196_V159_AURIGA_ET_DIRECTIONS.md) | 102 |
 | 195 | [Tenues cohérentes et soldat de l’Auriga V1.58](195_V158_TENUES_ET_AURIGA.md) | 106 |
 | 194 | [Call, récupération, flancs des véhicules et secours V1.57](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) | 115 |

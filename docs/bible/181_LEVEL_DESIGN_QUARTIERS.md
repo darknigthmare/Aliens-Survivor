@@ -451,3 +451,4 @@ Remplace la mention « non codé » des points d'appui (§12). Codé et testé h
 - Corriger les défauts du §9 et voir ce qui ne l'a pas été ; habiller le nouveau plan.
 - En campagne : ce que le §12 liste comme non codé. Sur le Derelict : ce que le §13 liste comme non fait, hors fin du plan (§24) ; en campagne, les points d'appui sont faits (§25).
 - Tout réglage chiffré attend un test de jeu.
+- V1.75 : les plans en quartiers sont remaniés (issues, places, abris, couverts, nid, lignes au sol) et la campagne gagne sept points d'appui ; voir le [chapitre 212](212_V175_REMANIEMENT_NIVEAUX.md).

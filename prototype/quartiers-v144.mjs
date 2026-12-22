@@ -27,6 +27,7 @@ import {BUTIN} from "./survie-butin-v143.mjs";
 import {LIEU_IDS} from "./survie-lieux-v143.mjs";
 import {dessinerCaseArt, dessinerFacadesArt, dessinerAppuis, libelleMonde, noterQuartiers} from "./quartiers-art-v144.mjs"; // habillage et libellés (dessin seul)
 import {terrainOuvrirQuartier, terrainDescripteurRefus} from "./terrain-v144.mjs"; // un quartier qui s'ouvre rend son terrain utilisable
+import {remanier, revisionPlan, revisionAdmise, activerRemaniement, dessinerGuide} from "./remaniement-v175.mjs"; // v1.75 : plans remaniés (révision 2)
 
 const TILE = 32, TICK = 60, {COLS, ROWS} = GRILLE_QUARTIERS, N = COLS * ROWS;
 
@@ -549,7 +550,8 @@ export const etendreQuartiers = e => { const p = extension; extension = !p ? e :
   dessus: (...a) => { p.dessus?.(...a); e.dessus?.(...a); }}; }; // dessus : dessin propre au lieu après l'aplat d'un quartier (silhouette du Derelict)
 // Bandeau du lieu d'un plan en quartiers qui en déclare un (le Derelict) ; null sinon : la vue garde le sien.
 export const quartiersCanal = s => s?.quartiers ? extension?.canal?.(s) ?? null : null;
-const planDe = s => extension?.plan(s) ?? quartiersPlan(s.seed);
+const planHadley = d => d.quartiers.revision === 1 ? quartiersPlan(d.seed) : remanier(quartiersPlan(d.seed), validerPlan);
+const planDe = s => extension?.plan(s) ?? planHadley(s);
 // La vue appelle activerQuartiers(true). Les tests et les preuves anciennes restent sans (null).
 export const activerQuartiers = v => { parDefaut = !!v; };
 export const quartiersParDefaut = () => parDefaut;
@@ -559,7 +561,7 @@ export function quartiersCreer(seed, missionId, options = {}) {
   const autre = extension?.creer(seed, missionId, options);
   if (autre) return autre;
   if (!(options.quartiers ?? parDefaut) || !quartiersAdmis(missionId, options.rules)) return null;
-  const plan = quartiersPlan(seed), etat = {revision: QUARTIERS.revision, ouverts: [false, false, false, false], tenue: [0, 0, 0, 0]};
+  const etat = {revision: revisionPlan(options), ouverts: [false, false, false, false], tenue: [0, 0, 0, 0]}, plan = planHadley({seed, quartiers: etat});
   return {etat, grille: grilleDuPlan(plan, etat.ouverts), site: plan.site};
 }
 export const quartiersGrille = s => grilleDuPlan(planDe(s), s.quartiers.ouverts);
@@ -602,8 +604,8 @@ export function quartiersStep(s, api) {
   const q = s.quartiers;
   if (!q || s.state !== "run") return;
   if (extension?.pas(s, api)) return; // cartes fermées : l'objectif ouvre le sas
-  const plan = quartiersPlan(s.seed);
-  let change = false;
+  const plan = planHadley(s);
+  let change = false, nid = false;
   for (let k = 0; k < 4; k++) {
     if (q.ouverts[k]) continue;
     const at = ouvertureTick(s, k), nom = QUARTIER_DEFS[k + 1].nom;
@@ -614,8 +616,13 @@ export function quartiersStep(s, api) {
     q.ouverts[k] = true; q.tenue[k] = 0; change = true;
     terrainOuvrirQuartier(s, QUARTIER_IDS[k + 1]); // sans effet si la partie n'a pas le terrain utilisable
     api.event(s, "Sas ouvert : " + nom + ". Nouvelles bouches de conduit actives.");
+    nid ||= plan.nid?.quartier === k + 1;
   }
   if (change) api.restoreGrid(s);
+  if (nid && api.addEnemy) { // v1.75 : la ruche s'ouvre, sa grille est rétablie, son nid est déjà garni
+    const n = plan.nid.oeufs.filter(o => api.addEnemy(s, "egg", o.x, o.y)).length;
+    if (n) api.event(s, "Nid repéré au fond de la ruche : " + n + " œufs autour des casiers.");
+  }
 }
 
 // Sauvegarde : null (partie sans quartiers, ou sauvegarde antérieure) ou forme stricte.
@@ -624,7 +631,7 @@ export function quartiersValide(d) {
   if (q === null) return true;
   if (extension?.admet(d.missionId, d)) return extension.valide(d); // l'état est passé : une inscription peut partager un contrat (Derelict)
   if (!q || typeof q !== "object" || Array.isArray(q) || Object.keys(q).sort().join() !== "ouverts,revision,tenue") return false;
-  if (q.revision !== QUARTIERS.revision || !quartiersAdmis(d.missionId, d.rules) || !Number.isSafeInteger(d.tick) || d.tick < 0) return false;
+  if (!revisionAdmise(q.revision) || !quartiersAdmis(d.missionId, d.rules) || !Number.isSafeInteger(d.tick) || d.tick < 0) return false;
   if (!Array.isArray(q.ouverts) || q.ouverts.length !== 4 || !q.ouverts.every(v => typeof v === "boolean")) return false;
   if (!Array.isArray(q.tenue) || q.tenue.length !== 4) return false;
   let masque = 0;
@@ -636,7 +643,7 @@ export function quartiersValide(d) {
   }
   // Terrain utilisable présent : ses quartiers du plan portent la même ouverture que la partie.
   if (d.terrain && Array.isArray(d.terrain.quartiers) && d.terrain.quartiers.some(t => { const k = QUARTIER_IDS.indexOf(t?.id); return k >= 0 && t.ouvert !== (k === 0 || q.ouverts[k - 1]); })) return false;
-  return etatsAtteignables(quartiersPlan(d.seed)).has(masque);
+  return etatsAtteignables(planHadley(d)).has(masque);
 }
 
 // Lignes de bilan pour la vue.
@@ -648,6 +655,7 @@ export const quartiersLignes = s => s.quartiers
 export function dessinerCaseQuartier(ctx, s, x, y) {
   const plan = planDe(s);
   dessinerCaseArt(ctx, s, plan, defsDe(plan), x, y);
+  if (s.grid[y * plan.cols + x]) dessinerGuide(ctx, plan, x, y);
 }
 // Elevated faces join the actor queue instead of the floor's 32px tile clip.
 export function dessinerArchitectureQuartiers(ctx,s,paintActor,view){
@@ -688,7 +696,8 @@ export function dessinerQuartiers(ctx, s) {
 
 // Activation par la vue : le nouveau plan par défaut, l'ancien avec &plan=ancien dans l'adresse.
 export function activerQuartiersVue(loc = globalThis.location) {
-  const ancien = new URLSearchParams(loc?.search ?? "").get("plan") === "ancien";
+  const voulu = new URLSearchParams(loc?.search ?? "").get("plan"), ancien = voulu === "ancien";
   activerQuartiers(!ancien);
+  activerRemaniement(!ancien && voulu !== "v144"); // v1.75 : &plan=v144 garde les plans d'avant le remaniement
   return !ancien;
 }
