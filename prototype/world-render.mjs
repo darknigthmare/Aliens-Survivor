@@ -2,6 +2,7 @@ import {lueurConsole} from "./anim-props-v171.mjs";
 import {dessinerMeteo,meteoMonde} from "./meteo-v172.mjs";
 import {imageLOD} from "./lod-v172.mjs";
 import {dessinerEauZone,dessinerNappe,eauDeZone,eauOmbree,gerbe,sillage} from "./liquides-v173.mjs";
+import {massif,matiere as matiereSol,mursHabilles,ombreContact,ombreMur,ombrePortee,projetteOmbre,reliefLampe,REPETITIONS_SOL,socle,solVarie,volumeMur} from "./relief-v174.mjs";
 import {imagesMatiereZone,matiereMonde,propMonde,tuyaux} from "./monde-textures-v171.mjs";
 import {creerStreamer} from "./streaming-v172.mjs";
 import {placeLabel} from "./mission-frame.mjs";
@@ -162,6 +163,7 @@ const palette={tundra:"#465157",colony:"#4b5759",derelict:"#494842",hive:"#3a353
 const terrainByTheme={derelict:"fossil",hive:"fossil",planet:"meadow",prison:"slag"};
 function pattern(ctx,art,im,metres,box){
   if(!ready(im))return;
+  metres*=REPETITIONS_SOL(im); // v1.74 : la mégatuile couvre quatre répétitions
   const key=im.src+":"+metres;
   if(!art.patterns.has(key)){
     const pat=ctx.createPattern(im,"repeat");
@@ -212,7 +214,7 @@ function cachedGround(ctx,art,s,zone){
     const rect={x:g.x/scale,y:g.y/scaleY,w:g.tile.width/scale,h:g.tile.height/scaleY};
     g.ctx.setTransform(scale,0,0,scaleY,-g.x,-g.y);
     g.ctx.fillStyle=palette[zone.theme];g.ctx.fillRect(rect.x,rect.y,rect.w,rect.h);
-    pattern(g.ctx,art,art.tiles.wetScree,17,[rect.x,rect.y,rect.w,rect.h]);
+    pattern(g.ctx,art,solVarie(art.tiles.wetScree),17,[rect.x,rect.y,rect.w,rect.h]);
     roadLayer(g.ctx,zone,art,s,rect);
   }
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(g.tile,g.x-x,g.y-y);ctx.restore();
@@ -224,6 +226,7 @@ function prop(ctx,p,art,operations){
   if(kind==="road"||kind==="path"){
     ctx.fillStyle="#414748";ctx.fillRect(...box);
     if(p.material)pattern(ctx,art,art.tiles[p.material],6,box);
+    else{const sol=matiereSol(art.monde?.id==="planet4"?"dalle":"bitume");if(sol){pattern(ctx,art,sol,9,box);return;}}
     ctx.strokeStyle="#98967471";ctx.lineWidth=.12;ctx.strokeRect(...box);return;
   }
   if(kind==="landingPad"||kind==="pad"){
@@ -244,6 +247,7 @@ function prop(ctx,p,art,operations){
   if(kind==="pipe"||kind==="rail"){
     ctx.fillStyle="#515a59";ctx.fillRect(...box);ctx.lineWidth=Math.min(w,h)*.1;ctx.strokeStyle="#9eaaa5";ctx.strokeRect(...box);return;
   }
+  const haut=Math.max(.12,Math.min(2.8,Math.min(w,h)*.24)),pose=projetteOmbre(kind); // v1.74 : hauteur apparente du modèle
   let sprite=aliases[kind]||kind;
   if(kind==="operationsBreaker")sprite=operations?.phase==="idle"?"breakerOff":"breakerOn";
   if(kind==="operationsVent")sprite=operations?.elapsed>=p.opensAt?"ventOpen":"ventClosed";
@@ -252,7 +256,9 @@ function prop(ctx,p,art,operations){
     // v1.71 : variante du monde, proportions gardées, tournée d'un quart si l'image et la boîte se croisent.
     const quart=(w>h)!==(variante.naturalWidth>variante.naturalHeight),bw=quart?h:w,bh=quart?w:h;
     const k=Math.min(bw/variante.naturalWidth,bh/variante.naturalHeight)*1.08,iw=variante.naturalWidth*k,ih=variante.naturalHeight*k;
+    if(pose)ombrePortee(ctx,variante,x,y,iw,ih,haut,.55,quart);
     ctx.save();ctx.translate(x,y);if(quart)ctx.rotate(Math.PI/2);ctx.drawImage(imageLOD(ctx,variante,iw),-iw/2,-ih/2,iw,ih);ctx.restore();
+    if(pose)reliefLampe(ctx,variante,x,y,iw,ih,art.lampe,quart);
     if(kind==="console")lueurConsole(ctx,x,y,Math.min(w,h)*.3,(globalThis.performance?.now?.()??0)/1000,x*.37+y);
     return;
   }
@@ -261,10 +267,14 @@ function prop(ctx,p,art,operations){
   if (kind.startsWith("lv223_") || kind.startsWith("auriga_") || ["cryofuel","thermostat","callbox"].includes(kind)) {
     const scale = Math.min(w / src.naturalWidth, h / src.naturalHeight);
     const width = src.naturalWidth * scale, height = src.naturalHeight * scale;
+    if (pose) ombrePortee(ctx, src, x, y, width, height, haut);
     ctx.drawImage(src, x - width / 2, y - height / 2, width, height);
+    if (pose) reliefLampe(ctx, src, x, y, width, height, art.lampe);
     return;
   }
+  if(pose)ombrePortee(ctx,src,x,y,w,h,haut);
   ctx.drawImage(src,...box);
+  if(pose)reliefLampe(ctx,src,x,y,w,h,art.lampe);
   // v1.73 : métal en fusion dans le creuset de la fonderie (centre et rayon relevés sur l'image).
   if(kind==="furnace")dessinerNappe(ctx,"fonte",x-.005*w,y-.13*h,.145*w,refreshFieldSettings()?0:(globalThis.performance?.now?.()??0)/2500,x,.9);
   if(kind==="console")lueurConsole(ctx,x,y,Math.min(w,h)*.45,(globalThis.performance?.now?.()??0)/1000,x*.37+y); // v1.71 : écran qui scintille
@@ -321,6 +331,8 @@ function enemy(ctx,e,state,art,i){
   ctx.restore();
 }
 
+const backdropOf=(art,zone)=>zone.backdrop&&(art.renaissance?.[zone.backdrop]||art.betty?.[zone.backdrop]);
+const TEINTE_ROCHE={fury161:[92,88,92],planet4:[88,94,80],lv223:[122,119,114],defaut:[104,102,98]};
 export function drawScene(ctx,width,height,world,s,art,destination){
   setContextProjection(ctx,s.viewProjection);
   if(world.id==="renaissance" && !art.renaissance) loadRenaissanceArt(art);
@@ -329,6 +341,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(world.id==="auriga" && !art.tiles.auriga_bronze)loadAurigaArt(art);
   if(!world.unarmed && !world.survey && !art.marine)loadMarineWorldArt(art);
   const zone=getZone(world,s.zone),c=cameraFor(zone,s,width,height),v=activeVehicle(s);
+  art.lampe=v||zone.backdrop?null:{x:s.player.x,y:s.player.y,cap:s.player.heading??0,t:s.tick,force:zone.exterior?.55:.8}; // v1.74 : la lampe du joueur accroche le relief
   art.monde=world;const matiere=matiereMonde(world,zone);
   (art.streamer??=creerStreamer({images:(z,w)=>[...imagesMatiereZone(w,z,k=>aliases[k]||k),
     z.backdrop&&(art.renaissance?.[z.backdrop]||art.betty?.[z.backdrop]),...(z.props??[]).map(p=>art.props[aliases[p.kind]||p.kind])].filter(Boolean)}))(world,s.zone); // v1.71 : sol, mur et props du monde
@@ -349,6 +362,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const module=zone.surface==="serviceGrating"?art.tiles.deck_grate:colonyDeck?art.tiles.deck_plate:null;
     if(ready(module))mat=module;
     if(matiere?.sol)mat=matiere.sol;
+    if(zone.exterior&&mat!==matiere?.sol)mat=solVarie(mat);
     pattern(ctx,art,mat,mat===matiere?.sol?4:mat===module?6:zone.exterior?17:alien?5:3,[c.x,c.y,c.w,c.h]);
     if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
       ctx.fillStyle="#06111678";ctx.fillRect(c.x,c.y,c.w,c.h);
@@ -359,6 +373,12 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   const meteo=zone.exterior?meteoMonde(world,s.time,sky,refreshFieldSettings()):null,eau=eauDeZone(world,zone);
   const uplink=scenery.props.find(isHadleyUplink);
   const illustratedUplink=uplink&&uplinkReady(uplink,contextProjection(ctx))?uplink:null;
+  // v1.74 : murs en volume. Ombres d'abord, pour que les murs voisins recouvrent celles qui tombent sur eux.
+  const habilles=eauOmbree()&&!sky?mursHabilles(zone):null,plein=!backdropOf(art,zone)&&zone.theme!=="hive"&&!zone.hullEdges&&eauOmbree();
+  if(plein)for(const rect of scenery.walls){
+    if(zone.scenicWalls?.has(rect)||eau?.murs.has(rect)||zone.exterior&&!sky||!visible(rect[0]+rect[2]/2,rect[1]+rect[3]/2,rect[2]+3,rect[3]+3,c))continue;
+    ombreMur(ctx,rect,zone.exterior?1.6:1);
+  }
   for(const rect of scenery.walls){
     if(zone.scenicWalls?.has(rect)||eau?.murs.has(rect))continue;
     const [x,y,w,h]=rect;
@@ -367,10 +387,13 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     if(illustratedUplink&&x===illustratedUplink.x-illustratedUplink.w/2&&y===illustratedUplink.y-illustratedUplink.h/2&&
       w===illustratedUplink.w&&h===illustratedUplink.h)continue;
     if(!visible(x+w/2,y+h/2,w,h,c))continue;
+    if(zone.exterior&&habilles&&(habilles.has(rect)?socle(ctx,rect):massif(ctx,rect,TEINTE_ROCHE[world.id]??TEINTE_ROCHE.defaut)))continue;
     ctx.fillStyle=zone.exterior?"#34403f":alien?"#151a18":"#1c2a2d";ctx.fillRect(x,y,w,h);
     if(matiere?.mur){
       pattern(ctx,art,matiere.mur,3,rect);ctx.fillStyle="#05080b40";ctx.fillRect(x,y,w,h);
-      ctx.strokeStyle="#00000099";ctx.lineWidth=.12;ctx.strokeRect(x,y,w,h);continue;
+      if(plein)volumeMur(ctx,zone,rect,1);
+      else{ctx.strokeStyle="#00000099";ctx.lineWidth=.12;ctx.strokeRect(x,y,w,h);}
+      continue;
     }
     if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
       pattern(ctx,art,art.hive.resin_floor,5,rect);
@@ -381,6 +404,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       continue;
     }
     ctx.strokeStyle=zone.exterior?"#515b59":alien?"#726956":"#708381";ctx.lineWidth=zone.exterior?.22:.14;ctx.strokeRect(x,y,w,h);
+    if(plein&&!zone.exterior)volumeMur(ctx,zone,rect,1);
   }
   // v1.73 : mer, lac ou pont inondé, ombrés par pixel, au-dessus du sol et sous les props.
   const temps=refreshFieldSettings()?0:s.time;
@@ -393,7 +417,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     for(const [x1,y1,x2,y2] of zone.hullEdges){ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);}
     ctx.lineWidth=.26;ctx.strokeStyle="#555b53";ctx.stroke();ctx.lineWidth=.085;ctx.strokeStyle="#998d77";ctx.stroke();
   }
-  const backdrop=zone.backdrop && (art.renaissance?.[zone.backdrop] || art.betty?.[zone.backdrop]);
+  const backdrop=backdropOf(art,zone);
   if(ready(backdrop)) {
     // The plate includes its own hull, furniture and light. Navigation, actors
     // and markers stay in world coordinates at every zoom.
@@ -500,7 +524,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   // are sorted separately by support point, never by the end of a long tail.
   const actorPaints=[...elevatedScenery],oblique=contextProjection(ctx)==="three-quarter";
   const paintActor=(y,draw)=>oblique?actorPaints.push({y,draw}):draw();
-  const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,12,12/c.verticalScale,c))paintActor(e.y,()=>enemy(ctx,e,s,art,i));};
+  const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,12,12/c.verticalScale,c))paintActor(e.y,()=>{if(!zone.airWells)ombreContact(ctx,e.x,e.y,e.kind==="hugger"?.6:1.25,.6);enemy(ctx,e,s,art,i);});};
   s.enemies.forEach(drawContact);
   s.pack?.enemies.forEach(drawContact);
   // v1.24 Expédition de survie : contacts de la horde et traceurs du tir automatique.
@@ -546,7 +570,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(s.squad)drawSquad(ctx,s,zone,c,art.marine,refreshFieldSettings(),transition,light,oblique?paintActor:undefined);
   if(!v&&!transition)paintActor(s.player.y,()=>{
     const p=s.player;
-    if(sky)crewShadow(ctx,p,light);
+    if(sky)crewShadow(ctx,p,light);else if(!zone.airWells)ombreContact(ctx,p.x,p.y,.8,.65);
     ctx.save();ctx.translate(p.x,p.y);
     ctx.strokeStyle="rgba(203,243,173,.8)";ctx.lineWidth=1/c.scale;
     for(const start of [.12,Math.PI+.12]){

@@ -87,6 +87,7 @@ prepareOfflineNavigation(()=>{
   return {queen:savedContractState(saved,QUEEN_MISSION) || "new",seegson:savedContractState(saved,SEEGSON_MISSION) || "new"};
 });
 import {loadOutpostFixtures, drawOutpostFixtures, drawOutpostFreight, drawFloorZones, drawFloodMotion} from "./outpost-fixtures.mjs";
+import {volumeGrille} from "./relief-v174.mjs";
 import {environmentPropArtwork} from "./environment-prop-art-v166.mjs";
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 import {ouverturePorte} from "./portes-v170.mjs";
@@ -1030,6 +1031,7 @@ function render(){
       sceneOf(s).rooms.forEach(([x,y],i)=>target.fillText((filmDef?.labels??["HANGAR","OPERATIONS","INFIRMERIE","ATELIER","EXTRACTION","LOCAL TECHNIQUE"])[i],x*TILE+10,y*TILE+20));
       if(!filmDef && s.sector)drawSector(s.sector,target);
     }
+    if(!brood)volumeGrille(target,s.grid,COLS,ROWS,bounds.x0,bounds.y0,bounds.x1,bounds.y1,TILE,sol=>!sol); // v1.74 : murs en volume, cuits dans le cache
   };
   // Terrain only: actors, props, signals, attacks and environmental animations stay live below.
   const terrainAssets=station?['deck_plate','service_grate','rubber','warning','wall_light','wall_vent','wall_power'].map(k=>stationSprites[k]):

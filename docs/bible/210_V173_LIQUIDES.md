@@ -48,7 +48,7 @@ Réduction des effets active : eau et creuset figés, ni ronds de pluie ni silla
 ## Coût
 
 - Un point calculé pour 3 px d'écran, 60 000 points au plus par vue, marges comprises en plus.
-- Chaque surface est calculée par tiers sur trois images, et ancrée au monde.
+- Chaque surface est calculée par tiers sur trois images, et ancrée au monde (par quarts depuis la v1.74, chapitre 211).
 - Mesure du 22 décembre, Chromium **sans GPU**, 1280 × 720, joueur immobile :
 
 | | Mer | Lac | Auriga |

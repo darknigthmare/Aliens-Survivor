@@ -75,17 +75,17 @@ export function champRivage(largeur, hauteur, eau) {
 // ---- Eau étendue --------------------------------------------------------------------------------------------
 // houle : taille de tuile (m) ; pente : relief ; fond : profondeur (m du bord) où l'eau devient opaque.
 export const EAUX = Object.freeze({
-  mer: {haut: "#8fb0ae", bas: "#24485a", ciel: "#d3e2e6", soleil: "#dfe9ea", houle: 34, pente: 1.25, fond: 9, vitesse: 1.7, ecume: 1, caustique: .2, opaque: .97, recul: 2.6},
-  lac: {haut: "#6cc0b0", bas: "#145a68", ciel: "#d2ebe8", soleil: "#fff4d8", houle: 21, pente: .8, fond: 14, vitesse: .9, ecume: .45, caustique: .6, opaque: .96, recul: 2.4},
-  inondation: {haut: "#2f7d77", bas: "#083035", ciel: "#8fd0c8", soleil: "#d8fff4", houle: 7, pente: .55, fond: 5, vitesse: .4, ecume: .12, caustique: .85, opaque: .5, recul: .05},
-  ruissellement: {haut: "#3c6470", bas: "#132d38", ciel: "#9cc0cc", soleil: "#e6f6ff", houle: 5, pente: .5, fond: 2.5, vitesse: .45, ecume: .2, caustique: .45, opaque: .55, recul: .12},
-  refrigerant: {haut: "#a9d6e4", bas: "#3f7f99", ciel: "#e6fbff", soleil: "#ffffff", houle: 6, pente: .35, fond: 3, vitesse: .25, ecume: .5, caustique: .35, opaque: .42, recul: .12}
+  mer: {haut: "#8fb0ae", bas: "#24485a", ciel: "#d3e2e6", soleil: "#dfe9ea", houle: 34, pente: 1.25, fond: 9, vitesse: 1.7, ecume: 1, lit: 0.55, caustique: .2, opaque: .97, recul: 2.6},
+  lac: {haut: "#6cc0b0", bas: "#145a68", ciel: "#d2ebe8", soleil: "#fff4d8", houle: 21, pente: .8, fond: 14, vitesse: .9, ecume: .45, lit: 0.7, caustique: .6, opaque: .96, recul: 2.4},
+  inondation: {haut: "#2f7d77", bas: "#083035", ciel: "#8fd0c8", soleil: "#d8fff4", houle: 7, pente: .55, fond: 5, vitesse: .4, ecume: .12, lit: 0.3, caustique: .85, opaque: .5, recul: .05},
+  ruissellement: {haut: "#3c6470", bas: "#132d38", ciel: "#9cc0cc", soleil: "#e6f6ff", houle: 5, pente: .5, fond: 2.5, vitesse: .45, ecume: .2, lit: 0.35, caustique: .45, opaque: .55, recul: .12},
+  refrigerant: {haut: "#a9d6e4", bas: "#3f7f99", ciel: "#e6fbff", soleil: "#ffffff", houle: 6, pente: .35, fond: 3, vitesse: .25, ecume: .5, lit: 0.2, caustique: .35, opaque: .42, recul: .12}
 });
 const palettes = new Map();
 const palette = nom => { let p = palettes.get(nom); if (!p) { const e = EAUX[nom]; palettes.set(nom, p = {...e, haut: rvb(e.haut), bas: rvb(e.bas), ciel: rvb(e.ciel), soleil: rvb(e.soleil)}); } return p; };
 
 // Ombrage pur : remplit les lignes j0 à j1 de `data` (RGBA), grille w × h de pas (qx, qy) mètres partant de (x0, y0).
-export function ombrerEau(data, w, h, {x0, y0, qx, qy, t, type, rive, cap = 0, vent = 1, couverture = .3, eclair = 0, j0 = 0, j1 = h}) {
+export function ombrerEau(data, w, h, {x0, y0, qx, qy, t, type, rive, cap = 0, vent = 1, couverture = .3, eclair = 0, fin = false, j0 = 0, j1 = h}) {
   const T = tuilesLiquide(), p = palette(type), co = Math.cos(cap), si = Math.sin(cap), k1 = N / p.houle, k2 = N / (p.houle * .43), kc = N / (p.houle * .62);
   const v = p.vitesse * t, pente = p.pente * (.75 + .25 * vent), jour = 1 - .15 * couverture, e = eclair * 90;
   // Lumière rasante de nord-ouest ; vue de dessus, d'où un demi-vecteur fixe.
@@ -102,24 +102,26 @@ export function ombrerEau(data, w, h, {x0, y0, qx, qy, t, type, rive, cap = 0, v
       const b = (((q * .93 + u * .37 - v * .28) * k2) & M) * N + (((u * .93 - q * .37 - v * .62) * k2) & M);
       const z = T.h[a] * .65 + T.h[b] * .35;
       // Ligne d'eau : bord irrégulier et ressac lent. En deçà, sol mouillé.
-      const ligne = p.recul * (.95 + .5 * T.h[((y * 9) & M) * N + ((x * 9) & M)] + 1.1 * T.h[((y * 2.3) & M) * N + ((x * 2.3 + 60) & M)] + .3 * Math.sin(t * .8 + x * .13 + y * .17)), dl = d - ligne;
+      const ligne = p.recul * (.95 + .5 * T.h[((y * 5) & M) * N + ((x * 5) & M)] + 1.1 * T.h[((y * 2.3) & M) * N + ((x * 2.3 + 60) & M)] + .3 * Math.sin(t * .8 + x * .13 + y * .17)), dl = d - ligne;
       if (dl < 0) { data[o] = 9; data[o + 1] = 13; data[o + 2] = 15; data[o + 3] = 120 * lisse(-1.6 - ligne, 0, dl); continue; }
       const mx = (T.nx[a] + T.nx[b] * .8) * pente, my = (T.ny[a] + T.ny[b] * .8) * pente, inv = 1 / Math.sqrt(1 + mx * mx + my * my);
       const wx = -(mx * co - my * si) * inv, wy = -(mx * si + my * co) * inv;
       const prof = 1 - Math.exp(-dl * 2.6 / p.fond), reflet = .06 + .7 * (1 - inv) + .16 * borne(.5 - wy * 1.4) * (1 - .3 * prof);
-      const ndh = wx * hx + wy * hy + inv * hz, eclat = ndh > .9 ? ((ndh - .9) / .1) ** 8 * .8 * (1 - .45 * couverture) : 0;
+      const ndh = wx * hx + wy * hy + inv * hz, eclat = ndh > .9 ? ((ndh - .9) / .1) ** 8 * (fin ? .3 : .8) * (1 - .45 * couverture) : 0;
       const ca = T.caustique[(((q + mx * .5) * kc + v * 5) & M) * N + (((u + my * .5) * kc - v * 7) & M)], cb = T.caustique[(((q * .9 - u * .4) * kc - v * 6) & M) * N + (((u * .9 + q * .4) * kc + v * 4) & M)];
       const caust = ca * cb * p.caustique * (1 - prof * .88) * jour * 2.4;
       // Écume : ourlet du rivage, vagues qui s'y brisent, moutons au sommet des crêtes par grand vent.
-      const grain = .45 + .55 * Math.max(ca, cb), train = Math.sin(dl * 1.5 + t * 1.1 + z * 2.4);
-      const ecume = p.ecume * borne((1 - lisse(0, .45, dl)) * .9 + (1 - lisse(.4, 5, dl)) * lisse(.72, .98, train) * grain + lisse(.62 - .1 * vent, .95, z) * grain * .55 * vent);
-      const relief = (.86 + .3 * z) * jour;
+      const fil = T.caustique[((q * kc * 1.15 + mx * 5 - v * 6) & M) * N + ((u * kc * 1.15 + my * 5 - v * 15) & M)], grain = .12 + .5 * Math.max(ca, cb) + .7 * fil, train = Math.sin(dl * 1.5 + t * 1.1 + z * 2.4);
+      const ecume = p.ecume * borne((1 - lisse(.1, .8, dl)) * (.35 + .6 * grain) + (1 - lisse(.4, 5, dl)) * lisse(.72, .98, train) * grain + (fin ? 0 : lisse(.62 - .1 * vent, .95, z) * grain * .55 * vent));
+      // Lit de pierres immobile, vu à travers la surface : la houle le déforme et la profondeur l'efface (v1.74).
+      const bx = x * 21 + mx * 26, by = y * 21 + my * 26, pierre = 1 - (1 - prof) * p.lit * (.5 + .5 * T.h[(by & M) * N + (bx & M)] + .55 * T.caustique[((by * .7) & M) * N + ((bx * .7) & M)]);
+      const relief = (.86 + .3 * z) * jour * pierre;
       for (let c = 0; c < 3; c++) {
         let val = (p.haut[c] * (1 - prof) + p.bas[c] * prof) * relief;
         val += (p.ciel[c] * jour - val) * reflet + p.soleil[c] * (caust + eclat) + e;
         data[o + c] = val + (232 * jour + e - val) * ecume;
       }
-      data[o + 3] = 255 * Math.min(1, (.34 + .66 * prof) * p.opaque + ecume * .5 + eclat * .4) * lisse(0, .12, dl);
+      data[o + 3] = 255 * Math.min(1, (.34 + .66 * prof) * p.opaque + ecume * .5 + eclat * .4) * lisse(0, .3, dl);
       peints++;
     }
   }
@@ -132,8 +134,8 @@ const surfaces = new WeakMap();
 export function dessinerEau(ctx, c, boite, params, cle = "eau") {
   const sy = c.verticalScale ?? 1, x0 = Math.max(c.x, boite[0]), y0 = Math.max(c.y, boite[1]), x1 = Math.min(c.x + c.w, boite[2]), y1 = Math.min(c.y + c.h, boite[3]);
   if (!(x1 > x0 && y1 > y0)) return true; // rien à l'écran
-  // Un point pour 3 px d'écran, 60 000 points au plus. L'image suivante est ombrée par tiers sur trois images
-  // d'écran (environ 20 surfaces par seconde, sans à-coup) ; ancrée au monde, la courante défile avec le sol.
+  // Un point pour 3 px d'écran, 60 000 points au plus. L'image suivante est ombrée par quarts sur quatre images
+  // d'écran (environ 15 surfaces par seconde, sans à-coup) ; ancrée au monde, la courante défile avec le sol.
   // Elle n'est refaite d'un coup que si la caméra sort de sa marge.
   const r = Math.max(3, Math.sqrt(c.w * c.h * c.scale * c.scale * sy / 6e4)), qx = r / c.scale, qy = r / (c.scale * sy);
   let m = surfaces.get(ctx); if (!m) surfaces.set(ctx, m = new Map());
@@ -156,13 +158,64 @@ export function dessinerEau(ctx, c, boite, params, cle = "eau") {
     s.suite = g; ombrer(s.h);
   } else if (s.suite || params.t !== s.vue.params.t) {
     s.suite ??= plan();
-    if (couvre(s.suite)) ombrer(Math.ceil(s.h / 3)); else s.suite = null;
+    if (couvre(s.suite)) ombrer(Math.ceil(s.h / 4)); else s.suite = null;
   }
   const v = s.vue;
   ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "low"; // bilinéaire : le bicubique coûte une image sur deux sans GPU
   ctx.beginPath(); ctx.rect(boite[0], boite[1], boite[2] - boite[0], boite[3] - boite[1]); ctx.clip();
   ctx.drawImage(s.c, v.x, v.y, s.w * qx, s.h * qy); ctx.restore();
   return true;
+}
+
+// Détail à pleine résolution (v1.74) : ridules, éclats et dentelle d'écume, trop fins pour la grille d'ombrage.
+// Deux tuiles périodiques défilent à des vitesses différentes ; leur croisement suffit à faire scintiller l'eau.
+const COTE_FIN = 512, motifs = new WeakMap(); let fines;
+const bil = (T, x, y) => { const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, o = (j & M) * N, u = ((j + 1) & M) * N; return (T[o + (i & M)] * (1 - a) + T[o + ((i + 1) & M)] * a) * (1 - b) + (T[u + (i & M)] * (1 - a) + T[u + ((i + 1) & M)] * a) * b; };
+// Pur : rgba 512² d'une couche. 0 = ridules et éclats, 1 = écume en dentelle sur les crêtes.
+export function ombrerFin(data, couche) {
+  const T = tuilesLiquide(), n = COTE_FIN * COTE_FIN, p = new Float32Array(n), z = new Float32Array(n); let sp = 0, sz = 0;
+  for (let j = 0; j < COTE_FIN; j++) for (let i = 0; i < COTE_FIN; i++) {
+    const k = j * COTE_FIN + i, a = i * 1.5, b = j * 1.5 + 40, c = i * 2.5 + 90, d = j * 3 + 11;
+    p[k] = bil(T.nx, a, b) + .5 * bil(T.ny, a, b) + .8 * bil(T.nx, c, d) + .4 * bil(T.ny, c, d); z[k] = bil(T.h, i * .5, j * .5 + 77) + .5 * bil(T.h, i * 1.5 + 20, j + 5); sp += p[k] ** 2; sz += z[k] ** 2;
+  }
+  sp = Math.sqrt(sp / n); sz = Math.sqrt(sz / n);
+  for (let j = 0; j < COTE_FIN; j++) for (let i = 0; i < COTE_FIN; i++) {
+    const k = j * COTE_FIN + i, o = k * 4, q = p[k] / sp, m = z[k] / sz;
+    if (couche) {
+      const w = q * 3, l1 = bil(T.caustique, i * 1.5 + w, j * 1.5 - w), l2 = bil(T.caustique, i * 3 - w, j * 3.5 + w), e = lisse(.9, 2.1, m) * borne(.15 + l1 * 1.1 + l2 * .8 * lisse(1.2, 2.2, m));
+      data[o] = 226; data[o + 1] = 236; data[o + 2] = 236; data[o + 3] = 235 * e;
+    } else {
+      const clair = lisse(.7, 2.6, -q) * (.45 + .55 * lisse(-1, 1.2, m)), sombre = lisse(.3, 2, q);
+      if (clair * 1.6 > sombre) { data[o] = 214; data[o + 1] = 232; data[o + 2] = 238; data[o + 3] = 215 * clair; } else { data[o] = 3; data[o + 1] = 17; data[o + 2] = 25; data[o + 3] = 120 * sombre; }
+    }
+  }
+}
+function tuilesFines() {
+  if (fines === undefined) {
+    fines = [0, 1].map(k => { const s = toile(COTE_FIN, COTE_FIN); if (s) { ombrerFin(s.img.data, k); s.g.putImageData(s.img, 0, 0); } return s?.c; });
+    if (!fines[0]) fines = null;
+  }
+  return fines;
+}
+// R : rectangles d'eau. La couche s'arrête à `retrait` mètres du bord pour ne pas briller sur la grève.
+export function detailEau(ctx, c, R, retrait, {t, cap, vent, couverture}, ecume) {
+  const F = tuilesFines(); if (!F) return false;
+  let m = motifs.get(ctx);
+  if (m === undefined) { m = typeof DOMMatrix === "undefined" ? null : F.map(im => ctx.createPattern?.(im, "repeat")); if (!m?.[0]?.setTransform) m = null; motifs.set(ctx, m); }
+  if (!m) return false;
+  // Un texel ≈ un pixel d'écran, par paliers de deux : la taille ne glisse pas pendant un zoom.
+  const l = 2 ** Math.round(Math.log2(1 / c.scale / .06)) * .06, base = ctx.globalAlpha;
+  ctx.save(); ctx.beginPath();
+  for (const [x, y, w, h] of R) {
+    const a = Math.max(c.x, x + (x > .1 ? retrait : 0)), b = Math.max(c.y, y + (y > .1 ? retrait : 0)), d = Math.min(c.x + c.w, x + w - retrait), e = Math.min(c.y + c.h, y + h - retrait);
+    if (d > a && e > b) ctx.rect(a, b, d - a, e - b);
+  }
+  for (const [k, v, alpha, biais] of [[0, .8, .3 + .25 * vent - .08 * couverture, .12], [1, 1.35, ecume * (.25 + .6 * vent), -.08]]) {
+    if (alpha < .04) continue;
+    m[k].setTransform(new DOMMatrix().translate(Math.cos(cap + biais) * v * t, Math.sin(cap + biais) * v * t).rotate(cap * 180 / Math.PI).scale(l * (1 + k), l * (1 + k)));
+    ctx.globalAlpha = base * Math.min(1, alpha); ctx.fillStyle = m[k]; ctx.fill();
+  }
+  ctx.restore(); return true;
 }
 
 // Impacts de pluie sur l'eau : ronds ancrés au monde, seulement là où il y a de l'eau.
@@ -311,7 +364,7 @@ export function eauDeZone(world, zone) {
   const dans = (r, x, y, m = 0) => x >= r[0] - m && y >= r[1] - m && x <= r[0] + r[2] + m && y <= r[1] + r[3] + m;
   if (R.length) {
     const bords = (i, j) => R.reduce((m, r) => (i ? Math.max(m, r[j] + r[j + 2]) : Math.min(m, r[j])), i ? -Infinity : Infinity);
-    e = {type: TYPE_MONDE[world?.id] ?? "lac", rive: champRivage(zone.w, zone.h, (x, y) => R.some(r => dans(r, x, y))),
+    e = {type: TYPE_MONDE[world?.id] ?? "lac", rects: R, rive: champRivage(zone.w, zone.h, (x, y) => R.some(r => dans(r, x, y))),
       boite: [Math.max(0, bords(0, 0) - 1.6), Math.max(0, bords(0, 1) - 1.6), Math.min(zone.w, bords(1, 0) + 1.6), Math.min(zone.h, bords(1, 1) + 1.6)],
       // Les murs de collision posés dans l'eau ne se peignent plus : ils la cachaient.
       murs: new Set((zone.walls ?? []).filter(m => [[.02, .02], [.98, .02], [.02, .98], [.98, .98], [.5, .5]].every(([u, v]) => R.some(r => dans(r, m[0] + u * m[2], m[1] + v * m[3], .6)))))};
@@ -322,7 +375,8 @@ export function eauDeZone(world, zone) {
   return e;
 }
 export function dessinerEauZone(ctx, c, eau, m) {
-  const ok = dessinerEau(ctx, c, eau.boite, {t: m.t, type: eau.type, rive: eau.rive, cap: m.cap, vent: m.vent, couverture: m.couverture, eclair: m.eclair});
+  const ok = dessinerEau(ctx, c, eau.boite, {t: m.t, type: eau.type, rive: eau.rive, cap: m.cap, vent: m.vent, couverture: m.couverture, eclair: m.eclair, fin: !!eau.rects});
+  if (ok && eau.rects) detailEau(ctx, c, eau.rects, EAUX[eau.type].recul + .8, m, EAUX[eau.type].ecume);
   if (ok) rondsPluie(ctx, c, eau.rive, m.t, m.pluie);
   return ok;
 }
