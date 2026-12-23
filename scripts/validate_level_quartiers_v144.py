@@ -100,18 +100,21 @@ else:
 NAMES = re.compile(r"quartiers[A-Z]\w+|Quartiers?\w*|\.quartiers\b|quartiers-v144|grille-v144|grilleDe|colonnesDe")
 LIMITES = {"prototype/core.mjs": 15, "prototype/save.mjs": 4, "prototype/view.mjs": 7}
 ARCHITECTURE_V163_HOOK = "dessinerArchitectureQuartiers(ctx,s,(y,draw)=>terrainActors.push({y,draw}),{x:ox,y:oy,w:W,h:worldHeight});"
+GARNITURE_V181_HOOK = "if(s.quartiers)dessinerGarnitureQuartiers(target,s,bounds); // v1.81 : engins, mobilier et traces au sol"
+EXACT_HOOKS = (("V163", "dessinerArchitectureQuartiers", ARCHITECTURE_V163_HOOK), ("V181", "dessinerGarnitureQuartiers", GARNITURE_V181_HOOK))
 
 
 def hook_errors(path, text):
-    """Keep the V144 budget; admit at most the exact separate V163 draw call."""
+    """Keep the V144 budget; admit at most the exact separate V163 and V181 draw calls."""
     issues = []
     lines = [line for line in text.splitlines() if NAMES.search(line)]
     if path == "prototype/view.mjs":
-        approved = [line for line in lines if line.strip() == ARCHITECTURE_V163_HOOK]
-        calls = len(re.findall(r"\bdessinerArchitectureQuartiers\s*\(", text))
-        if calls > 1 or calls != len(approved):
-            issues.append(f"{path} : CROCHET V163 UNIQUE ET EXACT ATTENDU ({calls} APPEL(S), {len(approved)} LIGNE(S) EXACTE(S))")
-        lines = [line for line in lines if line.strip() != ARCHITECTURE_V163_HOOK]
+        for version, name, hook in EXACT_HOOKS:
+            approved = [line for line in lines if line.strip() == hook]
+            calls = len(re.findall(rf"\b{name}\s*\(", text))
+            if calls > 1 or calls != len(approved):
+                issues.append(f"{path} : CROCHET {version} UNIQUE ET EXACT ATTENDU ({calls} APPEL(S), {len(approved)} LIGNE(S) EXACTE(S))")
+            lines = [line for line in lines if line.strip() != hook]
     if len(lines) > LIMITES.get(path, 0):
         issues.append(f"{path} : {len(lines)} LIGNES DE CROCHET ({LIMITES.get(path, 0)} AU PLUS)")
     return issues

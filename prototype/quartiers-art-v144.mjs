@@ -189,7 +189,7 @@ function mur(ctx, px, py, g, b, h) {
   if (b & 128 && !(b & 9)) ctx.fillRect(px, py, EP, EP);
   if (g === 1) { ctx.fillStyle = m.arete; ctx.fillRect(px + 10 + (h & 7), py + 11, 2, 2); ctx.fillRect(px + 14, py + 18 + ((h >>> 3) & 3), 2, 2); } // épave : rivets
 }
-function mobilier(ctx, px, py, genre, b) {
+function mobilier(ctx, px, py, genre, b) { // en partie, garniture-v181.mjs pose le mobilier de chaque pièce
   // Schématique et bas, posé contre le mur : il se lit comme un tracé au sol et ne gêne rien.
   const cote = b & 1 ? 1 : b & 4 ? 4 : b & 8 ? 8 : 2, long = cote === 1 || cote === 4;
   const x = cote === 2 ? px + 13 : px + 5, y = cote === 4 ? py + 13 : py + 5, w = long ? 22 : 14, l = long ? 14 : 22;
@@ -284,7 +284,7 @@ export function dessinerCaseArt(ctx, s, plan, defs, x, y) {
     if (!tx?.sol || !dessinerTexture(ctx, tx.sol, px, py, tx.voile, t.bords[i] & 15)) sol(ctx, px, py, x, y, g, t.bords[i], h, s.seed);
     drawIndividualFloor(ctx,g,px,py);
     if (g === 3 && h % 19 === 0) dessinerPropV170(ctx, t.bords[i] & 15 ? "ruche_excroissance" : "ruche_flaque", px + 16, py + 16, t.bords[i] & 15 ? 24 : 28); // v1.71 : décor de ruche, rare
-    if (t.meuble[i]) mobilier(ctx, px, py, t.meuble[i], t.bords[i]);
+    if (t.meuble[i] && !s.quartiers) mobilier(ctx, px, py, t.meuble[i], t.bords[i]);
     if (plan.sasCases?.[i]) { dessinerPropV170(ctx, "prop_grille_sol", px + 16, py + 16, 30); ctx.fillStyle = "#7fe0a030"; ctx.fillRect(px, py, TILE, TILE); }
     return;
   }

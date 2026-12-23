@@ -80,7 +80,7 @@ import {dessinerButin, butinLignes} from "./survie-butin-v143.mjs";
 import {avisContratVerrouille,canalCarteFermee,dessinerFlecheObjectif,titreContrat,indiceOperateurs,afficherIndiceOperateurs} from "./lisibilite-v143.mjs"; // v1.43 : lisibilité (bible 178 §8)
 import {ARCHETYPE_EQUIPMENT} from "./archetypes-v142.mjs";
 import {dessinerPurge} from "./survie-purge-v143.mjs";
-import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree,courteHorloge,courteLibelle} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers,dessinerArchitectureQuartiers,quartiersCanal} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue();import {activerQuartiersSurviesVue} from "./quartiers-survies-v144.mjs";activerQuartiersSurviesVue();import {activerQuartiersDerelictVue} from "./quartiers-derelict-v144.mjs";activerQuartiersDerelictVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
+import {activerGenre2Vue,dessinerGenre2,dessinerGenre2Ecran,panneauGenre2,genre2Lignes} from "./survie-genre2-v143.mjs";import {courteDuree,courteHorloge,courteLibelle} from "./survie-courte-v143.mjs";import {runScore as scoreGenre2} from "./meta.mjs";activerGenre2Vue();import {grilleDe} from "./grille-v144.mjs";import {activerQuartiersVue,dessinerCaseQuartier,dessinerQuartiers,dessinerGarnitureQuartiers,dessinerArchitectureQuartiers,quartiersCanal} from "./quartiers-v144.mjs";activerQuartiersVue();import {activerQuartiersCartesVue} from "./quartiers-cartes-v144.mjs";activerQuartiersCartesVue();import {activerQuartiersSurviesVue} from "./quartiers-survies-v144.mjs";activerQuartiersSurviesVue();import {activerQuartiersDerelictVue} from "./quartiers-derelict-v144.mjs";activerQuartiersDerelictVue(); /* v1.44 : plan en quartiers, &plan=ancien pour l’ancien */ // v1.43, second lot
 import {activerTerrainVue,terrainEntree,dessinerTerrain,dessinerTerrainEcran} from "./terrain-v144.mjs";activerTerrainVue(); // v1.44 : terrain utilisable (touche T)
 
 import {drawAcid, loadAcidSprites} from "./acid.mjs";
@@ -1034,6 +1034,7 @@ function render(){
       if(!filmDef && s.sector)drawSector(s.sector,target);
     }
     if(!brood)volumeGrille(target,s.grid,COLS,ROWS,bounds.x0,bounds.y0,bounds.x1,bounds.y1,TILE,sol=>!sol); // v1.74 : murs en volume, cuits dans le cache
+    if(s.quartiers)dessinerGarnitureQuartiers(target,s,bounds); // v1.81 : engins, mobilier et traces au sol
   };
   // Terrain only: actors, props, signals, attacks and environmental animations stay live below.
   const terrainAssets=station?['deck_plate','service_grate','rubber','warning','wall_light','wall_vent','wall_power'].map(k=>stationSprites[k]):

@@ -21,6 +21,7 @@
 //
 // TOUTES LES VALEURS SONT PROVISOIRES (jamais jouées, jamais mesurées). Visuel BLOCKOUT : aplats, cadres
 // et libellés. Registre : data/level-quartiers.v144.json.
+import {dessinerGarniture} from "./garniture-v181.mjs";
 import {GRILLE_QUARTIERS} from "./grille-v144.mjs";
 import {courteTick} from "./survie-courte-v143.mjs";
 import {BUTIN} from "./survie-butin-v143.mjs";
@@ -657,6 +658,8 @@ export function dessinerCaseQuartier(ctx, s, x, y) {
   dessinerCaseArt(ctx, s, plan, defsDe(plan), x, y);
   if (s.grid[y * plan.cols + x]) dessinerGuide(ctx, plan, x, y);
 }
+// v1.81 : engins, mobilier et traces, cuits dans le cache de terrain après les murs en volume.
+export function dessinerGarnitureQuartiers(ctx, s, bornes) { const plan = planDe(s); return dessinerGarniture(ctx, s, plan, defsDe(plan), bornes); }
 // Elevated faces join the actor queue instead of the floor's 32px tile clip.
 export function dessinerArchitectureQuartiers(ctx,s,paintActor,view){
   if(!s?.quartiers)return 0;
