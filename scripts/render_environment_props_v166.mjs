@@ -125,7 +125,7 @@ function missionPass(ctx,s,cache,source=viewSource){
     drawOutpostFixtures:historical?historicalFixtures.drawOutpostFixtures:drawOutpostFixtures,drawOutpostFreight,environmentPropArtwork,drawFloorZones,drawServiceStructures,
     drawContainmentSite:historical?historicalContainment.drawContainmentSite:drawContainmentSite,
     drawChestburster:actorDraw("specimen",drawChestburster),drawFieldCase,drawEvolutionProjectile,drawUtilityEffect,
-    drawFranchiseEnemy:actorDraw("enemy",drawFranchiseEnemy),drawLot3Pnj,drawLot4Poste,drawMarine:actorDraw("player",drawMarine),drawArmeBlockout:()=>true};
+    drawFranchiseEnemy:actorDraw("enemy",drawFranchiseEnemy),drawLot3Pnj,drawLot4Poste,drawMarine:actorDraw("player",drawMarine),drawArmeBlockout:()=>true,boucheHerosDebout:()=>null};
   scope.circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
   for(const name of ["drawShoulderLamp","dessinerButin","dessinerGenre2","dessinerVaguesV143","drawWarriorRemains","drawCommonCrate","drawVentAlert","drawSentry","drawAcid","drawNoisemaker","drawArchiveRemains","drawSamples","drawEgg"])scope[name]=noop;
   const helperStart=source.indexOf("function drawIndustrialCrate("),helperEnd=source.indexOf("\nfunction drawChamber(",helperStart);assert.ok(helperStart>=0&&helperEnd>helperStart);

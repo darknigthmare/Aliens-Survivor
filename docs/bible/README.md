@@ -2,7 +2,7 @@
 
 **Version v1.69 (bible, Apone, synthétique de bord, colon et Mantis).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
 
-**Nouveau lot :** [216 — Silhouettes des 50 armes](216_V179_SILHOUETTES_ARMES.md) ; précédent : [215](215_V178_DESSINS_EN_VOLUME.md).
+**Nouveau lot :** [217 — Héros debout, arme en main](217_V180_HEROS_DEBOUT.md) ; précédent : [216](216_V179_SILHOUETTES_ARMES.md).
 
 **Lots précédents :** [205 — Marines, synthétique de service et flancs de castes](205_V168_MARINES_SYNTHETIQUE_ET_CASTES.md) · [204 — Personnel de la Compagnie et armurier](204_V167_PERSONNEL_ET_ARMURIER.md) · [203 — Clapet au sol, fret et profondeur](203_V166_CLAPET_FRET_ET_PROFONDEUR.md) · [202 — Coffres, soins et escouades en trois quarts](202_V165_COFFRES_SOINS_ET_ESCOUADES.md) · [201 — Objets interactifs et tenues d’Isolation](201_V164_OBJETS_ET_TENUES_ISOLATION.md) · [200 — Architecture, parements et profondeur](200_V163_ARCHITECTURE_ET_PAREMENTS.md).
 
@@ -83,6 +83,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 214 | [M41A à 99 coups et lot de sprites V1.77](214_V177_M41A_99_LOT_SPRITES.md) | 42 |
 | 215 | [Dessins par code en volume V1.78](215_V178_DESSINS_EN_VOLUME.md) | 26 |
 | 216 | [Silhouettes des 50 armes V1.79](216_V179_SILHOUETTES_ARMES.md) | 27 |
+| 217 | [Héros debout dessinés par code V1.80](217_V180_HEROS_DEBOUT.md) | 27 |
 | 196 | [Auriga, costume dorsal et orientations V1.59](196_V159_AURIGA_ET_DIRECTIONS.md) | 102 |
 | 195 | [Tenues cohérentes et soldat de l’Auriga V1.58](195_V158_TENUES_ET_AURIGA.md) | 106 |
 | 194 | [Call, récupération, flancs des véhicules et secours V1.57](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) | 115 |

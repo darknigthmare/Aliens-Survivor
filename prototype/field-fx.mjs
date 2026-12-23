@@ -3,6 +3,7 @@ import {playFieldSound, refreshFieldSettings, setFieldAmbience} from "./field-au
 import {playPatternSound, drawPatternCue, PATTERN_TICKS} from "./pattern-audio.mjs";
 import {rememberVehicleCue} from "./world-vehicle-fx-v156.mjs";
 import {individualHeroMuzzle} from "./individual-sprites-v145.mjs";
+import {boucheHerosDebout} from "./heros-debout-v180.mjs";
 import {contextProjection,groundScale} from "./mission-projection.mjs";
 
 // Muzzle sockets are measured from the firing torso PNGs at nominal game size.
@@ -171,7 +172,7 @@ function drawStationCue(ctx,e,t,reduced) {
 function drawCue(ctx,e,progress,reduced,unit) {
   ctx.save();ctx.translate(e.x,e.y);ctx.scale(unit,unit);
   ctx.globalAlpha *= 1-progress;
-  if (e.id.startsWith("pat_")) { ctx.rotate(e.angle); drawPatternCue(ctx,e.id.slice(4),progress,reduced,e.tick); }
+  if (e.id.startsWith("pat_")) { if(e.authoredMuzzle)ctx.translate(0,e.authoredMuzzle.hauteur/groundScale(contextProjection(ctx))); ctx.rotate(e.angle); drawPatternCue(ctx,e.id.slice(4),progress,reduced,e.tick); }
   else if (Object.hasOwn(stationTicks,e.id)) drawStationCue(ctx,e,progress,reduced);
   else if (Object.hasOwn(hiveTicks,e.id)) drawHiveCue(ctx,e,progress,reduced);
   else if (sockets[e.id]) muzzle(ctx,e,progress,reduced);
@@ -204,6 +205,10 @@ export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
     if (e.id === "smartgun" && run.crewId === "jenette_vasquez") e.socket=[33,8];
     if (e.id === "smartgun" && run.crewId === "mark_drake") e.socket=[33,6];
     if (e.id === "fire" && run.crewId === "ellen_ripley" && run.weaponId === "weapon_m240") e.socket=[25.9,1.8];
+    // v1.80 : tir de l'arme en main d'un héros debout ; l'attache est figée à l'instant du tir.
+    if (unit===1 && e.tick===run.p?.marineLastShot && e.angle===run.p.marineHeading && (sockets[e.id]||e.id.startsWith("pat_"))) {
+      const bouche=boucheHerosDebout(ctx,run);if(bouche)e.authoredMuzzle=bouche;
+    }
     if (visualTicks[e.id] && distance < 900) scene.cues.push(e);
   }
   scene.cues = scene.cues.filter(e=>run.tick-e.tick < visualTicks[e.id]);

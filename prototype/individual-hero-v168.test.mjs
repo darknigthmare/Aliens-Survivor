@@ -29,7 +29,7 @@ function prepare(t){
 }
 function surface(projection="three-quarter"){
   const calls=[],stack=[],ctx={globalAlpha:.8};
-  for(const op of ["translate","rotate","scale","beginPath","arc","fill","stroke","moveTo","lineTo","fillRect"])
+  for(const op of ["translate","rotate","scale","beginPath","arc","fill","stroke","moveTo","lineTo","ellipse","fillRect","strokeRect","rect","closePath","quadraticCurveTo","bezierCurveTo","setLineDash","clip"])
     ctx[op]=(...args)=>{calls.push([op,...args]);};
   ctx.save=()=>{stack.push(ctx.globalAlpha);calls.push(["save"]);};
   ctx.restore=()=>{ctx.globalAlpha=stack.pop();calls.push(["restore"]);};
@@ -70,15 +70,14 @@ test("pending, failed and recovered hero images switch the complete body and wea
   for(const [subject,kit]of Object.entries(HERO_LOADOUTS_V168))for(const [side,heading]of [["east",0],["west",Math.PI]]){
     const run=create(168,kit.weaponId,"mission_extract",subject);run.p.marineHeading=heading;
     const active=art[id(subject,side)],original=active.image;
-    const fallback=[view.sprites.legs.idle,view.sprites.torso[kit.presentation==="baked"?"m41a":"unarmed"]];
+    const drawnByCode={images:[],handled:true}; // v1.80: the standing body drawn by code already holds its weapon
     try{
-      active.image={complete:false,naturalWidth:0,naturalHeight:0};assert.deepEqual(paint(view,run),{images:fallback,handled:false});
+      active.image={complete:false,naturalWidth:0,naturalHeight:0};assert.deepEqual(paint(view,run),drawnByCode);
       active.image=original;assert.deepEqual(paint(view,run),{images:[original],handled:true});
-      active.failed=true;assert.deepEqual(paint(view,run),{images:fallback,handled:false});
+      active.failed=true;assert.deepEqual(paint(view,run),drawnByCode);
       active.failed=false;assert.deepEqual(paint(view,run),{images:[original],handled:true});
       const incompatible={...run,weaponId:kit.presentation==="baked"?"weapon_mines":"weapon_m41a"};
-      const oldTorso=view.sprites.torso[kit.presentation==="baked"?"unarmed":"m41a"];
-      assert.deepEqual(paint(view,incompatible),{images:[view.sprites.legs.idle,oldTorso],handled:false});
+      assert.deepEqual(paint(view,incompatible),drawnByCode);
     }finally{active.image=original;active.failed=false;}
   }
 });

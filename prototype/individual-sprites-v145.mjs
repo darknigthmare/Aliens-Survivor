@@ -1,6 +1,7 @@
 // Individual exports supplement the historical art registries. A single painted
 // pose is deliberately static: rotation of a dorsal sprite is not an eight-view
 // animation. Loading/render state stays outside the simulation and its saves.
+import {dessinerHerosDebout, herosDebout} from "./heros-debout-v180.mjs";
 import {imageLOD} from "./lod-v172.mjs";
 import {INDIVIDUAL_SPRITES} from "./individual-sprite-registry-current.mjs";
 import {contextProjection, groundScale, missionView} from "./mission-projection.mjs";
@@ -151,7 +152,7 @@ function individualHeroReady(run, entry = individualSpriteForView(run?.crewId, "
 }
 
 export function drawIndividualWeapon(ctx, run) {
-  if (contextProjection(ctx) === "three-quarter") return heroLoadoutArt.handlesWeapon(ctx,run);
+  if (contextProjection(ctx) === "three-quarter") return heroLoadoutArt.handlesWeapon(ctx,run) || herosDebout(ctx,run); // v1.80 : le héros debout tient déjà son arme
   const entry = individualSpriteDefinition(run?.weaponId), p = run?.p;
   if (!p || entry?.category !== "weapon" || entry.displayOnly) return false;
   // Existing torsos already contain these weapons. Only a new full-body hero
@@ -165,7 +166,7 @@ export function drawIndividualWeapon(ctx, run) {
 }
 
 export function drawIndividualHero(ctx, run) {
-  if (contextProjection(ctx) === "three-quarter") return heroLoadoutArt.draw(ctx,run);
+  if (contextProjection(ctx) === "three-quarter") return heroLoadoutArt.draw(ctx,run) || dessinerHerosDebout(ctx,run);
   const entry = individualSpriteForView(run?.crewId, "topdown"), p = run?.p;
   if (!p || entry?.category !== "hero" || !individualHeroReady(run,entry)) return false;
   return drawIndividualSprite(ctx, run.crewId, {x:p.x,y:p.y,heading:finite(p.marineHeading,0),width:entry.drawWidth ?? 56,marche:pasDeMarche(p,p.x,p.y,(entry.drawWidth ?? 56)*.4)});

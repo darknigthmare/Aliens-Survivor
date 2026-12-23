@@ -184,7 +184,7 @@ function actualSurvivalPass(ctx,s,calls){
     drawFranchiseEnemy:(context,e,...args)=>{
       const pivot=point(context.getTransform(),e.x,e.y);calls.push({op:"enemy-start",id:e.id,pivot});
       const result=drawFranchiseEnemy(context,e,...args);calls.push({op:"enemy-end",id:e.id,pivot});return result;
-    },drawLot3Pnj,drawLot4Poste,drawMarine:()=>calls.push({op:"player"}),drawArmeBlockout:()=>true};
+    },drawLot3Pnj,drawLot4Poste,drawMarine:()=>calls.push({op:"player"}),drawArmeBlockout:()=>true,boucheHerosDebout:()=>null};
   for(const name of ["drawShoulderLamp","circle","drawRelay","dessinerButin","dessinerGenre2","dessinerQuartiers","dessinerArchitectureQuartiers","dessinerVaguesV143","drawWarriorRemains"])scope[name]=noop;
   vm.runInNewContext(source.slice(start,end)+"\nctx.restore();",scope,{timeout:1000});
 }

@@ -27,7 +27,7 @@ function resources(t){
   return art;
 }
 function surface(){
-  const calls=[],ctx=Object.fromEntries(["save","restore","translate","rotate","scale","drawImage","beginPath","arc","fill","stroke"].map(name=>[name,(...args)=>{calls.push([name,...args]);}]));
+  const calls=[],ctx=Object.fromEntries(["save","restore","translate","rotate","scale","drawImage","beginPath","arc","fill","stroke","moveTo","lineTo","ellipse","fillRect","strokeRect","rect","closePath","quadraticCurveTo","bezierCurveTo","setLineDash","clip"].map(name=>[name,(...args)=>{calls.push([name,...args]);}]));
   const image=tag=>({tag,complete:true,naturalWidth:56,naturalHeight:56});
   const sprites={legs:{idle:image("fallback legs")},torso:{m41a:image("fallback armed torso"),unarmed:image("fallback unarmed torso")},crew:{}};
   setContextProjection(ctx,"topdown");
@@ -84,6 +84,6 @@ test("Call's playable Auriga kit retains a body through loading and errors witho
   assert.deepEqual(paint(view,restored),{images:fallback,separateWeapon:true});
   assert.equal(serializeRun(restored),saved);
   ready(art.hero);setContextProjection(view.ctx,"three-quarter");
-  assert.deepEqual(paint(view,restored),{images:[view.sprites.legs.idle,view.sprites.torso.unarmed],separateWeapon:false},"a dorsal replacement is not an authored oblique hero/weapon pair");
+  assert.deepEqual(paint(view,restored),{images:[],separateWeapon:true},"v1.80: the code-drawn standing body holds the weapon, the dorsal replacement stays unused");
   assert.equal(serializeRun(restored),saved,"the rendering context does not overwrite the saved camera");
 });

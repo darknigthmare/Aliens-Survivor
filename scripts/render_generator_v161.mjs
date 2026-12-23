@@ -166,7 +166,7 @@ function districtPass(ctx,s){
     medicalButton:{setAttribute:noop},lureCount:{},lureButton:{},fieldCaseCapacity:()=>100,withinCaseReach:()=>true,clearLine:()=>true,
     individualTerrainImages,sceneOf:()=>({doors:[]}),
     canExtract:()=>false,extractionStatus:()=>({active:false}),refreshFieldSettings:()=>true,enemyInView:()=>true,isEnemyConcealed:()=>false,
-    drawFranchiseEnemy,drawMarine,drawArmeBlockout:()=>true};
+    drawFranchiseEnemy,drawMarine,drawArmeBlockout:()=>true,boucheHerosDebout:()=>null};
   for(const name of ["drawShoulderLamp","circle","drawRelay","dessinerButin","dessinerGenre2","dessinerVaguesV143","drawWarriorRemains","drawLot3Pnj","drawLot4Poste","drawEvolutionChest","drawCommonCrate","drawVentAlert","drawArchive","drawSentry","drawAcid","drawFieldCase","drawNoisemaker","drawArchiveRemains","drawSamples"])scope[name]=noop;
   vm.runInNewContext(viewSource.slice(passStart,passEnd)+"\nctx.restore();",scope,{timeout:10000});
 }

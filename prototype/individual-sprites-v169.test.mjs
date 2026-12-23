@@ -78,7 +78,7 @@ test("the delivered V169 files are additive and retain the Mantis east and each 
   assert.equal(individualSpriteForHeading(V155_MANTIS,"three-quarter",0),INDIVIDUAL_SPRITE_BATCHES[155][key(V155_MANTIS,"east")]);
 });
 
-test("the actual actor/weapon chain draws one compatible hero body and restores the old paths on failure",t=>{
+test("the actual actor/weapon chain draws one compatible hero body and falls back to the code-drawn standing body on failure",t=>{
   const art=prepare(t),view=surface();
   for(const [subject,weaponId]of Object.entries(heroKits))for(const [side,heading]of [["east",0],["west",Math.PI]]){
     const run=create(169,weaponId,"mission_salvage",subject);run.viewProjection="three-quarter";run.p.marineHeading=heading;
@@ -94,7 +94,7 @@ test("the actual actor/weapon chain draws one compatible hero body and restores 
       try{
         if(mode==="pending")active.image={complete:false,naturalWidth:0,naturalHeight:0};else active.failed=true;
         const fallback=paintHero(view,run);
-        assert.deepEqual(fallback,{images:[view.sprites.legs.idle,view.sprites.torso[subject==="sergeant_apone"?"m41a":"unarmed"]],handled:false});
+        assert.deepEqual(fallback,{images:[],handled:true},"v1.80: the standing body drawn by code already holds its weapon");
       }finally{active.image=original;active.failed=false;}
       assert.deepEqual(paintHero(view,run),{images:[original],handled:true});
     }

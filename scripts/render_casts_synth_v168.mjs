@@ -118,7 +118,7 @@ function missionPass(ctx,s,cache){
     drawDeckTile,drawBulkhead,drawRelay,drawArchive,drawInteractivePropLabel,drawEquipmentPropLabel,drawEvolutionChest,
     drawOutpostFixtures,drawOutpostFreight,environmentPropArtwork,drawFloorZones,drawServiceStructures,drawFieldCase,drawEvolutionProjectile,drawUtilityEffect,drawOutpostMine,
     drawFranchiseEnemy:actorDraw("enemy",drawFranchiseEnemy),drawLot3Pnj:actorDraw("npc",drawLot3Pnj),drawLot4Poste:actorDraw("poste",drawLot4Poste),
-    drawMarine:actorDraw("player",drawMarine),drawArmeBlockout,drawLot2Arme,drawLot3Arme,drawLot4Arme,drawIndividualWeapon,drawFieldFx};
+    drawMarine:actorDraw("player",drawMarine),boucheHerosDebout:()=>null,drawArmeBlockout,drawLot2Arme,drawLot3Arme,drawLot4Arme,drawIndividualWeapon,drawFieldFx};
   scope.circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
   for(const name of ["drawShoulderLamp","dessinerButin","dessinerGenre2","dessinerVaguesV143","drawWarriorRemains","drawCommonCrate","drawVentAlert","drawSentry","drawAcid","drawNoisemaker","drawArchiveRemains","drawSamples","drawEgg","drawAcidShield","drawHuggerGrab"])scope[name]=noop;
   return vm.runInNewContext(viewSource.slice(helperStart,helperEnd)+"\n"+viewSource.slice(passStart,passEnd)+"\nctx.restore();({ox,oy,W,H,sy});",scope,{timeout:10000});

@@ -20,6 +20,7 @@ import {bindFullscreen} from "./display-mode.mjs";
 import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./outpost-structure.mjs";
 import {drawKestrel} from "./kestrel-art.mjs";
 import {drawArmeProfil} from "./silhouettes-v176.mjs";
+import {boucheHerosDebout} from "./heros-debout-v180.mjs";
 import {drawFranchiseEnemy,drawFranchiseElite} from "./franchise-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
 import {hasArsenal,renderArsenal} from "./arsenal-panel.mjs";
@@ -1134,10 +1135,15 @@ function render(){
     if (z.kind==="resin") circle(z.x,z.y,z.r,"#837a9e66","#b3a5d4");
     else drawFlare(ctx,z,s.tick,ordnance.flare,reducedOrdnance);
   }
+  const canonDebout=boucheHerosDebout(ctx,s); // v1.80 : une balle quitte le canon, puis rejoint son point au sol
   for (const b of s.bullets) {
-    if(drawEvolutionProjectile(ctx,b,reducedOrdnance))continue;
-    if (b.kind==="grenade") drawThrownGrenade(ctx,b,ordnance.grenade,reducedOrdnance);
-    else circle(b.x,b.y,2.6,"#ffe09a");
+    const leve=canonDebout?canonDebout.hauteur/sy*Math.max(0,1-Math.hypot(b.x-p.x,b.y-p.y)/170):0;
+    if(leve){ctx.save();ctx.translate(0,leve);}
+    if(!drawEvolutionProjectile(ctx,b,reducedOrdnance)){
+      if (b.kind==="grenade") drawThrownGrenade(ctx,b,ordnance.grenade,reducedOrdnance);
+      else circle(b.x,b.y,2.6,"#ffe09a");
+    }
+    if(leve)ctx.restore();
   }
   for (const b of s.enemyShots) {
     if (!b.kind) drawSpitterShot(ctx,b,spitterSprites);

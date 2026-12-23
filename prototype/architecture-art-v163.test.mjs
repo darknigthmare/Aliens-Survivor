@@ -166,7 +166,7 @@ function actualSurvivalPass(ctx,s,calls){
     individualTerrainImages:()=>[],sceneOf:()=>({doors:[]}),canExtract:()=>false,extractionStatus:()=>({active:false}),
     refreshFieldSettings:()=>true,enemyInView:()=>true,isEnemyConcealed:()=>false,
     drawFranchiseEnemy:(_ctx,e)=>calls.push({op:"actor",id:e.id,y:e.y}),
-    drawMarine:()=>calls.push({op:"actor",id:"player",y:s.p.y}),drawArmeBlockout:()=>true};
+    drawMarine:()=>calls.push({op:"actor",id:"player",y:s.p.y}),drawArmeBlockout:()=>true,boucheHerosDebout:()=>null};
   for(const name of ["drawShoulderLamp","circle","drawRelay","dessinerButin","dessinerGenre2","dessinerQuartiers","dessinerTerrain",
     "dessinerVaguesV143","drawWarriorRemains","drawLot3Pnj","drawLot4Poste","drawFieldCase","drawVentAlert","drawArchive","drawEvolutionChest","drawSamples"])scope[name]=noop;
   s.fieldCase=null;s.noisemaker=null;

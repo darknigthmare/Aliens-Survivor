@@ -142,7 +142,7 @@ function actualMissionPass(ctx,s,calls){
     individualTerrainImages:()=>[],environmentPropArtwork:()=>null,sceneOf:()=>({doors:[]}),drawFloodMotion(){},volumeGrille(){},canExtract:()=>false,
     extractionStatus:()=>({active:false}),refreshFieldSettings:()=>true,enemyInView:()=>true,isEnemyConcealed:()=>false,
     drawFranchiseEnemy:(_ctx,e)=>calls.push({op:"enemy",id:e.id,y:e.y}),drawLot3Pnj,drawLot4Poste,
-    drawMarine:()=>calls.push({op:"player"}),drawArmeBlockout:()=>true};
+    drawMarine:()=>calls.push({op:"player"}),drawArmeBlockout:()=>true,boucheHerosDebout:()=>null};
   for(const name of ["drawShoulderLamp","circle","drawRelay","drawArchive","drawCommonCrate","drawVentAlert","drawArchiveRemains","drawFieldCase","drawNoisemaker","dessinerButin","dessinerGenre2","dessinerQuartiers","dessinerTerrain","dessinerArchitectureQuartiers","dessinerVaguesV143","drawWarriorRemains"])scope[name]=noop;
   return vm.runInNewContext(viewSource.slice(passStart,passEnd)+"\nctx.restore();({ox,oy,W,H,sy});",scope,{timeout:1000});
 }
