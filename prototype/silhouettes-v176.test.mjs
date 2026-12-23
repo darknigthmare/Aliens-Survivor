@@ -84,3 +84,21 @@ test("trois quarts : corps dressé, pieds au sol ; larves et facehuggers restent
   assert.ok(portee(50) * portee(-50) < 0, "tourné du côté de la cible");
   assert.ok(!appels.some(a => a[0] === "scale" && a[1] < 0), "sans miroir du contexte");
 });
+
+test("v1.78 : corps en volume (cinq tons ou plus), poses neuves limitées par image", () => {
+  for (const id of Object.keys(ANATOMIES)) {
+    const tons = new Set(), {ctx} = toile(), noter = new Proxy(ctx, {set: (t, k, v) => { if (k === "fillStyle") tons.add(v); t[k] = v; return true; }});
+    dessinerAnatomie(noter, id, 10, 0);
+    assert.ok(tons.size >= 5 && [...tons].every(c => /^#([0-9a-f]{6}|[0-9a-f]{8})$/i.test(c)), id + " " + [...tons].find(c => !/^#[0-9a-f]{6,8}$/i.test(c)));
+  }
+  let creees = 0, horloge = 1e6; const vrai = performance.now;
+  globalThis.OffscreenCanvas = class { constructor(w, h) { this.width = w; this.height = h; creees++; } getContext() { return new Proxy({}, {get: (t, k) => t[k] ?? (() => ({addColorStop() {}})), set: (t, k, v) => { t[k] = v; return true; }}); } };
+  performance.now = () => horloge;
+  try {
+    const {ctx, appels} = toile(), cycle = Math.PI * 2 / .14;
+    for (let i = 0; i < 16; i++) dessinerAnatomie(ctx, "fr_big_chap", 10, (i + .5) * cycle / 16);
+    assert.equal(creees, 4, "trois poses et le grain"); assert.equal(appels.filter(a => a[0] === "drawImage").length, 16);
+    for (let n = 0; n < 6; n++) { horloge += 16; for (let i = 0; i < 16; i++) dessinerAnatomie(ctx, "fr_big_chap", 10, (i + .5) * cycle / 16); }
+    assert.equal(creees, 17, "les seize poses finissent par exister");
+  } finally { delete globalThis.OffscreenCanvas; performance.now = vrai; }
+});
