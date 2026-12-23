@@ -19,7 +19,7 @@ export const ANATOMIES = Object.freeze({
   fr_resurrection_warrior: x({tete: "dome", digit: true, peau: "#2d251d", clair: "#93806a", fond: "#120d09", verifie: true}),
   fr_cloned_queen: x({corps: "reine", tete: "crete", digit: true, peau: "#333523", clair: "#93906a", fond: "#14150c", verifie: true}),
   fr_newborn: x({tete: "crane", tubes: 0, queue: "aucune", peau: "#cbb6a2", clair: "#efe2d2", fond: "#5d4437", k: 1.1}),
-  fr_failed_clone: h({peau: "#b89a92", tenue: "#8f736e", clair: "#d8bcc4", arme: false, difforme: true}),
+  fr_failed_clone: x({tete: "crane", tubes: 0, quatre: true, peau: "#8d7274", clair: "#cbb0ac", fond: "#3a2a2c", k: .9}),
   fr_deacon: x({tete: "pointe", tubes: 0, queue: "aucune", peau: "#5d7a87", clair: "#bcd5de", fond: "#22333b"}),
   fr_engineer: h({peau: "#d5dcdd", tenue: "#39444a", clair: "#8fa0a6", arme: false, chauve: true, cotes: true, k: 1.15, haut: 1.15, verifie: true}),
   fr_neomorph: x({tete: "lisse", tubes: 0, digit: true, peau: "#ddd5c8", clair: "#fbf7ef", fond: "#7d7062"}),
@@ -50,7 +50,7 @@ export const ANATOMIES = Object.freeze({
   fr_fte_drone: x({tete: "dome", peau: "#20292e", clair: "#86a3af"}),
   fr_fte_warrior: x({peau: "#20272b", clair: "#93a2a8", k: 1.08}),
   fr_fte_spitter: x({tete: "lisse", tubes: 1, gorge: "#cfe05a", peau: "#30371f", clair: "#9aa65a"}),
-  fr_fte_crusher: x({tete: "belier", tubes: 1, quatre: true, digit: true, peau: "#252931", clair: "#a5aec0", k: 1.15}),
+  fr_fte_crusher: x({tete: "belier", tubes: 1, quatre: true, digit: true, peau: "#24282a", clair: "#b9bbb4", k: 1.15}),
   fr_dd_drone: x({tete: "dome", peau: "#1b2321", clair: "#7a948b"}),
   fr_dd_warrior: x({peau: "#1d2725", clair: "#84a096"}),
   fr_dd_runner: x({tete: "dome", tubes: 0, quatre: true, digit: true, peau: "#2a2b26", clair: "#9aa093"}),
@@ -61,23 +61,23 @@ export const ANATOMIES = Object.freeze({
   fr_dd_chestburster: petit({bras: 1, peau: "#ad9878"}),
   fr_red_warrior: x({peau: "#6d1f1b", clair: "#d98673", fond: "#290a08"}),
   // Humains et synthétiques sans sprite de trois quarts
-  fr_david: h({peau: "#dcc4ae", tenue: "#4b3a2d", clair: "#8a735d", arme: false, capuche: true}),
-  fr_rook: h({peau: "#dfe0dc", tenue: "#c8cdd0", clair: "#f2f4f5", arme: false, tronc: true, verifie: true}),
+  fr_david: h({peau: "#dcc4ae", tenue: "#6a5a48", clair: "#8f7d68", cheveux: "#b8945a", arme: false, cape: true}),
+  fr_rook: h({peau: "#d8c6b6", tenue: "#5b6675", clair: "#c9cdd0", cheveux: "#4a4b4d", arme: false, tronc: true, verifie: true}),
   fr_upp_soldier: h({tenue: "#4a4f2c", clair: "#7f8650", casque: "#3b4023"}),
-  fr_upp_officer: h({tenue: "#3f4426", clair: "#b5453c", casque: "#33371f"}),
+  fr_upp_officer: h({tenue: "#4a4a30", clair: "#a8463c", casque: "#3d3b2e"}),
   fr_upp_gunner: h({tenue: "#555a30", clair: "#8b9156", casque: "#3b4023", lourd: true, k: 1.1}),
   fr_sevastopol_survivor: h({tenue: "#5b4c3e", clair: "#a89580", cheveux: "#33261d"}),
-  fr_sevastopol_looter: h({tenue: "#5a5046", clair: "#a39580", cheveux: "#2b221b"}),
-  fr_seegson_security: h({tenue: "#2f4a52", clair: "#d8d1b4", casque: "#24383e"}),
-  fr_wy_heavy_pmc: h({tenue: "#262729", clair: "#c79b36", casque: "#17181a", lourd: true, k: 1.15}),
-  fr_wy_pmc_officer: h({tenue: "#1d1e20", clair: "#d8ae45", casque: "#111214"}),
-  fr_wy_pmc_shotgunner: h({tenue: "#2a2b2f", clair: "#b98f33", casque: "#17181a"}),
+  fr_sevastopol_looter: h({tenue: "#5a5236", clair: "#a39580", casque: "#5a3a2c"}),
+  fr_seegson_security: h({tenue: "#5f5c58", clair: "#c9a24a", casque: "#1d1e20", bas: "#23262d"}),
+  fr_wy_heavy_pmc: h({tenue: "#c9c7bf", clair: "#d8893a", casque: "#2b2d30", bas: "#3a3d41", lourd: true, k: 1.15}),
+  fr_wy_pmc_officer: h({tenue: "#c9c7bf", clair: "#d8893a", casque: "#2b2d30", bas: "#3a3d41"}),
+  fr_wy_pmc_shotgunner: h({tenue: "#c9c7bf", clair: "#d8893a", casque: "#2b2d30", bas: "#3a3d41"}),
   fr_merc_gunner: h({tenue: "#5a4632", clair: "#a87440", cheveux: "#1d1713"}),
-  fr_merc_smuggler: h({tenue: "#4a3b46", clair: "#b0906c", cheveux: "#54331f"}),
-  fr_dd_cultist: h({tenue: "#5a3a2c", clair: "#b9835a", capuche: true}),
-  fr_lethe_cult_gunner: h({tenue: "#3a2f3f", clair: "#8d9b62", capuche: true}),
-  fr_fte_synth_sniper: h({peau: "#e3e6e6", tenue: "#46505a", clair: "#d9bd62", chauve: true, lourd: true}),
-  fr_fte_synth_incinerator: h({peau: "#e3e6e6", tenue: "#5a4a3c", clair: "#e08f38", chauve: true, lourd: true, k: 1.12})
+  fr_merc_smuggler: h({tenue: "#5a2a2e", clair: "#8d7358", cheveux: "#2b1d18", bas: "#5a4a35"}),
+  fr_dd_cultist: h({tenue: "#6b6638", clair: "#8f8850", cheveux: "#5a3428", bas: "#3f3a34", pioche: true, arme: false}),
+  fr_lethe_cult_gunner: h({tenue: "#6b6638", clair: "#8f8850", cheveux: "#5a3428", bas: "#3f3a34"}),
+  fr_fte_synth_sniper: h({peau: "#e3e6e6", tenue: "#c4c8c6", clair: "#8fa0a0", bas: "#2c3533", chauve: true, lourd: true}),
+  fr_fte_synth_incinerator: h({peau: "#e3e6e6", tenue: "#cfcdc4", clair: "#e08f38", bas: "#33312e", chauve: true, lourd: true, k: 1.12})
 });
 
 // Plume en unités du rayon de collision : tout tracé reste sous 3 r (marge d'affichage du registre).
@@ -197,14 +197,14 @@ const CORPS = {
     const k = A.k, pas = Math.sin(t * .28) * .28;
     if (!A.tronc) for (const s of [-1, 1]) { p.trait([-.1, s * .26, .12 + pas * s, s * .32], A.fond, .36); p.oeuf(.22 + pas * s, s * .32, .24, .14, A.fond); }
     else { p.oeuf(-.5, 0, .4, .5, "#e9ecea90"); for (const y of [-.25, 0, .22]) p.trait([-.3, y, -.85, y * 1.6], "#eef1ef", .07); } // bas du corps arraché, fluide blanc
-    if (A.capuche) p.forme([.15, -.72 * k, -.75, -.6, -.95, 0, -.75, .6, .15, .72 * k], A.tenue, A.fond);
+    if (A.cape) p.forme([.15, -.72 * k, -.75, -.6, -.95, 0, -.75, .6, .15, .72 * k], A.tenue, A.fond);
     p.oeuf(-.02, 0, .4, .8 * k, A.tenue, A.fond); // épaules
     for (const s of [-1, 1]) { p.oeuf(.02, s * .62 * k, .27, .22, A.tenue, A.clair, 0, .06); p.trait([.05, s * .66 * k, .62, s * (A.arme ? .36 : .62)], A.fond, .27); p.trait([.05, s * .66 * k, .6, s * (A.arme ? .36 : .62)], A.tenue, .19); p.oeuf(.68, s * (A.arme ? .34 : .62), .11, .11, A.peau); }
     if (A.cotes) for (const y of [-.4, -.2, 0, .2, .4]) p.trait([-.28, y, .26, y * .9], A.clair, .06);
     else p.trait([-.18, -.42, -.18, .42], A.clair, .08);
     if (A.arme) { const L = A.lourd ? 1.75 : 1.45; p.trait([.3, .3, L, .2], "#0c0f11", A.lourd ? .26 : .19); p.trait([.4, .26, L - .1, .17], "#5a6266", .06); }
-    if (A.difforme) { p.oeuf(-.3, -.5, .36, .3, A.peau, A.fond); p.oeuf(.35, .3, .2, .17, A.peau, A.fond); }
-    const c = A.casque ?? (A.capuche ? A.tenue : A.cheveux ?? A.peau);
+    if (A.pioche) { p.trait([.2, .45, 1.15, .1], "#7a5a3a", .11); p.trait([.95, -.25, 1.18, .08, 1.12, .42], "#b9bcb8", .13); }
+    const c = A.casque ?? (A.cheveux ?? A.peau);
     p.oeuf(.12, 0, .34, .31, c, A.fond);
     if (A.casque) p.trait([.36, -.17, .42, 0, .36, .17], A.clair, .08); else if (!A.chauve) p.oeuf(.3, 0, .14, .2, A.peau); else p.oeuf(.06, -.08, .14, .08, "#ffffff80");
   }
@@ -236,6 +236,16 @@ function queueProfil(p, A, X, Y, t) {
 // Seize poses par boucle, dessinées une seule fois (une horde entière coûte alors une image par corps).
 // Toutes les oscillations sont des multiples de BASE : la boucle se referme. Sans OffscreenCanvas : tracé direct.
 const BASE = .14, POSES = 16, FINESSE = 36, poses = new Map();
+// Lumière du haut, ombre du bas et grain fixe, posés sur le corps seul : il tient mieux à côté des sprites peints.
+function matiere(c, w, h) {
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-atop";
+  const g = c.createLinearGradient(0, 0, w * .3, h);
+  g.addColorStop(0, "#dfeaf040"); g.addColorStop(.45, "#00000000"); g.addColorStop(1, "#05080a80");
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  let n = 7;
+  for (let i = 0; i < 900; i++) { n = n * 16807 % 2147483647; const px = n % w; n = n * 16807 % 2147483647; c.fillStyle = i % 2 ? "#ffffff14" : "#0000002e"; c.fillRect(px, n % h, 2 + i % 5, 1 + i % 3); }
+  c.restore();
+}
 function pose(ctx, cle, r, tick, demi, haut, bas, tracer) {
   if (typeof OffscreenCanvas === "undefined") return false;
   const i = Math.floor(((tick * BASE / TAU) % 1 + 1) % 1 * POSES), k = cle + "|" + i;
@@ -245,6 +255,7 @@ function pose(ctx, cle, r, tick, demi, haut, bas, tracer) {
     const c = image.getContext("2d");
     c.translate(demi * FINESSE, haut * FINESSE);
     tracer(c, FINESSE, i / POSES * TAU / BASE);
+    matiere(c, image.width, image.height);
     poses.set(k, image);
   }
   ctx.drawImage(image, -demi * r, -haut * r, demi * 2 * r, (haut + bas) * r);
@@ -274,9 +285,9 @@ const DEBOUT = {
   reine(p, A, t) { DEBOUT.xeno(p, A, t); membre(p, A, .45, -2.7, .8, -2.45, 1.15, -2.65, true, .09); },
   humain(p, A, t) {
     const pas = Math.sin(t * .28) * .32, sol = A.tronc ? 1.75 : 0, k = A.k, T = A.tenue, y = v => v + sol; // tronc : posé au sol
-    if (!A.tronc) for (const s of [-1, 1]) { const d = pas * s, c = s < 0 ? A.fond : T; p.trait([-.02, -1.95, .1 + d * .6, -1, d, -.1], A.fond, .42); p.trait([-.02, -1.95, .1 + d * .6, -1, d, -.1], c, .3); p.trait([d - .05, -.05, d + .25, -.04], A.fond, .2); }
+    if (!A.tronc) for (const s of [-1, 1]) { const d = pas * s, c = s < 0 ? A.fond : A.bas ?? T; p.trait([-.02, -1.95, .1 + d * .6, -1, d, -.1], A.fond, .42); p.trait([-.02, -1.95, .1 + d * .6, -1, d, -.1], c, .3); p.trait([d - .05, -.05, d + .25, -.04], A.fond, .2); }
     else { p.oeuf(-.05, -.05, .75, .2, "#e9ecea90"); for (const X of [-.35, 0, .3]) p.trait([X * .6, y(-1.9), X * 1.6, -.02], "#eef1ef", .08); }
-    if (A.capuche) p.forme([.2, y(-3.35), -.5, y(-3.3), -.75, y(-1.2), .3, y(-1.2)], T, A.fond);
+    if (A.cape) p.forme([.2, y(-3.35), -.5, y(-3.3), -.75, y(-1.2), .3, y(-1.2)], T, A.fond);
     p.trait([.12, y(-2.95), .3, y(-2.4)], A.fond, .3);
     p.forme([-.38 * k, y(-3.15), .38 * k, y(-3.15), .32 * k, y(-1.85), -.3 * k, y(-1.85)], T, A.fond, .1);
     if (A.cotes) for (const v of [-2.95, -2.7, -2.45, -2.2]) p.trait([-.28 * k, y(v), .32 * k, y(v + .06)], A.clair, .06); // combinaison nervurée
@@ -284,10 +295,10 @@ const DEBOUT = {
     const X = A.arme ? .72 : .3, Y = A.arme ? -2.45 : -1.75;
     if (A.arme) { const L = A.lourd ? 1.75 : 1.5; p.trait([.1, y(-2.45), L, y(-2.6)], "#0c0f11", A.lourd ? .3 : .2); p.trait([.3, y(-2.5), L - .1, y(-2.63)], "#5a6266", .06); }
     p.trait([-.05, y(-3), .08, y(-2.4), X, y(Y)], A.fond, .32); p.trait([-.05, y(-3), .08, y(-2.4), X, y(Y)], T, .22); p.oeuf(X, y(Y), .11, .11, A.peau);
-    if (A.difforme) { p.oeuf(-.35, y(-2.9), .4, .35, A.peau, A.fond); p.oeuf(.25, y(-2.1), .22, .2, A.peau, A.fond); }
+    if (A.pioche) { p.trait([.05, y(-1.35), 1, y(-2.35)], "#7a5a3a", .11); p.trait([.72, y(-2.65), 1.02, y(-2.38), 1.12, y(-1.95)], "#b9bcb8", .13); }
     p.trait([.03, y(-3.2), .06, y(-3.4)], A.peau, .2);
     p.oeuf(.08, y(-3.62), .27, .32, A.peau, A.fond); p.trait([.24, y(-3.66), .3, y(-3.66)], A.fond, .07);
-    const c = A.casque ?? (A.capuche ? T : A.chauve ? null : A.cheveux ?? "#2a211b");
+    const c = A.casque ?? (A.chauve ? null : A.cheveux ?? "#2a211b");
     if (c) { p.forme([.34, y(-3.72), .24, y(-3.98), -.05, y(-4), -.26, y(-3.8), -.24, y(-3.45), -.08, y(-3.55), .02, y(-3.74)], c, A.fond, .06); if (A.casque) p.trait([.36, y(-3.72), -.1, y(-3.74)], A.clair, .07); }
     else p.oeuf(0, y(-3.8), .12, .07, "#ffffff80");
   }

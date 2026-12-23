@@ -88,7 +88,7 @@ export const TICK = 60, TILE = 32, COLS = 64, ROWS = 44, DURATION = 360;
 export const IDS = Object.freeze({hero:"colonial_marine_original",weapon:"weapon_m41a",stage:"original_outpost",warrior:"xeno_warrior_1986",hugger:"xeno_facehugger",egg:"xeno_ovomorph",chestburster:"xeno_chestburster",passive:"passive_cadence"});
 // Weapon profiles are fictional balancing values, not real firearm specifications.
 export const WEAPON_DEFS=Object.freeze({
-  weapon_m41a:{label:"M41A",mag:30,interval:14,reload:90,range:380,damage:8,bonus:3,passive:"passive_cadence",passiveLabel:"Cadence",evolution:"Salve de suppression"},
+  weapon_m41a:{label:"M41A",mag:99,interval:14,reload:150,range:380,damage:8,bonus:3,passive:"passive_cadence",passiveLabel:"Cadence",evolution:"Salve de suppression"},
   weapon_m56:{label:"M56",mag:60,interval:10,reload:135,range:410,damage:6,bonus:2,passive:"passive_stabilizer",passiveLabel:"Stabilisateur",evolution:"Tissage balistique"},
   weapon_m240:{label:"M240",mag:24,interval:18,reload:120,range:150,damage:10,bonus:3,passive:"passive_fuel",passiveLabel:"Réservoir",evolution:"Rideau incendiaire"},
   weapon_pistol:{label:"Pistolet de service",mag:12,interval:24,reload:60,range:310,damage:14,bonus:4,passive:"passive_precision",passiveLabel:"Précision",evolution:"Tir de couverture"},

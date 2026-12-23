@@ -175,6 +175,12 @@ export function restoreRun(raw){
     if (!Object.hasOwn(d,"operationStats")) d.operationStats=newOperationStats(false);
     require(validOperationStats(d.operationStats),"statistiques d'Opération");
   }
+  // v1.77 : le M41A passe de 30 à 99 coups. Un ancien chargeur (30 à 32 selon les charges tactiques) garde sa part de remplissage ;
+  // les contrôles stricts qui suivent valident ensuite la nouvelle capacité.
+  for(const [id,slot] of [[d.weaponId,d.p],...[...(Array.isArray(d.supportWeapons)?d.supportWeapons:[]),...(Array.isArray(d.montages)?d.montages:[])].map(w=>[w?.weaponId,w])]){
+    if(id!=="weapon_m41a"||!record(slot)||!integer(slot.ammo)||slot.ammo>slot.mag||![30,31,32].includes(slot.mag))continue;
+    slot.ammo=Math.round(slot.ammo/slot.mag*(slot.mag+69));slot.mag+=69;
+  }
   if(legacyPassives){
     // No general passives existed in v1.30. An unknown prehistory never grants immediate
     // recovery or another revival if a hand-edited legacy file contains the new perk.

@@ -31,7 +31,7 @@ Sur 94 créatures du registre, 17 n'avaient aucune image, ni Big Chap. En vue tr
 | Rôdeur (G21) | vert | rougeâtre | source |
 | Boiler (G13) | corps gonflé | carapace faible couverte de pustules d'acide | source |
 | Facehuggers | trois disques | huit doigts, queue, poches latérales | mémoire |
-| Rook (2024) | sprite de dessus seul | buste sans jambes, fluide blanc | mémoire |
+| Rook (2024) | sprite de dessus seul | buste sans jambes, chemise bleue (v1.77), fluide blanc | mémoire |
 
 Restent génériques, faute de source consultée : Titan, Lurker, Raven, et les tenues des humains hostiles. Leurs couleurs viennent du registre.
 
@@ -48,6 +48,6 @@ Le propriétaire a déclaré le 23 décembre 2026 disposer des autorisations exp
 ## Écarts connus, non traités
 
 - « Fidélité absolue » n'est pas atteinte : ces dessins sont stylisés, bien moins détaillés que les sprites peints, et la différence se voit quand les deux se côtoient.
-- Le chargeur du M41A tient 30 coups dans le jeu, contre 99 dans la fiche connue de l'arme (mémoire) : équilibrage, à trancher par le propriétaire.
+- Chargeur du M41A : tranché et réglé en v1.77, voir le [chapitre 214](214_V177_M41A_99_LOT_SPRITES.md).
 - Les créatures uniques en horde (Big Chap, Deacon) restent une convention assumée, voir LORE-11 au [chapitre 175](175_AUDIT_LORE_CONCEPT_V141.md).
 - Sprites peints manquants : Big Chap et les 17 créatures sans image, puis 33 vues de trois quarts.

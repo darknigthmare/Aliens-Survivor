@@ -25,6 +25,7 @@ import {INDIVIDUAL_SPRITES as V166} from "./individual-sprite-registry-v166.mjs"
 import {INDIVIDUAL_SPRITES as V167} from "./individual-sprite-registry-v167.mjs";
 import {INDIVIDUAL_SPRITES as V168} from "./individual-sprite-registry-v168.mjs";
 import {INDIVIDUAL_SPRITES as V169} from "./individual-sprite-registry-v169.mjs";
+import {INDIVIDUAL_SPRITES as V177} from "./individual-sprite-registry-v177.mjs";
 
 for (const id of Object.keys(V146)) {
   if (Object.hasOwn(V145, id)) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
@@ -121,5 +122,9 @@ for (const id of Object.keys(V169)) {
   if ([V145,V146,V147,V148,V149,V150,V151,V152,V153,V154,V155,V156,V157,V158,V159,V160,V161,V162,V163,V164,V165,V166,V167,V168].some(batch=>Object.hasOwn(batch,id))) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
 }
 
-export const INDIVIDUAL_SPRITES = Object.freeze({...V145, ...V146, ...V147, ...V148, ...V149, ...V150, ...V151, ...V152, ...V153, ...V154, ...V155, ...V156, ...V157, ...V158, ...V159, ...V160, ...V161, ...V162, ...V163, ...V164, ...V165, ...V166, ...V167, ...V168, ...V169});
-export const INDIVIDUAL_SPRITE_BATCHES = Object.freeze({145: V145, 146: V146, 147: V147, 148: V148, 149: V149, 150: V150, 151: V151, 152: V152, 153: V153, 154: V154, 155: V155, 156: V156, 157: V157, 158: V158, 159: V159, 160: V160, 161: V161, 162: V162, 163: V163, 164: V164, 165: V165, 166: V166, 167: V167, 168: V168, 169: V169});
+for (const id of Object.keys(V177)) {
+  if ([V145,V146,V147,V148,V149,V150,V151,V152,V153,V154,V155,V156,V157,V158,V159,V160,V161,V162,V163,V164,V165,V166,V167,V168,V169].some(batch=>Object.hasOwn(batch,id))) throw new Error(`Sprite addendum would replace an existing ID: ${id}`);
+}
+
+export const INDIVIDUAL_SPRITES = Object.freeze({...V145, ...V146, ...V147, ...V148, ...V149, ...V150, ...V151, ...V152, ...V153, ...V154, ...V155, ...V156, ...V157, ...V158, ...V159, ...V160, ...V161, ...V162, ...V163, ...V164, ...V165, ...V166, ...V167, ...V168, ...V169, ...V177});
+export const INDIVIDUAL_SPRITE_BATCHES = Object.freeze({145: V145, 146: V146, 147: V147, 148: V148, 149: V149, 150: V150, 151: V151, 152: V152, 153: V153, 154: V154, 155: V155, 156: V156, 157: V157, 158: V158, 159: V159, 160: V160, 161: V161, 162: V162, 163: V163, 164: V164, 165: V165, 166: V166, 167: V167, 168: V168, 169: V169, 177: V177});

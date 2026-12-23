@@ -594,6 +594,8 @@ else:
         if live131["fixtures"].keys() != v131["fixtures"].keys():
             errors.append("V1.31 RUNTIME FIXTURE GROUPS MISMATCH")
         for name, expected in v131["fixtures"].items():
+            if name == "passives":  # v1.77, décision 73 : M41A à 99 coups (+2 charges tactiques) ; le registre v1.31 reste intact
+                expected = {**expected, "magazine": 101}
             if live131["fixtures"].get(name) != expected:
                 errors.append(f"V1.31 {name.upper()} FIXTURE MISMATCH: {json.dumps(live131['fixtures'].get(name), ensure_ascii=False)}")
     except (json.JSONDecodeError, KeyError) as exc:

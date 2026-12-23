@@ -32,7 +32,7 @@ test("chain selection is deterministic, includes the exact 160px link, and never
 test("support IEM uses its own evolved state and preserves the chain through a save",()=>{
   const s=quiet("weapon_m41a",false);s.p.reload=9999;assert(equipWeapon(s,emp));const slot=s.supportWeapons.find(w=>w.weaponId===emp);slot.evolved=true;
   const first=enemy(s,"security_synth",180),second=enemy(s,"security_synth",330);step(s);
-  assert(first.stunUntil>s.tick&&second.stunUntil>s.tick);assert.equal(slot.ammo,1);assert.equal(s.p.ammo,30);
+  assert(first.stunUntil>s.tick&&second.stunUntil>s.tick);assert.equal(slot.ammo,1);assert.equal(s.p.ammo,99);
   assert.equal(serializeRun(restoreRun(serializeRun(s))),serializeRun(s));
 });
 test("synthetic roster attacks are interrupted without damaging their bodies",()=>{

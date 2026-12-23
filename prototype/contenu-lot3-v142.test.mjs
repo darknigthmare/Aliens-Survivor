@@ -116,7 +116,7 @@ test("Archives : bande propre du second tirage, après 5 min, toutes les castes 
 });
 
 test("Archives, partie réelle : aucune caste du lot avant 5 min, au moins une ensuite, sauvegarde relue", () => {
-  const s = create(21, "weapon_m41a", "mission_salvage");
+  const s = create(22, "weapon_m41a", "mission_salvage"); // v1.77 : la graine 21 n’en tire aucune avec le chargeur de 99 coups
   const before = new Set(), after = new Set();
   while (s.tick < 480 * TICK && s.state !== "dead" && s.state !== "won") {
     step(s); keep(s);

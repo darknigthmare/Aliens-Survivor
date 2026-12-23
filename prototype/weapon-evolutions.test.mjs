@@ -11,7 +11,7 @@ function ticks(s,n,input={}){for(let k=0;k<n;k++)step(s,input);}
 
 test('M41A fan rounds each pierce once, never hit the same body twice, and resume after the first hit',()=>{
  const s=setup('weapon_m41a'),targets=[80,125,170].map(d=>enemy(s,s.p.x+d,s.p.y));step(s);
- assert.equal(s.bullets.length,3);assert.equal(s.p.ammo,29);assert.equal(new Set(s.bullets.map(b=>b.vy)).size,3);
+ assert.equal(s.bullets.length,3);assert.equal(s.p.ammo,98);assert.equal(new Set(s.bullets.map(b=>b.vy)).size,3);
  assert.ok(s.bullets.every(b=>b.pierce===1&&b.hitIds.length===0));
  s.bullets=s.bullets.filter(b=>Math.abs(b.vy)<1e-8);s.p.cooldown=1000;
  while(!s.bullets[0].hitIds.length)step(s);
@@ -103,7 +103,7 @@ test('evolution save validators reject recursive fragments, impossible smartgun 
 test('evolved ballistic volleys obey the projectile cap without consuming a partial volley',()=>{
  const s=setup('weapon_m41a');enemy(s,s.p.x+100,s.p.y);
  s.bullets=Array.from({length:1499},()=>({x:s.p.x,y:s.p.y,vx:0,vy:0,damage:0,life:100}));step(s);
- assert.equal(s.p.ammo,30);assert.equal(s.bullets.length,1499);
+ assert.equal(s.p.ammo,99);assert.equal(s.bullets.length,1499);
 });
 
 test('new VFX are separate effects, skip inactive sources and respect reduced motion without changing state',()=>{
@@ -132,7 +132,7 @@ test('grenade fragment kills count as explosive once and corrupt recursive child
 test('shared projectile budget also protects secondary weapons and sentries from overflow',()=>{
  const s=setup('weapon_m41a');assert.ok(equipWeapon(s,'weapon_m56'));assert.ok(equipWeapon(s,'weapon_grenades'));
  enemy(s,s.p.x+100,s.p.y);assert.ok(deploy(s));s.bullets=Array.from({length:1500},()=>({x:s.p.x,y:s.p.y,vx:0,vy:0,damage:0,life:100}));
- step(s);assert.equal(s.bullets.length,1500);assert.equal(s.p.ammo,30);assert.equal(s.supportWeapons[0].ammo,60);assert.equal(s.supportWeapons[1].ammo,3);assert.equal(s.sentries[0].ammo,45);
+ step(s);assert.equal(s.bullets.length,1500);assert.equal(s.p.ammo,99);assert.equal(s.supportWeapons[0].ammo,60);assert.equal(s.supportWeapons[1].ammo,3);assert.equal(s.sentries[0].ammo,45);
 });
 
 
