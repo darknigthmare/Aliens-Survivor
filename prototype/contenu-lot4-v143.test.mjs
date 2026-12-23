@@ -190,7 +190,7 @@ for (const id of LOT4_ARMES_IDS) {
     assert.equal(back.weaponId, id); assert.equal(serializeRun(back), serializeRun(s));
     const {ctx, calls} = recorder();
     assert.equal(drawLot4Arme(ctx, s), true);
-    assert.ok(calls.filter(c => c === "rect").length >= 6 && !calls.includes("drawImage"), id + " : profil à plusieurs pièces");
+    assert.ok(calls.filter(c => c === "fill").length >= 20 && !calls.includes("drawImage"), id + " : profil à plusieurs pièces");
     assert.equal(drawLot4Arme(ctx, {weaponId: "weapon_m41a", p: s.p}), false);
   });
 }

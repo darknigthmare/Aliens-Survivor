@@ -55,7 +55,13 @@ test("armes : chaque arme ajoutée depuis la v1.25 a un profil compact ; la dota
   for (const id of Object.keys(WEAPON_DEFS)) assert.equal(Object.hasOwn(PROFILS_ARMES, id), !base.includes(id), id);
   for (const id of [...Object.keys(NEW_WEAPON_DEFS), ...ARMES_V142_IDS]) assert.ok(PROFILS_ARMES[id].length >= 3, id);
   assert.equal(new Set(Object.values(PROFILS_ARMES).map(p => JSON.stringify(p))).size, Object.keys(PROFILS_ARMES).length, "aucun profil en double");
-  for (const [id, pieces] of Object.entries(PROFILS_ARMES)) assert.ok(pieces.every(([a, l, e, y]) => a >= 0 && a + l <= 25.5 && Math.abs(y) + e / 2 <= 6), id);
+  for (const id of Object.keys(PROFILS_ARMES)) { // silhouette finie, dans le cadre de l'image mise en cache
+    const {ctx, appels} = toile(); dessinerProfilArme(ctx, id, 0);
+    const xy = appels.filter(a => a[0] === "moveTo" || a[0] === "lineTo");
+    assert.ok(xy.length > 40 && xy.every(([, x, y]) => x >= -.5 && x <= 26 && Math.abs(y) <= 7), id + " " + xy.find(([, x, y]) => !(x >= -.5 && x <= 26 && Math.abs(y) <= 7)));
+  }
+  const sens = cap => { const {ctx, appels} = toile(); dessinerProfilArme(ctx, "weapon_m42a", 5, cap); return appels.some(a => a[0] === "scale" && a[2] < 0); };
+  assert.deepEqual([0, 1, Math.PI, -2].map(sens), [false, false, true, true], "poignée vers le bas des deux côtés");
   assert.equal(dessinerProfilArme(toile().ctx, "weapon_m41a", 5), false);
   assert.equal(drawArmeProfil(toile().ctx, {weaponId: "weapon_ithaca37", p: {x: 1, y: 2, r: 8, angle: 0}}), true);
   assert.equal(drawArmeProfil(toile().ctx, {weaponId: "weapon_m41a", p: {x: 1, y: 2}}), false);

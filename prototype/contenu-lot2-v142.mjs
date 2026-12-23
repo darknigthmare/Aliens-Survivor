@@ -132,7 +132,7 @@ export function drawLot2Arme(ctx, run) {
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);
-  dessinerProfilArme(ctx, run.weaponId, (p.r ?? 8) * .6); // v1.76
+  dessinerProfilArme(ctx, run.weaponId, (p.r ?? 8) * .6, cap); // v1.76
   ctx.restore();
   return true;
 }

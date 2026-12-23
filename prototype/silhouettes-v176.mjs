@@ -2,6 +2,7 @@
 // Remplace, quand aucun sprite n'existe pour la vue demandée, les polygones BLOCKOUT et la silhouette unique.
 // Tracés originaux : aucun photogramme ni modèle copié. Chaque trait distinctif porte sa source dans
 // docs/bible/213_V176_FIDELITE_FRANCHISE.md ; « verifie: false » = de mémoire, à contrôler sur l'œuvre.
+import {contextProjection, groundScale} from "./mission-projection.mjs";
 const TAU = Math.PI * 2;
 
 // Champs : corps (plan général), peau/clair/fond (couleurs), tete (dome, nervure, crete, pointe, crane, lisse),
@@ -472,85 +473,143 @@ export function dessinerAnatomie(ctx, id, r, tick) {
   return true;
 }
 
-// ---- Armes : profil en pièces [début, longueur, hauteur, décalage, couleur], en px, canon vers +x -------------
-const N = "#171b1d", A = "#4b5459", G = "#838d91", B = "#7b4d2c", K = "#5d6650", O = "#c9672b", J = "#d8a52c", R = "#a3372c";
-const fusil = (c, crosse, long, plus = []) => [[0, 5, 3, 0, crosse], [4, 9, 4, 0, c], [12, long - 12, 1.6, -.4, N], ...plus];
-const flamme = (c, long, plus = []) => [[0, 5, 2.6, 0, N], [4, 8, 4.2, 0, c], [12, long - 12, 2, 0, A], [long - 1, 2.4, 3.4, 0, N], ...plus];
-const poing = (c, long, plus = []) => [[0, 3, 3.6, .8, N], [1, long - 1, 2.4, -.4, c], [3, 1.6, 1, 1.2, N], ...plus];
+// ---- Armes : silhouettes en pièces, en px, crosse à x = 0, canon vers +x, y positif vers le bas -------------
+// p polygone à arêtes biseautées · t cylindre · b bagues · e fente sombre · v vis · o lentille · l tige ou tuyau · g lueur
+const N = "#1d2225", A = "#4b5459", G = "#838d91", B = "#7b4d2c", K = "#5d6650", O = "#c9672b", J = "#d8a52c", R = "#a3372c";
+const poly = (c, ...pts) => ["p", c, pts], tube = (c, a, b, y, r, r2 = r) => ["t", c, a, b, y, r, r2], bagues = (a, b, y, r, n) => ["b", a, b, y, r, n];
+const fente = (x, y, l, h = .5) => ["e", x, y, l, h], vis = (x, y) => ["v", x, y], verre = (c, x, y, r) => ["o", c, x, y, r];
+const tige = (c, w, ...pts) => ["l", c, w, pts], lueur = (c, x, y, r) => ["g", c, x, y, r];
+const boite = (c, a, b, h, d, y = -.3) => poly(c, a, y - h + .4, a + .6, y - h, b - .8, y - h, b, y - h + .8, b, y + d, a, y + d); // boîtier à angles abattus
+const poignee = (x, y, c = N) => [tige(N, .4, x + 2, y + .2, x + 2.5, y + 1.7, x + 4.2, y + 1.6, x + 4.5, y), tige(G, .3, x + 3, y, x + 2.8, y + 1), poly(c, x, y - .3, x + 2.2, y - .3, x + 1.5, y + 3.3, x - .9, y + 3.1)];
+const crosse = (c, a = 0, b = 5.5) => [poly(c, a, -1.5, b, -1.4, b, .8, a + 2.6, 1.2, a + .6, 2.8, a, 2.8), poly(N, a, -1.6, a + .8, -1.6, a + .8, 2.9, a, 2.9)];
+const crosseFil = (b, a = 0) => [tige(A, .7, b, -1, a + .5, -1, a + .5, 2.3, b, .6), tige(N, 1, a + .5, -1.2, a + .5, 2.4)];
+const chargeur = (x, y, h, w = 2.2, d = 0, c = A) => [poly(c, x, y, x + w, y, x + w + d, y + h, x + d, y + h), tige(N, .25, x + w * .35 + d * .2, y + 1, x + w * .35 + d * .8, y + h - .6), tige(N, .25, x + w * .7 + d * .2, y + 1, x + w * .7 + d * .8, y + h - .6)];
+const courbe3 = (x, y, h, w = 2.4, c = N) => [poly(c, x, y, x + w, y, x + w + .5, y + h * .5, x + w + 1.7, y + h, x + 1.4, y + h + .3, x + .3, y + h * .55), tige(G, .2, x + .5, y + h * .4, x + w + .3, y + h * .35), tige(G, .2, x + 1, y + h * .75, x + w + .8, y + h * .7)]; // chargeur courbe
+const lunette = (a, b, y = -3.6) => [poly(N, a + 1.6, y, a + 2.5, y, a + 2.5, y + 1.9, a + 1.6, y + 1.9), poly(N, b - 3, y, b - 2.1, y, b - 2.1, y + 1.9, b - 3, y + 1.9), tube(A, a, b, y, .6), tube(N, a, a + 1.5, y, .85), tube(N, b - 1.9, b, y, .7, 1.1), poly(N, (a + b) / 2 - .5, y - 1.1, (a + b) / 2 + .5, y - 1.1, (a + b) / 2 + .5, y, (a + b) / 2 - .5, y), verre("#8fc7e4", b - .2, y, .7)];
+const canon = (a, b, y = -.6, r = .6, c = A) => tube(c, a, b, y, r), frein = (b, y = -.6, r = .95) => [tube(N, b - 2.4, b, y, r), fente(b - 1.8, y - .2, .4, .6), fente(b - 1, y - .2, .4, .6)];
+const guidon = (x, y) => poly(N, x, y, x + .4, y - 1.3, x + .9, y - 1.3, x + 1.1, y), rail = (a, b, y) => [poly(N, a, y - .6, b, y - .6, b, y, a, y), bagues(a, b, y - .3, .3, Math.round(b - a))];
+const revolver = (c, long, y = -1) => [...poignee(1, .4, B), tube(c, 5.5, long, y, .75), poly(c, 1.2, y - .8, 7.5, y - 1, 7.5, y + 1.9, 2.4, y + 1.9), tube(G, 3.4, 6.2, y + .3, 1.35), bagues(3.4, 6.2, y + .3, 1.35, 4), poly(N, .8, y - 1.5, 1.6, y - 1.5, 2, y, 1.2, y), guidon(long - 1.3, y - .7)];
+const pistolet = (c, long, p = N, y = -1) => [...poignee(1.4, .4, p), poly(N, 1, y + .3, long - 1, y + .3, long - 1.2, y + 1.6, 1, y + 1.6), poly(c, .8, y - 1.3, long, y - 1.2, long, y + .6, .8, y + .6), fente(long * .5, y - 1, 1.8, .6), bagues(1.2, 2.8, y - .3, .8, 4), guidon(long - 1.2, y - 1)];
+const lanceFlammes = (c, reservoir, long, plus = []) => [...poignee(3.6, 1.2), tige(N, .55, 6, 3.2, 3.2, 4.4, 1.2, 2.4, 1, .4), tube(reservoir, 6.4, 12.6, 3.3, 1.5), tube(N, 6, 6.9, 3.3, 1.2), tube(N, 12.1, 13, 3.3, 1), boite(c, 3, 12, 1.6, 1.8), tube(G, 11.6, long - 1.6, -.5, .7), tube(N, 13.2, long - 3.4, -.5, 1.15), bagues(13.2, long - 3.4, -.5, 1.15, 5), tube(N, long - 2, long, -.5, .9, 1.6), tige(A, .35, 12, 1.3, long - 1.2, 1.1), lueur("#ffb35a", long - .8, 1, 1), verre("#e8e2c8", 5, -.6, .8), ...plus];
+const pompe = (c, bois, long, garde = B) => [canon(8, long, -1.1, .65, c), tube(A, 8, long - 2.5, .4, .55), tube(garde, 10, 14.6, .5, 1.15), bagues(10.2, 14.4, .5, 1.15, 6), boite(c, 4, 9.4, 1.6, 1.9), fente(5.8, -.9, 2.2, .7), vis(4.8, 1), vis(8.6, 1), tige(N, .4, 5.2, 1.6, 5.6, 3, 7.4, 3, 7.8, 1.6), guidon(long - 1.2, -1.6), ...bois];
 export const PROFILS_ARMES = Object.freeze({
   // Aliens (1986) et équipement des Marines
-  weapon_ithaca37: [[0, 4, 3, .6, B], [4, 5, 3.4, 0, N], [9, 10, 1.7, -.7, A], [10, 5, 2.4, .9, B]], // canon et crosse courts, garde-main en bois
-  weapon_u1_launcher: [[0, 4, 2.6, 0, N], [4, 5, 3.6, 0, A], [9, 6, 3.4, 0, K], [10, 3, 4.2, 0, N]],
-  weapon_m42a: fusil(K, K, 24, [[6, 6, 1.8, -2.6, N], [22, 3, 2.4, -.4, N]]),
-  weapon_m83_sadar: [[0, 22, 5, 0, K], [0, 1.6, 6, 0, N], [20.5, 1.6, 6, 0, N], [8, 3, 3, 3.4, N], [11, 3, 2, -3.2, N]],
-  weapon_m41ae2: fusil(K, N, 22, [[8, 6, 5, 0, A], [15, 1, 5, 0, N]]),
-  weapon_combat_knife: [[0, 4, 2.2, 0, N], [4, 1, 4.4, 0, A], [5, 7, 2, 0, G], [11.5, 1.6, 1, .4, "#dbe2e4"]],
-  weapon_backup_pistol: poing(A, 9),
-  weapon_hand_welder: [[0, 6, 3, 0, J], [6, 3, 2, 0, A], [9, 2, 1.2, 0, G], [11, 1.4, 1.6, 0, "#a9e4ff"]],
-  weapon_power_loader: [[0, 9, 8, 0, J], [2, 1.6, 8, 0, N], [5.2, 1.6, 8, 0, N], [9, 6, 2.4, -3, A], [9, 6, 2.4, 3, A], [14, 1.6, 3.4, -2.2, N], [14, 1.6, 3.4, 2.2, N]],
+  weapon_ithaca37: pompe("#3a4145", [poly(B, 0, 1.6, 4.4, -1.6, 5, .9, 3.2, 1.8, 1.6, 4, .2, 3.6)], 18), // canon court, crosse réduite à une poignée de bois
+  weapon_u1_launcher: [...crosseFil(4.5), ...poignee(4, 1.3), boite(A, 3.6, 8, 1.7, 1.8), tube(K, 7.6, 16.5, -.2, 1.9), tube(N, 15.6, 17, -.2, 2.2), bagues(9, 14.5, -.2, 1.9, 4), poly(N, 10, 1.6, 12, 1.6, 11.6, 4.6, 9.8, 4.6), poly(N, 7.4, -2.2, 8, -3.8, 8.6, -3.8, 9, -2.2), vis(5, .6)],
+  weapon_m42a: [...crosse(K), poly(K, 1.4, -2.2, 4.4, -2.2, 4.4, -1.3, 1.4, -1.3), ...poignee(5.2, 1.2), ...chargeur(9.6, 1.2, 2.6, 2.8), boite(K, 4.6, 13, 1.5, 1.7), poly(K, 12.6, -1.4, 17, -1, 17, .8, 12.6, 1.3), canon(16.6, 24.4), ...frein(25, -.6, .85), ...lunette(5.6, 13), tige(A, .45, 16, .8, 18.4, 4.6), fente(8.4, -.9, 2)],
+  weapon_m83_sadar: [...poignee(7.6, 2), tube(K, .6, 21.6, -.3, 2.2), tube(N, 0, 1.8, -.3, 2.9, 2.4), tube(N, 20, 22, -.3, 2.4, 2.8), bagues(4, 18, -.3, 2.2, 3), poly(N, 12, 1.7, 14, 1.7, 13.6, 4.4, 11.8, 4.4), poly(A, 9, -2.4, 9, -4.6, 12, -4.6, 12.6, -2.4), verre("#8fc7e4", 11.9, -3.6, .6), poly(J, 15.4, -1.2, 17, -1.2, 17, .4, 15.4, .4), verre("#30363a", 21.8, -.3, 1.7)],
+  weapon_m41ae2: [...crosseFil(5), ...poignee(4.6, 1.5), poly(N, 8, 1.4, 13, 1.4, 13, 5, 8.6, 5), vis(9.4, 4), vis(12.2, 4), boite(K, 4, 12.6, 2, 1.8), poly(A, 12, -2, 17.6, -1.8, 17.6, 1.2, 12, 1.4), bagues(12.8, 17, -.4, 1.4, 5), canon(17.4, 22, -.8, .75), ...frein(23, -.8, 1.15), tige(A, .5, 16.6, 1, 18.6, 5), tige(A, .5, 16.6, 1, 15.6, 5), ...rail(5, 11.6, -2.2), fente(6.6, -1, 2.6, .8)],
+  weapon_combat_knife: [poly(N, 0, -.9, .8, -1.2, 4.6, -.9, 4.6, .9, .8, 1.2, 0, .9), bagues(.9, 4.4, 0, 1, 6), poly(A, 4.5, -2, 5.3, -2, 5.3, 2, 4.5, 2), poly("#aab4b8", 5.2, -1, 10.4, -1, 13.4, .5, 11.6, 1.1, 5.2, 1.1), tige("#e9eff1", .3, 5.4, .9, 11.6, .9, 13.2, .5), fente(6, -.4, 4, .35)],
+  weapon_backup_pistol: pistolet("#3d4549", 9),
+  weapon_hand_welder: [...poignee(2.2, 1.2), tube(J, .8, 7, -.2, 1.6), bagues(1.6, 5, -.2, 1.6, 3), tube(N, 0, 1.2, -.2, 1.8), tube(G, 6.8, 10, -.2, .9, .5), tube(A, 9.6, 11.6, -.2, .5), tige(N, .5, .6, .8, -0, 3, 1.4, 5), lueur("#a9e4ff", 11.9, -.2, 1.3), verre("#e6f8ff", 11.9, -.2, .45)],
+  weapon_power_loader: [boite(J, 0, 9, 3.6, 4.2), poly(N, 1.4, -3.9, 2.8, -3.9, 5, 3.9, 3.6, 3.9), poly(N, 5, -3.9, 6.4, -3.9, 8.6, 3.9, 7.2, 3.9), tube(A, 8.6, 11, 0, 1.8), verre(G, 10.6, 0, 1.5), poly(J, 10, -1.4, 12.4, -4.6, 17, -4.6, 18, -2.2, 16.6, -3, 13, -2.8, 12, -.4), poly(J, 10, 1.4, 12.4, 4.6, 17, 4.6, 18, 2.2, 16.6, 3, 13, 2.8, 12, .4), tube(G, 7.6, 12.6, -2.2, .4), tube(G, 7.6, 12.6, 2.2, .4), vis(12.8, -3.7), vis(12.8, 3.7)], // pince hydraulique
   // Alien (1979)
-  weapon_nostromo_incinerator: flamme("#6a6d62", 19, [[5, 7, 2.6, 3, "#8a8d80"], [17, 1.4, 1.4, 2, O]]),
-  weapon_cattle_prod: [[0, 6, 2.8, 0, A], [6, 13, 1.2, 0, G], [18.5, 2.4, .8, -1.1, J], [18.5, 2.4, .8, 1.1, J]], // deux électrodes
-  weapon_harpoon_gun: [[0, 4, 3, .6, N], [3, 10, 3.2, 0, "#b7b08f"], [13, 7, 1, 0, G], [19, 2, 2.6, 0, G]],
+  weapon_nostromo_incinerator: lanceFlammes("#6a6d62", "#8a8d80", 20, [...crosseFil(3.4), poly("#6a6d62", 6, -2, 6.8, -3.6, 10, -3.6, 10.8, -2)]),
+  weapon_cattle_prod: [tube(N, 0, 6, 0, 1.4), bagues(.6, 5.6, 0, 1.4, 6), tube(J, 5.8, 7.4, 0, 1.5), tube("#a9aea8", 7.2, 18, 0, .65), tube(N, 17.4, 19, 0, 1.1), tige(J, .45, 18.8, -.6, 20.4, -1.5, 21.4, -1.3), tige(J, .45, 18.8, .6, 20.4, 1.5, 21.4, 1.3), tige("#bfe9ff", .3, 21.4, -1.2, 20.9, -.4, 21.7, .2, 21.3, 1.2), lueur("#bfe9ff", 21.3, 0, 1.4), tige(R, .35, 7, 1, 12, 1.5, 17.6, .7)], // deux électrodes
+  weapon_harpoon_gun: [...poignee(3, 1.3, B), ...crosse("#b7b08f", 0, 4), boite("#b7b08f", 3, 12, 1.5, 1.6), tube(N, 11.6, 14.4, -.4, 1.1), tige(A, .4, 4.4, 2.2, 12.8, 2.2, 13.4, .6), verre(A, 7.6, 2.9, 1.5), verre(N, 7.6, 2.9, .6), tube(G, 13.6, 21, -.4, .35), poly(G, 20.4, -.9, 23.4, -.4, 20.4, .1), tige(G, .35, 21.2, -.4, 19.6, -1.8), tige(G, .35, 21.2, -.4, 19.6, 1), fente(6, -1, 3)],
   // Alien³ (1992) : aucune arme à feu
-  weapon_fiorina_torch: [[0, 12, 1.8, 0, B], [12, 4, 3.4, 0, "#5b4a3b"], [15, 3, 3.8, 0, O], [17, 2, 2, 0, "#ffd37a"]],
-  weapon_fiorina_axe: [[0, 15, 1.7, 0, B], [13, 3.4, 6.4, 1, R], [13.4, 2.6, 1.4, 4.4, G]],
-  weapon_fiorina_lead: [[0, 11, 1.4, 0, A], [11, 6, 6, 0, N], [12, 4, 4, 0, "#ff9c3a"]], // poche de coulée
+  weapon_fiorina_torch: [tube(B, 0, 12.6, 0, .8, 1), tige("#c2a880", .5, 3, -.8, 3.8, .8, 4.6, -.8, 5.4, .8), poly("#6b5846", 12, -1.4, 13.6, -1.9, 16.4, -1.8, 17, 0, 16.4, 1.8, 13.6, 1.9, 12, 1.4), tige("#3a2d22", .4, 13, -1.6, 14, 1.7), tige("#3a2d22", .4, 14.8, -1.7, 15.6, 1.7), lueur("#ff8a2e", 18.4, 0, 3.4), poly(O, 15.8, -1.6, 18, -2.6, 18.8, -1.4, 21.4, -.6, 19.4, .3, 20.4, 1.7, 17.6, 1.7), poly("#ffd37a", 16.2, -.7, 19, -.4, 17.4, .9)],
+  weapon_fiorina_axe: [poly(B, 0, -.5, 1, -.9, 6, -.6, 16.6, -.7, 16.6, .7, 6, .7, 1, 1.2, 0, 1), poly(R, 13.2, -1.3, 13.6, -3.4, 14.4, -3.6, 16.6, -1.3, 16.8, 1.4, 18, 4, 16, 5.2, 13.6, 5.1, 12.2, 3.8, 13.2, 1.4), poly("#c9d0d2", 18, 4, 16, 5.6, 13.6, 5.6, 12, 4, 13.8, 4.6, 16, 4.6), tube(N, 0, 1.2, .2, 1.1), vis(15, 0)], // pic d'un côté, tranchant de l'autre
+  weapon_fiorina_lead: [tube(A, 0, 12, 0, .6), tube(N, 0, 4, 0, .9), tige(A, .5, 11.4, 0, 12.4, -3, 17, -3, 18, -.8), lueur("#ff7a22", 15, -.8, 3.4), poly("#33383a", 11.6, -1.4, 18.4, -1.4, 17.6, 2.6, 16.2, 3.8, 13.8, 3.8, 12.4, 2.6), poly("#ff9c3a", 11.8, -1.8, 19, -1.8, 18.2, -.8, 12.2, -.8), poly("#ffe08a", 13, -1.6, 16, -1.6, 15.4, -1.1, 13.4, -1.1), tige("#ff9c3a", .5, 18.8, -1.2, 19.4, .8, 19.2, 2.4)], // poche de coulée
   // Alien Resurrection (1997)
-  weapon_johner_gun: [[0, 4, 3.2, .4, B], [4, 5, 4, 0, A], [9, 9, 1.4, -1, G], [9, 9, 1.4, 1, G]],
-  weapon_auriga_pistol: poing(G, 10),
-  weapon_christie_sleeve_guns: [[0, 7, 1.8, -2.6, G], [0, 7, 1.8, 2.6, G], [0, 3, 2.6, -2.6, N], [0, 3, 2.6, 2.6, N]],
-  weapon_auriga_rifle: fusil("#4c565c", N, 19, [[6, 5, 1.4, -2.6, N]]),
-  weapon_auriga_flamethrower: flamme("#53595c", 18, [[5, 6, 2.4, 3, O]]),
+  weapon_johner_gun: [...poignee(3.2, 1.4, B), poly(B, 0, -.6, 4, -1.5, 4.6, 1, 2.8, 1.6, .6, 3, 0, 2.6), tube(G, 8.4, 19, -1.5, .75), tube(G, 8.4, 19, .4, .75), poly(N, 13, -2.4, 14, -2.4, 14, 1.3, 13, 1.3), tube(N, 18, 19.2, -1.5, .95), tube(N, 18, 19.2, .4, .95), boite(A, 4, 9.4, 2, 2), verre(G, 6.6, .2, 1.2), vis(6.6, .2), tige(G, .45, 4.4, -2.2, 3.6, -3.4)],
+  weapon_auriga_pistol: [...pistolet(G, 10.4, "#3a4043"), poly("#3a4043", 5.6, .6, 9.4, .6, 9.2, 2.2, 5.8, 2.2), verre(R, 9.3, 1.4, .4)],
+  weapon_christie_sleeve_guns: [-2.7, 2.7].flatMap(y => [tige(A, .5, 0, y, 4, y), poly(N, 1, y - 1.2, 4.6, y - 1.2, 4.6, y + 1.2, 1, y + 1.2), poly(G, 3.6, y - 1, 8.4, y - .9, 8.4, y + .6, 3.6, y + .8), fente(5.4, y - .5, 1.4), tube(N, 8.2, 9.2, y - .2, .5), tige(J, .35, 1.6, y + 1.1, 1.6, y - 1.1)]), // rails d'avant-bras
+  weapon_auriga_rifle: [...crosse("#3d464b", 0, 5), ...poignee(5, 1.4), ...courbe3(9.4, 1.4, 3.6), boite("#4c565c", 4.6, 12.4, 1.8, 1.8), poly("#3d464b", 12, -1.9, 16, -1.5, 16, 1, 12, 1.4), fente(12.8, -.6, .9, 1.2), fente(14.3, -.6, .9, 1.2), canon(15.8, 19), ...frein(19.8), poly(N, 5.6, -2.1, 6.4, -4, 11, -4, 11.8, -2.1), fente(7, -3.3, 3.4, .6), fente(7, -1, 2.4)],
+  weapon_auriga_flamethrower: lanceFlammes("#53595c", O, 19, [tube(O, 6.4, 12.6, 4.7, .9), poly(N, 4, -2, 4.8, -3.4, 11, -3.4, 11.8, -2)]),
   // Prometheus (2012), Covenant (2017)
-  weapon_prometheus_carbine: fusil("#c4c8c5", N, 18, [[5, 6, 1, -1, O]]),
-  weapon_prometheus_flamethrower: flamme("#c8cbc7", 19, [[4, 7, 2.6, 3, "#e0e2de"], [8, 1.4, 4.2, 0, O]]),
-  weapon_covenant_rifle: fusil("#3c4346", N, 19, [[6, 5, 1.6, -2.6, A]]),
+  weapon_prometheus_carbine: [poly("#c4c8c5", 0, -1.6, 5.4, -1.6, 5, .6, 3.6, .8, 2.6, 2.6, 0, 2.6), fente(1.6, -.4, 2, 1.2), ...poignee(5.2, 1.3), ...chargeur(9, 1.2, 3.2, 2.2, .5, N), poly("#d4d8d5", 4.8, -2.2, 13.6, -2.2, 16, -.8, 16, .8, 12, 1.6, 4.8, 1.6), poly(O, 6, -1.4, 10.6, -1.4, 10.2, -.8, 6, -.8), canon(15.6, 18.6, -.2), ...frein(19, -.2, .85), poly(N, 6.4, -2.3, 7, -3.4, 10, -3.4, 10.6, -2.3), verre("#7fd0f2", 13, -.4, .5)],
+  weapon_prometheus_flamethrower: lanceFlammes("#c8cbc7", "#e0e2de", 20, [poly(O, 7.8, -1.8, 9.2, -1.8, 9.2, 1.4, 7.8, 1.4), poly("#c8cbc7", 0, -1.4, 3.4, -1.4, 3.4, .9, 1.4, 2.4, 0, 2.4)]),
+  weapon_covenant_rifle: [...crosse("#30363a", 0, 5), ...poignee(5, 1.4), ...chargeur(9.2, 1.4, 3.6, 2.4, .9, "#2a3033"), boite("#3c4346", 4.6, 11.8, 1.8, 1.8), poly("#30363a", 11.4, -1.7, 17, -1.7, 17, .9, 11.4, 1.3), bagues(12, 16.6, -.4, 1.1, 6), canon(16.8, 19.4), ...frein(20.2, -.6, .8), ...rail(5.2, 16.6, -2), ...lunette(6, 10.8, -4), poly(N, 13, 1, 14.2, 1, 13.8, 3.6, 12.8, 3.6)],
   // Alien: Isolation (2014)
-  weapon_seegson_revolver: [[0, 3, 3.4, 1, B], [3, 3, 3.8, 0, A], [6, 5, 1.6, -.8, G]],
-  weapon_bolt_gun: [[0, 4, 3.4, .6, N], [4, 7, 4.4, 0, J], [11, 5, 2.4, 0, A], [15.5, 1.6, 1.2, 0, G]],
-  weapon_sevastopol_shotgun: [[0, 5, 3, .6, B], [5, 4, 3.4, 0, A], [9, 9, 1.7, -.7, N], [10, 5, 2.4, .9, B]],
-  weapon_sevastopol_flamethrower: flamme("#8d7b5c", 17, [[5, 6, 2.6, 3, O]]),
-  weapon_maintenance_jack: [[0, 5, 2.8, 0, J], [1.4, 1, 2.8, 0, N], [5, 9, 1.8, 0, A], [13.5, 3, 5, 0, G]],
-  weapon_ion_torch: [[0, 5, 3.4, 0, N], [5, 4, 3.8, 0, R], [9, 2.4, 1.8, 0, G], [11.4, 1.6, 1.4, 0, "#a9e4ff"]],
-  weapon_molotov: [[4, 6, 4, 0, "#5d7a4a"], [10, 3, 1.8, 0, "#7f9c69"], [13, 2.4, 2, 0, O]],
-  weapon_pipe_bomb: [[4, 9, 3.2, 0, A], [4, 1.6, 4, 0, G], [11.6, 1.6, 4, 0, G], [7, 2.6, 4, 0, R]],
+  weapon_seegson_revolver: revolver("#5b6468", 12.4),
+  weapon_bolt_gun: [...poignee(3, 1.8), poly(J, 1, -2.2, 8.6, -2.2, 10.6, -1, 10.6, 1.4, 8.6, 2.2, 1, 2.2), poly(N, 1.6, -2.3, 3.4, -2.3, 3.4, 2.1, 1.6, 2.1), fente(4.6, -1.2, 3, .8), tube(A, 10.2, 14, 0, 1.3), bagues(10.6, 13.6, 0, 1.3, 3), tube(G, 13.8, 16.6, 0, .55), poly(N, 7, 2, 9, 2, 9, 4.8, 7.4, 4.8), tube(R, 0, 1.4, 0, 1.3), vis(8.6, 1.2), vis(8.6, -1.4)],
+  weapon_sevastopol_shotgun: pompe("#4b5459", [...crosse(B, 0, 4.4)], 19.6),
+  weapon_sevastopol_flamethrower: lanceFlammes("#8d7b5c", O, 18, [tige(A, .6, 3.6, -1.6, 4.6, -3.6, 9.4, -3.6, 10.4, -1.6), verre("#d8d2b4", 9.6, 3.2, .7)]),
+  weapon_maintenance_jack: [tube(J, 0, 5.4, 0, 1.2), bagues(.8, 5, 0, 1.2, 5), tube(A, 5.2, 14, 0, .85), tube(N, 9, 10.4, 0, 1.2), poly(G, 13.4, -1.2, 14.6, -3, 17.8, -3, 18.4, -1.6, 16.2, -1.4, 16.2, 1.4, 18.4, 1.6, 17.8, 3, 14.6, 3, 13.4, 1.2), vis(14.8, 0)], // mâchoire ouverte
+  weapon_ion_torch: [...poignee(3, 1.5), tube(N, 0, 1.6, 0, 1.4), poly(R, 1.2, -1.8, 8, -1.8, 9.4, -.9, 9.4, .9, 8, 1.8, 1.2, 1.8), fente(3, -.9, 3.4, .8), tube(G, 9.2, 11.4, 0, .9, .6), tube(N, 11.2, 12.2, 0, .8), tige("#d8c25a", .4, 2, 1.8, 1, 4, 4.8, 5.4, 8.4, 1.6), lueur("#a9e4ff", 12.8, 0, 1.8), poly("#dff6ff", 12.1, -.45, 14.6, 0, 12.1, .45), verre("#7fe08a", 7.6, -.6, .45)],
+  weapon_molotov: [lueur(O, 15.6, 0, 2.8), poly("#5d7a4a", 2.6, -1.8, 3.2, -2.2, 8.6, -2.2, 10.4, -.9, 13, -.8, 13, .8, 10.4, .9, 8.6, 2.2, 3.2, 2.2, 2.6, 1.8), poly("#a98a3c", 3.2, -.2, 9.2, -.2, 8.4, 1.8, 3.4, 1.8), tige("#dcefc8", .4, 3.6, -1.5, 8.4, -1.5, 9.8, -.6), poly("#d8d0bc", 5, -2.2, 7.6, -2.2, 7.6, 2.2, 5, 2.2), poly("#cfc4a8", 12.4, -.9, 14.4, -1.2, 14.8, .9, 12.6, .9), poly(O, 14, -1.1, 16, -2, 18.2, -.4, 16.4, .2, 16.8, 1.3, 14.2, .9), poly("#ffd37a", 14.4, -.5, 16.4, -.4, 14.8, .5)],
+  weapon_pipe_bomb: [tube(A, 3.6, 13.4, 0, 1.6), tube(G, 3, 5, 0, 2.1), tube(G, 12, 14, 0, 2.1), bagues(3, 5, 0, 2.1, 3), bagues(12, 14, 0, 2.1, 3), poly(R, 6.8, -2, 10.4, -2, 10.4, 2, 6.8, 2), poly(N, 7.4, -1.2, 9.8, -1.2, 9.8, .6, 7.4, .6), tige("#7fe08a", .5, 7.9, -.3, 9.3, -.3), tige(J, .35, 10.2, -1, 11.6, -2.8, 13, -1.8), tige(R, .35, 7, 1.4, 5.4, 3, 4, 1.8)],
   // Colonial Marines (2013), Fireteam Elite (2021), Dark Descent (2023), univers étendu
-  weapon_m39_smg: [[0, 4, 2.4, 0, N], [3, 8, 4, 0, K], [11, 3, 1.6, 0, N], [6, 2, 3.4, 3, N]],
-  weapon_mk221: fusil(K, N, 17, [[5, 4, 5, 1, N], [12, 5, 2.8, 0, A]]),
-  weapon_nsg23: fusil("#4f5560", N, 18, [[5, 6, 1.4, -2.6, N]]),
-  weapon_m4ra: fusil(K, K, 20, [[6, 5, 1.8, -2.8, N]]),
-  weapon_88mod4: poing("#30363a", 9),
-  weapon_m4a3: poing(A, 8),
-  weapon_m5_rpg: [[0, 20, 3.8, 0, K], [0, 3, 5.4, 0, N], [17, 5, 5, 0, A], [8, 2, 3, 3, N]],
-  weapon_m37a2: [[0, 5, 3, .4, N], [5, 4, 3.6, 0, K], [9, 10, 1.7, -.7, A], [10, 5, 2.6, .9, N]],
-  weapon_m41a_mk2: fusil(K, N, 18, [[11, 5, 4.6, .4, N], [7, 1.6, 1.6, 0, R]]),
-  weapon_m41a2: fusil("#586470", N, 18, [[11, 5, 4.6, .4, N], [7, 1.6, 1.6, 0, R]]),
-  weapon_kramer_magnum: poing(G, 11, [[3, 3, 3.6, 0, A]]),
-  weapon_kramer_ar: fusil("#4e5660", N, 18),
-  weapon_type88_har: fusil("#6a5848", N, 20, [[6, 6, 5, .8, "#54463a"]]),
-  weapon_m42a3: fusil(K, N, 24, [[6, 6, 1.8, -2.6, N], [22, 3, 2.6, -.4, N]]),
-  weapon_ocap91_volcan: flamme(A, 18, [[4, 7, 3, 3.2, R]]),
-  weapon_dt57_medved: [[0, 4, 3, .4, N], [4, 7, 4.8, 0, "#6e665c"], [11, 6, 2.6, -.4, N], [6, 3, 3, 3.4, N]],
-  weapon_l33_pike: fusil("#5c6a62", N, 21, [[7, 5, 1.6, -2.6, N], [19, 2.4, 2.4, -.4, N]]),
-  weapon_xm99a: [[0, 5, 4, 0, N], [5, 10, 5, 0, K], [8, 5, 1.6, 0, "#7fd0f2"], [15, 5, 2.6, 0, A]],
-  weapon_ak4047: fusil("#5a4a3d", B, 19, [[8, 2.4, 4, 3, N], [13, 4, 2.4, 0, B]])
+  weapon_m39_smg: [...crosseFil(4), ...poignee(3.6, 1.4), ...chargeur(7.8, 1.3, 4.6, 1.8, 0, N), boite(K, 3, 11.2, 1.7, 1.7), bagues(9.4, 11, -.4, 1.2, 3), canon(11, 13), tube(N, 12.4, 14.4, -.6, .9), ...rail(4, 10.2, -1.9), poly(N, 10, 1.2, 11, 1.2, 10.8, 3.2, 9.9, 3.2), fente(5, -1, 2)],
+  weapon_mk221: [...crosse(N, 0, 5), ...poignee(4.8, 1.8), verre(A, 9, 2.4, 2.4), bagues(7.6, 10.4, 2.4, 1.6, 4), vis(9, 2.4), boite(K, 4.4, 12, 1.9, 1.9), tube(A, 11.6, 17, -.7, 1.1), tube(N, 12.4, 15.6, .8, 1), bagues(12.6, 15.4, .8, 1, 4), tube(N, 16.2, 17.6, -.7, 1.4), fente(6, -1.1, 3, .8)], // barillet sous le boîtier
+  weapon_nsg23: [poly("#3f454f", 0, -1.6, 4.8, -1.8, 4.8, 1, 3, 1.2, 1.6, 2.8, 0, 2.8), ...poignee(4.8, 1.4), ...chargeur(8.8, 1.4, 3.4, 2.8, .4, N), poly("#4f5560", 4.4, -2, 12.8, -2, 17, -1.2, 17, .6, 12, 1.7, 4.4, 1.7), fente(13, -.9, 3, .7), canon(16.6, 18), ...frein(18.8, -.4, .85), poly(N, 5.6, -2, 6.2, -3.6, 9.8, -3.6, 11, -2), verre("#ff6a4a", 9.4, -2.9, .5), tige("#8b93a3", .35, 5, -1, 11.4, -1)],
+  weapon_m4ra: [...crosse(K), ...poignee(5.2, 1.4), ...chargeur(9.4, 1.4, 3, 2.4), boite(K, 4.8, 12.6, 1.7, 1.8), poly(K, 12.2, -1.5, 17, -1.3, 17, .9, 12.2, 1.3), bagues(13, 16.6, .2, .8, 5), canon(16.8, 20.4), ...frein(21, -.6, .8), ...lunette(6, 12, -3.8), fente(6.8, -.9, 2.4)],
+  weapon_88mod4: [...pistolet("#30363a", 9.6, "#23282b"), ...rail(4.4, 8.4, 1.6), tige(G, .3, 2, -1.8, 8.6, -1.7)],
+  weapon_m4a3: pistolet("#596267", 9.2, "#6a4a30"),
+  weapon_m5_rpg: [...poignee(7, 1.8), tube(K, 1.6, 17, -.2, 1.7), tube(N, 0, 2.4, -.2, 2.7, 1.7), tube(N, 5, 7.4, -.2, 2), tube(N, 13.6, 15, -.2, 2), poly(A, 16.6, -1.2, 18.6, -2.4, 21, -2.2, 24, -.2, 21, 1.8, 18.6, 2, 16.6, .8), tige(R, .5, 19.4, -2.2, 19.4, 1.8), poly(N, 11, 1.4, 13, 1.4, 12.6, 4.4, 10.8, 4.4), poly(A, 8.4, -2, 8.8, -4.2, 11.4, -4.2, 11.8, -2), verre("#8fc7e4", 11.2, -3.3, .55)], // ogive saillante
+  weapon_m37a2: pompe(K, [...crosse(N, 0, 4.4), ...poignee(4, 1.6)], 20, "#2f3538"),
+  weapon_m41a_mk2: [...crosseFil(4.6), ...poignee(4.6, 1.6), ...chargeur(8.4, 1.5, 3.4, 1.9, .5, N), poly(K, 3.8, -2.2, 11, -2.2, 12.4, -1.6, 12.4, 1.7, 3.8, 1.7), poly("#2c3235", 11.8, -1.8, 16.8, -1.5, 16.8, 2.4, 11.8, 2.4), tube(A, 15.6, 18.2, 1.3, .95), tube(N, 12.4, 15.6, 1.4, .8), bagues(12.4, 15.6, 1.4, .8, 5), canon(16.4, 19), poly(K, 4.6, -2.2, 5.6, -3.4, 10.4, -3.4, 11.4, -2.2), poly(R, 7, -.7, 8.8, -.7, 8.8, .3, 7, .3), ...frein(19.6, -.6, .75)], // lance-grenades sous le canon, compteur
+  weapon_m41a2: [...crosse("#3b444c", 0, 4.8), ...poignee(4.6, 1.6), ...chargeur(8.4, 1.5, 3.8, 2, .5, N), poly("#586470", 3.8, -2.2, 12.6, -2.2, 12.6, 1.7, 3.8, 1.7), poly("#38414a", 12.2, -1.9, 17, -1.5, 17, 2.2, 12.2, 2.2), tube(N, 13, 17.8, 1.2, .9), canon(16.6, 19), ...rail(4.6, 16.4, -2.2), poly(N, 6, -2.8, 6.4, -4.4, 9.4, -4.4, 9.8, -2.8), verre("#ff6a4a", 9.2, -3.7, .5), poly(R, 7, -.7, 8.8, -.7, 8.8, .3, 7, .3), fente(13, -.9, 2.8, .7), ...frein(20, -.6, .85)],
+  weapon_kramer_magnum: [...pistolet("#a6afb3", 12, "#2a2f32"), poly(N, 7, -2.4, 11.4, -2.3, 11.4, -1.7, 7, -1.8), fente(9, -1.4, .8, .5), fente(10.4, -1.4, .8, .5)],
+  weapon_kramer_ar: [...crosse(N, 0, 4.8), ...poignee(4.8, 1.4), ...courbe3(8.6, 1.4, 3.4, 2.4, "#333a42"), boite("#4e5660", 4.4, 12, 1.7, 1.8), tube(N, 11.8, 16.6, -.2, 1.35), bagues(12, 16.4, -.2, 1.35, 8), canon(16.4, 18.4), ...frein(19), poly(N, 5, -2, 5.6, -3.2, 11, -3.2, 11.6, -2), guidon(15.4, -1.4), fente(6.4, -1, 2.2)],
+  weapon_type88_har: [...crosse(B, 0, 5.2), ...poignee(5, 1.8, B), ["o", "#54463a", 9.6, 3.2, 2.6], ["o", N, 9.6, 3.2, 1], boite("#6a5848", 4.8, 12.8, 2.1, 2), poly(B, 12.4, -1.8, 17, -1.4, 17, .8, 12.4, 1.4), canon(16.6, 21, -.7, .75), ...frein(21.6, -.7, 1.1), tube(A, 12.6, 18.4, -2, .45), guidon(19, -1.2), fente(6.4, -1.2, 3, .8), vis(5.6, 1.2), vis(12, 1.2)], // tambour
+  weapon_m42a3: [...crosse(K), poly(N, 1.4, -2.4, 4.6, -2.4, 4.6, -1.4, 1.4, -1.4), ...poignee(5.2, 1.4), ...chargeur(9.8, 1.4, 2.4, 3), boite(K, 4.8, 13.4, 1.7, 1.8), poly("#3f4638", 13, -1.6, 18, -1.3, 18, .8, 13, 1.4), fente(13.8, -.6, 1), fente(15.6, -.6, 1), canon(17.8, 23.6), tube(N, 21.6, 25.2, -.6, 1.05), bagues(22, 24.8, -.6, 1.05, 4), ...rail(5.4, 17.6, -1.9), ...lunette(5.8, 13.4, -4.2), tige(A, .45, 17, .8, 15.4, 4.8), tige(A, .45, 17, .8, 19, 4.8)],
+  weapon_ocap91_volcan: lanceFlammes(A, R, 19, [tube(R, 6.4, 12.6, 4.6, 1), ...crosse(N, 0, 3.6), poly(N, 5, -2, 6, -3.2, 10, -3.2, 11, -2)]),
+  weapon_dt57_medved: [...crosse("#4a443c", 0, 4.6), ...poignee(4.4, 1.9), ...chargeur(8, 1.8, 3.8, 3.2, .2, N), poly("#6e665c", 4, -2.4, 11.6, -2.4, 12.6, -1.4, 12.6, 2, 4, 2), tube(A, 12, 17, -.7, 1.3), tube(N, 16, 17.8, -.7, 1.7), poly("#4a443c", 12.2, .4, 16, .4, 15.6, 2, 12.2, 2), fente(6, -1.4, 3.4, 1), vis(5, 1.2), vis(11.4, 1.2), guidon(15, -2)],
+  weapon_l33_pike: [poly("#5c6a62", 0, -1.4, 5.2, -1.5, 5.2, .9, 3, 1, 3, 2, .8, 2.8, 0, 2.8), fente(1.4, -.4, 2.2, 1), ...poignee(5, 1.4), ...chargeur(9, 1.4, 3.2, 2.2, .7, N), boite("#5c6a62", 4.8, 12.6, 1.8, 1.8), poly("#46524b", 12.2, -1.6, 18, -1, 18, .8, 12.2, 1.3), fente(13, -.6, 4, .5), canon(17.8, 21), ...frein(21.8, -.6, 1), ...lunette(6.4, 11.4, -3.9), guidon(17, -1)],
+  weapon_xm99a: [poly(N, 0, -2, 5.4, -2.2, 5.4, 1.4, 3.4, 1.4, 2, 3, 0, 3), ...poignee(5.4, 1.9), poly(K, 4.8, -2.6, 14.6, -2.6, 16, -1.4, 16, 1.4, 14.6, 2.2, 4.8, 2.2), lueur("#7fd0f2", 11, -.3, 2.8), poly("#1b3340", 7.6, -1.4, 14.2, -1.4, 14.2, .8, 7.6, .8), tige("#7fd0f2", .7, 8, -.3, 13.8, -.3), tige("#e4f8ff", .3, 8, -.3, 13.8, -.3), tige(G, .5, 9.6, -1.5, 9.6, .9), tige(G, .5, 12, -1.5, 12, .9), tube(A, 15.6, 19, -1.3, .55), tube(A, 15.6, 19, .9, .55), tube(N, 18.4, 20.4, -1.3, .8), tube(N, 18.4, 20.4, .9, .8), verre("#c9f0ff", 19.8, -.2, .6), tige(N, .6, 5.6, 2.2, 7.4, 4.6, 12, 2.2)], // cellule à plasma
+  weapon_ak4047: [...crosse(B, 0, 5.4), ...poignee(5, 1.5, B), ...courbe3(8.8, 1.5, 3.8, 2.6, "#3a3431"), boite("#5a4a3d", 4.8, 12.4, 1.7, 1.8), tube(B, 12.2, 16.4, 0, 1.25), tube(A, 12.2, 17.4, -1.6, .5), canon(16.2, 20, -.6, .5), ...frein(20.6, -.6, .75), guidon(17.6, -1), poly(N, 11.4, -2, 11.8, -3, 12.8, -3, 13, -2), fente(6.6, -1, 2.6), tige(G, .4, 9, -.8, 10.4, -.6)]
 });
 
+// Arête éclairée si elle regarde le haut, sombre si elle regarde le bas : biseau sans dégradé.
+function tracerArme(ctx, pieces) {
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  const ligne = (q, ferme) => { ctx.beginPath(); ctx.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 2) ctx.lineTo(q[i], q[i + 1]); if (ferme) ctx.closePath(); };
+  const remplir = (q, c) => { ligne(q, true); ctx.fillStyle = c; ctx.fill(); }, trait = (q, c, w, ferme) => { ligne(q, ferme); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); };
+  const rond = (x, y, r, c) => { ctx.beginPath(); ctx.ellipse(x, y, r, r, 0, 0, TAU); ctx.fillStyle = c; ctx.fill(); };
+  const cyl = (a, b, y, r, r2, k = 1, d = 0) => [a, y - r * d - r * k, b, y - r2 * d - r2 * k, b, y - r2 * d + r2 * k, a, y - r * d + r * k];
+  for (const [t, c, x, y, r] of pieces) if (t === "g") for (const k of [1, .7, .42]) rond(x, y, r * k, c + "38");
+  for (const [t, c, ...q] of pieces) { // cerne commun : une seule silhouette
+    if (t === "p") trait(q[0], NOIR, 1, true);
+    else if (t === "t") trait(cyl(...q), NOIR, 1, true);
+    else if (t === "l") trait(q[1], NOIR, q[0] + .7);
+    else if (t === "o") rond(q[0], q[1], q[2] + .5, NOIR);
+  }
+  for (const [t, c, ...q] of pieces) {
+    if (t === "p") {
+      const P = q[0], n = P.length; let aire = 0;
+      for (let i = 0; i < n; i += 2) aire += P[i] * P[(i + 3) % n] - P[(i + 2) % n] * P[i + 1];
+      trait(P, mele(c, NOIR, .75), .3, true); remplir(P, c);
+      for (let i = 0; i < n; i += 2) {
+        const [x, y, X, Y] = [P[i], P[i + 1], P[(i + 2) % n], P[(i + 3) % n]], l = Math.hypot(X - x, Y - y) || 1, s = Math.sign(aire), nx = (Y - y) / l * s, ny = -(X - x) / l * s, w = Math.min(.55, l * .3);
+        const f = -ny * .8 + -nx * .2; // lumière du haut, un peu de l'arrière
+        remplir([x, y, X, Y, X - nx * w - (X - x) / l * w * .5, Y - ny * w - (Y - y) / l * w * .5, x - nx * w + (X - x) / l * w * .5, y - ny * w + (Y - y) / l * w * .5], f > 0 ? mele(c, BLANC, f * .42) : mele(c, NOIR, -f * .5));
+      }
+      if (c === B) { const xs = P.filter((_, i) => !(i % 2)), ys = P.filter((_, i) => i % 2), a = Math.min(...xs), b = Math.max(...xs), m = (Math.min(...ys) + Math.max(...ys)) / 2; if (b - a > 3) for (const d of [-.5, .1]) trait([a + (b - a) * .3, m + d - .3, a + (b - a) * .6, m + d - .5, b - .8, m + d - .6], "#2d190c90", .18); } // veines
+    } else if (t === "t") for (const [k, d, f] of tons(c)) remplir(cyl(...q, k, d), f);
+    else if (t === "b") { const [a, b, y, r, n] = [c, ...q]; for (let i = 0; i < n; i++) { const x = a + (b - a) * (i + .5) / n; trait([x, y - r * .8, x, y + r * .8], "#00000080", .28); trait([x + .28, y - r * .75, x + .28, y - r * .1], "#ffffff38", .18); } }
+    else if (t === "e") { const [x, y, l, h] = [c, ...q]; remplir([x, y, x + l, y, x + l, y + h, x, y + h], "#080b0d"); trait([x, y + h + .08, x + l, y + h + .08], "#ffffff40", .16); }
+    else if (t === "v") { rond(c, q[0], .36, "#0a0d0f"); rond(c - .06, q[0] - .08, .22, "#aab3b6"); }
+    else if (t === "o") { rond(q[0], q[1], q[2], mele(c, NOIR, .35)); rond(q[0], q[1] - q[2] * .1, q[2] * .78, c); rond(q[0] - q[2] * .25, q[1] - q[2] * .35, q[2] * .3, mele(c, BLANC, .6)); }
+    else if (t === "l") { trait(q[1], mele(c, NOIR, .3), q[0]); trait(q[1].map((v, i) => i % 2 ? v - q[0] * .18 : v), mele(c, BLANC, .25), q[0] * .4); }
+  }
+}
+
 // Dans le repère du porteur, déjà tourné vers la visée. `depart` : distance de la main au centre du corps.
-export function dessinerProfilArme(ctx, id, depart) {
+// `cap` : visée ; vers la gauche, l'arme est retournée pour garder la poignée en bas.
+const FIN = 6, HAUT_ARME = 8, LONG_ARME = 28; // image en cache : 6 px par unité
+const ECHELLE_ARME = 1.5; // même largeur en jeu que les sprites d'armes peints (30 à 40 px pour un fusil)
+export function dessinerProfilArme(ctx, id, depart, cap = 0) {
   const pieces = Object.hasOwn(PROFILS_ARMES, id) ? PROFILS_ARMES[id] : null;
   if (!pieces) return false;
-  const passe = (marge, couleur) => { for (const [a, l, e, y, c] of pieces) { ctx.beginPath(); ctx.rect(depart + a - marge, y - e / 2 - marge, l + marge * 2, e + marge * 2); ctx.fillStyle = couleur ?? c; ctx.fill(); } };
-  passe(.7, "#0b0e10"); passe(0);
-  const r = (x, y, l, h, c) => { ctx.beginPath(); ctx.rect(depart + x, y, l, h); ctx.fillStyle = c; ctx.fill(); };
-  for (const [a, l, e, y, c] of pieces) {
-    const h = y - e / 2;
-    r(a, h + e * .66, l, e * .34, "#00000058"); r(a, h + e * .12, l, e * .2, "#ffffff48"); // dessous dans l'ombre, arête éclairée
-    if (c === B) for (const f of [.42, .58]) r(a + .4, h + e * f, l - .8, .22, "#2d190c70"); // veines du bois
-    else if (l >= 4 && e >= 3) { r(a + l * .3, h + e * .4, l * .36, e * .16, "#00000090"); for (const f of [.14, .86]) r(a + l * f - .25, h + e * .5, .5, .5, "#ffffff70"); } // fenêtre d'éjection, rivets
-    else if (l >= 6) for (let i = 1; i < 4; i++) r(a + l * i / 4, h, .35, e, "#00000060"); // bagues du canon
+  const sol = groundScale(contextProjection(ctx)), x = Math.cos(cap), y = Math.sin(cap) * sol;
+  ctx.save();
+  if (sol !== 1) { ctx.rotate(-cap); ctx.scale(1, 1 / sol); ctx.rotate(Math.atan2(y, x)); } // trois quarts : direction au sol, épaisseur non écrasée
+  ctx.scale(Math.hypot(x, y), 1); ctx.translate(depart, 0); // raccourci quand l'arme pointe vers la caméra
+  ctx.scale(ECHELLE_ARME, x < 0 ? -ECHELLE_ARME : ECHELLE_ARME);
+  if (typeof OffscreenCanvas === "undefined") tracerArme(ctx, pieces);
+  else {
+    let image = poses.get("arme|" + id);
+    if (!image) {
+      image = new OffscreenCanvas(LONG_ARME * FIN, HAUT_ARME * 2 * FIN);
+      const c = image.getContext("2d"); c.scale(FIN, FIN); c.translate(1, HAUT_ARME); tracerArme(c, pieces);
+      poses.set("arme|" + id, image);
+    }
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(image, -1, -HAUT_ARME, LONG_ARME, HAUT_ARME * 2);
   }
+  ctx.restore();
   return true;
 }
 // Dernier recours de la vue : arme sans sprite pour cette caméra et sans tracé de lot (armes v1.25).
@@ -558,8 +617,9 @@ export function drawArmeProfil(ctx, run) {
   const p = run?.p;
   if (!p || !Object.hasOwn(PROFILS_ARMES, run.weaponId)) return false;
   ctx.save(); ctx.translate(p.x, p.y);
-  ctx.rotate(Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0);
-  dessinerProfilArme(ctx, run.weaponId, (p.r ?? 8) * .6);
+  const cap = Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0;
+  ctx.rotate(cap);
+  dessinerProfilArme(ctx, run.weaponId, (p.r ?? 8) * .6, cap);
   ctx.restore();
   return true;
 }

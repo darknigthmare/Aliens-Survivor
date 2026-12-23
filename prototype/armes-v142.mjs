@@ -93,7 +93,7 @@ export function drawArmeBlockout(ctx, run) {
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);
-  if (!painted) dessinerProfilArme(ctx, run.weaponId, depart); // v1.76
+  if (!painted) dessinerProfilArme(ctx, run.weaponId, depart, cap); // v1.76
   // Arme blanche à lame : arc de coup bref, tant que dure l'effet de mêlée posé par le moteur.
   if (forme.forme === "lame") for (const e of run.effects ?? []) {
     if (e.kind !== "prod" || !(e.until > run.tick)) continue;
