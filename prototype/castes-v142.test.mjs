@@ -298,7 +298,7 @@ test("Survie de film : partie réelle sur l'Auriga, le clone raté et la Reine c
   assert.equal(serializeRun(restoreRun(text)), text);
 });
 
-test("silhouettes BLOCKOUT : formes géométriques par code, finies, dans la marge de rendu", () => {
+test("silhouettes par code (anatomie v1.76) : finies, dans la marge de rendu", () => {
   for (const x of CASTES) {
     const calls = [];
     let body = false, max = 0;
@@ -309,15 +309,16 @@ test("silhouettes BLOCKOUT : formes géométriques par code, finies, dans la mar
       if (key === "restore") body = false;
       if (body && (key === "moveTo" || key === "lineTo")) max = Math.max(max, Math.hypot(args[0], args[1]));
       if (body && key === "arc") max = Math.max(max, Math.hypot(args[0], args[1]) + args[2]);
+      if (body && key === "ellipse") max = Math.max(max, Math.hypot(args[0], args[1]) + Math.max(args[2], args[3]));
     }); }});
     const e = {id: 1, type: x.id, x: 400, y: 300, r: x.r, rWindup: 0, rTicks: 0, rAngle: 0, archetype: x.archetype, ...(x.guard ? {guard: true} : {})};
     const before = JSON.stringify(e);
     assert.ok(drawFranchiseEnemy(ctx, e, {x: 500, y: 300}, 40), x.id);
     assert.equal(JSON.stringify(e), before, x.id);
     assert.ok(calls.includes("fill") && calls.includes("stroke") && !calls.includes("drawImage"), x.id + " : dessin par code, sans image");
-    assert.ok(max > x.r && max <= x.r * 1.6 + 1e-9, x.id + " : étendue " + max);
+    assert.ok(max > x.r && max <= x.r * 3 + 1e-9, x.id + " : étendue " + max);
     // La marge de rendu des ennemis du registre (3 r + 8) couvre la silhouette.
-    assert.ok(enemyInView(e, 400 + x.r * 1.6, 300, 100, 100) && !enemyInView(e, 400 + x.r * 3 + 9, 300, 100, 100), x.id);
+    assert.ok(enemyInView(e, 400 + x.r * 3, 300, 100, 100) && !enemyInView(e, 400 + x.r * 3 + 9, 300, 100, 100), x.id);
   }
   // Les formes ne viennent que de ce lot : préfixe réservé, aucune forme v1.25 remplacée.
   assert.ok(Object.keys(CASTE_SHAPES).every(k => k.startsWith("blk_")));

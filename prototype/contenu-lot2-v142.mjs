@@ -1,4 +1,5 @@
 import {drawIndividualWeapon} from "./individual-sprites-v145.mjs";
+import {dessinerProfilArme} from "./silhouettes-v176.mjs";
 // Second lot de contenu v1.42 (BL-LORE-22 et 23, bible 178 §7 point 4) : familles que le premier lot a
 // laissées de côté. Registre : data/content-lot2.v142.json (comparé par contenu-lot2-v142.test.mjs et
 // contrôlé par scripts/validate_content_lot2_v142.py).
@@ -127,17 +128,11 @@ export function drawLot2Arme(ctx, run) {
   const forme = LOT2_ARMES_BLOCKOUT[run?.weaponId], p = run?.p;
   if (!forme || !p) return false;
   const cap = Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0;
-  const depart = (p.r ?? 8) * .6, {longueur, epaisseur, teinte} = forme;
   if (drawIndividualWeapon(ctx,run)) return true;
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);
-  ctx.fillStyle = teinte;
-  ctx.fillRect(depart, -epaisseur / 2, longueur, epaisseur);
-  ctx.strokeStyle = "#101418";
-  ctx.lineWidth = 1;
-  ctx.strokeRect(depart, -epaisseur / 2, longueur, epaisseur);
-  if (forme.forme === "tube") { ctx.beginPath(); ctx.moveTo(depart + longueur, -epaisseur / 2 - 1); ctx.lineTo(depart + longueur, epaisseur / 2 + 1); ctx.stroke(); }
+  dessinerProfilArme(ctx, run.weaponId, (p.r ?? 8) * .6); // v1.76
   ctx.restore();
   return true;
 }

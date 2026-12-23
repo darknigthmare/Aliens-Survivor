@@ -1,4 +1,5 @@
 import {drawIndividualWeapon,drawIndividualSprite,individualSpriteDefinition} from "./individual-sprites-v145.mjs";
+import {dessinerProfilArme} from "./silhouettes-v176.mjs";
 import {contextProjection} from "./mission-projection.mjs";
 import {npcObliqueArtwork,drawNpcObliqueBody,drawNpcReadout} from "./npc-art-v162.mjs";
 // Troisième lot de contenu v1.42 (BL-LORE-22 et 23, bible 178 §7 point 4) : castes et armes encore
@@ -105,16 +106,11 @@ export function drawLot3Arme(ctx, run) {
   const forme = LOT3_ARMES_BLOCKOUT[run?.weaponId], p = run?.p;
   if (!forme || !p) return false;
   const cap = Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0;
-  const depart = (p.r ?? 8) * .6, {longueur, epaisseur, teinte} = forme;
   if (drawIndividualWeapon(ctx,run)) return true;
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);
-  ctx.fillStyle = teinte;
-  ctx.fillRect(depart, -epaisseur / 2, longueur, epaisseur);
-  ctx.strokeStyle = "#101418";
-  ctx.lineWidth = 1;
-  ctx.strokeRect(depart, -epaisseur / 2, longueur, epaisseur);
+  dessinerProfilArme(ctx, run.weaponId, (p.r ?? 8) * .6); // v1.76
   ctx.restore();
   return true;
 }

@@ -5,6 +5,7 @@ import {pasDeMarche} from "./marche-v171.mjs";
 import {ROSTER_BY_ID,rosterUsesCamera} from "./franchise-roster.mjs";
 import {CASTE_SHAPES} from "./castes-v142.mjs"; // v1.42 : silhouettes géométriques BLOCKOUT
 import {drawFilmCreature,filmCreatureForType} from "./film-creatures.mjs";
+import {dessinerAnatomie,dessinerAnatomieDebout} from "./silhouettes-v176.mjs"; // v1.76 : anatomie propre à l'espèce
 import {fondreFilmCreature} from "./poses-v171.mjs";
 import {loadFilmCreature} from "./film-creature-loader.mjs";
 import {refreshFieldSettings} from "./field-audio.mjs";
@@ -147,9 +148,16 @@ export function drawFranchiseEnemy(ctx, e, target, tick, options = NO_OVERRIDES)
   // Explicit film frames still take priority. Oblique views never reuse a dorsal cycle.
   const reused = () => projection === "topdown" && drawReusedFranchiseSprite(ctx,spriteId,e,tick,a,r);
   const painted = options.frames ? film() || reused() : reused() || individual() || film();
-  if (!painted) {
+  const t = tick + (e.id ?? 0) * 7;
+  // v1.76 : en trois quarts, corps dressé, pieds sur l'ombre, tourné du côté de la cible.
+  const debout = !painted && projection === "three-quarter" && drawUpright(ctx, e.x, e.y, () => {
+    ctx.save(); ctx.translate(e.x, e.y + r * .5);
+    const ok = dessinerAnatomieDebout(ctx, spriteId, r, t, Math.cos(a) < 0 ? -1 : 1);
+    ctx.restore(); return ok;
+  });
+  if (!painted && !debout) {
     ctx.translate(e.x, e.y); ctx.rotate(a); ctx.lineWidth = 1.5;
-    (SHAPES[L.shape] ?? CASTE_SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, tick + (e.id ?? 0) * 7);
+    if (!dessinerAnatomie(ctx, spriteId, r, t)) (SHAPES[L.shape] ?? CASTE_SHAPES[L.shape] ?? SHAPES.xeno)(ctx, r, L, t);
   }
   ctx.restore();
   // Télégraphie : bond, charge ou tir (rWindup) ; ligne et anneau lisibles avant l'impact.

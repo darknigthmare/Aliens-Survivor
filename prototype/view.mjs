@@ -19,6 +19,7 @@ import {drawShoulderLamp} from "./deck-light.mjs";
 import {bindFullscreen} from "./display-mode.mjs";
 import {loadOutpostStructure,drawServiceStructures,drawOutpostElite} from "./outpost-structure.mjs";
 import {drawKestrel} from "./kestrel-art.mjs";
+import {drawArmeProfil} from "./silhouettes-v176.mjs";
 import {drawFranchiseEnemy,drawFranchiseElite} from "./franchise-art.mjs";
 import {drawRequisitionButton} from "./requisitions.mjs";
 import {hasArsenal,renderArsenal} from "./arsenal-panel.mjs";
@@ -1206,7 +1207,7 @@ function render(){
   else {
     actors.push({y:s.pnj?.y??p.y,draw:()=>drawLot3Pnj(ctx,s,paintNpcOverlay)});
     actors.push({y:s.poste?.y??p.y,draw:()=>drawLot4Poste(ctx,s,paintNpcOverlay)});
-    actors.push({y:p.y,draw:()=>{drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s)||drawLot2Arme(ctx,s)||drawLot3Arme(ctx,s)||drawLot4Arme(ctx,s)||drawIndividualWeapon(ctx,s);}});
+    actors.push({y:p.y,draw:()=>{drawMarine(ctx,s,marineSprites);drawArmeBlockout(ctx,s)||drawLot2Arme(ctx,s)||drawLot3Arme(ctx,s)||drawLot4Arme(ctx,s)||drawIndividualWeapon(ctx,s)||drawArmeProfil(ctx,s);}});
   }
   for(const actor of sy===1?actors:depthSorted(actors))actor.draw();
   for(const draw of terrainOverlays)draw();

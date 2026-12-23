@@ -1,4 +1,5 @@
 import {drawIndividualWeapon} from "./individual-sprites-v145.mjs";
+import {dessinerProfilArme} from "./silhouettes-v176.mjs";
 // Lot « Armes » v1.42 (BL-LORE-22, bible 176 §3) : armes manquantes des films, des jeux sous licence et de
 // l'univers étendu. Registre : data/content-armes.v142.json (même contenu, contrôlé par le test et par
 // scripts/validate_content_armes_v142.py).
@@ -80,28 +81,19 @@ export function armeAdmiseParEpoque(missionId, weaponId) {
 // Entrées du menu « Arme principale » ; le libellé affiche la source et le statut visuel.
 export const armesV142MenuOptions = () => ARMES_V142_IDS.map(id => ({id, label: `${ARMES_V142_DEFS[id].label} · ${ARMES_V142_DEFS[id].source} · BLOCKOUT`}));
 
-// Tracé BLOCKOUT : un rectangle plein devant le porteur, orienté selon sa visée. « lame » et « barre »
-// finissent par un petit carré, « tube » par un trait d'embouchure. Rien d'autre : ce n'est pas un sprite.
+// v1.76 : sans sprite, le profil propre à l’arme (silhouettes-v176.mjs) remplace le rectangle.
 // Arc de coup des lames (BLOCKOUT) : durée de référence en ticks, épaisseur, part de la portée.
 export const LAME_ARC = Object.freeze({ticks: 10, width: 4, radius: .85});
 export function drawArmeBlockout(ctx, run) {
   const forme = ARMES_V142_BLOCKOUT[run?.weaponId], p = run?.p;
   if (!forme || !p) return false;
   const cap = Number.isFinite(p.marineHeading) ? p.marineHeading : Number.isFinite(p.angle) ? p.angle : 0;
-  const depart = (p.r ?? 8) * .6, {longueur, epaisseur, teinte} = forme;
+  const depart = (p.r ?? 8) * .6, {teinte} = forme;
   const painted = drawIndividualWeapon(ctx,run);
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(cap);
-  if (!painted) {
-  ctx.fillStyle = teinte;
-  ctx.fillRect(depart, -epaisseur / 2, longueur, epaisseur);
-  if (forme.forme === "lame" || forme.forme === "barre") ctx.fillRect(depart + longueur - 2, -epaisseur / 2 - 1, 2, epaisseur + 2);
-  ctx.strokeStyle = "#101418";
-  ctx.lineWidth = 1;
-  ctx.strokeRect(depart, -epaisseur / 2, longueur, epaisseur);
-  if (forme.forme === "tube") { ctx.beginPath(); ctx.moveTo(depart + longueur, -epaisseur / 2 - 1); ctx.lineTo(depart + longueur, epaisseur / 2 + 1); ctx.stroke(); }
-  }
+  if (!painted) dessinerProfilArme(ctx, run.weaponId, depart); // v1.76
   // Arme blanche à lame : arc de coup bref, tant que dure l'effet de mêlée posé par le moteur.
   if (forme.forme === "lame") for (const e of run.effects ?? []) {
     if (e.kind !== "prod" || !(e.until > run.tick)) continue;
