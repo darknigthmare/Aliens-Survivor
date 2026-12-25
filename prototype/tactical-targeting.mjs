@@ -71,7 +71,7 @@ export function selectTacticalTarget(origin,slot,pool,tick,{kind="nearest",radiu
   let elite=null,threat=null;
   for(const e of eligible){
     if(distance2(origin,e)>limit)continue;
-    if(marked&&e.type==="elite"&&marked(e)){
+    if(marked&&(e.type==="elite"||e.finalElite===true)&&marked(e)){
       if(!elite||compareTargets(origin,e,elite)<0)elite=e;
     }else if(!elite&&objective&&threatensObjective(e,objective,tick,visible)){
       if(!threat||compareTargets(origin,e,threat)<0)threat=e;

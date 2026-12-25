@@ -1,0 +1,41 @@
+{
+  "version": "1.47",
+  "baseCommit": "13eab81d4fd3263e7996b5a1880abb58d3623800",
+  "scope": "New caste exports and view variants. A view variant is not a new gameplay enemy or a complete animation.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v146.json",
+    "sha256": "b3846e57dacd30c5821c0560f8d8d4519308d8b638771ef09df429997854b811",
+    "totalPngCount": 724
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v147.json",
+    "sha256": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "entryCount": 8,
+    "uniquePathCount": 7
+  },
+  "newRuntimePngCount": 7,
+  "totalPngCount": 731,
+  "topdownExportCount": 3,
+  "threeQuarterExportCount": 4,
+  "aliasReuseCount": 1,
+  "subjectsInBatch": [
+    "fr_burster",
+    "fr_dd_charger",
+    "fr_dd_crusher",
+    "fr_dd_facehugger",
+    "fr_deacon",
+    "fr_newborn"
+  ],
+  "remainingPlannedExportIds": [
+    "fr_boiler",
+    "fr_boiler__three_quarter_east",
+    "fr_dd_crusher__three_quarter_east",
+    "fr_dd_praetorian__three_quarter_east",
+    "fr_dd_warrior__three_quarter_east",
+    "fr_prowler",
+    "fr_prowler__three_quarter_east",
+    "fr_romulus_warrior__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

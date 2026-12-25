@@ -1,0 +1,418 @@
+{
+  "version": 163,
+  "baseCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+  "scope": "Three authored south-facing architectural elevations for existing Engineer pillar, Engineer niche and Derelict wall modules; partial face coverage, original source bytes, measured placement and depth-aware assembly.",
+  "referenceCatalog": [
+    {
+      "kind": "historical_generated_module",
+      "path": "assets/props/individual_v145/prop_engineer_pillar.png",
+      "sourceCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+      "sha256": "810c0a58b9c18e099ec7f6acc6d74af2742daf9534d1f86a380691744287c0b5",
+      "sourceWork": "Prometheus / Covenant Engineer architecture modular adaptation",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Preserve the existing V145 modular plan, motif identity, palette and material; new elevation is an adaptation."
+    },
+    {
+      "referenceId": "prometheus_set_13.jpg",
+      "url": "https://static.wixstatic.com/media/abcb44_b211f06a24ea4c62b8fc2b04fd3cb27a~mv2.jpg",
+      "sourcePage": "https://www.robsollisceramics.co.uk/prometheus-film-set",
+      "sha256": "84725053aa5f0d8431b3cbb0106389bcef7fda08010482215733bed80fab144d",
+      "bytes": 334478,
+      "sourceWork": "Prometheus (2012)",
+      "kind": "production_set_photo",
+      "imagePublishedInRepository": false,
+      "isPhotographicReference": true,
+      "inspectedBeforeGeneration": true,
+      "role": "Secondary construction vocabulary behind the preserved V145 modular plan; low cutaway elevation, not a 1:1 reconstruction."
+    },
+    {
+      "kind": "historical_generated_module",
+      "path": "assets/props/individual_v145/prop_engineer_niche.png",
+      "sourceCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+      "sha256": "4e5a6631d6142a526834efc8ab1e5c4dec7b50168c7f8c9e827328961748ba85",
+      "sourceWork": "Prometheus / Covenant Engineer architecture modular adaptation",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Preserve the existing V145 modular plan, motif identity, palette and material; new elevation is an adaptation."
+    },
+    {
+      "referenceId": "prometheus_set_12.jpg",
+      "url": "https://static.wixstatic.com/media/abcb44_2a47ea6b15774ab19bffb0e6285352d2~mv2.jpg",
+      "sourcePage": "https://www.robsollisceramics.co.uk/prometheus-film-set",
+      "sha256": "3da84757196670f9a5278542c24f6b35f7eed14ecf419df0b5f5f20d70ef2eeb",
+      "bytes": 283696,
+      "sourceWork": "Prometheus (2012)",
+      "kind": "production_set_photo",
+      "imagePublishedInRepository": false,
+      "isPhotographicReference": true,
+      "inspectedBeforeGeneration": true,
+      "role": "Secondary construction vocabulary behind the preserved V145 modular plan; low cutaway elevation, not a 1:1 reconstruction."
+    },
+    {
+      "kind": "historical_generated_module",
+      "path": "assets/props/individual_v145/prop_derelict_wall.png",
+      "sourceCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+      "sha256": "5546b59ff683aa1acfc30a6c757e84f6a9e06f7f6b84f2d0dc7694f4094ba13b",
+      "sourceWork": "Alien (1979) Derelict ribs — modular adaptation",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Preserve the existing V145 modular plan, motif identity, palette and material; new elevation is an adaptation."
+    },
+    {
+      "referenceId": "giger_production_maquette_54408.jpeg",
+      "url": "https://natedsanders.com/ItemImages/000047/Alien-Model-for-Pilot-Space-Jockey-Cavern-by-H.R.-Giger-54408_med.jpeg",
+      "sourcePage": "https://natedsanders.com/LotDetail.aspx?inventoryid=47791",
+      "sha256": "28e1c9ca1c5ba4ae838fa11e7cbca4009ebeb71085a7e3f7422bf46004a9cb05",
+      "bytes": 327926,
+      "sourceWork": "Alien (1979)",
+      "kind": "historical_production_maquette_photo",
+      "imagePublishedInRepository": false,
+      "isPhotographicReference": true,
+      "inspectedBeforeGeneration": true,
+      "role": "Secondary material and rib construction reference behind the V145 modular plan; no surveyed level height or exact film-set floor plan claimed."
+    },
+    {
+      "kind": "earlier_generated_output",
+      "sourceAttemptId": "v163-prop_derelict_wall-south-01",
+      "sourceOutputFile": "exec-0a62d32c-784b-4855-b495-5c3b20942cbc.png",
+      "sha256": "b79fc348776bfb13fd72b249639e5fca24901ff3f0c4bcc5e9e19dc24ca88323",
+      "sourceWork": "Alien (1979) Derelict ribs — modular adaptation",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Inspected same-subject correction target; preserve the recorded lineage."
+    },
+    {
+      "kind": "earlier_generated_output",
+      "sourceAttemptId": "v163-prop_derelict_wall-south-02",
+      "sourceOutputFile": "exec-11fe0a62-7243-462f-b460-4ee42e8c555d.png",
+      "sha256": "fc80633ae0963b465ee857022f662fcd902f973dbbedb63534b4b75a7164f6e0",
+      "sourceWork": "Alien (1979) Derelict ribs — modular adaptation",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Inspected same-subject correction target; preserve the recorded lineage."
+    }
+  ],
+  "attempts": [
+    {
+      "attemptId": "v163-prop_engineer_pillar-south-01",
+      "subjectId": "prop_engineer_pillar",
+      "targetId": "prop_engineer_pillar__three_quarter_south",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create ONE independent realistic hand-painted 2D game architecture sprite for Aliens: Survivor. This is a new V163 elevation of the existing modular adaptation, not a reconstruction of an entire movie set. Orthographic camera exactly 35 degrees above the horizontal ground, looking straight NORTH at the SOUTH-facing front: NO camera yaw, front width perfectly horizontal, verticals straight, upper cap visible behind the front. One object only, centered, fully visible including bottom contacts, at least 8 percent clear padding on every canvas edge. True transparent alpha background and empty spaces, no floor, no display stand, no cast shadow outside the object, no glow, no black backdrop, no scene, no text or labels. Crisp material definition readable when reduced to game size. Keep lighting neutral diffuse from upper left. The FIRST reference is the existing overhead modular Engineer pillar cap, which is the design identity. Preserve its rounded elongated cap and fused dark gray-green basalt ribs, paired long recessed channels, narrow central seam, rounded ends, softly worn mineral surface and restrained fine scratches. Develop it into ONE short cutaway upright pier with a broad flat contact line at the base, all feet on a single horizontal baseline. The upper cap is a small depth behind the front, not the majority of the image. Visible upright height about 1.4 times its front base width; shallow depth about one quarter of base width. Continue the front ribs vertically down the face, with restrained small transverse rings and a subtly flared rooted base. The SECOND reference is a primary production-set photo from Prometheus (Rob Sollis): use ONLY the dark segmented fluted column material and base language visible behind the person, do not copy the person, head statue, room, lighting rig or any equipment. This low cutaway height is a gameplay interpretation, not the full monumental film column. No human bolts, metal plate panels, hazard stripes or added symbols. No left or right perspective face; symmetric frontal elevation under the oblique top cap.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_module",
+          "path": "assets/props/individual_v145/prop_engineer_pillar.png",
+          "sourceCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+          "sha256": "810c0a58b9c18e099ec7f6acc6d74af2742daf9534d1f86a380691744287c0b5",
+          "sourceWork": "Prometheus / Covenant Engineer architecture modular adaptation",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Preserve the existing V145 modular plan, motif identity, palette and material; new elevation is an adaptation."
+        },
+        {
+          "referenceId": "prometheus_set_13.jpg",
+          "url": "https://static.wixstatic.com/media/abcb44_b211f06a24ea4c62b8fc2b04fd3cb27a~mv2.jpg",
+          "sourcePage": "https://www.robsollisceramics.co.uk/prometheus-film-set",
+          "sha256": "84725053aa5f0d8431b3cbb0106389bcef7fda08010482215733bed80fab144d",
+          "bytes": 334478,
+          "sourceWork": "Prometheus (2012)",
+          "kind": "production_set_photo",
+          "imagePublishedInRepository": false,
+          "isPhotographicReference": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Secondary construction vocabulary behind the preserved V145 modular plan; low cutaway elevation, not a 1:1 reconstruction."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-fb8ad24d-5538-4f6c-a654-856c59a524d9.png",
+        "sha256": "531e57c66df1b516884edb71219acc3139e1b001f0a55d9ee982385454d13b0b",
+        "bytes": 1424691,
+        "dimensions": [
+          1060,
+          1484
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          183,
+          73,
+          878,
+          1406
+        ],
+        "alphaCounts": {
+          "zero": 872094,
+          "low1to31": 12983,
+          "atLeast32": 687963
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v163/prop_engineer_pillar__three_quarter_south.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v163/architecture-art-review.json",
+        "review": "Root and independent reviewer accepted the original output as a documented modular adaptation. Ground geometry follows measured landmarks; final Derelict alpha and three-bay assembly were checked with native Canvas."
+      }
+    },
+    {
+      "attemptId": "v163-prop_engineer_niche-south-01",
+      "subjectId": "prop_engineer_niche",
+      "targetId": "prop_engineer_niche__three_quarter_south",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create ONE independent realistic hand-painted 2D game architecture sprite for Aliens: Survivor. This is a new V163 elevation of the existing modular adaptation, not a reconstruction of an entire movie set. Orthographic camera exactly 35 degrees above the horizontal ground, looking straight NORTH at the SOUTH-facing front: NO camera yaw, front width perfectly horizontal, verticals straight, upper cap visible behind the front. One object only, centered, fully visible including bottom contacts, at least 8 percent clear padding on every canvas edge. True transparent alpha background and empty spaces, no floor, no display stand, no cast shadow outside the object, no glow, no black backdrop, no scene, no text or labels. Crisp material definition readable when reduced to game size. Keep lighting neutral diffuse from upper left. The FIRST reference is the existing overhead modular Engineer wall niche: keep its rounded U outline, three nested raised basalt ridges, dark gray-green mineral palette and two rounded lower ends. Build ONE short upright carved niche surround, with three nested continuous rounded arch ridges and two substantial upright jambs resting on exactly the same horizontal base line. A small oblique upper cap provides depth; the front arch itself is horizontal and centered with no left-right yaw. Keep the central opening genuinely empty transparent alpha, connected to the outside through the bottom, rather than filling it with black paint. There is NO door panel, statue, relief figure, mural, sill, floor or backdrop. Total upright height about 1.3 times the distance across the outer base contacts. Upper cap depth about a quarter of the front width. The SECOND reference is a primary Prometheus production-set photo from Rob Sollis: use only the ribbed organic arch surround and dark mineral material in the background, omitting its mural, person, full-height columns, stairs and construction equipment. This is a low cutaway modular wall decoration in the game, not a passage or a full-size replica. Keep the three broad smooth nested ribs from the first reference, with restrained fine transverse engraved divisions, no human fasteners, no technological lights. Entire object, two foot contacts and upper surface fully visible.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_module",
+          "path": "assets/props/individual_v145/prop_engineer_niche.png",
+          "sourceCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+          "sha256": "4e5a6631d6142a526834efc8ab1e5c4dec7b50168c7f8c9e827328961748ba85",
+          "sourceWork": "Prometheus / Covenant Engineer architecture modular adaptation",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Preserve the existing V145 modular plan, motif identity, palette and material; new elevation is an adaptation."
+        },
+        {
+          "referenceId": "prometheus_set_12.jpg",
+          "url": "https://static.wixstatic.com/media/abcb44_2a47ea6b15774ab19bffb0e6285352d2~mv2.jpg",
+          "sourcePage": "https://www.robsollisceramics.co.uk/prometheus-film-set",
+          "sha256": "3da84757196670f9a5278542c24f6b35f7eed14ecf419df0b5f5f20d70ef2eeb",
+          "bytes": 283696,
+          "sourceWork": "Prometheus (2012)",
+          "kind": "production_set_photo",
+          "imagePublishedInRepository": false,
+          "isPhotographicReference": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Secondary construction vocabulary behind the preserved V145 modular plan; low cutaway elevation, not a 1:1 reconstruction."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-334f4a81-3a34-47ed-9c4b-31b83fa71a81.png",
+        "sha256": "f1eb1013c2135fb26d79620c0cfdc27dad3eb75ac7429c1db635069fbb1c3c91",
+        "bytes": 1519515,
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          76,
+          99,
+          1235,
+          1105
+        ],
+        "alphaCounts": {
+          "zero": 888554,
+          "low1to31": 18897,
+          "atLeast32": 665637
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v163/prop_engineer_niche__three_quarter_south.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v163/architecture-art-review.json",
+        "review": "Root and independent reviewer accepted the original output as a documented modular adaptation. Ground geometry follows measured landmarks; final Derelict alpha and three-bay assembly were checked with native Canvas."
+      }
+    },
+    {
+      "attemptId": "v163-prop_derelict_wall-south-01",
+      "subjectId": "prop_derelict_wall",
+      "targetId": "prop_derelict_wall__three_quarter_south",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Create ONE independent realistic hand-painted 2D game architecture sprite: a short cutaway SOUTH-facing wall bay of the Alien (1979) Derelict interior, extending the existing modular adaptation. FIRST reference is the existing overhead wall-cap sprite: preserve its four central fossil rib units and partial join ends, layered small tubular channels, aged dark bone-gray and restrained brown-bronze palette. SECOND reference shows an actual H. R. Giger production maquette documented by Nate D. Sanders: use ONLY its interior wall rib arrangement, curved rooted base and dry ancient biomechanical material. Do not copy the pilot, telescope, chair, dais, floor, room, maquette plinth or collage layout. Build one isolated straight modular wall bay with FOUR repeated broad upright rounded ribs across the face, fine horizontally ribbed/tubular channels between them, slightly curved lower roots, and one narrow continuous upper cutaway cap whose four rib ends correspond to the existing first-reference cap. Camera orthographic exactly35 degrees above the horizontal ground, looking straight NORTH at its SOUTH face: front width horizontal, vertical ribs vertical, visible shallow top surface, NO left-right yaw, no isometric diagonal, no side wall return. This is a low cutaway gameplay section, not the full-height film set. Visible height about1.2 times its base width, shallow depth about one quarter of base width. Entire bottom contact line horizontal. Make left and right module ends flat, straight and complete so neighboring copies can meet, but leave at least8 percent transparent padding on ALL canvas edges. All four ribs and all base contact points fully inside the image. No wet resin, flesh, teeth, skull ornament or creature body parts. Neutral diffuse light from upper left, weathered dry fossil surface, high detail but clear large forms readable at small game size. True transparent alpha around the object. No floor, ground, display stand, drop shadow, fog, glow, scene, text, label, border or background; ONE standalone wall object, never multiple views or sprite sheet.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_module",
+          "path": "assets/props/individual_v145/prop_derelict_wall.png",
+          "sourceCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+          "sha256": "5546b59ff683aa1acfc30a6c757e84f6a9e06f7f6b84f2d0dc7694f4094ba13b",
+          "sourceWork": "Alien (1979) Derelict ribs — modular adaptation",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Preserve the existing V145 modular plan, motif identity, palette and material; new elevation is an adaptation."
+        },
+        {
+          "referenceId": "giger_production_maquette_54408.jpeg",
+          "url": "https://natedsanders.com/ItemImages/000047/Alien-Model-for-Pilot-Space-Jockey-Cavern-by-H.R.-Giger-54408_med.jpeg",
+          "sourcePage": "https://natedsanders.com/LotDetail.aspx?inventoryid=47791",
+          "sha256": "28e1c9ca1c5ba4ae838fa11e7cbca4009ebeb71085a7e3f7422bf46004a9cb05",
+          "bytes": 327926,
+          "sourceWork": "Alien (1979)",
+          "kind": "historical_production_maquette_photo",
+          "imagePublishedInRepository": false,
+          "isPhotographicReference": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Secondary material and rib construction reference behind the V145 modular plan; no surveyed level height or exact film-set floor plan claimed."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-0a62d32c-784b-4855-b495-5c3b20942cbc.png",
+        "sha256": "b79fc348776bfb13fd72b249639e5fca24901ff3f0c4bcc5e9e19dc24ca88323",
+        "bytes": 2194746,
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          44,
+          212,
+          1268,
+          976
+        ],
+        "alphaCounts": {
+          "zero": 620198,
+          "low1to31": 32621,
+          "atLeast32": 920269
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v163/architecture-art-review.json",
+        "review": "Four bays became too compact within one 32-unit wall cell.",
+        "selectionDecision": "Not retained; its hash, raw alpha measures and subsequent correction remain in the journal."
+      }
+    },
+    {
+      "attemptId": "v163-prop_derelict_wall-south-02",
+      "subjectId": "prop_derelict_wall",
+      "targetId": "prop_derelict_wall__three_quarter_south",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Edit this supplied generated modular Derelict wall into ONE SINGLE BAY ONLY for a 2D game. The existing output contains four repeated bays side by side and becomes too small in one32-pixel wall cell. Keep exactly ONE of those central bays, expanding it to fill the canvas as a complete independent architectural sprite. There must be exactly TWO HALF-WIDTH supporting fossil posts, one at the left edge and one at the right edge, and exactly ONE clear interval between them. The left post and right post each have the same elongated oval recesses and curved root as the source; their outer edges are flat vertical module joins, not cut off by the canvas. Between the posts preserve the layered U-shaped ribbed tubular channels and horizontal lower tubes from the source. Continue their geometry cleanly, no additional third post, no second bay, no fragment of adjacent modules. Preserve dry aged dark gray-brown bone-metal, detailed rings and worn highlights, not resin or flesh. This is still a low cutaway wall bay, not the entire film wall. Camera is orthographic35degrees above ground, straight toward the south-facing front, zero left/right yaw. Keep a shallow narrow top cap behind the front, front base line horizontal. Set the single-bay silhouette roughly800units wide by1200units tall: readable upright elevation, not a wide fence. One isolated object on genuine transparent alpha, centered with at least8percent empty margin on every edge; complete full base and top cap, no background, floor, shadow, black matte, text, frame or scene. No anisotropic stretching of the old four-bay image: redraw one coherent bay with the same material and connected ribs.",
+      "referencedImages": [
+        {
+          "kind": "earlier_generated_output",
+          "sourceAttemptId": "v163-prop_derelict_wall-south-01",
+          "sourceOutputFile": "exec-0a62d32c-784b-4855-b495-5c3b20942cbc.png",
+          "sha256": "b79fc348776bfb13fd72b249639e5fca24901ff3f0c4bcc5e9e19dc24ca88323",
+          "sourceWork": "Alien (1979) Derelict ribs — modular adaptation",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Inspected same-subject correction target; preserve the recorded lineage."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-11fe0a62-7243-462f-b460-4ee42e8c555d.png",
+        "sha256": "fc80633ae0963b465ee857022f662fcd902f973dbbedb63534b4b75a7164f6e0",
+        "bytes": 2807943,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          117,
+          112,
+          908,
+          1421
+        ],
+        "alphaCounts": {
+          "zero": 521662,
+          "low1to31": 39496,
+          "atLeast32": 1011706
+        },
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v163/architecture-art-review.json",
+        "review": "Superseded by explicit alpha-cleanup pass; final compositing, rather than raw RGB preview, determines visible background.",
+        "selectionDecision": "Not retained; its hash, raw alpha measures and subsequent correction remain in the journal."
+      }
+    },
+    {
+      "attemptId": "v163-prop_derelict_wall-south-03",
+      "subjectId": "prop_derelict_wall",
+      "targetId": "prop_derelict_wall__three_quarter_south",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Background cleanup only of this supplied SINGLE-BAY Derelict wall sprite. KEEP the object exactly: one bay, two fossil rib supports, all tubes and oval insets, top cap, dimensions, shape, camera, scale, placement, colors, highlights and details. The current output has an unwanted diffuse brown/gray haze OUTSIDE the solid object silhouette. Completely remove ALL of that haze, glow, shadow, gradient, color matte and semi-transparent background around every outside edge, above the cap and below the base. Replace all background with actual zero-alpha transparency. Keep the solid architecture opaque, with only a narrow normal anti-aliased edge at the physical contour. Do not remove any part of the posts or bottom connecting tubes. Do not add, restyle, reframe, recolor or rotate the object. No floor or cast shadow. The resulting image is one clean independent cutout on transparent alpha, with the original empty margins preserved.",
+      "referencedImages": [
+        {
+          "kind": "earlier_generated_output",
+          "sourceAttemptId": "v163-prop_derelict_wall-south-02",
+          "sourceOutputFile": "exec-11fe0a62-7243-462f-b460-4ee42e8c555d.png",
+          "sha256": "fc80633ae0963b465ee857022f662fcd902f973dbbedb63534b4b75a7164f6e0",
+          "sourceWork": "Alien (1979) Derelict ribs — modular adaptation",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Inspected same-subject correction target; preserve the recorded lineage."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-357c01ab-14b0-4387-9d43-a5490a3ef057.png",
+        "sha256": "6e2a78f060d14ca7bc2b8707261a83432e768184fcdda01957501ea9127b4ae2",
+        "bytes": 2660431,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          113,
+          111,
+          911,
+          1422
+        ],
+        "alphaCounts": {
+          "zero": 533551,
+          "low1to31": 20142,
+          "atLeast32": 1019171
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v163/prop_derelict_wall__three_quarter_south.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v163/architecture-art-review.json",
+        "review": "Root and independent reviewer accepted the original output as a documented modular adaptation. Ground geometry follows measured landmarks; final Derelict alpha and three-bay assembly were checked with native Canvas."
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 5,
+    "generatedOutputs": 5,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 3,
+    "newRuntimePngs": 3,
+    "notSelectedAfterQa": 2
+  },
+  "recordingNotes": [
+    "Prompts and reference order are copied from the five actual image_gen return events.",
+    "Original output basenames and SHA-256 identify each tool result; temporary source paths are not a promise of future retrieval.",
+    "No exact call timestamps were recorded in this journal.",
+    "Only selected PNGs are published in assets; earlier unselected outputs remain traceable by hashes and lineage.",
+    "Raw RGB appearance outside an object must be distinguished from effective alpha compositing. Final Derelict background transparency was reviewed in native Canvas."
+  ]
+}

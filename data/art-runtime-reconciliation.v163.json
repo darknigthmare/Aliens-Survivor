@@ -1,0 +1,32 @@
+{
+  "version": "1.63",
+  "baseCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+  "scope": "Three authored south-facing architectural elevations for existing Engineer pillar, Engineer niche and Derelict wall modules; partial face coverage, original source bytes, measured placement and depth-aware assembly.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v162.json",
+    "sha256": "8a4191cddc2ea8e70a315f0713f16dd39c100f50dfe0dc13adb799acd01c48a2",
+    "totalPngCount": 787
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v163.json",
+    "sha256": "c6f232a17946e563d4b41cad62615f8643acc8638fb6b1281ce5fea006bbc5b7",
+    "entryCount": 3,
+    "uniquePathCount": 3
+  },
+  "newPngCount": 3,
+  "newRuntimePngCount": 3,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 790,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 3,
+  "aliasReuseCount": 0,
+  "authoredSouthFaceCount": 3,
+  "subjectsInBatch": [
+    "prop_derelict_wall",
+    "prop_engineer_niche",
+    "prop_engineer_pillar"
+  ],
+  "supersededDefaultViews": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

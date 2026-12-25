@@ -1,0 +1,2474 @@
+{
+  "version": 145,
+  "baseCommit": "181c5f8ded0d8acb6cb16754fd8f89518cef06df",
+  "auditBaseCommit": "b4f61e8591a95e4e03723cabbd74c99ac7e20c7c",
+  "scope": "Individual static exports and compatible existing frame reuses for the latest open PR; not a complete action/direction animation library.",
+  "counts": {
+    "generation_blocked": 40,
+    "existing_animation_connected": 5,
+    "sprite_registered": 126,
+    "blocked_dependency": 2,
+    "gallery_only": 2,
+    "inactive_replaced": 3
+  },
+  "entries": [
+    {
+      "id": "fr_big_chap",
+      "name": "Big Chap (Drone adulte)",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_runner",
+      "name": "Runner (Dragon)",
+      "category": "enemy_v125",
+      "status": "existing_animation_connected",
+      "path": "assets/enemies/xeno_runner/alien3_1992/alert.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_resurrection_warrior",
+      "name": "Guerrier cloné de l'Auriga",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_resurrection_warrior.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_newborn",
+      "name": "Newborn",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_hammerpede",
+      "name": "Hammerpede",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_hammerpede.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_infected_fifield",
+      "name": "Fifield muté",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_infected_fifield.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_deacon",
+      "name": "Deacon",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_trilobite",
+      "name": "Trilobite",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_trilobite.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_neomorph",
+      "name": "Néomorphe",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_neomorph.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_bloodburster",
+      "name": "Bloodburster (néomorphe juvénile)",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_bloodburster.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_spore_pod",
+      "name": "Sac de spores",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_spore_pod.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_protomorph",
+      "name": "Protomorphe",
+      "category": "enemy_v125",
+      "status": "existing_animation_connected",
+      "path": "assets/enemies/xeno_protomorph/covenant_2017/alert.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_romulus_warrior",
+      "name": "Xénomorphe de Renaissance",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_offspring",
+      "name": "Offspring",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_offspring.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_praetorian",
+      "name": "Prétorien",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_praetorian.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_crusher",
+      "name": "Crusher",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_boiler",
+      "name": "Boiler",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_lurker",
+      "name": "Lurker",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_raven",
+      "name": "Raven",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_raven.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_prowler",
+      "name": "Prowler",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_burster",
+      "name": "Burster",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_fte_runner",
+      "name": "Runner (Fireteam Elite)",
+      "category": "enemy_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_isolation_drone",
+      "name": "Drone de Sévastopol",
+      "category": "enemy_v125",
+      "status": "existing_animation_connected",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/alert.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_ash",
+      "name": "Ash",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_ash.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_david",
+      "name": "David",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_david.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_rook",
+      "name": "Rook",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_rook.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_andy_reprogrammed",
+      "name": "Andy reprogrammé",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_andy_reprogrammed.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_wy_combat_synth",
+      "name": "Synthétique de combat Weyland-Yutani",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_bishop_copy",
+      "name": "Copie reprogrammée de Bishop",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/bishop.png",
+      "reuseOf": "bishop"
+    },
+    {
+      "id": "fr_call_copy",
+      "name": "Copie reprogrammée de Call",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "reuseOf": "annalee_call"
+    },
+    {
+      "id": "fr_walter_copy",
+      "name": "Copie reprogrammée de Walter",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/walter.png",
+      "reuseOf": "walter"
+    },
+    {
+      "id": "fr_wy_commando",
+      "name": "Commando Weyland-Yutani",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_wy_commando.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_wy_pmc",
+      "name": "Mercenaire Weyland-Yutani",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_wy_pmc.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_upp_soldier",
+      "name": "Soldat de l'UPP",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_upp_soldier.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_seegson_marshal",
+      "name": "Marshal de Sévastopol",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_seegson_marshal.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_sevastopol_survivor",
+      "name": "Survivant hostile de Sévastopol",
+      "category": "enemy_v125",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_sevastopol_survivor.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_cloned_queen",
+      "name": "Reine clonée de l'Auriga",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_failed_clone",
+      "name": "Clone raté (série 1 à 7)",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_failed_clone.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_engineer",
+      "name": "Ingénieur",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_facehugger_swarm",
+      "name": "Facehugger en essaim de Renaissance",
+      "category": "enemy_v142",
+      "status": "existing_animation_connected",
+      "path": "assets/enemies/xeno_facehugger/romulus_2024/feel.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_drone",
+      "name": "Drone (Fireteam Elite)",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_fte_spitter",
+      "name": "Cracheur (Fireteam Elite)",
+      "category": "enemy_v142",
+      "status": "existing_animation_connected",
+      "path": "assets/enemies/xeno_spitter/fireteam_elite/alert/west_000.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_warrior",
+      "name": "Guerrier (Fireteam Elite)",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_dd_drone",
+      "name": "Drone (Dark Descent)",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_dd_drone.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_dd_warrior",
+      "name": "Guerrier (Dark Descent)",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_dd_praetorian",
+      "name": "Prétorien (Dark Descent)",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_dd_charger",
+      "name": "Chargeur (Dark Descent)",
+      "category": "enemy_v142",
+      "status": "blocked_dependency"
+    },
+    {
+      "id": "fr_dd_cultist",
+      "name": "Adepte de Darwin Era",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_dd_cultist.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_wy_heavy_pmc",
+      "name": "Mercenaire lourd Weyland-Yutani",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_wy_heavy_pmc.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_joe_hazard",
+      "name": "Working Joe en combinaison de protection",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_joe_hazard.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_rogue_king",
+      "name": "Roi (Aliens: Rogue)",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_rogue_king.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_red_warrior",
+      "name": "Guerrier rouge (Aliens: Genocide)",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_red_warrior.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_f79_chestburster",
+      "name": "Chestburster du Nostromo",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_f92_young_runner",
+      "name": "Jeune coureur de Fiorina (stade naissant)",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_wy_pmc_shotgunner",
+      "name": "Mercenaire Weyland-Yutani au fusil à pompe",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_wy_pmc_shotgunner.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_sevastopol_looter",
+      "name": "Pillard armé de Sévastopol",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_sevastopol_looter.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_working_joe",
+      "name": "Working Joe (Fireteam Elite)",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_fte_working_joe.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_synth_warden",
+      "name": "Synthétique de combat Warden",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_fte_synth_warden.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_synth_sniper",
+      "name": "Synthétique de combat tireur d'élite",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_fte_synth_sniper.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_pathogen_popper",
+      "name": "Popper du pathogène",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_popper.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_pathogen_stalker",
+      "name": "Stalker du pathogène",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_stalker.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_pathogen_brute",
+      "name": "Brute du pathogène",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_brute.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_dd_runner",
+      "name": "Coureur (Dark Descent)",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_dd_runner.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_dd_crusher",
+      "name": "Crusher (Dark Descent)",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_f97_chestburster",
+      "name": "Chestburster de l'Auriga",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_f97_chestburster.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_c17_chestburster",
+      "name": "Stade naissant du Covenant",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_f24_chestburster",
+      "name": "Chestburster de Renaissance",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_acm_soldier",
+      "name": "Soldat (Colonial Marines)",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_iso_facehugger",
+      "name": "Facehugger de Sévastopol",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_iso_facehugger.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_crusher",
+      "name": "Crusher (Fireteam Elite)",
+      "category": "enemy_v142",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_fte_crusher.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_dd_facehugger",
+      "name": "Facehugger (Dark Descent)",
+      "category": "enemy_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_f97_facehugger",
+      "name": "Facehugger de l'Auriga",
+      "category": "enemy_v143",
+      "status": "sprite_registered",
+      "path": "assets/enemies/individual_v145/fr_f97_facehugger.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_f97_auriga_soldier",
+      "name": "Soldat de l'Auriga",
+      "category": "enemy_v143",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_c17_facehugger",
+      "name": "Facehugger du Covenant",
+      "category": "enemy_v143",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_acm_facehugger",
+      "name": "Facehugger (Colonial Marines)",
+      "category": "enemy_v143",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "fr_fte_synth_guardian",
+      "name": "Synthétique de combat Guardian",
+      "category": "enemy_v143",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_fte_synth_guardian.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_fte_synth_incinerator",
+      "name": "Synthétique de combat Incinerator",
+      "category": "enemy_v143",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_fte_synth_incinerator.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_upp_officer",
+      "name": "Officier de l'UPP",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_upp_officer.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_upp_gunner",
+      "name": "Mitrailleur de l'UPP",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_upp_gunner.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_wy_pmc_officer",
+      "name": "Officier de la force privée Weyland-Yutani",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_wy_pmc_officer.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_wy_recovery_lead",
+      "name": "Chef d'équipe de récupération",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_wy_commando.png",
+      "reuseOf": "fr_wy_commando"
+    },
+    {
+      "id": "fr_wy_recovery_tech",
+      "name": "Technicien d'équipe de récupération",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_seegson_security",
+      "name": "Agent de sécurité de Seegson",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_seegson_security.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_merc_gunner",
+      "name": "Mercenaire indépendant (tireur)",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_merc_gunner.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_merc_smuggler",
+      "name": "Mercenaire indépendant (contrebandier)",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_merc_smuggler.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_lethe_cult_gunner",
+      "name": "Adepte armé de la secte de Lethe",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_lethe_cult_gunner.png",
+      "reuseOf": null
+    },
+    {
+      "id": "fr_lethe_cultist",
+      "name": "Adepte de la secte de Lethe",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_dd_cultist.png",
+      "reuseOf": "fr_dd_cultist"
+    },
+    {
+      "id": "fr_colonial_agent",
+      "name": "Agent de l'administration coloniale",
+      "category": "faction_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_colonial_agent.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_ithaca37",
+      "name": "Fusil à pompe Ithaca 37",
+      "category": "weapon_v125",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_ithaca37.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_u1_launcher",
+      "name": "Lance-grenades U1",
+      "category": "weapon_v125",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_u1_launcher.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_m42a",
+      "name": "Fusil à lunette M42A",
+      "category": "weapon_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_m83_sadar",
+      "name": "Lance-roquettes M83 SADAR",
+      "category": "weapon_v125",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_m83_sadar.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_m41ae2",
+      "name": "Fusil lourd M41A-E2",
+      "category": "weapon_v125",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_m41ae2.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_nostromo_incinerator",
+      "name": "Incinérateur du Nostromo",
+      "category": "weapon_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_cattle_prod",
+      "name": "Aiguillon électrique",
+      "category": "weapon_v125",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_cattle_prod.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_fiorina_lead",
+      "name": "Plomb en fusion de la fonderie",
+      "category": "weapon_v125",
+      "status": "gallery_only",
+      "path": "assets/weapons/individual_v145/weapon_fiorina_lead.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_johner_gun",
+      "name": "Fusil de Johner",
+      "category": "weapon_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_auriga_pistol",
+      "name": "Pistolet de l'équipage du Betty",
+      "category": "weapon_v125",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_prometheus_flamethrower",
+      "name": "Lance-flammes de l'expédition Prometheus",
+      "category": "weapon_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_covenant_rifle",
+      "name": "Fusil d'assaut du Covenant",
+      "category": "weapon_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_seegson_revolver",
+      "name": "Revolver de Sévastopol",
+      "category": "weapon_v125",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_seegson_revolver.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_bolt_gun",
+      "name": "Pistolet à goujons",
+      "category": "weapon_v125",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_bolt_gun.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_molotov",
+      "name": "Cocktail Molotov",
+      "category": "weapon_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_pipe_bomb",
+      "name": "Bombe artisanale",
+      "category": "weapon_v125",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_combat_knife",
+      "name": "Couteau de combat des Marines",
+      "category": "weapon_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_backup_pistol",
+      "name": "Pistolet d'appoint des Marines",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_backup_pistol.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_hand_welder",
+      "name": "Chalumeau portatif des Marines",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_hand_welder.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_harpoon_gun",
+      "name": "Lance-harpon de la navette",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_harpoon_gun.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_fiorina_torch",
+      "name": "Torche de Fiorina",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_fiorina_torch.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_fiorina_axe",
+      "name": "Hache d'incendie de Fiorina",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_fiorina_axe.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_christie_sleeve_guns",
+      "name": "Pistolets de manche de Christie",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_christie_sleeve_guns.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_auriga_rifle",
+      "name": "Fusil des soldats de l'Auriga",
+      "category": "weapon_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_auriga_flamethrower",
+      "name": "Lance-flammes de l'Auriga",
+      "category": "weapon_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_prometheus_carbine",
+      "name": "Carabine de la sécurité du Prometheus",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_prometheus_carbine.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_sevastopol_shotgun",
+      "name": "Fusil à pompe de Sévastopol",
+      "category": "weapon_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_sevastopol_flamethrower",
+      "name": "Lance-flammes de Sévastopol",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_sevastopol_flamethrower.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_maintenance_jack",
+      "name": "Clé de maintenance",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_maintenance_jack.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_m39_smg",
+      "name": "Pistolet-mitrailleur M39",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_m39_smg.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_mk221",
+      "name": "Fusil tactique MK221",
+      "category": "weapon_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_nsg23",
+      "name": "Fusil d'assaut NSG 23",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_nsg23.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_ocap91_volcan",
+      "name": "Lance-flammes OCAP-91 Volcan",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_ocap91_volcan.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_dt57_medved",
+      "name": "DT-57 Medved",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_dt57_medved.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_xm99a",
+      "name": "Fusil à plasma XM99A",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_xm99a.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_ak4047",
+      "name": "Fusil d'assaut AK-4047 de l'UPP",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_ak4047.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_m4ra",
+      "name": "Fusil de combat M4RA",
+      "category": "weapon_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_88mod4",
+      "name": "Pistolet de combat 88 Mod 4",
+      "category": "weapon_v142",
+      "status": "blocked_dependency"
+    },
+    {
+      "id": "weapon_m5_rpg",
+      "name": "Lance-roquettes M5 RPG",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_m5_rpg.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_kramer_magnum",
+      "name": "Magnum Kramer .50",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_kramer_magnum.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_kramer_ar",
+      "name": "Fusil d'assaut Kramer",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_kramer_ar.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_type88_har",
+      "name": "Fusil d'assaut lourd Type 88",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_type88_har.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_m42a3",
+      "name": "Fusil de précision M42A3",
+      "category": "weapon_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_m37a2",
+      "name": "Fusil à pompe M37A2",
+      "category": "weapon_v142",
+      "status": "generation_blocked"
+    },
+    {
+      "id": "weapon_m4a3",
+      "name": "Pistolet de service M4A3",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_m4a3.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_m41a_mk2",
+      "name": "Fusil à impulsion M41A MK2",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_m41a_mk2.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_m41a2",
+      "name": "Fusil à impulsion M41A2",
+      "category": "weapon_v142",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_m41a2.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_power_loader",
+      "name": "Exosquelette de manutention P-5000",
+      "category": "weapon_v143",
+      "status": "gallery_only",
+      "path": "assets/weapons/individual_v145/weapon_power_loader.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_ion_torch",
+      "name": "Chalumeau ionique de Sévastopol",
+      "category": "weapon_v143",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_ion_torch.png",
+      "reuseOf": null
+    },
+    {
+      "id": "weapon_l33_pike",
+      "name": "Fusil L33 Pike",
+      "category": "weapon_v143",
+      "status": "sprite_registered",
+      "path": "assets/weapons/individual_v145/weapon_l33_pike.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_apc_driver",
+      "name": "Conducteur de blindé",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_apc_driver.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_ship_armorer",
+      "name": "Armurier de bord",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_ship_armorer.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_synth_2122",
+      "name": "Synthétique de bord (2122)",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_synth_2122.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_synth_2093",
+      "name": "Synthétique d'expédition (2093)",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_synth_2093.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_synth_2142",
+      "name": "Synthétique de station (2142)",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_synth_2142.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_inmate",
+      "name": "Détenu de la fonderie",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_inmate.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_tug_crew",
+      "name": "Équipier de remorqueur",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_tug_crew.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_expedition_scientist",
+      "name": "Scientifique d'expédition",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_expedition_scientist.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_scavenger",
+      "name": "Récupérateur de station",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_scavenger.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_colonist",
+      "name": "Colon de l'expédition",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_colonist.png",
+      "reuseOf": null
+    },
+    {
+      "id": "arch_company_scientist",
+      "name": "Scientifique de la Compagnie",
+      "category": "playable_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_company_scientist.png",
+      "reuseOf": null
+    },
+    {
+      "id": "pnj_colon_survivant",
+      "name": "Colon survivant",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/pnj_colon_survivant.png",
+      "reuseOf": null
+    },
+    {
+      "id": "pnj_equipage_civil",
+      "name": "Équipier civil de remorqueur",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_tug_crew.png",
+      "reuseOf": "arch_tug_crew"
+    },
+    {
+      "id": "pnj_survivant_sevastopol",
+      "name": "Survivant neutre de Sévastopol",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_sevastopol_survivor.png",
+      "reuseOf": "fr_sevastopol_survivor"
+    },
+    {
+      "id": "pnj_marine_isole",
+      "name": "Marine isolé",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/colonial_marine_original/aliens_1986/m41a_patrol_a/east_000.png",
+      "reuseOf": "colonial_marine_original/m41a_patrol_a/east_000"
+    },
+    {
+      "id": "pnj_garde_colonie",
+      "name": "Garde armé de la colonie",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/pnj_garde_colonie.png",
+      "reuseOf": null
+    },
+    {
+      "id": "pnj_medecin_colonie",
+      "name": "Médecin de colonie",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+      "reuseOf": null
+    },
+    {
+      "id": "pnj_synthetique_service",
+      "name": "Synthétique de service",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/pnj_synthetique_service.png",
+      "reuseOf": null
+    },
+    {
+      "id": "pnj_technicien_colonie",
+      "name": "Technicien de colonie",
+      "category": "npc_v142",
+      "status": "inactive_replaced"
+    },
+    {
+      "id": "pnj_armurier_poste",
+      "name": "Armurier de poste",
+      "category": "npc_v142",
+      "status": "inactive_replaced"
+    },
+    {
+      "id": "pnj_personnel_compagnie",
+      "name": "Employé de la Compagnie",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/pnj_personnel_compagnie.png",
+      "reuseOf": null
+    },
+    {
+      "id": "pnj_detenu_fiorina",
+      "name": "Détenu de la fonderie",
+      "category": "npc_v142",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/arch_inmate.png",
+      "reuseOf": "arch_inmate"
+    },
+    {
+      "id": "pnj_pillard_neutre",
+      "name": "Pillard de station sur ses gardes",
+      "category": "npc_v142",
+      "status": "inactive_replaced"
+    },
+    {
+      "id": "pnj_technicien_poste",
+      "name": "Technicien de maintenance à son poste",
+      "category": "npc_v143",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/pnj_technicien_poste.png",
+      "reuseOf": null
+    },
+    {
+      "id": "pnj_armurier_comptoir",
+      "name": "Armurier à son comptoir",
+      "category": "npc_v143",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/pnj_armurier_comptoir.png",
+      "reuseOf": null
+    },
+    {
+      "id": "pnj_pillard_guetteur",
+      "name": "Pillard de station aux aguets",
+      "category": "npc_v143",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/fr_sevastopol_looter.png",
+      "reuseOf": "fr_sevastopol_looter"
+    },
+    {
+      "id": "sergeant_apone",
+      "name": "Sgt. Al Apone",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/sergeant_apone.png",
+      "reuseOf": null
+    },
+    {
+      "id": "robert_frost",
+      "name": "Pvt. Ricco Frost",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/robert_frost.png",
+      "reuseOf": null
+    },
+    {
+      "id": "cpl_dietrich",
+      "name": "Cpl. Dietrich",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/cpl_dietrich.png",
+      "reuseOf": null
+    },
+    {
+      "id": "lieutenant_gorman",
+      "name": "Lt. Gorman",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/lieutenant_gorman.png",
+      "reuseOf": null
+    },
+    {
+      "id": "cpl_ferro",
+      "name": "Cpl. Ferro",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/cpl_ferro.png",
+      "reuseOf": null
+    },
+    {
+      "id": "bishop",
+      "name": "Bishop",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/bishop.png",
+      "reuseOf": null
+    },
+    {
+      "id": "annalee_call",
+      "name": "Annalee Call",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "reuseOf": null
+    },
+    {
+      "id": "walter",
+      "name": "Walter",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/walter.png",
+      "reuseOf": null
+    },
+    {
+      "id": "class_scout",
+      "name": "Éclaireur",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/class_scout.png",
+      "reuseOf": null
+    },
+    {
+      "id": "class_tech",
+      "name": "Technicien",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/class_tech.png",
+      "reuseOf": null
+    },
+    {
+      "id": "carter_burke",
+      "name": "Carter Burke",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/carter_burke.png",
+      "reuseOf": null
+    },
+    {
+      "id": "spunkmeyer",
+      "name": "Spunkmeyer",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/spunkmeyer.png",
+      "reuseOf": null
+    },
+    {
+      "id": "wierzbowski",
+      "name": "Wierzbowski",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/wierzbowski.png",
+      "reuseOf": null
+    },
+    {
+      "id": "crowe",
+      "name": "Crowe",
+      "category": "playable_named_or_class",
+      "status": "sprite_registered",
+      "path": "assets/characters/individual_v145/crowe.png",
+      "reuseOf": null
+    }
+  ],
+  "generationFailures": [
+    {
+      "id": "weapon_combat_knife",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "0bed0e74-dc53-4632-95fe-afa2ae56932b",
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game weapon sprite for Aliens: Survivor. Reference image: production-used Hudson Explorer MM-IV combat knife photographed by Propstore, its shape is the identity reference; sheath is not part of the output. Recreate only this knife, fully unsheathed, clean horizontal orthographic top view, blade tip pointing exactly right (+x), handle on left. Faithful narrow double edged brushed stainless steel blade with subtle serrated section, short curved guard and slender black cast aluminium handle, 30.5cm relative scale. Peinted realistic HD 2D cinematic game asset, neutral diffuse light and subtle material wear, crisp readable silhouette. Centered entire object with 8% margin in a square canvas, actual transparent alpha background. No sheath, no hand, no lettering, no floor, no shadow plane, no UI, no montage, no extra objects. Do not copy any backdrop. Maintain blade/handle proportions from the reference.",
+      "sourceWork": "Aliens (1986)",
+      "sourceUrls": [
+        "https://propstore.com/product/aliens-1986/private-hudsons-bill-paxton-knife-and-sheath/"
+      ],
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL"
+    },
+    {
+      "id": "weapon_auriga_rifle",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "sourceWork": "Alien: Resurrection (1997)",
+      "sourceUrls": [
+        "https://propstore.com/product/alien-resurrection-1997/light-up-ar-2-rifle/"
+      ],
+      "requestId": "7e05b69d-2400-4220-ab8e-bbc11c3ebdf3",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL"
+    },
+    {
+      "id": "weapon_auriga_flamethrower",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "sourceWork": "Alien: Resurrection (1997)",
+      "sourceUrls": [
+        "https://propstore.com/product/alien-resurrection-1997/ripley-s-sigourney-weaver-ar-2-flamethrower/"
+      ],
+      "requestId": "e4845673-c664-4130-81e3-c45c6c634b9b",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL"
+    },
+    {
+      "id": "weapon_m42a3",
+      "name": "M42A3 Sniper Rifle",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 7ca3ba1c-5890-47eb-86ef-ee9ffb8df55f. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2591027227"
+      ],
+      "requestId": "7ca3ba1c-5890-47eb-86ef-ee9ffb8df55f",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée."
+    },
+    {
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=481933502"
+      ],
+      "limitations": [
+        "Interprétation du dessus à partir d'une capture du modèle du jeu ; face supérieure réelle non intégralement documentée.",
+        "Une seule pose ; fidélité 1:1 non certifiée."
+      ],
+      "id": "weapon_m4ra",
+      "name": "M4RA Battle Rifle",
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/colonial-10.jpg",
+      "subject": "ARMAT M4RA Battle Rifle from Aliens: Colonial Marines. Match the single model at upper right, but use standard olive drab/plain dark metal finish without skull decal. Bullpup elongated solid receiver and butt, long exposed narrow front barrel, vented barrel shroud, compact top telescopic sight and integrated underbarrel launcher. Do not copy UI.",
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: ARMAT M4RA Battle Rifle from Aliens: Colonial Marines. Match the single model at upper right, but use standard olive drab/plain dark metal finish without skull decal. Bullpup elongated solid receiver and butt, long exposed narrow front barrel, vented barrel shroud, compact top telescopic sight and integrated underbarrel launcher. Do not copy UI. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 73fae3e9-563b-42be-8975-1ef151e1d2f7. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "73fae3e9-563b-42be-8975-1ef151e1d2f7"
+    },
+    {
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=481933502"
+      ],
+      "limitations": [
+        "Interprétation du dessus à partir d'une capture du modèle du jeu ; face supérieure réelle non intégralement documentée.",
+        "Une seule pose ; fidélité 1:1 non certifiée."
+      ],
+      "id": "weapon_mk221",
+      "name": "MK221 Tactical Shotgun",
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/colonial-12.jpg",
+      "subject": "Weyland-Yutani MK221 Tactical Shotgun from Aliens: Colonial Marines. Match the single model at upper right: dark gray and bronze industrial shotgun, extended upper tube barrel and lower magazine tube, short rear pistol grip with no shoulder stock, small top sight, thick vented underbarrel assembly. Do not copy UI.",
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: Weyland-Yutani MK221 Tactical Shotgun from Aliens: Colonial Marines. Match the single model at upper right: dark gray and bronze industrial shotgun, extended upper tube barrel and lower magazine tube, short rear pistol grip with no shoulder stock, small top sight, thick vented underbarrel assembly. Do not copy UI. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 560b3636-5fe4-4843-b576-cd7aa16f4869. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "560b3636-5fe4-4843-b576-cd7aa16f4869"
+    },
+    {
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/neca-arsenal.jpg",
+      "sourceWork": "Aliens (1986)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-30-groot-foam-figure-and-aliens-uscm-arsenal-weapons-pack-1",
+        "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg"
+      ],
+      "limitations": [
+        "Adaptation d'un accessoire officiel NECA ; dessus interprété et non relevé métrique du prop film.",
+        "Une seule pose ; fidélité 1:1 non certifiée."
+      ],
+      "id": "weapon_m240",
+      "name": "M240 Incinerator Unit",
+      "subject": "The classic M240 Incinerator Unit from Aliens (1986), exactly the long olive drab device beneath the pulse rifle on the left in the NECA reference. Long narrow olive metal body, rectangular handle on top, round ventilation holes along front shroud, short dark muzzle cap and a cylindrical lower fuel reservoir. No flame plume, no other equipment. Preserve film prop silhouette.",
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: The classic M240 Incinerator Unit from Aliens (1986), exactly the long olive drab device beneath the pulse rifle on the left in the NECA reference. Long narrow olive metal body, rectangular handle on top, round ventilation holes along front shroud, short dark muzzle cap and a cylindrical lower fuel reservoir. No flame plume, no other equipment. Preserve film prop silhouette. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 2bfb30cc-206d-4c44-91a8-3801e6065de3. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "2bfb30cc-206d-4c44-91a8-3801e6065de3"
+    },
+    {
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/neca-arsenal.jpg",
+      "sourceWork": "Aliens (1986)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-30-groot-foam-figure-and-aliens-uscm-arsenal-weapons-pack-1",
+        "https://necaonline.com/wp-content/uploads/2017/05/51630-Arsenal-Pack.jpg"
+      ],
+      "limitations": [
+        "Adaptation d'un accessoire officiel NECA ; dessus interprété et non relevé métrique du prop film.",
+        "Une seule pose ; fidélité 1:1 non certifiée."
+      ],
+      "id": "weapon_pistol",
+      "name": "Pistolet de service des Marines",
+      "subject": "The black compact service pistol in the lower-left of the NECA accessory reference: the Aliens (1986) Colonial Marines VP70-style sidearm. Simple broad black slide, rounded nose, slight rear sight, solid dark polymer body. Use only that pistol, no other equipment. Small sidearm proportions.",
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: The black compact service pistol in the lower-left of the NECA accessory reference: the Aliens (1986) Colonial Marines VP70-style sidearm. Simple broad black slide, rounded nose, slight rear sight, solid dark polymer body. Use only that pistol, no other equipment. Small sidearm proportions. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID cb876954-f098-43a0-9662-01b8a5241118. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "cb876954-f098-43a0-9662-01b8a5241118"
+    },
+    {
+      "id": "weapon_m37a2",
+      "name": "M37A2 Pump Shotgun",
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/colonial-13.jpg",
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=481933502"
+      ],
+      "limitations": [
+        "Dessus interprété depuis une référence oblique ; vérification contre vues supplémentaires nécessaire.",
+        "Une seule pose ; fidélité 1:1 non certifiée."
+      ],
+      "subject": "ARMAT M37A2 Pump Shotgun from Aliens: Colonial Marines. Match single upper-right model in screenshot, dark steel barrel and lower magazine tube, ribbed dark brown pump fore-end, gray rectangular receiver with tiny sight, short pistol grip and NO shoulder stock. Preserve its compact industrial gun silhouette.",
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: ARMAT M37A2 Pump Shotgun from Aliens: Colonial Marines. Match single upper-right model in screenshot, dark steel barrel and lower magazine tube, ribbed dark brown pump fore-end, gray rectangular receiver with tiny sight, short pistol grip and NO shoulder stock. Preserve its compact industrial gun silhouette. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 1eba33d5-3368-4f60-83e9-7e6213766d09. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "1eba33d5-3368-4f60-83e9-7e6213766d09"
+    },
+    {
+      "id": "weapon_prometheus_flamethrower",
+      "name": "Lance-flammes du Prometheus",
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/prometheus_flamethrower.jpg",
+      "sourceWork": "Prometheus (2012)",
+      "sourceUrls": [
+        "https://propstore.com/product/prometheus-2012/hero-flamethrower/"
+      ],
+      "limitations": [
+        "Adaptation illustrée à partir d'une référence photographique ; proportions du dessus à valider.",
+        "Une seule pose ; fidélité 1:1 non certifiée."
+      ],
+      "subject": "The silver and black Prometheus (2012) movie flamethrower shown in this Propstore actual film prop reference: open black protective metal frame, two silver cylindrical tanks, curved rear black handle with small orange trigger detail, vertical carry handle, bare silver nozzle and pipes. No flame, no text, no watermark. Preserve this unique prop form.",
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: The silver and black Prometheus (2012) movie flamethrower shown in this Propstore actual film prop reference: open black protective metal frame, two silver cylindrical tanks, curved rear black handle with small orange trigger detail, vertical carry handle, bare silver nozzle and pipes. No flame, no text, no watermark. Preserve this unique prop form. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 86bd849b-c53c-488a-8f7d-82fc6ba66610. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "86bd849b-c53c-488a-8f7d-82fc6ba66610"
+    },
+    {
+      "sourceWork": "Alien: Isolation (2014)",
+      "sourceUrls": [
+        "https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/",
+        "https://www.imfdb.org/wiki/Alien%3A_Isolation"
+      ],
+      "limitations": [
+        "Interprétation du dessus depuis capture du jeu ; une validation du modèle sous tous les angles reste nécessaire.",
+        "Une seule pose ; fidélité 1:1 non certifiée."
+      ],
+      "id": "weapon_sevastopol_shotgun",
+      "name": "Fusil de Sevastopol",
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/isolation_shotgun.jpg",
+      "subject": "The Model 37-12 Sevastopol shotgun from Alien: Isolation as shown in this gameplay screenshot. Match the white/ivory bulky industrial futuristic shell, black rear frame/handle and ridged cylindrical dark rear mechanism, white upper fore-end with black diagonal ventilation slots, short barrel and red/brown small front grip detail. Reconstruct the complete object without the hands or screen UI, including its compact shoulder butt.",
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: The Model 37-12 Sevastopol shotgun from Alien: Isolation as shown in this gameplay screenshot. Match the white/ivory bulky industrial futuristic shell, black rear frame/handle and ridged cylindrical dark rear mechanism, white upper fore-end with black diagonal ventilation slots, short barrel and red/brown small front grip detail. Reconstruct the complete object without the hands or screen UI, including its compact shoulder butt. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 26bf8bb9-2920-4f3b-8d4d-4dca3f0d40db. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "26bf8bb9-2920-4f3b-8d4d-4dca3f0d40db"
+    },
+    {
+      "id": "weapon_nostromo_incinerator",
+      "name": "Incinérateur du Nostromo",
+      "sourceWork": "Alien (1979)",
+      "sourceUrls": [
+        "https://propstore.com/product/alien-1979/ripley-s-sigourney-weaver-flamethrower/"
+      ],
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/nostromo.jpg",
+      "subject": "Ripley's Nostromo incinerator unit from Alien 1979, exactly this photographed movie prop silhouette and patina: pale grey weathered industrial main body, broad pale cylinder at rear, raised triangular upper plate, narrow metal barrel at front ending in black ringed nozzle. Small pale and red bottle components hang beneath and should be largely hidden by overhead projection. Remove the display pedestal, label, sling and whole scene. Unlit.",
+      "limitations": [
+        "Vue de dessus reconstruite depuis photographie d'accessoire ; détails non visibles interprétés.",
+        "Pose unique orientée est, pas de cycle animé ni certification 1:1.",
+        "Le Propstore signale plusieurs variantes d'accessoires ; dessin associé à l'unité photographiée de Ripley."
+      ],
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: Ripley's Nostromo incinerator unit from Alien 1979, exactly this photographed movie prop silhouette and patina: pale grey weathered industrial main body, broad pale cylinder at rear, raised triangular upper plate, narrow metal barrel at front ending in black ringed nozzle. Small pale and red bottle components hang beneath and should be largely hidden by overhead projection. Remove the display pedestal, label, sling and whole scene. Unlit. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID c41d17cf-3240-4bdf-8fbd-3849d2d2adc7. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "c41d17cf-3240-4bdf-8fbd-3849d2d2adc7"
+    },
+    {
+      "id": "weapon_johner_gun",
+      "name": "Fusil dissimulé de Johner",
+      "sourceWork": "Alien: Resurrection (1997)",
+      "sourceUrls": [
+        "https://www.imfdb.org/images/c/c4/ThermosGunSeparate.jpg",
+        "https://www.imfdb.org/images/6/6f/AlienR_09.jpg"
+      ],
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/johner-open.jpg",
+      "subject": "Johner's fictional Thermos Gun prop from Alien Resurrection, in its exposed ready form shown in the reference, separate from the thermos container. Short wide weathered pale silver cylindrical upper housing with rusty ochre recessed panels, angular lower body, small exposed circular pivot. Preserve its very compact blocky movie-prop silhouette. No thermos sleeve, no strap, no hands. Top-down means the grip is hidden beneath the cylindrical body.",
+      "limitations": [
+        "Vue de dessus reconstruite ; zones cachées dans les références interprétées.",
+        "Pose unique orientée est, pas de cycle animé ni certification 1:1.",
+        "Photographies d'accessoires ou photogrammes hébergés par IMFDB ; hébergeur communautaire, non studio officiel.",
+        "Sprite de l'objet sorti du thermos ; pas un fusil conventionnel. La qualification spread du jeu reste adaptation."
+      ],
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: Johner's fictional Thermos Gun prop from Alien Resurrection, in its exposed ready form shown in the reference, separate from the thermos container. Short wide weathered pale silver cylindrical upper housing with rusty ochre recessed panels, angular lower body, small exposed circular pivot. Preserve its very compact blocky movie-prop silhouette. No thermos sleeve, no strap, no hands. Top-down means the grip is hidden beneath the cylindrical body. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 7dbfd7fa-6245-4cd1-9284-180f15e46a49. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "7dbfd7fa-6245-4cd1-9284-180f15e46a49"
+    },
+    {
+      "id": "weapon_covenant_rifle",
+      "name": "Fusil d'assaut du Covenant",
+      "sourceWork": "Alien: Covenant (2017)",
+      "sourceUrls": [
+        "https://www.imfdb.org/images/6/6c/Alien-Covenant-F90.jpg",
+        "https://www.imfdb.org/images/4/44/AlienCovenant-InjuredDanielsAimsF90Promo.jpg"
+      ],
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/covenant-f90.jpg",
+      "subject": "The Alien Covenant F90-pattern rifle from this movie reference, complete despite the source's rear crop: pale grey-blue bullpup shell and buttstock, black short vented rectangular forward shroud, dark top rail with small black optic, compact dark muzzle, weathered realistic film-prop materials. Large rounded trigger opening and magazine are underneath and mostly hidden from overhead. Complete stock left, barrel right. Remove strap, ground and scene.",
+      "limitations": [
+        "Vue de dessus reconstruite ; zones cachées dans les références interprétées.",
+        "Pose unique orientée est, pas de cycle animé ni certification 1:1.",
+        "Photographies d'accessoires ou photogrammes hébergés par IMFDB ; hébergeur communautaire, non studio officiel.",
+        "Extrémité arrière coupée sur la photographie principale, reconstruite d'après la silhouette générale F90 ; pas de relevé métrique."
+      ],
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: The Alien Covenant F90-pattern rifle from this movie reference, complete despite the source's rear crop: pale grey-blue bullpup shell and buttstock, black short vented rectangular forward shroud, dark top rail with small black optic, compact dark muzzle, weathered realistic film-prop materials. Large rounded trigger opening and magazine are underneath and mostly hidden from overhead. Complete stock left, barrel right. Remove strap, ground and scene. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 5d04f943-abfe-43f6-9fbf-07e07a0176b0. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "5d04f943-abfe-43f6-9fbf-07e07a0176b0"
+    },
+    {
+      "id": "weapon_m42a",
+      "name": "Fusil à lunette M42A",
+      "sourceWork": "ALIEN RPG / univers étendu sous licence",
+      "sourceUrls": [
+        "https://freeleaguepublishing.com/games/alien/",
+        "https://tesera.ru/images/items/2196923/ALIEN_Starter_Set_Rulebook.pdf#page=87"
+      ],
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/rpg-87.png",
+      "subject": "ONLY the M42A Scope Rifle in the MIDDLE panel of this licensed Alien RPG page. Olive drab bullpup body with long rear stock, large long grey scope on top, perforated dark barrel shroud, slender front barrel ending in short cylinder. Preserve this specific illustration silhouette and proportions. Do not copy the other two weapons. Strip all page design, letters, labels, table, UI and numbers.",
+      "drawWidth": 38,
+      "offset": [
+        14,
+        7
+      ],
+      "limitations": [
+        "Vue de dessus reconstruite depuis référence ; faces cachées interprétées.",
+        "Pose unique orientée est, pas de cycle animé ni certification 1:1.",
+        "Illustration du jeu de rôle sous licence ; ce n'est pas le M42A3 de Fireteam Elite. PDF consulté via miroir public, pas site éditeur."
+      ],
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: ONLY the M42A Scope Rifle in the MIDDLE panel of this licensed Alien RPG page. Olive drab bullpup body with long rear stock, large long grey scope on top, perforated dark barrel shroud, slender front barrel ending in short cylinder. Preserve this specific illustration silhouette and proportions. Do not copy the other two weapons. Strip all page design, letters, labels, table, UI and numbers. The reference is object identity only. Crucial new camera view: STRICT TOP VIEW OF THE WEAPON HELD UPRIGHT, camera straight above its TOP RAIL, not a side elevation of a gun laid on its side. See ONLY upper surfaces: top rail, upper stock, barrel seen along its outside length. Pistol grip and magazine point DOWN INTO THE SCREEN beneath the receiver and are mostly OCCLUDED. No broad side panel or dangling magazine visible. Narrow symmetric overhead silhouette with a small amount of protruding side hardware. Muzzle RIGHT (+x), stock LEFT. Truly orthographic, no perspective convergence. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 6147b470-482a-49ce-b7dc-7dc2660ccade. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "6147b470-482a-49ce-b7dc-7dc2660ccade"
+    },
+    {
+      "id": "weapon_molotov",
+      "name": "Cocktail Molotov de Sévastopol",
+      "sourceWork": "Alien: Isolation (2014)",
+      "sourceUrls": [
+        "https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=373183140"
+      ],
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/isolation_chart.jpg",
+      "subject": "ONLY the single fictional Alien Isolation inventory Molotov prop shown in the SECOND ROW, SECOND COLUMN. Match its visible outer appearance: compact angular grey exterior attachment around a brown-orange glass bottle, dark taped-looking bands and an uneven pale neck. No flames. Finished closed game inventory object only, no exposed contents, ingredients, instructions, assembly, cutaway, exploded view or wiring diagram. Strip all the other objects, lettering, grid and background.",
+      "camera": "Strict orthographic overhead view of the single prop lying along horizontal axis, bottle neck to RIGHT (+x), base to LEFT. No perspective foreshortening. Single complete isolated exterior prop.",
+      "drawWidth": 12,
+      "offset": [
+        6,
+        5
+      ],
+      "limitations": [
+        "Vue de dessus reconstruite ou interprétée pour le jeu.",
+        "Pose unique orientée est, pas de cycle animé ni certification 1:1.",
+        "Reference d'inventaire basse résolution : détails de surface simplifiés, non relevé d'accessoire exact."
+      ],
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: ONLY the single fictional Alien Isolation inventory Molotov prop shown in the SECOND ROW, SECOND COLUMN. Match its visible outer appearance: compact angular grey exterior attachment around a brown-orange glass bottle, dark taped-looking bands and an uneven pale neck. No flames. Finished closed game inventory object only, no exposed contents, ingredients, instructions, assembly, cutaway, exploded view or wiring diagram. Strip all the other objects, lettering, grid and background. The reference is object identity only. Strict orthographic overhead view of the single prop lying along horizontal axis, bottle neck to RIGHT (+x), base to LEFT. No perspective foreshortening. Single complete isolated exterior prop. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 3eb37cad-163a-4810-90e1-09b582e7a2b9. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "3eb37cad-163a-4810-90e1-09b582e7a2b9"
+    },
+    {
+      "id": "weapon_pipe_bomb",
+      "name": "Bombe artisanale de Sévastopol",
+      "sourceWork": "Alien: Isolation (2014)",
+      "sourceUrls": [
+        "https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=373183140"
+      ],
+      "ref": "/workspace/scratch/130c752ddf7f/weapon-refs/isolation_chart.jpg",
+      "subject": "ONLY the single fictional Alien Isolation inventory prop labeled Pipe Bomb in the SECOND ROW, FOURTH COLUMN of the reference. Match its visible closed outer silhouette: stubby compact dark cylindrical body, pale cream rectangular exterior blocks around it and dark binding bands, a small dark rectangular cap. Finished static game inventory prop, unlit. No exposed contents, components list, ingredients, instructions, assembly, cutaway, exploded view or wiring diagram. No other objects, UI, text or backdrop.",
+      "camera": "Strict orthographic overhead view of the single compact prop, long axis LEFT to RIGHT, front to RIGHT (+x). No perspective foreshortening. One isolated complete closed exterior object.",
+      "drawWidth": 12,
+      "offset": [
+        6,
+        5
+      ],
+      "limitations": [
+        "Vue de dessus reconstruite ou interprétée pour le jeu.",
+        "Pose unique orientée est, pas de cycle animé ni certification 1:1.",
+        "Reference d'inventaire basse résolution : détails de surface simplifiés, non relevé d'accessoire exact."
+      ],
+      "prompt": "Use case: style-transfer. Asset type: one individual 2D game equipment sprite for Aliens: Survivor. Subject: ONLY the single fictional Alien Isolation inventory prop labeled Pipe Bomb in the SECOND ROW, FOURTH COLUMN of the reference. Match its visible closed outer silhouette: stubby compact dark cylindrical body, pale cream rectangular exterior blocks around it and dark binding bands, a small dark rectangular cap. Finished static game inventory prop, unlit. No exposed contents, components list, ingredients, instructions, assembly, cutaway, exploded view or wiring diagram. No other objects, UI, text or backdrop. The reference is object identity only. Strict orthographic overhead view of the single compact prop, long axis LEFT to RIGHT, front to RIGHT (+x). No perspective foreshortening. One isolated complete closed exterior object. Preserve original object proportions and materials. Painted HD 2D game art, visibly illustrative texture, neutral lighting, subtle wear. Complete object, 8% margin, genuine transparent alpha background. ONE object. No character, hands, scene, UI, text, logo, label, blueprint, annotations, montage.",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID db8165c5-9b79-4108-bee9-3da657588160. safety_violations=[illicit].\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"illicit\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "generationAttempted": true,
+      "visualStatus": "BLOCKED_TOOL",
+      "reason": "Service imagegen : moderation_blocked, étape output, catégorie illicit. Aucun PNG produit ; demande non retentée.",
+      "requestId": "db8165c5-9b79-4108-bee9-3da657588160"
+    },
+    {
+      "id": "fr_fte_drone",
+      "name": "Drone de Fireteam Elite",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 6,
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://www.artstation.com/artwork/04zdXV"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: {\"error\":{\"message\":\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID a4bf9005-1333-4797-a132-468af1eecdb0.\",\"type\":\"image_generation_user_error\",\"param\":null,\"code\":\"moderation_blocked\",\"moderation_details\":{\"moderation_stage\":\"output\",\"categories\":[\"other\"]}}}"
+    },
+    {
+      "id": "fr_fte_warrior",
+      "name": "Guerrier de Fireteam Elite",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 6,
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://www.artstation.com/artwork/04zdXV"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: {\"error\":{\"message\":\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 097c8437-bbdc-488b-a7fb-8ead0c710443.\",\"type\":\"image_generation_user_error\",\"param\":null,\"code\":\"moderation_blocked\",\"moderation_details\":{\"moderation_stage\":\"output\",\"categories\":[\"other\"]}}}"
+    },
+    {
+      "id": "fr_dd_warrior",
+      "name": "Guerrier de Dark Descent",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 6,
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/9EKqaN"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: {\"error\":{\"message\":\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 9793c416-07b2-4882-bff5-b0362d7051d6.\",\"type\":\"image_generation_user_error\",\"param\":null,\"code\":\"moderation_blocked\",\"moderation_details\":{\"moderation_stage\":\"output\",\"categories\":[\"other\"]}}}"
+    },
+    {
+      "id": "fr_dd_praetorian",
+      "name": "Prétorien de Dark Descent",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 6,
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/39GyG2"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID eb6a4be5-4aa1-4a8d-82d8-fa79ed66498a.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_dd_crusher",
+      "name": "Crusher de Dark Descent",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 6,
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/Xg6rLa"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID c247f612-ce54-46c6-a24b-e503725e6e7b.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_cloned_queen",
+      "name": "Reine clonée de l’Auriga",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 7,
+      "sourceWork": "Alien Resurrection (1997)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-freddy-vs-jason-ultimate-jason-and-the-ultra-deluxe-resurrection-queen-1"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID ff6c2aa4-bbde-4dd4-8766-021d53ea63e9.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_engineer",
+      "name": "Ingénieur de Prometheus",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 4.7,
+      "sourceWork": "Prometheus (2012)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/behind-the-scenes-wednesday-deacon-action-figure-from-prometheus-series-2",
+        "https://gofigure.toys/promethus-engineer-pressure-suit-figure.html"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 7e036d74-961c-49b6-bcc6-752eaa0f91b1.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_f79_chestburster",
+      "name": "Chestburster du Nostromo",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5,
+      "sourceWork": "Alien (1979)",
+      "sourceUrls": [
+        "https://www.avpgalaxy.net/alien-movies/alien-life-cycle/chestburster/",
+        "https://store.necaonline.com/blogs/san-diego-comic-con/2020-convention-exclusives-complete-roundup-and-sales-details"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID d81c7c88-ea50-419d-993b-a8c6c6fc79c2.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_f92_young_runner",
+      "name": "Jeune Runner de Fiorina",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.8,
+      "sourceWork": "Alien 3 (1992)",
+      "sourceUrls": [
+        "https://studioadi.com/index.php",
+        "https://store.necaonline.com/blogs/news/closer-look-aliens-7-scale-dog-alien-action-figure"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 06777f71-1b88-4cb2-b7b0-0b0971247940.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_c17_chestburster",
+      "name": "Stade naissant du Covenant",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.7,
+      "sourceWork": "Alien: Covenant (2017)",
+      "sourceUrls": [
+        "https://oddstudio.com/",
+        "https://www.mpcvfx.com/en/filmography/alien-covenant/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID e16d27f5-8094-44cb-95f5-08ce0b76e357.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_f24_chestburster",
+      "name": "Chestburster de Renaissance",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.5,
+      "sourceWork": "Alien: Romulus (2024)",
+      "sourceUrls": [
+        "https://www.studiogillis.com/",
+        "https://beforesandafters.com/2024/10/16/giving-the-chestburster-its-moment-on-screen/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 05617994-fdb7-4a15-92cd-f9716523ecd0.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_dd_facehugger",
+      "name": "Facehugger de Dark Descent",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.4,
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/rJrm3O"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 6cc0099f-309c-4c7d-9d60-ada693b136f6.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_acm_soldier",
+      "name": "Soldier (Colonial Marines)",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.8,
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://icon-ninja.artstation.com/projects/oOoGew",
+        "https://store.steampowered.com/app/49540/Aliens_Colonial_Marines_Collection/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 29ac39d7-968d-4892-afac-38dd5317167a.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_c17_facehugger",
+      "name": "Facehugger (Covenant)",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.4,
+      "sourceWork": "Alien: Covenant (2017)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/massive-photo-gallery-alien-covenant-products-revealed-1",
+        "https://oddstudio.com/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 868f1bf0-8275-4013-9740-16e60c817225.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_acm_facehugger",
+      "name": "Facehugger (Colonial Marines)",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.4,
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://store.steampowered.com/app/49540/Aliens_Colonial_Marines_Collection/",
+        "https://www.avpgalaxy.net/games/aliens-colonial-marines/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 66ac9000-7709-49df-bd94-9d286cd0dc4e.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_big_chap",
+      "name": "Big Chap",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 6,
+      "sourceWork": "Alien (1979)",
+      "sourceUrls": [
+        "https://www.toyark.com/2019/12/13/neca-alien-40th-anniversary-ultimate-big-chap-alien-in-packaging-373397",
+        "https://store.necaonline.com/blogs/san-diego-comic-con/2020-convention-exclusives-complete-roundup-and-sales-details"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID a877440d-b0f6-4a9d-8d50-17d7ca4ed1c5.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_newborn",
+      "name": "Newborn",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.5,
+      "sourceWork": "Alien Resurrection (1997)",
+      "sourceUrls": [
+        "https://stampede-entertainment.com/monstermakers/a-alien-9-l.html",
+        "https://www.studioadi.com/view.php",
+        "https://store.necaonline.com/blogs/news/shipping-this-week-alien-resurrection-deluxe-newborn-it-1990-ultimate-pennywise-v2-crash-bandicoot-body-knocker-and-gremlins-ultimate-stripe-restocks-1"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID a29936ec-bbfb-91ff-8fae-e7c49b3a41fe.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_deacon",
+      "name": "Deacon",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.4,
+      "sourceWork": "Prometheus (2012)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/behind-the-scenes-wednesday-deacon-action-figure-from-prometheus-series-2",
+        "https://store.necaonline.com/blogs/news/174242631-shipping-now-prometheus-series-2-figures-check-out-the-action-shots"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 2e58b674-c86b-43d9-83b5-d232465616e1.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_romulus_warrior",
+      "name": "Guerrier Romulus",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.9,
+      "sourceWork": "Alien: Romulus (2024)",
+      "sourceUrls": [
+        "https://www.legacyefx.com/alien-romulus",
+        "https://www.legacyefx.com/alien-romulus-2"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 14b6d16f-21ac-40f6-8c0a-00e78c33f890.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_crusher",
+      "name": "Crusher (Colonial Marines)",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 6,
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://icon-ninja.artstation.com/projects/oOoGew",
+        "https://store.steampowered.com/app/49540/Aliens_Colonial_Marines_Collection/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID cc8195a0-9fe6-4b41-81e8-508a43eccfb1.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_boiler",
+      "name": "Boiler",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.7,
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://toywiz.com/aliens-colonial-marines-xenomorph-boiler-alien-exclusive-action-figure/",
+        "https://tfsource.com/hiyatoys/alien-boiler/",
+        "https://store.steampowered.com/app/49540/Aliens_Colonial_Marines_Collection/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 49f03bfd-0b38-4fc5-beb2-1244aa3699e9.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_lurker",
+      "name": "Lurker",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.9,
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://www.sideshow.com/collectibles/aliens-colonial-marines-alien-lurker-square-enix-902144",
+        "https://icon-ninja.artstation.com/projects/oOoGew"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 130f3a73-cd66-49db-9f9a-edc0d874f6a8.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_prowler",
+      "name": "Prowler",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.8,
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://www.prime1studio.com/alf-prowler/CMALFE-01.html",
+        "https://caiofantini.artstation.com/projects/NGdn2d"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 25c91afb-1ccd-46a6-a6d1-de6ff1edaa82.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_burster",
+      "name": "Burster (Fireteam Elite)",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.8,
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://www.aliensfireteamelite.com/",
+        "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID d271b37a-ddc8-433e-8e95-97a4613d5a71.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    },
+    {
+      "id": "fr_fte_runner",
+      "name": "Runner (Fireteam Elite)",
+      "category": "enemy",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "facing": "east",
+      "projection": "topdown",
+      "widthFactor": 5.8,
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://www.aliensfireteamelite.com/",
+        "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/"
+      ],
+      "visualStatus": "GENERATION_BLOCKED",
+      "limitations": [
+        "One static pose; locomotion, attack, damage and directional animations remain incomplete.",
+        "Overhead projection reconstructed from source identity; not certified 1:1."
+      ],
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 3c3a68cf-5ea7-4710-86f9-3201602f46d2.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+    }
+  ],
+  "blockedDependencies": [
+    {
+      "id": "weapon_88mod4",
+      "name": "Pistolet 88 Mod4",
+      "category": "weapon",
+      "sourceWork": "Aliens: Colonial Marines (2013)",
+      "sourceUrls": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=481933502"
+      ],
+      "generationAttempted": false,
+      "blockedBy": "weapon_pistol",
+      "visualStatus": "BLOCKED_RELATED_REQUEST",
+      "reason": "Le modèle VP70 demandé pour le pistolet générique a déjà été refusé par imagegen ; cette désignation du même modèle n'a pas été soumise à nouveau. Ce n'est pas un refus d'appel supplémentaire.",
+      "limitations": [
+        "Aucun nouveau fichier. Une ancienne icône ou un alias de pistolet différent ne constitue pas un sprite 88Mod4 exact."
+      ]
+    },
+    {
+      "id": "fr_dd_charger",
+      "category": "enemy",
+      "aliasOf": "fr_dd_crusher",
+      "path": null,
+      "visualStatus": "GENERATION_BLOCKED_DEPENDENCY",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/Xg6rLa"
+      ],
+      "limitations": [
+        "No independent Charger design is established by the primary model portfolio. It is the same Crusher design for generation purposes.",
+        "Crusher generation was blocked, so no second request was attempted under the Charger name."
+      ]
+    }
+  ],
+  "additionalEntries": [
+    {
+      "id": "prop_base_generator",
+      "name": "prop base generator",
+      "category": "prop",
+      "path": "assets/props/individual_v145/prop_base_generator.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "prop_base_generator_destroyed",
+      "name": "prop base generator destroyed",
+      "category": "prop",
+      "path": "assets/props/individual_v145/prop_base_generator_destroyed.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "prop_derelict_exterior",
+      "name": "prop derelict exterior",
+      "category": "prop",
+      "path": "assets/props/individual_v145/prop_derelict_exterior.png",
+      "status": "gallery_only"
+    },
+    {
+      "id": "prop_derelict_floor",
+      "name": "prop derelict floor",
+      "category": "prop",
+      "path": "assets/props/individual_v145/prop_derelict_floor.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "prop_derelict_wall",
+      "name": "prop derelict wall",
+      "category": "prop",
+      "path": "assets/props/individual_v145/prop_derelict_wall.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "prop_engineer_floor",
+      "name": "Dalles des structures des Ingénieurs",
+      "category": "prop",
+      "path": "assets/worlds/lv223/lv223_chamber.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "prop_engineer_niche",
+      "name": "prop engineer niche",
+      "category": "prop",
+      "path": "assets/props/individual_v145/prop_engineer_niche.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "prop_engineer_pillar",
+      "name": "prop engineer pillar",
+      "category": "prop",
+      "path": "assets/props/individual_v145/prop_engineer_pillar.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "prop_space_jockey",
+      "name": "prop space jockey",
+      "category": "prop",
+      "path": "assets/props/individual_v145/prop_space_jockey.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "weapon_f44aa",
+      "name": "F44AA",
+      "category": "weapon",
+      "path": "assets/weapons/individual_v145/weapon_f44aa.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "weapon_m41a",
+      "name": "M41A Pulse Rifle",
+      "category": "weapon",
+      "path": "assets/weapons/individual_v145/weapon_m41a.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "weapon_m56",
+      "name": "M56 Smartgun",
+      "category": "weapon",
+      "path": "assets/weapons/individual_v145/weapon_m56.png",
+      "status": "gallery_only"
+    },
+    {
+      "id": "weapon_motion_tracker",
+      "name": "Détecteur de mouvement M314",
+      "category": "weapon",
+      "path": "assets/weapons/individual_v145/weapon_motion_tracker.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "weapon_pistol",
+      "name": "weapon_pistol",
+      "category": "weapon",
+      "path": "assets/weapons/individual_v145/weapon_m4a3.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "world_civilian_elio",
+      "name": "Elio",
+      "category": "npc",
+      "path": "assets/characters/individual_v145/world_civilian_elio.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "world_civilian_ivo",
+      "name": "Ivo",
+      "category": "npc",
+      "path": "assets/characters/individual_v145/world_civilian_ivo.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "world_civilian_mina",
+      "name": "Mina",
+      "category": "npc",
+      "path": "assets/characters/individual_v145/world_civilian_mina.png",
+      "status": "sprite_registered"
+    },
+    {
+      "id": "world_civilian_sora",
+      "name": "Sora",
+      "category": "npc",
+      "path": "assets/characters/individual_v145/world_civilian_sora.png",
+      "status": "sprite_registered"
+    }
+  ],
+  "legacyMissingPoses": [
+    {
+      "creature": "runner",
+      "pose": "passing",
+      "path": "assets/enemies/xeno_runner/alien3_1992/passing.png",
+      "status": "file_present_review_pending",
+      "description": "Appui intermédiaire de la même démarche, bassin et point au sol identiques."
+    },
+    {
+      "creature": "runner",
+      "pose": "stalk_b",
+      "path": "assets/enemies/xeno_runner/alien3_1992/stalk_b.png",
+      "status": "file_present_review_pending",
+      "description": "Appuis inversés par rapport à stalk_a, même projection et échelle."
+    },
+    {
+      "creature": "big_chap",
+      "pose": "alert",
+      "path": "assets/enemies/xeno_big_chap/alien_1979/alert.png",
+      "status": "missing",
+      "description": "Appuis immobiles, tête orientée vers la droite. Corps et queue entièrement visibles."
+    },
+    {
+      "creature": "big_chap",
+      "pose": "stalk_a",
+      "path": "assets/enemies/xeno_big_chap/alien_1979/stalk_a.png",
+      "status": "missing",
+      "description": "Premier appui de traque vers la droite, avec appui avant opposé à la jambe arrière."
+    },
+    {
+      "creature": "big_chap",
+      "pose": "passing",
+      "path": "assets/enemies/xeno_big_chap/alien_1979/passing.png",
+      "status": "missing",
+      "description": "Appui intermédiaire de la même démarche, bassin et point au sol identiques."
+    },
+    {
+      "creature": "big_chap",
+      "pose": "stalk_b",
+      "path": "assets/enemies/xeno_big_chap/alien_1979/stalk_b.png",
+      "status": "missing",
+      "description": "Appuis inversés par rapport à stalk_a, même projection et échelle."
+    },
+    {
+      "creature": "stompy",
+      "pose": "passing",
+      "path": "assets/enemies/xeno_stompy/isolation_2014/passing.png",
+      "status": "file_present_review_pending",
+      "description": "Appui intermédiaire de la même démarche, bassin et point au sol identiques."
+    }
+  ]
+}

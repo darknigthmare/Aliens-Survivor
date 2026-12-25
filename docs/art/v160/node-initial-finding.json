@@ -1,0 +1,19 @@
+{
+  "version": 160,
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "prototype/*.test.mjs"
+  ],
+  "files": 210,
+  "exitCode": 1,
+  "seconds": 111.17,
+  "tests": 1873,
+  "pass": 1872,
+  "fail": 1,
+  "stdoutSha256": "d46c5c5019d2de467aee3073c286cb7793990508f0c3c80e4a3de31cc5b77288",
+  "failure": "runtime-views-v151.test.mjs required a mission destination even for an explicitly inspection-only subject without a combat identity.",
+  "correction": "Require evidenced routes for runtime entries and historical inspectable subjects; permit empty routes only with explicit displayOnly and runtimeUse inspection_only, inspection artUse and an honest no-playable-presence note. Panther negative roster/spawn/save/navigation tests retained.",
+  "runtimeChangesRequired": false
+}

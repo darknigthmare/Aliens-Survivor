@@ -1,0 +1,172 @@
+{
+  "reviewer": "v151_visuals",
+  "reviewDate": "2026-12-13",
+  "method": "Direct inspection of original generator PNG files and anatomical source photographs / film frames, plus native Canvas light and dark composites. No pixels of originals modified. The image angle and physical dimensions are not metrically calibrated.",
+  "reviewed": [
+    {
+      "targetId": "fr_bloodburster__three_quarter_east",
+      "attempt": 1,
+      "decision": "retain_review_pending",
+      "artisticallyApproved": false,
+      "pointsVerified": [
+        "Complete thin tapering tail and four limbs retained in frame.",
+        "Swollen curved eyeless head, small ribbed body, two large dorsal spines and smaller descending spinal points broadly correspond to the Odd Studio puppet and smaller NECA juvenile.",
+        "Elevated three-quarter presentation shows torso depth and separate far leg and arm.",
+        "Native Canvas composites have a clean transparent background; the raw RGB halo is absent in the composited image."
+      ],
+      "remainingDifferences": [
+        "The face is more skull-like, with pronounced teeth and deep cheek / eye-area hollows versus the softer juvenile reference.",
+        "Head-to-torso ratio, exact finger count and shoulder-spine placement remain reconstructed, not measured.",
+        "Generated material is glossy and marbled rather than matching any single film lighting condition.",
+        "One crouched static pose only; no fully grounded four-foot stance or animation cycle."
+      ],
+      "recommendedAnchor": [
+        0.64,
+        0.77
+      ],
+      "recommendedWidthFactor": 5.5,
+      "originalFile": "exec-8d851887-e2b9-4bbc-88e6-4605a80ce12b.png"
+    },
+    {
+      "targetId": "fr_f97_facehugger__three_quarter_east",
+      "attempt": 1,
+      "decision": "reject_art_qa",
+      "artisticallyApproved": false,
+      "pointsVerified": [
+        "Complete tail and two rounded breathing sacs retained in frame.",
+        "Layered dorsal relief and pale leathery skin broadly follow the ADI sculpture and released-film reference.",
+        "The body has three-quarter depth and the near limbs have distinct contacts.",
+        "Native Canvas composites have a clean transparent background; the raw RGB halo is absent in the composited image."
+      ],
+      "concreteIssues": [
+        "Four near-side limb trajectories are visible, but only three far-side trajectories can be identified confidently; several distal contacts overlap or disappear behind the body. Exactly eight limbs and eight fingertips cannot be verified.",
+        "A fleshy opening is presented almost vertically on the front face. In this elevated dorsal view, the ventral opening should be mostly hidden beneath the body rather than read as a frontal mouth."
+      ],
+      "suggestedSingleCorrection": "Edit the returned PNG once: keep the complete body, dorsal ridges, breathing sacs, color and tail; make exactly four near-side and four far-side articulated limbs individually traceable to eight separated fingertips, and keep the ventral opening directed downward and mostly concealed by the body.",
+      "limitations": [
+        "The two references do not provide a complete unobscured crawling pose.",
+        "Exact finger lengths, limb articulation, camera elevation and dimensions remain reconstructed."
+      ],
+      "initialDecision": "targeted_correction_recommended",
+      "selected": false,
+      "runtimeExport": false,
+      "finalDisposition": "Retain the real PNG and original prompt in generation history only. The one targeted correction did not resolve the required eight-limb anatomy, so neither attempt is selected for V151 runtime export.",
+      "originalFile": "exec-b1cb63a4-cd4d-481b-b66c-8f6b6773f90c.png"
+    },
+    {
+      "targetId": "fr_f97_chestburster__three_quarter_east",
+      "attempt": 1,
+      "decision": "retain_review_pending",
+      "artisticallyApproved": false,
+      "pointsVerified": [
+        "Broad rounded dome, blunt muzzle, deep mouth and irregular small teeth broadly correspond to the screen-used prop and released-film head.",
+        "Exactly two forelimbs are visible; there are no hind legs or adult dorsal tubes.",
+        "Complete tapering curled tail remains in frame; the low body and separated arms communicate depth.",
+        "Native Canvas light and dark composites are clean; raw RGB halo does not remain in the alpha-composited image."
+      ],
+      "remainingDifferences": [
+        "The rear body, arms, fingers and tail are restrained gameplay reconstruction because the primary photographs constrain mainly the head.",
+        "Forelimbs are substantial for a larval form; ribbed torso wrinkles and pink-brown tone are more pronounced than the prop photograph.",
+        "No exact finger count, calibrated camera angle, physical size or animation is certified."
+      ],
+      "recommendedAnchor": [
+        0.55,
+        0.72
+      ],
+      "recommendedWidthFactor": 5.2,
+      "recommendation": "Retain the original PNG as GENERATED_REVIEW_PENDING; no targeted correction is necessary.",
+      "originalFile": "exec-522fd855-3a6d-47ec-8719-08e15b0d6d71.png"
+    },
+    {
+      "targetId": "fr_f97_facehugger__three_quarter_east",
+      "attempt": 2,
+      "kind": "targeted_qa_correction",
+      "decision": "reject_art_qa",
+      "artisticallyApproved": false,
+      "selected": false,
+      "runtimeExport": false,
+      "pointsVerified": [
+        "The frontal fleshy opening has been concealed and now reads as a closed anterior body surface.",
+        "The tail, two breathing sacs, dorsal relief and main body remain complete within the frame.",
+        "Native Canvas composites on light and dark backgrounds have clean transparency; the broad raw RGB fringe is absent after alpha compositing."
+      ],
+      "concreteIssues": [
+        "Exactly four near-side limb trajectories and three far-side trajectories / tips can be read: seven visible articulated limbs in total. The fourth far-side limb requested by the correction is not present as a distinct limb.",
+        "The correction therefore still fails the explicit eight-limb anatomy requirement."
+      ],
+      "limbCount": {
+        "near": 4,
+        "far": 3,
+        "visibleTotal": 7,
+        "requiredTotal": 8,
+        "method": "Direct tracing of limb roots, joints and separate distal tips in the original PNG and native Canvas composites."
+      },
+      "technicalInspection": {
+        "width": 1774,
+        "height": 887,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alpha32Bounds": [
+          19,
+          70,
+          1744,
+          845
+        ],
+        "bytes": 2012909,
+        "sha256": "cefa819da3a6e677b00d16f26e9fff6fdf313c6fc140aef0462e3a57c3ca5c9f"
+      },
+      "composite": "references_v151/visuals/facehugger-correction-composites.png",
+      "recommendation": "Reject artistically, preserve both real calls and PNGs in history, export neither Facehugger PNG in V151, and stop further iteration for this subject in this pass.",
+      "originalFile": "exec-c918a29c-e7ec-4e38-9422-180009bf1643.png"
+    }
+  ],
+  "selfReview": [
+    {
+      "targetId": "fr_fte_synth_guardian__three_quarter_east",
+      "attempt": 1,
+      "decision": "retain_review_pending",
+      "artisticallyApproved": false,
+      "transparency": "Clean on light and dark native Canvas; raw RGB halo is not a background.",
+      "anatomy": "Complete body and rifle; right hand at trigger, left hand at fore-end; boots inside frame.",
+      "recommendedAnchor": [
+        0.4,
+        0.93
+      ],
+      "recommendedWidthFactor": 4.0,
+      "mirrorSafe": false,
+      "limits": "One official formation image in two resolutions; rifle Guard visual, internal Guardian name retained; fine costume, face and rifle details reconstructed."
+    }
+  ],
+  "composite": "Independent review used scratch light/dark native Canvas composites; runtime proof PNGs are committed separately.",
+  "facehuggerDisposition": {
+    "status": "rejected_art_qa",
+    "attempts": 2,
+    "realPngs": 2,
+    "selectedPngs": 0,
+    "runtimeExports": 0,
+    "furtherIterationThisPass": false,
+    "reason": "The only targeted correction fixed the frontal opening but retained seven visible limbs instead of eight."
+  },
+  "rootGuardReview": {
+    "reviewer": "root",
+    "originalFile": "exec-6ae53c63-394f-4120-9b3d-9a67d0eab0f8.png",
+    "decision": "retain_review_pending",
+    "artisticallyApproved": false,
+    "references": [
+      "fte_synth_formation.jpg",
+      "fte_synth_preview.webp"
+    ],
+    "observations": [
+      "White collar, chest, shoulder, forearm, groin and shin armor over dark fabric match the second rifle-bearing synthetic of the official 2021 formation.",
+      "One rifle with right-hand trigger and left supporting hand; boots and muzzle inside the image. Horizontal mirror remains disabled."
+    ],
+    "remainingDifferences": [
+      "Face, scalp cuts, emblem and rifle geometry are reconstructed, not a model-accurate transfer.",
+      "Camera elevation is a requested artistic angle rather than a 3D calibration.",
+      "Both reference images are the same official composition at different resolutions."
+    ]
+  }
+}

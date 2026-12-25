@@ -1,0 +1,34 @@
+{
+  "version": 167,
+  "scope": "Two documentation gates rerun after final Python-result paragraph, chapter line-count alignment and local Markdown link reconciliation; prototype and build sources unchanged.",
+  "startedAt": "2026-12-14T16:31:35.109158+00:00",
+  "finishedAt": "2026-12-14T16:31:35.176316+00:00",
+  "passed": 2,
+  "failed": 0,
+  "commands": [
+    {
+      "script": "scripts/validate_bible.py",
+      "exitCode": 0,
+      "seconds": 0.035,
+      "stdout": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED.\n",
+      "stderr": "",
+      "scriptSha256": "35f67f07bbf2cd2f08b9ca933569f8deb813d7b2f7441af98d06ecb1affb4aee"
+    },
+    {
+      "script": "scripts/validate_expansion.py",
+      "exitCode": 0,
+      "seconds": 0.032,
+      "stdout": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified.\n",
+      "stderr": "",
+      "scriptSha256": "d83580dba2db2dbef6cb5a85483ca1dcc288bebf9697d2e6d700563d71bb29e7"
+    }
+  ],
+  "documentSha256": {
+    "README.md": "0717f14b1015cb8733df41f29107a607061d807236ce0173f91e8934a71a04dd",
+    "docs/bible/README.md": "f1e41c2fca102feb81d7fe7c114aa978f502777a62ff8b7c5360a8bab8961003",
+    "docs/bible/05_ROADMAP.md": "b97db7a2a99635d27388f00279b05ef12d2fec8e50906761190f5dc234db4307",
+    "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md": "fab181dbacfdc889a403ce9443bd3c6e148ce1566fe5c8a4107059d3a29d5ae4",
+    "docs/art/v167/character-reference-review.md": "225c47910c55d3283b16c5c532f03bb552767781852184583d52ba7fc1d9a3c3"
+  },
+  "linkReportSha256": "97800e9e0c738dd1c8400e89c1a24368660ba04fce7a782bdb6711ac3df59eda"
+}

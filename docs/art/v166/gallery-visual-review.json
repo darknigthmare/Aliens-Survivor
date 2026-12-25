@@ -1,0 +1,31 @@
+{
+  "version": 166,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "status": "SIX_GALLERY_CASES_VISUALLY_REVIEWED",
+  "reviewer": "registry integration agent",
+  "scope": "Visual inspection of the two native Canvas gallery boards produced by the actual gallery module with a declared DOM fixture.",
+  "boards": [
+    {
+      "path": "docs/art/v166/gallery-oblique.png",
+      "sha256": "db1bd22c7f8dd1962d80e9841b51b525ca6c2febd021f41551e8eca0cdf71a70",
+      "inspected": true
+    },
+    {
+      "path": "docs/art/v166/gallery-oblique-narrow.png",
+      "sha256": "b2aeec4ba179c72bd8ba1667c962d865b71e54fbd92c262b20757c3a7afb78fa",
+      "inspected": true
+    }
+  ],
+  "observations": [
+    "All three selected PNGs are completely visible at both tested gallery widths, with no silhouette crossing a canvas edge.",
+    "The closed/open shutter frame, screws and amber lamp remain consistently placed; the open center is a painted dark recess.",
+    "The freight retains four main cases, one smaller northeast case and two long straps; its south pallet anchor appears at the lower support line.",
+    "Transparent external margins compose with the checkerboard; no obstructing background plane or label overlap is visible in these boards."
+  ],
+  "blockingFindings": [],
+  "limitations": [
+    "620/350px are fixture widths, not physical-device performance or browser/CSS validation.",
+    "These gallery views do not prove gameplay depth; the separate full-view native report covers that.",
+    "The camera is an authored approximation and global artistic/1:1 approval remains pending."
+  ]
+}

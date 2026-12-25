@@ -1,0 +1,106 @@
+{
+  "version": 162,
+  "passed": true,
+  "baseCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+  "prototypeSha256": "dd255145c65358098198154ef5f94519d8d694618c78e3390896be3d227a773c",
+  "results": {
+    "nodeTests": 1896,
+    "nodeTestFiles": 214,
+    "nodeFailures": 0,
+    "pythonValidations": 29,
+    "pythonFailures": 0,
+    "webBuilds": 1,
+    "standalonePages": 6,
+    "newAssetHashChecks": 20,
+    "webRuntimeModuleChecks": 8,
+    "gallerySelections": 10,
+    "projectionRoundTrips": 3,
+    "bundledDestinationChecks": 259,
+    "preservedHistoricalDestinations": 254,
+    "nativeScenes": 3,
+    "pixelComparisonsWithV161": 20,
+    "pixelComparisonsIdentical": true,
+    "historicalFileHashChecks": 86
+  },
+  "generation": {
+    "toolCalls": 9,
+    "generatedOutputs": 8,
+    "blockedOutputs": 1,
+    "technicalFailures": 0,
+    "newSelectedPngs": 5,
+    "newRuntimePngs": 5,
+    "notSelectedAfterQa": 3
+  },
+  "accounting": {
+    "newPngs": 5,
+    "newSubjects": 0,
+    "catalogEntries": 222,
+    "catalogUniquePngs": 209,
+    "subjects": 170,
+    "assetPngs": 787,
+    "enemyIdentitiesWithIndividualThreeQuarter": 36,
+    "enemyIdentities": 94,
+    "enemyIdentitiesStillMissingIndividualThreeQuarter": 58
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v162/node-validation.json",
+      "sha256": "27b4c2a5c205896d903dd8626563c8d962a4999979b6cde0242a224e4ecb4fc7"
+    },
+    {
+      "path": "docs/art/v162/python-validation.json",
+      "sha256": "9fd07e24cd591f82941f97bf3aa8c3ff278a5d671366d79d60602f4ffc75bb4c"
+    },
+    {
+      "path": "docs/art/v162/build-validation.json",
+      "sha256": "60f0663eec160f24c72cc019dce9507f1fa8491ba44621bfa7e764e7a2c9a1d3"
+    },
+    {
+      "path": "docs/art/v162/gallery-dom-checks.json",
+      "sha256": "ecbb27771f1a33d863de5f29033dc212e3c00a082373634f0e5d377b14151502"
+    },
+    {
+      "path": "docs/art/v162/navigation-bundled.json",
+      "sha256": "bd9831222df21e09cb45869eaf8c1bbc2d111230cf667ee99556780743d65a65"
+    },
+    {
+      "path": "docs/art/v162/npc-runtime-review.json",
+      "sha256": "184b1d73a91050e8e6c2ba743a1cc66dadfb9b19bec245ed00df1f0559daa404"
+    },
+    {
+      "path": "docs/art/v162/runtime-audit-current.json",
+      "sha256": "c291773280bb6f3de0e2440c1fe898f6eec191ee2cb333840555892f836c5ab3"
+    },
+    {
+      "path": "docs/art/v162/presentation-review.json",
+      "sha256": "1ed086fb74c1b337068e54d7ef558826133bfb4ef9637e89946fb3f6f9c8df2d"
+    },
+    {
+      "path": "docs/art/v162/character-art-review.json",
+      "sha256": "1ea230506310aed2224861eadef966151cd14a1d38d4d703a461b40805b491a5"
+    },
+    {
+      "path": "docs/art/v162/independent-output-review.json",
+      "sha256": "1308bb251956860b8832ce7a2f47e605bd08b6a3e56e9098a952520cecb1e6cd"
+    },
+    {
+      "path": "docs/art/v162/west-initial-review.json",
+      "sha256": "be01ba06cd45e26f5d7e440dacab1639df1cba539a8256f9f50ff9a18741587c"
+    },
+    {
+      "path": "docs/art/v162/west-final-review.json",
+      "sha256": "2bebcb9c2ab2d932cfc3fa3917eca1613a91677c0f06c751b9630f43045310d6"
+    },
+    {
+      "path": "docs/art/v162/final-preflight.json",
+      "sha256": "c79103afc0c65c06abd6233c592579bf194e4a546ccabcc17c9581051ec9be7c"
+    }
+  ],
+  "limits": [
+    "Native Canvas and declared DOM fixtures; no browser/device test or human playtest.",
+    "No complete animation cycle or film 1:1 approval. These character identities are original ORI project designs.",
+    "The synthetic west view remains absent: first output rejected for laterality, correction refused by the image tool, no later retry.",
+    "The five retained PNGs are unchanged copies of selected generation results; corrected PNGs were authored by image_gen.",
+    "Branch work in draft PR #121; this local report does not assert a deployment or CI result of the future commit."
+  ]
+}

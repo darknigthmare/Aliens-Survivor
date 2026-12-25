@@ -1,0 +1,64 @@
+{
+  "version": 152,
+  "scope": "Affected local Python gates; document/data/asset integrity, not artistic or gameplay certification.",
+  "count": 11,
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "script": "scripts/validate_bible.py",
+      "exitCode": 0,
+      "output": "Bible metadata validation passed: docs, links, IDs and planned statuses.\nGameplay, sprite fidelity, licensing and performance: NOT ASSESSED."
+    },
+    {
+      "script": "scripts/validate_expansion.py",
+      "exitCode": 0,
+      "output": "PASS: Aliens Survivor expanded bible schemas/IDs/cross-links, KESTREL 10/20/20/20, 19 Alien Base links, 125 art tasks.\nDocument integrity ONLY: playable engine, graphics 1:1, licences and gameplay QA are NOT verified."
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v145.py",
+      "exitCode": 0,
+      "output": "Individual sprites: 151 IDs, 141 unique PNGs; categories {'enemy': 62, 'hero': 25, 'npc': 16, 'prop': 9, 'weapon': 39}; paths, headers, alpha metadata, hashes and offline URLs OK."
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v146.py",
+      "exitCode": 0,
+      "output": "V146: 5 delivered creature PNGs verified; 1 planned IDs without a new export; four historical Big Chap film poses still absent. Artistic approval and full animation not assessed."
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v147.py",
+      "exitCode": 0,
+      "output": "V147: 7 PNGs (3 topdown + 4 three-quarter), 1 documented alias; 16 generator outcomes traced, 8 planned views still unavailable. No artistic 1:1 or animation-cycle certification."
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v148.py",
+      "exitCode": 0,
+      "output": "V148: 4 original PNGs; 10 actual tool outcomes; no animation-cycle or 1:1 certification."
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v149.py",
+      "exitCode": 0,
+      "output": "V149: 2 original PNGs; 7 actual tool outcomes; 4 safety refusals; 1 QA-rejected outputs; historical V145–V148 preserved."
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v150.py",
+      "exitCode": 0,
+      "output": "V150: 6 original PNGs; 7 actual tool outcomes; 0 safety refusals; 1 QA-rejected outputs; historical V145–V149 preserved."
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v151.py",
+      "exitCode": 0,
+      "output": "V151: 3 original PNGs; 6 actual tool outcomes; 1 safety refusals; 2 QA-rejected outputs; 1 views deferred without generation for missing references; historical V145–V150 preserved."
+    },
+    {
+      "script": "scripts/validate_individual_sprites_v152.py",
+      "exitCode": 0,
+      "output": "V152: 3 original PNGs; 4 actual tool outcomes; 0 safety refusals; 1 QA-rejected outputs; 3 views deferred without generation for missing references; historical V145–V151 preserved."
+    },
+    {
+      "script": "scripts/validate_hatchery_art.py",
+      "exitCode": 0,
+      "output": "582 historical PNGs unchanged + 137 v145 + 5 v146 + 7 v147 + 4 v148 + 2 v149 + 6 v150 + 3 v151 + 3 v152 PNGs verified (749 total), including superseded full-body Marines."
+    }
+  ]
+}

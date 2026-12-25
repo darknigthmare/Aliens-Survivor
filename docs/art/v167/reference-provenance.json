@@ -1,0 +1,81 @@
+{
+  "version": 167,
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "baseTree": "9a2ab42b42b345efe224e92543df0fb66b3b6a5b",
+  "scope": "Two existing ORI NPC identities and two existing V162 camera examples selected before generation. The exact ordered references of every actual attempt belong to the generation journal.",
+  "protectedReferenceImagesPublished": false,
+  "references": [
+    {
+      "referenceId": "pnj_personnel_compagnie-v145-original",
+      "path": "assets/characters/individual_v145/pnj_personnel_compagnie.png",
+      "sha256": "0171ae0b2a310001cb38df5f1002fa686c46d12a81e3a88d60332fe16c2a80cf",
+      "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+      "sourceWork": "ORI",
+      "kind": "existing_project_sprite",
+      "role": "Identity, costume, materials and asymmetric carried equipment; overhead view does not prove all hidden surfaces.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "pnj_armurier_comptoir-v145-original",
+      "path": "assets/characters/individual_v145/pnj_armurier_comptoir.png",
+      "sha256": "489ff68eb33248fef972207b21bce4db252f6b87c6825a32ebd1eb7171a32553",
+      "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+      "sourceWork": "ORI",
+      "kind": "existing_project_sprite",
+      "role": "Identity, costume, materials and asymmetric carried equipment; overhead view does not prove all hidden surfaces.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": false
+    },
+    {
+      "referenceId": "v162-medic-camera-east",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3",
+      "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+      "sourceWork": "ORI",
+      "kind": "existing_project_sprite",
+      "role": "Camera and height/ground-placement example only. The medic identity, costume and medical equipment must not transfer to the new NPC.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": true
+    },
+    {
+      "referenceId": "v162-medic-camera-west",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+      "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a",
+      "sourceCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+      "sourceWork": "ORI",
+      "kind": "existing_project_sprite",
+      "role": "Camera and height/ground-placement example only. The medic identity, costume and medical equipment must not transfer to the new NPC.",
+      "inspectedBeforeGeneration": true,
+      "isPhotographicReference": false,
+      "cameraOnly": true
+    }
+  ],
+  "definitionSources": [
+    {
+      "path": "data/content-lot3.v142.json",
+      "sha256": "10e361e60cbfafaf79b1003d3b53804ac6e4617d4d598fa0c515fd39ba8e4871"
+    },
+    {
+      "path": "data/content-lot4.v143.json",
+      "sha256": "c32be0f8b1d153b5d4f94acf2332d0d88e4ad5ac97c9d6f982e1ffa050b5762f"
+    },
+    {
+      "path": "data/individual-sprites-v145.json",
+      "sha256": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6"
+    },
+    {
+      "path": "docs/art/V145_FACTION_NPC_PROMPTS.md",
+      "sha256": "3a42cd312be03ac0927b45180efc551b988f97a2e961b85cef762437fa588d00"
+    }
+  ],
+  "anatomicalConvention": "In the original overhead source facing east, the lower-image hip is the wearer right side. The employee pouch and badge stay on that side. The armorer brush stays in the wearer left hand. Complementary views must preserve anatomy; no runtime horizontal mirror.",
+  "limitations": [
+    "These sources are project illustrations, not photographs of film costumes.",
+    "The 35-degree elevation is the requested reconstruction target; the 2D generated pose is not an optical camera calibration.",
+    "Actual outputs, new calls, selections and asset dimensions are not declared by this reference file."
+  ]
+}

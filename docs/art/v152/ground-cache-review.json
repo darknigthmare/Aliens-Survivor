@@ -1,0 +1,116 @@
+{
+  "version": 152,
+  "date": "2026-12-13",
+  "reviewer": "v152_runtime",
+  "baseCommit": "f4c05b5a1ab45709127a1d207bea44e1bbac8f45",
+  "problem": "The exterior Hadley ground cache used the horizontal scale for both axes. With the three-quarter camera, its world-space rectangle no longer covered the landing pad; the composed cache showed scree where direct rendering showed the deck and markings.",
+  "fix": "Store and invalidate on both matrix a/d scales, compute Y bounds with scaleY and rasterize with the same nonuniform transform as drawScene. The ground cache remains active in both projections.",
+  "sourceBeforeSha256": "dd61334ec241488092c0fa9706b27af0681b58183969adf50496a63b3ce426bd",
+  "sourceAfterSha256": "ec54ff4653a481a6154175c408f2d07e3b12c47293f7f132f275779c6b71e589",
+  "method": "Actual drawScene on identical Hadley states with OffscreenCanvas enabled/disabled, native Canvas and decoded shipped textures. No browser playtest.",
+  "fixture": {
+    "world": "hadley",
+    "zone": "lv426",
+    "viewport": [
+      900,
+      620
+    ],
+    "time": 60,
+    "enemyAndSquadLists": "cleared in both compared fixtures",
+    "characterAndVehiclePositions": "unchanged from beginWorld(hadley)",
+    "comparison": "Same source assets and simulation state, changing only OffscreenCanvas availability to select cached or direct drawing."
+  },
+  "pixelMetricDefinitions": {
+    "differentPixels": "Count of pixels with the sum of absolute RGB channel differences greater than 3, out of 558000 pixels. Alpha ignored.",
+    "meanRgbDifference": "Sum of absolute R/G/B differences divided by pixel count and 3. Channel range 0–255.",
+    "interpretation": "Sensitive pixel-count thresholds include small raster resampling differences; they are not a percentage of art fidelity."
+  },
+  "before": [
+    {
+      "view": "topdown",
+      "differentPixels": 7859,
+      "pixels": 558000,
+      "ratio": 0.014084229390681003,
+      "meanRgbDifference": 0.1901373954599761,
+      "camera": {
+        "x": 969.8571428571429,
+        "y": 424.85714285714283,
+        "w": 64.28571428571429,
+        "h": 44.285714285714285,
+        "scale": 14,
+        "verticalScale": 1
+      }
+    },
+    {
+      "view": "three-quarter",
+      "differentPixels": 531644,
+      "pixels": 558000,
+      "ratio": 0.9527670250896058,
+      "meanRgbDifference": 27.41252210274791,
+      "camera": {
+        "x": 969.8571428571429,
+        "y": 408.39510666839,
+        "w": 64.28571428571429,
+        "h": 77.20978666322006,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      }
+    }
+  ],
+  "after": [
+    {
+      "view": "topdown",
+      "differentPixels": 7859,
+      "pixels": 558000,
+      "ratio": 0.014084229390681003,
+      "meanRgbDifference": 0.1901373954599761,
+      "camera": {
+        "x": 969.8571428571429,
+        "y": 424.85714285714283,
+        "w": 64.28571428571429,
+        "h": 44.285714285714285,
+        "scale": 14,
+        "verticalScale": 1
+      }
+    },
+    {
+      "view": "three-quarter",
+      "differentPixels": 316033,
+      "pixels": 558000,
+      "ratio": 0.5663673835125448,
+      "meanRgbDifference": 2.747752090800478,
+      "camera": {
+        "x": 969.8571428571429,
+        "y": 408.39510666839,
+        "w": 64.28571428571429,
+        "h": 77.20978666322006,
+        "scale": 14,
+        "verticalScale": 0.573576436351046
+      }
+    }
+  ],
+  "observations": [
+    "The pad, its deck texture, its boundary and parking markings return at the same world positions in the fixed three-quarter scene.",
+    "Cached versus direct three-quarter mean RGB difference drops from 27.4125221 to 2.7477521.",
+    "The topdown measurements remain unchanged: 7859 thresholded pixels and mean RGB difference 0.1901374.",
+    "Residual three-quarter thresholded differences remain 316033 pixels (56.6367%) because the cached raster is composed at fractional screen coordinates; no exact pixel identity is claimed."
+  ],
+  "checks": {
+    "targetedTestReport": "runtime-targeted-validation.json",
+    "testCount": 26,
+    "passed": 26,
+    "failed": 0,
+    "projectionSwitchInvalidation": true,
+    "sameProjectionCacheReuse": true,
+    "padFootprintPaintedByActualDrawScene": true,
+    "serializedStateUnchangedDuringDraw": true,
+    "browserPlaytest": false
+  },
+  "proof": "ground-cache-comparison.png",
+  "proofSha256": "20aba8da638a66e560bbbe2b8958d69a49716f3b8e90cf9efa52d61b13959413",
+  "limitations": [
+    "Native Canvas and Canvas API fixtures are used, not an interactive browser or physical-device playtest.",
+    "One Hadley starting position and viewport are compared at pixel level; the unit tests additionally check both projection axes, cache reuse, transitions and serialized-state preservation.",
+    "No performance gain or identical sampling is certified; the existing cache budget and gameplay remain unchanged."
+  ]
+}

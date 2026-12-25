@@ -8,6 +8,7 @@ import {tour} from "./sim_career_v137.mjs";
 import {runIncident} from "./pilot_incident_v139.mjs";
 import {flyConvoy} from "./pilot_flight_v139.mjs";
 import {hadley as world} from "../prototype/world-hadley.mjs";
+import {chooseHorde} from "../prototype/world-horde.mjs";
 import {stepWorld,boardOrLeave,interact,encodeWorld,decodeWorld,nextGoal} from "../prototype/world-engine.mjs";
 import {commandSquad,squadSummary} from "../prototype/world-squad.mjs";
 import {mobilize} from "../prototype/world-specialists.mjs";
@@ -31,6 +32,7 @@ export function reliefTour(hz,alternate,observe){
   function tick(input={},steps=1){
     for(let n=0;n<steps;n++){
       stepWorld(world,s,input,1/hz);
+      while(s.horde?.offers.length)chooseHorde(s,0); // BL-LORE-18 : le pilote prend la première carte de niveau.
       assert.equal(s.result,"playing");
     }
   }

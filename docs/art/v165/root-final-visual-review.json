@@ -1,0 +1,62 @@
+{
+  "version": 165,
+  "status": "no_blocking_visual_defect_found_in_inspected_boards",
+  "boards": [
+    {
+      "path": "docs/art/v165/placement-pairs.png",
+      "sha256": "679f59d5358fa6413df503b4dc68344e8592313a73266338549ac2081176c14f",
+      "inspectedByRoot": true,
+      "observation": "Root inspected the unchanged PNG states at identical origins. Uniform scaling only; chest contacts stable; field case has the documented slightly more frontal open pose, residual contact drift below1.0 game pixel."
+    },
+    {
+      "path": "docs/art/v165/medical-alpha-native-probe.png",
+      "sha256": "811505e3301a819ebb2d9ff66e6c14a25e301812d8ef10592509672a48176cf6",
+      "inspectedByRoot": true,
+      "observation": "Native Canvas composition at nominal width33px and detail scale8 confirms no visible opaque halo on three backgrounds. RGB preview haze is in alpha0–1 pixels."
+    },
+    {
+      "path": "docs/art/v165/enemy-pose-review.png",
+      "sha256": "f0a3844db6e02347c63125a25d021d8ff469a0bb6f0e3d32381f09d8ef850b7b",
+      "inspectedByRoot": true,
+      "observation": "Both authored flanks retain anatomical accessories and final grip corrections; useful three-quarter height consistent; additive dorsal widths and old inspection/fallback distinction visible."
+    },
+    {
+      "path": "docs/art/v165/enemy-salvage-west.png",
+      "sha256": "f5d1efbd9b24538001887e40521aa7561c0db1bfea05b71e643b4998b9a740f5",
+      "inspectedByRoot": true,
+      "observation": "Mission terrain and prepared actor placements inspected. Both depth directions and upright annotation separation visible, no duplicate sprite bodies or opaque halo."
+    },
+    {
+      "path": "docs/art/v165/gallery-oblique-narrow.png",
+      "sha256": "1d309a58fca3bedd9cada9571b0a4466c5ede9bb5f6949d1680a96b116dd74db",
+      "inspectedByRoot": true,
+      "observation": "All ten entries fully visible in declared350px gallery fixture, including tall portraits and full raised lids. Background alpha clean. This is not a phone/browser CSS run."
+    },
+    {
+      "path": "docs/art/v165/interactive-props-survival.png",
+      "sha256": "2f6ba27e005c21c8a30baf2eeafe9c716a999fd5884fa80de7b206a3a15db24e",
+      "inspectedByRoot": true,
+      "observation": "Four object states inspected on real mission terrain under declared prepared actor positions. BOSS label above volume; treatment gauge upright and outside silhouette; ground ring remains on ground."
+    },
+    {
+      "path": "docs/art/v165/interactive-props-choice-preview.png",
+      "sha256": "7de388a1d05228d3581103a32f6909886742a865f84cf118bbe955000239a1cb",
+      "inspectedByRoot": true,
+      "observation": "Actual preview Canvas output at declared96x80 and72x60 layout sizes inspected; open chest readable. No claim of a complete browser modal screenshot."
+    }
+  ],
+  "technicalPlacementApproved": true,
+  "artisticallyApproved": false,
+  "selection": {
+    "retainedPngs": 10,
+    "actualImagegenCalls": 14,
+    "nonselectedOutputs": 4,
+    "refusals": 0
+  },
+  "limits": [
+    "Static reference-based adaptations; no exact1:1 certification, calibrated3D camera or complete motion cycles.",
+    "Field-case open drawing differs slightly in camera yaw; uniform placement correction leaves measured contact residual of0.981285px. No anisotropic image stretching or source PNG editing.",
+    "Only the named seven boards were inspected by root; other native scenes were inspected by their independent reviewers and checked programmatically.",
+    "No interactive browser session, mobile device playthrough, performance benchmark or public deployment was performed."
+  ]
+}

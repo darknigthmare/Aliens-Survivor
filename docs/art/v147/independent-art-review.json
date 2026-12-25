@@ -1,0 +1,17 @@
+{
+  "scope": "Independent visual review of new V147 candidates, without pixel edits",
+  "reviewer": "references_games",
+  "findings": {
+    "fr_deacon__three_quarter_east": "True oblique; two arms, two legs, no tail or dorsal tubes; pointy skull and blue-black palette close to inspected NECA references. Anchor near mean foot contact.",
+    "fr_newborn__three_quarter_east": "True oblique; ivory palette, porous cranium, long arms, no tail; four limbs. Anchor near mean foot contact.",
+    "fr_burster": "Dorsal view with four limbs, green cranial compartments and complete bladed tail. Low spread pose remains a reservation.",
+    "fr_burster__three_quarter_east": "Real oblique with visible near flank and grounded limbs; same identity, different pose/tail curve. No temporal continuity claimed.",
+    "fr_dd_facehugger": "Background cleanup removed broad residual haze; eight dorsal legs visible. Low-alpha pixels reduced from 768839 to 19512."
+  },
+  "approval": "GENERATED_REVIEW_PENDING",
+  "limits": [
+    "No metric size or exact 35-degree angle certified from raster.",
+    "widthFactor uses gameplay radius and should be assessed with torso dimensions, excluding tail and canvas margins.",
+    "Gloss and some joint shapes retain licensed replica influence."
+  ]
+}

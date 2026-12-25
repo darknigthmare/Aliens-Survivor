@@ -1,0 +1,171 @@
+{
+  "subjectId": "fr_david",
+  "sourceWork": "C17",
+  "baseCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+  "localJournals": [
+    {
+      "file": "data/generation-individual-sprites-v146.json",
+      "sha256": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v147.json",
+      "sha256": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v148.json",
+      "sha256": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v149.json",
+      "sha256": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v150.json",
+      "sha256": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v151.json",
+      "sha256": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v152.json",
+      "sha256": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v153.json",
+      "sha256": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v154.json",
+      "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+      "davidRecords": [
+        {
+          "path": "/referenceCatalog/pages/4",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/pages/5",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/pages/6",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/pages/7",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/pages/8",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/pages/9",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/pages/10",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/pages/11",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/pages/12",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/images/10",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/images/11",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/referenceCatalog/images/13",
+          "fields": {
+            "subjectId": "fr_david"
+          }
+        },
+        {
+          "path": "/plannedOutcomes/3",
+          "fields": {
+            "id": "fr_david__three_quarter_east",
+            "subjectId": "fr_david",
+            "status": "deferred_reference_gap",
+            "attempted": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "data/generation-individual-sprites-v155.json",
+      "sha256": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v156.json",
+      "sha256": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+      "davidRecords": []
+    },
+    {
+      "file": "data/generation-individual-sprites-v157.json",
+      "sha256": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+      "davidRecords": []
+    }
+  ],
+  "centralSnapshot": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "version": "v10",
+    "asOf": "2026-12-05",
+    "count": 15,
+    "matchingSubjects": []
+  },
+  "decision": "eligible_for_reference_research_no_recorded_generation_refusal",
+  "generationAttempted": false,
+  "v154Outcome": "deferred_reference_gap",
+  "historicalDorsal": {
+    "id": "fr_david",
+    "sourceWork": "C17",
+    "path": "assets/characters/individual_v145/fr_david.png",
+    "sha256": "b271a19b4ac84ff248ba2a51a215f51fc28c434a7be3363e3ef814685a8f4e7d",
+    "status": "GENERATED_REVIEW_PENDING",
+    "inspected": true,
+    "observation": "Cape taupe brune à gros plis, tête blonde aux cheveux courts, vêtement foncé dessous, bottes foncées ; ces détails générés ne sont pas une référence de film."
+  },
+  "localMatchingGenerationRefusals": [],
+  "generationAllowedByRefusalAudit": true
+}

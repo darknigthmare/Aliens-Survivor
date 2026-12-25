@@ -1,0 +1,33 @@
+{
+  "version": "1.51",
+  "baseCommit": "31d400c36410482add2179d607cb9025be2e3975",
+  "scope": "New authored views of existing gameplay identities; refused, QA-rejected and reference-deferred targets have no replacement PNG.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v150.json",
+    "sha256": "7b0e30b68e37153dfe5685dad85d2a48812315333df9ab82f76eab92787fcf07",
+    "totalPngCount": 743
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v151.json",
+    "sha256": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+    "entryCount": 3,
+    "uniquePathCount": 3
+  },
+  "newRuntimePngCount": 3,
+  "totalPngCount": 746,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 3,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_bloodburster",
+    "fr_f97_chestburster",
+    "fr_fte_synth_guardian"
+  ],
+  "remainingPlannedExportIds": [
+    "fr_f97_facehugger__three_quarter_east",
+    "fr_fte_crusher__three_quarter_east",
+    "fr_praetorian__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

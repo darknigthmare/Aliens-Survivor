@@ -1,0 +1,147 @@
+{
+  "version": 168,
+  "passed": true,
+  "method": "Read exact root-recorded request/result receipts, hash ordered local references and source PNG bytes, and compare selected exports byte for byte.",
+  "receipts": [
+    {
+      "attemptId": "v168-service-east-01",
+      "requestFile": "v168-service-east-01.request.json",
+      "requestSha256": "0feb3fcd8c44cfa10760ea2a118268c2b6240b68ed6affe36b5ef8acb81c2846",
+      "resultFile": "v168-service-east-01.result.json",
+      "resultSha256": "eb6028cb1d7cec8265ca73a921ae126755d831ecee5bfae7568c33f5c549d414",
+      "orderedReferenceSha256": [
+        "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c",
+        "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4"
+      ],
+      "sourceOutputSha256": "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f"
+    },
+    {
+      "attemptId": "v168-service-west-01",
+      "requestFile": "v168-service-west-01.request.json",
+      "requestSha256": "e86867d3332db8d36f2baf9c9aa4f845f0e1c8ac8c0c120c1c9d3c74e31e88b9",
+      "resultFile": "v168-service-west-01.result.json",
+      "resultSha256": "2adf8f2c1516da5493b76bc83e635c65e116b57b6136feca8d9c740b659ba7e3",
+      "orderedReferenceSha256": [
+        "009d1dd19764bf6b1e09163a5a5868d4e31eb04460f81f5918766fb2af99739f",
+        "e8a83b2d4613138794e08b610c6d1cb7ad0369f989194788a4b431b9dc4ca05c"
+      ],
+      "sourceOutputSha256": "6039c2a5dceb3ee928d8fd4366b7b0eeed0ed0cf9044744961ec17e8176ba44c"
+    },
+    {
+      "attemptId": "v168-tech-east-01",
+      "requestFile": "v168-tech-east-01.request.json",
+      "requestSha256": "6ab0804c73b0a269015e8ce12b3c3e1a6775eeb5389fd04e6320e0ee7d26b0f4",
+      "resultFile": "v168-tech-east-01.result.json",
+      "resultSha256": "434c673b1e9888fece73de9f0ba01a89bdc4fe7c678474b47cf1db61659bb7d6",
+      "orderedReferenceSha256": [
+        "771a052286ae55ffdf438036a58023c56c5e80420f6aff84fc0090d09442a474",
+        "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4"
+      ],
+      "sourceOutputSha256": "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee"
+    },
+    {
+      "attemptId": "v168-tech-west-01",
+      "requestFile": "v168-tech-west-01.request.json",
+      "requestSha256": "85cae3c87d8de18c959dbddb701de7abbf7914199b9c95879593b039dcbad635",
+      "resultFile": "v168-tech-west-01.result.json",
+      "resultSha256": "2bc7026f747e79fa20689c02b022b076609122195dd0645eecd2c4b3ad5eabf4",
+      "orderedReferenceSha256": [
+        "e9a539fae2359875f9bb151c50a29443d20bd142840c7721f7d25865d3788aee",
+        "771a052286ae55ffdf438036a58023c56c5e80420f6aff84fc0090d09442a474"
+      ],
+      "sourceOutputSha256": "8c83b3951790049b66b2647ed6c068f2c5450bb0fab8f3dcc876c53c4f9a2b83"
+    },
+    {
+      "attemptId": "v168-armorer-east-01",
+      "requestFile": "v168-armorer-east-01.request.json",
+      "requestSha256": "e03839d01218c2bf69918c7fbaf918fb52b0e9f4a5ea44e10071df05b47f370b",
+      "resultFile": "v168-armorer-east-01.result.json",
+      "resultSha256": "7e2aeb1a85b70547a1806acafc9ff4950ddeb903b735cf2e6eeffec2af2366fb",
+      "orderedReferenceSha256": [
+        "0d6344429c19eaf6d541f743586dd5c40b72072d5c9ef5b1b28b70bd3aaa6967",
+        "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4",
+        "f137dc0f500905b78718dbf2240e2068993a8fddf7036971ac325fbcaa489d3c",
+        "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519"
+      ],
+      "sourceOutputSha256": "d8b33e56b773bfd7a6b008d1d4b489fe756c206015ae6577b920e9c624c0ca7d"
+    },
+    {
+      "attemptId": "v168-armorer-east-02",
+      "requestFile": "v168-armorer-east-02.request.json",
+      "requestSha256": "5ecfa47cce190b52dcef568c9de981f26b6cd94f8f348116eff302420b8abebe",
+      "resultFile": "v168-armorer-east-02.result.json",
+      "resultSha256": "cd693e321f4cd78c250ef67fc3b2adb89c9de81f82f94b325aecdcbf80e89a5a",
+      "orderedReferenceSha256": [
+        "d8b33e56b773bfd7a6b008d1d4b489fe756c206015ae6577b920e9c624c0ca7d",
+        "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519"
+      ],
+      "sourceOutputSha256": "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e"
+    },
+    {
+      "attemptId": "v168-armorer-west-01",
+      "requestFile": "v168-armorer-west-01.request.json",
+      "requestSha256": "0ecc18d2c12c97f40ef6a615a83f86e1a15fa5b4f2c0442966c1891a42f1ee6f",
+      "resultFile": "v168-armorer-west-01.result.json",
+      "resultSha256": "8246c4aca887cce3c6aa961bc9048745af387dae2f1af1f1efadc74f5eeb8e27",
+      "orderedReferenceSha256": [
+        "2ea83d5eef1fef09586753c7ca2427dee40f055fb19d939e18eff50c8283892e",
+        "0d6344429c19eaf6d541f743586dd5c40b72072d5c9ef5b1b28b70bd3aaa6967",
+        "a8e24aee45af1c391dd65353a63a86371d0b9c097aab0612974a1c64f11a4dcc",
+        "88d7be518b06f132c5078d6d0ba6c442890ee4d4296d47263f30055c9ba1a519"
+      ],
+      "sourceOutputSha256": "4d4d8bb438b7de1cbe3e66d0db18ce08bf4d02b51dd6449b422b69a125925cc4"
+    },
+    {
+      "attemptId": "v168-snake-west-01",
+      "requestFile": "v168-snake-west-01.request.json",
+      "requestSha256": "da83183f7fc4f5a0aa96e38491e97b818fceab6ea0eabafd9cfdb28f00ae7a39",
+      "resultFile": "v168-snake-west-01.result.json",
+      "resultSha256": "182e21da689780ff510c3411c6a217ee6c41272707bea3253cf382762aec7c2d",
+      "orderedReferenceSha256": [
+        "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a",
+        "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c",
+        "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6",
+        "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50"
+      ],
+      "sourceOutputSha256": "545034dcf2b7ea0b4c8944cf3380fd3d2b10666870546bdf38fcdf82c747464d"
+    },
+    {
+      "attemptId": "v168-snake-west-02",
+      "requestFile": "v168-snake-west-02.request.json",
+      "requestSha256": "9df25b23512c3fee1d3ed1b489980858d0b0f555f66001784cf32180af1d7798",
+      "resultFile": "v168-snake-west-02.result.json",
+      "resultSha256": "2f3aadf9763f55cf2c0ae4149044f7130d7d0f80b3f0a4df186095bba5d8cfdb",
+      "orderedReferenceSha256": [
+        "545034dcf2b7ea0b4c8944cf3380fd3d2b10666870546bdf38fcdf82c747464d"
+      ],
+      "sourceOutputSha256": "3b80f55380e29b4a51209efcbaecdad50f229e31d2597001e2e4eb66ef793dd1"
+    },
+    {
+      "attemptId": "v168-snake-west-03",
+      "requestFile": "v168-snake-west-03.request.json",
+      "requestSha256": "b2ad83acb4a960643c6624675213ab27a9b1a5213f806a7a1a24b3bae938aef7",
+      "resultFile": "v168-snake-west-03.result.json",
+      "resultSha256": "1cdece82c980f567c73227c66a4aedbd19727dd20e9d95e46784ebc8c338553e",
+      "orderedReferenceSha256": [
+        "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a",
+        "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c",
+        "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6"
+      ],
+      "sourceOutputSha256": "2f49bebe40bc90c7f53495764343dd2ecfe7176f9b0711cb854d790ec446ddab"
+    },
+    {
+      "attemptId": "v168-rhino-west-01",
+      "requestFile": "v168-rhino-west-01.request.json",
+      "requestSha256": "8bac5c9d462df67fcc5b9fc0b0b2e54a3f6b150a91cc90cf6b3bf224839b2898",
+      "resultFile": "v168-rhino-west-01.result.json",
+      "resultSha256": "cb4a7e86739e32e69c2686429441dccdf4d57bb390ced1ef39c7d0198b89d36e",
+      "orderedReferenceSha256": [
+        "6f5f404a8e8a1f8d79e02f2dfd9a3670d22a78546884037bae7d74a8bb3a3ef2",
+        "a78f46d3c2e01307897f2b0df7d03ee4f08b1caa693d46fdff1b356cf6c0ea60",
+        "a9f091b3a23ab5347a465319979c6d7eb58f6371fc36df14dd31c4ab0b200f05",
+        "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698"
+      ],
+      "sourceOutputSha256": "3f90708747816350a38d8658eea43fe1f8e38004db1beaa916686d58bb60fe6b"
+    }
+  ]
+}

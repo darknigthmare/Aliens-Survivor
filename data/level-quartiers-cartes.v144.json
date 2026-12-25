@@ -1,0 +1,723 @@
+{
+  "version": "1.44",
+  "bible": "docs/bible/181_LEVEL_DESIGN_QUARTIERS.md",
+  "decisions": [
+    "57 : une carte est un assemblage de quartiers",
+    "58 : les zones s'ouvrent",
+    "59 : terrain utilisable (descripteur fourni par ce module ; règles dans terrain-v144.mjs)",
+    "60 : toutes les cartes, ici les quatre cartes fermées"
+  ],
+  "notes": "Les quatre cartes fermées (Sulaco, Fiorina 161, Betty et Auriga, Nostromo) reçoivent un plan en trois quartiers. Plans ORIGINAUX : ils suivent la fonction des lieux, pas un plan publié, un décor ni un site ; toute correspondance précise avec une œuvre reste à vérifier. Toutes les valeurs sont PROVISOIRES : jamais jouées, jamais mesurées. Visuel = aplats, cadres et libellés BLOCKOUT.",
+  "status": "PROVISOIRE",
+  "visual_status": "BLOCKOUT",
+  "rules_status": "tested",
+  "balance_status": "not_measured_with_players",
+  "performance_status": "not_measured",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "missions": {
+    "rule": "les quatre cartes fermées, hors défi quotidien",
+    "list": [
+      "mission_carte_sulaco",
+      "mission_carte_fonderie",
+      "mission_carte_betty",
+      "mission_carte_navette"
+    ],
+    "unchanged": [
+      "registres data/content-*.v142.json",
+      "prototype/cartes-fermees-v142-pilote.mjs",
+      "parties de référence",
+      "Survie de Hadley (data/level-quartiers.v144.json)"
+    ]
+  },
+  "modules": [
+    "prototype/quartiers-cartes-v144.mjs",
+    "prototype/quartiers-v144.mjs",
+    "prototype/grille-v144.mjs"
+  ],
+  "tests": [
+    "prototype/quartiers-cartes-v144.test.mjs"
+  ],
+  "activation": "Option de création `quartiersCartes` (true ou false), activée par la vue (activerQuartiersCartesVue) ; `&plan=ancien` dans l'adresse garde l'ancien plan. Sans elle, s.quartiers vaut null et aucun crochet n'agit : parties de référence, pilote des cartes fermées et registres v1.42 ne changent pas. L'option `quartiers` de Hadley n'active pas les cartes fermées, et inversement.",
+  "generalisation": "quartiers-v144.mjs est généralisé sans changer Hadley : atelierDePlan (bloc de vie, dédale, sites) sert aux deux plans ; validerPlan, grilleDuPlan, etatsAtteignables, culDeSacMax et le dessin lisent la taille et les quartiers sur le plan (plan.cols, plan.rows, plan.defs, plan.sortieQuartier) ; etendreQuartiers inscrit ce module pour la création, le pas, la sauvegarde et le libellé.",
+  "hooks": {
+    "prototype/core.mjs": [
+      "import \"./quartiers-cartes-v144.mjs\"",
+      "closedDef(s)",
+      "closedGrid(s.missionId,s.closed.step,s)",
+      "if(!qz)s.grid=closedGrid(missionId,0)"
+    ],
+    "prototype/save.mjs": [
+      "quartiersCartes:d.quartiers!==null"
+    ],
+    "prototype/view.mjs": [
+      "activerQuartiersCartesVue()",
+      "else if(s.quartiers)dessinerCaseQuartier(target,s,x,y)"
+    ],
+    "prototype/cartes-fermees-v142.mjs": [
+      "closedPlanSource",
+      "planSource?.def(run)",
+      "planSource?.grid(run)"
+    ],
+    "prototype/cartes-fermees-v142-art.mjs": [
+      "closedDef(run)"
+    ],
+    "prototype/quartiers-v144.mjs": [
+      "export function atelierDePlan(",
+      "etendreQuartiers",
+      "extension?.creer(seed, missionId, options)",
+      "extension?.pas(s, api)",
+      "extension.valide(d)"
+    ],
+    "prototype/terrain-v144.mjs": [
+      "(plan && s.quartiers)",
+      "|| d.quartiers)"
+    ],
+    "prototype/grille-v144.mjs": [
+      "GRILLES_CARTES"
+    ]
+  },
+  "determinism": "Le plan vient d'un générateur dérivé de la graine et du lieu, propre au module ; aucun tirage dans le générateur de la partie. Seize essais validés au plus, puis repli déterministe (plan régulier construit sans tirage). Le plan n'est pas sauvegardé : il se reconstruit de la graine et de la révision. Départ, extraction, balises et sas ne dépendent pas de la graine.",
+  "save": {
+    "fields": [
+      "quartiers"
+    ],
+    "shape": {
+      "revision": 1,
+      "ouverts": "deux booléens (quartiers 1 et 2)"
+    },
+    "legacy": "Une sauvegarde antérieure reçoit quartiers = null et reprend sur l'ancien plan ; save.mjs recrée la partie de contrôle avec l'option quartiersCartes quand l'état existe."
+  },
+  "values": {
+    "revision": 1,
+    "tile": 32,
+    "minutes": [
+      5,
+      10
+    ],
+    "annonceSecondes": 30,
+    "essais": 16,
+    "largeurPorte": 3,
+    "culDeSac": 8
+  },
+  "cartes": [
+    {
+      "id": "mission_carte_sulaco",
+      "lieu": "Sulaco",
+      "cols": 96,
+      "rows": 64,
+      "depart": [
+        8,
+        31
+      ],
+      "sortie": [
+        20,
+        10
+      ],
+      "sortieQuartier": "hangar",
+      "quartiers": [
+        {
+          "id": "hangar",
+          "nom": "Hangar",
+          "grammaire": "exterieur",
+          "cases": [
+            3,
+            3,
+            34,
+            57
+          ],
+          "forme": "ouvert",
+          "eteint": false
+        },
+        {
+          "id": "coursives",
+          "nom": "Coursives et armurerie",
+          "grammaire": "bloc",
+          "cases": [
+            40,
+            3,
+            27,
+            57
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "hypersommeil",
+          "nom": "Baie d’hypersommeil",
+          "grammaire": "bloc",
+          "cases": [
+            70,
+            3,
+            23,
+            57
+          ],
+          "forme": "bloc",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "coursives",
+          "cases": [
+            37,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            28,
+            31
+          ]
+        },
+        {
+          "ouvre": "coursives",
+          "cases": [
+            37,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            28,
+            31
+          ]
+        },
+        {
+          "ouvre": "hypersommeil",
+          "cases": [
+            67,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            48,
+            9
+          ]
+        },
+        {
+          "ouvre": "hypersommeil",
+          "cases": [
+            67,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            48,
+            9
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "id": "elevateur",
+          "label": "Pupitre de l’élévateur",
+          "quartier": "hangar",
+          "en": [
+            28,
+            31
+          ],
+          "secondes": 40
+        },
+        {
+          "id": "ratelier",
+          "label": "Râtelier de l’armurerie",
+          "quartier": "coursives",
+          "en": [
+            48,
+            9
+          ],
+          "secondes": 50
+        },
+        {
+          "id": "caissons",
+          "label": "Console des caissons",
+          "quartier": "hypersommeil",
+          "en": [
+            83,
+            15
+          ],
+          "secondes": 60
+        }
+      ],
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "mission_carte_fonderie",
+      "lieu": "Fiorina 161",
+      "cols": 104,
+      "rows": 70,
+      "depart": [
+        16,
+        31
+      ],
+      "sortie": [
+        99,
+        10
+      ],
+      "sortieQuartier": "fonderie",
+      "quartiers": [
+        {
+          "id": "refectoire",
+          "nom": "Réfectoire",
+          "grammaire": "bloc",
+          "cases": [
+            3,
+            3,
+            30,
+            63
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "quartiers",
+          "nom": "Quartiers et infirmerie",
+          "grammaire": "bloc",
+          "cases": [
+            36,
+            3,
+            29,
+            63
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "fonderie",
+          "nom": "Fonderie",
+          "grammaire": "dedale",
+          "cases": [
+            68,
+            3,
+            33,
+            63
+          ],
+          "forme": "dedale",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "quartiers",
+          "cases": [
+            33,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            20,
+            16
+          ]
+        },
+        {
+          "ouvre": "quartiers",
+          "cases": [
+            33,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            20,
+            16
+          ]
+        },
+        {
+          "ouvre": "fonderie",
+          "cases": [
+            65,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            44,
+            9
+          ]
+        },
+        {
+          "ouvre": "fonderie",
+          "cases": [
+            65,
+            45,
+            3,
+            3
+          ],
+          "commande": [
+            44,
+            9
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "id": "alarme",
+          "label": "Tableau d’alarme du réfectoire",
+          "quartier": "refectoire",
+          "en": [
+            20,
+            16
+          ],
+          "secondes": 40
+        },
+        {
+          "id": "infirmerie",
+          "label": "Armoire de l’infirmerie",
+          "quartier": "quartiers",
+          "en": [
+            44,
+            9
+          ],
+          "secondes": 50
+        },
+        {
+          "id": "coulee",
+          "label": "Commande de coulée",
+          "quartier": "fonderie",
+          "en": [
+            93,
+            52
+          ],
+          "secondes": 60
+        }
+      ],
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "mission_carte_betty",
+      "lieu": "Betty et Auriga",
+      "cols": 96,
+      "rows": 58,
+      "depart": [
+        14,
+        25
+      ],
+      "sortie": [
+        14,
+        4
+      ],
+      "sortieQuartier": "pont_betty",
+      "quartiers": [
+        {
+          "id": "pont_betty",
+          "nom": "Pont de la Betty",
+          "grammaire": "bloc",
+          "cases": [
+            3,
+            3,
+            24,
+            51
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "soute",
+          "nom": "Soute",
+          "grammaire": "exterieur",
+          "cases": [
+            30,
+            3,
+            27,
+            51
+          ],
+          "forme": "ouvert",
+          "eteint": false
+        },
+        {
+          "id": "auriga",
+          "nom": "Coursives de l’Auriga",
+          "grammaire": "dedale",
+          "cases": [
+            60,
+            3,
+            33,
+            51
+          ],
+          "forme": "dedale",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "soute",
+          "cases": [
+            27,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            17,
+            13
+          ]
+        },
+        {
+          "ouvre": "soute",
+          "cases": [
+            27,
+            39,
+            3,
+            3
+          ],
+          "commande": [
+            17,
+            13
+          ]
+        },
+        {
+          "ouvre": "auriga",
+          "cases": [
+            57,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            43,
+            28
+          ]
+        },
+        {
+          "ouvre": "auriga",
+          "cases": [
+            57,
+            39,
+            3,
+            3
+          ],
+          "commande": [
+            43,
+            28
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "id": "verrous",
+          "label": "Console des verrous d’amarrage",
+          "quartier": "pont_betty",
+          "en": [
+            17,
+            13
+          ],
+          "secondes": 40
+        },
+        {
+          "id": "treuil",
+          "label": "Treuil des attaches",
+          "quartier": "soute",
+          "en": [
+            43,
+            28
+          ],
+          "secondes": 50
+        },
+        {
+          "id": "derivation",
+          "label": "Dérivation d’énergie",
+          "quartier": "auriga",
+          "en": [
+            85,
+            46
+          ],
+          "secondes": 60
+        }
+      ],
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    },
+    {
+      "id": "mission_carte_navette",
+      "lieu": "Nostromo",
+      "cols": 88,
+      "rows": 58,
+      "depart": [
+        15,
+        18
+      ],
+      "sortie": [
+        14,
+        4
+      ],
+      "sortieQuartier": "pont_mess",
+      "quartiers": [
+        {
+          "id": "pont_mess",
+          "nom": "Pont et mess",
+          "grammaire": "bloc",
+          "cases": [
+            3,
+            3,
+            25,
+            51
+          ],
+          "forme": "bloc",
+          "eteint": false
+        },
+        {
+          "id": "coursives",
+          "nom": "Coursives et conduits",
+          "grammaire": "dedale",
+          "cases": [
+            31,
+            3,
+            27,
+            51
+          ],
+          "forme": "dedale",
+          "eteint": false
+        },
+        {
+          "id": "machines",
+          "nom": "Salle des machines",
+          "grammaire": "exterieur",
+          "cases": [
+            61,
+            3,
+            24,
+            51
+          ],
+          "forme": "ouvert",
+          "eteint": true
+        }
+      ],
+      "sas": [
+        {
+          "ouvre": "coursives",
+          "cases": [
+            28,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            17,
+            25
+          ]
+        },
+        {
+          "ouvre": "coursives",
+          "cases": [
+            28,
+            39,
+            3,
+            3
+          ],
+          "commande": [
+            17,
+            25
+          ]
+        },
+        {
+          "ouvre": "machines",
+          "cases": [
+            58,
+            15,
+            3,
+            3
+          ],
+          "commande": [
+            44,
+            10
+          ]
+        },
+        {
+          "ouvre": "machines",
+          "cases": [
+            58,
+            39,
+            3,
+            3
+          ],
+          "commande": [
+            44,
+            10
+          ]
+        }
+      ],
+      "objectifs": [
+        {
+          "id": "alimentation",
+          "label": "Tableau d’alimentation",
+          "quartier": "pont_mess",
+          "en": [
+            17,
+            25
+          ],
+          "secondes": 40
+        },
+        {
+          "id": "purge",
+          "label": "Vanne de purge des conduits",
+          "quartier": "coursives",
+          "en": [
+            44,
+            10
+          ],
+          "secondes": 50
+        },
+        {
+          "id": "refroidissement",
+          "label": "Vanne de refroidissement",
+          "quartier": "machines",
+          "en": [
+            73,
+            28
+          ],
+          "secondes": 60
+        }
+      ],
+      "status": "PROVISOIRE",
+      "visual_status": "BLOCKOUT"
+    }
+  ],
+  "opening": {
+    "rule": "Chaque quartier hors noyau est muré, sas compris, tant qu'il est fermé. La balise du quartier précédent, une fois tenue, ouvre ses deux sas ; sa minute limite (5:00, puis 10:00, annoncée 30 s avant dans le journal) les ouvre aussi. La troisième balise fait venir le chef ; sa mort ouvre l'extraction. À l'ouverture : grille et navigation recalculées, bouches du quartier disponibles, terrain du quartier actif. Aucun quartier ne se referme.",
+    "structure": "inchangée (cartes-fermees-v142.mjs) : trois balises à tenir (40, 50 et 60 s), deux élites, un chef, une extraction ; horde, arme de départ et cadre « Simulation » de la carte v1.42",
+    "extraction": "Sulaco, Betty et Auriga, Nostromo : retour au noyau (navette, pont) ; Fiorina 161 : monte-charge au fond de la fonderie"
+  },
+  "terrain": {
+    "consumer": "prototype/terrain-v144.mjs : le moteur lui passe quartiersTerrain à la création (option terrain) ; le pas appelle terrainOuvrirQuartier(s, id) à chaque ouverture",
+    "shape": "{quartiers:[{id,grammaire,cases,eteint,ouvert}], portes:[{x,y,axe,quartier,largeur}], bouches:[{x,y,quartier}], cuves:[{x,y,quartier}], conduites:[{x,y,dx,dy,quartier}], generateurs:[{x,y,quartier}], appuis:[{id,nom,x,y,w,h,socle,quartier}]}",
+    "admission": "terrain-v144.mjs admet une partie hors Survie quand elle porte un plan en quartiers (création et sauvegarde)",
+    "status": "descripteur fourni et accepté par terrainDescripteurRefus sur mille graines par carte ; création, ouverture d'un quartier et reprise testées ; les règles de terrain elles-mêmes ne sont pas rejouées sur ces cartes"
+  },
+  "validation": {
+    "rule": "bible 181 §7",
+    "seeds": 1000,
+    "fallbacks_in_1000": {
+      "mission_carte_sulaco": 0,
+      "mission_carte_fonderie": 0,
+      "mission_carte_betty": 0,
+      "mission_carte_navette": 0
+    },
+    "checks": [
+      "connexité de tout le sol depuis le départ, pour chaque état d'ouverture atteignable",
+      "aucune poche où un grand corps tient sans être relié",
+      "toute salle de plus de 6 × 6 cases a deux sorties ; tout point d'appui aussi",
+      "aucun cul-de-sac de plus de huit cases en bloc de vie",
+      "chemin du noyau à l'extraction quel que soit l'état des portes scellées",
+      "descripteur accepté par le terrain utilisable ; portes de trois cases ; conduites en dédale seulement ; deux bouches au moins par quartier",
+      "règles propres : une balise par quartier, dans son quartier, hors de tout élément de terrain ; chaque sas commandé par la balise du quartier précédent ; un générateur par quartier éteint ; un point d'appui au moins"
+    ],
+    "negative_cases": "chaque contrainte a un cas négatif, rejoué sur les quatre cartes (prototype/quartiers-cartes-v144.test.mjs)"
+  },
+  "limits": [
+    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée ; aucun coût mesuré (grilles de 88 × 58 à 104 × 70 cases).",
+    "Hangar, soute et salle des machines prennent la grammaire « exterieur » (grand espace ouvert) : choix du code, à confirmer ; la visibilité réduite par la tempête n'y a pas de sens et n'est pas codée.",
+    "Minutes limites 5:00 et 10:00, tailles de carte, nombre d'obstacles, de bouches et de cuves : choisis sans test de jeu.",
+    "La horde des cartes fermées sort des points d'apparition du plan (quartiers ouverts) ; une bouche soudée ne l'arrête pas.",
+    "Les balises sont des ancres fixes : la deuxième balise des blocs de vie est dans l'angle nord-ouest du quartier (armurerie, infirmerie).",
+    "Dessin : sols par grammaire, voile des quartiers fermés, libellés, cadres des points d'appui, balises et libellé d'extraction de la carte ; les palettes et tuiles v1.42 des cartes fermées ne servent pas sur le nouveau plan.",
+    "Le pilote des cartes fermées (cartes-fermees-v142-pilote.mjs) joue l'ancien plan ; aucun pilote ne joue le nouveau : les parties de test déplacent le Marine sur les balises.",
+    "Extraction : testée par canExtract et par l'accessibilité de la case ; la victoire elle-même n'est pas rejouée sur le nouveau plan.",
+    "Survies de film, cartes sans fin et mondes de campagne gardent leur ancien plan (décision 60, suite)."
+  ]
+}

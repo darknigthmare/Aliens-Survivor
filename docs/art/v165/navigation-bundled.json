@@ -1,0 +1,2215 @@
+{
+  "version": 165,
+  "passed": true,
+  "assetAccounting": {
+    "catalogEntriesAdded": 10,
+    "newUniquePngs": 10,
+    "aliasEntries": 0,
+    "runtimeEntries": 10,
+    "inspectionOnlyEntries": 0,
+    "distinctCatalogFiles": 231,
+    "newPaths": [
+      "assets/props/individual_v165/prop_evolution_chest__three_quarter_closed.png",
+      "assets/props/individual_v165/prop_evolution_chest__three_quarter_open.png",
+      "assets/characters/individual_v165/fr_lethe_cultist__three_quarter.png",
+      "assets/characters/individual_v165/fr_wy_pmc__three_quarter.png",
+      "assets/props/individual_v165/prop_field_case__three_quarter_closed.png",
+      "assets/props/individual_v165/prop_field_case__three_quarter_open.png",
+      "assets/characters/individual_v165/fr_lethe_cultist__topdown_revised.png",
+      "assets/characters/individual_v165/fr_wy_pmc__topdown_revised.png",
+      "assets/characters/individual_v165/fr_lethe_cultist__three_quarter_west.png",
+      "assets/characters/individual_v165/fr_wy_pmc__three_quarter_west.png"
+    ]
+  },
+  "newBatchDestinations": [
+    {
+      "spriteId": "fr_lethe_cultist__three_quarter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_lethe_cultist__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_lethe_cultist__topdown_revised",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_wy_pmc__three_quarter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_wy_pmc__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_wy_pmc__topdown_revised",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_closed",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_closed",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_closed",
+      "destination": "mission_survival",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_open",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_open",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_open",
+      "destination": "mission_survival",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_closed",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_closed",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_closed",
+      "destination": "mission_survival",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_open",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_open",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_open",
+      "destination": "mission_survival",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    }
+  ],
+  "inspectionOnlyWithoutDestinations": [
+    {
+      "spriteId": "fr_panther_neca_2022",
+      "subjectId": "fr_panther_neca_2022",
+      "artUse": "inspection_only",
+      "reason": "Aucune présence jouable déclarée pour ce sujet ; aucun lien de mission n’est inventé.",
+      "linksRemoved": true
+    }
+  ],
+  "artifact": "Aliens-Survivor-Individuels.html",
+  "standalonePagesPresent": 6,
+  "standaloneReadStrategy": {
+    "fullHtmlDecoded": false,
+    "scanChunkBytes": 1048576,
+    "artifactBytes": 323147366,
+    "extractedSections": [
+      {
+        "opening": "<a id=\"mission-launch\"",
+        "bytes": 30
+      },
+      {
+        "opening": "<a id=\"world-launch\"",
+        "bytes": 49
+      },
+      {
+        "opening": "<script type=\"importmap\">",
+        "bytes": 939848
+      }
+    ],
+    "totalDecodedSectionBytes": 939927
+  },
+  "method": "Execute the actual generated navigation and registry modules with a declared DOM fixture; compare all 279 historical destination/projection keys and verify explicit prop state routes plus unchanged enemy squad thresholds.",
+  "anchors": {
+    "mission-launch": "./Aliens-Survivor.html",
+    "world-launch": "./Aliens-Survivor-Expeditions.html"
+  },
+  "webNavigation": {
+    "artifact": "prototype/galerie-individuels.html",
+    "anchors": {
+      "mission-launch": "./index.html",
+      "world-launch": "./expedition.html"
+    },
+    "destinationFilesExist": true,
+    "scope": "Static web anchor resolution only; bundled runtime navigation is exercised below."
+  },
+  "bundledNavigationSha256": "672df4025ffa4d6a880fb53e9f0cde05579f7d202385229cc639db8e21f9c56e",
+  "historicalReport": "docs/art/v164/navigation-bundled.json",
+  "historicalNavigationModuleUnchanged": false,
+  "catalogEntries": 244,
+  "destinationChecks": 297,
+  "historicalDestinationChecks": 279,
+  "historicalDestinationsUnchanged": true,
+  "appearance": [
+    {
+      "id": "prop_evolution_chest__three_quarter_closed",
+      "subjectId": "prop_evolution_chest",
+      "routes": [
+        {
+          "id": "mission_extract",
+          "kind": "mission",
+          "label": "Extraction",
+          "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113.",
+          "role": "interactive_prop"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113.",
+          "role": "interactive_prop"
+        },
+        {
+          "id": "mission_survival",
+          "kind": "mission",
+          "label": "Survie",
+          "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113.",
+          "role": "interactive_prop"
+        }
+      ],
+      "historicalSource": "data/hangar-props.v113.json"
+    },
+    {
+      "id": "prop_evolution_chest__three_quarter_open",
+      "subjectId": "prop_evolution_chest",
+      "routes": [
+        {
+          "id": "mission_extract",
+          "kind": "mission",
+          "label": "Extraction",
+          "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113.",
+          "role": "interactive_prop"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113.",
+          "role": "interactive_prop"
+        },
+        {
+          "id": "mission_survival",
+          "kind": "mission",
+          "label": "Survie",
+          "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113.",
+          "role": "interactive_prop"
+        }
+      ],
+      "historicalSource": "data/hangar-props.v113.json"
+    },
+    {
+      "id": "fr_lethe_cultist__three_quarter",
+      "subjectId": "fr_lethe_cultist",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "historicalSource": "fr_lethe_cultist"
+    },
+    {
+      "id": "fr_wy_pmc__three_quarter",
+      "subjectId": "fr_wy_pmc",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "historicalSource": "fr_wy_pmc"
+    },
+    {
+      "id": "prop_field_case__three_quarter_closed",
+      "subjectId": "prop_field_case",
+      "routes": [
+        {
+          "id": "mission_extract",
+          "kind": "mission",
+          "label": "Extraction",
+          "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120.",
+          "role": "interactive_prop"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120.",
+          "role": "interactive_prop"
+        },
+        {
+          "id": "mission_survival",
+          "kind": "mission",
+          "label": "Survie",
+          "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120.",
+          "role": "interactive_prop"
+        }
+      ],
+      "historicalSource": "data/field-case.v120.json"
+    },
+    {
+      "id": "prop_field_case__three_quarter_open",
+      "subjectId": "prop_field_case",
+      "routes": [
+        {
+          "id": "mission_extract",
+          "kind": "mission",
+          "label": "Extraction",
+          "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120.",
+          "role": "interactive_prop"
+        },
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120.",
+          "role": "interactive_prop"
+        },
+        {
+          "id": "mission_survival",
+          "kind": "mission",
+          "label": "Survie",
+          "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120.",
+          "role": "interactive_prop"
+        }
+      ],
+      "historicalSource": "data/field-case.v120.json"
+    },
+    {
+      "id": "fr_lethe_cultist__topdown_revised",
+      "subjectId": "fr_lethe_cultist",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "historicalSource": "fr_lethe_cultist"
+    },
+    {
+      "id": "fr_wy_pmc__topdown_revised",
+      "subjectId": "fr_wy_pmc",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "historicalSource": "fr_wy_pmc"
+    },
+    {
+      "id": "fr_lethe_cultist__three_quarter_west",
+      "subjectId": "fr_lethe_cultist",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "historicalSource": "fr_lethe_cultist"
+    },
+    {
+      "id": "fr_wy_pmc__three_quarter_west",
+      "subjectId": "fr_wy_pmc",
+      "routes": [
+        {
+          "id": "mission_salvage",
+          "kind": "mission",
+          "label": "Archives · simulation",
+          "note": "Escouades aléatoires après 0 min 45.",
+          "from": 45,
+          "role": "faction_squad"
+        }
+      ],
+      "historicalSource": "fr_wy_pmc"
+    }
+  ],
+  "allDestinationFilesExist": true,
+  "selectedCameraRetained": true,
+  "inheritedRouteParametersRetained": true,
+  "profileFixture": "Read-only synthetic profile with all chapters accessible. No real save accessed.",
+  "browserValidated": false,
+  "checks": [
+    {
+      "spriteId": "annalee_call",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_apc_driver",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_colonist",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_company_scientist",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_expedition_scientist",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_inmate",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_scavenger",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_ship_armorer",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_synth_2093",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_synth_2122",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_synth_2142",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "arch_tug_crew",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "bishop",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "carter_burke",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "class_scout",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "class_tech",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "cpl_dietrich",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "cpl_ferro",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "crowe",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_andy_reprogrammed",
+      "destination": "mission_survival_f24",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_andy_reprogrammed",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_ash",
+      "destination": "mission_survival_f79",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_ash",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_bishop_copy",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_bloodburster",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_bloodburster",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_call_copy",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_colonial_agent",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_david",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_david",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_cultist",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_drone",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_runner",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_f97_auriga_soldier",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_f97_chestburster",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_f97_facehugger",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_facehugger_swarm",
+      "destination": "mission_survival_f24",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_facehugger_swarm",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_failed_clone",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_crusher",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_pathogen_brute",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_pathogen_popper",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_pathogen_stalker",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_spitter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_synth_guardian",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_synth_incinerator",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_synth_sniper",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_synth_warden",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_fte_working_joe",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_hammerpede",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_hammerpede",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_infected_fifield",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_infected_fifield",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_iso_facehugger",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_isolation_drone",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_joe_hazard",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_lethe_cult_gunner",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_lethe_cultist",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_merc_gunner",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_merc_smuggler",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_neomorph",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_neomorph",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_offspring",
+      "destination": "mission_survival_f24",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_offspring",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_praetorian",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_protomorph",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_protomorph",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_raven",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_red_warrior",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_resurrection_warrior",
+      "destination": "mission_survival_f97",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_resurrection_warrior",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_rogue_king",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_rook",
+      "destination": "mission_survival_f24",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_rook",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_runner",
+      "destination": "mission_survival_f92",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_runner",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_seegson_marshal",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_seegson_security",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_sevastopol_looter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_sevastopol_survivor",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_spore_pod",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_spore_pod",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_trilobite",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_trilobite",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_upp_gunner",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_upp_officer",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_upp_soldier",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_walter_copy",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_combat_synth",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_commando",
+      "destination": "mission_survival_f92",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_commando",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_heavy_pmc",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_pmc",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_pmc_officer",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_pmc_shotgunner",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_recovery_lead",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_wy_recovery_tech",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "lieutenant_gorman",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_armurier_comptoir",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_colon_survivant",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_colon_survivant",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_detenu_fiorina",
+      "destination": "mission_survival_f92",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_detenu_fiorina",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_equipage_civil",
+      "destination": "mission_survival_f79",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_equipage_civil",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_garde_colonie",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_marine_isole",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_marine_isole",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_medecin_colonie",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_personnel_compagnie",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_pillard_guetteur",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_survivant_sevastopol",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_synthetique_service",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "pnj_technicien_poste",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_base_generator",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_base_generator_destroyed",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_derelict_exterior",
+      "destination": "mission_survival_derelict",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_derelict_floor",
+      "destination": "mission_survival_derelict",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_derelict_wall",
+      "destination": "mission_survival_derelict",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_engineer_floor",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_engineer_floor",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_engineer_niche",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_engineer_niche",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_engineer_pillar",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_engineer_pillar",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_space_jockey",
+      "destination": "mission_survival_derelict",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "robert_frost",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "sergeant_apone",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "spunkmeyer",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "walter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_ak4047",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_auriga_pistol",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_backup_pistol",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_bolt_gun",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_cattle_prod",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_christie_sleeve_guns",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_dt57_medved",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_f44aa",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_fiorina_axe",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_fiorina_lead",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_fiorina_torch",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_hand_welder",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_harpoon_gun",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_ion_torch",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_ithaca37",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_kramer_ar",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_kramer_magnum",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_l33_pike",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m39_smg",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m41a",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m41a2",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m41a_mk2",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m41ae2",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m4a3",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m56",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m5_rpg",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_m83_sadar",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_maintenance_jack",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_motion_tracker",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_nsg23",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_ocap91_volcan",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_pistol",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_power_loader",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_prometheus_carbine",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_seegson_revolver",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_sevastopol_flamethrower",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_type88_har",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_u1_launcher",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "weapon_xm99a",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "wierzbowski",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "world_civilian_elio",
+      "destination": "fury161",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "world_civilian_ivo",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "world_civilian_mina",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "world_civilian_sora",
+      "destination": "planet4",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_praetorian",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_warrior",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_deacon",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_deacon",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_newborn",
+      "destination": "mission_survival_f97",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_newborn",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_romulus_warrior",
+      "destination": "mission_survival_f24",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_romulus_warrior",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_burster",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_burster__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_dd_charger",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_crusher",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_facehugger",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_facehugger__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_deacon__three_quarter_east",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_deacon__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_newborn__three_quarter_east",
+      "destination": "mission_survival_f97",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_newborn__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_dd_chestburster__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_dd_guardian",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_dd_guardian__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_neomorph__three_quarter_east",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_neomorph__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_rogue_king__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_trilobite__three_quarter_east",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_trilobite__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_fte_pathogen_brute__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_fte_pathogen_popper__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_fte_pathogen_stalker__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_infected_fifield__three_quarter_east",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_infected_fifield__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_offspring__three_quarter_east",
+      "destination": "mission_survival_f24",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_offspring__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_spore_pod__three_quarter_east",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_spore_pod__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_bloodburster__three_quarter_east",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_bloodburster__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_f97_chestburster__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_fte_synth_guardian__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_f97_facehugger__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_facehugger_swarm__three_quarter_east",
+      "destination": "mission_survival_f24",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_facehugger_swarm__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_fte_synth_warden__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_ash__three_quarter_east",
+      "destination": "mission_survival_f79",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_ash__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_fte_working_joe__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_andy_reprogrammed__three_quarter_east",
+      "destination": "mission_survival_f24",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_andy_reprogrammed__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_walter_copy__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_wy_commando__three_quarter_east",
+      "destination": "mission_survival_f92",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_wy_commando__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_mantis_neca_2016",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_mantis_neca_2016__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_hadley_uplink__three_quarter",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_hadley_uplink__topdown",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "prop_space_jockey__three_quarter_east",
+      "destination": "mission_survival_derelict",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "vehicle_ud4l__three_quarter_east",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_bishop_copy__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_snake_neca_2019",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_snake_neca_2019__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_aps_cooling_tower__three_quarter",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "vehicle_m577__three_quarter_east",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "vehicle_ud4l__landed_three_quarter_east",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_call_copy__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_wy_recovery_lead__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_wy_recovery_tech__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "vehicle_m577__three_quarter_west",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "vehicle_ud4l__landed_three_quarter_west",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "vehicle_ud4l__three_quarter_west",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "annalee_call__topdown_v158",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_call_copy__topdown_v158",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_f97_auriga_soldier__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_wy_recovery_tech__topdown_v158",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_f97_auriga_soldier__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_f97_auriga_soldier__topdown_v159",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_colonial_agent__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_rhino_neca_2020",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_rhino_neca_2020__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_base_generator__three_quarter",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_base_generator_destroyed__three_quarter",
+      "destination": "hadley",
+      "filename": "Aliens-Survivor-Expeditions.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_wy_combat_synth__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "pnj_medecin_colonie__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "pnj_medecin_colonie__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "pnj_technicien_poste__three_quarter_east",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "pnj_technicien_poste__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_derelict_wall__three_quarter_south",
+      "destination": "mission_survival_derelict",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_engineer_niche__three_quarter_south",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_engineer_niche__three_quarter_south",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_engineer_pillar__three_quarter_south",
+      "destination": "mission_survival_p12",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_engineer_pillar__three_quarter_south",
+      "destination": "mission_survival_c17",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_joe_hazard__three_quarter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_joe_hazard__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_joe_hazard__topdown_revised",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown"
+    },
+    {
+      "spriteId": "fr_seegson_marshal__three_quarter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_seegson_marshal__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_archive_case__three_quarter_open",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_archive_case__three_quarter_open",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_archive_case__three_quarter_sealed",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_archive_case__three_quarter_sealed",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_colony_relay__three_quarter_online",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_colony_relay__three_quarter_online",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_colony_relay__three_quarter_online",
+      "destination": "mission_hangar_patrol",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_colony_relay__three_quarter_standby",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_colony_relay__three_quarter_standby",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "prop_colony_relay__three_quarter_standby",
+      "destination": "mission_hangar_patrol",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter"
+    },
+    {
+      "spriteId": "fr_lethe_cultist__three_quarter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_lethe_cultist__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_lethe_cultist__topdown_revised",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_wy_pmc__three_quarter",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_wy_pmc__three_quarter_west",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "fr_wy_pmc__topdown_revised",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "topdown",
+      "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_closed",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_closed",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_closed",
+      "destination": "mission_survival",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_open",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_open",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_evolution_chest__three_quarter_open",
+      "destination": "mission_survival",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Coffre d’évolution : apparaît après un drop d’élite ou de boss. L’état ouvert accompagne seulement un choix de récompense en attente ; une récompense immédiate retire le coffre. La vue zénithale garde le dessin V113. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_closed",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_closed",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_closed",
+      "destination": "mission_survival",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_open",
+      "destination": "mission_extract",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_open",
+      "destination": "mission_salvage",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    },
+    {
+      "spriteId": "prop_field_case__three_quarter_open",
+      "destination": "mission_survival",
+      "filename": "Aliens-Survivor.html",
+      "projection": "three-quarter",
+      "note": "Mallette de terrain : poser avec H ou l’action médicale. Elle s’ouvre après son déploiement tant qu’il reste des soins, se ferme une fois vide et disparaît du sol quand elle est reprise. La vue zénithale garde les dessins V120. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+    }
+  ]
+}

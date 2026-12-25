@@ -1,12 +1,17 @@
 import {INCENDIARY_WEAPONS} from "./franchise-arsenal.mjs";
 import {ALERT,MAX_ALERT,DYNAMIC_ALERT_MISSIONS,currentAlert,initialAlert} from "./dynamic-alert.mjs";
 export {ALERT,MAX_ALERT} from "./dynamic-alert.mjs";
+import {ordreFacteur} from "./survie-ordres-v143.mjs"; // v1.43 : les ordres de la Compagnie s'ajoutent aux directives
 // Règles de partie choisies avant le départ (bible 22 §5–§6, prototype v1.24, BL-COH-30) :
 // directives, niveau d'alerte, défi quotidien. Elles ne s'appliquent qu'en Survie et en Extraction.
 // Aucune dépendance : core.mjs, save.mjs et meta.mjs les importent.
 
 export const RULE_MISSIONS = new Set(DYNAMIC_ALERT_MISSIONS);
 export const MAX_DIRECTIVES = 3;
+// Défi quotidien : contrats admis. Hadley reste le premier et le défi par défaut ; le Derelict (v1.44,
+// décision 70) est ajouté en fin de liste. Il n'y a pas de tirage du contrat : la seed du jour ne dépend
+// que de la date, aucun jour passé ni aucune partie de référence ne change.
+export const DAILY_MISSIONS = Object.freeze(["mission_survival", "mission_survival_derelict"]);
 
 // Une directive change les règles. Chacune se débloque par un succès (22 §5 : « débloquées par succès »).
 export const DIRECTIVES = Object.freeze([
@@ -34,8 +39,8 @@ export function validRules(r, missionId) {
   if (!Number.isSafeInteger(r.alert) || r.alert < 0 || r.alert > MAX_ALERT) return false;
   if (typeof r.daily !== "string" || (r.daily && !/^\d{4}-\d{2}-\d{2}$/.test(r.daily))) return false;
   if (!RULE_MISSIONS.has(missionId) && (r.directives.length || r.alert || r.daily)) return false;
-  // Défi quotidien : Survie, sans directive ni alerte.
-  if (r.daily && (missionId !== "mission_survival" || r.directives.length || r.alert)) return false;
+  // Défi quotidien : Survie de Hadley ou du Derelict, sans directive ni alerte.
+  if (r.daily && (!DAILY_MISSIONS.includes(missionId) || r.directives.length || r.alert)) return false;
   return true;
 }
 // Combinaisons refusées : un kit de détecteur sous Silence radio.
@@ -56,8 +61,8 @@ export function dailySeed(date) {
 export const xpFactor = s => 1 + currentAlert(s) * ALERT.xp + (has(s, "silence") ? .25 : 0);
 export const initialXpFactor = s => 1 + initialAlert(s) * ALERT.xp + (has(s, "silence") ? .25 : 0);
 export const newDropXpFactor = s => xpFactor(s)/initialXpFactor(s);
-export const spawnFactor = s => 1 + currentAlert(s) * ALERT.spawn;
+export const spawnFactor = s => (1 + currentAlert(s) * ALERT.spawn) * ordreFacteur(s, "apparitions");
 export const enemyHpFactor = s => 1 + currentAlert(s) * ALERT.enemyHp;
-export const damageFactor = s => has(s, "munitions") ? 1.3 : 1;
-export const reloadFactor = s => has(s, "munitions") ? 2 : 1;
+export const damageFactor = s => (has(s, "munitions") ? 1.3 : 1) * ordreFacteur(s, "degats");
+export const reloadFactor = s => (has(s, "munitions") ? 2 : 1) * ordreFacteur(s, "recharge");
 export const eggCapFactor = s => has(s, "infestation") ? 1.5 : 1;

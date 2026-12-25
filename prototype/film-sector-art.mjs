@@ -2,6 +2,7 @@
 // PROTOTYPE : palette, motif de sol et accessoires dessinés à la main en code ; aucune image, aucune
 // reproduction de plan de décor. Les couches de jeu du bloc fixe (zones inondées, conduits, sas,
 // relais, extraction) restent dessinées par les modules habituels pour garder la lisibilité.
+import {texturesDuFilm, dessinerTexture} from "./textures-v170.mjs";
 import {FILM_SECTORS,planOfSector} from "./film-sectors.mjs";
 
 const TILE = 32;
@@ -20,6 +21,8 @@ const hash = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
 
 export function drawFilmTile(ctx, grid, cols, x, y, def) {
   const P = def.palette, px = x * TILE, py = y * TILE, floor = grid[y * cols + x], h = hash(x, y);
+  const tx = texturesDuFilm(def); // v1.70 : texture générée si prête (Nostromo, Fiorina), sinon dessin procédural
+  if (tx && dessinerTexture(ctx, floor ? tx.sol : tx.mur, px, py, floor ? tx.voile : .4)) return;
   if (!floor) {
     ctx.fillStyle = P.wall; ctx.fillRect(px, py, TILE, TILE);
     // Arête lisible quand la roche touche le sol.

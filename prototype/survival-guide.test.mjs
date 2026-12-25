@@ -13,7 +13,7 @@ function ready(s){
 }
 
 test("the guide is specific to Survie and leaves the end screen to the report",()=>{
-  assert.equal(missions.length,9);
+  assert.equal(missions.length,10); // v1.44 : + mission_survival_derelict (décision 65)
   for(const id of ["mission_extract","mission_salvage","mission_hunt_lv426","mission_queen_operation","mission_hangar_patrol"])
     assert.equal(survivalGuide({missionId:id}),null,id);
   for(const state of ["won","dead"])assert.equal(survivalGuide({missionId:missions[0],state}),null);

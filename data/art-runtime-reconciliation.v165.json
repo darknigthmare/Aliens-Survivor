@@ -1,0 +1,54 @@
+{
+  "version": "1.65",
+  "baseCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "scope": "Four explicit states of existing ORI chest and medical-case props, and distinct authored E/W plus revised dorsal views for the contact Lethe cultist and light W-Y PMC. Historical definitions and gameplay roles remain intact.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v164.json",
+    "sha256": "432fc17418f458f850b58634c780cd4aab992a90d898390f851afc4955a3c505",
+    "totalPngCount": 799
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v165.json",
+    "sha256": "1b046196c5db04ee6b264740789006cae2e725d59a1eefc678795d7c9d8855ee",
+    "entryCount": 10,
+    "uniquePathCount": 10
+  },
+  "newPngCount": 10,
+  "newRuntimePngCount": 10,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 809,
+  "topdownExportCount": 2,
+  "threeQuarterExportCount": 8,
+  "aliasReuseCount": 0,
+  "interactivePropStateCount": 4,
+  "characterViewCount": 6,
+  "newCatalogueSubjects": [
+    "prop_evolution_chest",
+    "prop_field_case"
+  ],
+  "newGameplayIdentities": 0,
+  "subjectsInBatch": [
+    "fr_lethe_cultist",
+    "fr_wy_pmc",
+    "prop_evolution_chest",
+    "prop_field_case"
+  ],
+  "supersededDefaultViews": [
+    {
+      "subjectId": "fr_lethe_cultist",
+      "projection": "topdown",
+      "oldId": "fr_lethe_cultist",
+      "newId": "fr_lethe_cultist__topdown_revised",
+      "historicalPngRetained": true
+    },
+    {
+      "subjectId": "fr_wy_pmc",
+      "projection": "topdown",
+      "oldId": "fr_wy_pmc",
+      "newId": "fr_wy_pmc__topdown_revised",
+      "historicalPngRetained": true
+    }
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

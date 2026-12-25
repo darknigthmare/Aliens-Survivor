@@ -1,9 +1,9 @@
 # 00 — Vision et périmètre
 
-**Version :** v1.21 (refonte de la v0.1). **Projet :** ALIENS: SURVIVOR, fan-project non officiel.
+**Version :** v1.42 (12 décembre 2026 ; refonte v1.21 de la v0.1, rangs complétés après l'audit [175](175_AUDIT_LORE_CONCEPT_V141.md)). **Projet :** ALIENS: SURVIVOR, fan-project non officiel.
 **Genre :** survivor-like (« bullet heaven ») horrifique, vue 2D 3/4 de dessus, construction de build roguelite.
 **Référence de rythme :** *Vampire Survivors*. **Référence de fiction et de rendu :** *Aliens* (1986) en priorité, puis les autres films.
-**État :** prototype jouable v1.20. Le cœur de boucle existe sur une partie courte ; voir l'audit [153](153_AUDIT_COHERENCE_CONCEPT_V121.md).
+**État :** prototype jouable v1.41. La Survie de 30 min, six Survies de film, deux Opérations, la Chasse, l'Infini, neuf mondes d'expédition et une campagne de dix sorties existent, sans validation artistique ni playtest humain. Audits : [153](153_AUDIT_COHERENCE_CONCEPT_V121.md) (concept, v1.21) et [175](175_AUDIT_LORE_CONCEPT_V141.md) (lore et concept, v1.41).
 
 ## 1. High concept
 
@@ -62,11 +62,15 @@ Cette règle est un pilier de design, pas un réglage : elle doit être vérifia
 | 1 | **Expédition de survie** | Le monde ouvert d'expédition (Hadley 17 secteurs, Fiorina, Planète 4, Nostromo, Sévastopol) joué avec horde continue, XP et montée de niveau. Les véhicules sont des soutiens ou des points d'extraction. | Oui, intégralement, tir automatique |
 | 4 | **Carte de campagne** | Le même monde sert de menu jouable : on y choisit le secteur, puis la partie se lance en Survie ou en Opération. | Non : navigation, pas de combat |
 | 4 | **Exploration libre** | Mode bonus : parcourir les mondes à pied, en M577 ou en UD-4L, visée manuelle permise. Aucune progression de build ; récompenses limitées aux Dossiers de lieux. | Non : explicitement hors du cœur du jeu |
+| 1 | **Campagne · Hadley** | Carte de campagne : un mode propre qui dure plusieurs sessions tant que le joueur survit (au lancement : sortie à refaire ou mort définitive). Dix sorties, escouade, base, convois, chantier et secours. Se place avant le film et peut se clore par un événement qui y raccorde ([30](30_NARRATIVE_CAMPAIGN.md)). Décision du propriétaire, 12 décembre 2026. | **Doit** : horde, XP et montée de niveau du joueur restent à ajouter (BL-LORE-18) |
+| 4 | **Solo · Escouade** | Forme de l'Exploration libre avec recrues, renforts et défenses, pour essayer sans risque de perte durable. | Non |
 | 5 | **Exercices** | Tutoriels d'une mécanique (éclosion, Guerrier, sentinelle, Chestburster). | Non : moins de 3 min, mécanique isolée |
 
 **Décision du propriétaire (5 décembre 2026)** : les expéditions existent sous ces trois formes en parallèle. Elles partagent la même carte, les mêmes décors et la même sauvegarde de position, mais chaque forme déclare son rang.
 
 Tout nouveau contenu déclare son rang. Un contenu de rang 1–3 sans horde continue ni montée de niveau est refusé.
+
+**Conséquence de la décision (v1.42).** La campagne étant de rang 1, la règle ci-dessus s'applique à elle : tant qu'elle n'a ni horde continue ni montée de niveau du joueur, elle est en écart déclaré (CON-02, [175 §5](175_AUDIT_LORE_CONCEPT_V141.md)).
 
 ## 7. Filtre de concept
 
@@ -107,6 +111,8 @@ Le banc d'essai actuel (élite final à 5 min) est une **tranche verticale**, pa
 - **Chapitres P2** : *Alien 3*, *Resurrection*, *Prometheus*, *Covenant*, *Romulus*, chacun avec son biome et ses créatures.
 - **Continuités externes** : jeux, comics, AVP, créations originales. Jamais présentées comme le film par défaut.
 - **Règle de mélange** : un chapitre = une continuité. Les mélanges vivent dans Archives.
+- **Règle d'époque (v1.42)** : le matériel des Colonial Marines appartient à 2179. Ailleurs, sa présence est une simulation annoncée ([06](06_CANON.md)).
+- **Règle de cadre (v1.42)** : un scénario original dans un lieu de film déclare s'il est une marge, une variante ou une simulation. À Hadley, trois cadres cohabitent selon la mission : le film, avant, après ([06](06_CANON.md)).
 
 ## 11. Définition de « fidélité visuelle 1:1 »
 
@@ -119,5 +125,6 @@ Le banc d'essai actuel (élite final à 5 min) est une **tranche verticale**, pa
 - Ni un twin-stick shooter : la visée manuelle est une option, pas une exigence (seule l'Exploration libre l'utilise par défaut).
 - Ni un jeu de conduite ou de vol : hors Exploration libre, les véhicules sont des soutiens, des décors ou des points d'extraction.
 - Ni un RPG à inventaire lourd, ni un metroidvania.
+- Ni un jeu de gestion d'escouade ou de base : ces systèmes appartiennent à la Campagne et ne conditionnent jamais une Survie ou une Opération.
 - Ni une copie de *Tantalus Frontier* : conventions partagées, moteur et rendu dédiés.
 - Ni une distribution de captures de films transformées en sprites.

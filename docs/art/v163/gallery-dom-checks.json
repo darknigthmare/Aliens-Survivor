@@ -1,0 +1,300 @@
+{
+  "version": 163,
+  "passed": true,
+  "method": "Actual galerie-individuels.mjs, declared DOM fixture, native Canvas and original local PNG decoding",
+  "scope": "Every selected V163 entry at620/350px, ready source, headings and controls, paired historical dorsal and explicit south-face selections, preserved Auriga west selection and actual mission links",
+  "selectedIds": [
+    "prop_engineer_pillar__three_quarter_south",
+    "prop_engineer_niche__three_quarter_south",
+    "prop_derelict_wall__three_quarter_south"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 3,
+    "newUniquePngs": 3,
+    "aliasEntries": 0,
+    "runtimeEntries": 3,
+    "inspectionOnlyEntries": 0,
+    "newPaths": [
+      "assets/props/individual_v163/prop_derelict_wall__three_quarter_south.png",
+      "assets/props/individual_v163/prop_engineer_niche__three_quarter_south.png",
+      "assets/props/individual_v163/prop_engineer_pillar__three_quarter_south.png"
+    ]
+  },
+  "catalog": "225 entrées · 212 fichiers · 170 sujets",
+  "results": [
+    {
+      "id": "prop_engineer_pillar__three_quarter_south",
+      "width": 620,
+      "dimensions": [
+        1060,
+        1484
+      ],
+      "path": "assets/props/individual_v163/prop_engineer_pillar__three_quarter_south.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.",
+      "runtimeUse": "Parement sud raccordé · profondeur du terrain",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_survival_p12",
+          "href": "./index.html?contrat=mission_survival_p12&vue=three-quarter",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_survival_c17",
+          "href": "./index.html?contrat=mission_survival_c17&vue=three-quarter",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_engineer_niche__three_quarter_south",
+      "width": 620,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "path": "assets/props/individual_v163/prop_engineer_niche__three_quarter_south.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.",
+      "runtimeUse": "Parement sud raccordé · profondeur du terrain",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_survival_p12",
+          "href": "./index.html?contrat=mission_survival_p12&vue=three-quarter",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_survival_c17",
+          "href": "./index.html?contrat=mission_survival_c17&vue=three-quarter",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_derelict_wall__three_quarter_south",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/props/individual_v163/prop_derelict_wall__three_quarter_south.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.55",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.",
+      "runtimeUse": "Parement sud raccordé · profondeur du terrain",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_survival_derelict",
+          "href": "./index.html?contrat=mission_survival_derelict&vue=three-quarter",
+          "note": "Sols et murs des galeries de l’épave, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_engineer_pillar__three_quarter_south",
+      "width": 350,
+      "dimensions": [
+        1060,
+        1484
+      ],
+      "path": "assets/props/individual_v163/prop_engineer_pillar__three_quarter_south.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.",
+      "runtimeUse": "Parement sud raccordé · profondeur du terrain",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_survival_p12",
+          "href": "./index.html?contrat=mission_survival_p12&vue=three-quarter",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_survival_c17",
+          "href": "./index.html?contrat=mission_survival_c17&vue=three-quarter",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_engineer_niche__three_quarter_south",
+      "width": 350,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "path": "assets/props/individual_v163/prop_engineer_niche__three_quarter_south.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.",
+      "runtimeUse": "Parement sud raccordé · profondeur du terrain",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_survival_p12",
+          "href": "./index.html?contrat=mission_survival_p12&vue=three-quarter",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        },
+        {
+          "kind": "mission",
+          "destination": "mission_survival_c17",
+          "href": "./index.html?contrat=mission_survival_c17&vue=three-quarter",
+          "note": "Décor des quartiers à architecture Ingénieur, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "prop_derelict_wall__three_quarter_south",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/props/individual_v163/prop_derelict_wall__three_quarter_south.png",
+      "projection": "three-quarter",
+      "facing": "south",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.55",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · sud",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : parement sud disponible en coupe basse. Les autres faces et les coins conservent le décor de secours.",
+      "runtimeUse": "Parement sud raccordé · profondeur du terrain",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_survival_derelict",
+          "href": "./index.html?contrat=mission_survival_derelict&vue=three-quarter",
+          "note": "Sols et murs des galeries de l’épave, à mesure de leur ouverture. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "163",
+      "projection": "topdown",
+      "selectedIds": []
+    },
+    {
+      "batch": "163",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "prop_derelict_wall__three_quarter_south",
+        "prop_engineer_niche__three_quarter_south",
+        "prop_engineer_pillar__three_quarter_south"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "enemy",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": [
+    {
+      "subjectId": "prop_engineer_pillar",
+      "from": "prop_engineer_pillar",
+      "to": "prop_engineer_pillar__three_quarter_south",
+      "backTo": "prop_engineer_pillar"
+    },
+    {
+      "subjectId": "prop_engineer_niche",
+      "from": "prop_engineer_niche",
+      "to": "prop_engineer_niche__three_quarter_south",
+      "backTo": "prop_engineer_niche"
+    },
+    {
+      "subjectId": "prop_derelict_wall",
+      "from": "prop_derelict_wall",
+      "to": "prop_derelict_wall__three_quarter_south",
+      "backTo": "prop_derelict_wall"
+    }
+  ],
+  "inspectionCases": [],
+  "inheritedAurigaWestPreserved": true,
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture. No real profile accessed.",
+  "browserStatus": "NOT_RUN: these fixtures do not certify browser layout, CSS, HTTP, phone performance or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        1034
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        1034
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this report."
+}

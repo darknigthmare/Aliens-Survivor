@@ -1,5 +1,6 @@
 // Éclairage de pluie et traces ORI. Les repères des engins sont en mètres,
 // +x vers l’avant. Aucun état de mouvement supplémentaire dans la partie.
+import {dessinerNappe} from "./liquides-v173.mjs";
 const TAU=Math.PI*2;
 const wakes=new WeakMap();
 const lit=(p,c,d)=>p.x>c.x-d&&p.x<c.x+c.w+d&&p.y>c.y-d&&p.y<c.y+c.h+d;
@@ -66,9 +67,13 @@ export function drawWetGround(ctx,scenery,c,sky){
       if((key&3)===0)continue;
       const x=(i+.52+Math.sin(key*11)*.45)*cell,y=(j+.52+Math.cos(key*3)*.43)*cell;
       const size=.68+.64*Math.abs(Math.sin(key*7));
-      ctx.fillStyle="#accde1";ctx.globalAlpha=.025+.065*drizzle;
-      ctx.beginPath();ctx.ellipse(x,y,1.72*size,.44*size,.1,0,TAU);
-      ctx.ellipse(x+size,y+.25,1.2*size,.32*size,.04,0,TAU);ctx.fill();
+      // v1.73 : flaque ombrée (ménisque, relief, reflet du ciel) ; sans toile, l'ellipse d'origine.
+      ctx.globalAlpha=1;
+      if(!dessinerNappe(ctx,"eau",x+.4*size,y+.1,2.1*size,sky.t,key,.45+.5*drizzle,.62)){
+        ctx.fillStyle="#accde1";ctx.globalAlpha=.025+.065*drizzle;
+        ctx.beginPath();ctx.ellipse(x,y,1.72*size,.44*size,.1,0,TAU);
+        ctx.ellipse(x+size,y+.25,1.2*size,.32*size,.04,0,TAU);ctx.fill();
+      }
       const t=(phase+Math.abs(Math.sin(key)))%1;
       ctx.strokeStyle="#c8e3f0";ctx.lineWidth=.062;ctx.globalAlpha=drizzle*.3*(1-t);
       ctx.beginPath();ctx.ellipse(x,y,t*.67+.03,t*.32+.01,0,0,TAU);ctx.stroke();
@@ -117,11 +122,26 @@ export function drawVehicleGround(ctx,v,sky){
   }
   ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.heading);
   if(ship&&v.airborne){
-    ctx.strokeStyle="#b6dadd";ctx.lineWidth=.22;
-    for(const side of [-1,1])for(let i=0;i<3;i++){
-      const u=(sky.t*.86+i/3)%1;
-      ctx.globalAlpha=.32*(1-u);
-      ctx.beginPath();ctx.ellipse(-1.8-1.6*u,side*3.35,1.4+3.9*u,.7+1.6*u,.22*side,0,TAU);
+    // Deux appuis d'air aux ancrages historiques : le souffle chasse la pluie
+    // au sol, sans ajouter une altitude ou une poussée à la simulation.
+    ctx.fillStyle="#061219";ctx.globalAlpha=.17;
+    ctx.beginPath();ctx.ellipse(-1.6,0,7.2,6.1,0,0,TAU);ctx.fill();
+    if(!sky.reduced){
+      ctx.strokeStyle="#b6dadd";ctx.lineWidth=.14;
+      for(const side of [-1,1])for(let i=0;i<3;i++){
+        const u=(sky.t*.86+i/3)%1;
+        ctx.globalAlpha=(.11+.14*sky.rain)*(1-u);
+        ctx.beginPath();ctx.ellipse(-1.8-1.6*u,side*3.35,1.4+3.9*u,.7+1.6*u,.22*side,.17,TAU-.58);
+        ctx.stroke();
+      }
+      ctx.lineWidth=.075;ctx.globalAlpha=.09+.17*sky.rain;ctx.beginPath();
+      for(const side of [-1,1])for(let i=0;i<12;i++){
+        const u=(sky.t*1.35+i*.618)%1,angle=i*2.399;
+        const dx=Math.cos(angle)*(1.2+4.4*u)-u*.011*sky.velocity;
+        const dy=Math.sin(angle)*(.65+2.25*u);
+        const x=-1.8+dx,y=side*3.35+dy;
+        line(ctx,x-dx*.09,y-dy*.09,x,y);
+      }
       ctx.stroke();
     }
   }else{

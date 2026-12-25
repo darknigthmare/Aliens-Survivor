@@ -1,0 +1,730 @@
+{
+  "version": 147,
+  "baseCommit": "13eab81d4fd3263e7996b5a1880abb58d3623800",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json"
+  ],
+  "generatedDate": "2026-12-13",
+  "scope": "New missing castes and separately authored three-quarter view variants for the mission projection selector. Variants remain views of subjectId, not additional gameplay enemies.",
+  "cameraContract": {
+    "topdownElevation": 90,
+    "threeQuarterElevation": 35,
+    "elevationReference": "above_ground",
+    "facing": "east"
+  },
+  "plannedExports": [
+    {
+      "id": "fr_deacon__three_quarter_east",
+      "subjectId": "fr_deacon",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_newborn__three_quarter_east",
+      "subjectId": "fr_newborn",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_romulus_warrior__three_quarter_east",
+      "subjectId": "fr_romulus_warrior",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_warrior__three_quarter_east",
+      "subjectId": "fr_dd_warrior",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_praetorian__three_quarter_east",
+      "subjectId": "fr_dd_praetorian",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_crusher",
+      "subjectId": "fr_dd_crusher",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_crusher__three_quarter_east",
+      "subjectId": "fr_dd_crusher",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_dd_facehugger",
+      "subjectId": "fr_dd_facehugger",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_dd_facehugger__three_quarter_east",
+      "subjectId": "fr_dd_facehugger",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_prowler",
+      "subjectId": "fr_prowler",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_prowler__three_quarter_east",
+      "subjectId": "fr_prowler",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_burster",
+      "subjectId": "fr_burster",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_burster__three_quarter_east",
+      "subjectId": "fr_burster",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_boiler",
+      "subjectId": "fr_boiler",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_boiler__three_quarter_east",
+      "subjectId": "fr_boiler",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_deacon__three_quarter_east",
+      "subjectId": "fr_deacon",
+      "name": "Deacon — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v147/fr_deacon__three_quarter_east.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        190,
+        25,
+        1020,
+        1234
+      ],
+      "sha256": "66a3eeb3d0f6b029e63303265cabd7063b77b7dffaf3665e81e80718898cad5c",
+      "bytes": 1070947,
+      "anchor": [
+        0.48,
+        0.91
+      ],
+      "facing": "east",
+      "projection": "three-quarter",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "alert_bipedal",
+      "widthFactor": 6.4,
+      "sourceWork": "Prometheus (2012)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-now-prometheus-series-2-figures-check-out-the-action-shots",
+        "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-4.jpg",
+        "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-3.jpg",
+        "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-2.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_deacon__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Véritable illustration oblique ; angle demandé de 35° au-dessus du sol, précision géométrique de cet angle non certifiée.",
+        "Une orientation est peinte et son miroir horizontal autorisé pour le modèle bilatéral ; les directions frontale et arrière ne sont pas dessinées.",
+        "Pose initiale debout ; anatomie et proportions à comparer aux références, aucun cycle de marche complet.",
+        "Point d'appui mesuré visuellement entre les deux pieds ; largeur réglée pour la lecture avec le rayon de jeu existant."
+      ],
+      "alphaCounts": {
+        "zero": 1176427,
+        "low1to31": 50073,
+        "atLeast32": 346016
+      }
+    },
+    {
+      "id": "fr_newborn__three_quarter_east",
+      "subjectId": "fr_newborn",
+      "name": "Newborn — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v147/fr_newborn__three_quarter_east.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        326,
+        31,
+        957,
+        1209
+      ],
+      "sha256": "3023556fa696d088f8dc435b0c6be2f7a98a578bad7e0c888ba993ee7737afb6",
+      "bytes": 777434,
+      "anchor": [
+        0.48,
+        0.91
+      ],
+      "facing": "east",
+      "projection": "three-quarter",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "alert_bipedal",
+      "widthFactor": 5.6,
+      "sourceWork": "Alien: Resurrection (1997)",
+      "sourceUrls": [
+        "https://necaonline.com/2019/02/alien-resurrection-7-scale-action-figure-deluxe-newborn/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn1.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn2.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn3.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_newborn__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Véritable illustration oblique ; angle demandé de 35° au-dessus du sol, précision géométrique de cet angle non certifiée.",
+        "Une orientation est peinte et son miroir horizontal autorisé pour le modèle bilatéral ; les directions frontale et arrière ne sont pas dessinées.",
+        "Pose initiale debout ; anatomie et proportions à comparer aux références, aucun cycle de marche complet.",
+        "Point d'appui mesuré visuellement entre les deux pieds ; largeur réglée pour la lecture avec le rayon de jeu existant."
+      ],
+      "alphaCounts": {
+        "zero": 1288995,
+        "low1to31": 38371,
+        "atLeast32": 245150
+      }
+    },
+    {
+      "id": "fr_dd_crusher",
+      "subjectId": "fr_dd_crusher",
+      "name": "Crusher — Dark Descent",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "anchor": [
+        0.598,
+        0.487
+      ],
+      "widthFactor": 7.2,
+      "facing": "east",
+      "projection": "topdown",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "planar_rotation_runtime"
+      ],
+      "pose": "crouched_bipedal",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/Xg6rLa",
+        "https://cdnb.artstation.com/p/assets/images/images/072/018/067/large/tamas-kerti-alien-crusher-realtime-01.jpg?1706462871",
+        "https://cdnb.artstation.com/p/assets/images/images/072/018/069/large/tamas-kerti-alien-crusher-realtime-02.jpg?1706462873",
+        "https://cdnb.artstation.com/p/assets/images/images/072/018/071/large/tamas-kerti-alien-crusher-realtime-03.jpg?1706462876",
+        "https://cdna.artstation.com/p/assets/images/images/072/018/084/large/tamas-kerti-alien-crusher-realtime-06.jpg?1706462888",
+        "https://cdnb.artstation.com/p/assets/images/images/072/018/119/large/tamas-kerti-alien-crusher-realtime-16.jpg?1706462920"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Vue dorsale individuelle : deux bras, deux jambes, quatre tubes dorsaux et grande crête du modèle Dark Descent.",
+        "Posture encore accroupie et orientation des pieds à reprendre ; aucune validation artistique 1:1.",
+        "La vue de trois quarts demandée a été refusée ; ce PNG dorsal ne la remplace pas."
+      ],
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        64,
+        79,
+        1702,
+        789
+      ],
+      "sha256": "4fd7d7f4d588cab93d2f443f8d62827014e3b38fdae4bef30db430305e4a9a2c",
+      "bytes": 1274683,
+      "alphaCounts": {
+        "zero": 1113222,
+        "low1to31": 30917,
+        "atLeast32": 429399
+      },
+      "selectedAttemptId": "fr_dd_crusher:2"
+    },
+    {
+      "id": "fr_dd_facehugger",
+      "subjectId": "fr_dd_facehugger",
+      "name": "Facehugger — Dark Descent",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger.png",
+      "anchor": [
+        0.631,
+        0.507
+      ],
+      "widthFactor": 7.4,
+      "facing": "east",
+      "projection": "topdown",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "planar_rotation_runtime"
+      ],
+      "pose": "dorsal_eight_legs",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/rJrm3O",
+        "https://cdna.artstation.com/p/assets/images/images/072/893/594/large/tamas-kerti-alien-facehugger-realtime01.jpg?1708446967",
+        "https://cdnb.artstation.com/p/assets/images/images/072/893/599/large/tamas-kerti-alien-facehugger-realtime03.jpg?1708446975",
+        "https://cdna.artstation.com/p/assets/images/images/072/893/602/large/tamas-kerti-alien-facehugger-realtime05.jpg?1708446982",
+        "https://cdnb.artstation.com/p/assets/images/images/072/893/619/large/tamas-kerti-alien-facehugger-realtime09.jpg?1708446997",
+        "https://cdnb.artstation.com/p/assets/images/images/072/893/629/large/tamas-kerti-alien-facehugger-realtime12.jpg?1708447008"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Huit pattes visibles, deux sacs et une queue entière ; correction anatomique puis suppression du voile de fond par image_gen.",
+        "Une pose dorsale statique ; les rotations de rendu ne constituent pas des images directionnelles dessinées."
+      ],
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        29,
+        42,
+        1653,
+        863
+      ],
+      "sha256": "5a4c91a9f5ed9ad53e3abbb3b2591d6a09a30e6b2d1350d8b1e98f83c7900953",
+      "bytes": 758110,
+      "alphaCounts": {
+        "zero": 1290151,
+        "low1to31": 19512,
+        "atLeast32": 263875
+      },
+      "selectedAttemptId": "fr_dd_facehugger:3"
+    },
+    {
+      "id": "fr_dd_facehugger__three_quarter_east",
+      "subjectId": "fr_dd_facehugger",
+      "name": "Facehugger — Dark Descent — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger__three_quarter_east.png",
+      "anchor": [
+        0.767,
+        0.643
+      ],
+      "widthFactor": 7.4,
+      "facing": "east",
+      "projection": "three-quarter",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "grounded_eight_legs",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/rJrm3O",
+        "https://cdna.artstation.com/p/assets/images/images/072/893/594/large/tamas-kerti-alien-facehugger-realtime01.jpg?1708446967",
+        "https://cdnb.artstation.com/p/assets/images/images/072/893/599/large/tamas-kerti-alien-facehugger-realtime03.jpg?1708446975",
+        "https://cdna.artstation.com/p/assets/images/images/072/893/602/large/tamas-kerti-alien-facehugger-realtime05.jpg?1708446982",
+        "https://cdnb.artstation.com/p/assets/images/images/072/893/619/large/tamas-kerti-alien-facehugger-realtime09.jpg?1708446997",
+        "https://cdnb.artstation.com/p/assets/images/images/072/893/629/large/tamas-kerti-alien-facehugger-realtime12.jpg?1708447008"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Vue oblique distincte ; sept chaînes articulées lisibles et une potentiellement masquée : comptage exact encore en réserve.",
+        "Ancrage moyen des appuis estimé visuellement, confiance faible en raison des contacts éloignés masqués.",
+        "Angle de 35° au-dessus du sol demandé ; valeur non mesurée depuis un modèle 3D.",
+        "Une direction est peinte, miroir horizontal ouest autorisé ; vues frontale et arrière manquantes."
+      ],
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        43,
+        160,
+        1702,
+        805
+      ],
+      "sha256": "f413b270ddd786869e0d4bb32baf1ece3342c4943fabafe71ea65863f8d26c0a",
+      "bytes": 766455,
+      "alphaCounts": {
+        "zero": 1275460,
+        "low1to31": 72613,
+        "atLeast32": 225465
+      },
+      "selectedAttemptId": "fr_dd_facehugger__three_quarter_east:1"
+    },
+    {
+      "id": "fr_burster",
+      "subjectId": "fr_burster",
+      "name": "Burster — Fireteam Elite",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v147/fr_burster.png",
+      "anchor": [
+        0.535,
+        0.49
+      ],
+      "widthFactor": 6.4,
+      "facing": "east",
+      "projection": "topdown",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "planar_rotation_runtime"
+      ],
+      "pose": "quadrupedal_dorsal",
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/aliens-fireteam-elite-burster-alien-7-inch-scale-action-figure",
+        "https://cdn.shopify.com/s/files/1/1227/0654/files/51721_UNP_2.jpg?v=1777215647",
+        "https://cdn.shopify.com/s/files/1/1227/0654/files/51721_Alien-FT-16WithLogo.jpg?v=1777215596",
+        "https://cdn.shopify.com/s/files/1/1227/0654/files/51721_Alien-FT-14WithLogo.jpg?v=1777215600"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Cranium à compartiments verts, squelette bronze/charbon et queue à lame conformes aux repères NECA inspectés.",
+        "Pose dorsale basse, membres écartés ; proportions précises et influence des articulations de figurine à revoir."
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        39,
+        333,
+        1195,
+        1004
+      ],
+      "sha256": "70aa72d62061ec7ab0b91606b6c1fc4b873e2e17130e586978c6f3e1137b8771",
+      "bytes": 801935,
+      "alphaCounts": {
+        "zero": 1295424,
+        "low1to31": 32244,
+        "atLeast32": 244848
+      },
+      "selectedAttemptId": "fr_burster:1"
+    },
+    {
+      "id": "fr_burster__three_quarter_east",
+      "subjectId": "fr_burster",
+      "name": "Burster — Fireteam Elite — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v147/fr_burster__three_quarter_east.png",
+      "anchor": [
+        0.558,
+        0.754
+      ],
+      "widthFactor": 6.4,
+      "facing": "east",
+      "projection": "three-quarter",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "quadrupedal_grounded",
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/aliens-fireteam-elite-burster-alien-7-inch-scale-action-figure",
+        "https://cdn.shopify.com/s/files/1/1227/0654/files/51721_UNP_2.jpg?v=1777215647",
+        "https://cdn.shopify.com/s/files/1/1227/0654/files/51721_Alien-FT-16WithLogo.jpg?v=1777215596",
+        "https://cdn.shopify.com/s/files/1/1227/0654/files/51721_Alien-FT-14WithLogo.jpg?v=1777215600"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Quatre membres, crâne compartimenté et queue entière dans une vue oblique réellement différente.",
+        "Pose et queue diffèrent de la vue dorsale : première paire de vues statiques, sans continuité animée certifiée.",
+        "Quelques détails d’articulation et de brillance hérités de la figurine restent à retoucher.",
+        "Angle de 35° au-dessus du sol demandé ; valeur non mesurée depuis un modèle 3D.",
+        "Une direction est peinte, miroir horizontal ouest autorisé ; vues frontale et arrière manquantes."
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        39,
+        170,
+        1187,
+        1141
+      ],
+      "sha256": "6a159e27f81365a54e3b887a0bae6a77456c097631f3b9c0e6890cb3de2ed4ad",
+      "bytes": 1047439,
+      "alphaCounts": {
+        "zero": 1208213,
+        "low1to31": 34362,
+        "atLeast32": 329941
+      },
+      "selectedAttemptId": "fr_burster__three_quarter_east:1"
+    },
+    {
+      "id": "fr_dd_charger",
+      "subjectId": "fr_dd_charger",
+      "name": "Chargeur — Dark Descent — alias visuel du Crusher",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png",
+      "anchor": [
+        0.598,
+        0.487
+      ],
+      "widthFactor": 7.2,
+      "facing": "east",
+      "projection": "topdown",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "planar_rotation_runtime"
+      ],
+      "pose": "crouched_bipedal",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/Xg6rLa",
+        "https://cdnb.artstation.com/p/assets/images/images/072/018/067/large/tamas-kerti-alien-crusher-realtime-01.jpg?1706462871",
+        "https://cdnb.artstation.com/p/assets/images/images/072/018/069/large/tamas-kerti-alien-crusher-realtime-02.jpg?1706462873",
+        "https://cdnb.artstation.com/p/assets/images/images/072/018/071/large/tamas-kerti-alien-crusher-realtime-03.jpg?1706462876",
+        "https://cdna.artstation.com/p/assets/images/images/072/018/084/large/tamas-kerti-alien-crusher-realtime-06.jpg?1706462888",
+        "https://cdnb.artstation.com/p/assets/images/images/072/018/119/large/tamas-kerti-alien-crusher-realtime-16.jpg?1706462920"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Vue dorsale individuelle : deux bras, deux jambes, quatre tubes dorsaux et grande crête du modèle Dark Descent.",
+        "Posture encore accroupie et orientation des pieds à reprendre ; aucune validation artistique 1:1.",
+        "La vue de trois quarts demandée a été refusée ; ce PNG dorsal ne la remplace pas.",
+        "Identité de gameplay déjà présente ; réutilisation explicite du Crusher établie dans la couverture V145. Aucun nouveau PNG ni nouvelle tentative sous cet alias."
+      ],
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        64,
+        79,
+        1702,
+        789
+      ],
+      "sha256": "4fd7d7f4d588cab93d2f443f8d62827014e3b38fdae4bef30db430305e4a9a2c",
+      "bytes": 1274683,
+      "alphaCounts": {
+        "zero": 1113222,
+        "low1to31": 30917,
+        "atLeast32": 429399
+      },
+      "selectedAttemptId": "fr_dd_crusher:2",
+      "reuseOf": "fr_dd_crusher"
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_deacon__three_quarter_east",
+      "subjectId": "fr_deacon",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "selectedAttemptId": "fr_deacon__three_quarter_east:1",
+      "path": "assets/enemies/individual_v147/fr_deacon__three_quarter_east.png"
+    },
+    {
+      "id": "fr_newborn__three_quarter_east",
+      "subjectId": "fr_newborn",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "selectedAttemptId": "fr_newborn__three_quarter_east:1",
+      "path": "assets/enemies/individual_v147/fr_newborn__three_quarter_east.png"
+    },
+    {
+      "id": "fr_romulus_warrior__three_quarter_east",
+      "subjectId": "fr_romulus_warrior",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "requestId": "98560f3b-3653-41bf-be68-680ed58ec4f8",
+      "path": null,
+      "reason": "image_gen rejected the output (moderation_blocked / other); no resulting image and no retry after refusal."
+    },
+    {
+      "id": "fr_dd_warrior__three_quarter_east",
+      "subjectId": "fr_dd_warrior",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "requestId": "79b4d309-7100-482d-9cae-1ce59172bd2f",
+      "path": null,
+      "reason": "image_gen rejected the output (moderation_blocked / other); no resulting image and no retry after refusal."
+    },
+    {
+      "id": "fr_dd_praetorian__three_quarter_east",
+      "subjectId": "fr_dd_praetorian",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "requestId": "4f83d8d1-5a92-43ab-bce6-9d26f52bf51d",
+      "path": null,
+      "reason": "image_gen rejected the output (moderation_blocked / other); no resulting image and no retry after refusal."
+    },
+    {
+      "id": "fr_dd_crusher",
+      "subjectId": "fr_dd_crusher",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "selectedAttemptId": "fr_dd_crusher:2",
+      "path": "assets/enemies/individual_v147/fr_dd_crusher.png"
+    },
+    {
+      "id": "fr_dd_crusher__three_quarter_east",
+      "subjectId": "fr_dd_crusher",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "requestId": "9a86ece1-6996-40ea-a70d-1b577c92699e",
+      "path": null,
+      "reason": "image_gen rejected the output (moderation_blocked / other); no resulting image and no retry after refusal."
+    },
+    {
+      "id": "fr_dd_facehugger",
+      "subjectId": "fr_dd_facehugger",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "selectedAttemptId": "fr_dd_facehugger:3",
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger.png"
+    },
+    {
+      "id": "fr_dd_facehugger__three_quarter_east",
+      "subjectId": "fr_dd_facehugger",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "selectedAttemptId": "fr_dd_facehugger__three_quarter_east:1",
+      "path": "assets/enemies/individual_v147/fr_dd_facehugger__three_quarter_east.png"
+    },
+    {
+      "id": "fr_prowler",
+      "subjectId": "fr_prowler",
+      "projection": "topdown",
+      "status": "generation_blocked",
+      "requestId": "6aea921b-1e3d-489e-a2b7-19bd7b4def1e",
+      "path": null,
+      "reason": "image_gen rejected the output (moderation_blocked / other); no resulting image and no retry after refusal."
+    },
+    {
+      "id": "fr_prowler__three_quarter_east",
+      "subjectId": "fr_prowler",
+      "projection": "three-quarter",
+      "status": "deferred_after_topdown_refusal",
+      "path": null,
+      "reason": "No request made after the same subject topdown output was refused."
+    },
+    {
+      "id": "fr_burster",
+      "subjectId": "fr_burster",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "selectedAttemptId": "fr_burster:1",
+      "path": "assets/enemies/individual_v147/fr_burster.png"
+    },
+    {
+      "id": "fr_burster__three_quarter_east",
+      "subjectId": "fr_burster",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "selectedAttemptId": "fr_burster__three_quarter_east:1",
+      "path": "assets/enemies/individual_v147/fr_burster__three_quarter_east.png"
+    },
+    {
+      "id": "fr_boiler",
+      "subjectId": "fr_boiler",
+      "projection": "topdown",
+      "status": "generation_blocked",
+      "requestId": "6aedf576-70aa-41d2-8d1b-e88806366430",
+      "path": null,
+      "reason": "image_gen rejected the output (moderation_blocked / other); no resulting image and no retry after refusal."
+    },
+    {
+      "id": "fr_boiler__three_quarter_east",
+      "subjectId": "fr_boiler",
+      "projection": "three-quarter",
+      "status": "deferred_after_topdown_refusal",
+      "path": null,
+      "reason": "No request made after the same subject topdown output was refused."
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v147.json",
+  "aliasReuses": [
+    {
+      "id": "fr_dd_charger",
+      "reuseOf": "fr_dd_crusher",
+      "basis": "data/individual-sprite-coverage-v145.json",
+      "newPng": false
+    }
+  ],
+  "limitations": [
+    "The 3/4 camera is playable with partial art coverage; no claim that the entire roster or scenery is reconstructed in 3D.",
+    "Seven new individual static PNGs, one existing gameplay alias, no complete authored animation cycle or certified 1:1 asset.",
+    "Simulation sizes and collisions remain gameplay values; visual width and anchors are presentation calibration, not measured franchise dimensions."
+  ]
+}

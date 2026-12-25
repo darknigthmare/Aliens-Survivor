@@ -1,0 +1,178 @@
+{
+  "version": 155,
+  "date": "2026-12-14",
+  "dateTimezone": "Europe/Paris",
+  "baseCommit": "3cdc34ec128b1d8c86dfe85dac1aa38aabbeaae9",
+  "status": "passed",
+  "scope": "Final local verification of six V155 selected images (five new and one historical reuse), Archives Mantis identity, original weather audio, projection/weather/vehicle/scenery rendering, mission destinations and builds. GitHub CI is tracked on the published PR commit separately.",
+  "generation": {
+    "toolCalls": 7,
+    "generatedOutputs": 7,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 5,
+    "historicalReusedPngs": 1,
+    "selectedPngs": 6,
+    "supersededOutputs": 2,
+    "rejectedQaOutputs": 0
+  },
+  "catalog": {
+    "entries": 193,
+    "uniquePaths": 182,
+    "subjects": 165,
+    "runtimeEligibleEntries": 186,
+    "inspectionEntries": 6,
+    "briefingEntries": 1,
+    "assetPngs": 760,
+    "usableThreeQuarterEnemies": 27,
+    "runtimeEnemySubjects": 92,
+    "missingThreeQuarterEnemies": 65
+  },
+  "node": {
+    "files": 195,
+    "exitCode": 0,
+    "tests": 1803,
+    "pass": 1803,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "python": {
+    "passed": 14,
+    "failed": 0,
+    "scripts": [
+      "scripts/validate_bible.py",
+      "scripts/validate_expansion.py",
+      "scripts/validate_individual_sprites_v145.py",
+      "scripts/validate_individual_sprites_v146.py",
+      "scripts/validate_individual_sprites_v147.py",
+      "scripts/validate_individual_sprites_v148.py",
+      "scripts/validate_individual_sprites_v149.py",
+      "scripts/validate_individual_sprites_v150.py",
+      "scripts/validate_individual_sprites_v151.py",
+      "scripts/validate_individual_sprites_v152.py",
+      "scripts/validate_individual_sprites_v153.py",
+      "scripts/validate_individual_sprites_v154.py",
+      "scripts/validate_individual_sprites_v155.py",
+      "scripts/validate_hatchery_art.py"
+    ]
+  },
+  "builds": {
+    "passed": true,
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 33
+  },
+  "bundledMissionNavigation": {
+    "passed": true,
+    "catalogEntries": 193,
+    "destinationChecks": 231,
+    "allDestinationFilesExist": true,
+    "selectedCameraRetained": true,
+    "lockedArchiveLinkRemoved": true,
+    "browserValidated": false
+  },
+  "nativeRendering": {
+    "rendererPassed": true,
+    "contentPanels": 6,
+    "weatherPanels": 8,
+    "retainedPngs": 6,
+    "galleryPassed": true,
+    "gallerySelections": 12,
+    "nativeBoardsInspected": [
+      "content-runtime.png",
+      "weather-runtime.png",
+      "gallery-views.png",
+      "cheyenne-renderer-proof.png"
+    ],
+    "exactAssetUrlsTraced": true,
+    "stagedSavesUnchanged": true
+  },
+  "weather": {
+    "originalLoops": 3,
+    "totalBytes": 864132,
+    "totalSeconds": 18,
+    "filmAudio": false,
+    "airborneRainChangedChannelsBetweenViews": 0,
+    "physicalListeningPerformed": false
+  },
+  "historicalContract": {
+    "cases": 8,
+    "passed": 8,
+    "negativeCases": 7,
+    "negativeRejectedAtExpectedGuard": 7,
+    "protectedFilesUnchanged": 52,
+    "historicalBatchesPreserved": [
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154
+    ]
+  },
+  "sceneryPolish": {
+    "dedicatedImagesReplaceProceduralObstaclePaint": true,
+    "collisionAndMapUnchanged": true,
+    "loadingFallbackRetained": true,
+    "report": "scenery-polish-independent-review.json"
+  },
+  "limitations": [
+    "Selected static poses remain review-pending; exact visual fidelity, calibrated camera angles, diegetic metric scales and complete animation cycles are not certified.",
+    "The Mantis is a licensed collectible design adapted for Archives, not a film biological caste.",
+    "Its reused oblique is historical, not a new generation or a calibrated 35-degree view.",
+    "Native Canvas and DOM/VM fixtures are not a browser or mobile playtest.",
+    "Audio consists of original synthesized loops; physical listening and film-identical sound are not claimed.",
+    "The Cheyenne view is limited to airborne state and a narrow east-facing heading window.",
+    "The six historical reference gaps remain recorded without new generation calls in V155.",
+    "The draft PR121 continuation is not a merge or public deployment."
+  ],
+  "reports": [
+    "build-validation.json",
+    "cheyenne-renderer-proof.json",
+    "content-runtime-review.json",
+    "contract-negative-checks.json",
+    "gallery-dom-checks.json",
+    "mantis-independent-review.json",
+    "node-validation.json",
+    "python-validation.json",
+    "runtime-audit-current.json",
+    "scenery-polish-independent-review.json",
+    "ships-independent-art-review.json",
+    "uplink-independent-art-review.json",
+    "uplink-independent-code-review.json",
+    "weather-audio-review.json",
+    "weather-independent-review.json",
+    "weather-runtime-review.json",
+    "weather-targeted-validation.json"
+  ],
+  "verifiedRuntimeFilesSha256": {
+    "prototype/core.mjs": "512b9de489f7c671d4d966f6fd244c05567861cd7d884c2863291693b6c55338",
+    "prototype/save.mjs": "46f3adca1a8d496382c671faa3bfd32e467489162f2f4da6e90fe781027b481f",
+    "prototype/contenu-v155.mjs": "9a27adf268173f402d72bc2ab6f6023626cee066ff20e03bd832a128211734e1",
+    "prototype/franchise-roster.mjs": "22805018d6d7aed77ee1174122b95966718ffb06f7ec235891c2075de129a68e",
+    "prototype/individual-sprite-registry-current.mjs": "13590b08662184d4162ea880ef3ebf66719a12e9f08f35f8cf2a6890b4f7b74d",
+    "prototype/individual-sprite-registry-v155.mjs": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37",
+    "prototype/individual-sprite-missions-v151.mjs": "bb0fdc30fabc273db8a78c043d13b4a8c035079e02567eb7bf75bb029dae6a70",
+    "prototype/galerie-individuels.mjs": "3fe417d06bf1fb3a16420a2c0f9a75cbc9584b4649f34c6adf1dbfb143da386d",
+    "prototype/individual-scenery-v145.mjs": "a658792892fd863e9430573c6b2692e1a691fd3db89090bcd27ba1c9420c24f4",
+    "prototype/quartiers-art-v144.mjs": "61c1fa82a0ccb89821838649ed6f42773cc5dd38f88bdc0a27dc1b9c4ee77470",
+    "prototype/world-render.mjs": "21cbbc2dcedb8f91e03531992dead9f813839de945613e9aca97f835636dea67",
+    "prototype/world-hadley.mjs": "8905403823597e6998bc25e3e85a16bee00aea2c3249a44dd2bf2630659591ec",
+    "prototype/world-uplink-v155.mjs": "8b2b6f6b1dd8fa5096aa163e5d0a764f769fa82d72c440c9d19ef47ec3396840",
+    "prototype/world-vehicles.mjs": "44ac3b8945a425abac29936a1011f9636bd9a9c069f4d2b40065d2b2e1f6ddae",
+    "prototype/field-audio.mjs": "bc87a256b5af2c799ea596b95e01efaa70548dd66969c1e56b17e75223998e1d",
+    "prototype/field-fx.mjs": "f4fdcb999fa16eaaead9a17990eda8b116307cb3daa9362b9eb63b966ed23165",
+    "prototype/weather-audio-v155.mjs": "ca071b0bf0ac5f3dd920e23d43a93ff2306da4800c29b5d8e43c6d82bb3c5d14",
+    "prototype/world-space-audio.mjs": "965ae3727496e38e6035fc56e9b3751bdb24b63e70f0b6572d10a6d18d4bd721",
+    "prototype/world-storm-art.mjs": "56686b706b907d941ad2ad5f10208bf3e4ba630d417f4e7ac3fba05fd3df3faa",
+    "prototype/world-view.mjs": "755d288686d3f7026609b712c13d42e91aa784282501f87b317007c2ce72090f",
+    "data/individual-sprites-v155.json": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+    "data/generation-individual-sprites-v155.json": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+    "scripts/validate_individual_sprites_v155.py": "bda5af2595c1ee8d5b99cb094557832f2a12526529187ec5a3c814f5d4682a3f"
+  }
+}

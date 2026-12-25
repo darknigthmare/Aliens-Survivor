@@ -1,0 +1,307 @@
+{
+  "version": 151,
+  "baseCommit": "31d400c36410482add2179d607cb9025be2e3975",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json"
+  ],
+  "generatedDate": "2026-12-13",
+  "scope": "Source-specific three-quarter views for six existing Covenant, Auriga and Fireteam Elite subjects; runtime routing and mission access corrections.",
+  "cameraContract": {
+    "threeQuarterElevation": 35,
+    "elevationReference": "degrees_above_ground_requested",
+    "overheadElevation": 90,
+    "orthographic": true,
+    "measuredFrom3D": false
+  },
+  "plannedExports": [
+    {
+      "id": "fr_bloodburster__three_quarter_east",
+      "subjectId": "fr_bloodburster",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_f97_chestburster__three_quarter_east",
+      "subjectId": "fr_f97_chestburster",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_praetorian__three_quarter_east",
+      "subjectId": "fr_praetorian",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_fte_synth_guardian__three_quarter_east",
+      "subjectId": "fr_fte_synth_guardian",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_bloodburster__three_quarter_east",
+      "subjectId": "fr_bloodburster",
+      "projection": "three-quarter",
+      "name": "Bloodburster — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v151/fr_bloodburster__three_quarter_east.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        72,
+        147,
+        1436,
+        861
+      ],
+      "alphaCounts": {
+        "zero": 1320719,
+        "low1to31": 41789,
+        "atLeast32": 210356
+      },
+      "sha256": "cbae7cdad9850ecbf67f66915951da9428d693c76d6409ed9dbc6b6595152a69",
+      "bytes": 1484033,
+      "anchor": [
+        0.64,
+        0.77
+      ],
+      "widthFactor": 5.5,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "juvenile_crouched_ready",
+      "sourceWork": "Alien: Covenant (2017) — Néomorphe juvénile",
+      "sourceUrls": [
+        "https://vfxblog.com/2017/06/09/practical-creature-effects-alien-covenant/",
+        "https://store.necaonline.com/blogs/news/massive-photo-gallery-alien-covenant-products-revealed-1",
+        "https://vfxblog.com/wp-content/uploads/2017/06/neo-baby-puppet-paint-kala.jpg",
+        "https://necaonline.com/wp-content/uploads/2017/05/51660-Creature-Pack2.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_bloodburster__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Reconstructed three-quarter view from practical puppet and licensed miniature, not calibrated on 3D geometry.",
+        "Head/teeth, translucency and finger count remain artistic review points.",
+        "Neutral clean skin is reconstructed from workshop lighting; no birth sequence is represented.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_f97_chestburster__three_quarter_east",
+      "subjectId": "fr_f97_chestburster",
+      "projection": "three-quarter",
+      "name": "Chestburster de l’Auriga — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v151/fr_f97_chestburster__three_quarter_east.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        66,
+        221,
+        1657,
+        753
+      ],
+      "alphaCounts": {
+        "zero": 1071252,
+        "low1to31": 96340,
+        "atLeast32": 405946
+      },
+      "sha256": "7bc6ab329e34b26641a3554d2446b1861f5c58ac97b0fe6c477544fa306e6002",
+      "bytes": 1105927,
+      "anchor": [
+        0.55,
+        0.72
+      ],
+      "widthFactor": 5.2,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "low_two_forelimb_larval_ready",
+      "sourceWork": "Alien Resurrection (1997)",
+      "sourceUrls": [
+        "https://www.sciencefictionarchives.com/fr/collections/74/chestburster-alien-original",
+        "https://www.avpgalaxy.net/alien-movies/alien-life-cycle/chestburster/",
+        "https://www.sciencefictionarchives.com/images/uploads/objectitemPicture/439/picture/544a_845x485p.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2022/05/rez-chestburster.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_f97_chestburster__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Actual prop and released-film references constrain the head and jaw; the complete rear body and tail are not documented by these photographs.",
+        "Tail, small forelimbs and slithering stance are a conservative gameplay reconstruction, using the older dorsal sprite only for body continuity.",
+        "This is the ordinary Purvis creature, not the oversized surgical Queen puppet in the ADI gallery.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_fte_synth_guardian__three_quarter_east",
+      "subjectId": "fr_fte_synth_guardian",
+      "projection": "three-quarter",
+      "name": "Garde synthétique de combat — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v151/fr_fte_synth_guardian__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        106,
+        32,
+        947,
+        1497
+      ],
+      "alphaCounts": {
+        "zero": 1092386,
+        "low1to31": 21515,
+        "atLeast32": 458963
+      },
+      "sha256": "f469d2d590ae81f10eb13b44221b9c08d42284a2dca195064c5d35c68b3c7a81",
+      "bytes": 1804671,
+      "anchor": [
+        0.4,
+        0.93
+      ],
+      "widthFactor": 4.0,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "standing_rifle_ready",
+      "sourceWork": "Aliens: Fireteam Elite (2021) — garde synthétique",
+      "sourceUrls": [
+        "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+        "https://www.avpcentral.com/combat-androids",
+        "https://www.avpcentral.com/images/combat-androids/aliens-fireteam-elite-security-synthetics.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2021/07/fireteam-preview-01-701x394.webp"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_fte_synth_guardian__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Single official 2021 promo formation supplied in two hosted resolutions, not independent camera views.",
+        "Internal Guardian ID retained; visual reference is the second-from-left rifle combat Synth Guard, not a separately authenticated Guardian caste.",
+        "White armor, bald pale synth head and rifle broadly match the official model; seams, scalp lines, face, emblem and weapon details are reconstructed.",
+        "Weapon right-hand trigger and asymmetrical gear prohibit west mirror.",
+        "An elevated camera of 35 degrees was requested but is unmeasured; one static pose, no complete animation cycle.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_bloodburster__three_quarter_east",
+      "subjectId": "fr_bloodburster",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v151/fr_bloodburster__three_quarter_east.png"
+    },
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "status": "qa_rejected",
+      "path": null
+    },
+    {
+      "id": "fr_f97_chestburster__three_quarter_east",
+      "subjectId": "fr_f97_chestburster",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v151/fr_f97_chestburster__three_quarter_east.png"
+    },
+    {
+      "id": "fr_praetorian__three_quarter_east",
+      "subjectId": "fr_praetorian",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "The released-game screenshot confirms the FTE 2021 Crusher identity, but the body is obscured by the Marine and motion blur. No sufficiently detailed primary full-body image was obtained after checking official galleries and creator portfolios. Model-preview retrieval was unavailable. The historical dorsal itself has unverified headplate and short-tail proportions. No Praetorian, ACM, Dark Descent or sequel design was substituted; no generation request was made.",
+        "sourceUrls": [
+          "https://www.gamepressure.com/aliens-fireteam-elite/search/zdf32b",
+          "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/632463031.jpg",
+          "https://sfmlab.com/project/b51489f9-2275-4a75-a546-81a758dca245/"
+        ],
+        "missingEvidence": [
+          "A detailed primary full-body FTE 2021 Crusher view showing the headplate, limbs, dorsal mass and tail together; preferably corroborated by a second angle. The only inspected game image is small, blurred and partially hidden; the advertised model preview was unavailable."
+        ]
+      }
+    },
+    {
+      "id": "fr_fte_synth_guardian__three_quarter_east",
+      "subjectId": "fr_fte_synth_guardian",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v151/fr_fte_synth_guardian__three_quarter_east.png"
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v151.json",
+  "aliasReuses": [],
+  "limitations": [
+    "Six sujets déjà présents dans le jeu ; aucune nouvelle caste ajoutée par un changement de vue.",
+    "Chaque appel et chaque décision de revue sont conservés sans réécrire les refus historiques.",
+    "Les anciens dorsaux gardent leurs propres écarts anatomiques ; aucun remplacement silencieux.",
+    "Les sujets différés faute de références de volume n’ont pas fait l’objet d’un appel ; ce n’est pas un refus du générateur.",
+    "Poses statiques à revoir, aucune certification 1:1 ni animation complète."
+  ]
+}

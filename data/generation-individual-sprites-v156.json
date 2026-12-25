@@ -1,0 +1,1600 @@
+{
+  "version": 156,
+  "baseCommit": "217334ac339461259d939fef7ba087f83c02a545",
+  "date": "2026-12-14",
+  "scope": "New Snake collector identity restricted to Archives, Bishop three-quarter, APC and landed Cheyenne poses, referenced APS cooling structure, original vehicle audio and visual reactions.",
+  "referencePolicy": "Source images inspected locally. Repository holds source URLs/hashes and exact prompts, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_snake_neca_2019",
+        "url": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-13-godzilla-1963",
+        "role": "Official shipping announcement identifies Snake and its Kenner Tribute Series 13 edition; figure dimensions are product dimensions only."
+      },
+      {
+        "subjectId": "fr_snake_neca_2019",
+        "url": "https://github.com/darknigthmare/alien_base/blob/b7aad70211333c4d71859cd3adf5756eae706e8f/data/entities.v1.json",
+        "role": "Source-scoped kenner-snake profile; documentary link only. TCG card and World Hive Wars combat data not imported."
+      },
+      {
+        "subjectId": "fr_bishop_copy",
+        "url": "https://store.necaonline.com/blogs/news/facehugger-friday-aliens-series-3-bishop-action-figure",
+        "role": "Official manufacturer gallery of Bishop Series 3 based on Aliens 1986; full figure and complementary face/torso views."
+      },
+      {
+        "subjectId": "vehicle_m577",
+        "url": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+        "role": "Primary reference source"
+      },
+      {
+        "subjectId": "vehicle_ud4l",
+        "url": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "role": "Primary reference source"
+      },
+      {
+        "subjectId": "vehicle_ud4l",
+        "url": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "role": "Primary reference source"
+      },
+      {
+        "subjectId": "vehicle_ud4l",
+        "url": "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "role": "Primary reference source"
+      },
+      {
+        "subjectId": "prop_aps_cooling_tower",
+        "url": "https://www.thepropgallery.com/aliens-original-aps-cooling-tower-miniature/",
+        "role": "Original production cooling tower miniature, detailed artifact photos and production photographs"
+      }
+    ],
+    "images": [
+      {
+        "filename": "bishop_Bishop1.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2014/11/Bishop1.jpg",
+        "sha256": "22ffaf0709467e93276b644476b43553769a8f192625cc5c97ba8d0ab30febaf",
+        "bytes": 165606,
+        "dimensions": [
+          861,
+          1300
+        ],
+        "inspected": true,
+        "role": "Complete front/three-quarter figure; jumpsuit seam placement, belt, rolled cuffs and white/red footwear.",
+        "sourcePage": "https://store.necaonline.com/blogs/news/facehugger-friday-aliens-series-3-bishop-action-figure"
+      },
+      {
+        "filename": "bishop_Bishop2.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2014/11/Bishop2.jpg",
+        "sha256": "dd5d9a71dc26f7cd923efd511b32f78c57eef411fe48a61efbe6d2a65a48ebc7",
+        "bytes": 126816,
+        "dimensions": [
+          1300,
+          861
+        ],
+        "inspected": true,
+        "role": "Right-facing head/torso; shoulder insignia and face profile. Handheld light is not part of the unarmed requested pose.",
+        "sourcePage": "https://store.necaonline.com/blogs/news/facehugger-friday-aliens-series-3-bishop-action-figure"
+      },
+      {
+        "filename": "bishop_Bishop3.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2014/11/Bishop3.jpg",
+        "sha256": "d9a66cb3229a21551181285c542b89f57fc85278e85133896102854617f04b39",
+        "bytes": 161334,
+        "dimensions": [
+          861,
+          1300
+        ],
+        "inspected": true,
+        "role": "Opposite front three-quarter torso and face; chest zips and cuff material.",
+        "sourcePage": "https://store.necaonline.com/blogs/news/facehugger-friday-aliens-series-3-bishop-action-figure"
+      },
+      {
+        "filename": "bishop_Bishop4.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2014/11/Bishop4.jpg",
+        "sha256": "9e9358d53d2df692a2d1c898c963a56efdbb211fcfa7ab5887d59cd343e50e9c",
+        "bytes": 155804,
+        "dimensions": [
+          861,
+          1300
+        ],
+        "inspected": true,
+        "role": "Right-facing face and right shoulder insignia detail.",
+        "sourcePage": "https://store.necaonline.com/blogs/news/facehugger-friday-aliens-series-3-bishop-action-figure"
+      },
+      {
+        "filename": "bishop_Bishop5.jpg",
+        "url": "https://necaonline.com/wp-content/uploads/2014/11/Bishop5.jpg",
+        "sha256": "e9d5725de33b4e3d336b18cd89adadbdae5c4c1170b7f8c6fcf8e42a56a5a33e",
+        "bytes": 158221,
+        "dimensions": [
+          861,
+          1300
+        ],
+        "inspected": true,
+        "role": "Near-front face and upper jumpsuit detail.",
+        "sourcePage": "https://store.necaonline.com/blogs/news/facehugger-friday-aliens-series-3-bishop-action-figure"
+      },
+      {
+        "filename": "snake_Snake-Alien1.jpg",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien1.jpg",
+        "sha256": "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a",
+        "bytes": 295802,
+        "dimensions": [
+          1040,
+          1300
+        ],
+        "inspected": true,
+        "role": "Complete frontal sculpt; broad ribbed fan, projecting hooked lateral digits, green-black underside, tusks and long segmented tail.",
+        "sourcePage": "https://necaonline.com/2018/02/aliens-7-scale-action-figures-series-13/snake-alien1/"
+      },
+      {
+        "filename": "snake_Snake-Alien2.jpg",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien2.jpg",
+        "sha256": "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c",
+        "bytes": 297536,
+        "dimensions": [
+          1040,
+          1300
+        ],
+        "inspected": true,
+        "role": "Complete front three-quarter; elongated cranium profile with dorsal spines, flared hood depth and recurved segmented tail.",
+        "sourcePage": "https://necaonline.com/2018/02/aliens-7-scale-action-figures-series-13/snake-alien2/"
+      },
+      {
+        "filename": "snake_Snake-Alien3.jpg",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien3.jpg",
+        "sha256": "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6",
+        "bytes": 295014,
+        "dimensions": [
+          1040,
+          1300
+        ],
+        "inspected": true,
+        "role": "Complete rear; copper-brown back ribs, narrow spinal construction and underside/side of long head.",
+        "sourcePage": "https://necaonline.com/2018/02/aliens-7-scale-action-figures-series-13/snake-alien3/"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 1,
+        "url": "https://images.propstore.com/df52cb8662710cdc64e26dc88efb30a1-1.jpg",
+        "sha256": "ae6e9d4d77cb3efe238603e6ec31bb674676b323cb14ef7c46ba3d0b2e1dd4a3",
+        "bytes": 36872,
+        "inspected": true,
+        "file": "apc-primary-01.jpg",
+        "filename": "apc-primary-01.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 2,
+        "url": "https://images.propstore.com/8de3a0f134d6fe252c0232bd7b7455b5-1.jpg",
+        "sha256": "489d84a9ed5592129cdd151b0341d4a629ac3fb559fd723dde53bbae17891be1",
+        "bytes": 47446,
+        "inspected": true,
+        "file": "apc-primary-02.jpg",
+        "filename": "apc-primary-02.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 3,
+        "url": "https://images.propstore.com/b7ce2142c3d5f02a33524e388fdb2fb2-1.jpg",
+        "sha256": "445dbd52d7ed6939f4f9bffda231fcac3b4db50e6f38174c03760f3c51dd7631",
+        "bytes": 53346,
+        "inspected": true,
+        "file": "apc-primary-03.jpg",
+        "filename": "apc-primary-03.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 4,
+        "url": "https://images.propstore.com/6be90801cba563ed9db3fe5942e6a1fe-1.jpg",
+        "sha256": "9cc5d0a633bb4e382d9877119875ab08c5bad0978e69e8b3a5326f11714bd0a8",
+        "bytes": 36727,
+        "inspected": true,
+        "file": "apc-primary-04.jpg",
+        "filename": "apc-primary-04.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 5,
+        "url": "https://images.propstore.com/6fe912ee01a09c4ea68eb7a61c68efba-1.jpg",
+        "sha256": "d2535948eeb38726693336ae301b360bf05d8101a6a97ef2155050162a353a7b",
+        "bytes": 40962,
+        "inspected": true,
+        "file": "apc-primary-05.jpg",
+        "filename": "apc-primary-05.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 6,
+        "url": "https://images.propstore.com/fda6ba0c0b37bc03777995cae6093db2-1.jpg",
+        "sha256": "6de0dd9defee666544270286c25fa0981c79e6e270794b0da634a970a9c68708",
+        "bytes": 31064,
+        "inspected": true,
+        "file": "apc-primary-06.jpg",
+        "filename": "apc-primary-06.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 7,
+        "url": "https://images.propstore.com/41a96c35326edec5146cb28e3466c738-1.jpg",
+        "sha256": "a19a2b24a490d854147fe3dd367af9abbc27e6f3b11c17b25065f9216800ee5f",
+        "bytes": 53604,
+        "inspected": true,
+        "file": "apc-primary-07.jpg",
+        "filename": "apc-primary-07.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 8,
+        "url": "https://images.propstore.com/e8416f8e18a31a36b5ee8cfdfb7bc2a3-1.jpg",
+        "sha256": "15b1334fc4f38a368d463bd6bacb63172718d046969228954072971e9abff350",
+        "bytes": 57287,
+        "inspected": true,
+        "file": "apc-primary-08.jpg",
+        "filename": "apc-primary-08.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 9,
+        "url": "https://images.propstore.com/b5b6af46fd7f98db005b6f341429d2be-1.jpg",
+        "sha256": "412fb01d6b6d48f1e707d4faf2e6fd3676491553d89de1ce6a3a61f43bf6eb5c",
+        "bytes": 53303,
+        "inspected": true,
+        "file": "apc-primary-09.jpg",
+        "filename": "apc-primary-09.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 10,
+        "url": "https://images.propstore.com/9cd2c89514ee5aebaee5edc4ab72c0c8-1.jpg",
+        "sha256": "be0811f69a38c4bfb36b7a695fc22ce505d768984bf20ebab0f3ec678cb335bf",
+        "bytes": 64628,
+        "inspected": true,
+        "file": "apc-primary-10.jpg",
+        "filename": "apc-primary-10.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 11,
+        "url": "https://images.propstore.com/bf50e6ad3fa3d6ae19fcecd1b9b6d8a5-1.jpg",
+        "sha256": "80314551fdc96316a592a8abab4c3839274ac0356ccdf0b022adbd4b534df07c",
+        "bytes": 46353,
+        "inspected": true,
+        "file": "apc-primary-11.jpg",
+        "filename": "apc-primary-11.jpg"
+      },
+      {
+        "pageKey": "apc-primary",
+        "ordinal": 12,
+        "url": "https://images.propstore.com/b32b7b31c289d98fd10c544b3cbe5d3f-1.jpg",
+        "sha256": "34019d5f4ee00e06a65f5f2fc0f0db34a1010abe57f44be28ad5b39b456d69ff",
+        "bytes": 46050,
+        "inspected": true,
+        "file": "apc-primary-12.jpg",
+        "filename": "apc-primary-12.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 1,
+        "url": "https://images.propstore.com/723ab0feba857f8f3f5581cc956cb640-1.jpg",
+        "sha256": "d34eb38951692d5b691acd209b964f817d55457c898232cd9f58c673e2668cb0",
+        "bytes": 28676,
+        "inspected": true,
+        "file": "cheyenne-primary-01.jpg",
+        "filename": "cheyenne-primary-01.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 2,
+        "url": "https://images.propstore.com/3f60b94b6e50c566e2cd8968b9b4b4bb-1.jpg",
+        "sha256": "4636aa08e0c8c22462d1cc44dabf7cf96b600ab67a4118d9a5cd147101ed7a2c",
+        "bytes": 22250,
+        "inspected": true,
+        "file": "cheyenne-primary-02.jpg",
+        "filename": "cheyenne-primary-02.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 3,
+        "url": "https://images.propstore.com/ffdd07df4b56dfbcf5f1014b5d9015a2-1.jpg",
+        "sha256": "ce0fdf6e70cbd8291cf366ae6dcda21949ae34aa0674ddefa6867793382b085c",
+        "bytes": 21546,
+        "inspected": true,
+        "file": "cheyenne-primary-03.jpg",
+        "filename": "cheyenne-primary-03.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 4,
+        "url": "https://images.propstore.com/9604d7c1c8cdacd88bb57dcb47484245-1.jpg",
+        "sha256": "2e5d0890230b31264f74843b0c59653741f57f84ea0a4fee7630c398cf4bb45f",
+        "bytes": 23423,
+        "inspected": true,
+        "file": "cheyenne-primary-04.jpg",
+        "filename": "cheyenne-primary-04.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 5,
+        "url": "https://images.propstore.com/9c7ad1e0a374bf9ea8ed8fded9c86542-1.jpg",
+        "sha256": "860dbfbc40b54869bb3d9747daa96114c4ac31632f0c6ba38a3170e14227f296",
+        "bytes": 24401,
+        "inspected": true,
+        "file": "cheyenne-primary-05.jpg",
+        "filename": "cheyenne-primary-05.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 6,
+        "url": "https://images.propstore.com/9abff47873fca2e3c632dfb7987bfe8c-1.jpg",
+        "sha256": "995fdf0ed7f939012e807d9a113501504b5c40e8d023181f1833e6b743f20191",
+        "bytes": 21204,
+        "inspected": true,
+        "file": "cheyenne-primary-06.jpg",
+        "filename": "cheyenne-primary-06.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 7,
+        "url": "https://images.propstore.com/3f13b26d49ae7f745a22a592e8c6afbf-1.jpg",
+        "sha256": "ae9fd840513385189de4727c5fc8106d18236d6f3ab99efe9d4f4a3893cb841c",
+        "bytes": 22602,
+        "inspected": true,
+        "file": "cheyenne-primary-07.jpg",
+        "filename": "cheyenne-primary-07.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 8,
+        "url": "https://images.propstore.com/98b7d98c434326875f3701836e942d16-1.jpg",
+        "sha256": "d471e98a40e08cdf5e7925613499a62a943325f96f899e0843c4af5a8ebeb1bb",
+        "bytes": 26926,
+        "inspected": true,
+        "file": "cheyenne-primary-08.jpg",
+        "filename": "cheyenne-primary-08.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 9,
+        "url": "https://images.propstore.com/6c1f7c875eb68dae42b7f76bf73d0146-1.jpg",
+        "sha256": "0eed4692915b7a8c381b88f2f131fc06f0e1f866128c922ae024f307766fc236",
+        "bytes": 31142,
+        "inspected": true,
+        "file": "cheyenne-primary-09.jpg",
+        "filename": "cheyenne-primary-09.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 10,
+        "url": "https://images.propstore.com/cc2f6d5684bf66770062ade1e883167c-1.jpg",
+        "sha256": "91966569ff946a7ad8521eb23b81123e67e333c3e21affe97f829be722aa3b5e",
+        "bytes": 24301,
+        "inspected": true,
+        "file": "cheyenne-primary-10.jpg",
+        "filename": "cheyenne-primary-10.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 11,
+        "url": "https://images.propstore.com/a25a77e4cf8ba6c864b9521f608fdd0f-1.jpg",
+        "sha256": "09fe296701a5519124b79f5fcdb4dee8f1f04792fb0f4e9d0d746e940ad73427",
+        "bytes": 34819,
+        "inspected": true,
+        "file": "cheyenne-primary-11.jpg",
+        "filename": "cheyenne-primary-11.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 12,
+        "url": "https://images.propstore.com/91d6704ade4243e7979b5c809d69d7fd-1.jpg",
+        "sha256": "10d8a3b57c28cfb1e8f493a3c46da5b71271681c99c5bdc2b722f46584d5c8fe",
+        "bytes": 41162,
+        "inspected": true,
+        "file": "cheyenne-primary-12.jpg",
+        "filename": "cheyenne-primary-12.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 13,
+        "url": "https://images.propstore.com/b30e0083d1fba5a51ff335198f0d3c2c-1.jpg",
+        "sha256": "63419ac8c1a2b4424483ed86f95ede846092a30ccf607a9dd960963d9c8758dd",
+        "bytes": 39495,
+        "inspected": true,
+        "file": "cheyenne-primary-13.jpg",
+        "filename": "cheyenne-primary-13.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 14,
+        "url": "https://images.propstore.com/c50434b07c30d4de72b8db17846b5795-1.jpg",
+        "sha256": "8ee0e9bb8e3e2105af37207f48eb88bf749888e080d9ed183c6700cb7b5ba6d3",
+        "bytes": 35204,
+        "inspected": true,
+        "file": "cheyenne-primary-14.jpg",
+        "filename": "cheyenne-primary-14.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 15,
+        "url": "https://images.propstore.com/602524b19a1fc90280903e2569c42bd1-1.jpg",
+        "sha256": "4686c6f4a91f4ed648c3f719fa763e1d2ac53add8aad86e9b117c1f25496824c",
+        "bytes": 27531,
+        "inspected": true,
+        "file": "cheyenne-primary-15.jpg",
+        "filename": "cheyenne-primary-15.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 16,
+        "url": "https://images.propstore.com/e47b5246b183a700dec5e0e5761a1b5d-1.jpg",
+        "sha256": "7dff5ba3114f513d7d99a20bce86a8826b019a2ce3ee8b6b7b3873870b4c8985",
+        "bytes": 53982,
+        "inspected": true,
+        "file": "cheyenne-primary-16.jpg",
+        "filename": "cheyenne-primary-16.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 17,
+        "url": "https://images.propstore.com/9222169140aa65cbfae74220aead9a79-1.jpg",
+        "sha256": "20b5f0d59031b457141e28424e067aff7a276ced3666a5ac783fb44c1741c65c",
+        "bytes": 49579,
+        "inspected": true,
+        "file": "cheyenne-primary-17.jpg",
+        "filename": "cheyenne-primary-17.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 18,
+        "url": "https://images.propstore.com/34682573afce36ae1bbdec6c710e0e1d-1.jpg",
+        "sha256": "af67bfd944ba0ba274a456914459562c8f3cba69438272669daf56e0e845ae10",
+        "bytes": 34437,
+        "inspected": true,
+        "file": "cheyenne-primary-18.jpg",
+        "filename": "cheyenne-primary-18.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 19,
+        "url": "https://images.propstore.com/64db9428a33e59c603ee95aa57bb3652-1.jpg",
+        "sha256": "4d0c14d0691dae7f58e022fe1078e23bfad6575bdcdfe9a2648b93f9bbbaac26",
+        "bytes": 44751,
+        "inspected": true,
+        "file": "cheyenne-primary-19.jpg",
+        "filename": "cheyenne-primary-19.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 20,
+        "url": "https://images.propstore.com/c66e210fd7dd50c6144ca2d14883a4ee-1.jpg",
+        "sha256": "1bae54eaae3a2f64cb034dc3bf93392050c799d8d3cf399530f4c3b87fdc7c04",
+        "bytes": 37280,
+        "inspected": true,
+        "file": "cheyenne-primary-20.jpg",
+        "filename": "cheyenne-primary-20.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 21,
+        "url": "https://images.propstore.com/8b1bb471750634a5bf7c0564c1c7bb6b-1.jpg",
+        "sha256": "9b96a575cd4ea59eaa3bd79cf3664a3f6d875a4994f935924d45dc9700ec76c1",
+        "bytes": 43316,
+        "inspected": true,
+        "file": "cheyenne-primary-21.jpg",
+        "filename": "cheyenne-primary-21.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 22,
+        "url": "https://images.propstore.com/303747ddd562f65ac80eccabcc96323b-1.jpg",
+        "sha256": "a2083fc8b465dcd77d1641b4c5de1b502ced6725563b1ae956912f93d4803016",
+        "bytes": 42254,
+        "inspected": true,
+        "file": "cheyenne-primary-22.jpg",
+        "filename": "cheyenne-primary-22.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 23,
+        "url": "https://images.propstore.com/4065dd2ece1f5e6eba984b785f15d73f-1.jpg",
+        "sha256": "b7f1184a670011dc89990adcbba802b28c1039fae37f259caf94ca8e1439df7a",
+        "bytes": 28717,
+        "inspected": true,
+        "file": "cheyenne-primary-23.jpg",
+        "filename": "cheyenne-primary-23.jpg"
+      },
+      {
+        "pageKey": "cheyenne-primary",
+        "ordinal": 24,
+        "url": "https://images.propstore.com/2777ddbc7d60c9d9b730dc389ca78aec-1.jpg",
+        "sha256": "046bf06c8f377a001149cc42969c363a577cc18a9dc9c4cbd0de77e778ed5c8f",
+        "bytes": 53071,
+        "inspected": true,
+        "file": "cheyenne-primary-24.jpg",
+        "filename": "cheyenne-primary-24.jpg"
+      },
+      {
+        "pageKey": "cheyenne-bts",
+        "ordinal": 1,
+        "url": "https://images.propstore.com/2fe92ec33c84186410fe8aeb88cc1fd5-1.jpg",
+        "sha256": "9d0716f217339f1c0dae5e3b410129f43664b45961295456bc200f51c2ed95f7",
+        "bytes": 63715,
+        "inspected": true,
+        "file": "cheyenne-bts-01.jpg",
+        "filename": "cheyenne-bts-01.jpg"
+      },
+      {
+        "pageKey": "cheyenne-bts",
+        "ordinal": 2,
+        "url": "https://images.propstore.com/bf0c284d94386ab12bb19cd8c69fa20f-1.jpg",
+        "sha256": "a903049dfc945e31e0784df0b82c818562a5f23844c3e001c5afbbe6f28ad6da",
+        "bytes": 68017,
+        "inspected": true,
+        "file": "cheyenne-bts-02.jpg",
+        "filename": "cheyenne-bts-02.jpg"
+      },
+      {
+        "pageKey": "cheyenne-bts",
+        "ordinal": 3,
+        "url": "https://images.propstore.com/26845112bcfc21c912d36622661a2e54-1.jpg",
+        "sha256": "1ca3f0d0906ddb44a20c41f6ff71261be13b464a7b2633cc78acfec3ba9de13d",
+        "bytes": 73370,
+        "inspected": true,
+        "file": "cheyenne-bts-03.jpg",
+        "filename": "cheyenne-bts-03.jpg"
+      },
+      {
+        "pageKey": "cheyenne-bts",
+        "ordinal": 4,
+        "url": "https://images.propstore.com/3f74cf3fa52f8e454af306618e211cd8-1.jpg",
+        "sha256": "ee691accabd4b96df69910b010b87547d92901bf290de74cca4db21c70a89908",
+        "bytes": 73314,
+        "inspected": true,
+        "file": "cheyenne-bts-04.jpg",
+        "filename": "cheyenne-bts-04.jpg"
+      },
+      {
+        "pageKey": "cheyenne-bts",
+        "ordinal": 5,
+        "url": "https://images.propstore.com/b1a7f10476ac64f790069b4a406932d4-1.jpg",
+        "sha256": "3f16310d8fa21307a290bff764903ba51fa6ac90ae23c0bfb8402b2326fa4b5c",
+        "bytes": 66042,
+        "inspected": true,
+        "file": "cheyenne-bts-05.jpg",
+        "filename": "cheyenne-bts-05.jpg"
+      },
+      {
+        "pageKey": "cheyenne-bts",
+        "ordinal": 6,
+        "url": "https://images.propstore.com/3e49c789ed0087bbd82e2e5906dc7e0e-1.jpg",
+        "sha256": "340819f27614e87a80b90d9af2e1f35bc79dfacd5e76ec8ba3ed5fcb813870c9",
+        "bytes": 69873,
+        "inspected": true,
+        "file": "cheyenne-bts-06.jpg",
+        "filename": "cheyenne-bts-06.jpg"
+      },
+      {
+        "key": "cheyenne-primary-full",
+        "ordinal": 7,
+        "url": "https://images.propstore.com/3f13b26d49ae7f745a22a592e8c6afbf.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "file": "cheyenne-primary-full-07.jpg",
+        "sha256": "2b0f734d24bb01cdb9f8bdb426f2e6979ac5fab3c9eefcedde127347237c5dbe",
+        "bytes": 397187,
+        "inspected": true,
+        "pageKey": "cheyenne-primary",
+        "filename": "cheyenne-primary-full-07.jpg"
+      },
+      {
+        "key": "cheyenne-primary-full",
+        "ordinal": 10,
+        "url": "https://images.propstore.com/cc2f6d5684bf66770062ade1e883167c.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "file": "cheyenne-primary-full-10.jpg",
+        "sha256": "2a345c6f60736a9c48b6b90ca7e368c60e3c032e448ee26831fb437f36c1960f",
+        "bytes": 447877,
+        "inspected": true,
+        "pageKey": "cheyenne-primary",
+        "filename": "cheyenne-primary-full-10.jpg"
+      },
+      {
+        "key": "cheyenne-primary-full",
+        "ordinal": 22,
+        "url": "https://images.propstore.com/303747ddd562f65ac80eccabcc96323b.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "file": "cheyenne-primary-full-22.jpg",
+        "sha256": "3bf78f04db07209d9d6602839db4bc9e7080de5398897567dbf847a0219bb61d",
+        "bytes": 1423479,
+        "inspected": true,
+        "pageKey": "cheyenne-primary",
+        "filename": "cheyenne-primary-full-22.jpg"
+      },
+      {
+        "key": "cheyenne-primary-full",
+        "ordinal": 23,
+        "url": "https://images.propstore.com/4065dd2ece1f5e6eba984b785f15d73f.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/lot-17-bug-stomper-smart-ass-dropship-model-miniature/",
+        "file": "cheyenne-primary-full-23.jpg",
+        "sha256": "cba1ea1e76c416227958b2e88a1d57f3f7bfa2db4d98a2226fb7afae2863976d",
+        "bytes": 629166,
+        "inspected": true,
+        "pageKey": "cheyenne-primary",
+        "filename": "cheyenne-primary-full-23.jpg"
+      },
+      {
+        "key": "cheyenne-bts-full",
+        "ordinal": 2,
+        "url": "https://images.propstore.com/bf0c284d94386ab12bb19cd8c69fa20f.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "file": "cheyenne-bts-full-02.jpg",
+        "sha256": "690ee0d4013d7e1fde01745bb99a25aa0ec059456797fa6ae687926b08e15c33",
+        "bytes": 104204,
+        "inspected": true,
+        "pageKey": "cheyenne-bts",
+        "filename": "cheyenne-bts-full-02.jpg"
+      },
+      {
+        "key": "cheyenne-bts-full",
+        "ordinal": 4,
+        "url": "https://images.propstore.com/3f74cf3fa52f8e454af306618e211cd8.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "file": "cheyenne-bts-full-04.jpg",
+        "sha256": "15237d291f4f7b29348fbbeab98f45fe0df4a97b77879d4acb2b5b84be19e7c9",
+        "bytes": 116581,
+        "inspected": true,
+        "pageKey": "cheyenne-bts",
+        "filename": "cheyenne-bts-full-04.jpg"
+      },
+      {
+        "key": "cheyenne-bts-full",
+        "ordinal": 5,
+        "url": "https://images.propstore.com/b1a7f10476ac64f790069b4a406932d4.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/colour-photos-of-the-dropship-and-landing-bay/",
+        "file": "cheyenne-bts-full-05.jpg",
+        "sha256": "3867431a6617fea11f18aed17ca0ce44b08865400b40308adc7a7d64dbb8f2f4",
+        "bytes": 104122,
+        "inspected": true,
+        "pageKey": "cheyenne-bts",
+        "filename": "cheyenne-bts-full-05.jpg"
+      },
+      {
+        "key": "cheyenne-workshop",
+        "ordinal": 1,
+        "url": "https://images.propstore.com/14ae4d5000d1c0a94aea63e7d39640b2.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "file": "cheyenne-workshop-01.jpg",
+        "sha256": "25f1f5b762603912aec0fc1b6f0fbf569eae33e8321568f9561fb173db1ceb89",
+        "bytes": 131349,
+        "inspected": true,
+        "pageKey": "cheyenne-workshop",
+        "filename": "cheyenne-workshop-01.jpg"
+      },
+      {
+        "key": "cheyenne-workshop",
+        "ordinal": 2,
+        "url": "https://images.propstore.com/1b0f81db8e5b6032888e6f9115390d59.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "file": "cheyenne-workshop-02.jpg",
+        "sha256": "326a2ac2a52052847eb27a055b7fd261f1e849d213463e41ee4d9672317941a5",
+        "bytes": 111402,
+        "inspected": true,
+        "pageKey": "cheyenne-workshop",
+        "filename": "cheyenne-workshop-02.jpg"
+      },
+      {
+        "key": "cheyenne-workshop",
+        "ordinal": 3,
+        "url": "https://images.propstore.com/401a1dc0bb6c2fbad3f5849607921fc6.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "file": "cheyenne-workshop-03.jpg",
+        "sha256": "07ab7960e1858d5558dd5607b01ca9b6674b7aa32d574aa24efdabf02edbe1c1",
+        "bytes": 111083,
+        "inspected": true,
+        "pageKey": "cheyenne-workshop",
+        "filename": "cheyenne-workshop-03.jpg"
+      },
+      {
+        "key": "cheyenne-workshop",
+        "ordinal": 4,
+        "url": "https://images.propstore.com/70cdfe1470b69c4234d31f07c31354a4.jpg",
+        "pageUrl": "https://propstore.com/product/aliens-1986/workshop-polaroids-of-the-dropship-miniature-and-sets/",
+        "file": "cheyenne-workshop-04.jpg",
+        "sha256": "49c83c42f44ed1088bcbd1035ac7786fc602f966e5189b9743081136f361ebef",
+        "bytes": 120070,
+        "inspected": true,
+        "pageKey": "cheyenne-workshop",
+        "filename": "cheyenne-workshop-04.jpg"
+      },
+      {
+        "filename": "Aliens-APS-01.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-01.jpg",
+        "bytes": 258096,
+        "sha256": "ef89b84b3183a43e2ab270dc4764d9699d6467844769571181e7f536b88cf4b5",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "Aliens-APS-02.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-02.jpg",
+        "bytes": 255001,
+        "sha256": "7158045faaacf70acd92e12dbf8d38566f6524c14edb0e0c058d70e4eea0ecfd",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "Aliens-APS-03.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-03.jpg",
+        "bytes": 374443,
+        "sha256": "841dce291b5ce7f0f627f4922cd77841de8a1252b6f561bcb8590354ecb56bdc",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "Aliens-APS-04.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-04.jpg",
+        "bytes": 565909,
+        "sha256": "d835b4e662e265a438d6d8d883eb9466f29909137e1839805ba8e3e7f2dd603e",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "Aliens-APS-05.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-05.jpg",
+        "bytes": 640715,
+        "sha256": "79693b4d8e1a6de474b02a54f283eddcc9cf5799a63f37723d815364bb280e95",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "Aliens-APS-06.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-06.jpg",
+        "bytes": 533104,
+        "sha256": "c8a6e95d0b5f348e872279a1e858a04c67a3128833471dc6be4564a1b369a60b",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "Aliens-APS-08.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-08.jpg",
+        "bytes": 383334,
+        "sha256": "0933f1f744b4393daab935f5f6694d3aadbd5397ceee793f0def4e4cffd035a6",
+        "dimensions": [
+          1200,
+          800
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "aliens-APS-BTS_01.jpg",
+        "url": "https://www.thepropgallery.com/media/wysiwyg/aliens-APS-BTS_01.jpg",
+        "bytes": 1296318,
+        "sha256": "a14e15d3093a56b77eee813b861737ab5f979b3ba7a3f3c247a3d9ba07940c83",
+        "dimensions": [
+          1972,
+          800
+        ],
+        "inspected": true
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "Only static individual poses are planned, not animation cycles or eight directions.",
+    "Source photographs constrain appearance, but perspective reconstruction and game scale are not calibrated 1:1.",
+    "The Snake is a licensed collectible design, not an asserted film appearance or biological caste.",
+    "Official figure product dimensions do not establish diegetic size.",
+    "Bishop hostile-copy behaviour is the existing local Archives simulation role, not an event attributed to the film.",
+    "Both source-backed still views remain GENERATED_REVIEW_PENDING; fidelity 1:1 is not certified.",
+    "No vehicle collisions, statistics, movement state, audio event, flight logic or save format changed.",
+    "Original V155 flight image and uncovered orientation/loading fallbacks are retained.",
+    "One technical rejection for too many reference paths was resolved with five already inspected source images; no refused subject was retried.",
+    "Les deux vignettes du portfolio John Lee ont été repérées mais ne servent pas à certifier des détails invisibles.",
+    "La façade plane en perspective forcée Propstore a été exclue pour éviter de la confondre avec une maquette complète en volume."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_bishop_copy__three_quarter_east:1",
+      "targetId": "fr_bishop_copy__three_quarter_east",
+      "subjectId": "fr_bishop_copy",
+      "projection": "three-quarter",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent enemy sprite for the existing Aliens: Survivor 2D game.\nSubject: Bishop from ALIENS (1986), in the exact dark navy-blue work jumpsuit documented by these official NECA Series 3 photographs. The three supplied images are references, not edit targets: image 1 supplies the complete outfit and footwear; image 2 supplies the right-facing facial profile; image 3 supplies the facial structure and shoulder insignia. Preserve the distinctive receding swept-back dark hair, long lined face, high forehead, prominent ears, narrow frame, raised collar, diagonal chest zip details, belt, sleeves rolled to the forearms, thigh pockets and white shoes with red trim. Reconstruct cloth and skin as a painted high-detail game character, not plastic action-figure joints. Keep the existing identity and costume, without armour or extra equipment. Both hands are empty; the flashlight in reference 2 is not part of this pose.\nPose and camera: full body upright in one restrained walking/alert step toward screen right (east), with naturally bent empty arms and complete shoes. Three-quarter orthographic-style camera 35 degrees above the horizontal ground, looking down enough to show head crown and shoulder depth; face and both legs remain readable. Anatomically upright, not a rotated cutout or a straight overhead view. Keep the body and feet consistent with the direction of movement.\nRendering: neutral diffuse lighting, subtle self-shadow only, crisp painted realism consistent with the existing game sprites. Isolate exactly one complete person on genuine alpha transparency. No scene, no floor, no display stand, no cast shadow outside the body, no text, no labels, no border. Leave comfortable transparent margins around all hair, fingers and shoes. This is one static pose, not a sprite sheet.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "bishop_Bishop1.jpg",
+          "kind": "reference",
+          "sha256": "22ffaf0709467e93276b644476b43553769a8f192625cc5c97ba8d0ab30febaf"
+        },
+        {
+          "file": "bishop_Bishop2.jpg",
+          "kind": "reference",
+          "sha256": "dd5d9a71dc26f7cd923efd511b32f78c57eef411fe48a61efbe6d2a65a48ebc7"
+        },
+        {
+          "file": "bishop_Bishop4.jpg",
+          "kind": "reference",
+          "sha256": "9e9358d53d2df692a2d1c898c963a56efdbb211fcfa7ab5887d59cd343e50e9c"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "bounds32": [
+          160,
+          32,
+          823,
+          1519
+        ],
+        "alphaCounts": {
+          "zero": 1122568,
+          "low1to31": 29166,
+          "atLeast32": 421130
+        },
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Full unarmed body, navy jumpsuit, belt and diagonal chest zips, rolled cuffs and white/red footwear follow the inspected official NECA gallery. Elevated oblique east pose readable. Face, fingers and badge are generated interpretations; the hostile copy role is local Archives simulation.",
+        "exteriorAlphaSamples": {
+          "topLeft": 0,
+          "bottomRight": 0
+        },
+        "transparentRgbNote": "RGB haze can exist in alpha-zero pixels; inspected exterior samples have alpha 0. No pixel edit, masking or alpha threshold was applied to the export."
+      },
+      "calledAtUtc": "2026-12-14T01:27:25.398586+00:00",
+      "output": {
+        "originalFile": "exec-d8096d84-09ed-4df6-b07c-64ef6a81bcb5.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          160,
+          32,
+          823,
+          1519
+        ],
+        "alphaCounts": {
+          "zero": 1122568,
+          "low1to31": 29166,
+          "atLeast32": 421130
+        },
+        "sha256": "7e564f0098a46c2086c8a22651854c08dc0b29d52bf51049080ac10a7270c303",
+        "bytes": 1781222,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_snake_neca_2019__three_quarter_east:1",
+      "targetId": "fr_snake_neca_2019__three_quarter_east",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "three-quarter",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent creature sprite for the existing Aliens: Survivor 2D game.\nSubject: the Snake Alien from NECA's Kenner Tribute Series 13, shipped in 2019, exactly the distinct collectible design shown in the three supplied official photographs. The images are geometry and material references, not edit targets: frontal, front three-quarter, and rear. Preserve its long ridged cranium with copper-brown perforated upper crest and short dorsal spikes; dark open mouth with paired pale downward tusks; broad ribbed cobra-like fan with the photographed hooked lateral projections and membrane; narrow central spine; and a very long segmented serpent tail tapering to a dark pointed blade. Dark charcoal/green underside accents and copper-brown rear ribbing follow the supplied sculpt. No legs, no human torso, no extra humanoid arms, no wings, no second creature. Do not substitute any other Alien design.\nPose and camera: one complete serpent-bodied creature oriented toward screen right (east), upper head and flared fan raised in a restrained alert stance, its continuous long tail resting in a gentle open S-curve behind it on the ground. Keep the full tail tip visible and separate from the head, not an overlapping tight knot. The lateral projections remain part of the fan anatomy rather than separate limbs. Three-quarter orthographic-style camera requested at 35 degrees above the horizontal ground, showing head crown, front/side depth and the grounded tail. Preserve proportions and the sculpt's own construction while changing viewpoint.\nRendering: high-detail painted realistic game sprite, neutral diffuse light and readable contours, material detail based on the photographs rather than toy assembly seams. Exactly one isolated creature on genuine alpha transparency. No floor, display base, scenery, lettering or border, no cast shadow outside the body. Entire crest, fan hooks and tail blade inside the canvas with comfortable transparent margins. One static individual image, not a sheet.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "snake_Snake-Alien1.jpg",
+          "kind": "reference",
+          "sha256": "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a"
+        },
+        {
+          "file": "snake_Snake-Alien2.jpg",
+          "kind": "reference",
+          "sha256": "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c"
+        },
+        {
+          "file": "snake_Snake-Alien3.jpg",
+          "kind": "reference",
+          "sha256": "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "bounds32": [
+          56,
+          25,
+          1435,
+          963
+        ],
+        "alphaCounts": {
+          "zero": 1230380,
+          "low1to31": 43473,
+          "atLeast32": 299011
+        },
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Complete raised serpent silhouette and long tail, front charcoal-green ribbed fan, copper crest and paired tusks. Elevated oblique east reading; no measurement of the requested angle. Hook details, body bend and perspective remain generated interpretations.",
+        "exteriorAlphaSamples": {
+          "topLeft": 0,
+          "bottomRight": 0
+        },
+        "transparentRgbNote": "RGB haze can exist in alpha-zero pixels; inspected exterior samples have alpha 0. No pixel edit, masking or alpha threshold was applied to the export."
+      },
+      "calledAtUtc": "2026-12-14T01:27:25.398871+00:00",
+      "output": {
+        "originalFile": "exec-53a2dba6-641c-4c7f-b296-d51759349e48.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          56,
+          25,
+          1435,
+          963
+        ],
+        "alphaCounts": {
+          "zero": 1230380,
+          "low1to31": 43473,
+          "atLeast32": 299011
+        },
+        "sha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50",
+        "bytes": 1729592,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_snake_neca_2019:1",
+      "targetId": "fr_snake_neca_2019",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "topdown",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent dorsal creature sprite for the existing Aliens: Survivor 2D game.\nSubject: the Snake Alien from NECA's Kenner Tribute Series 13, shipped in 2019, exactly the distinct serpent-bodied collectible design shown in the three supplied official photographs. The images are geometry and material references, not edit targets: frontal, front three-quarter and rear. Keep its long cranium with copper-brown perforated/spiked dorsal crest, broad ribbed cobra-like fan with hooked lateral projections, narrow spine and long segmented serpent tail ending in a pointed blade. Preserve the sculpt's charcoal/green and copper-brown materials. It has no legs and no separate humanoid arms. Do not substitute another Alien design.\nCamera and pose: STRICT OVERHEAD DORSAL VIEW, camera looking vertically down at the ground, requested 90 degrees above the ground. Head points toward screen right (east). Show the crown and back of the cranium, the upper/back surfaces and correctly foreshortened thickness of the raised fan, then the continuous serpent tail resting on the ground in a gentle open S-curve toward the left. Keep the head slightly raised in an alert posture, but derive the image from the overhead camera: the frontal rib cage and mouth must not be presented as a standing front portrait laid sideways. Match the front/back construction in the references. The fan's lateral hooks remain attached projections, not extra legs or spider arms. Full tail tip visible and clear of the head.\nRendering: high-detail painted realistic game sprite, neutral diffuse light, crisp silhouette and subtle self-shadow. Exactly one complete isolated creature with genuine alpha transparency, comfortable margins around every hook, crest and tail point. No floor, scenery, display stand, frame, text or cast shadow outside the object. One individual static image, not a sprite sheet.\nFourth input: the newly generated three-quarter game pose, used only to keep the same continuous tail curve, raised posture and material palette. The first three official photographs remain the geometry authority. Render that pose from the new vertical overhead camera; do not rotate or reuse its front-facing body plane. The front mouth, chest and green belly should be mostly occluded beneath the dorsal head and fan at this camera angle.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "snake_Snake-Alien1.jpg",
+          "kind": "reference",
+          "sha256": "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a"
+        },
+        {
+          "file": "snake_Snake-Alien2.jpg",
+          "kind": "reference",
+          "sha256": "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c"
+        },
+        {
+          "file": "snake_Snake-Alien3.jpg",
+          "kind": "reference",
+          "sha256": "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6"
+        },
+        {
+          "file": "exec-53a2dba6-641c-4c7f-b296-d51759349e48.png",
+          "kind": "generated_view",
+          "sha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "bounds32": [
+          34,
+          116,
+          1680,
+          751
+        ],
+        "alphaCounts": {
+          "zero": 1202306,
+          "low1to31": 33486,
+          "atLeast32": 337746
+        },
+        "status": "correction_requested",
+        "note": "Complete strict overhead east silhouette. Dorsal fan ribs are too predominantly green/black relative to the copper-brown rear photograph; one targeted surface correction requested.",
+        "transparentRgbNote": "RGB haze can exist in alpha-zero pixels; inspected exterior samples have alpha 0. No pixel edit, masking or alpha threshold was applied to the export."
+      },
+      "calledAtUtc": "2026-12-14T01:30:38.204689+00:00",
+      "output": {
+        "originalFile": "exec-aa8fe971-8e02-46a4-97f6-c1cb63c6fd8b.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          34,
+          116,
+          1680,
+          751
+        ],
+        "alphaCounts": {
+          "zero": 1202306,
+          "low1to31": 33486,
+          "atLeast32": 337746
+        },
+        "sha256": "184f416401727ba3ff9a2c0046a3cb21a37c820690dcc8db1f34454acfdfac0d",
+        "bytes": 1107198,
+        "disposition": "superseded_not_exported"
+      }
+    },
+    {
+      "attemptId": "fr_snake_neca_2019:2",
+      "targetId": "fr_snake_neca_2019",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "topdown",
+      "kind": "targeted_generated_view_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit.\nAsset type: targeted visual-fidelity correction of one transparent overhead game sprite.\nInput 1 is the generated dorsal Snake Alien sprite to edit. Input 2 is the official NECA photograph showing the BACK of the same Snake Alien Series 13 sculpt, used only as material and dorsal-rib reference.\nChange only the upper/back surface of the flared fan behind the head: replace the predominantly green rib highlights there with the copper-brown raised rear ribbing and charcoal recesses shown in reference 2. Carry the reference's copper-brown paired ribs and central spine through that fan. Keep small dark-green accents only where the underside wraps around an edge. Do not copy the standing camera angle of the reference.\nPreserve the current strict vertical overhead camera, east-facing head, exact continuous serpent pose and open S-shaped tail, complete silhouette, hook count and placement, head crest, mouth/tusks, tail blade, framing and transparent margins. Preserve the existing head and tail colours and neutral lighting. No new limbs or objects. Keep genuine alpha transparency; no floor, background, exterior shadow, text or border. Return the complete corrected individual sprite, not a crop or comparison sheet.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-aa8fe971-8e02-46a4-97f6-c1cb63c6fd8b.png",
+          "kind": "generated_view",
+          "sha256": "184f416401727ba3ff9a2c0046a3cb21a37c820690dcc8db1f34454acfdfac0d"
+        },
+        {
+          "file": "snake_Snake-Alien3.jpg",
+          "kind": "reference",
+          "sha256": "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "bounds32": [
+          35,
+          115,
+          1683,
+          753
+        ],
+        "alphaCounts": {
+          "zero": 1190147,
+          "low1to31": 31922,
+          "atLeast32": 351469
+        },
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Complete dorsal silhouette facing east, elongated crown and copper-brown back ribs retained. Continuous long tail and blade complete. Generated overhead interpretation from three manufacturer views, not calibrated 90 degrees or metric geometry. Copper highlights corrected once using the official rear view.",
+        "exteriorAlphaSamples": {
+          "topLeft": 0,
+          "bottomRight": 0
+        },
+        "transparentRgbNote": "RGB haze can exist in alpha-zero pixels; inspected exterior samples have alpha 0. No pixel edit, masking or alpha threshold was applied to the export."
+      },
+      "calledAtUtc": "2026-12-14T01:32:22.205725+00:00",
+      "output": {
+        "originalFile": "exec-9b584c84-50e9-4ec0-83d3-928d54dbc4ca.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          35,
+          115,
+          1683,
+          753
+        ],
+        "alphaCounts": {
+          "zero": 1190147,
+          "low1to31": 31922,
+          "atLeast32": 351469
+        },
+        "sha256": "55f422bde323d005d7b5f70da4d6b9705a6cc1ef8994138a537bb8009655fea2",
+        "bytes": 1141665,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v156/fr_snake_neca_2019.png"
+      }
+    },
+    {
+      "attemptId": "v156-apc-01",
+      "targetId": "vehicle_m577__three_quarter_east",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent HD painted 2D vehicle sprite for Aliens: Survivor, an orthographic three-quarter game camera.\nSubject: the M577 Armoured Personnel Carrier from Aliens (1986), reconstructed from the supplied photographs of the original 1/12-scale filming miniature. This is a new drawing informed by references, not a cut-out photograph and not a toy display.\nReference roles, in order: image 1 whole vehicle and near-side access door; image 2 head-on asymmetric cockpit and front circular twin-barrel turret; image 3 opposite flank and overall low hull proportions; image 4 rear roof twin-cannon turret detail; image 5 wheel and hub detail. Preserve the observed asymmetry rather than mirroring the same flank.\nCamera and composition: aircraft-style orthographic vehicle asset, elevated approximately 35 degrees above the horizontal ground, showing the roof and the near side with the large side access door. Nose and both turret barrels face screen RIGHT, tail LEFT. Keep the vehicle longitudinal centreline horizontal, not diagonal. Show a restrained amount of the front face at the right. Entire four-wheel vehicle inside frame with generous transparent padding; no perspective lens distortion. Two wheels on the visible near side, far wheels only where naturally visible; exactly four wheels total.\nIdentity and geometry: long very low wedge-shaped flat armoured hull; four huge dark deeply blocked tyres with almost solid dull brown circular armoured hub covers; angular wheel arches. Low faceted sloping nose and recessed asymmetric windscreen on the vehicle's left, circular short twin-barrel nose turret on its right. Large nearly plain roof with restrained hatches and lifting eyes. Separate low angular paired-cannon turret on its rectangular traversing mount near the REAR roof, both short heavy barrels pointing forward. Three short smoke tubes by each rear roof shoulder. Preserve the large side access door on the shown flank and the different paired grilles on the opposite flank from the supplied views. Do not copy age damage or broken replacement parts. Do not add a tall roof radar, a new machine-gun tower or extra armour.\nFinish: dense hand-painted realistic game art, fine worn olive-brown/grey military paint, restrained pale edge scuffs, dark rubber, subtle glass. Soft neutral upper-left lighting, readable silhouette and measured material shading, no bloom. Small marker lenses may be visible but no beams, glare or weapon flash. Reference markings may be simplified at sprite scale, with no invented large lettering.\nBackground/export constraints: a SINGLE isolated vehicle only, actual fully transparent RGBA canvas outside its silhouette. No black or white backdrop, no ground, no display stand, no cast shadow, no smoke, no scenery, no characters, no frame, no labels, no contact sheet. No transparent or ghosted vehicle panels. Do not crop wheels or barrels. Keep all geometry crisp and opaque while edges are cleanly antialiased.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "apc-primary-01.jpg",
+          "kind": "reference",
+          "sha256": "ae6e9d4d77cb3efe238603e6ec31bb674676b323cb14ef7c46ba3d0b2e1dd4a3"
+        },
+        {
+          "file": "apc-primary-04.jpg",
+          "kind": "reference",
+          "sha256": "9cc5d0a633bb4e382d9877119875ab08c5bad0978e69e8b3a5326f11714bd0a8"
+        },
+        {
+          "file": "apc-primary-06.jpg",
+          "kind": "reference",
+          "sha256": "6de0dd9defee666544270286c25fa0981c79e6e270794b0da634a970a9c68708"
+        },
+        {
+          "file": "apc-primary-07.jpg",
+          "kind": "reference",
+          "sha256": "a19a2b24a490d854147fe3dd367af9abbc27e6f3b11c17b25065f9216800ee5f"
+        },
+        {
+          "file": "apc-primary-12.jpg",
+          "kind": "reference",
+          "sha256": "34019d5f4ee00e06a65f5f2fc0f0db34a1010abe57f44be28ad5b39b456d69ff"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "visualStatus": "GENERATED_REVIEW_PENDING",
+        "inspection": "Whole vehicle; four-wheel chassis with two near wheels visible, near-side entry door, asymmetric windshield/front turret, rear twin-barrel turret, muted brown-grey paint. Clear alpha and no stand.",
+        "limitations": [
+          "Single static pose; no wheel, turret or door animation.",
+          "Precise tyre diameter, apparent roof height and the 35-degree orthographic reconstruction remain unmeasured against a calibrated camera.",
+          "Small markings and barrel face details are simplified; restored reference parts cannot certify full-size film accuracy."
+        ]
+      },
+      "output": {
+        "originalFile": "exec-35b2065e-f9cc-4bdc-9417-ce4b5c0a4665.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          43,
+          110,
+          1731,
+          848
+        ],
+        "alphaCounts": {
+          "zero": 661572,
+          "low1to31": 54831,
+          "atLeast32": 857135
+        },
+        "sha256": "4552174fd4f471b24b9913c15a69b6d412edff5c0d9e00bba0807951a346916d",
+        "bytes": 1901737,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/vehicles/individual_v156/m577__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "v156-cheyenne-landed-01",
+      "targetId": "vehicle_ud4l__landed_three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one high-detail painted 2D game sprite of the UD-4L Cheyenne dropship from Aliens (1986), in its LANDED, landing-gear-fully-extended configuration, faithful to the attached original filming miniature and production photographs. This is one isolated static vehicle on true transparent RGBA, not a scene or a sheet.\n\nREFERENCE ROLES: image 1 is the original miniature starboard profile (nose right), image 2 its frontal three-quarter construction, image 3 its dorsal footprint, image 4 the original aft landing strut and pad detail. Those four present the preserved miniature with front pads retracted; DO NOT copy that retracted front configuration. Image 5 is a collection of original production photographs: the centre image in the middle row clearly shows the entire ship with front and rear gear extended, the other shots confirm the two front legs and rear central support. Image 6, lower-left photograph, shows the two fully deployed forward gear legs, their piston/hinge structure, outer panels and flat dark footpads under the two front engine/pod housings in the Sulaco hangar. Use photographs 5 and 6 for the landed stance and complete deployment, and 1–4 for vehicle contours and surface construction. Ignore the photographed paper borders, cranes, miniatures, cables, tools, hangar and exhibition surroundings.\n\nCAMERA AND FRAMING: orthographic three-quarter game view from about 35 degrees above the horizontal; the nose points EAST/right. The main tail-to-nose axis runs horizontally across the image, with the top and the near starboard flank visible. Entire ship, tail fins and all visible landing pads completely inside the image with a small even transparent margin. Do not copy the source image perspective lens or tilt the long axis diagonally. Use the actual asymmetric starboard detail, do not mirror an existing pose. Make a broad landscape sprite.\n\nGEOMETRY: long low bulbous olive-brown military fuselage; narrow tandem cockpit in the central forward neck, flanked by the two large bulbous forward engine/pod housings; folded missile-wing structures close to the mid-body, not raised weapons-ready arms; paired aft jet housings and long tapered tail with the characteristic four cruciform fins. Preserve the sourced silhouette, cockpit angle, relative fore-body/centre-body/tail lengths, and the dark olive, brown and charcoal materials with subtle small red/yellow warning marks. The ship is standing level on the documented fully extended tripod landing gear: two separate forward supports under the forward nacelles and the aft central articulated strut with its long flat pad. Show the near forward leg and the rear leg clearly; show the far forward leg only as genuinely visible behind the hull. Match the mechanical layout in the production photographs; no wheels, extra legs or invented landing skids. The loading ramps are closed, wings folded, weapons inactive and all engines off. No blue thruster light or exhaust.\n\nFINISH: readable AAA-quality hand-painted realistic game art, sharp silhouette and restrained worn metal, neutral soft light from upper left, modest natural self-shading. Keep the vehicle opaque and all exterior negative space genuinely transparent. No ground plane, no cast ground shadow, no cloud, no motion blur, no bloom, no white or black backdrop, no checkerboard, no stand, no caption or frame. This is a fixed landed pose, not an animation or a vehicle redesign.\n",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "cheyenne-primary-full-07.jpg",
+          "kind": "reference",
+          "sha256": "2b0f734d24bb01cdb9f8bdb426f2e6979ac5fab3c9eefcedde127347237c5dbe"
+        },
+        {
+          "file": "cheyenne-primary-full-10.jpg",
+          "kind": "reference",
+          "sha256": "2a345c6f60736a9c48b6b90ca7e368c60e3c032e448ee26831fb437f36c1960f"
+        },
+        {
+          "file": "cheyenne-primary-full-23.jpg",
+          "kind": "reference",
+          "sha256": "cba1ea1e76c416227958b2e88a1d57f3f7bfa2db4d98a2226fb7afae2863976d"
+        },
+        {
+          "file": "cheyenne-primary-full-22.jpg",
+          "kind": "reference",
+          "sha256": "3bf78f04db07209d9d6602839db4bc9e7080de5398897567dbf847a0219bb61d"
+        },
+        {
+          "file": "cheyenne-bts-full-02.jpg",
+          "kind": "reference",
+          "sha256": "690ee0d4013d7e1fde01745bb99a25aa0ec059456797fa6ae687926b08e15c33"
+        },
+        {
+          "file": "cheyenne-bts-full-05.jpg",
+          "kind": "reference",
+          "sha256": "3867431a6617fea11f18aed17ca0ce44b08865400b40308adc7a7d64dbb8f2f4"
+        }
+      ],
+      "outcome": "technical_error",
+      "qa": {},
+      "error": "referenced_image_paths must contain at most 5 paths",
+      "failureClass": "input_validation",
+      "moderationRefusal": false
+    },
+    {
+      "attemptId": "v156-cheyenne-landed-02",
+      "targetId": "vehicle_ud4l__landed_three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one high-detail painted 2D game sprite of the UD-4L Cheyenne dropship from Aliens (1986), in its LANDED, landing-gear-fully-extended configuration, faithful to the attached original filming miniature and production photographs. This is one isolated static vehicle on true transparent RGBA, not a scene or a sheet.\n\nREFERENCE ROLES: image 1 is the original miniature starboard profile (nose right), image 2 its frontal three-quarter construction, image 3 the original aft landing strut and pad detail. Those three present the preserved miniature with front pads retracted; DO NOT copy that retracted front configuration. Image 4 is a collection of original production photographs: the centre image in the middle row clearly shows the entire ship with front and rear gear extended, the other shots confirm the two front legs and rear central support. Image 5, lower-left photograph, shows the two fully deployed forward gear legs, their piston/hinge structure, outer panels and flat dark footpads under the two front engine/pod housings in the Sulaco hangar. Use photographs 4 and 5 for the landed stance and complete deployment, and 1–3 for vehicle contours and surface construction. Ignore the photographed paper borders, cranes, miniatures, cables, tools, hangar and exhibition surroundings.\n\nCAMERA AND FRAMING: orthographic three-quarter game view from about 35 degrees above the horizontal; the nose points EAST/right. The main tail-to-nose axis runs horizontally across the image, with the top and the near starboard flank visible. Entire ship, tail fins and all visible landing pads completely inside the image with a small even transparent margin. Do not copy the source image perspective lens or tilt the long axis diagonally. Use the actual asymmetric starboard detail, do not mirror an existing pose. Make a broad landscape sprite.\n\nGEOMETRY: long low bulbous olive-brown military fuselage; narrow tandem cockpit in the central forward neck, flanked by the two large bulbous forward engine/pod housings; folded missile-wing structures close to the mid-body, not raised weapons-ready arms; paired aft jet housings and long tapered tail with the characteristic four cruciform fins. Preserve the sourced silhouette, cockpit angle, relative fore-body/centre-body/tail lengths, and the dark olive, brown and charcoal materials with subtle small red/yellow warning marks. The ship is standing level on the documented fully extended tripod landing gear: two separate forward supports under the forward nacelles and the aft central articulated strut with its long flat pad. Show the near forward leg and the rear leg clearly; show the far forward leg only as genuinely visible behind the hull. Match the mechanical layout in the production photographs; no wheels, extra legs or invented landing skids. The loading ramps are closed, wings folded, weapons inactive and all engines off. No blue thruster light or exhaust.\n\nFINISH: readable AAA-quality hand-painted realistic game art, sharp silhouette and restrained worn metal, neutral soft light from upper left, modest natural self-shading. Keep the vehicle opaque and all exterior negative space genuinely transparent. No ground plane, no cast ground shadow, no cloud, no motion blur, no bloom, no white or black backdrop, no checkerboard, no stand, no caption or frame. This is a fixed landed pose, not an animation or a vehicle redesign.\n",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "cheyenne-primary-full-07.jpg",
+          "kind": "reference",
+          "sha256": "2b0f734d24bb01cdb9f8bdb426f2e6979ac5fab3c9eefcedde127347237c5dbe"
+        },
+        {
+          "file": "cheyenne-primary-full-10.jpg",
+          "kind": "reference",
+          "sha256": "2a345c6f60736a9c48b6b90ca7e368c60e3c032e448ee26831fb437f36c1960f"
+        },
+        {
+          "file": "cheyenne-primary-full-22.jpg",
+          "kind": "reference",
+          "sha256": "3bf78f04db07209d9d6602839db4bc9e7080de5398897567dbf847a0219bb61d"
+        },
+        {
+          "file": "cheyenne-bts-full-02.jpg",
+          "kind": "reference",
+          "sha256": "690ee0d4013d7e1fde01745bb99a25aa0ec059456797fa6ae687926b08e15c33"
+        },
+        {
+          "file": "cheyenne-bts-full-05.jpg",
+          "kind": "reference",
+          "sha256": "3867431a6617fea11f18aed17ca0ce44b08865400b40308adc7a7d64dbb8f2f4"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "visualStatus": "GENERATED_REVIEW_PENDING",
+        "inspection": [
+          "Entire long starboard silhouette and four tail fins retained.",
+          "Two distinct forward supports and central aft articulated support are visible, with three flat pads; no flying thrust.",
+          "Folded wings and closed ramps follow the parked configuration.",
+          "No backdrop, stand, composite scene or detached major part."
+        ],
+        "limitations": [
+          "Single oblique view; no calibrated reconstruction, animation, gear transition or 1:1 certification.",
+          "Fine gear hinge details and markings are an approximation informed by multiple original miniature and production-photo configurations.",
+          "The exact optical camera elevation is not measurable from the generated picture."
+        ],
+        "selection": "superseded_for_targeted_correction",
+        "correctionReason": "Camera too shallow/profile-like for 35-degree game ground plane; a broader top/depth view is required. Landing geometry not being redesigned."
+      },
+      "output": {
+        "originalFile": "exec-172dc0b2-8c9d-4a61-b7b3-47f481d1df17.png",
+        "dimensions": [
+          2108,
+          746
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          20,
+          19,
+          2077,
+          730
+        ],
+        "alphaCounts": {
+          "zero": 917032,
+          "low1to31": 22884,
+          "atLeast32": 632652
+        },
+        "sha256": "61295b5ee744cc1b99f67cb9336d67da930ec78bc96ef3497b746c6fced7d500",
+        "bytes": 1386527,
+        "disposition": "superseded_not_exported"
+      }
+    },
+    {
+      "attemptId": "v156-cheyenne-landed-03",
+      "targetId": "vehicle_ud4l__landed_three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "kind": "targeted_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Edit image 1, the isolated transparent landed UD-4L Cheyenne game sprite. Make ONE targeted correction: raise the camera elevation to a genuine orthographic three-quarter view from 35 degrees above the horizontal, keeping the nose due EAST/right and the long fuselage axis horizontal in the picture. The current sprite is too close to a shallow side profile. We need visibly more of the top deck, top faces of the nacelles, broad central upper fuselage, and separated near/far structures in depth.\n\nKeep the original vehicle design, olive-brown finish, folded missile wings, closed ramps, inactive engines, three fully extended landing supports with flat pads, and all four cruciform tail fins. Preserve the sourced relative nose/body/tail dimensions. Use image 2, the actual filming miniature dorsal photograph, as the authority for the full body's width and relative placement of the paired nacelles, folded wings and tail; reproject that geometry down to the requested 35-degree orthographic elevation. At this camera angle the ground-plan width projects to roughly 0.574 of its unforeshortened width; do not compress the body into a narrow profile. Image 3 is the miniature front-three-quarter photo confirming the central tandem cockpit and paired forward nacelles. Images 4 and 5 are original production photographs: the centre of image 4 shows the entire deployed landing configuration in profile, and the lower-left image 5 shows both fully extended forward supports. Keep the two separate front legs under their respective nacelles and the single aft central articulated leg; near and far pads must sit on one common level ground plane, with their spacing consistent with the body plan.\n\nRender only one complete static vehicle, sharp high-quality painted game art, lit neutrally from upper left. Keep the hull opaque and all surrounding/negative space true transparent RGBA. No ground, cast shadow, stand, surrounding scene or text label. Maintain a generous transparent margin around every tail fin, nose and footpad. Do not copy the flat photographic pages, backgrounds or support equipment from the references. This is a camera-elevation correction to the same landed sprite, not a new design or animated gear transition.\n",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-172dc0b2-8c9d-4a61-b7b3-47f481d1df17.png",
+          "kind": "generated_view",
+          "sha256": "61295b5ee744cc1b99f67cb9336d67da930ec78bc96ef3497b746c6fced7d500"
+        },
+        {
+          "file": "cheyenne-primary-full-23.jpg",
+          "kind": "reference",
+          "sha256": "cba1ea1e76c416227958b2e88a1d57f3f7bfa2db4d98a2226fb7afae2863976d"
+        },
+        {
+          "file": "cheyenne-primary-full-10.jpg",
+          "kind": "reference",
+          "sha256": "2a345c6f60736a9c48b6b90ca7e368c60e3c032e448ee26831fb437f36c1960f"
+        },
+        {
+          "file": "cheyenne-bts-full-02.jpg",
+          "kind": "reference",
+          "sha256": "690ee0d4013d7e1fde01745bb99a25aa0ec059456797fa6ae687926b08e15c33"
+        },
+        {
+          "file": "cheyenne-bts-full-05.jpg",
+          "kind": "reference",
+          "sha256": "3867431a6617fea11f18aed17ca0ce44b08865400b40308adc7a7d64dbb8f2f4"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "visualStatus": "GENERATED_REVIEW_PENDING",
+        "inspection": [
+          "Raised camera reveals substantially more upper fuselage and separation of near/far nacelles; east long axis retained.",
+          "Both forward supports and the aft central articulated support remain present with flat pads and inactive engines.",
+          "Four tail fins, narrow central cockpit, original long tail and folded wings retained.",
+          "No material subject clipping, floor, background, stand or extra craft."
+        ],
+        "limitations": [
+          "Single oblique view; no calibrated reconstruction, animation, gear transition or 1:1 certification.",
+          "Small gear articulation and lettering details remain approximate.",
+          "Exact optical elevation is not measurable from a generated image; runtime validation is required."
+        ],
+        "correctionsUsed": 1
+      },
+      "output": {
+        "originalFile": "exec-54fb5e8d-9f55-4c87-b221-64a655b76caa.png",
+        "dimensions": [
+          1984,
+          793
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          36,
+          15,
+          1947,
+          782
+        ],
+        "alphaCounts": {
+          "zero": 770367,
+          "low1to31": 31497,
+          "atLeast32": 771448
+        },
+        "sha256": "14d9626eea8294b32f95ab248fd5e38a32c3fe8e63666d4517a31fcfd9787cab",
+        "bytes": 1622029,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "prop_aps_cooling_tower__three_quarter:1",
+      "targetId": "prop_aps_cooling_tower__three_quarter",
+      "subjectId": "prop_aps_cooling_tower",
+      "projection": "three-quarter",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent architectural environment sprite for the existing Aliens: Survivor game, not a scene or a sheet.\nSubject: one APS cooling tower front structure from ALIENS (1986), exactly the distinctive production miniature shown in the supplied primary photographs. The first is a full frontal photograph, second is an oblique photograph of the physical miniature, third shows the paired centre pipes, fourth is a behind-the-scenes production view establishing how this same narrow structure stands against the processing plant. These are geometry/material references, not images to copy or remove watermarks from. Create a new complete game asset following the actual structure closely.\nPreserve the very wide, low-spreading triangular silhouette: a tall tapered trapezoidal upright centre, two raised slim top tips with tiny warning fixtures, one enormous steeply diagonal flared buttress extending far left and one far right to the ground. Keep the wide open horizontal gap under the centre panel and the narrow lower crossbrace. The upright front has a large recessed chamfered rectangular ribbed-metal panel with vertical fine corrugations. Its central narrow tall opening holds the distinctive pair of curved metallic pipes joining a small manifold at the upper end, exactly as in the detail photo. The tower is narrow in depth, NOT a round chimney, not a skyscraper and not an entire factory. Both wide lateral buttress feet fully visible. Preserve the reference proportions and fine industrial panel lines, dark weathered desaturated grey fibreglass/metal appearance and subtle rust/grime. Do not copy missing miniature support artifacts or add unreferenced fantasy spires. Any concealed back depth should remain restrained and consistent with the thin physical reference.\nCamera: a single three-quarter orthographic-style view, 35 degrees above the horizontal ground, viewing the front and a little of the right-hand depth. The tower stays upright in the world. The wide front faces toward the bottom edge (world south). Render a clear front-dominant oblique view, not a flat frontal photograph; show the top surfaces of the feet, crossbrace and ledges. Neutral diffuse light, crisp high-detail realistic game asset readable at reduced scale. Entire structure centred with generous transparent margins; no cropping. Real transparent background; no scene, no ground, no added text, no rulers, no watermark, no people, no base slab, no surroundings, no projected shadow outside the object. Only one complete tower structure.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "Aliens-APS-01.jpg",
+          "kind": "reference",
+          "sha256": "ef89b84b3183a43e2ab270dc4764d9699d6467844769571181e7f536b88cf4b5"
+        },
+        {
+          "file": "Aliens-APS-02.jpg",
+          "kind": "reference",
+          "sha256": "7158045faaacf70acd92e12dbf8d38566f6524c14edb0e0c058d70e4eea0ecfd"
+        },
+        {
+          "file": "Aliens-APS-04.jpg",
+          "kind": "reference",
+          "sha256": "d835b4e662e265a438d6d8d883eb9466f29909137e1839805ba8e3e7f2dd603e"
+        },
+        {
+          "file": "aliens-APS-BTS_01.jpg",
+          "kind": "reference",
+          "sha256": "a14e15d3093a56b77eee813b861737ab5f979b3ba7a3f3c247a3d9ba07940c83"
+        }
+      ],
+      "outcome": "technical_error",
+      "qa": {},
+      "error": "gRPC h2 body read error / broken pipe; exec runtime replaced. No tool result or matching image recovered from generated_images after checking existing outputs.",
+      "failureClass": "transport_no_result_recovered",
+      "moderationRefusal": false
+    },
+    {
+      "attemptId": "prop_aps_cooling_tower__three_quarter:2",
+      "targetId": "prop_aps_cooling_tower__three_quarter",
+      "subjectId": "prop_aps_cooling_tower",
+      "projection": "three-quarter",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent architectural environment sprite for the existing Aliens: Survivor game, not a scene or a sheet.\nSubject: one APS cooling tower front structure from ALIENS (1986), exactly the distinctive production miniature shown in the supplied primary photographs. The first is a full frontal photograph, second is an oblique photograph of the physical miniature, third shows the paired centre pipes, fourth is a behind-the-scenes production view establishing how this same narrow structure stands against the processing plant. These are geometry/material references, not images to copy or remove watermarks from. Create a new complete game asset following the actual structure closely.\nPreserve the very wide, low-spreading triangular silhouette: a tall tapered trapezoidal upright centre, two raised slim top tips with tiny warning fixtures, one enormous steeply diagonal flared buttress extending far left and one far right to the ground. Keep the wide open horizontal gap under the centre panel and the narrow lower crossbrace. The upright front has a large recessed chamfered rectangular ribbed-metal panel with vertical fine corrugations. Its central narrow tall opening holds the distinctive pair of curved metallic pipes joining a small manifold at the upper end, exactly as in the detail photo. The tower is narrow in depth, NOT a round chimney, not a skyscraper and not an entire factory. Both wide lateral buttress feet fully visible. Preserve the reference proportions and fine industrial panel lines, dark weathered desaturated grey fibreglass/metal appearance and subtle rust/grime. Do not copy missing miniature support artifacts or add unreferenced fantasy spires. Any concealed back depth should remain restrained and consistent with the thin physical reference.\nCamera: a single three-quarter orthographic-style view, 35 degrees above the horizontal ground, viewing the front and a little of the right-hand depth. The tower stays upright in the world. The wide front faces toward the bottom edge (world south). Render a clear front-dominant oblique view, not a flat frontal photograph; show the top surfaces of the feet, crossbrace and ledges. Neutral diffuse light, crisp high-detail realistic game asset readable at reduced scale. Entire structure centred with generous transparent margins; no cropping. Real transparent background; no scene, no ground, no added text, no rulers, no watermark, no people, no base slab, no surroundings, no projected shadow outside the object. Only one complete tower structure.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "Aliens-APS-01.jpg",
+          "kind": "reference",
+          "sha256": "ef89b84b3183a43e2ab270dc4764d9699d6467844769571181e7f536b88cf4b5"
+        },
+        {
+          "file": "Aliens-APS-02.jpg",
+          "kind": "reference",
+          "sha256": "7158045faaacf70acd92e12dbf8d38566f6524c14edb0e0c058d70e4eea0ecfd"
+        },
+        {
+          "file": "Aliens-APS-04.jpg",
+          "kind": "reference",
+          "sha256": "d835b4e662e265a438d6d8d883eb9466f29909137e1839805ba8e3e7f2dd603e"
+        },
+        {
+          "file": "aliens-APS-BTS_01.jpg",
+          "kind": "reference",
+          "sha256": "a14e15d3093a56b77eee813b861737ab5f979b3ba7a3f3c247a3d9ba07940c83"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "bounds32": [
+          19,
+          17,
+          1503,
+          1020
+        ],
+        "status": "review_pending",
+        "note": "Complete front-dominant oblique reconstruction. Paired pipes, corrugated panel, upper tips, long buttresses and lower crossbrace visible. Requested35-degree camera remains uncalibrated; rear depth interpreted."
+      },
+      "output": {
+        "originalFile": "exec-201b37ec-8b48-4711-8825-64d4fa8b49b3.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          19,
+          17,
+          1503,
+          1020
+        ],
+        "alphaCounts": {
+          "zero": 1170137,
+          "low1to31": 21473,
+          "atLeast32": 381254
+        },
+        "sha256": "1ce7fa11dffb3225d9957b09c1120173ee832f78195ccdf61bd55b78e4e000f0",
+        "bytes": 1729108,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png"
+      }
+    }
+  ],
+  "historicalReuses": [],
+  "plannedOutcomes": [
+    {
+      "id": "fr_snake_neca_2019",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019.png"
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_east",
+      "subjectId": "fr_snake_neca_2019",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png"
+    },
+    {
+      "id": "fr_bishop_copy__three_quarter_east",
+      "subjectId": "fr_bishop_copy",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png"
+    },
+    {
+      "id": "vehicle_m577__three_quarter_east",
+      "subjectId": "vehicle_m577",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v156/m577__three_quarter_east.png"
+    },
+    {
+      "id": "vehicle_ud4l__landed_three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v156/ud4l__landed_three_quarter_east.png"
+    },
+    {
+      "id": "prop_aps_cooling_tower__three_quarter",
+      "subjectId": "prop_aps_cooling_tower",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png"
+    }
+  ],
+  "deferredTargets": [
+    {
+      "subjectId": "fr_call_copy",
+      "projection": "three-quarter",
+      "status": "reference_images_not_retrieved",
+      "reason": "Existing primary Propstore lot text is searchable, but direct retrieval returns HTTP403. No source multiview photograph was obtained/inspected; no generation proposed from description alone."
+    }
+  ],
+  "summary": {
+    "toolCalls": 10,
+    "generatedOutputs": 8,
+    "technicalFailures": 2,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 6,
+    "historicalReusedPngs": 0,
+    "selectedPngs": 6,
+    "supersededOutputs": 2,
+    "rejectedQaOutputs": 0
+  }
+}

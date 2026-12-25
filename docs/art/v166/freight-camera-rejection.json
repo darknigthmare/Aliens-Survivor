@@ -1,0 +1,113 @@
+{
+  "source": "/workspace/scratch/2169bfb9f440/generated_images/exec-d7c65498-9aff-4477-9adb-9a987784b61b.png",
+  "sourcePixelsEdited": false,
+  "scale": 0.07582938388625593,
+  "drawWidth": 116.47393364928911,
+  "drawHeight": 77.64928909952607,
+  "anchorPx": [
+    768,
+    945
+  ],
+  "proposedGroundSpanPx": [
+    135,
+    1401
+  ],
+  "groundFootprintWorld": [
+    96,
+    96
+  ],
+  "groundFootprintScreen": [
+    96,
+    55.06333788970042
+  ],
+  "alphaMetrics": [
+    {
+      "theme": "Damier",
+      "zoom": 1,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 103206,
+        "changedPixels": 73,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol clair",
+      "zoom": 1,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 103206,
+        "changedPixels": 73,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol sombre",
+      "zoom": 1,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 103206,
+        "changedPixels": 0,
+        "maxRGBChannelDelta": 0
+      }
+    },
+    {
+      "theme": "Damier",
+      "zoom": 3,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53286,
+        "changedPixels": 622,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol clair",
+      "zoom": 3,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53286,
+        "changedPixels": 622,
+        "maxRGBChannelDelta": 1
+      }
+    },
+    {
+      "theme": "Sol sombre",
+      "zoom": 3,
+      "exteriorAfterOnePixelPadding": {
+        "samples": 53286,
+        "changedPixels": 0,
+        "maxRGBChannelDelta": 0
+      }
+    }
+  ],
+  "topFaceMarkersPx": {
+    "backY": [
+      130,
+      135
+    ],
+    "frontY": [
+      635,
+      650
+    ],
+    "meanWidth": 1160,
+    "approximateRatio": [
+      0.43103448275862066,
+      0.4482758620689655
+    ],
+    "caution": "2D visual estimates, not measured 3D or certified camera angle."
+  },
+  "status": "qa_rejected",
+  "renderer": "@napi-rs/canvas",
+  "images": [
+    "freight-camera-rejection.png"
+  ],
+  "schemaVersion": 1,
+  "version": 166,
+  "sourceSha256": "206be71dce437a1507d11c8df32005bc26bb33d1487b912f23d4287666fe570c",
+  "sourceIsRuntimeExport": false,
+  "reason": "The first camera correction became too low. Approximate top-plane depth/width of 0.43-0.45 is short relative to sin(35 degrees)=0.574. In the 96 by 96 ground composition, the rear witness looks perched because the apparent north-south span is too shallow. Alpha is not the reason for rejection.",
+  "estimatedScreenDepthShortfallPx": [
+    12.0,
+    13.7
+  ],
+  "estimateScope": "Visual 2D landmarks, not measured 3D or an angle certificate.",
+  "retainedReplacement": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png",
+  "evidenceOrigin": "Historical native placement proposal rendered from the unchanged discarded PNG. Only this annotated evidence board is preserved here, not the rejected source as a game asset.",
+  "proofSha256": "16f1069df093dd6923f51ed274b67c1a793a84a3b5e6282e27d129df11b408f0"
+}

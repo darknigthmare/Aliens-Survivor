@@ -1,0 +1,432 @@
+{
+  "version": 168,
+  "baseCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+  "reviewDate": "2026-12-14",
+  "status": "TWO_EXISTING_COLLECTOR_CASTES_REFERENCE_SUFFICIENT_FOR_CONTROLLED_WEST_RECONSTRUCTION",
+  "scope": "Source review only. Proposed west complements to existing Snake 2019 and Rhino 2020; does not certify generated output, runtime selection, scale, animation or geometric 1:1.",
+  "reviewer": "v168_references independent source research",
+  "method": [
+    "Read V167 source-screening and V151/V156/V160 historical generation/manifest evidence.",
+    "Checked exact editions against manufacturer pages; inspected six re-fetched manufacturer photos.",
+    "Compared existing east masters and manifest direction coverage.",
+    "Kept source photos and HTML outside the repository; recorded URLs, hashes and access outcomes."
+  ],
+  "screening": {
+    "priorReview": "docs/art/v167/source-screening.json",
+    "currentReview": "docs/art/v168/source-screening.json",
+    "priorLocalBlockedSubjectCount": 60,
+    "selectedExactIdsAbsentFromPriorLocalBlockList": true,
+    "semanticBoundary": "The selected NECA sculpt identities are established independently. This is not a renamed retry of a blocked film/game subject. Final central refresh and alias screening belong to the batch screening record.",
+    "crusherIdentityBoundary": "fr_fte_crusher is the 2021 Fireteam Elite candidate; it is distinct from blocked fr_crusher (Colonial Marines) and fr_dd_crusher / fr_dd_charger (Dark Descent). Its deferral here is a reference gap, not a newly invented refusal."
+  },
+  "subjects": [
+    {
+      "subjectId": "fr_snake_neca_2019",
+      "proposedId": "fr_snake_neca_2019__three_quarter_west",
+      "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+      "category": "Existing collector archive identity",
+      "decision": "SOURCE_SUFFICIENT_FOR_CONTROLLED_WEST_RECONSTRUCTION",
+      "missingCoverage": "Existing topdown and three-quarter views face east; both declare mirrorSafe:false and directionCoverage:[east_authored]. No separately authored west view in V156.",
+      "primaryPage": {
+        "url": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-13-godzilla-1963",
+        "httpStatus": 200,
+        "bytes": 394917,
+        "sha256": "2f6ed096aac4001d0ba8a423b17d44a7f987bbecd276d8dbd1675a77b0bb159f",
+        "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/snake-neca-page.html",
+        "identityEvidence": "Manufacturer shipping notice dated 18 February 2019; Kenner Tribute Series 13 includes Snake Alien. Its twelve-inch articulated tail is a product dimension, not canonical creature scale.",
+        "photoLinksObservedInDownloadedHtml": true,
+        "webRetrievalStatus": "Opened through web search and independently retrieved HTTP 200."
+      },
+      "primaryPhotos": [
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien1.jpg",
+          "filename": "Snake-Alien1.jpg",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceManifest": "data/individual-sprites-v156.json",
+          "httpStatus": 200,
+          "bytes": 295802,
+          "sha256": "6854097d3cdb798a007ab9cd45d4528b42fc4e6e568b8b182c2738aabc13cc8a",
+          "dimensions": [
+            1040,
+            1300
+          ],
+          "mode": "RGB",
+          "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/Snake-Alien1.jpg",
+          "visuallyInspected": true,
+          "view": "Complete frontal product photograph",
+          "visible": "Expanded skeletal fan; dark green-black ventral surfaces; paired pale tusks; complete articulated serpentine body and terminal tail blade.",
+          "occludedOrUncertain": "Cranium strongly foreshortened; rear fan surface hidden; rib and hook overlap prevents a robust exact count from this view alone."
+        },
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien2.jpg",
+          "filename": "Snake-Alien2.jpg",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceManifest": "data/individual-sprites-v156.json",
+          "httpStatus": 200,
+          "bytes": 297536,
+          "sha256": "2c0974baa349b3ff464c0150488a3034b7a86068a91f7f4963955a6e775ed58c",
+          "dimensions": [
+            1040,
+            1300
+          ],
+          "mode": "RGB",
+          "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/Snake-Alien2.jpg",
+          "visuallyInspected": true,
+          "view": "Complete front/side three-quarter product photograph",
+          "visible": "Cranial length, copper bony dorsal crest, open rib spaces, fan depth and a curved tail toward the camera.",
+          "occludedOrUncertain": "Far fan elements overlap; joint pose and tail bend are articulated toy choices, not a biological rig measurement."
+        },
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Snake-Alien3.jpg",
+          "filename": "Snake-Alien3.jpg",
+          "sourceWork": "NECA Kenner Tribute Series 13 (2019)",
+          "sourceManifest": "data/individual-sprites-v156.json",
+          "httpStatus": 200,
+          "bytes": 295014,
+          "sha256": "f84d5fda444143eec3ba1c8eb8863e2e526f6223340e8762db01cd2ebc5624d6",
+          "dimensions": [
+            1040,
+            1300
+          ],
+          "mode": "RGB",
+          "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/Snake-Alien3.jpg",
+          "visuallyInspected": true,
+          "view": "Complete rear product photograph",
+          "visible": "Copper-brown rear fan and spine, dark membranes, copper rib highlights, full segmented tail and terminal blade.",
+          "occludedOrUncertain": "Face and ventral details hidden; not a calibrated overhead or 35-degree image."
+        }
+      ],
+      "previousExports": [
+        {
+          "id": "fr_snake_neca_2019",
+          "subjectId": "fr_snake_neca_2019",
+          "projection": "topdown",
+          "path": "assets/enemies/individual_v156/fr_snake_neca_2019.png",
+          "sha256": "55f422bde323d005d7b5f70da4d6b9705a6cc1ef8994138a537bb8009655fea2",
+          "bytes": 1141665,
+          "dimensions": [
+            1774,
+            887
+          ],
+          "alphaBounds32": [
+            35,
+            115,
+            1683,
+            753
+          ],
+          "anchor": [
+            0.69,
+            0.5
+          ],
+          "widthFactor": 12,
+          "facing": "east",
+          "cameraElevation": 90,
+          "cameraElevationReference": "degrees_above_ground_requested",
+          "mirrorSafe": false,
+          "directionCoverage": [
+            "east_authored"
+          ]
+        },
+        {
+          "id": "fr_snake_neca_2019__three_quarter_east",
+          "subjectId": "fr_snake_neca_2019",
+          "projection": "three-quarter",
+          "path": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+          "sha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50",
+          "bytes": 1729592,
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "alphaBounds32": [
+            56,
+            25,
+            1435,
+            963
+          ],
+          "anchor": [
+            0.69,
+            0.9
+          ],
+          "widthFactor": 12,
+          "facing": "east",
+          "cameraElevation": 35,
+          "cameraElevationReference": "degrees_above_ground_requested",
+          "mirrorSafe": false,
+          "directionCoverage": [
+            "east_authored"
+          ]
+        }
+      ],
+      "reconstructionConstraints": [
+        "Preserve the elongated serpentine body and complete tail blade, raised cranial silhouette and broad skeletal fan.",
+        "Differentiate dark green-black ventral fan from copper-brown dorsal fan; rear source directly verifies the copper coloration.",
+        "Preserve pale lateral tusks and hooked lateral rib/fan elements; do not add humanoid arms or legs.",
+        "Author the west orientation from the observed volumes; do not promote a horizontal mirror to a newly authored view.",
+        "Use transparent background and enough space around all tail/fan extremities. A broad colored halo was initially suspected from a raw preview of the V156 east master. Inspection after correct alpha compositing on a blue background does not show that broad halo; do not treat hidden RGB in fully transparent pixels as a rendered defect."
+      ],
+      "perspectiveAndScaleLimits": [
+        "Manufacturer images are perspective photographs of an articulated toy, not a calibrated 35-degree turntable.",
+        "Tail bend, hidden hook roots and projected fan depth require interpretation.",
+        "Toy dimensions do not establish diegetic metric scale; existing game widthFactor 12 is a gameplay/display value.",
+        "This is a collector sculpt identity, not a new film appearance or a universal biological caste."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "previewInterpretationCorrection": {
+        "initialObservation": "Raw preview suggested a broad soft coloured halo around the V156 east image.",
+        "recheck": "Compared V156 east and V168 west attempts01/02/03 using RGBA alpha_composite against opaque blue. Source PNG bytes unchanged; derived QA images remain temporary.",
+        "outcome": "No broad halo visible in the correctly composited previews. Initial halo defect assertion withdrawn. Fully transparent pixels may carry RGB which the raw preview displayed.",
+        "diagnosticScope": "This does not certify every antialiased edge pixel or eliminate the need for real background checks."
+      }
+    },
+    {
+      "subjectId": "fr_rhino_neca_2020",
+      "proposedId": "fr_rhino_neca_2020__three_quarter_west",
+      "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+      "category": "Existing collector archive identity",
+      "decision": "SOURCE_SUFFICIENT_FOR_CONTROLLED_WEST_RECONSTRUCTION",
+      "missingCoverage": "Existing topdown and three-quarter views face east; both declare mirrorSafe:false and directionCoverage:[east_authored]. V160 explicitly states the absent west view falls back to tactical rendering.",
+      "primaryPage": {
+        "url": "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/",
+        "httpStatus": 200,
+        "bytes": 152873,
+        "sha256": "257d61a92fbbeb021a4d970e47752cb8de46ff7e25f8d08c2c43a469fbe43ec4",
+        "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/rhino-neca-page.html",
+        "identityEvidence": "Manufacturer product 51692, original orange-amber Rhino Alien; page gives April 2020 release. Not grey/green Version 2.",
+        "photoLinksObservedInDownloadedHtml": true,
+        "webRetrievalStatus": "Web parser returned InternalError; ordinary HTTP retrieval subsequently succeeded with 200 and exact image links."
+      },
+      "primaryPhotos": [
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516922.jpg",
+          "filename": "rhino_516922.jpg",
+          "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+          "sourceManifest": "data/generation-individual-sprites-v160.json",
+          "httpStatus": 200,
+          "bytes": 428593,
+          "sha256": "6f5f404a8e8a1f8d79e02f2dfd9a3670d22a78546884037bae7d74a8bb3a3ef2",
+          "dimensions": [
+            1300,
+            867
+          ],
+          "mode": "RGB",
+          "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/rhino_516922.jpg",
+          "visuallyInspected": true,
+          "view": "Complete three-quarter view with head pointing left",
+          "visible": "Broad arched cranial vault; forward nasal horn; shoulder/rib depth; orange-amber translucent body; four limbs; short rear tail ending in a blade.",
+          "occludedOrUncertain": "Near forearm crosses part of thorax; far limbs and some tube roots overlap."
+        },
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516923.jpg",
+          "filename": "rhino_516923.jpg",
+          "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+          "sourceManifest": "data/generation-individual-sprites-v160.json",
+          "httpStatus": 200,
+          "bytes": 391199,
+          "sha256": "a78f46d3c2e01307897f2b0df7d03ee4f08b1caa693d46fdff1b356cf6c0ea60",
+          "dimensions": [
+            1300,
+            867
+          ],
+          "mode": "RGB",
+          "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/rhino_516923.jpg",
+          "visuallyInspected": true,
+          "view": "Complete frontal product photograph",
+          "visible": "Three pairs of dorsal tubes around the cranial vault, four limbs, deep frontal head shield, exterior and inner jaws, original orange-amber material.",
+          "occludedOrUncertain": "Horn, tail and cranial length foreshortened; cannot derive exact side proportions from this frame."
+        },
+        {
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516924.jpg",
+          "filename": "rhino_516924.jpg",
+          "sourceWork": "NECA Kenner Tribute Rhino Alien (2020)",
+          "sourceManifest": "data/generation-individual-sprites-v160.json",
+          "httpStatus": 200,
+          "bytes": 481308,
+          "sha256": "a9f091b3a23ab5347a465319979c6d7eb58f6371fc36df14dd31c4ab0b200f05",
+          "dimensions": [
+            1300,
+            867
+          ],
+          "mode": "RGB",
+          "localReferenceOnly": "/workspace/scratch/2169bfb9f440/v168/references/rhino_516924.jpg",
+          "visuallyInspected": true,
+          "view": "Complete opposite side/three-quarter view with head pointing right",
+          "visible": "Long cranial arch, nasal horn, short tail and blade, shoulder/hip proportions and four distinct limbs.",
+          "occludedOrUncertain": "Far tube roots and some far-side details hidden; no complete rear or overhead surface coverage."
+        }
+      ],
+      "previousExports": [
+        {
+          "id": "fr_rhino_neca_2020",
+          "subjectId": "fr_rhino_neca_2020",
+          "projection": "topdown",
+          "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+          "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5",
+          "bytes": 1985479,
+          "dimensions": [
+            1774,
+            887
+          ],
+          "alphaBounds32": [
+            69,
+            70,
+            1708,
+            799
+          ],
+          "anchor": [
+            0.52,
+            0.5
+          ],
+          "widthFactor": 6.8,
+          "facing": "east",
+          "cameraElevation": 90,
+          "cameraElevationReference": "degrees_above_ground_requested",
+          "mirrorSafe": false,
+          "directionCoverage": [
+            "east_authored"
+          ]
+        },
+        {
+          "id": "fr_rhino_neca_2020__three_quarter_east",
+          "subjectId": "fr_rhino_neca_2020",
+          "projection": "three-quarter",
+          "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+          "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698",
+          "bytes": 1680757,
+          "dimensions": [
+            1402,
+            1122
+          ],
+          "alphaBounds32": [
+            150,
+            9,
+            1310,
+            1111
+          ],
+          "anchor": [
+            0.47,
+            0.91
+          ],
+          "widthFactor": 7.472203822541007,
+          "facing": "east",
+          "cameraElevation": 35,
+          "cameraElevationReference": "degrees_above_ground_requested",
+          "mirrorSafe": false,
+          "directionCoverage": [
+            "east_authored"
+          ]
+        }
+      ],
+      "reconstructionConstraints": [
+        "Use original orange-amber product 51692, with dark maroon/black biomechanical ridges; exclude grey/green Version 2.",
+        "Preserve massive arched cranial vault, forward horn, four articulated limbs, shoulder/hip mass and short bladed tail.",
+        "Three pairs of dorsal tubes are supported by the frontal product photograph; show only those anatomically visible in the chosen projection.",
+        "Photo 516922 directly constrains a head-left silhouette; photo 516924 constrains the opposite side and tail length.",
+        "Keep inner/exterior jaws and complete clawed feet; leave generous padding around tubes, horn, feet and tail.",
+        "Existing east export has only 9px top and 11px bottom clearance at alpha 32; this is a historical limitation, not a crop target for the new west view."
+      ],
+      "perspectiveAndScaleLimits": [
+        "No true rear or overhead manufacturer photograph was inspected; hidden rear geometry remains a reconstruction.",
+        "Manufacturer poses do not calibrate a requested 35-degree game camera.",
+        "Six tubes are independently separable in the existing topdown export; five are visible in existing east, with the remaining region occluded. This is historical output evidence, not proof of unseen details.",
+        "Toy measurements, game collision radius and render width are separate quantities; no biological 1:1 certification.",
+        "This is the original NECA 2020 collector interpretation, not a film biological caste."
+      ],
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false
+    }
+  ],
+  "deferred": [
+    {
+      "subjectId": "fr_fte_crusher",
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "status": "DEFERRED_REFERENCE_GAP",
+      "generationCallsByThisReviewer": 0,
+      "reason": "A newly inspectable third-party full-body render improves the silhouette lead, but its original game-asset provenance and edition date could not be verified and no second independent visible image was established. The V151 gameplay evidence was already blurred/occluded. Do not select or claim canonical 1:1 from this sole render.",
+      "historicalReview": "data/generation-individual-sprites-v151.json",
+      "inspectedThirdPartyPreview": {
+        "page": "https://www.deviantart.com/vertell/art/Xenomorph-Crusher-Aliens-Fireteam-Elite-1114533591",
+        "pageAccess": "Web parser InternalError; ordinary HTTP 403.",
+        "imageUrlReceiptLocalOnly": "/workspace/scratch/2169bfb9f440/v168/references/observed-preview-urls.json",
+        "filename": "fte_crusher_vertell_preview_0.jpg",
+        "bytes": 161302,
+        "dimensions": [
+          1280,
+          960
+        ],
+        "sha256": "4f03bd0545e12c8e315c63824fc0fda22afe63f255fbb086874d130d6eef1945",
+        "imageHttpStatus": 200,
+        "visuallyInspected": true,
+        "visible": "Full quadrupedal form; tall bilobed head shield; ribbed shield panels; thick shoulder/hip plates; long upward-curved segmented tail with blade.",
+        "limitations": [
+          "Third-party Gmod-style studio render. Asset edits, viewpoint, material changes and original source model unverified.",
+          "The initially suggested 2024 date and Cold Iron credit were NOT verified and are not adopted by this review.",
+          "Full body visible from one oblique view does not establish hidden dorsal geometry or matching 2021 edition."
+        ]
+      },
+      "researchOutcomes": [
+        {
+          "url": "https://www.artbully.co/aliens-fireteam-elite",
+          "status": "HTTP 200; 132206 bytes; public art/props/environment page inspected; no Crusher asset attribution established.",
+          "primary": true
+        },
+        {
+          "url": "https://www.aliensfireteamelite.com/en/",
+          "status": "HTTP 200; 38167 bytes; four generic screenshot links identified but not downloaded/visually inspected for Crusher.",
+          "primary": true
+        },
+        {
+          "url": "https://www.avpgalaxy.net/games/aliens-fireteam/gallery/concept-art/",
+          "status": "Index describes 341-render gallery; web parser InternalError, ordinary HTTP 403; no usable image acquired.",
+          "primary": false
+        },
+        {
+          "url": "https://sfmlab.com/project/b51489f9-2275-4a75-a546-81a758dca245/",
+          "status": "Anubis anti-bot page; no bypass, model or usable second image acquired. Search-index attribution alone not accepted as verified provenance.",
+          "primary": false
+        },
+        {
+          "url": "https://o3dlthumb.b-cdn.net/projectfile/BruteImage_thumb.detail.png",
+          "status": "Observed public thumbnail URL returned HTTP 404; no image inspected.",
+          "primary": false
+        },
+        {
+          "url": "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/632463031.jpg",
+          "status": "Historical V151 gameplay reference. Ordinary HTTP 403 this session, no new visual evidence; prior blur and Marine occlusion remain unresolved.",
+          "primary": false
+        },
+        {
+          "url": "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/",
+          "status": "Opened 2021-08-26 article. Text describes armour/charge behavior; images do not supply a Crusher body view.",
+          "primary": false
+        },
+        {
+          "url": "https://www.neoseeker.com/aliens-fireteam-elite/walkthrough/Recon",
+          "status": "Web parser InternalError; ordinary HTTP 403; no new visible reference.",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XcDO-pvweAQ",
+          "status": "Indexed 2021-08-23 gameplay lead, Crusher chapters 6:20 and 9:42. Frames not extracted or inspected, so not counted as visual corroboration.",
+          "primary": false
+        },
+        {
+          "url": "https://www.bradm3d.com/projects/04zdXV",
+          "status": "Primary Drone/Warrior asset portfolio only; does not establish Crusher. Those other blocked identities were not generation targets.",
+          "primary": true
+        }
+      ],
+      "editionExclusions": [
+        "Colonial Marines Crusher",
+        "Dark Descent Crusher/Charger",
+        "Fireteam Elite 2 (2026) results"
+      ],
+      "nextEvidenceNeeded": "A readable body/reference view verifiably from the 2021 game or its credited model artist, independent of the sole third-party preview; ideally side/front/rear coverage."
+    }
+  ],
+  "protectedReferenceImagesPublished": false,
+  "referenceFilesCommitted": false,
+  "generatedImagesByThisReviewer": 0,
+  "generatedOutputReview": "Source review remains separate from the independent output review in docs/art/v168/independent-visual-review.json; no final artistic certification."
+}

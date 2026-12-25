@@ -1,0 +1,130 @@
+{
+  "version": 157,
+  "date": "2026-12-14",
+  "subjectId": "fr_wy_recovery_tech",
+  "baseCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+  "status": "TARGETED_RUNTIME_TESTED",
+  "scope": "core.mjs mission simulation; no expedition combat change",
+  "changedFiles": [
+    {
+      "path": "prototype/franchise-roster.mjs",
+      "bytes": 24793,
+      "sha256": "45661073cef1fb0817f8e750517e3de6467f018a132a78e640bc595b2f7e731b"
+    },
+    {
+      "path": "prototype/franchise-art.mjs",
+      "bytes": 9943,
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    {
+      "path": "prototype/recovery-camera-v157.test.mjs",
+      "bytes": 8483,
+      "sha256": "6dd142f819aa933366a9d22e2f1aa1cfff9a4bf339ecef06446c8fa1c46a3a6c"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "data/content-archetypes.v142.json",
+      "bytes": 24892,
+      "sha256": "8edc98bf362cc18ef93f32dc4c940f67cfa9e2adcca26a4a538a1a3500cb71e2",
+      "unchangedFromHead": true
+    },
+    {
+      "path": "prototype/archetypes-v142.mjs",
+      "bytes": 17703,
+      "sha256": "291a02e8a07f7981a9dec2ed729004af03379d348f56828bc65c5f44ee23e02e",
+      "unchangedFromHead": true
+    }
+  ],
+  "runtimeDecision": {
+    "predicate": "rosterUsesCamera(type)",
+    "match": "fr_wy_recovery_tech",
+    "projectileCallback": "no-op only for this ID",
+    "squadStates": [
+      "rWindup",
+      "rTicks",
+      "rAngle",
+      "rReady"
+    ],
+    "saveSchemaChanged": false,
+    "statsChanged": false,
+    "addedRngCalls": 0,
+    "rangedTelegraph": "suppressed for this identity in franchise-art.mjs",
+    "roleClassification": "hostile_simulation / ORI"
+  },
+  "commands": [
+    {
+      "command": "node --test prototype/recovery-camera-v157.test.mjs prototype/human-squad.test.mjs prototype/franchise.test.mjs prototype/franchise-art-v149.test.mjs",
+      "exitCode": 0,
+      "tests": 35,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 10108.53696
+    },
+    {
+      "command": "git diff --check -- prototype/franchise-roster.mjs prototype/franchise-art.mjs prototype/recovery-camera-v157.test.mjs",
+      "exitCode": 0
+    }
+  ],
+  "observedMetrics": {
+    "cameraSolo": {
+      "ticks": 600,
+      "framingCycles": 3,
+      "enemyShots": 0,
+      "effects": 0,
+      "playerHp": 100,
+      "initialRng": 157,
+      "finalRng": 157
+    },
+    "commandoControl": {
+      "ticks": 91,
+      "projectileKind": "kinetic",
+      "damage": 7,
+      "playerHp": 93,
+      "distance": 200
+    },
+    "squad": {
+      "ticks": 305,
+      "technicianDisplacement": 173.80000000000655,
+      "initialRng": 158,
+      "finalRng": 158,
+      "role": "flank_left",
+      "midMovementReloadMatches": true,
+      "topdownAndThreeQuarterSnapshotsEqual": true
+    },
+    "resumeDuringWindup": {
+      "atRWindup": 1,
+      "comparedFurtherTicks": 240,
+      "projections": [
+        "topdown",
+        "three-quarter"
+      ],
+      "cameraNewShots": 0,
+      "commandoNewShotOnFirstTick": true
+    },
+    "renderer": {
+      "implementation": "drawFranchiseEnemy with instrumented Canvas context and ready image stubs",
+      "projections": [
+        "topdown",
+        "three-quarter"
+      ],
+      "cameraFramingAndIdleDrawCallsEqual": true,
+      "commandoKeepsRangedTelegraph": true,
+      "savedStateUnaffected": true
+    },
+    "ownerlessLegacyShot": {
+      "preserved": true,
+      "damage": 7,
+      "newCameraShots": 0
+    }
+  },
+  "limits": [
+    "Already serialized kinetic projectiles have no owner/type: retain them to avoid deleting legitimate shots. This change prevents future camera shots, including a save resumed one tick before release.",
+    "Contact damage 5 and hostile ORI squad classification remain historical gameplay. No neutrality or new gadget is introduced.",
+    "Generic tactical targeting still treats rWindup as urgency; generic escort evasion may still react. Parent explicitly kept this outside the narrow change.",
+    "A technician promoted to the lowest squad ID still follows the generic squad leader cycle and can coordinate its armed squadmates; no squad-role system was changed.",
+    "No browser/manual scene or full performance benchmark was executed by this child for this correction; root handles integration QA.",
+    "Sprite status remains GENERATED_REVIEW_PENDING; runtime fix does not certify 1:1 visual fidelity."
+  ]
+}

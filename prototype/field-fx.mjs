@@ -1,6 +1,10 @@
 import {consumeField, isFieldAlert, observeField} from "./field-cues.mjs";
 import {playFieldSound, refreshFieldSettings, setFieldAmbience} from "./field-audio.mjs";
 import {playPatternSound, drawPatternCue, PATTERN_TICKS} from "./pattern-audio.mjs";
+import {rememberVehicleCue} from "./world-vehicle-fx-v156.mjs";
+import {individualHeroMuzzle} from "./individual-sprites-v145.mjs";
+import {boucheHerosDebout} from "./heros-debout-v180.mjs";
+import {contextProjection,groundScale} from "./mission-projection.mjs";
 
 // Muzzle sockets are measured from the firing torso PNGs at nominal game size.
 // In expedition mode one contract sprite pixel represents 0.052 metres.
@@ -27,8 +31,13 @@ function glow(ctx,x,y,r,color,mid) {
   ctx.fillStyle = fill; ctx.fillRect(x-r,y-r,r*2,r*2);
 }
 function muzzle(ctx, e, progress, reduced) {
-  const [forward,side] = e.socket || sockets[e.id];
-  ctx.rotate(e.angle); ctx.translate(forward,side);
+  if(e.authoredMuzzle){
+    const {x,y,angle}=e.authoredMuzzle,sy=groundScale(contextProjection(ctx));
+    ctx.translate(x,y/sy);ctx.scale(1,1/sy);ctx.rotate(angle);
+  }else{
+    const [forward,side] = e.socket || sockets[e.id];
+    ctx.rotate(e.angle); ctx.translate(forward,side);
+  }
   const heavy = e.id === "cannon" ? 2.4 : 1;
   ctx.scale(heavy,heavy);
   if (e.id === "fire") {
@@ -163,7 +172,7 @@ function drawStationCue(ctx,e,t,reduced) {
 function drawCue(ctx,e,progress,reduced,unit) {
   ctx.save();ctx.translate(e.x,e.y);ctx.scale(unit,unit);
   ctx.globalAlpha *= 1-progress;
-  if (e.id.startsWith("pat_")) { ctx.rotate(e.angle); drawPatternCue(ctx,e.id.slice(4),progress,reduced,e.tick); }
+  if (e.id.startsWith("pat_")) { if(e.authoredMuzzle)ctx.translate(0,e.authoredMuzzle.hauteur/groundScale(contextProjection(ctx))); ctx.rotate(e.angle); drawPatternCue(ctx,e.id.slice(4),progress,reduced,e.tick); }
   else if (Object.hasOwn(stationTicks,e.id)) drawStationCue(ctx,e,progress,reduced);
   else if (Object.hasOwn(hiveTicks,e.id)) drawHiveCue(ctx,e,progress,reduced);
   else if (sockets[e.id]) muzzle(ctx,e,progress,reduced);
@@ -184,6 +193,7 @@ export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
   for (const e of consumeField(run)) {
     // Le préavis de conduit passe par la radio déduite de l'état du terrain.
     if (e.zone !== run.zone || e.id==="packWarning" || (radioSent&&(e.id==="radio"||e.id===radioSent))) continue;
+    rememberVehicleCue(run,e);
     const dx=(e.x-listener.x)/unit, dy=(e.y-listener.y)/unit;
     const distance=Math.hypot(dx,dy);
     if (e.id.startsWith("pat_")) playPatternSound(e.id.slice(4),dx/270,1/(1+(distance/220)**2));
@@ -195,6 +205,10 @@ export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
     if (e.id === "smartgun" && run.crewId === "jenette_vasquez") e.socket=[33,8];
     if (e.id === "smartgun" && run.crewId === "mark_drake") e.socket=[33,6];
     if (e.id === "fire" && run.crewId === "ellen_ripley" && run.weaponId === "weapon_m240") e.socket=[25.9,1.8];
+    // v1.80 : tir de l'arme en main d'un héros debout ; l'attache est figée à l'instant du tir.
+    if (unit===1 && e.tick===run.p?.marineLastShot && e.angle===run.p.marineHeading && (sockets[e.id]||e.id.startsWith("pat_"))) {
+      const bouche=boucheHerosDebout(ctx,run);if(bouche)e.authoredMuzzle=bouche;
+    }
     if (visualTicks[e.id] && distance < 900) scene.cues.push(e);
   }
   scene.cues = scene.cues.filter(e=>run.tick-e.tick < visualTicks[e.id]);
@@ -203,25 +217,34 @@ export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
     const remaining = 48 - alerts.length;
     scene.cues = remaining ? scene.cues.filter(e=>!isFieldAlert(e.id)).slice(-remaining).concat(alerts) : alerts;
   }
-  for (const e of scene.cues) drawCue(ctx,e,(run.tick-e.tick)/visualTicks[e.id],reduced,unit);
+  for (const e of scene.cues) {
+    // Resolve an explicitly attributed primary shot only while the matching
+    // body is ready. The cue keeps its emission point and facing; moving or
+    // turning later never transports an old flash. Other pulse emitters keep
+    // their historic socket, sound, projectile and saved simulation untouched.
+    const authoredMuzzle=unit===1?individualHeroMuzzle(ctx,run,e):null;
+    drawCue(ctx,authoredMuzzle?{...e,authoredMuzzle}:e,(run.tick-e.tick)/visualTicks[e.id],reduced,unit);
+  }
 }
 
 const seeds=Float64Array.from({length:456},(_,i)=>speck(i));
 // Grounded, slanted rain confined to LV-426 exteriors. Screen-space streak lengths
 // stay short and the camera moves under the rain field instead of carrying it.
 export function drawHadleyRain(ctx, camera, time, sky) {
-  if (refreshFieldSettings()) return;
-  const {x,y,w,h,scale} = camera, width=w*scale, height=h*scale;
+  if (sky?.reduced || refreshFieldSettings()) return;
+  const {x,y,w,h,scale,verticalScale=1} = camera, width=w*scale, height=h*scale*verticalScale;
   const rain=sky?.rain??.5,drift=sky?.drift??time*64,angle=(sky?.velocity??64)/207;
   const wrap=(v,m)=>((v%m)+m)%m, n=Math.min(156,Math.ceil(width*height/3400));
-  ctx.save(); ctx.translate(x,y);ctx.scale(1/scale,1/scale);
+  // Les gouttes tombent dans l'air : longueur, angle et budget sont en pixels
+  // écran. Seules les rides d'impact ci-dessous appartiennent au sol oblique.
+  ctx.save(); ctx.translate(x,y);ctx.scale(1/scale,1/(scale*verticalScale));
   for(let layer=0;layer<2;layer++){
     ctx.lineWidth=layer?1:.75;
     ctx.strokeStyle="rgba(190,218,220,"+(.16+rain*(layer?.28:.15))+")";ctx.beginPath();
     for (let i=layer;i<n*(.22+.78*rain);i+=2) {
       const depth=.63+layer*.48+.26*seeds[i+300];
       const x1=wrap(seeds[i+1]*width-(drift+x*scale*.28)*depth,width+24)-12;
-      const y1=wrap(seeds[i+91]*height+(time*207-y*scale*.28)*depth,height+48)-24;
+      const y1=wrap(seeds[i+91]*height+(time*207-y*scale*verticalScale*.28)*depth,height+48)-24;
       const length=(4+7*seeds[i+26]+4*rain)*depth;
       ctx.moveTo(x1,y1);ctx.lineTo(x1-length*angle,y1+length);
     }
@@ -235,14 +258,14 @@ export function drawHadleyRain(ctx, camera, time, sky) {
       if(age>.42)continue;
       const id=Math.floor(phase)*47+i;
       const px=wrap(speck(id)*width-x*scale,width+12)-6;
-      const py=wrap(speck(id+37)*height-y*scale,height+12)-6;
+      const py=wrap(speck(id+37)*height-y*scale*verticalScale,height+12)-6;
       const r=1+age*8;
-      ctx.moveTo(px+r,py);ctx.ellipse(px,py,r,r*.44,0,0,tau*.87);
+      ctx.moveTo(px+r,py);ctx.ellipse(px,py,r,r*.44*verticalScale,0,0,tau*.87);
     }
     ctx.stroke();
   }
   ctx.restore();
 }
-export function fieldBed(active,exterior=false,interior="duct") {
-  setFieldAmbience(active ? (exterior ? "wind" : interior) : null);
+export function fieldBed(active,exterior=false,interior="duct",exteriorBed="wind") {
+  setFieldAmbience(active ? (exterior ? exteriorBed : interior) : null);
 }

@@ -29,8 +29,15 @@ import {newStretcher,restoreStretcher,stepStretcher,stretcherActive,stretcherSpe
 import {newSquad,restoreSquad,squadVehicle,stepSquad,nearbySquad,commandSquad} from "./world-squad.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
 import {HORDE,hordeState,stepHorde,validHorde,migrateHorde,hordeChoosing,onHordePad} from "./world-horde.mjs";
+import {restoreProgression} from "./world-progression.mjs";
 import {nearbyChest,openChest,validChestContext} from "./world-rewards.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
+import {validEnding,latchEnding} from "./world-ending.mjs";
+import {validFreeplay} from "./world-freeplay.mjs";
+import {restoreGenerator,stepGenerator,nearbyGenerator,generatorAction,generatorBlocked,generatorRam,generatorImpact} from "./world-generator.mjs";
+import {restoreAlert,stepAlert} from "./world-alert.mjs";
+import {validApres} from "./campagne-apres-v142.mjs";
+import {mondeQuartiersNouveau,mondeQuartiersValide,mondePorteBloque,mondePorteCoupe,mondeAcces,mondeProche,mondeGeste,stepMondeQuartiers} from "./monde-quartiers-v144.mjs";
 
 const RADIUS = 0.43;
 export const WARRIOR_METRES_PER_PIXEL = .048;
@@ -117,10 +124,13 @@ export function clearSight(zone,a,b) {
 function slide(zone,body,dx,dy,radius,s) {
   const clear=(x,y)=>!blocked(zone,x,y,radius)&&(!s?.freight||!freightBlocked(s,zone,x,y,radius))&&
     (!s?.defense||body===s.player||!defenseBlocked(s,zone,x,y,radius))&&
-    (!s?.incident||!incidentBlocked(s,zone,x,y,radius))&&(!s?.grid||!gridBlocked(s,zone,x,y,radius,body));
+    (!s?.incident||!incidentBlocked(s,zone,x,y,radius))&&!generatorBlocked(s,zone,x,y,radius,body)&&(!s?.grid||!gridBlocked(s,zone,x,y,radius,body))&&(!s?.mondeQuartiers||!mondePorteBloque(s,zone,x,y,radius));
   if (clear(body.x+dx,body.y)) body.x+=dx;
   if (clear(body.x,body.y+dy)) body.y+=dy;
 }
+
+// v1.44 : vue directe pour un coup porté ; une porte scellée du plan en quartiers coupe aussi les coups.
+const voit=(s,zone,a,b)=>clearSight(zone,a,b)&&!(s.mondeQuartiers&&mondePorteCoupe(s,zone,a,b));
 
 function operationsContacts(world) {
   if (!world.operations) return [];
@@ -147,13 +157,14 @@ export function beginWorld(world) {
     ...(world.id==="renaissance" ? {liftCalledAt:null,thermalSetAt:null} : {}),
     ...(world.survey ? {survey:{stormAt:null,scannedAt:-100,origin:null}} : {}),
     ...(world.operations ? {operations:{phase:"idle",elapsed:0}} : {}),
-    ...(world.horde ? {horde:hordeState()} : {}),
+    ...(world.horde ? {horde:hordeState()} : {}),...mondeQuartiersNouveau(world),
     shots:[],impacts:[],checked:[],visited:[zone],result:"playing",kills:0};
 }
 
 export function decodeWorld(text, world) {
   let s;
   try { s=JSON.parse(text); } catch { return null; }
+  if (s && Object.hasOwn(s,"viewProjection") && !["topdown","three-quarter"].includes(s.viewProjection)) return null;
   const num=Number.isFinite, point=p=>p && num(p.x) && num(p.y);
   if (!s || s.version!==1 || s.worldId!==world.id || !getZone(world,s.zone) || !point(s.player) ||
       ![s.player.heading,s.player.travelHeading,s.player.stride,s.hp,s.time,s.tick,s.cooldown,s.hurt,s.shotAt,s.kills].every(num) ||
@@ -231,7 +242,7 @@ export function decodeWorld(text, world) {
             distance(actor(s),world.extraction)>=HORDE.extractRadius) return null;
       } else if (h.hold!==HORDE.holdDuration) return null;
     } else if (h.hold===HORDE.holdDuration) return null;
-  } else if (Object.hasOwn(s,"horde")) return null;
+  } else if (!restoreProgression(world,s)) return null;
   if (s.trackerOn===undefined) s.trackerOn=false;
   if (typeof s.trackerOn!=="boolean" || (s.trackerOn && (s.seat!==-1 || world.survey || world.unarmed))) return null;
   // Access-policy provenance is assigned only after the complete world save has
@@ -246,6 +257,7 @@ export function decodeWorld(text, world) {
      !validFrontier(s,gridReserves(s)))return null;
   if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
      !restoreConvoy(world,s,pre141))return null;
+  if(!restoreGenerator(world,s)||!restoreAlert(world,s)||!validEnding(s)||!validFreeplay(s)||!validApres(world,s)||!mondeQuartiersValide(world,s))return null;
   s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;
@@ -344,6 +356,9 @@ export function nearbyAction(world,s) {
     if(bay)choices.push(bay);
     const building=s.colony&&nearbyColony(world,s);
     if(building)choices.push(building);
+    const main=s.career&&nearbyGenerator(world,s);
+    if(main)choices.push(main);
+    const quartier=s.mondeQuartiers&&mondeProche(world,s);if(quartier)choices.push(quartier);
   }
   if(s.frontier&&s.seat<0){
     const radio=nearbyFrontier(s);
@@ -355,8 +370,8 @@ export function nearbyAction(world,s) {
   }
   const civilian=nearbyCivilian(world,s);
   if(civilian)choices.push(civilian);
-  if (world.horde) {
-    if (!s.horde.hold && onHordePad(world,s)) return {...world.extraction,type:"hordeExtract",
+  if (s.horde) {
+    if (world.horde && !s.horde.hold && onHordePad(world,s)) return {...world.extraction,type:"hordeExtract",
       d:distance(pos,world.extraction),label:"Appeler le dropship · tenir 30 s"};
     const chest=nearbyChest(s,c=>clearSight(zone,pos,c));
     if (chest) choices.push({...chest,type:"hordeChest",label:"Ouvrir le coffre d’élite"});
@@ -373,7 +388,7 @@ export function nearbyAction(world,s) {
     choices.push(wait ? {...world.extraction,type:"locked",label:"Cabine en approche · "+Math.ceil(wait)+" s"} :
       {type:"extract",...world.extraction,...(s.career?{label:extractionLabel(world,s)}:{})});
   }
-  for (const portal of zone.portals) {
+  for (const portal of mondeAcces(world,s,zone)) {
     if(s.defense&&doorSealed(s,zone,portal)){
       choices.push({...portal,type:"unseal",label:"Décondamner le passage"});
       continue;
@@ -395,6 +410,8 @@ export function interact(world,s) {
   if(action?.type==="colony")return colonyAction(world,s,action.id);
   if(action?.type==="stretcher")return stretcherAction(world,s,action.id,action.memberId);
   if(action?.type==="grid")return gridAction(world,s,action.id);
+  if(action?.type==="generator")return generatorAction(world,s);
+  if(action?.type==="quartier")return mondeGeste(world,s,action);
   if(stretcherActive(s)&&["portal","extract","hordeExtract"].includes(action?.type))return "Terminez ou interrompez le portage.";
   if(action?.type==="frontier")return frontierAction(s);
   if(action?.type==="recovery")return recoveryAction(world,s,action.id);
@@ -517,7 +534,7 @@ function advanceHadleyWarrior(zone,s,enemy,d,dt) {
     }
     const projection=(p.x-enemy.x)*Math.cos(m.heading)+(p.y-enemy.y)*Math.sin(m.heading);
     if (d<=WARRIOR.reach*WARRIOR_METRES_PER_PIXEL && projection>=d*Math.cos(WARRIOR.halfAngle)-1e-8 &&
-        !s.hurt && clearSight(zone,enemy,p) && !defenseShields(s,zone,enemy,p)) {
+        !s.hurt && voit(s,zone,enemy,p) && !defenseShields(s,zone,enemy,p)) {
       s.hp=Math.max(0,s.hp-9);s.hurt=.9;
       if (!s.hp) s.result="lost";
     }
@@ -526,7 +543,7 @@ function advanceHadleyWarrior(zone,s,enemy,d,dt) {
   }
   const target=packTarget(zone,s,enemy,d);
   if(!target)return;
-  const close=d<=WARRIOR.triggerDistance*WARRIOR_METRES_PER_PIXEL&&clearSight(zone,enemy,p)&&!defenseShields(s,zone,enemy,p);
+  const close=d<=WARRIOR.triggerDistance*WARRIOR_METRES_PER_PIXEL&&voit(s,zone,enemy,p)&&!defenseShields(s,zone,enemy,p);
   const facing=close?p:target;
   enemy.heading=Math.atan2(facing.y-enemy.y,facing.x-enemy.x);
   m.heading=enemy.heading;
@@ -571,7 +588,7 @@ function advanceShots(s,zone,dt) {
   for (const shot of s.shots) {
     const end={x:shot.x+shot.vx*dt,y:shot.y+shot.vy*dt};
     shot.life-=dt;
-    if (!clearSight(zone,shot,end) || blocked(zone,end.x,end.y,0.02)) {
+    if (!clearSight(zone,shot,end) || blocked(zone,end.x,end.y,0.02) || s.mondeQuartiers&&mondePorteCoupe(s,zone,shot,end)) {
       signalField(s,"metal",shot.x,shot.y,Math.atan2(shot.vy,shot.vx));shot.life=0;continue;
     }
     const dx=end.x-shot.x,dy=end.y-shot.y,length=dx*dx+dy*dy;
@@ -611,9 +628,10 @@ export function stepWorld(world,s,input,dt) {
     if(s.driver)input=driverInput(world,s,input,dt);
     if(s.works?.phase==="secure"&&(input.turn||input.forward&&!input.brake))interruptWorks(s);
     const load=v.kind==="loader" && heldCrate(s);
-    const stride=v.stride, speed=Math.abs(v.speed),fuelBefore=v.maintenance.fuel;
+    const stride=v.stride, speed=Math.abs(v.speed),fuelBefore=v.maintenance.fuel,ram={speed:0};
     const bullet=stepVehicle(v,{forward:input.forward||0,turn:input.turn||0,fire:!!input.fire,
-      brake:!!input.brake,loaded:!!load||v.kind==="loader"&&!!worksLoad(s),...recoveryDrive(s)},dt,zone,groundBlocked(zone,s,v),s.vehicles);
+      brake:!!input.brake,loaded:!!load||v.kind==="loader"&&!!worksLoad(s),...recoveryDrive(s)},dt,zone,generatorRam(s,zone,v,groundBlocked(zone,s,v),ram),s.vehicles);
+    if(ram.speed)generatorImpact(s,ram.speed); // BL-LORE-32 : le choc abîme le générateur.
     pilotEconomy(s,v,fuelBefore);
     carryFreight(v,load||stowedFreight(s,v));
     if(v.kind==="loader" && Math.floor(stride/Math.PI)!==Math.floor(v.stride/Math.PI))
@@ -670,11 +688,11 @@ export function stepWorld(world,s,input,dt) {
     const pos=actor(s), d=distance(e,pos);
     e.moving=false;
     if (e.kind==="romulus_hugger") {
-      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b),!!zone.quietSector && !!input.quiet);
+      advanceRomulusHugger(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>voit(s,zone,a,b),!!zone.quietSector && !!input.quiet);
       continue;
     }
     if (e.kind==="swimmer" && zone.airWells) {
-      advanceSwimmer(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>clearSight(zone,a,b));
+      advanceSwimmer(zone,s,e,dt,(x,y,r)=>blocked(zone,x,y,r),(a,b)=>voit(s,zone,a,b));
       continue;
     }
     if ((world.site??world.id)==="hadley" && e.kind==="warrior" && !v) {
@@ -689,15 +707,15 @@ export function stepWorld(world,s,input,dt) {
         slide(zone,e,Math.cos(e.heading)*k,Math.sin(e.heading)*k,.32,s);
         e.moving=Math.hypot(e.x-oldX,e.y-oldY)>.0001;
       }
-      if(d<(v?2.8:1.2) && !s.hurt && !defenseShields(s,zone,e,pos)){
+      if(d<(v?2.8:1.2) && !s.hurt && !defenseShields(s,zone,e,pos) && voit(s,zone,e,pos)){
         if(v)damageVehicle(v,e,3,s);
         s.hp=Math.max(0,s.hp-(v?3:9));s.hurt=.9;if(!s.hp)s.result="lost";
       }
     }
   }
-  if (world.horde && s.result==="playing") {
+  if (s.horde && s.result==="playing") {
     const occupied=s.freight?(z,x,y,r=RADIUS)=>blocked(z,x,y,r)||freightBlocked(s,z,x,y,r):blocked;
-    s.tracers=stepHorde(world,s,dt,{blocked:occupied,clearSight});
+    s.tracers=stepHorde(world,s,dt,{blocked:occupied,clearSight,fire:!!input.fire});
   }
   if(s.defense&&s.result==="playing")stepDefense(world,s,dt);
   if(s.incident&&s.result==="playing")stepIncident(world,s,dt);
@@ -710,6 +728,10 @@ export function stepWorld(world,s,input,dt) {
   if(s.relief&&!s.medevac?.carrier&&s.result==="playing")stepConvoy(s,dt);
   if(world.horde&&s.result==="lost")s.horde.hold=0;
   if(s.base&&s.result==="playing")stepBase(world,s);
+  if(s.mondeQuartiers&&s.result==="playing")stepMondeQuartiers(world,s,dt);
+  if(s.career&&s.result==="playing")stepGenerator(world,s,dt);
+  if(s.career&&s.result==="playing")stepAlert(s,dt);
+  if(s.career&&s.result==="playing")latchEnding(s);
   if (s.result==="playing") advanceOperations(world,s,dt);
   if (s.result==="playing") advanceTracker(s,dt);
 }

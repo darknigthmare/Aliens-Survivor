@@ -1,0 +1,66 @@
+{
+  "version": 166,
+  "passed": true,
+  "validationMode": "complete_suite_with_targeted_recovery_of_one_SIGKILL_worker",
+  "files": 224,
+  "tests": 1951,
+  "pass": 1951,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "seconds": 125.00999999999999,
+  "sourcesStable": true,
+  "prototypeSha256Before": "3e2c397c88b6d83a03ccb23fce1c0412d2c134c389b6f95afa39fc7f4af54731",
+  "prototypeSha256After": "3e2c397c88b6d83a03ccb23fce1c0412d2c134c389b6f95afa39fc7f4af54731",
+  "initialRun": {
+    "path": "docs/art/v166/node-initial-run.json",
+    "version": 166,
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "prototype/*.test.mjs"
+    ],
+    "files": 224,
+    "exitCode": 1,
+    "seconds": 101.44,
+    "tests": 1937,
+    "pass": 1936,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "prototypeSha256Before": "3e2c397c88b6d83a03ccb23fce1c0412d2c134c389b6f95afa39fc7f4af54731",
+    "prototypeSha256After": "3e2c397c88b6d83a03ccb23fce1c0412d2c134c389b6f95afa39fc7f4af54731",
+    "sourcesStable": true,
+    "stdoutSha256": "989df2d7e67567597925ecef242396d8317c6e3ff4dd0366a185dcc458ceae89",
+    "failedWorker": "prototype/castes-v142.test.mjs",
+    "failureSignal": "SIGKILL"
+  },
+  "targetedRecovery": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "prototype/castes-v142.test.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 23.57,
+    "tests": 15,
+    "pass": 15,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "stdoutSha256": "f3e851b9110e105f2de060d9a6ace8be65fb3cef89f82c6ce87d9c4b032fe1bf",
+    "stderr": "",
+    "prototypeSha256Before": "3e2c397c88b6d83a03ccb23fce1c0412d2c134c389b6f95afa39fc7f4af54731",
+    "prototypeSha256After": "3e2c397c88b6d83a03ccb23fce1c0412d2c134c389b6f95afa39fc7f4af54731"
+  },
+  "allOtherInitialTestsPassed": true,
+  "limits": [
+    "The initial full run exited1 because one whole test worker was killed by SIGKILL while other memory-heavy jobs ran concurrently. Memory pressure is suspected, not kernel-confirmed.",
+    "Only the interrupted worker was replayed after the other jobs stopped; no source changed. Counts aggregate the1936 completed initial tests and the successfully recovered worker. This is not a claim that the first process exited0."
+  ]
+}

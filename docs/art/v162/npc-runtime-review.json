@@ -1,0 +1,906 @@
+{
+  "version": 162,
+  "passed": true,
+  "method": "Actual view.mjs mission terrain/actor/readout pass executed on @napi-rs/canvas with decoded local PNGs. Source images, raster cache origins and native transforms traced.",
+  "reproduction": {
+    "command": "node scripts/render_npc_v162.mjs [output-directory]",
+    "defaultOutput": "docs/art/v162/",
+    "dependency": "@napi-rs/canvas",
+    "dependencyResolution": "CODEX_PRIMARY_RUNTIME_NODE_MODULES, otherwise normal Node resolution"
+  },
+  "inputs": {
+    "mission": "mission_salvage",
+    "seed": 5,
+    "originalPositions": {
+      "medic": {
+        "x": 976,
+        "y": 304
+      },
+      "technician": {
+        "x": 848,
+        "y": 528
+      }
+    },
+    "projection": "three-quarter",
+    "baselineCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+    "runtimeSources": [
+      {
+        "path": "prototype/view.mjs",
+        "sha256": "2fca4e873c57ca95922199f08bc0780392f0cbc1b851bc0d6b3f1bcee88d50ed"
+      },
+      {
+        "path": "prototype/npc-art-v162.mjs",
+        "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+      },
+      {
+        "path": "prototype/contenu-lot3-v142.mjs",
+        "sha256": "45d30872e0ce9a656613208e75adaf8dded66ba04d6058f47e12699cd247d155"
+      },
+      {
+        "path": "prototype/contenu-lot4-v143.mjs",
+        "sha256": "311bc8e4d91cd15e6ab2ea22e89a17a47ecca89c75a686dca75e8beba821d097"
+      },
+      {
+        "path": "prototype/franchise-art.mjs",
+        "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+      },
+      {
+        "path": "prototype/individual-sprites-v145.mjs",
+        "sha256": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1"
+      }
+    ]
+  },
+  "sourceAssets": [
+    {
+      "id": "fr_wy_combat_synth__three_quarter_east",
+      "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+      "sha256": "00c531666746494b714b21994459ffce91e56272840d4fc0485a4e6cefc2e091"
+    },
+    {
+      "id": "pnj_technicien_poste__three_quarter_east",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sha256": "63afc6ae860fd7ce75a65bf1c6a2e8808c20dcb962ec6902cba66207a9b850d4"
+    },
+    {
+      "id": "pnj_technicien_poste__three_quarter_west",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_west.png",
+      "sha256": "597160cfb7a0e02a06c418b07203595006fb028315259edbbea00ca795a3ca1c"
+    },
+    {
+      "id": "pnj_medecin_colonie__three_quarter_east",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sha256": "320c89beca587fa8704e81ddc96ad948501c58e1b9e7a233bd2bb279c3ed8aa3"
+    },
+    {
+      "id": "pnj_medecin_colonie__three_quarter_west",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+      "sha256": "ec048f9ad8146015733c400a6db8be30ad086106cd15a3f5c83cda5004b9f13a"
+    }
+  ],
+  "stature": {
+    "reference": "fr_colonial_agent__three_quarter_east",
+    "referenceAlphaBounds32": [
+      218,
+      37,
+      1020,
+      1274
+    ],
+    "targetUsefulHeight": 62.92822966507178,
+    "note": "Display harmonization, not a canonical physical measurement.",
+    "scales": [
+      {
+        "id": "fr_wy_combat_synth__three_quarter_east",
+        "canvasWidth": 61.19298245614036,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 45.21850079744817,
+        "anchor": [
+          0.4316096747289408,
+          0.9211128048780488
+        ]
+      },
+      {
+        "id": "pnj_technicien_poste__three_quarter_east",
+        "canvasWidth": 60.84753820033957,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 27.302731903071468,
+        "anchor": [
+          0.4603836530442035,
+          0.90625
+        ]
+      },
+      {
+        "id": "pnj_technicien_poste__three_quarter_west",
+        "canvasWidth": 59.45701132263284,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 24.844005565170185,
+        "anchor": [
+          0.5054211843202668,
+          0.9211128048780488
+        ]
+      },
+      {
+        "id": "pnj_medecin_colonie__three_quarter_east",
+        "canvasWidth": 60.457489878542525,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 25.31247699668753,
+        "anchor": [
+          0.48206839032527105,
+          0.9260670731707317
+        ]
+      },
+      {
+        "id": "pnj_medecin_colonie__three_quarter_west",
+        "canvasWidth": 61.09388450884297,
+        "alphaHeight": 62.92822966507178,
+        "alphaWidth": 24.763659609088975,
+        "anchor": [
+          0.48748957464553794,
+          0.9283536585365854
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "file": "npc-salvage-waiting.png",
+      "mission": "mission_salvage",
+      "seed": 5,
+      "facing": "east",
+      "camera": {
+        "ox": 654,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "npcSpawnPointsUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "e2da8420ddba89fdc47f7023bf3331e1a1389c8349fb5960d0d83b7de3894eb6",
+      "playerPosition": {
+        "x": 1104,
+        "y": 448
+      },
+      "stagedEnemyInputOrder": [],
+      "crops": [
+        {
+          "x": 217,
+          "y": 74,
+          "width": 210,
+          "height": 132
+        },
+        {
+          "x": 89,
+          "y": 203,
+          "width": 210,
+          "height": 132
+        }
+      ],
+      "npcs": [
+        {
+          "id": "pnj_medecin_colonie__three_quarter_east",
+          "state": "attente",
+          "hp": 60,
+          "uses": null,
+          "oneDraw": true,
+          "support": {
+            "x": 322,
+            "y": 174.36724853515625
+          },
+          "body": {
+            "op": "drawImage",
+            "id": "pnj_medecin_colonie__three_quarter_east",
+            "destination": [
+              -29.144644828855363,
+              -61.264262053735756,
+              60.457489878542525,
+              66.1553183658447
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "pivot": {
+              "x": 322,
+              "y": 174.36724853515625
+            },
+            "rasterCache": true
+          },
+          "silhouetteTop": 114.46441452705906,
+          "label": {
+            "op": "fillText",
+            "args": [
+              "À SECOURIR",
+              0,
+              -70.90283400809719
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": null,
+          "outerReadoutGap": 8,
+          "order": null
+        },
+        {
+          "id": "pnj_technicien_poste__three_quarter_east",
+          "state": "attente",
+          "hp": null,
+          "uses": 3,
+          "oneDraw": true,
+          "support": {
+            "x": 194,
+            "y": 302.8483581542969
+          },
+          "body": {
+            "op": "drawImage",
+            "id": "pnj_technicien_poste__three_quarter_east",
+            "destination": [
+              -28.01321191541905,
+              -60.34005247723415,
+              60.84753820033957,
+              66.58212687143079
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 194,
+              "f": 302.8483581542969
+            },
+            "pivot": {
+              "x": 194,
+              "y": 302.8483581542969
+            },
+            "rasterCache": true
+          },
+          "silhouetteTop": 244.4367514248633,
+          "label": {
+            "op": "fillText",
+            "args": [
+              "ATELIER ×3",
+              0,
+              -69.41160672943357
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 194,
+              "f": 302.8483581542969
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": null,
+          "outerReadoutGap": 8,
+          "order": null
+        }
+      ]
+    },
+    {
+      "file": "npc-salvage-depth.png",
+      "mission": "mission_salvage",
+      "seed": 5,
+      "facing": "east",
+      "camera": {
+        "ox": 654,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "npcSpawnPointsUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "200afa275a0ff50ccd5bb5ffb731d58101a62b13255958287845385c59bc3a31",
+      "playerPosition": {
+        "x": 1104,
+        "y": 448
+      },
+      "stagedEnemyInputOrder": [
+        {
+          "field": "medic",
+          "side": "front",
+          "id": 7000,
+          "type": "fr_wy_combat_synth",
+          "x": 998,
+          "y": 326,
+          "r": 11,
+          "hp": 70,
+          "rTicks": 0,
+          "rWindup": 0
+        },
+        {
+          "field": "medic",
+          "side": "rear",
+          "id": 7001,
+          "type": "fr_wy_combat_synth",
+          "x": 954,
+          "y": 282,
+          "r": 11,
+          "hp": 70,
+          "rTicks": 0,
+          "rWindup": 0
+        },
+        {
+          "field": "technician",
+          "side": "front",
+          "id": 7002,
+          "type": "fr_wy_combat_synth",
+          "x": 870,
+          "y": 550,
+          "r": 11,
+          "hp": 70,
+          "rTicks": 0,
+          "rWindup": 0
+        },
+        {
+          "field": "technician",
+          "side": "rear",
+          "id": 7003,
+          "type": "fr_wy_combat_synth",
+          "x": 826,
+          "y": 506,
+          "r": 11,
+          "hp": 70,
+          "rTicks": 0,
+          "rWindup": 0
+        }
+      ],
+      "crops": [
+        {
+          "x": 217,
+          "y": 74,
+          "width": 210,
+          "height": 132
+        },
+        {
+          "x": 89,
+          "y": 203,
+          "width": 210,
+          "height": 132
+        }
+      ],
+      "npcs": [
+        {
+          "id": "pnj_medecin_colonie__three_quarter_east",
+          "state": "suit",
+          "hp": 30,
+          "uses": null,
+          "oneDraw": true,
+          "support": {
+            "x": 322,
+            "y": 174.36724853515625
+          },
+          "body": {
+            "op": "drawImage",
+            "id": "pnj_medecin_colonie__three_quarter_east",
+            "destination": [
+              -29.144644828855363,
+              -61.264262053735756,
+              60.457489878542525,
+              66.1553183658447
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "pivot": {
+              "x": 322,
+              "y": 174.36724853515625
+            },
+            "rasterCache": true
+          },
+          "silhouetteTop": 114.46441452705906,
+          "label": {
+            "op": "fillText",
+            "args": [
+              "PNJ",
+              0,
+              -83.90283400809719
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": {
+            "op": "strokeRect",
+            "args": [
+              -18.5,
+              -76.40283400809719,
+              37,
+              8
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 322,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "outerReadoutGap": 8,
+          "order": [
+            "rear synthetic",
+            "NPC",
+            "front synthetic",
+            "readout"
+          ]
+        },
+        {
+          "id": "pnj_technicien_poste__three_quarter_east",
+          "state": "service",
+          "hp": null,
+          "uses": 3,
+          "oneDraw": true,
+          "support": {
+            "x": 194,
+            "y": 302.8483581542969
+          },
+          "body": {
+            "op": "drawImage",
+            "id": "pnj_technicien_poste__three_quarter_east",
+            "destination": [
+              -28.01321191541905,
+              -60.34005247723415,
+              60.84753820033957,
+              66.58212687143079
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 194,
+              "f": 302.8483581542969
+            },
+            "pivot": {
+              "x": 194,
+              "y": 302.8483581542969
+            },
+            "rasterCache": true
+          },
+          "silhouetteTop": 244.4367514248633,
+          "label": {
+            "op": "fillText",
+            "args": [
+              "ATELIER ×3",
+              0,
+              -69.41160672943357
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 194,
+              "f": 302.8483581542969
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": null,
+          "outerReadoutGap": 8,
+          "order": [
+            "rear synthetic",
+            "NPC",
+            "front synthetic",
+            "readout"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "npc-salvage-west.png",
+      "mission": "mission_salvage",
+      "seed": 5,
+      "facing": "west",
+      "camera": {
+        "ox": 270,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "npcSpawnPointsUnchanged": true,
+      "saveUnchanged": true,
+      "saveHash": "ee5344ff77e24c4fc1e26b447e8d0c9323e85471080d030711c084846cdec2ee",
+      "playerPosition": {
+        "x": 720,
+        "y": 448
+      },
+      "stagedEnemyInputOrder": [
+        {
+          "field": "medic",
+          "side": "front",
+          "id": 7000,
+          "type": "fr_wy_combat_synth",
+          "x": 954,
+          "y": 326,
+          "r": 11,
+          "hp": 70,
+          "rTicks": 0,
+          "rWindup": 0
+        },
+        {
+          "field": "medic",
+          "side": "rear",
+          "id": 7001,
+          "type": "fr_wy_combat_synth",
+          "x": 998,
+          "y": 282,
+          "r": 11,
+          "hp": 70,
+          "rTicks": 0,
+          "rWindup": 0
+        },
+        {
+          "field": "technician",
+          "side": "front",
+          "id": 7002,
+          "type": "fr_wy_combat_synth",
+          "x": 826,
+          "y": 550,
+          "r": 11,
+          "hp": 70,
+          "rTicks": 0,
+          "rWindup": 0
+        },
+        {
+          "field": "technician",
+          "side": "rear",
+          "id": 7003,
+          "type": "fr_wy_combat_synth",
+          "x": 870,
+          "y": 506,
+          "r": 11,
+          "hp": 70,
+          "rTicks": 0,
+          "rWindup": 0
+        }
+      ],
+      "crops": [
+        {
+          "x": 601,
+          "y": 74,
+          "width": 210,
+          "height": 132
+        },
+        {
+          "x": 473,
+          "y": 203,
+          "width": 210,
+          "height": 132
+        }
+      ],
+      "npcs": [
+        {
+          "id": "pnj_medecin_colonie__three_quarter_west",
+          "state": "suit",
+          "hp": 10,
+          "uses": null,
+          "oneDraw": true,
+          "support": {
+            "x": 706,
+            "y": 174.36724853515625
+          },
+          "body": {
+            "op": "drawImage",
+            "id": "pnj_medecin_colonie__three_quarter_west",
+            "destination": [
+              -29.782631772659478,
+              -62.06201111907484,
+              61.09388450884297,
+              66.85169013811674
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 706,
+              "f": 174.36724853515625
+            },
+            "pivot": {
+              "x": 706,
+              "y": 174.36724853515625
+            },
+            "rasterCache": true
+          },
+          "silhouetteTop": 114.44530676501503,
+          "label": {
+            "op": "fillText",
+            "args": [
+              "PNJ",
+              0,
+              -83.92194177014122
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 706,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": {
+            "op": "strokeRect",
+            "args": [
+              -18.5,
+              -76.42194177014122,
+              37,
+              8
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 706,
+              "f": 174.36724853515625
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "outerReadoutGap": 8,
+          "order": [
+            "rear synthetic tactical fallback",
+            "NPC",
+            "front synthetic tactical fallback",
+            "readout"
+          ]
+        },
+        {
+          "id": "pnj_technicien_poste__three_quarter_west",
+          "state": "epuise",
+          "hp": null,
+          "uses": 0,
+          "oneDraw": true,
+          "support": {
+            "x": 578,
+            "y": 302.8483581542969
+          },
+          "body": {
+            "op": "drawImage",
+            "id": "pnj_technicien_poste__three_quarter_west",
+            "destination": [
+              -30.050833078828603,
+              -59.928105240535274,
+              59.45701132263284,
+              65.06054950399857
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 578,
+              "f": 302.8483581542969
+            },
+            "pivot": {
+              "x": 578,
+              "y": 302.8483581542969
+            },
+            "rasterCache": true
+          },
+          "silhouetteTop": 244.50709558459084,
+          "label": {
+            "op": "fillText",
+            "args": [
+              "ATELIER FERMÉ",
+              0,
+              -69.34126256970603
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 578,
+              "f": 302.8483581542969
+            },
+            "color": "#e8eef2",
+            "lineWidth": 1
+          },
+          "gauge": null,
+          "outerReadoutGap": 8,
+          "order": [
+            "rear synthetic tactical fallback",
+            "NPC",
+            "front synthetic tactical fallback",
+            "readout"
+          ]
+        }
+      ]
+    }
+  ],
+  "parity": {
+    "baselineCommit": "737d9081276a389dc6bc49d575c38b01e3e4c529",
+    "pixelsIdentical": true,
+    "cases": [
+      {
+        "subject": "pnj_medecin_colonie",
+        "state": "attente",
+        "mode": "dorsal",
+        "pixelsIdentical": true,
+        "sha256": "8203f1889bbdec7a29da7d1ea3a89d16bea438470dec36740df79108b1140cda"
+      },
+      {
+        "subject": "pnj_medecin_colonie",
+        "state": "attente",
+        "mode": "west-pending",
+        "pixelsIdentical": true,
+        "sha256": "9bc0dbf925acb5654fc19fefd187aacb6c45030dd3e27ef55b9cde8f3a10faae"
+      },
+      {
+        "subject": "pnj_medecin_colonie",
+        "state": "attente",
+        "mode": "east-pending",
+        "pixelsIdentical": true,
+        "sha256": "9bc0dbf925acb5654fc19fefd187aacb6c45030dd3e27ef55b9cde8f3a10faae"
+      },
+      {
+        "subject": "pnj_medecin_colonie",
+        "state": "suit",
+        "mode": "dorsal",
+        "pixelsIdentical": true,
+        "sha256": "e82a9618a7472681427f9d78dc3dc5673aa852ea990aa95e61dacc1f40fe6c59"
+      },
+      {
+        "subject": "pnj_medecin_colonie",
+        "state": "suit",
+        "mode": "west-pending",
+        "pixelsIdentical": true,
+        "sha256": "96888a5ed395c50ceedcfad904f8a7195b53cb64c7ee33274b97f8087c81f91a"
+      },
+      {
+        "subject": "pnj_medecin_colonie",
+        "state": "suit",
+        "mode": "east-pending",
+        "pixelsIdentical": true,
+        "sha256": "96888a5ed395c50ceedcfad904f8a7195b53cb64c7ee33274b97f8087c81f91a"
+      },
+      {
+        "subject": "pnj_technicien_poste",
+        "state": "attente",
+        "mode": "dorsal",
+        "pixelsIdentical": true,
+        "sha256": "2a7e306ae4bf4216399e349373d5ebe4dc0b615578058be13551e01a4e465a6f"
+      },
+      {
+        "subject": "pnj_technicien_poste",
+        "state": "attente",
+        "mode": "west-pending",
+        "pixelsIdentical": true,
+        "sha256": "3be28bab07b4602612db8e2945e56c6ea1743217f92162a1968c68d8f070502b"
+      },
+      {
+        "subject": "pnj_technicien_poste",
+        "state": "attente",
+        "mode": "east-pending",
+        "pixelsIdentical": true,
+        "sha256": "3be28bab07b4602612db8e2945e56c6ea1743217f92162a1968c68d8f070502b"
+      },
+      {
+        "subject": "pnj_technicien_poste",
+        "state": "service",
+        "mode": "dorsal",
+        "pixelsIdentical": true,
+        "sha256": "2a7e306ae4bf4216399e349373d5ebe4dc0b615578058be13551e01a4e465a6f"
+      },
+      {
+        "subject": "pnj_technicien_poste",
+        "state": "service",
+        "mode": "west-pending",
+        "pixelsIdentical": true,
+        "sha256": "3be28bab07b4602612db8e2945e56c6ea1743217f92162a1968c68d8f070502b"
+      },
+      {
+        "subject": "pnj_technicien_poste",
+        "state": "service",
+        "mode": "east-pending",
+        "pixelsIdentical": true,
+        "sha256": "3be28bab07b4602612db8e2945e56c6ea1743217f92162a1968c68d8f070502b"
+      },
+      {
+        "subject": "pnj_technicien_poste",
+        "state": "epuise",
+        "mode": "dorsal",
+        "pixelsIdentical": true,
+        "sha256": "cb74e2ece6a46e78aaa08d496a4f731c429baf72e4ef2ab7176f75e83d8c5569"
+      },
+      {
+        "subject": "pnj_medecin_colonie",
+        "state": "mort",
+        "mode": "dorsal",
+        "pixelsIdentical": true,
+        "sha256": "256ba2083706328153f8c520628ccf2a94dd1e381b3d831a0c6c044f7795ffdf"
+      },
+      {
+        "subject": "pnj_medecin_colonie",
+        "state": "suit",
+        "mode": "west-failed",
+        "pixelsIdentical": true,
+        "sha256": "96888a5ed395c50ceedcfad904f8a7195b53cb64c7ee33274b97f8087c81f91a"
+      },
+      {
+        "subject": "pnj_technicien_poste",
+        "state": "service",
+        "mode": "east-failed",
+        "pixelsIdentical": true,
+        "sha256": "3be28bab07b4602612db8e2945e56c6ea1743217f92162a1968c68d8f070502b"
+      },
+      {
+        "subject": "fr_wy_combat_synth",
+        "state": "active",
+        "mode": "dorsal",
+        "pixelsIdentical": true,
+        "sha256": "3a3494f4750f0758e7dfe8d13c48c20f3a24f09861f1d1b2c6a61c0a98cf7c5f"
+      },
+      {
+        "subject": "fr_wy_combat_synth",
+        "state": "active",
+        "mode": "west-missing",
+        "pixelsIdentical": true,
+        "sha256": "89e6e1694117f94d1fcf1febed551b19d69c5abff4c784efa091989db6aab518"
+      },
+      {
+        "subject": "fr_wy_combat_synth",
+        "state": "active",
+        "mode": "east-pending",
+        "pixelsIdentical": true,
+        "sha256": "c02852c6fec4e22e8fe32683a8c10978c084b1281df91680a2c146fe32dc2d5e"
+      },
+      {
+        "subject": "fr_wy_combat_synth",
+        "state": "active",
+        "mode": "east-failed",
+        "pixelsIdentical": true,
+        "sha256": "c02852c6fec4e22e8fe32683a8c10978c084b1281df91680a2c146fe32dc2d5e"
+      }
+    ]
+  },
+  "files": [
+    "npc-salvage-waiting.png",
+    "npc-salvage-depth.png",
+    "npc-salvage-west.png"
+  ],
+  "limits": [
+    "Native staged snapshots; no browser, network, mobile or human playtest.",
+    "The seed-5 mission grid, props, doors and original NPC support points are preserved. The player is repositioned for the camera; escort/service/critical states are staged without simulation ticks.",
+    "Four existing combat synthetics are inserted solely to verify painter depth. Their input order starts with the foreground actor for each pair; no mission encounter or gameplay rule is added.",
+    "The actual mission pass uses direct real terrain and actor renderers, with inert unrelated effects/pickups and no DOM HUD, darkness or input loop. It stops after the body/annotation queues.",
+    "Player art retains the existing layered renderer. Each new NPC has two authored static flanks. The combat synthetic has only its delivered east flank; its west direction remains the real procedural fallback. No flank is mirrored or borrowed.",
+    "Native pixel parity imports pinned V161 drawing-module sources with current dependencies and compares only dorsal and unsupported/unavailable oblique paths, not the whole old application.",
+    "The PNG camera angle and sole anchors are visual estimates. These ORI designs have no measured 3D or film 1:1 certification."
+  ]
+}

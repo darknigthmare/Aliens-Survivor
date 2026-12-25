@@ -1,0 +1,208 @@
+{
+  "builds": {
+    "results": [
+      {
+        "command": [
+          "python3",
+          "scripts/build_web.py"
+        ],
+        "exitCode": 0,
+        "seconds": 1.332,
+        "output": ""
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Accueil.html",
+          "--entry",
+          "accueil.html"
+        ],
+        "exitCode": 0,
+        "seconds": 2.95,
+        "output": "builds/Aliens-Survivor-Accueil.html — 130 modules, 174 ressources de module\n"
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Marine.html",
+          "--entry",
+          "galerie-marine.html"
+        ],
+        "exitCode": 0,
+        "seconds": 2.616,
+        "output": "builds/Aliens-Survivor-Marine.html — 81 modules, 209 ressources de module\n"
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Creatures.html",
+          "--entry",
+          "galerie-creatures.html"
+        ],
+        "exitCode": 0,
+        "seconds": 0.116,
+        "output": "builds/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n"
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Individuels.html",
+          "--entry",
+          "galerie-individuels.html"
+        ],
+        "exitCode": 0,
+        "seconds": 1.937,
+        "output": "builds/Aliens-Survivor-Individuels.html — 8 modules, 157 ressources de module\n"
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor.html",
+          "--entry",
+          "index.html"
+        ],
+        "exitCode": 0,
+        "seconds": 2.282,
+        "output": "builds/Aliens-Survivor.html — 128 modules, 647 ressources de module\n"
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/build_standalone.py",
+          "builds/Aliens-Survivor-Expeditions.html",
+          "--entry",
+          "expedition.html"
+        ],
+        "exitCode": 0,
+        "seconds": 3.146,
+        "output": "builds/Aliens-Survivor-Expeditions.html — 180 modules, 416 ressources de module\n"
+      }
+    ],
+    "passed": true,
+    "files": [
+      {
+        "name": "Aliens-Survivor-Accueil.html",
+        "entry": "accueil.html",
+        "bytes": 176854839
+      },
+      {
+        "name": "Aliens-Survivor-Marine.html",
+        "entry": "galerie-marine.html",
+        "bytes": 170266346
+      },
+      {
+        "name": "Aliens-Survivor-Creatures.html",
+        "entry": "galerie-creatures.html",
+        "bytes": 6289732
+      },
+      {
+        "name": "Aliens-Survivor-Individuels.html",
+        "entry": "galerie-individuels.html",
+        "bytes": 165808765
+      },
+      {
+        "name": "Aliens-Survivor.html",
+        "entry": "index.html",
+        "bytes": 243081905
+      },
+      {
+        "name": "Aliens-Survivor-Expeditions.html",
+        "entry": "expedition.html",
+        "bytes": 217310566
+      }
+    ]
+  },
+  "assetIdentity": {
+    "passed": true,
+    "checks": [
+      {
+        "build": "web",
+        "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+        "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31"
+      },
+      {
+        "build": "web",
+        "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+        "sha256": "75ad588dfd87be589710fb4cc988130cbcfcb56e1c0427ec8c1b7655c32f9428"
+      },
+      {
+        "build": "web",
+        "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+        "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3"
+      },
+      {
+        "build": "web",
+        "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+        "sha256": "37603044ef0fee0d9fd05a393fb0a1f173cf6c712da900344bea96e3a52429de"
+      },
+      {
+        "build": "Aliens-Survivor.html",
+        "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+        "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31"
+      },
+      {
+        "build": "Aliens-Survivor.html",
+        "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+        "sha256": "75ad588dfd87be589710fb4cc988130cbcfcb56e1c0427ec8c1b7655c32f9428"
+      },
+      {
+        "build": "Aliens-Survivor.html",
+        "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+        "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3"
+      },
+      {
+        "build": "Aliens-Survivor.html",
+        "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+        "sha256": "37603044ef0fee0d9fd05a393fb0a1f173cf6c712da900344bea96e3a52429de"
+      },
+      {
+        "build": "Aliens-Survivor-Expeditions.html",
+        "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+        "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31"
+      },
+      {
+        "build": "Aliens-Survivor-Expeditions.html",
+        "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+        "sha256": "75ad588dfd87be589710fb4cc988130cbcfcb56e1c0427ec8c1b7655c32f9428"
+      },
+      {
+        "build": "Aliens-Survivor-Expeditions.html",
+        "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+        "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3"
+      },
+      {
+        "build": "Aliens-Survivor-Expeditions.html",
+        "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+        "sha256": "37603044ef0fee0d9fd05a393fb0a1f173cf6c712da900344bea96e3a52429de"
+      },
+      {
+        "build": "Aliens-Survivor-Individuels.html",
+        "path": "assets/enemies/individual_v148/fr_neomorph__three_quarter_east.png",
+        "sha256": "effbd9b6d39849c02143c46b93762e11d52dedbce8e704c802f58bfa3aca5f31"
+      },
+      {
+        "build": "Aliens-Survivor-Individuels.html",
+        "path": "assets/enemies/individual_v148/fr_dd_guardian__three_quarter_east.png",
+        "sha256": "75ad588dfd87be589710fb4cc988130cbcfcb56e1c0427ec8c1b7655c32f9428"
+      },
+      {
+        "build": "Aliens-Survivor-Individuels.html",
+        "path": "assets/enemies/individual_v148/fr_dd_chestburster__three_quarter_east.png",
+        "sha256": "b8b32b888a52382df89647c70ec3513f8688fcff81f66f97da5ef15d95bba6a3"
+      },
+      {
+        "build": "Aliens-Survivor-Individuels.html",
+        "path": "assets/enemies/individual_v148/fr_dd_guardian.png",
+        "sha256": "37603044ef0fee0d9fd05a393fb0a1f173cf6c712da900344bea96e3a52429de"
+      }
+    ],
+    "pngs": 4,
+    "web": true,
+    "standalonePages": 3
+  }
+}

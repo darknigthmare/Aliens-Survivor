@@ -1,0 +1,39 @@
+{
+  "version": "1.69",
+  "baseCommit": "1e7af1d78674fe41b3b3af18d73e1fb4721b2d95",
+  "scope": "Seven independently authored static three-quarter views for four existing subjects: Apone east/west with M41A, original ship synthetic east/west with cattle prod, original unarmed colonist east/west, and NECA Mantis west. Historical identities and exports remain unchanged.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v168.json",
+    "sha256": "05732f10bfaefc6577861caf53089cde15049e36db58cd0740dcb92c2bf98b0d",
+    "totalPngCount": 824
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v169.json",
+    "sha256": "6506f212054bf96339c4371280e8accb18b3b8ebe5bad4f2fd45be060cded7ac",
+    "entryCount": 7,
+    "uniquePathCount": 7
+  },
+  "newPngCount": 7,
+  "newRuntimePngCount": 7,
+  "newInspectionPngCount": 0,
+  "totalPngCount": 831,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 7,
+  "aliasReuseCount": 0,
+  "authoredEastExportCount": 3,
+  "authoredWestExportCount": 4,
+  "catalogueEntryCount": 266,
+  "catalogueUniquePathCount": 253,
+  "catalogueSubjectCount": 176,
+  "newCatalogueSubjects": [],
+  "newGameplayIdentities": 0,
+  "subjectsInBatch": [
+    "arch_synth_2122",
+    "fr_mantis_neca_2016",
+    "pnj_colon_survivant",
+    "sergeant_apone"
+  ],
+  "supersededDefaultViews": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

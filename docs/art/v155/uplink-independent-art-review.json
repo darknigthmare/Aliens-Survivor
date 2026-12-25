@@ -1,0 +1,181 @@
+{
+  "version": "1.55",
+  "reviewedOn": "2026-12-14",
+  "reviewer": "/root/v155_castes",
+  "independentOfGeneration": true,
+  "scope": "Inspection des quatre photographies primaires et des deux PNG retenus ; aucun changement de pixel ou de code.",
+  "sourcePage": {
+    "url": "https://propstore.com/product/aliens-1986/lot-13-uplink-tower-model-miniature/",
+    "webRef": "turn910556051view0",
+    "inspected": true,
+    "identity": "Maquette de la tour de liaison de Hadley pour Aliens (1986), lot13 Propstore.",
+    "boundary": "L’objet photographié est une maquette conservée avec usure et réparations. Les dimensions indiquées par la page sont celles de cette maquette, pas la taille diégétique de la tour."
+  },
+  "referenceImages": [
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/references_v155/environment/uplink_full_1.jpg",
+      "dimensions": [
+        1920,
+        2338
+      ],
+      "mode": "RGB",
+      "sha256": "be9a14e65c6b6eefcd9513345abafa2a5a1433db8c0495a9ea30da7ec945adeb",
+      "bytes": 1719660,
+      "inspected": true
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/references_v155/environment/uplink_full_3.jpg",
+      "dimensions": [
+        1920,
+        2326
+      ],
+      "mode": "RGB",
+      "sha256": "0ad7baeecaba9a2824c3193418040511871a90df0564af68f35f48be490244c5",
+      "bytes": 1520347,
+      "inspected": true
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/references_v155/environment/uplink_full_4.jpg",
+      "dimensions": [
+        1920,
+        2431
+      ],
+      "mode": "RGB",
+      "sha256": "12d38abf73cee83494ce96934c9f729f7829dd03eeed35da15feb97e715a4f2c",
+      "bytes": 1653758,
+      "inspected": true
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/references_v155/environment/uplink_full_5.jpg",
+      "dimensions": [
+        1920,
+        2343
+      ],
+      "mode": "RGB",
+      "sha256": "96e9446b6667c8bd79e207791173a8d1edc68518f1e677975d6ae24cb559b554",
+      "bytes": 1351603,
+      "inspected": true
+    }
+  ],
+  "decision": "KEEP_BOTH_AS_GENERATED_REVIEW_PENDING",
+  "metricScaleCertified": false,
+  "projectionAnglesCertified": false,
+  "oneToOneCertified": false,
+  "runtimeVerificationPerformedByReviewer": false,
+  "entries": [
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-6ce26f85-3cca-49da-a118-4cfa1a4a63fa.png",
+      "dimensions": [
+        1141,
+        1378
+      ],
+      "mode": "RGBA",
+      "sha256": "36848b88f57afb3bba98841a729ffb73365b64e59b726cddc9c174d4772a1514",
+      "bytes": 1961491,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "boundsAlpha32": [
+        45,
+        21,
+        1084,
+        1347
+      ],
+      "transparentPixels": 828465,
+      "alphaAtLeast245Pixels": 677380,
+      "lowAlphaVisiblePixels": 36081,
+      "edgeAlphaMax": 1,
+      "projection": "three-quarter",
+      "inspected": true,
+      "decision": "KEEP_WITH_LIMITATIONS",
+      "status": "GENERATED_REVIEW_PENDING",
+      "findings": [
+        "Vue avant oblique lisible avec profondeur des nacelles, volume du pivot, quatre supports et treillis.",
+        "Rapport global tête large / socle plus étroit et empilement vertical proche des photographies3/4. Les panneaux et grilles principales restent à leur place.",
+        "La pose ne constitue pas un relevé orthographique ni une preuve d’inclinaison35degrés."
+      ],
+      "limitations": [
+        "Usure et microdétails légèrement plus contrastés et homogénéisés ; exactitude des petits mécanismes non certifiée.",
+        "Aucun photogramme de film n’a été comparé directement ; fidélité à la maquette photographiée seulement."
+      ],
+      "interiorAlphaSpotCheck": {
+        "box": [
+          430,
+          300,
+          550,
+          480
+        ],
+        "range": [
+          252,
+          254
+        ],
+        "mean": 252.88337962962962,
+        "interpretation": "Panneau central quasi opaque ; légère transparence numérique conservée sans retouche."
+      }
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-b6d80c62-0de3-4dbe-a964-b62059f01773.png",
+      "dimensions": [
+        1380,
+        1140
+      ],
+      "mode": "RGBA",
+      "sha256": "a3deb9d749f6f2f78c998358496e3cb2d3eeaee957bdf23b9bfdf3ad7226b2a8",
+      "bytes": 2213730,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "boundsAlpha32": [
+        41,
+        85,
+        1337,
+        1072
+      ],
+      "transparentPixels": 709092,
+      "alphaAtLeast245Pixels": 809454,
+      "lowAlphaVisiblePixels": 13211,
+      "edgeAlphaMax": 1,
+      "projection": "topdown",
+      "inspected": true,
+      "decision": "KEEP_WITH_LIMITATIONS",
+      "status": "GENERATED_REVIEW_PENDING",
+      "findings": [
+        "Disposition radiale des quatre supports visible autour de l’ensemble supérieur ; le fût central vertical est correctement occulté.",
+        "Deux volumes arrière, nacelles latérales et panneau avant lisibles dans une reconstruction de dessus ; aucun long pied central frontal ne prolonge le dessin.",
+        "Le panneau incliné reste visible parce qu’il appartient à la tête basculée de la maquette ; les photographies ne suffisent pas à certifier toutes les occlusions du vrai zénith."
+      ],
+      "limitations": [
+        "Reconstruction de surfaces et d’occlusions à partir de vues obliques ; pas de photographie zénithale primaire.",
+        "Foreshortening du panneau central, articulation arrière et longueur projetée des supports restent non mesurés.",
+        "Le dessin est utilisable comme pose tactique de dessus, sans affirmer un angle exact90degrés."
+      ],
+      "interiorAlphaSpotCheck": {
+        "box": [
+          610,
+          710,
+          750,
+          850
+        ],
+        "range": [
+          252,
+          253
+        ],
+        "mean": 252.8916836734694,
+        "interpretation": "Panneau central quasi opaque ; légère transparence numérique conservée sans retouche."
+      }
+    }
+  ],
+  "sharedFindings": [
+    "Deux cylindres sur la petite plaque supérieure, panneau central plein encadré de grilles, deux grandes nacelles latérales et pieds à treillis sont reconnaissables.",
+    "Palette brun-gris, métal terni et usure cohérents en grands traits. Les motifs de corrosion, de peinture écaillée et plusieurs détails fins restent reconstruits.",
+    "Les PNG ont un fond réellement transparent, des silhouettes entières et des marges visibles. Aucun socle photographique ni ombre de sol ajouté."
+  ],
+  "integrationConditions": [
+    "Garder le statut GENERATED_REVIEW_PENDING et les références de la maquette.",
+    "Ne pas convertir les dimensions de la maquette en dimensions du bâtiment.",
+    "Vérifier séparément le pivot au sol, la taille et la lisibilité de l’objectif en jeu.",
+    "Ne pas présenter les deux poses statiques comme un panorama, un modèle3D ou des angles caméra étalonnés."
+  ]
+}

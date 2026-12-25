@@ -1,0 +1,58 @@
+{
+  "version": 155,
+  "method": "Deterministic colored noise, filtered impulses, original oscillators; equal-power loop overlap; 24 kHz mono PCM16.",
+  "recipe": "prototype/weather-audio-v155.mjs",
+  "tracks": [
+    {
+      "id": "hadleyWind",
+      "path": "assets/audio/v155/hadley-wind.wav",
+      "format": "PCM16_LE",
+      "channels": 1,
+      "rate": 24000,
+      "frames": 144000,
+      "seconds": 6,
+      "bytes": 288044,
+      "peak": 0.41998291015625,
+      "rms": 0.09411664817320649,
+      "dc": -5.849202473958333e-8,
+      "loopSeam": 0,
+      "sha256": "59611ed45d3e75c52cd36f75e50a0a74ac1ebdbcd299b096a0f233684e757147",
+      "status": "ORI_SYNTHESIZED_RUNTIME",
+      "filmAudio": false
+    },
+    {
+      "id": "hadleyRain",
+      "path": "assets/audio/v155/hadley-rain.wav",
+      "format": "PCM16_LE",
+      "channels": 1,
+      "rate": 24000,
+      "frames": 144000,
+      "seconds": 6,
+      "bytes": 288044,
+      "peak": 0.41998291015625,
+      "rms": 0.11131287801825432,
+      "dc": -2.6490953233506943e-8,
+      "loopSeam": 0,
+      "sha256": "91621a4a5ada5ee96517764692afca2c1ad1765c279636285523cfbf6ab3a753",
+      "status": "ORI_SYNTHESIZED_RUNTIME",
+      "filmAudio": false
+    },
+    {
+      "id": "dropshipWash",
+      "path": "assets/audio/v155/dropship-wash.wav",
+      "format": "PCM16_LE",
+      "channels": 1,
+      "rate": 24000,
+      "frames": 144000,
+      "seconds": 6,
+      "bytes": 288044,
+      "peak": 0.439971923828125,
+      "rms": 0.10613237084822438,
+      "dc": 2.6702880859375e-8,
+      "loopSeam": 0,
+      "sha256": "dcbebd24c7374f0bd9dfdd4c9b2745263bc8f31f3b9c6e9d2764e314eee37984",
+      "status": "ORI_SYNTHESIZED_RUNTIME",
+      "filmAudio": false
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "version": 158,
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Every retained V158 entry at 620 and 350 pixels; exact PNG count and same-batch Call alias, category/batch/projection controls, active-view round trip for Call copy and camera operator, explicit historical view access, actual mission links, dimensions, dorsal rotation and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "annalee_call__topdown_v158",
+    "fr_call_copy__topdown_v158",
+    "fr_wy_recovery_tech__topdown_v158",
+    "fr_f97_auriga_soldier__three_quarter_east"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 4,
+    "newPngs": 3,
+    "sameBatchAliases": 1,
+    "historicalReuses": 0,
+    "newPaths": [
+      "assets/characters/individual_v158/annalee_call__topdown.png",
+      "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png"
+    ],
+    "reuse": {
+      "id": "fr_call_copy__topdown_v158",
+      "reuseOf": "annalee_call__topdown_v158",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b"
+    }
+  },
+  "catalog": "209 entrées · 196 fichiers · 168 sujets",
+  "activeReplacements": [
+    {
+      "subjectId": "annalee_call",
+      "previous": "annalee_call",
+      "active": "annalee_call__topdown_v158"
+    },
+    {
+      "subjectId": "fr_call_copy",
+      "previous": "fr_call_copy",
+      "active": "fr_call_copy__topdown_v158"
+    },
+    {
+      "subjectId": "fr_wy_recovery_tech",
+      "previous": "fr_wy_recovery_tech",
+      "active": "fr_wy_recovery_tech__topdown_v158"
+    }
+  ],
+  "results": [
+    {
+      "id": "annalee_call__topdown_v158",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "projection": "topdown",
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingLabel": "0°",
+      "headingDisabled": false,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : absente · secours tactique. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées. Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "projection": "topdown",
+      "sameBatchAlias": true,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingLabel": "0°",
+      "headingDisabled": false,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_wy_recovery_tech__topdown_v158",
+      "width": 620,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "projection": "topdown",
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingLabel": "0°",
+      "headingDisabled": false,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "projection": "three-quarter",
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.28",
+      "headingLabel": "Pose dessinée · est",
+      "headingDisabled": true,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "annalee_call__topdown_v158",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "projection": "topdown",
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingLabel": "0°",
+      "headingDisabled": false,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : absente · secours tactique. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées. Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "projection": "topdown",
+      "sameBatchAlias": true,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6",
+      "headingLabel": "0°",
+      "headingDisabled": false,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Rencontres aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_wy_recovery_tech__topdown_v158",
+      "width": 350,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "projection": "topdown",
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.85",
+      "headingLabel": "0°",
+      "headingDisabled": false,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "180°",
+          "disabled": false,
+          "renderChanged": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Les orientations affichées proviennent d’une seule image.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=topdown",
+          "note": "Escouades aléatoires après 0 min 45. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "projection": "three-quarter",
+      "sameBatchAlias": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.1",
+      "headingLabel": "Pose dessinée · est",
+      "headingDisabled": true,
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "158",
+      "projection": "topdown",
+      "selectedIds": [
+        "annalee_call__topdown_v158",
+        "fr_call_copy__topdown_v158",
+        "fr_wy_recovery_tech__topdown_v158"
+      ]
+    },
+    {
+      "batch": "158",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "fr_f97_auriga_soldier__three_quarter_east"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "npc",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": [
+    {
+      "tested": true,
+      "subject": "fr_call_copy",
+      "from": "fr_call_copy__topdown_v158",
+      "to": "fr_call_copy__three_quarter_east",
+      "backTo": "fr_call_copy__topdown_v158",
+      "activeOnReturn": true
+    },
+    {
+      "tested": true,
+      "subject": "fr_wy_recovery_tech",
+      "from": "fr_wy_recovery_tech__topdown_v158",
+      "to": "fr_wy_recovery_tech__three_quarter_east",
+      "backTo": "fr_wy_recovery_tech__topdown_v158",
+      "activeOnReturn": true
+    },
+    {
+      "tested": true,
+      "subject": "fr_f97_auriga_soldier",
+      "from": "fr_f97_auriga_soldier",
+      "to": "fr_f97_auriga_soldier__three_quarter_east",
+      "backTo": "fr_f97_auriga_soldier",
+      "activeOnReturn": true
+    }
+  ],
+  "historicalAccess": [
+    {
+      "id": "annalee_call",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+      "explicitSelectionPreserved": true,
+      "runtimeNotice": "Vue historique conservée ; la mission utilise la tenue actuelle."
+    },
+    {
+      "id": "fr_call_copy",
+      "path": "assets/characters/individual_v145/annalee_call.png",
+      "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+      "explicitSelectionPreserved": true,
+      "runtimeNotice": "Vue historique conservée ; la mission utilise la tenue actuelle."
+    },
+    {
+      "id": "fr_wy_recovery_tech",
+      "path": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+      "sha256": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63",
+      "explicitSelectionPreserved": true,
+      "runtimeNotice": "Vue historique conservée ; la mission utilise la tenue actuelle."
+    }
+  ],
+  "missingView": {
+    "tested": true,
+    "subject": "annalee_call",
+    "text": "Zénithale : fichier disponible. Trois quarts : absente · secours tactique. Les orientations affichées proviennent d’une seule image."
+  },
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture, no real save accessed.",
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        1034
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        1034
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this automated report.",
+  "passed": true
+}

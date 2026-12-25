@@ -1,0 +1,32 @@
+{
+  "version": "1.44",
+  "bible": ["docs/bible/179_ECART_GENRE_SURVIVOR.md", "docs/bible/180_V143_MECANIQUES_GENRE.md"],
+  "decision": "Carte retournée : le même lieu après la purge, pénombre, ennemis plus résistants (forme la plus simple). Panneau propre du largage de réquisition.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "browser_status": "captures_only",
+  "modules": ["prototype/carte-retournee-v144.mjs", "prototype/largage-panneau-v144.mjs"],
+  "tests": ["prototype/carte-retournee-v144.test.mjs"],
+  "retournee": {
+    "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+    "rule": "Après une victoire de Survie (Hadley ou Derelict, hors défi quotidien), relancer le même contrat avec la même graine et le même équipement, en pénombre et à alerte de départ relevée. Bilan à part : crédits versés, partie comptée ; ni meilleur score, ni déblocage, ni progression.",
+    "activation": ["bouton « Relancer ce lieu, retourné » au bilan de victoire", "paramètre d'adresse &retournee=1"],
+    "reused": {
+      "penombre": {"source": "prototype/rules.mjs DIRECTIVES panne + prototype/sensing.mjs inDarkness", "effect": "obscurité, portée de détection ×0,7 hors lumière, fusées 2× plus fréquentes"},
+      "resistance": {"source": "prototype/dynamic-alert.mjs ALERT.enemyHp", "value": 0.08, "effect": "+8 % de PV par niveau d'alerte pour les nouveaux contacts ; le niveau d'alerte garde aussi ses autres effets (apparitions, XP, crédits, score)"}
+    },
+    "new_values": {"alerteEnPlus": {"value": 1, "status": "PROVISOIRE", "note": "jamais joué ; plafonné par MAX_ALERT"}},
+    "save": {"fields": ["retournee"], "legacy": "Une sauvegarde antérieure reçoit retournee = null."}
+  },
+  "largage_panneau": {
+    "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+    "rule": "Le choix de la caisse a son titre et son texte ; Renouveler, Passer et Écarter sont cachés et leurs touches (R, X, B, rechargement manette) refusées. Manette : haut/bas et bouton du bas. Clavier : flèches, 1 à 3, Entrée.",
+    "relais": "La bible 180 §9 constate que le largage ne demande pas un relais activé ; le code demande seulement d'être à portée du relais (callRange), activé ou non. Inchangé."
+  },
+  "limits": [
+    "Rien n'a été joué ; seules des captures ont été regardées.",
+    "Le marqueur du panneau du largage n'est pas sauvegardé : une partie reprise pendant ce choix montre le panneau ordinaire.",
+    "Avec trois directives déjà choisies sans la panne, la dernière cède sa place.",
+    "Le registre v1.43 (verrouillé par son validateur) déclare encore la carte retournée non codée."
+  ]
+}

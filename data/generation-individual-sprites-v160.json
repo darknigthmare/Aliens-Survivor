@@ -1,0 +1,965 @@
+{
+  "version": 160,
+  "baseCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+  "date": "2026-12-14",
+  "scope": "Rhino NECA 2020 static dorsal/oblique pair in Archives and original colonial-agent oblique continuity; Panther dorsal inspection only after concurrent projection refusal. Catalogue coverage and three legacy film renderers audited separately.",
+  "referencePolicy": "Exact submitted prompts and inspected source hashes; original output bytes preserved. Photographs are reference-only and not redistributed. Refusals remain explicit, with no post-refusal retry.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_panther_neca_2022",
+        "url": "https://store.necaonline.com/products/aliens-7-scale-action-figure-ultimate-kenner-tribute-panther-alien",
+        "role": "Galerie fabricant NECA du Panther Alien Ultimate Kenner Tribute; origine des quatre photos sélectionnées.",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "sourcePublisher": "NECA",
+        "referenceKind": "primary_manufacturer_product_page",
+        "sha256": "c463ffa7639cd8593653ffc029a7af9d402c92337560985cb2206dd3fa68da9e",
+        "bytes": 567802,
+        "reviewed": true,
+        "retrieval": "Public standard HTTP retrieval recorded in the existing V160 research dossier; no new request during catalog compilation."
+      },
+      {
+        "subjectId": "fr_panther_neca_2022",
+        "url": "https://necaonline.com/2021/08/aliens-7-scale-action-figure-kenner-tribute-panther-alien/",
+        "role": "Annonce fabricant NECA; attribution au Panther Alien Kenner Tribute, réf. 51715, tableau produit January 2022 et drone dorsal détachable.",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "sourcePublisher": "NECA",
+        "referenceKind": "primary_manufacturer_product_page",
+        "sha256": "a15f4d5d4ea647b69fea3e1888e9967bd5386b562c000f7b6e1af7642514b816",
+        "bytes": 166730,
+        "reviewed": true,
+        "retrieval": "Public standard HTTP retrieval recorded in the existing V160 research dossier; no new request during catalog compilation."
+      },
+      {
+        "subjectId": "fr_rhino_neca_2020",
+        "url": "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/",
+        "role": "Annonce et galerie fabricant NECA; attribution au Rhino Alien Kenner Tribute, réf. 51692, édition ambre/orange originale, tableau produit April 2020; origine des trois photos sélectionnées.",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "sourcePublisher": "NECA",
+        "referenceKind": "primary_manufacturer_product_page",
+        "sha256": "d94edcd62aa8b6e4e235f6e5bcebb13d56d37befec639f8e90ca089ab8ea2dc1",
+        "bytes": 152874,
+        "reviewed": true,
+        "retrieval": "Public standard HTTP retrieval recorded in the existing V160 research dossier; no new request during catalog compilation."
+      }
+    ],
+    "images": [
+      {
+        "id": "Panther2",
+        "filename": "Panther2.jpg",
+        "url": "https://store.necaonline.com/cdn/shop/files/Panther2.jpg?v=1745615805&width=1500",
+        "sourcePage": "https://store.necaonline.com/products/aliens-7-scale-action-figure-ultimate-kenner-tribute-panther-alien",
+        "sourcePublisher": "NECA",
+        "photoAttribution": "Photographie produit publiée dans la galerie officielle du fabricant NECA. Aucun crédit de photographe individuel n’est établi dans le dossier.",
+        "sha256": "d36037a8b5c7656948c3ed0bbe9311de7181d62e255ffad27b1e440ba024780b",
+        "bytes": 330952,
+        "dimensions": [
+          1333,
+          1333
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_panther_neca_2022",
+        "exactIdentity": "Panther Alien — NECA Ultimate Kenner Tribute, réf. 51715, édition rouge/ivoire/cuivre-or",
+        "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "inspected": true,
+        "inspectionMethod": "view_image, inspection visuelle directe",
+        "inspectedBy": "/root/v160_castes",
+        "inspectedOn": "2026-12-14",
+        "selectedInGeneration": true,
+        "selectedInAttempts": [
+          "v160-panther-topdown-1",
+          "v160-panther-three-quarter-1"
+        ],
+        "referenceKind": "primary_manufacturer_product_photo",
+        "role": "Corps complet en quatre appuis, dirigé à droite, trois quarts légèrement élevé; crâne, doigts, pieds, queue complète et proportions lisibles.",
+        "imageLinkPresentInSourceHtml": true,
+        "metadataVerifiedLocally": true
+      },
+      {
+        "id": "Panther3",
+        "filename": "Panther3.jpg",
+        "url": "https://store.necaonline.com/cdn/shop/files/Panther3.jpg?v=1734615133&width=3000",
+        "sourcePage": "https://store.necaonline.com/products/aliens-7-scale-action-figure-ultimate-kenner-tribute-panther-alien",
+        "sourcePublisher": "NECA",
+        "photoAttribution": "Photographie produit publiée dans la galerie officielle du fabricant NECA. Aucun crédit de photographe individuel n’est établi dans le dossier.",
+        "sha256": "d9c3f844f1b8343a1d12fbbc638f8cb639607392769d5c783f3b02313371cf28",
+        "bytes": 812674,
+        "dimensions": [
+          3000,
+          2000
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_panther_neca_2022",
+        "exactIdentity": "Panther Alien — NECA Ultimate Kenner Tribute, réf. 51715, édition rouge/ivoire/cuivre-or",
+        "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "inspected": true,
+        "inspectionMethod": "view_image, inspection visuelle directe",
+        "inspectedBy": "/root/v160_castes",
+        "inspectedOn": "2026-12-14",
+        "selectedInGeneration": true,
+        "selectedInAttempts": [
+          "v160-panther-topdown-1",
+          "v160-panther-three-quarter-1"
+        ],
+        "referenceKind": "primary_manufacturer_product_photo",
+        "role": "Profil droit presque complet; longueur relative du tronc, bras, cuisses et queue, coloris rouge/ivoire/cuivre. Drone dorsal attaché.",
+        "imageLinkPresentInSourceHtml": true,
+        "metadataVerifiedLocally": true
+      },
+      {
+        "id": "Panther8",
+        "filename": "Panther8.jpg",
+        "url": "https://store.necaonline.com/cdn/shop/files/Panther8.jpg?v=1745615805&width=3000",
+        "sourcePage": "https://store.necaonline.com/products/aliens-7-scale-action-figure-ultimate-kenner-tribute-panther-alien",
+        "sourcePublisher": "NECA",
+        "photoAttribution": "Photographie produit publiée dans la galerie officielle du fabricant NECA. Aucun crédit de photographe individuel n’est établi dans le dossier.",
+        "sha256": "ebcabcc18b3f857b4696ec1a35e5d0b9a4df3fc3854d445b42e2824d7f74b170",
+        "bytes": 502861,
+        "dimensions": [
+          2000,
+          1333
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_panther_neca_2022",
+        "exactIdentity": "Panther Alien — NECA Ultimate Kenner Tribute, réf. 51715, édition rouge/ivoire/cuivre-or",
+        "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "inspected": true,
+        "inspectionMethod": "view_image, inspection visuelle directe",
+        "inspectedBy": "/root/v160_castes",
+        "inspectedOn": "2026-12-14",
+        "selectedInGeneration": true,
+        "selectedInAttempts": [
+          "v160-panther-topdown-1",
+          "v160-panther-three-quarter-1"
+        ],
+        "referenceKind": "primary_manufacturer_product_photo",
+        "role": "Trois quarts arrière gauche élevé, dos, drone rouge aplati, colonne vertébrale et queue complète; main avant éloignée partiellement occultée par le décor.",
+        "imageLinkPresentInSourceHtml": true,
+        "metadataVerifiedLocally": true
+      },
+      {
+        "id": "Panther5",
+        "filename": "Panther5.jpg",
+        "url": "https://store.necaonline.com/cdn/shop/files/Panther5.jpg?v=1745615805&width=1500",
+        "sourcePage": "https://store.necaonline.com/products/aliens-7-scale-action-figure-ultimate-kenner-tribute-panther-alien",
+        "sourcePublisher": "NECA",
+        "photoAttribution": "Photographie produit publiée dans la galerie officielle du fabricant NECA. Aucun crédit de photographe individuel n’est établi dans le dossier.",
+        "sha256": "247c68d0363c0f7136e70d1e8923c4a86e6c665883b19ea9a0818aa7106156f1",
+        "bytes": 307088,
+        "dimensions": [
+          1333,
+          2000
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_panther_neca_2022",
+        "exactIdentity": "Panther Alien — NECA Ultimate Kenner Tribute, réf. 51715, édition rouge/ivoire/cuivre-or",
+        "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "inspected": true,
+        "inspectionMethod": "view_image, inspection visuelle directe",
+        "inspectedBy": "/root/v160_castes",
+        "inspectedOn": "2026-12-14",
+        "selectedInGeneration": true,
+        "selectedInAttempts": [
+          "v160-panther-topdown-1",
+          "v160-panther-three-quarter-1"
+        ],
+        "referenceKind": "primary_manufacturer_product_photo",
+        "role": "Face relevée, thorax et symétrie des bras; extrémités complètes mais rocher masquant partiellement un appui. Référence complémentaire, pas autorité de projection.",
+        "imageLinkPresentInSourceHtml": true,
+        "metadataVerifiedLocally": true
+      },
+      {
+        "id": "516922",
+        "filename": "rhino_516922.jpg",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516922.jpg",
+        "sourcePage": "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/",
+        "sourcePublisher": "NECA",
+        "photoAttribution": "Photographie produit publiée dans la galerie officielle du fabricant NECA. Aucun crédit de photographe individuel n’est établi dans le dossier.",
+        "sha256": "6f5f404a8e8a1f8d79e02f2dfd9a3670d22a78546884037bae7d74a8bb3a3ef2",
+        "bytes": 428593,
+        "dimensions": [
+          1300,
+          867
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_rhino_neca_2020",
+        "exactIdentity": "Rhino Alien — NECA Kenner Tribute, réf. 51692, édition originale orange/ambre translucide et brun-noir",
+        "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "inspected": true,
+        "inspectionMethod": "view_image, inspection visuelle directe",
+        "inspectedBy": "/root/v160_castes",
+        "inspectedOn": "2026-12-14",
+        "selectedInGeneration": true,
+        "selectedInAttempts": [
+          "v160-rhino-topdown-1",
+          "v160-rhino-three-quarter-1"
+        ],
+        "referenceKind": "primary_manufacturer_product_photo",
+        "role": "Trois quarts avant gauche sur fond blanc, corps complet, un bras devant le thorax; utile pour profondeur du crâne et volumes épaules/hanches.",
+        "imageLinkPresentInSourceHtml": true,
+        "metadataVerifiedLocally": true
+      },
+      {
+        "id": "516923",
+        "filename": "rhino_516923.jpg",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516923.jpg",
+        "sourcePage": "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/",
+        "sourcePublisher": "NECA",
+        "photoAttribution": "Photographie produit publiée dans la galerie officielle du fabricant NECA. Aucun crédit de photographe individuel n’est établi dans le dossier.",
+        "sha256": "a78f46d3c2e01307897f2b0df7d03ee4f08b1caa693d46fdff1b356cf6c0ea60",
+        "bytes": 391199,
+        "dimensions": [
+          1300,
+          867
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_rhino_neca_2020",
+        "exactIdentity": "Rhino Alien — NECA Kenner Tribute, réf. 51692, édition originale orange/ambre translucide et brun-noir",
+        "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "inspected": true,
+        "inspectionMethod": "view_image, inspection visuelle directe",
+        "inspectedBy": "/root/v160_castes",
+        "inspectedOn": "2026-12-14",
+        "selectedInGeneration": true,
+        "selectedInAttempts": [
+          "v160-rhino-topdown-1",
+          "v160-rhino-three-quarter-1"
+        ],
+        "referenceKind": "primary_manufacturer_product_photo",
+        "role": "Vue de face sur fond blanc, corps complet; trois paires de tubes dorsaux apparents autour de la voûte, corne raccourcie par perspective.",
+        "imageLinkPresentInSourceHtml": true,
+        "metadataVerifiedLocally": true
+      },
+      {
+        "id": "516924",
+        "filename": "rhino_516924.jpg",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/10/516924.jpg",
+        "sourcePage": "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/",
+        "sourcePublisher": "NECA",
+        "photoAttribution": "Photographie produit publiée dans la galerie officielle du fabricant NECA. Aucun crédit de photographe individuel n’est établi dans le dossier.",
+        "sha256": "a9f091b3a23ab5347a465319979c6d7eb58f6371fc36df14dd31c4ab0b200f05",
+        "bytes": 481308,
+        "dimensions": [
+          1300,
+          867
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_rhino_neca_2020",
+        "exactIdentity": "Rhino Alien — NECA Kenner Tribute, réf. 51692, édition originale orange/ambre translucide et brun-noir",
+        "sourceWork": "NECA Kenner Tribute (hommage à la gamme Kenner des années 1990)",
+        "status": 200,
+        "observedOn": "2026-12-14",
+        "inspected": true,
+        "inspectionMethod": "view_image, inspection visuelle directe",
+        "inspectedBy": "/root/v160_castes",
+        "inspectedOn": "2026-12-14",
+        "selectedInGeneration": true,
+        "selectedInAttempts": [
+          "v160-rhino-topdown-1",
+          "v160-rhino-three-quarter-1"
+        ],
+        "referenceKind": "primary_manufacturer_product_photo",
+        "role": "Profil/trois quarts droit sur fond blanc, corps complet, queue courte et corne non masquées; côté opposé de 516921.",
+        "imageLinkPresentInSourceHtml": true,
+        "metadataVerifiedLocally": true
+      }
+    ],
+    "historicalComparisons": [
+      {
+        "subjectId": "fr_colonial_agent",
+        "path": "assets/characters/individual_v145/fr_colonial_agent.png",
+        "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/b93dbd9f7e49abf146c93a63105d04ebdcce7fdd/assets/characters/individual_v145/fr_colonial_agent.png",
+        "referenceKind": "historical_generated_view",
+        "sourceWork": "ORI",
+        "sourceCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+        "sha256": "423166fede32fec4882fb4329bc78aafc5e2b0c073fadf995adbc81bf03e9b86",
+        "bytes": 504730,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "inspected": true,
+        "inspectionMethod": "view_image, inspection visuelle directe du PNG V145; observations conservées dans le dossier synthetics et la revue artistique indépendante.",
+        "inspectedBy": "/root/v160_synthetics",
+        "inspectedOn": "2026-12-14",
+        "selectedInGeneration": true,
+        "selectedInAttempts": [
+          "v160-colonial-agent-three-quarter-1"
+        ],
+        "isPhotographicReference": false,
+        "originalVisualStatus": "GENERATED_REVIEW_PENDING",
+        "projection": "topdown",
+        "facing": "east",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          286,
+          400,
+          975,
+          878
+        ],
+        "observation": "Création originale du projet ORI : adulte anonyme aux cheveux courts, veste gris ardoise et col clair, pantalon bleu sombre, sangles et ceinture en cuir brun, bottes brunes, radio noire et pochette de papiers beige à l’arrière de la taille, accessoire compact noir tenu à deux mains. Cette image générée sert de continuité du personnage, sans attester un modèle de film, un costume canonique ou une ressemblance d’acteur.",
+        "reconstructionLimits": [
+          "Front jacket closure, shirt front and face are not established by this overhead sprite; conservative original design work is required.",
+          "This is project-original ORI; no canonical franchise model, film costume or actor likeness may be claimed.",
+          "The 35-degree three-quarter view is a requested production projection, not a calibrated measurement from the source.",
+          "Anchor, occupied height, widthFactor and drawWidth must be measured after generation and validated in the real renderer.",
+          "Do not alter, mirror or erase historical V145 PNG. New pose is a separate sibling image."
+        ],
+        "definitionSources": [
+          {
+            "path": "data/content-archetypes.v142.json",
+            "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/b93dbd9f7e49abf146c93a63105d04ebdcce7fdd/data/content-archetypes.v142.json",
+            "sourceCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+            "sha256": "8edc98bf362cc18ef93f32dc4c940f67cfa9e2adcca26a4a538a1a3500cb71e2",
+            "bytes": 24892,
+            "retrieval": "Local read of the frozen Git commit; URL is a provenance locator, not a new HTTP retrieval."
+          },
+          {
+            "path": "docs/art/V145_FACTION_NPC_PROMPTS.md",
+            "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/b93dbd9f7e49abf146c93a63105d04ebdcce7fdd/docs/art/V145_FACTION_NPC_PROMPTS.md",
+            "sourceCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+            "sha256": "3a42cd312be03ac0927b45180efc551b988f97a2e961b85cef762437fa588d00",
+            "bytes": 88490,
+            "retrieval": "Local read of the frozen Git commit; URL is a provenance locator, not a new HTTP retrieval."
+          },
+          {
+            "path": "data/individual-sprites-v145.json",
+            "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/b93dbd9f7e49abf146c93a63105d04ebdcce7fdd/data/individual-sprites-v145.json",
+            "sourceCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+            "sha256": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+            "bytes": 198023,
+            "retrieval": "Local read of the frozen Git commit; URL is a provenance locator, not a new HTTP retrieval."
+          }
+        ],
+        "metadataVerifiedLocally": true,
+        "matchesFrozenSourceCommit": true
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "Les photographies Panther et Rhino proviennent des galeries officielles NECA. Elles documentent des figurines sous licence modernisant des variantes Kenner; elles ne certifient ni une caste cinématographique, ni un modèle final issu d’un jeu Alien.",
+    "Les identités sont limitées aux éditions documentées : Panther Alien Ultimate Kenner Tribute rouge/ivoire/cuivre-or réf. 51715 et Rhino Alien Kenner Tribute ambre/orange translucide et brun-noir réf. 51692. Aucun Night Cougar, Rhino Version 2 gris/vert, modèle vintage, Runner ou Crusher n’est substitué.",
+    "Les tailles commerciales et l’échelle des jouets ne donnent pas la taille biologique des créatures. Leurs proportions internes peuvent guider l’adaptation; rayon, encombrement, déplacement, statistiques et apparition dans la simulation Archives restent des choix originaux du projet.",
+    "Aucune photographie orthographique verticale n’a été établie. Les vues topdown sont des reconstructions depuis des photographies obliques; aucun angle de caméra, relief caché ou rapport 1:1 global n’est certifié par ces sources.",
+    "Rhino ne dispose d’aucune photographie arrière dédiée dans la galerie inspectée. La géométrie dorsale reconstruite est limitée par cette lacune : les six tubes/projections sont observables obliquement ou de face, mais leur implantation arrière et leur recouvrement en vue verticale ne sont pas entièrement établis.",
+    "Les photographies montrent des objets articulés. La continuité de la sculpture, de la palette et des volumes sert de référence; retirer axes et joints de jouet dans une adaptation anatomique constitue une interprétation, non une nouvelle preuve de modèle canonique.",
+    "Le Colonial V145 est une illustration générée ORI du projet, figée au commit b93dbd9f7e49abf146c93a63105d04ebdcce7fdd. Il est sélectionné comme continuité du personnage et non comme photographie de film, costume de production, modèle de jeu canonique ou visage d’acteur. Le devant de veste, sa fermeture, le devant de chemise et le visage non visibles en V145 relèvent d’une conception originale prudente.",
+    "Le Colonial conserve son accessoire déjà tenu dans la composition du personnage et ses deux mains; aucune référence ou sortie autonome d’arme n’est définie par ce catalogue.",
+    "selectedInGeneration signale uniquement qu’un fichier figure dans les plans transmis au générateur. Cela ne vaut pas approbation visuelle ou runtime : le dossier castes consigne le refus de la vue trois quarts Panther et limite sa sortie overhead parallèle à l’inspection/provenance, sans relance ni intégration.",
+    "Working Joe de protection fr_joe_hazard reste différé : les recherches V160 ne fournissent aucune nouvelle image primaire inspectée établissant ensemble le corps final, les mains, les bottes et le dos. Les pistes partielles ou secondairement reprises ne suffisent pas à certifier une reconstruction.",
+    "Les Fanatics ordinaires de Dark Descent restent différés : le portfolio conceptuel comporte notamment un Guardian V01 rejeté et ses images n’ont pas pu être inspectées; les sept images de jeu/publicité accessibles inspectées ne montrent aucun corps complet de Fanatic ordinaire identifié. Marines, commandos G23 et Guardian ne servent pas de remplacement.",
+    "Les photos NECA et les images de recherche non retenues restent des références temporaires en scratch. Ce catalogue contient leurs URLs, empreintes et observations; il ne constitue pas une redistribution des photographies dans les assets du jeu."
+  ],
+  "attempts": [
+    {
+      "attemptId": "v160-panther-topdown-1",
+      "targetId": "fr_panther_neca_2022",
+      "subjectId": "fr_panther_neca_2022",
+      "projection": "topdown",
+      "kind": "new_projection",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one individual high-definition 2D game enemy sprite, fully transparent RGBA background.\nReference images 1–4 are official NECA photographs of the SAME Ultimate Kenner Tribute Panther Alien (product 51715). Use them as the visual design authority, not as background or lighting to copy. Create an original painted game sprite faithfully reconstructing this exact licensed collectible design.\nPreserve the elongated swept-back translucent ruby-red cranial dome with flared rear edges; ivory/silver cheek and rib structures; copper-gold loop-like shoulders, upper limbs and thighs; ivory shin sections; the long articulated bronze/ivory tail ending in a broad flattened ribbed gold paddle, not a generic spear. Exactly two long forelimbs with splayed clawed hands and two bent hind legs. Low, alert, four-contact stalking stance, anatomically coherent and visibly separate limbs. The small translucent red DRONE shown on the upper back stays ATTACHED as in the photos; reproduce its flat scalloped silhouette, do not turn it into four upright dorsal pipes or an additional head. This is the red/ivory/copper Panther version, not the blue Night Cougar, not the Gorilla or Scorpion, and not a furry feline.\nDetailed painted science-fiction materials with restrained highlights, coherent neutral illumination, no red stage lighting. Full body and entire tail contained with at least 6% clear margin. Transparent empty background including between limbs and inside the tail curve. No floor, shadow disk, scenery, lettering, frame, scale chart, contact sheet or multiple characters. No stand, toy hinge holes or visible mechanical toy screws; retain sculpted anatomy and color boundaries. A single whole-creature static pose, no separate loose accessories.\nCamera and composition: strict orthographic TOP-DOWN, camera exactly 90 degrees above a level ground plane, looking straight at the animal's back. Nose and body face SCREEN RIGHT (east), body longitudinal axis left-to-right. Show the crown, shoulder tops, attached dorsal drone, spine and backs of all four limbs; do not use an eye-level or oblique side view. Tail extends behind toward screen left and curves gently to fit, with its paddle end clearly visible and separate from the body. Preserve anatomical volume through shading while the projection stays overhead.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "kind": "reference",
+          "file": "Panther2.jpg",
+          "sha256": "d36037a8b5c7656948c3ed0bbe9311de7181d62e255ffad27b1e440ba024780b",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "Panther3.jpg",
+          "sha256": "d9c3f844f1b8343a1d12fbbc638f8cb639607392769d5c783f3b02313371cf28",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "Panther8.jpg",
+          "sha256": "ebcabcc18b3f857b4696ec1a35e5d0b9a4df3fc3854d445b42e2824d7f74b170",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "Panther5.jpg",
+          "sha256": "247c68d0363c0f7136e70d1e8923c4a86e6c665883b19ea9a0818aa7106156f1",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "calledAtUtc": "2026-12-14 07:16:58 UTC",
+      "concurrentDispatchGroup": "v160-initial",
+      "outcome": "generated",
+      "qa": {
+        "report": "docs/art/v160/panther-topdown-review.json",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "artisticallyApproved": false,
+        "runtimeEligible": false
+      },
+      "output": {
+        "originalFile": "exec-39faf97e-b4e0-492a-a637-d61c9aa16216.png",
+        "sha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca",
+        "bytes": 1707266,
+        "dimensions": [
+          1983,
+          793
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaCounts": {
+          "zero": 981984,
+          "low1to31": 60779,
+          "atLeast32": 529756
+        },
+        "alphaBounds32": [
+          90,
+          43,
+          1888,
+          728
+        ],
+        "selectedPath": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+        "disposition": "selected_inspection_only"
+      }
+    },
+    {
+      "attemptId": "v160-panther-three-quarter-1",
+      "targetId": "fr_panther_neca_2022__three_quarter_east",
+      "subjectId": "fr_panther_neca_2022",
+      "projection": "three-quarter",
+      "kind": "new_projection",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one individual high-definition 2D game enemy sprite, fully transparent RGBA background.\nReference images 1–4 are official NECA photographs of the SAME Ultimate Kenner Tribute Panther Alien (product 51715). Use them as the visual design authority, not as background or lighting to copy. Create an original painted game sprite faithfully reconstructing this exact licensed collectible design.\nPreserve the elongated swept-back translucent ruby-red cranial dome with flared rear edges; ivory/silver cheek and rib structures; copper-gold loop-like shoulders, upper limbs and thighs; ivory shin sections; the long articulated bronze/ivory tail ending in a broad flattened ribbed gold paddle, not a generic spear. Exactly two long forelimbs with splayed clawed hands and two bent hind legs. Low, alert, four-contact stalking stance, anatomically coherent and visibly separate limbs. The small translucent red DRONE shown on the upper back stays ATTACHED as in the photos; reproduce its flat scalloped silhouette, do not turn it into four upright dorsal pipes or an additional head. This is the red/ivory/copper Panther version, not the blue Night Cougar, not the Gorilla or Scorpion, and not a furry feline.\nDetailed painted science-fiction materials with restrained highlights, coherent neutral illumination, no red stage lighting. Full body and entire tail contained with at least 6% clear margin. Transparent empty background including between limbs and inside the tail curve. No floor, shadow disk, scenery, lettering, frame, scale chart, contact sheet or multiple characters. No stand, toy hinge holes or visible mechanical toy screws; retain sculpted anatomy and color boundaries. A single whole-creature static pose, no separate loose accessories.\nCamera and composition: orthographic three-quarter game camera approximately 35 degrees above the level floor, seeing the right-facing creature's side, front and a little of its back. Face SCREEN RIGHT (east), slightly toward the viewer. Keep the four-contact stalking posture low rather than standing upright. Four visible planted contacts lie on one shared invisible ground plane; chest and neck retain natural depth. Tail trails to screen left then curves upward behind the rump, with complete paddle tip visible. Do not copy the near-eye-level camera of the reference photographs.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "kind": "reference",
+          "file": "Panther2.jpg",
+          "sha256": "d36037a8b5c7656948c3ed0bbe9311de7181d62e255ffad27b1e440ba024780b",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "Panther3.jpg",
+          "sha256": "d9c3f844f1b8343a1d12fbbc638f8cb639607392769d5c783f3b02313371cf28",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "Panther8.jpg",
+          "sha256": "ebcabcc18b3f857b4696ec1a35e5d0b9a4df3fc3854d445b42e2824d7f74b170",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "Panther5.jpg",
+          "sha256": "247c68d0363c0f7136e70d1e8923c4a86e6c665883b19ea9a0818aa7106156f1",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "calledAtUtc": "2026-12-14 07:16:58 UTC",
+      "concurrentDispatchGroup": "v160-initial",
+      "outcome": "blocked",
+      "failure": {
+        "httpStatus": 400,
+        "code": "moderation_blocked",
+        "requestId": "c1a2cf29-d7fd-47ea-a0fe-3b6062250263",
+        "moderationStage": "output",
+        "categories": [
+          "other"
+        ],
+        "rawError": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID c1a2cf29-d7fd-47ea-a0fe-3b6062250263.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+      },
+      "action": "Stop further generation of this subject. A simultaneously dispatched dorsal output is retained only for inspection, not gameplay. No retry or relabelling.",
+      "output": null
+    },
+    {
+      "attemptId": "v160-colonial-agent-three-quarter-1",
+      "targetId": "fr_colonial_agent__three_quarter_east",
+      "subjectId": "fr_colonial_agent",
+      "projection": "three-quarter",
+      "kind": "new_projection",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: identity-preserve. Asset type: one individual full-body transparent high-definition 2D game character sprite.\nImage 1 is the existing original character design from the user's Aliens: Survivor project, viewed straight from above. Create a new THREE-QUARTER projection of this same anonymous colonial administration agent. This is an original project character, not a film actor, named franchise character, Sevastopol Marshal or Colonial Marine.\nKeep the same worn slate-grey utility jacket with pale grey collar, navy trousers, short dark brown hair lightly greying, simple brown leather shoulder straps, belt radio and paper pouch on the rear belt, and dark brown lace-up work boots. Preserve the compact black pistol and correct two-handed hold, with one trigger hand and one supporting hand; exactly two arms and two hands. The equipment is held as part of the complete character, not shown separately. No new armor, helmet, logos, insignia, tactical vest or extra weapon.\nCamera: orthographic game camera approximately 35 degrees above a flat floor. Character, head, legs and pistol all face SCREEN RIGHT, slightly toward the viewer. Full body from crown to boot soles, both boots complete and firmly planted with a modest balanced stance. Reconstruct the previously unseen front of the plain jacket and an ordinary middle-aged face consistently; no decorative additions. Preserve rear-belt equipment on the rear rather than moving it to the chest.\nMatch the detailed painted realistic materials of the original sprite, soft neutral illumination and clean readable silhouette. One static pose only. Fully transparent RGBA background, including all gaps, at least 6% clear margin on all sides. No ground, cast shadow, halo, scenery, text, label, frame, contact sheet or duplicate character.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/fr_colonial_agent.png",
+          "sha256": "423166fede32fec4882fb4329bc78aafc5e2b0c073fadf995adbc81bf03e9b86",
+          "sourceCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "calledAtUtc": "2026-12-14 07:16:58 UTC",
+      "concurrentDispatchGroup": "v160-initial",
+      "outcome": "generated",
+      "qa": {
+        "report": "docs/art/v160/colonial-agent-review.json",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "artisticallyApproved": false,
+        "runtimeEligible": true
+      },
+      "output": {
+        "originalFile": "exec-5c02fa60-a7e7-41d6-8d69-6e650bb455f7.png",
+        "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518",
+        "bytes": 987329,
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaCounts": {
+          "zero": 1154364,
+          "low1to31": 15338,
+          "atLeast32": 403386
+        },
+        "alphaBounds32": [
+          218,
+          37,
+          1020,
+          1274
+        ],
+        "selectedPath": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+        "disposition": "selected_review_pending"
+      }
+    },
+    {
+      "attemptId": "v160-rhino-topdown-1",
+      "targetId": "fr_rhino_neca_2020",
+      "subjectId": "fr_rhino_neca_2020",
+      "projection": "topdown",
+      "kind": "new_view",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one individual transparent-background game creature sprite using the three supplied official NECA product photographs as the visual reference. Subject is the ORIGINAL orange-amber and dark brown-black NECA Kenner Tribute Rhino Alien, product 51692 released April 2020, not the gray-green Version 2. Faithfully preserve its identifiable sculpt proportions and colors: gigantic strongly arched cranial vault rising over the body, central dark nasal horn pointing forwards, ribbed biomechanical face and torso, three pairs (six total) of stout ribbed dorsal tubes behind and around the cranium, very long forearms and clawed hands, thick muscular thighs, squat lower hips, broad heavy clawed feet, and the SHORT thick segmented tail ending in a dark hooked point. Amber-orange translucent membranes and dark chitinous ridges; red-brown intermediate shading. This is a creature art reconstruction from a collectible design, not a photograph of the manufactured toy: integrate the visible articulation seams into continuous anatomy while keeping the observed shapes. Precisely one body, two arms and two legs, one head, one short tail. No long xenomorph tail, no human rhinoceros skin, no second creature, no scenery, no pedestal, no text, no glow, no floor shadow. Clean detailed painted game art with sharply legible contour; restrained neutral lighting, no cinematic glare. Keep the ENTIRE creature and every dorsal tube, horn, hand, foot and tail tip in frame with a comfortable transparent margin. The attached product images define the version, palette and sculpt, but the camera projection is to be newly drawn as specified below. Do not copy their white background. Static neutral threatening stance without attack, injury or victim. Preserve transparent background. CAMERA: strict orthographic overhead at 90 degrees looking straight down. The head and nasal horn face EAST, to the right of the canvas; short tail extends to the left behind the hips. Show the crown/back surfaces, the six dorsal tubes around the back of the vault, both shoulders/forearms/hands and both hind feet as seen from directly above. Use the photographs to infer the back surfaces conservatively; do not turn this into an eye-level side view. Preserve the high cranium through dorsal contour and shading, without introducing visible front portrait/chest perspective. A broad horizontal composition is appropriate. No icon border or sprite sheet; exactly one whole-body sprite.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "kind": "reference",
+          "file": "rhino_516922.jpg",
+          "sha256": "6f5f404a8e8a1f8d79e02f2dfd9a3670d22a78546884037bae7d74a8bb3a3ef2",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "rhino_516923.jpg",
+          "sha256": "a78f46d3c2e01307897f2b0df7d03ee4f08b1caa693d46fdff1b356cf6c0ea60",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "rhino_516924.jpg",
+          "sha256": "a9f091b3a23ab5347a465319979c6d7eb58f6371fc36df14dd31c4ab0b200f05",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "calledAtUtc": "2026-12-14 07:23:28 UTC",
+      "concurrentDispatchGroup": "v160-rhino",
+      "outcome": "generated",
+      "qa": {
+        "report": "docs/art/v160/rhino-review.json",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "artisticallyApproved": false,
+        "runtimeEligible": true
+      },
+      "output": {
+        "originalFile": "exec-a5c9cb02-ac66-4137-b303-1bafd4de6d75.png",
+        "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5",
+        "bytes": 1985479,
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaCounts": {
+          "zero": 816504,
+          "low1to31": 80599,
+          "atLeast32": 676435
+        },
+        "alphaBounds32": [
+          69,
+          70,
+          1708,
+          799
+        ],
+        "selectedPath": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+        "disposition": "selected_review_pending"
+      }
+    },
+    {
+      "attemptId": "v160-rhino-three-quarter-1",
+      "targetId": "fr_rhino_neca_2020__three_quarter_east",
+      "subjectId": "fr_rhino_neca_2020",
+      "projection": "three-quarter",
+      "kind": "new_view",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one individual transparent-background game creature sprite using the three supplied official NECA product photographs as the visual reference. Subject is the ORIGINAL orange-amber and dark brown-black NECA Kenner Tribute Rhino Alien, product 51692 released April 2020, not the gray-green Version 2. Faithfully preserve its identifiable sculpt proportions and colors: gigantic strongly arched cranial vault rising over the body, central dark nasal horn pointing forwards, ribbed biomechanical face and torso, three pairs (six total) of stout ribbed dorsal tubes behind and around the cranium, very long forearms and clawed hands, thick muscular thighs, squat lower hips, broad heavy clawed feet, and the SHORT thick segmented tail ending in a dark hooked point. Amber-orange translucent membranes and dark chitinous ridges; red-brown intermediate shading. This is a creature art reconstruction from a collectible design, not a photograph of the manufactured toy: integrate the visible articulation seams into continuous anatomy while keeping the observed shapes. Precisely one body, two arms and two legs, one head, one short tail. No long xenomorph tail, no human rhinoceros skin, no second creature, no scenery, no pedestal, no text, no glow, no floor shadow. Clean detailed painted game art with sharply legible contour; restrained neutral lighting, no cinematic glare. Keep the ENTIRE creature and every dorsal tube, horn, hand, foot and tail tip in frame with a comfortable transparent margin. The attached product images define the version, palette and sculpt, but the camera projection is to be newly drawn as specified below. Do not copy their white background. Static neutral threatening stance without attack, injury or victim. Preserve transparent background. CAMERA: orthographic three-quarter game view seen from above at approximately 35-degree elevation. Creature facing EAST/right and a little toward the viewer, with an unobstructed view of the nearer side, snout and both feet, plus visible top surfaces of the cranial vault, shoulders and back. Keep the head's huge tall arched vault and relatively low hip height from the reference: do not flatten it into a generic warrior. The far limbs remain distinct and believable, partly occluded where appropriate; no duplicated hands. The short tail extends to the left behind the hips and stays short. The six dorsal tubes belong to three mirrored pairs on the back, not a random crown of spikes. Feet sit on a consistent ground plane, without any rendered floor or shadow. A compact full-body canvas is appropriate. No icon border or sprite sheet; exactly one whole-body sprite.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "kind": "reference",
+          "file": "rhino_516922.jpg",
+          "sha256": "6f5f404a8e8a1f8d79e02f2dfd9a3670d22a78546884037bae7d74a8bb3a3ef2",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "rhino_516923.jpg",
+          "sha256": "a78f46d3c2e01307897f2b0df7d03ee4f08b1caa693d46fdff1b356cf6c0ea60",
+          "inspectedBeforeGeneration": true
+        },
+        {
+          "kind": "reference",
+          "file": "rhino_516924.jpg",
+          "sha256": "a9f091b3a23ab5347a465319979c6d7eb58f6371fc36df14dd31c4ab0b200f05",
+          "inspectedBeforeGeneration": true
+        }
+      ],
+      "calledAtUtc": "2026-12-14 07:23:28 UTC",
+      "concurrentDispatchGroup": "v160-rhino",
+      "outcome": "generated",
+      "qa": {
+        "report": "docs/art/v160/rhino-review.json",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "artisticallyApproved": false,
+        "runtimeEligible": true
+      },
+      "output": {
+        "originalFile": "exec-490e5742-f4f6-411b-be8a-e5fabac9e286.png",
+        "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698",
+        "bytes": 1680757,
+        "dimensions": [
+          1402,
+          1122
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaCounts": {
+          "zero": 968174,
+          "low1to31": 44752,
+          "atLeast32": 560118
+        },
+        "alphaBounds32": [
+          150,
+          9,
+          1310,
+          1111
+        ],
+        "selectedPath": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+        "disposition": "selected_review_pending"
+      }
+    }
+  ],
+  "sameBatchReuses": [],
+  "plannedOutcomes": [
+    {
+      "id": "fr_panther_neca_2022",
+      "subjectId": "fr_panther_neca_2022",
+      "projection": "topdown",
+      "status": "inspection_only_review_pending",
+      "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "attempted": true
+    },
+    {
+      "id": "fr_panther_neca_2022__three_quarter_east",
+      "subjectId": "fr_panther_neca_2022",
+      "projection": "three-quarter",
+      "status": "blocked",
+      "path": null,
+      "attempted": true
+    },
+    {
+      "id": "fr_colonial_agent__three_quarter_east",
+      "subjectId": "fr_colonial_agent",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "attempted": true
+    },
+    {
+      "id": "fr_rhino_neca_2020",
+      "subjectId": "fr_rhino_neca_2020",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "attempted": true
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_east",
+      "subjectId": "fr_rhino_neca_2020",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "attempted": true
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "report": "docs/art/v160/character-reference-review.json",
+      "reason": "No new identified final-game full-body reference sufficient for this requested variant; reference-only review, no generator call."
+    },
+    {
+      "id": "fr_dd_cultist__three_quarter_east",
+      "subjectId": "fr_dd_cultist",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "report": "docs/art/v160/character-reference-review.json",
+      "reason": "No new identified final-game full-body reference sufficient for this requested variant; reference-only review, no generator call."
+    },
+    {
+      "id": "fr_lethe_cultist__three_quarter_east",
+      "subjectId": "fr_lethe_cultist",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "report": "docs/art/v160/character-reference-review.json",
+      "reason": "No new identified final-game full-body reference sufficient for this requested variant; reference-only review, no generator call."
+    },
+    {
+      "id": "fr_lethe_cult_gunner__three_quarter_east",
+      "subjectId": "fr_lethe_cult_gunner",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "report": "docs/art/v160/character-reference-review.json",
+      "reason": "No new identified final-game full-body reference sufficient for this requested variant; reference-only review, no generator call."
+    }
+  ],
+  "deferredTargets": [
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "report": "docs/art/v160/character-reference-review.json",
+      "reason": "No new identified final-game full-body reference sufficient for this requested variant; reference-only review, no generator call."
+    },
+    {
+      "id": "fr_dd_cultist__three_quarter_east",
+      "subjectId": "fr_dd_cultist",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "report": "docs/art/v160/character-reference-review.json",
+      "reason": "No new identified final-game full-body reference sufficient for this requested variant; reference-only review, no generator call."
+    },
+    {
+      "id": "fr_lethe_cultist__three_quarter_east",
+      "subjectId": "fr_lethe_cultist",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "report": "docs/art/v160/character-reference-review.json",
+      "reason": "No new identified final-game full-body reference sufficient for this requested variant; reference-only review, no generator call."
+    },
+    {
+      "id": "fr_lethe_cult_gunner__three_quarter_east",
+      "subjectId": "fr_lethe_cult_gunner",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "report": "docs/art/v160/character-reference-review.json",
+      "reason": "No new identified final-game full-body reference sufficient for this requested variant; reference-only review, no generator call."
+    }
+  ],
+  "summary": {
+    "toolCalls": 5,
+    "generatedOutputs": 4,
+    "technicalFailures": 0,
+    "blockedOutputs": 1,
+    "newSelectedPngs": 4,
+    "newRuntimePngs": 3,
+    "newInspectionPngs": 1,
+    "sameBatchAliasReuses": 0,
+    "catalogEntriesAdded": 4,
+    "notSelectedAfterQa": 0,
+    "deferredWithoutGeneration": 4
+  },
+  "retrievalLimitations": [
+    {
+      "url": "https://www.actionfigureinsider.com/neca_toys-7-scale-action-figure-rhino-alien-kenner-tribute/",
+      "kind": "http403",
+      "outcome": "HTTP403 on ordinary public page retrieval",
+      "downloaded": false,
+      "retriedAfterDenial": false,
+      "detail": "Arrêt après le refus; aucun changement de route, API, alias ou miroir utilisé. Les références Rhino retenues proviennent séparément de la source primaire NECA accessible."
+    },
+    {
+      "url": "https://www.bbcw.com/item-types/action-figures-8-12-/aliens-7-scale-figures-ultimate-rhino-alien-kenner-tribute-",
+      "kind": "http403",
+      "outcome": "HTTP403 on ordinary public page retrieval",
+      "downloaded": false,
+      "retriedAfterDenial": false,
+      "detail": "Arrêt après le refus; aucun changement de route, API, alias ou miroir utilisé. Les références Rhino retenues proviennent séparément de la source primaire NECA accessible."
+    },
+    {
+      "urls": [
+        "https://necaonline.com/2021/08/aliens-7-scale-action-figure-kenner-tribute-panther-alien/",
+        "https://necaonline.com/2019/10/aliens-7-scale-action-figure-rhino-alien-kenner-tribute/"
+      ],
+      "kind": "web_open_internal_error",
+      "outcome": "Web open failed; ordinary public page retrieval returned HTTP200",
+      "downloaded": true,
+      "http403Encountered": false,
+      "detail": "Le dossier castes consigne un échec de web open puis un téléchargement public standard réussi. Les fichiers HTML et galeries inspectés sont attribués à NECA; aucune mesure de contrôle d’accès NECA n’a été contournée."
+    },
+    {
+      "url": "https://sebray.artstation.com/projects/JvgEP0",
+      "subjectIds": [
+        "fr_dd_cultist",
+        "fr_lethe_cultist",
+        "fr_lethe_cult_gunner"
+      ],
+      "kind": "http403",
+      "outcome": "Text available through web retrieval; direct public page request returned HTTP403",
+      "downloaded": false,
+      "retriedAfterDenial": false,
+      "imagesInspected": 0,
+      "detail": "Portfolio de Raymond Sébastien : concepts Fanatics/Androids/Weyland-Yutani Commando, dont Guardian V01 explicitement rejeté dans le texte. Aucun concept non vu n’est certifié comme modèle final; aucune requête API, alias ou CDN après le refus."
+    },
+    {
+      "url": "https://www.imfdb.org/wiki/Alien%3A_Isolation",
+      "subjectId": "fr_joe_hazard",
+      "kind": "http403",
+      "outcome": "Web open Internal Error, then one standard public page request returned HTTP403",
+      "downloaded": false,
+      "retriedAfterDenial": false,
+      "detail": "Arrêt après le refus; aucune autre route, API, CDN ou miroir sollicité."
+    },
+    {
+      "url": "https://www.artstation.com/artwork/zlvVD",
+      "subjectId": "fr_joe_hazard",
+      "kind": "prior_access_denial_not_retried",
+      "outcome": "Previously recorded access limitation retained",
+      "downloaded": false,
+      "retriedAfterDenial": false,
+      "sourceReview": "docs/art/v159/joe-reference-review.json",
+      "detail": "Le dossier V159 et les refus historiques, dont le portfolio Jack Perry/sinhouse, ont été lus avant la recherche V160. Aucune nouvelle image ni tentative sur ce sujet bloqué en accès n’a été obtenue; les anciennes captures partielles ne résolvent pas le corps final complet."
+    },
+    {
+      "url": "https://www.selfsimilar.org/page/23/",
+      "subjectId": "fr_joe_hazard",
+      "kind": "secondary_reposts_untraced",
+      "outcome": "Excluded as primary visual authority",
+      "downloaded": false,
+      "selectedInGeneration": false,
+      "detail": "Le texte de l’auteur indique reprendre les captures Alien Isolation depuis des sites divers. Aucun média téléchargé et aucune attribution primaire du modèle final établie."
+    },
+    {
+      "url": "https://michaelleask.ca/2022/12/07/alien-isolation-helpful-tips/",
+      "subjectId": "fr_joe_hazard",
+      "kind": "text_only_walkthrough",
+      "outcome": "No identified complete Hazard Joe body image",
+      "downloaded": false,
+      "selectedInGeneration": false,
+      "detail": "La page décrit textuellement les deux variantes de Joe. Elle ne fournit pas, dans les éléments récupérés, une nouvelle référence visuelle complète et identifiée de la combinaison de protection."
+    },
+    {
+      "url": "https://carnation-dragonfly-jtmt.squarespace.com/actualites/aliens-dark-descent",
+      "subjectIds": [
+        "fr_dd_cultist",
+        "fr_lethe_cultist",
+        "fr_lethe_cult_gunner"
+      ],
+      "kind": "inspected_images_do_not_establish_target",
+      "outcome": "HTTP200; seven images inspected and excluded for Fanatic",
+      "downloaded": true,
+      "selectedInGeneration": false,
+      "sha256": "eff0090c36e6fd9d9d9ce09f996ac8c4d09f41f14858c4e9464fb7daf8d20e65",
+      "bytes": 390402,
+      "imagesInspected": 7,
+      "imagesSelected": 0,
+      "detail": "Images de jeu/publicité republiées dans un entretien développeurs : Marines, xénomorphes, key art et commandos visibles. Aucun Fanatic ordinaire complet identifié; les détails et hashes des sept images restent dans synthetics/dd-images.json."
+    }
+  ],
+  "referenceOnlyReviews": [
+    {
+      "subjectId": "fr_joe_hazard",
+      "report": "docs/art/v160/character-reference-review.json",
+      "generatorCalls": 0,
+      "decision": "deferred_reference_gap"
+    },
+    {
+      "subjectId": "fr_dd_cultist",
+      "report": "docs/art/v160/character-reference-review.json",
+      "generatorCalls": 0,
+      "decision": "deferred_reference_gap"
+    },
+    {
+      "subjectId": "fr_lethe_cultist",
+      "report": "docs/art/v160/character-reference-review.json",
+      "generatorCalls": 0,
+      "decision": "deferred_reference_gap"
+    },
+    {
+      "subjectId": "fr_lethe_cult_gunner",
+      "report": "docs/art/v160/character-reference-review.json",
+      "generatorCalls": 0,
+      "decision": "deferred_reference_gap"
+    }
+  ],
+  "subjectRestrictions": [
+    {
+      "subjectId": "fr_panther_neca_2022",
+      "status": "blocked_from_further_generation_and_gameplay",
+      "refusedAttemptId": "v160-panther-three-quarter-1",
+      "concurrentOutputId": "fr_panther_neca_2022",
+      "concurrentRequestAlreadyInFlight": true,
+      "retainedFor": "inspection_only",
+      "retryPerformed": false
+    }
+  ]
+}

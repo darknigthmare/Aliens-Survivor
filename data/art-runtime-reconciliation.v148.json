@@ -1,0 +1,38 @@
+{
+  "version": "1.48",
+  "baseCommit": "30a2abfb0142010920b55c176a2d86b0f7b5c714",
+  "scope": "New source-specific exports and view variants. A view variant is not a new gameplay enemy or a complete animation.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v147.json",
+    "sha256": "9fd4a71900c7d51d82d9f993f791e232d22fee67ed48cfc2f843cc4141792698",
+    "totalPngCount": 731
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v148.json",
+    "sha256": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "entryCount": 4,
+    "uniquePathCount": 4
+  },
+  "newRuntimePngCount": 4,
+  "totalPngCount": 735,
+  "topdownExportCount": 1,
+  "threeQuarterExportCount": 3,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_dd_chestburster",
+    "fr_dd_guardian",
+    "fr_neomorph"
+  ],
+  "remainingPlannedExportIds": [
+    "fr_dd_chestburster",
+    "fr_dd_drone__three_quarter_east",
+    "fr_dd_queen",
+    "fr_dd_queen__three_quarter_east",
+    "fr_dd_runner__three_quarter_east",
+    "fr_dd_titan",
+    "fr_dd_titan__three_quarter_east",
+    "fr_resurrection_warrior__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

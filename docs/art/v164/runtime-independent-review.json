@@ -1,0 +1,317 @@
+{
+  "version": 164,
+  "reviewPhase": "final frozen-runtime and complete-nine-entry data review",
+  "baseCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "blockers": [],
+  "readOnlyReview": true,
+  "broadTestsRun": false,
+  "reviewedHashes": {
+    "prototype/hangar-art.mjs": "dc1432f8c4bdeec46f4adbe8504857137494b858051e67cb518cf3dcd97469c8",
+    "prototype/interactive-prop-art-v164.mjs": "8576da02490fdb5992d3910241130d7b39742620051640523b6a20b009772719",
+    "prototype/view.mjs": "5df28c33a8516f5f0ece6783b471c3dd277e187882b4778f99bfaa49ade2ff3f",
+    "prototype/individual-sprite-registry-current.mjs": "a835116f1dc8fd05a8ffc8051e5339ba2392d1c715c564ccbf2e88e939bc4781",
+    "prototype/individual-sprite-missions-v151.mjs": "7c5b92aa5046bfa134e24f7ed1976857a144dfc145a78ae05d6b5710b123a225",
+    "prototype/galerie-individuels.mjs": "7cf3809e8ebaa8cdbd3e09ac74095e7a142592e61ecd416707274d16b93ade5c",
+    "prototype/individual-sprites-v164.test.mjs": "6eae408045f6bd8f63ae938e6fb5d86da0e0c83ce7465495a2c5678ea7255222",
+    "prototype/enemy-art-v164.test.mjs": "31b1e9688c706d932637f668bf54703c4d4f3b6f543b363bf4ecda2d1867a11d",
+    "scripts/build_individual_sprite_registry_v164.py": "3e639d1499c4e9517fcde22e1a3e8d2093237ceb2763a8666c2118e2338a0708",
+    "scripts/validate_individual_sprites_v164.py": "24f7bebaa57c1df44e8e54e154290aa291d23df1fc58b470dae86c292dc15e1f",
+    "scripts/audit_individual_runtime_v164.mjs": "5f68617f57e8bec93d180f59e42406e2038c2c32df67ac4db60dee1a2e3d363a",
+    "scripts/check_projection_gallery_v164.mjs": "b0f68a6cbdf988ac4b6812f4dc3f37d26dc3352f3191a1041b92a9c7187951ef",
+    "scripts/check_bundled_navigation_v164.mjs": "bd1b98f1d2f27ecc2b8f75ae9bd8a9fd51e5979c94bbaa7bb87d741ffad6e026",
+    "scripts/verify_art_builds_v164.py": "537b4bfe83ad0b2fa9718e1670a4dd444aa360ed89fb31a1ae9d7e5e3d69bd79",
+    "scripts/validate_hatchery_art.py": "da3290175c7100a82c3f9c94cea884eed8049aba6e24b9426de8839e8a14b4b9",
+    ".github/workflows/validate-bible.yml": "eb5172a5211a0695725887b4a40bf59fbdb6fa26cf7518d15c625e930f2163e0",
+    "data/individual-sprites-v164.json": "5da09fa4ea3322d0c1901b6df66744db41acc52abbf9536fa5bb48f215072f51",
+    "data/generation-individual-sprites-v164.json": "cf356d7f8fbf0d3ea29cc3fd4a978aff7662c828b26bd10eb64aad0fe279fa12",
+    "data/art-runtime-reconciliation.v164.json": "432fc17418f458f850b58634c780cd4aab992a90d898390f851afc4955a3c505",
+    "docs/art/v164/enemy-placements.json": "1792bbf54c0e76c0448f6ca2322258796b22afaf53fc48d2aca93fc3940d19ca",
+    "docs/art/v164/runtime-audit-current.json": "86a4d3e2d3d2ae5e3560090f4cd98d65e25f66d250f202f7698b7fa05013ac22",
+    "prototype/individual-sprite-registry-v164.mjs": "eba95762ae569f1f1ebd0b7aaf0c7615bd81e6df57f14c58dced3f357eaa589e"
+  },
+  "simulationAndSelectionBaseline": {
+    "prototype/core.mjs": {
+      "identicalToBase": true,
+      "sha256": "b94fa94c9b322ac699cce76491d6c35b402ceedb1f1512d2d99fd3b22b4f4d68"
+    },
+    "prototype/save.mjs": {
+      "identicalToBase": true,
+      "sha256": "8a46b2371ad51284009363eb6c9e08b9c9e6c4b15d9f28193cf50dc355762e66"
+    },
+    "prototype/franchise-art.mjs": {
+      "identicalToBase": true,
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    "prototype/franchise-roster.mjs": {
+      "identicalToBase": true,
+      "sha256": "5b1c464051c91b1b3574d821cbb30d8d80a1dc797a8e484afbc4493cb7f6fe41"
+    },
+    "prototype/castes-v142.mjs": {
+      "identicalToBase": true,
+      "sha256": "ea6310646eab594b1a0cfbc67dffecf059e4727f8af732b38262044700e90a60"
+    },
+    "prototype/individual-sprites-v145.mjs": {
+      "identicalToBase": true,
+      "sha256": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1"
+    }
+  },
+  "findings": [
+    {
+      "area": "prop identity/state/source",
+      "result": "No mismatch found",
+      "details": "Four explicit V113 state references, exact subject/state IDs, ORI provenance, unchanged gameplay flags, no generic projection default."
+    },
+    {
+      "area": "prop placement",
+      "result": "Approved measured anchors match manifest and compiled metadata",
+      "details": "Shared per-pair scale; open-case anchor compensates 15.5 source pixels without treating hanging latches as shell supports."
+    },
+    {
+      "area": "runtime mutation",
+      "result": "No simulation mutation introduced",
+      "details": "Renderer and loader operate on presentation resources; depth sorting copies the actor list; interaction/save modules are byte-identical to base."
+    },
+    {
+      "area": "routes/gallery",
+      "result": "Routes and captions match renderer branches",
+      "details": "Relay: Extraction/Archives/Patrol; case: Extraction/Archives. Opening a mission does not force the inspected state. V113 remains the topdown path."
+    },
+    {
+      "area": "validation/packaging",
+      "result": "No concrete defect found in reviewed code",
+      "details": "Additive catalog, preserved historical defaults, explicit prop states, source-lineage checks, bounded standalone reads, current PNG hashes and historical route comparison are covered."
+    },
+    {
+      "area": "final enemy identity and placement",
+      "result": "No mismatch found",
+      "details": "Five real PNG files match manifest, planned path, approved dimensions, alpha bounds, anchors, draw widths and radius factors. Four oblique useful heights are 62.9282296651 px; revised Joe dorsal useful width is 36 px."
+    },
+    {
+      "area": "final selection and source lineage",
+      "result": "No mismatch found",
+      "details": "Joe topdown revision is active and old V145 entry retained. Both authored character flanks resolve explicitly. West views and Joe revised dorsal trace their own earlier east outputs; source reference roles and source gaps are documented."
+    }
+  ],
+  "pendingBeforeFreeze": [],
+  "acceptedLimits": [
+    "The fixed BALISE overlay can cross an actor torso immediately behind the relay in the staged stress scene; root explicitly accepted this for V164.",
+    "Static authored views, no new animation or calibrated 3D geometry.",
+    "Native/DOM fixtures do not certify a human browser or phone playtest.",
+    "Joe revised overhead stance has useful height 38.3066361556 px versus 25.5263157895 px historically, while useful width remains 36 px; this approved pose change does not alter collision radius or stretch the PNG."
+  ],
+  "status": "no_blocking_defect_found",
+  "batchState": "complete",
+  "retainedEntryCount": 9,
+  "enemyDataVerified": {
+    "identity": {
+      "passed": true,
+      "scope": "five final G14 PNG identities, placement arithmetic, immutable bytes and recorded generation lineage",
+      "entries": [
+        {
+          "id": "fr_joe_hazard__three_quarter",
+          "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png",
+          "sha256": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "alphaBounds32": [
+            197,
+            37,
+            851,
+            1508
+          ],
+          "placementMatchesApproved": true,
+          "targetDimensionPx": 62.92822966507178,
+          "targetMeaning": "useful height",
+          "selectedAttemptId": "v164-joe-hazard-east",
+          "parentAttempts": [],
+          "independentBackgroundPointAlpha": {
+            "topMiddle": 0,
+            "middleLegGap": 0
+          }
+        },
+        {
+          "id": "fr_seegson_marshal__three_quarter",
+          "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png",
+          "sha256": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace",
+          "dimensions": [
+            1216,
+            1293
+          ],
+          "alphaBounds32": [
+            130,
+            14,
+            1038,
+            1266
+          ],
+          "placementMatchesApproved": true,
+          "targetDimensionPx": 62.92822966507179,
+          "targetMeaning": "useful height",
+          "selectedAttemptId": "v164-marshal-east",
+          "parentAttempts": [],
+          "independentBackgroundPointAlpha": null
+        },
+        {
+          "id": "fr_joe_hazard__three_quarter_west",
+          "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png",
+          "sha256": "fbc91708218de9adbda8850d48bfc23cb852e2d19efef08a22693f96fcd9f4ce",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "alphaBounds32": [
+            173,
+            31,
+            784,
+            1505
+          ],
+          "placementMatchesApproved": true,
+          "targetDimensionPx": 62.92822966507178,
+          "targetMeaning": "useful height",
+          "selectedAttemptId": "v164-joe-hazard-west",
+          "parentAttempts": [
+            "v164-joe-hazard-east"
+          ],
+          "independentBackgroundPointAlpha": {
+            "topMiddle": 0,
+            "middleLegGap": 0
+          }
+        },
+        {
+          "id": "fr_joe_hazard__topdown_revised",
+          "path": "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png",
+          "sha256": "9249afc596cbf8169146d79c835f4e068b2b18c5cc284c16bdd83a69354ffefe",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "alphaBounds32": [
+            152,
+            143,
+            1026,
+            1073
+          ],
+          "placementMatchesApproved": true,
+          "targetDimensionPx": 36,
+          "targetMeaning": "useful width",
+          "selectedAttemptId": "v164-joe-hazard-topdown",
+          "parentAttempts": [
+            "v164-joe-hazard-east"
+          ],
+          "independentBackgroundPointAlpha": null
+        },
+        {
+          "id": "fr_seegson_marshal__three_quarter_west",
+          "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png",
+          "sha256": "06e65da6351a84c647fd30473daa4c6c590b3fd295e3d7d3e974b5c28f232b8b",
+          "dimensions": [
+            1216,
+            1294
+          ],
+          "alphaBounds32": [
+            165,
+            11,
+            1064,
+            1274
+          ],
+          "placementMatchesApproved": true,
+          "targetDimensionPx": 62.92822966507179,
+          "targetMeaning": "useful height",
+          "selectedAttemptId": "v164-marshal-west",
+          "parentAttempts": [
+            "v164-marshal-east"
+          ],
+          "independentBackgroundPointAlpha": null
+        }
+      ]
+    },
+    "selection": {
+      "passed": true,
+      "selections": [
+        {
+          "subject": "fr_joe_hazard",
+          "dorsal": "fr_joe_hazard__topdown_revised",
+          "east": "fr_joe_hazard__three_quarter",
+          "west": "fr_joe_hazard__three_quarter_west",
+          "legacyRetained": "fr_joe_hazard",
+          "routes": [
+            {
+              "id": "mission_salvage",
+              "kind": "mission",
+              "label": "Archives · simulation",
+              "note": "Rencontres aléatoires dès 5 min 00.",
+              "from": 300,
+              "role": "archive_pool"
+            }
+          ]
+        },
+        {
+          "subject": "fr_seegson_marshal",
+          "dorsal": "fr_seegson_marshal",
+          "east": "fr_seegson_marshal__three_quarter",
+          "west": "fr_seegson_marshal__three_quarter_west",
+          "legacyRetained": "fr_seegson_marshal",
+          "routes": [
+            {
+              "id": "mission_salvage",
+              "kind": "mission",
+              "label": "Archives · simulation",
+              "note": "Rencontres aléatoires après 0 min 45.",
+              "from": 45,
+              "role": "archive_pool"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reviewedEnemyPngsInspected": [
+    "fr_joe_hazard__three_quarter",
+    "fr_seegson_marshal__three_quarter",
+    "fr_joe_hazard__three_quarter_west",
+    "fr_joe_hazard__topdown_revised",
+    "fr_seegson_marshal__three_quarter_west"
+  ],
+  "pendingBeforePublication": [
+    "Final enemy native proof and frozen index/manifest.",
+    "Exact tree and parent checks remain mandatory before the separately authorized API publication."
+  ],
+  "resolvedAssemblyPoints": [
+    "All five enemy plannedExports now use assets/characters/individual_v164 and match retained entry paths.",
+    "Final manifest and registry contain nine retained PNGs; generation journal records nine calls, nine outputs, zero refusals and zero QA exclusions.",
+    "Approved oblique shoe contacts and topdown body-centre pivot are recorded without claiming calibrated 3D geometry."
+  ],
+  "finalCatalogRead": {
+    "totals": {
+      "entries": 234,
+      "distinctSubjects": 172,
+      "uniquePaths": 221,
+      "runtimeEligibleEntries": 226,
+      "inspectionOnlyEntries": 7,
+      "briefingEntries": 1,
+      "routedEntries": 233,
+      "unroutedEntries": 1
+    },
+    "totalAssetPngCount": 799,
+    "enemyCoverage": [
+      38,
+      94
+    ],
+    "auditPassed": true
+  },
+  "localValidationHandoff": {
+    "reportedBy": "root",
+    "independentlyRerunByThisReview": false,
+    "nodeTests": 1921,
+    "nodeTestFiles": 219,
+    "pythonValidators": 23,
+    "webBuild": true,
+    "standalonePages": 6,
+    "pngHashChecks": 36,
+    "webModuleChecks": 9,
+    "destinations": 279,
+    "historicalDestinationsPreserved": 264,
+    "pending": "enemy native proof and index freeze"
+  }
+}

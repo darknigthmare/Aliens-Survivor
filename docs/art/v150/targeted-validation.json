@@ -1,0 +1,64 @@
+{
+  "scope": "Real assembled V150: exactly the requested Node test file and Python validator; no global gates executed.",
+  "commands": [
+    {
+      "command": "node --test prototype/individual-sprites-v150.test.mjs",
+      "result": {
+        "chunk_id": "9eef70",
+        "wall_time_seconds": 0.259611001,
+        "exit_code": 0,
+        "original_token_count": 121,
+        "output": "✔ V150 adds only delivered views of existing subjects and preserves all five historical registries (26.666969ms)\n✔ the actual renderer selects each delivered V150 oblique view at its native ratio and declared anchor (3.176825ms)\n✔ all six planned subjects remain playable with their existing identity and saved camera, including unavailable views (40.54994ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 267.172595\n"
+      }
+    },
+    {
+      "command": "python scripts/validate_individual_sprites_v150.py",
+      "result": {
+        "chunk_id": "58c713",
+        "wall_time_seconds": 3.0346e-05,
+        "exit_code": 0,
+        "original_token_count": 31,
+        "output": "V150: 6 original PNGs; 7 actual tool outcomes; 0 safety refusals; 1 QA-rejected outputs; historical V145–V149 preserved.\n"
+      }
+    }
+  ],
+  "recordedAt": "2026-12-13T19:30:30.389498+00:00",
+  "nodeTests": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 267.172595
+  },
+  "generationSummary": {
+    "toolCalls": 7,
+    "generatedOutputs": 7,
+    "blockedOutputs": 0,
+    "selectedPngs": 6,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 1,
+    "deferredViews": 0
+  },
+  "selectedExportIds": [
+    "fr_offspring__three_quarter_east",
+    "fr_infected_fifield__three_quarter_east",
+    "fr_fte_pathogen_brute__three_quarter_east",
+    "fr_fte_pathogen_stalker__three_quarter_east",
+    "fr_fte_pathogen_popper__three_quarter_east",
+    "fr_spore_pod__three_quarter_east"
+  ],
+  "assembledInventory": {
+    "entryCount": 176,
+    "uniquePathCount": 165,
+    "uniqueSubjectCount": 162,
+    "repositoryPngCount": 743
+  },
+  "sha256": {
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "data/generation-individual-sprites-v150.json": "5607983421c22b1487a110b3559870dfda2a9d7fea328370cefb4bd10e143337",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "prototype/individual-sprite-registry-current.mjs": "c4ea4ba326f6a3bba19ec5f1e1046677c2f15adef86596ce266420660745e42a",
+    "data/art-runtime-reconciliation.v150.json": "7b0e30b68e37153dfe5685dad85d2a48812315333df9ab82f76eab92787fcf07",
+    "prototype/individual-sprites-v150.test.mjs": "81f1e6545b82927f16f877b055e392704c3badb91c9152658b6e2b152a624010",
+    "scripts/validate_individual_sprites_v150.py": "8bad580b5277dfe9ff4f36fd82fc90c169d62ee85c89c167199a8cd8dc06d957"
+  }
+}

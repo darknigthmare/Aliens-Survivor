@@ -1,0 +1,54 @@
+{
+  "scope": "Camera, view selection, gameplay identity, save compatibility and targeted HUD regressions. Global suite and builds are run by the parent agent after stabilization.",
+  "checks": [
+    {
+      "command": "node --test prototype/mission-projection-v147.test.mjs prototype/individual-sprites-v147.test.mjs prototype/radar.test.mjs prototype/quartiers-art-v144.test.mjs",
+      "exitCode": 0,
+      "tests": 35,
+      "passed": 35,
+      "failed": 0
+    },
+    {
+      "command": "node scripts/render_creature_projection_v147.mjs",
+      "exitCode": 0,
+      "evidence": "projection-renderer-checks.json"
+    },
+    {
+      "command": "node scripts/check_projection_gallery_v147.mjs",
+      "exitCode": 0,
+      "evidence": "gallery-dom-checks.json"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "browserValidated": false,
+  "browserReason": "No installed Chromium binary; official browser CDN download returned HTTP 403 (parent agent attempt).",
+  "runtimeFacts": {
+    "fr_dd_facehugger": {
+      "registeredVia": "contenu-lot3-v142.mjs",
+      "mission": "mission_salvage",
+      "fromSeconds": 300,
+      "selectionBand": [
+        0.62,
+        0.72
+      ],
+      "radius": 6,
+      "archetype": "swarm",
+      "faceGrabImplemented": false
+    },
+    "fr_dd_crusher": {
+      "registeredVia": "contenu-lot2-v142.mjs",
+      "mission": "mission_salvage",
+      "fromSeconds": 300,
+      "selectionBand": [
+        0.5,
+        0.62
+      ],
+      "radius": 15,
+      "archetype": "charger"
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,33 @@
+{
+  "version": "1.52",
+  "baseCommit": "f4c05b5a1ab45709127a1d207bea44e1bbac8f45",
+  "scope": "New authored views of existing gameplay identities; refused, QA-rejected and reference-deferred targets have no replacement PNG.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v151.json",
+    "sha256": "0cca3a1592b6cc2e26eaad12c3b15ddec6cfaf78815e6b75dafd4d61be95276f",
+    "totalPngCount": 746
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v152.json",
+    "sha256": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "entryCount": 3,
+    "uniquePathCount": 3
+  },
+  "newRuntimePngCount": 3,
+  "totalPngCount": 749,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 3,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_f97_facehugger",
+    "fr_facehugger_swarm",
+    "fr_fte_synth_warden"
+  ],
+  "remainingPlannedExportIds": [
+    "fr_fte_crusher__three_quarter_east",
+    "fr_iso_facehugger__three_quarter_east",
+    "fr_joe_hazard__three_quarter_east"
+  ],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

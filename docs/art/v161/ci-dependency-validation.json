@@ -1,0 +1,66 @@
+{
+  "version": 161,
+  "passed": true,
+  "pythonVersion": "3.12.16",
+  "pillowVersion": "13.0.0",
+  "requirement": "Pillow==13.0.0",
+  "requirementsSha256": "c662076f61219fbee8425796a2b80ee9e5487f1eb0d2b233821ffe165b7a34e2",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "pip",
+        "install",
+        "--dry-run",
+        "--disable-pip-version-check",
+        "--only-binary=:all:",
+        "-r",
+        "scripts/requirements-art-validation.txt"
+      ],
+      "exitCode": 0,
+      "seconds": 0.44,
+      "stdout": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: Pillow==13.0.0 in /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages (from -r scripts/requirements-art-validation.txt (line 3)) (13.0.0)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v161.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.26,
+      "stdout": "V161: 2 unchanged generated PNGs, 3 recorded calls, original-source continuity and attachment geometry verified; 72 historical files unchanged.",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit_individual_runtime_v161.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.22,
+      "stdout": "{\"version\":161,\"passed\":true,\"entries\":217,\"distinctSubjects\":170,\"uniquePaths\":204,\"runtimeEligibleEntries\":209,\"inspectionOnlyEntries\":7,\"briefingEntries\":1,\"routedEntries\":216,\"unroutedEntries\":1,\"totalAssetPngCount\":782,\"enemyCoverage\":[35,94]}",
+      "stderr": ""
+    }
+  ],
+  "officialSources": [
+    "https://pypi.org/project/pillow/13.0.0/",
+    "https://github.com/actions/setup-python"
+  ],
+  "limits": [
+    "Dependency installation was dry-run locally because the exact pinned version is already present. A clean-runner install is verified by the next GitHub Actions run.",
+    "Runtime modules and PNG files are unchanged."
+  ],
+  "workflowVerification": {
+    "allHistoricalStepsRetained": true,
+    "previousSteps": 143,
+    "currentSteps": 145,
+    "newSteps": [
+      "Set up Python for PNG validation",
+      "Install PNG validation dependency"
+    ],
+    "movedStep": "Validate V161 generator views and current coverage",
+    "workflowSha256": "4df2626620f5b6737c9ca8cc9ccd70b9436d502945f72f4cbe1b0639e76a53f9"
+  }
+}

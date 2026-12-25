@@ -1,0 +1,182 @@
+{
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Retained V155 entries only: batch/view/category controls, same-subject switching when a paired view exists, safe mirror, coverage text, file links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "fr_mantis_neca_2016",
+    "fr_mantis_neca_2016__three_quarter_east",
+    "vehicle_ud4l__three_quarter_east",
+    "prop_space_jockey__three_quarter_east",
+    "prop_hadley_uplink__three_quarter",
+    "prop_hadley_uplink__topdown"
+  ],
+  "catalog": "193 entrées · 182 fichiers · 165 sujets",
+  "boardDimensions": [
+    1280,
+    1504
+  ],
+  "results": [
+    {
+      "id": "fr_mantis_neca_2016",
+      "width": 620,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016.png",
+      "projection": "topdown",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6"
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1291,
+        1218
+      ],
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.56"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×1.11"
+    },
+    {
+      "id": "prop_space_jockey__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×2.49"
+    },
+    {
+      "id": "prop_hadley_uplink__three_quarter",
+      "width": 620,
+      "dimensions": [
+        1141,
+        1378
+      ],
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.12"
+    },
+    {
+      "id": "prop_hadley_uplink__topdown",
+      "width": 620,
+      "dimensions": [
+        1380,
+        1140
+      ],
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png",
+      "projection": "topdown",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.3"
+    },
+    {
+      "id": "fr_mantis_neca_2016",
+      "width": 350,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016.png",
+      "projection": "topdown",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.15"
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1291,
+        1218
+      ],
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.1"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×0.63"
+    },
+    {
+      "id": "prop_space_jockey__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×2.34"
+    },
+    {
+      "id": "prop_hadley_uplink__three_quarter",
+      "width": 350,
+      "dimensions": [
+        1141,
+        1378
+      ],
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×2.63"
+    },
+    {
+      "id": "prop_hadley_uplink__topdown",
+      "width": 350,
+      "dimensions": [
+        1380,
+        1140
+      ],
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png",
+      "projection": "topdown",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×2.63"
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": {
+    "tested": true,
+    "subject": "fr_mantis_neca_2016",
+    "from": "fr_mantis_neca_2016",
+    "to": "fr_mantis_neca_2016__three_quarter_east"
+  },
+  "missingView": {
+    "tested": true,
+    "subject": "vehicle_ud4l",
+    "text": "Zénithale : rendu dorsal du véhicule disponible en mission. Trois quarts : pose Est en vol ; les autres orientations gardent le dorsal."
+  },
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "preview": "gallery-views.png",
+  "passed": true
+}

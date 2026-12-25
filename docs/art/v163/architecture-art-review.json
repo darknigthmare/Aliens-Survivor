@@ -1,0 +1,61 @@
+{
+  "version": 163,
+  "baseCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+  "decision": "Three original generated PNGs accepted for integration as documented modular adaptations; broad artistic certification remains pending.",
+  "independentReview": "docs/art/v163/independent-art-review.json",
+  "referenceProvenance": "docs/art/v163/reference-provenance.json",
+  "sourcePngBytesPreserved": true,
+  "imageMutationsAfterGeneration": false,
+  "summary": {
+    "generatedOutputs": 5,
+    "selectedOutputs": 3,
+    "notSelectedAfterQa": 2,
+    "blockedOutputs": 0
+  },
+  "camera": "Requested 35-degree south-facing orthographic family; image review is not a camera calibration.",
+  "entries": [
+    {
+      "id": "prop_engineer_pillar__three_quarter_south",
+      "path": "assets/props/individual_v163/prop_engineer_pillar__three_quarter_south.png",
+      "sha256": "531e57c66df1b516884edb71219acc3139e1b001f0a55d9ee982385454d13b0b",
+      "supportInterpretation": "Measured continuous painted horizontal support row, alpha>=32.",
+      "visibleHeightAboveSupportClipPx": 61.32564841498559,
+      "decision": "accepted_as_documented_adaptation",
+      "reviewers": [
+        "root",
+        "independent /root/review_v160"
+      ]
+    },
+    {
+      "id": "prop_engineer_niche__three_quarter_south",
+      "path": "assets/props/individual_v163/prop_engineer_niche__three_quarter_south.png",
+      "sha256": "f1eb1013c2135fb26d79620c0cfdc27dad3eb75ac7429c1db635069fbb1c3c91",
+      "supportInterpretation": "Projected lateral envelope at the lowest baseline. Endpoints are extrapolated at the sides of rounded feet; they are not opaque contact pixels.",
+      "visibleHeightAboveSupportClipPx": 27.7720207253886,
+      "decision": "accepted_as_documented_adaptation",
+      "reviewers": [
+        "root",
+        "independent /root/review_v160"
+      ]
+    },
+    {
+      "id": "prop_derelict_wall__three_quarter_south",
+      "path": "assets/props/individual_v163/prop_derelict_wall__three_quarter_south.png",
+      "sha256": "6e2a78f060d14ca7bc2b8707261a83432e768184fcdda01957501ea9127b4ae2",
+      "supportInterpretation": "Assembly axes through the approximate centers of the upper ribs/caps, extended to the support baseline. Not the full opaque envelope and not the centers of the curved feet.",
+      "visibleHeightAboveSupportClipPx": 65.55242566510172,
+      "decision": "accepted_as_documented_adaptation",
+      "reviewers": [
+        "root",
+        "independent /root/review_v160"
+      ]
+    }
+  ],
+  "derelictSelection": "Initial four-bay output was too dense in one 32-unit cell. Single-bay intermediate was superseded by an image_gen alpha-cleanup pass; raw RGB preview alone does not establish a visible halo. Final alpha=0..254 bytes were preserved and effective transparency was checked in native Canvas with three neighboring bays.",
+  "recess": "Niche probe alpha is 0..1 and connected to outside transparency; the wall collision remains solid.",
+  "limitations": [
+    "Source photographs establish construction vocabulary, not metric dimensions or exact level plans.",
+    "Pillar, niche and Derelict have distinct chosen elevations, not one shared cut height.",
+    "Assembly axes can differ from painted support contacts; the niche envelope and Derelict rib axes are explicitly documented."
+  ]
+}

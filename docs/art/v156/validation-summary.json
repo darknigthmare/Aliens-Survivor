@@ -1,0 +1,214 @@
+{
+  "version": 156,
+  "date": "2026-12-14",
+  "dateTimezone": "Europe/Paris",
+  "baseCommit": "217334ac339461259d939fef7ba087f83c02a545",
+  "status": "passed",
+  "scope": "Final local verification of six newly selected V156 images, Archives Snake identity, state-specific APC/Cheyenne rendering, one APS cooling structure, original vehicle audio and visual reactions, actual mission destinations and web/standalone builds. GitHub CI is tracked on the published PR commit separately.",
+  "generation": {
+    "toolCalls": 10,
+    "generatedOutputs": 8,
+    "technicalFailures": 2,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 6,
+    "historicalReusedPngs": 0,
+    "selectedPngs": 6,
+    "supersededOutputs": 2,
+    "rejectedQaOutputs": 0
+  },
+  "catalog": {
+    "entries": 199,
+    "uniquePaths": 188,
+    "subjects": 168,
+    "runtimeEligibleEntries": 192,
+    "inspectionEntries": 6,
+    "briefingEntries": 1,
+    "assetPngs": 766,
+    "usableThreeQuarterEnemies": 29,
+    "runtimeEnemySubjects": 93,
+    "missingThreeQuarterEnemies": 64
+  },
+  "node": {
+    "files": 200,
+    "exitCode": 0,
+    "tests": 1832,
+    "pass": 1832,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "python": {
+    "passed": 15,
+    "failed": 0,
+    "scripts": [
+      "scripts/validate_bible.py",
+      "scripts/validate_expansion.py",
+      "scripts/validate_individual_sprites_v145.py",
+      "scripts/validate_individual_sprites_v146.py",
+      "scripts/validate_individual_sprites_v147.py",
+      "scripts/validate_individual_sprites_v148.py",
+      "scripts/validate_individual_sprites_v149.py",
+      "scripts/validate_individual_sprites_v150.py",
+      "scripts/validate_individual_sprites_v151.py",
+      "scripts/validate_individual_sprites_v152.py",
+      "scripts/validate_individual_sprites_v153.py",
+      "scripts/validate_individual_sprites_v154.py",
+      "scripts/validate_individual_sprites_v155.py",
+      "scripts/validate_individual_sprites_v156.py",
+      "scripts/validate_hatchery_art.py"
+    ]
+  },
+  "builds": {
+    "passed": true,
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 33
+  },
+  "bundledMissionNavigation": {
+    "passed": true,
+    "catalogEntries": 199,
+    "destinationChecks": 237,
+    "allDestinationFilesExist": true,
+    "selectedCameraRetained": true,
+    "lockedArchiveLinkRemoved": true,
+    "browserValidated": false
+  },
+  "nativeRendering": {
+    "rendererPassed": true,
+    "contentPanels": 6,
+    "effectPanels": 8,
+    "vehicleBoards": 2,
+    "vehiclePanels": 8,
+    "retainedPngs": 6,
+    "galleryPassed": true,
+    "gallerySelections": 12,
+    "nativeBoardsInspected": [
+      "content-runtime.png",
+      "vehicle-effects-runtime.png",
+      "gallery-views.png",
+      "apc-renderer-proof.png",
+      "cheyenne-renderer-proof.png"
+    ],
+    "stagedSavesUnchanged": true
+  },
+  "audio": {
+    "originalFiles": 3,
+    "loopFiles": 1,
+    "totalBytes": 357732,
+    "totalSeconds": 7.45,
+    "filmAudio": false,
+    "physicalListeningPerformed": false
+  },
+  "effects": {
+    "transitions": [
+      "jetLift",
+      "jetSettle"
+    ],
+    "durationSeconds": [
+      1.55,
+      1.35
+    ],
+    "strokeCounts": [
+      6,
+      6,
+      6,
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reducedAndExpiredEffectSuppressed": true,
+    "simulationAndSaveFieldsAdded": false
+  },
+  "historicalContract": {
+    "cases": 8,
+    "passed": 8,
+    "negativeCases": 7,
+    "negativeRejectedAtExpectedGuard": 7,
+    "protectedFilesUnchanged": 55,
+    "historicalBatchesPreserved": [
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155
+    ]
+  },
+  "independentReviews": {
+    "audioEffects": "PASS_WITH_STATED_LIMITS",
+    "environment": "PASS_WITH_DECLARED_ART_LIMITS",
+    "postReviewLoaderChangeRecorded": true,
+    "blockingFindings": 0
+  },
+  "scenery": {
+    "dedicatedViews": 1,
+    "location": "existing Hadley processor footprint",
+    "collisionAndEntrancesPreserved": true,
+    "overheadUsesHistoricalRoof": true,
+    "fullProcessorRebuilt": false
+  },
+  "resolvedBuildIssue": "Dynamic asset URL expressions in the vehicle and new audio loaders were replaced with literal asset URLs; bundler guards were not relaxed. Final full suite and six builds were rerun afterwards.",
+  "limitations": [
+    "Selected static poses remain review-pending; exact visual fidelity, calibrated camera angles, diegetic metric scales and complete animation cycles are not certified.",
+    "Snake is a licensed collectible design adapted for Archives, not a film biological caste.",
+    "Call remains without usable three-quarter source photographs in this pass; prior reference gaps are not erased.",
+    "Native Canvas and DOM/VM fixtures are not a browser or mobile playtest.",
+    "Audio consists of original synthesized material; physical listening and film-identical sound are not claimed.",
+    "Authored vehicle views use a narrow east-facing heading window. Gear switches by state; no landing gear animation was added.",
+    "Cooling artwork reconstructs one facade on the existing game plant, not the complete film APS.",
+    "The first environment request lost transport/result visibility; no matching output was recovered before the same prompt was retried.",
+    "The draft PR121 continuation is not a merge or an attested public deployment."
+  ],
+  "reports": [
+    "apc-renderer-proof.json",
+    "build-validation.json",
+    "cheyenne-renderer-proof.json",
+    "content-runtime-review.json",
+    "contract-negative-checks.json",
+    "environment-independent-review.json",
+    "gallery-dom-checks.json",
+    "node-validation.json",
+    "python-validation.json",
+    "runtime-audit-current.json",
+    "standalone-loader-fix.json",
+    "vehicle-audio-review.json",
+    "vehicle-effects-independent-review.json",
+    "vehicle-effects-runtime-review.json",
+    "vehicle-refusal-screening.json",
+    "vehicle-targeted-validation.json",
+    "vehicle-validation.json"
+  ],
+  "verifiedRuntimeFilesSha256": {
+    "prototype/core.mjs": "f86712eef8a0ebb044e8a7c18345bb2d352903c0e363b0b22af930b7cbe495a2",
+    "prototype/save.mjs": "c975a20ba5148b61ddd5f0c0ca7f946c7bd2d55ad96db4577da96e62e0fc9e4a",
+    "prototype/contenu-v156.mjs": "627068de7ed310787bfab43535ef2d154d3a874f54a54e7b3669f917b5bf4c35",
+    "prototype/franchise-roster.mjs": "8b877db32f2f34406adcd21f1e4626f9add1fe24197f3bc20dd21a85c41a444d",
+    "prototype/individual-sprite-registry-current.mjs": "8969142d54464695123673741ec00eeb25ba4b17b02158944d9400208ccec5de",
+    "prototype/individual-sprite-registry-v156.mjs": "62b382e99dc156f781fe9ddb731b4c64d94a00a5425299f86a4b3acd8c90fbe0",
+    "prototype/individual-sprite-missions-v151.mjs": "8139f89b2f95ab86fa55447064ba28f0c5604dd93aabbf91c26313798cb2d06a",
+    "prototype/galerie-individuels.mjs": "71c6265e042474112247995b06933b691cc5a2c0797778a36d76808fe5a2546c",
+    "prototype/individual-sprites-v145.mjs": "b878946b28c88918b724c3cd069f28899028eda74b03b5da2a23ce126b97cf68",
+    "prototype/world-render.mjs": "7649b4b715ab7563a87eecf7871a1dfc0d0c4b13ee8d16c420d5ff7fc5e74b08",
+    "prototype/world-hadley.mjs": "cbd70092e602477bc89d36723f501e2ff80259e961429ae616cabd6d71e9feab",
+    "prototype/world-cooling-v156.mjs": "bc06ef8362ba27fd2eaadb61b02c49429b528b391f98bfbbb25a4701bca20561",
+    "prototype/world-vehicles.mjs": "3753e20f215178cb03dfcfca284452cfa8cb770eb0f328916174ea57ec109849",
+    "prototype/field-audio.mjs": "c41612163b9e9ddb9ae781194db8cb11dd1bbfaf69133b449bd63712d88436a8",
+    "prototype/field-fx.mjs": "e455b7f19e850af62c2ab1e2d0e73b5e27485d8dea547a12ea6fe2441e0d8574",
+    "prototype/vehicle-audio-v156.mjs": "916f638df91e962620f38495485df05671b587e5191f514d5e204225cb61c92d",
+    "prototype/world-vehicle-fx-v156.mjs": "9486c756ab8d7c4f9c6bd3c1bf123d0cd42b202036edb8c8924f15f75ab12fa7",
+    "prototype/world-space-audio.mjs": "b143a2aa8fd59a3b91ae6b7164fe8061736b1222110303cae975cf35ce027ead",
+    "data/individual-sprites-v156.json": "aadf9ba3f978a30d4da6bd17b08a72dc9547f5174fda2f4771c3492bd9b47bc8",
+    "data/generation-individual-sprites-v156.json": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+    "scripts/validate_individual_sprites_v156.py": "85d735e318e31c8c50effb1ef1c8728dc34333d332f585313dc4b3a6dc0eb23e",
+    "scripts/build_individual_sprite_registry_v156.py": "be1d9b11dd968779ccb2ae576341878aeb870191980b55828805f6af4cdb5657",
+    "scripts/check_bundled_navigation_v156.mjs": "d04f6da4f7ea5366908270fcadd8d27f4f779a4a0442af62a29b0975f5f6cd9d"
+  }
+}

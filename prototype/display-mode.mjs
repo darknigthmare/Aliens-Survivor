@@ -1,5 +1,6 @@
 // Keeping the document which owns fullscreen alive avoids a flash of browser
 // chrome between mission selection and the next playable HTML page.
+import {missionViewLink} from "./mission-view-ui.mjs";
 const sessionName = "aliens-survivor-flight";
 const embedded = window.parent !== window && window.name === sessionName;
 let sessionFrame;
@@ -55,6 +56,7 @@ export function bindFullscreen(button) {
 // Called by the front end only. In a running session, normal navigation keeps
 // the fullscreen host in place, including between the four standalone files.
 export function launchFromMenu(href) {
+  href = missionViewLink(href);
   if (embedded || !document.fullscreenElement) {
     location.assign(href);
     return;

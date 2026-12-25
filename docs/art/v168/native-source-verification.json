@@ -1,0 +1,97 @@
+{
+  "version": 168,
+  "passed": true,
+  "checks": [
+    {
+      "report": "hero-runtime-review.json",
+      "path": "prototype/view.mjs",
+      "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+    },
+    {
+      "report": "hero-runtime-review.json",
+      "path": "prototype/core.mjs",
+      "sha256": "a5b8286e9d431c0905a7c77f4ab93d37845181082f1d2a5d2832907066d6133b"
+    },
+    {
+      "report": "hero-runtime-review.json",
+      "path": "prototype/field-cues.mjs",
+      "sha256": "6db33c0b3b1f679a60b58113adfb7a458c86e4c1e6e5544775e06ec169cff2e1"
+    },
+    {
+      "report": "hero-runtime-review.json",
+      "path": "prototype/hero-art-v168.mjs",
+      "sha256": "8dbaafd16ff54e696fd476d68aa60e8214fe2eee7bc1e69138c9120bc32e0c7e"
+    },
+    {
+      "report": "hero-runtime-review.json",
+      "path": "prototype/marine.mjs",
+      "sha256": "80efab3b87627b026bb7d63ecae3873b17aa3daa1a024b0312678d049a10f6d6"
+    },
+    {
+      "report": "hero-runtime-review.json",
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "900640ee446ed37da8d0c35aad9ca5edf44af48bdd995a611ac0408790dab3db"
+    },
+    {
+      "report": "hero-runtime-review.json",
+      "path": "prototype/field-fx.mjs",
+      "sha256": "1f791a0266b3619fe32ebc6a2dcb8fbd9ab9bccecd7791dc006b21155c9693df"
+    },
+    {
+      "report": "hero-runtime-review.json",
+      "path": "scripts/hero_v168_fixtures.mjs",
+      "sha256": "fec58822adfab17296eb26dae18afbdf8cabcfbf34f934136edaf3d0975eb27c"
+    },
+    {
+      "report": "hero-runtime-review.json",
+      "path": "scripts/render_heroes_v168.mjs",
+      "sha256": "8471bf0c26c7d3c85622edc6a19564161bfcf9d5cee911516eb0b30124a7614d"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "prototype/view.mjs",
+      "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "prototype/core.mjs",
+      "sha256": "a5b8286e9d431c0905a7c77f4ab93d37845181082f1d2a5d2832907066d6133b"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "prototype/contenu-lot3-v142.mjs",
+      "sha256": "45d30872e0ce9a656613208e75adaf8dded66ba04d6058f47e12699cd247d155"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "prototype/npc-art-v162.mjs",
+      "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "prototype/franchise-art.mjs",
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "900640ee446ed37da8d0c35aad9ca5edf44af48bdd995a611ac0408790dab3db"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "scripts/npc_v167_fixtures.mjs",
+      "sha256": "a83b9386c3951a482c171bd046417e326782cbc0e109576d7524303cff395af4"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "scripts/casts_synth_v168_fixtures.mjs",
+      "sha256": "cfed98ebc14dbfc7e5b7a2cad92d15cd528bff8fef27d48fecacbc906bc0352f"
+    },
+    {
+      "report": "casts-synth-runtime-review.json",
+      "path": "scripts/render_casts_synth_v168.mjs",
+      "sha256": "4daba59c42f20b882402e8e2238a34c16d8d7ca11ab8b59432ad2424b91dc202"
+    }
+  ],
+  "scope": "Runtime and fixture source hashes recorded by the two completed native harnesses match the current files. No native scenes repeated by this check."
+}

@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "version": "V163",
+  "date": "2026-12-14",
+  "reviewer": "independent /root/review_v160",
+  "scope": "Visual inspection and 2D alpha/assembly measurements. No image modification or image generation by reviewer.",
+  "decision": "All three final source images accepted as documented adaptations; final gameplay/native scene QA remains owned by root/runtime.",
+  "camera": {
+    "requested": "South-facing, horizontal baseline, visible upper surface, no diagonal yaw; intended orthographic 35-degree family.",
+    "observed": "Centered frontal south elevations with visible upper surfaces and no evident diagonal yaw. Images alone do not certify a measured 35-degree pitch, orthographic calibration or an 8-world-unit thickness."
+  },
+  "referenceClasses": {
+    "existingDesign": "V145 generated modular adaptations, not measured film reconstructions.",
+    "production": "Rob Sollis Prometheus set photo 13 was inspected locally for fluted/ringed surfaces and flared bases. Parent separately inspected the original Derelict pilot-room maquette from the existing Nate D. Sanders source.",
+    "sources": [
+      "https://www.robsollisceramics.co.uk/prometheus-film-set",
+      "https://natedsanders.com/LotDetail.aspx?inventoryid=47791"
+    ],
+    "interpolated": "Cut height, runtime size, module assembly and new elevations are game/art adaptations."
+  },
+  "coordinateConvention": "Pixel coordinates divided by canvas width/height. Alpha bounds have exclusive right/bottom. Anchors are 2D estimates, not a 3D calibration.",
+  "entries": [
+    {
+      "id": "prop_engineer_pillar__three_quarter_south",
+      "subjectId": "prop_engineer_pillar",
+      "sourceImage": "/workspace/scratch/2169bfb9f440/generated_images/exec-fb8ad24d-5538-4f6c-a654-856c59a524d9.png",
+      "sha256": "531e57c66df1b516884edb71219acc3139e1b001f0a55d9ee982385454d13b0b",
+      "bytes": 1424691,
+      "dimensions": [
+        1060,
+        1484
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        183,
+        73,
+        878,
+        1406
+      ],
+      "alphaCounts": {
+        "zero": 872094,
+        "low1to31": 12983,
+        "atLeast32": 687963
+      },
+      "canvasEdgePixels": {
+        "nonzero": 26,
+        "atLeast32": 0,
+        "maxAlpha": 1
+      },
+      "lowAlphaOutsideUsefulBounds": {
+        "count": 2899,
+        "maxAlpha": 17
+      },
+      "referenceFile": "assets/props/individual_v145/prop_engineer_pillar.png",
+      "referenceSha256": "810c0a58b9c18e099ec7f6acc6d74af2742daf9534d1f86a380691744287c0b5",
+      "decision": "accepted_as_documented_adaptation",
+      "groundSpanPx": [
+        [
+          183,
+          1403
+        ],
+        [
+          877,
+          1403
+        ]
+      ],
+      "groundSpanUV": [
+        [
+          0.17264150943396225,
+          0.9454177897574124
+        ],
+        [
+          0.8273584905660377,
+          0.9454177897574124
+        ]
+      ],
+      "anchorPx": [
+        530,
+        1403
+      ],
+      "anchor": [
+        0.5,
+        0.9454177897574124
+      ],
+      "supportInterpretation": "Measured continuous painted horizontal support row, alpha>=32.",
+      "worldSpan": 32,
+      "drawWidth": 48.87608069164265,
+      "rawUsefulWidthAtSpan32": 32.04610951008645,
+      "rawUsefulHeightAtSpan32": 61.46397694524495,
+      "visibleHeightAboveSupportClip": 61.32564841498559,
+      "findings": [
+        "Paired long lobed cap motifs, central seam, cool gray mineral-like surface and fine scratches remain recognizable from V145.",
+        "Vertical flutes, four prominent cross rings and a flared foot extend the existing cap. The general fluted/ringed vocabulary is consistent with the inspected Rob Sollis set photo.",
+        "Isolated element, horizontal base, visible upper surface, no evident diagonal yaw; no added floor, corner return or complete building."
+      ],
+      "limitations": [
+        "New vertical body and ring spacing are interpolated design, not an exact prop identification.",
+        "High pillar and low niche are intentionally different; no common 42–48 px cut height is claimed."
+      ],
+      "requiredImageCorrections": []
+    },
+    {
+      "id": "prop_engineer_niche__three_quarter_south",
+      "subjectId": "prop_engineer_niche",
+      "sourceImage": "/workspace/scratch/2169bfb9f440/generated_images/exec-334f4a81-3a34-47ed-9c4b-31b83fa71a81.png",
+      "sha256": "f1eb1013c2135fb26d79620c0cfdc27dad3eb75ac7429c1db635069fbb1c3c91",
+      "bytes": 1519515,
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        76,
+        99,
+        1235,
+        1105
+      ],
+      "alphaCounts": {
+        "zero": 888554,
+        "low1to31": 18897,
+        "atLeast32": 665637
+      },
+      "canvasEdgePixels": {
+        "nonzero": 36,
+        "atLeast32": 0,
+        "maxAlpha": 1
+      },
+      "lowAlphaOutsideUsefulBounds": {
+        "count": 4720,
+        "maxAlpha": 29
+      },
+      "referenceFile": "assets/props/individual_v145/prop_engineer_niche.png",
+      "referenceSha256": "4e5a6631d6142a526834efc8ab1e5c4dec7b50168c7f8c9e827328961748ba85",
+      "decision": "accepted_as_documented_adaptation",
+      "groundSpanPx": [
+        [
+          76,
+          1104
+        ],
+        [
+          1234,
+          1104
+        ]
+      ],
+      "groundSpanUV": [
+        [
+          0.057926829268292686,
+          0.920767306088407
+        ],
+        [
+          0.9405487804878049,
+          0.920767306088407
+        ]
+      ],
+      "anchorPx": [
+        655,
+        1104
+      ],
+      "anchor": [
+        0.4992378048780488,
+        0.920767306088407
+      ],
+      "supportInterpretation": "Projected lateral envelope at the lowest baseline. Endpoints are extrapolated at the sides of rounded feet; they are not opaque contact pixels.",
+      "worldSpan": 32,
+      "drawWidth": 36.255613126079446,
+      "rawUsefulWidthAtSpan32": 32.027633851468046,
+      "rawUsefulHeightAtSpan32": 27.79965457685665,
+      "visibleHeightAboveSupportClip": 27.7720207253886,
+      "findings": [
+        "Three nested arch/molding bands, outer short lobed recesses, gray mineral-like surface and paired feet remain recognizable from V145.",
+        "Upper surface is visible, feet share one lower baseline, no evident diagonal yaw.",
+        "Central opening remains transparent and open to the lower canvas; no door, wall filling, statue or floor added."
+      ],
+      "limitations": [
+        "Reads as a low arch/niche adaptation; does not establish a canonical doorway height or a traversable passage.",
+        "An opaque-contact-only span would enlarge the upper silhouette to about 36.2 px on a 32 px bay; the lateral envelope avoids this at regular joins."
+      ],
+      "requiredImageCorrections": [],
+      "recessAlphaProbe": {
+        "bounds": [
+          540,
+          720,
+          770,
+          970
+        ],
+        "alphaMin": 0,
+        "alphaMax": 1,
+        "pixels": 57500,
+        "countAbove1": 0
+      },
+      "actualLowestContacts": {
+        "row": 1104,
+        "intervals": [
+          [
+            142,
+            239
+          ],
+          [
+            1070,
+            1167
+          ]
+        ],
+        "centersPx": [
+          [
+            190.5,
+            1104
+          ],
+          [
+            1118.5,
+            1104
+          ]
+        ],
+        "midpointPx": [
+          654.5,
+          1104
+        ],
+        "chosenAnchorDifferencePx": [
+          0.5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "prop_derelict_wall__three_quarter_south",
+      "subjectId": "prop_derelict_wall",
+      "sourceImage": "/workspace/scratch/2169bfb9f440/generated_images/exec-357c01ab-14b0-4387-9d43-a5490a3ef057.png",
+      "sha256": "6e2a78f060d14ca7bc2b8707261a83432e768184fcdda01957501ea9127b4ae2",
+      "bytes": 2660431,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        113,
+        111,
+        911,
+        1422
+      ],
+      "alphaCounts": {
+        "zero": 533551,
+        "low1to31": 20142,
+        "atLeast32": 1019171
+      },
+      "canvasEdgePixels": {
+        "nonzero": 15,
+        "atLeast32": 0,
+        "maxAlpha": 1
+      },
+      "lowAlphaOutsideUsefulBounds": {
+        "count": 4808,
+        "maxAlpha": 24
+      },
+      "referenceFile": "assets/props/individual_v145/prop_derelict_wall.png",
+      "referenceSha256": "5546b59ff683aa1acfc30a6c757e84f6a9e06f7f6b84f2d0dc7694f4094ba13b",
+      "decision": "accepted_as_documented_adaptation",
+      "groundSpanPx": [
+        [
+          195,
+          1420
+        ],
+        [
+          834,
+          1420
+        ]
+      ],
+      "groundSpanUV": [
+        [
+          0.1904296875,
+          0.9244791666666666
+        ],
+        [
+          0.814453125,
+          0.9244791666666666
+        ]
+      ],
+      "anchorPx": [
+        514.5,
+        1420
+      ],
+      "anchor": [
+        0.50244140625,
+        0.9244791666666666
+      ],
+      "supportInterpretation": "Assembly axes through the approximate centers of the upper ribs/caps, extended to the support baseline. Not the full opaque envelope and not the centers of the curved feet.",
+      "worldSpan": 32,
+      "drawWidth": 51.280125195618155,
+      "rawUsefulWidthAtSpan32": 39.96244131455399,
+      "rawUsefulHeightAtSpan32": 65.65258215962442,
+      "visibleHeightAboveSupportClip": 65.55242566510172,
+      "findings": [
+        "One bay, two lateral ribs, ribbed upper channel, paired rows of U-shaped conduits and lower horizontal channels preserve the V145 material/motif vocabulary.",
+        "Horizontal base and cap, visible upper surface, no evident diagonal yaw, no floor or corner return.",
+        "Native Canvas comparison of three adjacent 32 px bays favors the 195→834 shaft/cap span: coherent shared uprights without duplicated full ribs.",
+        "The final alpha composites cleanly in the inspected native comparison. Brown RGB around the subject in a raw preview is not an opaque final halo."
+      ],
+      "limitations": [
+        "Shaft/cap centers are visual 2D assembly estimates, not measured 3D geometry.",
+        "Source has complete lateral ribs; runtime clips them laterally to assemble adjacent bays. Other face normals and diagonal-only corners retain historical procedural rendering; terminal south-facing bays still use this clipped module.",
+        "Exact dry biomechanical forms extend an existing modular adaptation; film dimensions and camera pitch are not certified."
+      ],
+      "requiredImageCorrections": [],
+      "actualFootContacts": {
+        "row": 1415,
+        "intervals": [
+          [
+            118,
+            341
+          ],
+          [
+            682,
+            905
+          ]
+        ],
+        "centersPx": [
+          [
+            229.5,
+            1415
+          ],
+          [
+            793.5,
+            1415
+          ]
+        ],
+        "stableCenterRows": [
+          1415,
+          1420
+        ]
+      },
+      "outerBackgroundProbes": [
+        {
+          "name": "left",
+          "bounds": [
+            0,
+            0,
+            90,
+            1536
+          ],
+          "maxAlpha": 1,
+          "meanAlphaByte": 0.00012297453703703702
+        },
+        {
+          "name": "right",
+          "bounds": [
+            934,
+            0,
+            1024,
+            1536
+          ],
+          "maxAlpha": 1,
+          "meanAlphaByte": 0.00015914351851851853
+        },
+        {
+          "name": "top",
+          "bounds": [
+            0,
+            0,
+            1024,
+            80
+          ],
+          "maxAlpha": 1,
+          "meanAlphaByte": 2.44140625e-05
+        },
+        {
+          "name": "bottom",
+          "bounds": [
+            0,
+            1450,
+            1024,
+            1536
+          ],
+          "maxAlpha": 1,
+          "meanAlphaByte": 7.948764534883721e-05
+        }
+      ],
+      "rejectedAssemblyAlternatives": [
+        {
+          "kind": "foot centers",
+          "spanPx": [
+            229.5,
+            793.5
+          ],
+          "reason": "Cuts more than half of upper ribs because feet curve inward; makes the upper joints visibly thinner.",
+          "visibleHeight": 74.26950354609929
+        },
+        {
+          "kind": "full envelope",
+          "spanPx": [
+            113,
+            911
+          ],
+          "reason": "Leaves two complete ribs at every repeated join.",
+          "visibleHeight": 52.49122807017544
+        }
+      ]
+    }
+  ],
+  "imageMutationsPerformed": false,
+  "generationPerformed": false,
+  "inspectedNativeProof": {
+    "path": "/workspace/scratch/2169bfb9f440/v163/runtime/derelict-joints.png",
+    "sha256": "a7241987ddd041df461ff42aa5d825bbdda4fb352dfca851882bb10d01256339",
+    "scope": "Three adjacent bays for each assembly span; actual-size and enlarged views.",
+    "finding": "Shaft/cap span 195→834 preferred independently; clean alpha at inspected native rendering scale."
+  },
+  "generationIterationReview": [
+    {
+      "source": "exec-0a62d32c-784b-4855-b495-5c3b20942cbc.png",
+      "status": "rejected",
+      "reason": "Four bays between five ribs would be compressed to about 20 px high on one 32 px cell; one-bay correction required."
+    },
+    {
+      "source": "exec-11fe0a62-7243-462f-b460-4ee42e8c555d.png",
+      "status": "intermediate_not_retained",
+      "reason": "One-bay geometry retained, alpha cleanup requested by root. Raw RGB preview and effective alpha must be distinguished."
+    },
+    {
+      "source": "exec-357c01ab-14b0-4387-9d43-a5490a3ef057.png",
+      "status": "accepted",
+      "reason": "Final one-bay output, measured alpha and native three-bay assembly reviewed."
+    }
+  ],
+  "remainingRuntimeScope": [
+    "Native scenes in Derelict/LV223/Planet4, actor fade and depth, supported wall face and door openings. Already being verified by the runtime owner; no redundant test request."
+  ]
+}

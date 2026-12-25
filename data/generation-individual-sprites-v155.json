@@ -1,0 +1,1107 @@
+{
+  "version": 155,
+  "baseCommit": "3cdc34ec128b1d8c86dfe85dac1aa38aabbeaae9",
+  "date": "2026-12-14",
+  "scope": "Mantis collector identity restricted to Archives; Space Jockey, Cheyenne flight and Hadley uplink views; referenced visuals connected to existing mission cameras.",
+  "referencePolicy": "Source images inspected locally. Repository holds source URLs/hashes and exact prompts, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_mantis_neca_2016",
+        "url": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+        "role": "Manufacturer identifies Mantis Alien and NECA Kenner Tribute Series10; collectible, not film appearance."
+      },
+      {
+        "subjectId": "fr_mantis_neca_2016",
+        "url": "https://github.com/darknigthmare/alien_base/blob/b7aad70211333c4d71859cd3adf5756eae706e8f/data/research/aliens-survivor/2026-12-05/castes/mantis-alien/kenner-tribute-neca-series-10-2016/FIDELITE.v10.md",
+        "role": "Pinned central identity, prior sprite review and exact manufacturer photograph attribution."
+      },
+      {
+        "subjectId": "vehicle_ud4l",
+        "url": "https://propstore.com/product/aliens-1986/drop-ship-model-miniature/",
+        "role": "Primary seller documentation and photographs of screen-matched filming miniature, stock73534."
+      },
+      {
+        "subjectId": "prop_space_jockey",
+        "url": "https://propstore.com/product/alien-1979/behind-the-scenes-photos-of-the-space-jockey/",
+        "role": "Primary production photographs, sold as stock117642, fourteen stills."
+      },
+      {
+        "subjectId": "prop_space_jockey",
+        "url": "https://www.sciencefictionarchives.com/en/collections/107/original-space-jockey-model-by-h-r-giger",
+        "role": "Collection-holder documentation of Giger original preproduction maquette; base topology only."
+      },
+      {
+        "subjectId": "prop_hadley_uplink",
+        "url": "https://propstore.com/product/aliens-1986/lot-13-uplink-tower-model-miniature/",
+        "role": "Production miniature auction page, provenance and material description"
+      }
+    ],
+    "images": [
+      {
+        "filename": "mantis1.jpg",
+        "sha256": "d78e8ed5bee4a4b480c99f7dcf7dc8dcb4991579a17607ba8673b11e6c90a0f4",
+        "bytes": 187580,
+        "dimensions": [
+          1069,
+          1200
+        ],
+        "mode": "RGB",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis1-.jpg",
+        "sourcePageUrl": "https://necaonline.com/2016/12/closer-look-aliens-series-10-kenner-tribute-action-figures/1200x-51619-mantis1/",
+        "sourceGalleryUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+        "gitBlobSha": "f7a182aaee186d05a82e1d894ba5351c8de04098",
+        "inspected": true,
+        "subjectId": "fr_mantis_neca_2016",
+        "selectedInGeneration": false,
+        "referenceKind": "manufacturer_product_photograph",
+        "observation": "Silhouette complète et couleurs sur fond blanc ; les longues extrémités des bras pendent devant le corps."
+      },
+      {
+        "filename": "mantis2.jpg",
+        "sha256": "0d4cc0964042d841f7a512ce470dd67a18bf9e618bc541228a6eabf540ad6dd1",
+        "bytes": 160170,
+        "dimensions": [
+          638,
+          1200
+        ],
+        "mode": "RGB",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis2-.jpg",
+        "sourcePageUrl": "https://necaonline.com/2016/12/closer-look-aliens-series-10-kenner-tribute-action-figures/1200x-51619-mantis2/",
+        "sourceGalleryUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+        "gitBlobSha": "8c5654698bcf5ad84ac7b071a1d05f277c8b822e",
+        "inspected": true,
+        "subjectId": "fr_mantis_neca_2016",
+        "selectedInGeneration": true,
+        "referenceKind": "manufacturer_product_photograph",
+        "observation": "Autorité complémentaire pour le thorax, les membres et les arceaux supérieurs ajourés."
+      },
+      {
+        "filename": "mantis3.jpg",
+        "sha256": "a6dadc19b69a0a2ab0333505ebadb7df824b127e997622e118e44c7adf98c871",
+        "bytes": 207509,
+        "dimensions": [
+          1200,
+          1133
+        ],
+        "mode": "RGB",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis3-.jpg",
+        "sourcePageUrl": "https://necaonline.com/2016/12/closer-look-aliens-series-10-kenner-tribute-action-figures/1200x-51619-mantis3/",
+        "sourceGalleryUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+        "gitBlobSha": "33ec00f7bf7fad4aab2a2e34d88bc73fe10bc4ae",
+        "inspected": true,
+        "subjectId": "fr_mantis_neca_2016",
+        "selectedInGeneration": true,
+        "referenceKind": "manufacturer_product_photograph",
+        "observation": "Vue complète recommandée comme autorité de caméra, pose et proportions ; bras ravisseurs, jambes repliées et queue entière lisibles."
+      },
+      {
+        "filename": "mantis5.jpg",
+        "sha256": "172cdcc085f2c3619dc0a878fbb70cbbe561f459db84e72a02d91abe1baeee48",
+        "bytes": 187952,
+        "dimensions": [
+          795,
+          1200
+        ],
+        "mode": "RGB",
+        "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/12/1200x-51619-Mantis5-.jpg",
+        "sourcePageUrl": "https://necaonline.com/2016/12/closer-look-aliens-series-10-kenner-tribute-action-figures/1200x-51619-mantis5/",
+        "sourceGalleryUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-10-freddy-s-revenge-1-4-scale-freddy-and-foam-space-jockey",
+        "gitBlobSha": "d7e0d44dcdaebc33a4b5bed6ce096a1e8f4d30c3",
+        "inspected": true,
+        "subjectId": "fr_mantis_neca_2016",
+        "selectedInGeneration": true,
+        "referenceKind": "manufacturer_product_photograph",
+        "observation": "Clarifie le dos, les attaches, la queue et les articulations des membres. Retirer le support photographique du futur sprite ; l’éclairage arrière n’est pas une aura biologique."
+      },
+      {
+        "filename": "ud4l_propstore_hero.jpg",
+        "url": "https://images.propstore.com/e028885fc2d62a16d25c1d12d4705c39-1.jpg",
+        "sha256": "19e8cb711fdc9fd09d89e7b046c06ba319a16ec6fa7f596a88b892204e13e668",
+        "bytes": 32542,
+        "dimensions": [
+          734,
+          734
+        ],
+        "subjectId": "vehicle_ud4l",
+        "inspected": true,
+        "inspection": "Front elevated three-quarter whole miniature; canopy, folded pods and wing/tail relationship.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "ud4l_propstore_01.jpg",
+        "url": "https://images.propstore.com/2b11300d6ea601ce12396e8446c91d82-1.jpg",
+        "sha256": "724bb51f65223bae2c5bd74c007b40c22cca88ac06f5c6bab93fb43c41f55604",
+        "bytes": 30857,
+        "dimensions": [
+          734,
+          734
+        ],
+        "subjectId": "vehicle_ud4l",
+        "inspected": true,
+        "inspection": "Right-facing elevated side; aft boom, side intake, fuselage depth and folded front housing.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "ud4l_propstore_02.jpg",
+        "url": "https://images.propstore.com/de72efba7325cd1133efc423f7f36eaa-1.jpg",
+        "sha256": "01f5904060578b957337ba8f3f5c93f5e1521bc8f69160f9c68a751c91dc418a",
+        "bytes": 29385,
+        "dimensions": [
+          734,
+          734
+        ],
+        "subjectId": "vehicle_ud4l",
+        "inspected": true,
+        "inspection": "Opposite side view; paint damage and bilateral nacelle arrangement.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "ud4l_propstore_03.jpg",
+        "url": "https://images.propstore.com/5af6bca8cbe936fcef0c9f3770830ee9-1.jpg",
+        "sha256": "e5b760ccf43a01a2ec3d4324878d525179bcb8ce357113959c85f65fd42085f8",
+        "bytes": 34930,
+        "dimensions": [
+          734,
+          734
+        ],
+        "subjectId": "vehicle_ud4l",
+        "inspected": true,
+        "inspection": "Rear elevated view; canted V fins, horizontal tailplanes and tail boom.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "ud4l_propstore_04.jpg",
+        "url": "https://images.propstore.com/428f8cc3c0532f0db07a3154f52ba8c3-1.jpg",
+        "sha256": "dd1fc83c850092949b3c7f4111eabe276a41414891d2dbdb951c72a817e0abae",
+        "bytes": 37147,
+        "dimensions": [
+          734,
+          734
+        ],
+        "subjectId": "vehicle_ud4l",
+        "inspected": true,
+        "inspection": "Opposite rear view; tailplane outline and side panel damage.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "ud4l_propstore_05.jpg",
+        "url": "https://images.propstore.com/d8f4fccb09f4d9d1f5241a0176d5f767-1.jpg",
+        "sha256": "feffc04989d8e4e3259d07a1b73e5d6c58273d50e7fa7eb66f47cd4429532b16",
+        "bytes": 47512,
+        "dimensions": [
+          734,
+          734
+        ],
+        "subjectId": "vehicle_ud4l",
+        "inspected": true,
+        "inspection": "Close-up of rear side intake and kit-bashed underside. Detail only.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "ud4l_propstore_06.jpg",
+        "url": "https://images.propstore.com/783c9b5e17d8890214ce340f5fb2b40c-1.jpg",
+        "sha256": "82e70ec28cfbc0c98951c9991aeab54cdf87988fb8c2df837ff10d091548870a",
+        "bytes": 44764,
+        "dimensions": [
+          734,
+          734
+        ],
+        "subjectId": "vehicle_ud4l",
+        "inspected": true,
+        "inspection": "Front view; narrow cockpit, paired rectangular upper intakes and folded outer housings.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "jockey_production_00.jpg",
+        "url": "https://images.propstore.com/89ed44384788d84c8855f702478177b1.jpg",
+        "sha256": "2060060e80460e9971eed98a6f2eaa3200d10946586c43fdf99ba00deb1667a7",
+        "bytes": 142266,
+        "dimensions": [
+          1009,
+          607
+        ],
+        "subjectId": "prop_space_jockey",
+        "inspected": true,
+        "inspection": "Fourteen production photos as one contact layout; provenance and whole-set comparison.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "jockey_production_01.jpg",
+        "url": "https://images.propstore.com/41eedf6d1de90040ab5177e2480392d7.jpg",
+        "sha256": "e9fa382cbbb6409df84fc2c7aff319a366570ba280d966681507980a9dacdd2f",
+        "bytes": 122691,
+        "dimensions": [
+          1009,
+          516
+        ],
+        "subjectId": "prop_space_jockey",
+        "inspected": true,
+        "inspection": "Whole final set-piece and platform; low front/side close view and high overview. Primary proportions and sculpture.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "jockey_production_02.jpg",
+        "url": "https://images.propstore.com/0a2ab695172fa04d01adfbc7bdcd5a66.jpg",
+        "sha256": "8c85f45611e912a1deb3ff5cb5c26f75e4b0def20253dd680fd5478406350610",
+        "bytes": 135770,
+        "dimensions": [
+          862,
+          810
+        ],
+        "subjectId": "prop_space_jockey",
+        "inspected": true,
+        "inspection": "Construction and completed set-piece; lower-right elevated apparatus. Not supplied due partly unfinished surfaces.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "jockey_production_03.jpg",
+        "url": "https://images.propstore.com/4683564637a6b6d6d66ce1cbe4d20045.jpg",
+        "sha256": "dce7bb7ae37e514d46dd19ed46b2b9aa98a242876b4f1b39cddbdc473b212b52",
+        "bytes": 140931,
+        "dimensions": [
+          1009,
+          691
+        ],
+        "subjectId": "prop_space_jockey",
+        "inspected": true,
+        "inspection": "Close views of terminal cap, bracing and fossil in construction. Lower-left multi-opening flattened terminal cap used for targeted correction.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "space_jockey_model_side.jpg",
+        "url": "https://www.sciencefictionarchives.com/images/uploads/objectitemPicture/27/picture/208a_845x485p.jpg",
+        "sha256": "f577536e4cf0211c7d8cebbcf2f6f06585d14e74bca6d8b2843004f7abd458bc",
+        "bytes": 74095,
+        "dimensions": [
+          845,
+          486
+        ],
+        "subjectId": "prop_space_jockey",
+        "inspected": true,
+        "inspection": "Preproduction maquette side; pale fossil, apparatus and base. Not the finished film sculpture.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "space_jockey_model_front.jpg",
+        "url": "https://www.sciencefictionarchives.com/images/uploads/objectitemPicture/24/picture/208_845x485p.jpg",
+        "sha256": "296202a7e3edfbec2f20f7c4d6c61d73afd7b9f51e98e11742b62d9050c76abd",
+        "bytes": 91992,
+        "dimensions": [
+          845,
+          486
+        ],
+        "subjectId": "prop_space_jockey",
+        "inspected": true,
+        "inspection": "Preproduction maquette montage; round platform and broad base inspected.",
+        "usedForGeneration": false
+      },
+      {
+        "filename": "space_jockey_full.jpg",
+        "url": "https://assets.sciencefictionarchives.com/images/uploads/objectitemPicture/24/picture/208.jpg",
+        "sha256": "ce373c9a39448f0f40170b2b0f30c8999ac0af1dc5880ee0155a7ea4063546bf",
+        "bytes": 118851,
+        "dimensions": [
+          870,
+          500
+        ],
+        "subjectId": "prop_space_jockey",
+        "inspected": true,
+        "inspection": "Original preproduction maquette; top-right complete miniature used only for base/platform topology.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "uplink_full_1.jpg",
+        "url": "https://images.propstore.com/660940bd6ff9279bce0a991980fde734.jpg",
+        "sha256": "be9a14e65c6b6eefcd9513345abafa2a5a1433db8c0495a9ea30da7ec945adeb",
+        "bytes": 1719660,
+        "size": [
+          1920,
+          2338
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "uplink_full_2.jpg",
+        "url": "https://images.propstore.com/ca4aee225191209384bd671503bd3aa0.jpg",
+        "sha256": "635ede56c8ffff032730e5ab48fa75fff443c37c6b4eb1ffce8a3d8092b971f3",
+        "bytes": 1343280,
+        "size": [
+          1920,
+          1252
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "uplink_full_3.jpg",
+        "url": "https://images.propstore.com/db95f965f1add6f738a1f8c957f88ac9.jpg",
+        "sha256": "0ad7baeecaba9a2824c3193418040511871a90df0564af68f35f48be490244c5",
+        "bytes": 1520347,
+        "size": [
+          1920,
+          2326
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "uplink_full_4.jpg",
+        "url": "https://images.propstore.com/355ea0b3ca4cdf4273b2faf2e9da5b66.jpg",
+        "sha256": "12d38abf73cee83494ce96934c9f729f7829dd03eeed35da15feb97e715a4f2c",
+        "bytes": 1653758,
+        "size": [
+          1920,
+          2431
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "uplink_full_5.jpg",
+        "url": "https://images.propstore.com/f0bd2aee1422cd7b53cc4f6ce56ec003.jpg",
+        "sha256": "96e9446b6667c8bd79e207791173a8d1edc68518f1e677975d6ae24cb559b554",
+        "bytes": 1351603,
+        "size": [
+          1920,
+          2343
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "uplink_full_7.jpg",
+        "url": "https://images.propstore.com/fd40a992514388d2e8255efce62f0b61.jpg",
+        "sha256": "87cf38fd25d4517deaf0ce790fb4bb4b583b2b09e939dcd484b07faba2077225",
+        "bytes": 1246560,
+        "size": [
+          1920,
+          1080
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "uplink_full_8.jpg",
+        "url": "https://images.propstore.com/bbc30f99d46525d793276c3ddbc0d2d0.jpg",
+        "sha256": "609085607b4bccfab696083438b60bbcb8ebd624fb33089a9b8e31227a2448c0",
+        "bytes": 1291223,
+        "size": [
+          1920,
+          1080
+        ],
+        "inspected": true
+      },
+      {
+        "filename": "uplink_full_9.jpg",
+        "url": "https://images.propstore.com/1c71c39916eb92be6b9f7de16a0df836.jpg",
+        "sha256": "f3cc764641f69531eac956e05f1ee796d0cb3e0951a5243e9b81a9684294d9a1",
+        "bytes": 1350458,
+        "size": [
+          1920,
+          1080
+        ],
+        "inspected": true
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "NECA reinterpretation of a Kenner collectible; no film or biological-caste claim.",
+    "Local chaser behavior, hitbox, health, speed and acid death are ADAPTED_GAMEPLAY.",
+    "New dorsal is a generated reconstruction, old three-quarter is an unchanged historical generated sprite.",
+    "No 1:1, calibrated camera, real-world dimensional, full direction set or animation-cycle certification.",
+    "Reference photos stay outside the public repository. All3actual image_gen calls returned outputs;2selected,1superseded by QA,0safety refusals. No1:1certification.",
+    "Sources denied access: MOPOP object159011403; NateDSanders47791tool error and HTTP403; ASC article403. No bypass attempted.",
+    "Local58historical refusals and Alien_base v10 blocked_subjects15subjects checked before generation; neither target matches those lists.",
+    "Photos de la maquette de production aux détails vieillis, géométrie/silhouette comparées à quatre vues; pas de dimension du bâtiment à taille réelle.",
+    "La première sortie topdown était trop frontale ; remplacée après correction QA de projection, sans refus du service."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_mantis_neca_2016:1",
+      "targetId": "fr_mantis_neca_2016",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "topdown",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one individual transparent top-down game creature sprite for Aliens: Survivor. Subject: Mantis Alien, specifically the NECA Kenner Tribute Series 10 design of 2016, in its green and bone-grey edition. The three supplied photographs are geometric references of this exact sculpt: input1 clarifies the back, shoulder arches, spine and short hooked tail; input2 clarifies the complete side silhouette, deeply bent legs and long raptorial arms; input3 clarifies the front symmetry and exact two-arm/two-leg anatomy. Reconstruct this same creature as a strict overhead dorsal game sprite, camera looking vertically down at the back, with its head and forward direction pointing horizontally RIGHT (east), body centered and tail extending LEFT. Do not retain the camera or background of any reference photograph. Preserve exactly TWO exceptionally long raptorial arms and TWO bent legs; show the arms carried forward at either side of the head with their long serrated hooked lower segments separately readable. Preserve the very elongated backwards-curving head with pierced bone-grey plates and serrated upper ridge, large genuinely open shoulder arches, narrow ribbed torso, bony spine plates and thick relatively short rear tail ending in a brown hook. Preserve the same head-to-thorax, arm-to-leg and tail-to-body proportions; do not make it an ordinary Warrior or an insect with six legs. Render the bone-grey and green-grey armor, dark recesses, green translucent material regions, and restrained brown-gold claws and mouth details from the photographs; the green is material translucency, not emitted light. Crisp detailed realistic biological game-asset rendering, coherent neutral light from upper left, restrained specular highlights. Smooth only the toy articulation seams without redesigning anatomy. One complete creature only, generous transparent margin on every side, all head crest, both full arms, feet, tail and hooks visible and uncropped. Genuine transparent alpha background and transparent negative spaces through shoulder arches and between appendages. No floor, pedestal, shadow blob, scene, text, frame, extra view, wings, extra limbs, aura or glow. This is a dorsal reconstruction for a tactical camera, not an asserted calibrated photograph.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "mantis5.jpg",
+          "kind": "reference",
+          "sha256": "172cdcc085f2c3619dc0a878fbb70cbbe561f459db84e72a02d91abe1baeee48"
+        },
+        {
+          "file": "mantis3.jpg",
+          "kind": "reference",
+          "sha256": "a6dadc19b69a0a2ab0333505ebadb7df824b127e997622e118e44c7adf98c871"
+        },
+        {
+          "file": "mantis2.jpg",
+          "kind": "reference",
+          "sha256": "0d4cc0964042d841f7a512ce470dd67a18bf9e618bc541228a6eabf540ad6dd1"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-b4988e64-ac12-4861-9341-a67828b3104a.png",
+        "filename": "exec-b4988e64-ac12-4861-9341-a67828b3104a.png",
+        "sha256": "d025503a55d347b6e4b9bbe45f01b1a9fe2d9c3c140c3b4ee438ef8ba52ca5bf",
+        "bytes": 1584727,
+        "dimensions": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "boundsAlpha32": [
+          41,
+          52,
+          1742,
+          837
+        ],
+        "transparentPixels": 1013318,
+        "opaquePixels": 1487,
+        "status": "GENERATED_REVIEW_PENDING",
+        "inspected": true,
+        "acceptedForIntegration": true,
+        "visualObservations": [
+          "True dorsal view facing east; no profile or diagonal camera substituted.",
+          "Two long raptorial arms, two bent legs, complete tail, head crest and open shoulder arches remain readable.",
+          "Image is complete inside alpha bounds; no background or stand."
+        ],
+        "limitations": [
+          "Reconstructed unseen dorsal surfaces and pose; not a calibrated source camera.",
+          "Fine ridges, bilateral limb posing and membrane/translucency details remain interpreted.",
+          "Static pose only; eight directions, attack frames and metric scale are unverified."
+        ]
+      },
+      "output": {
+        "originalFile": "exec-b4988e64-ac12-4861-9341-a67828b3104a.png",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          41,
+          52,
+          1742,
+          837
+        ],
+        "alphaCounts": {
+          "zero": 1013318,
+          "low1to31": 65162,
+          "atLeast32": 495058
+        },
+        "sha256": "d025503a55d347b6e4b9bbe45f01b1a9fe2d9c3c140c3b4ee438ef8ba52ca5bf",
+        "bytes": 1584727,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v155/fr_mantis_neca_2016.png"
+      }
+    },
+    {
+      "attemptId": "vehicle_ud4l__three_quarter_east:1",
+      "targetId": "vehicle_ud4l__three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one individual transparent HD game vehicle sprite for Aliens: Survivor.\nCreate ONE UD-4L Cheyenne dropship from Aliens (1986), faithfully reconstructed from the supplied production miniature photographs. A single whole aircraft only, no scene. Camera orthographic about 35 degrees above the horizontal ground, looking down at its near side and top. The longitudinal centreline is horizontal across the image: nose points exactly screen RIGHT (east), tail screen LEFT. Readable elevated side three-quarter view, not an overhead plan and not a head-on view. Aircraft level, not banking; landing gear retracted and forward pod housings folded as on this particular filming miniature. No extra undercarriage.\nInput images: image 1 is the production miniature forward three-quarter view, establishing shape and overall proportions. Image 2 is the low elevated right-facing side view, establishing long tail boom, forward cabin and depth. Image 3 is the rear elevated view, establishing the split tailplanes, canted V fins, nacelles and panel arrangement. Image 4 is the front view, establishing the narrow projecting cockpit, two upper rectangular intake housings and two outer folded pod housings. These are geometry/material references, not backdrops to copy.\nPreserve the elongated aft boom and wide aft horizontal tailplanes, two canted vertical tail fins with thin light outlines, compact central transport fuselage and side nacelles, narrow rounded forward cockpit between the two blocky upper intakes. Keep the angular folded front pods with thin faded red rectangular panel markings. Restrained weathered brown-olive Brown Bess paint, charcoal intakes, smoked cockpit glazing, worn off-white tail panel outlines, a small muted red circular insignia near the cockpit. Panel wear should remain subtle; do not turn it into a generic spaceship or redesign its nose, wings or tail. No bonus fins, rotor blades, antenna forests or exposed engines. The full long tail is as important as the nose.\nRender as realistic hand-painted 2D cinematic game art, fine readable material detail and clean silhouette, diffuse neutral illumination with restrained highlights. No toy stand, auction label, watermark, reflected duplicate, mirror floor, environmental shadow, exhaust plume or firing effect. Actual transparent alpha background. Landscape canvas 1536 by 1024, full aircraft centred with at least 6 percent clear transparent margin at every extremity. Preserve every wing and tail tip in the frame. Exactly one isolated aircraft.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "ud4l_propstore_hero.jpg",
+          "kind": "reference",
+          "sha256": "19e8cb711fdc9fd09d89e7b046c06ba319a16ec6fa7f596a88b892204e13e668"
+        },
+        {
+          "file": "ud4l_propstore_01.jpg",
+          "kind": "reference",
+          "sha256": "724bb51f65223bae2c5bd74c007b40c22cca88ac06f5c6bab93fb43c41f55604"
+        },
+        {
+          "file": "ud4l_propstore_03.jpg",
+          "kind": "reference",
+          "sha256": "e5b760ccf43a01a2ec3d4324878d525179bcb8ce357113959c85f65fd42085f8"
+        },
+        {
+          "file": "ud4l_propstore_06.jpg",
+          "kind": "reference",
+          "sha256": "82e70ec28cfbc0c98951c9991aeab54cdf87988fb8c2df837ff10d091548870a"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-3477b49e-01f0-40a0-b390-dca29b262752.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          55,
+          274,
+          1490,
+          759
+        ],
+        "sha256": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e",
+        "bytes": 1567888,
+        "agentInspected": true,
+        "disposition": "selected_review_pending",
+        "notes": [
+          "Production geometry is based on the 50 cm long-distance filming miniature, Propstore stock73534, not the larger 1/12 miniature. Folded pod housings and retracted landing gear are the inspected configuration.",
+          "Seven photographs of the miniature were inspected. Brown Bess varies with lighting; precise colour calibration, decal microgeometry and panel lines are not certified.",
+          "One static east-facing view with requested35-degree elevation; angle is reconstructed, not measured from a3D model. No opposite side or eight-direction flight animation was generated.",
+          "The dedicated vehicle renderer uses this pose only when airborne, the mission camera is three-quarter, and heading is within plus/minus7.5degrees of east. Other states use the historical dorsal sprite. No mirroring.",
+          "Existing simulation dimensions25.2×10.4metres are unchanged gameplay envelopes, not newly verified canonical dimensions. Alpha-bounds compensation preserves the old25.2metre visible length at zero heading.",
+          "PNG returned by image_gen is unchanged. Generated review pending; no artistic approval or full flight/landing animation certification."
+        ],
+        "alphaCompositeChecked": true
+      },
+      "output": {
+        "originalFile": "exec-3477b49e-01f0-40a0-b390-dca29b262752.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          55,
+          274,
+          1490,
+          759
+        ],
+        "alphaCounts": {
+          "zero": 1186302,
+          "low1to31": 29714,
+          "atLeast32": 356848
+        },
+        "sha256": "bb830d2147f671ecf683631a939e047dbff379c254e4e8e93ae9ce2989f56e3e",
+        "bytes": 1567888,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "prop_space_jockey__three_quarter_east:1",
+      "targetId": "prop_space_jockey__three_quarter_east",
+      "subjectId": "prop_space_jockey",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one individual transparent HD environmental prop for Aliens: Survivor.\nCreate ONE isolated Space Jockey seated fossil and its integral biomechanical telescope-like pilot chair from Alien (1979), including its round raised radial-ribbed platform. No living character, no separate alien, no walls or room. A faithful controlled reconstruction from the supplied production references, not a generic alien statue. Elevated orthographic three-quarter game view approximately 35 degrees above the horizontal, with the chair and long observation apparatus directed towards screen RIGHT (east). Show the near side and top. The entire circular plinth, pilot silhouette and long raised apparatus must be visible with clear margins; no crop.\nInput images: image 1 is a group of actual 1979 production photographs, establishing the whole film set-piece, circular platform, reclining ribbed body, bulbous fossil head and tall apparatus; use the leftmost and top-centre whole views plus the lower-right close view. Image 2 is another group of production photographs: the lower-right picture establishes the fossil head, exposed ribcage and reclined posture, and the other pictures establish the branching structural ribs and multi-opening end of the observation apparatus. Do not copy the construction supports, crew, lights or photographic layout. Image 3 is H.R. Giger's original preproduction maquette; use its top-right whole view only to clarify the continuous round platform and broad curving base. Its pale miniature head must not override the film sculpture in the production photographs.\nPreserve the recognisable large reclined pilot fused to its chair, smooth bulbous fossil skull with dark eye sockets and short trunk-like structure merging into the chest, broad aged ribcage with the old dry opening, arms resting along the biomechanical control ribs. Preserve the long ribbed telescope-shaped structure emerging from its curved pivot in front of the pilot and projecting upward/right. Keep several large parallel structural rails, small ribbed tubes, the curved supporting strut, and the flat round plinth with radial ribs. Maintain the relative sizes shown by the whole set-piece: the raised apparatus extends above and forward of the reclined body, the circular base remains wider than the seat. No extra humanoid legs under the throne, no new horns, no tentacles or generic robotic cockpit. Only the fossil, chair/apparatus and integral circular platform.\nRealistic hand-painted 2D cinematic game art with muted weathered grey-brown, charcoal crevices and restrained old ivory fossil highlights, diffuse readable neutral lighting, dry aged surfaces, no bronze metallic ornament or gold. Actual transparent alpha background, no stage, cast shadow plane, reflected duplicate, frame, text, label, watermark or contact sheet. One prop centred on a square 1536 by1536 canvas with 7 percent clear transparent margin around every extremity.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "jockey_production_01.jpg",
+          "kind": "reference",
+          "sha256": "e9fa382cbbb6409df84fc2c7aff319a366570ba280d966681507980a9dacdd2f"
+        },
+        {
+          "file": "jockey_production_03.jpg",
+          "kind": "reference",
+          "sha256": "dce7bb7ae37e514d46dd19ed46b2b9aa98a242876b4f1b39cddbdc473b212b52"
+        },
+        {
+          "file": "space_jockey_full.jpg",
+          "kind": "reference",
+          "sha256": "ce373c9a39448f0f40170b2b0f30c8999ac0af1dc5880ee0155a7ea4063546bf"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-d635ed13-421e-4b2d-90ff-9c7987951095.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          51,
+          89,
+          1227,
+          1188
+        ],
+        "sha256": "eaaf4b7b6d3b124096c3e6f604e399336d000faa8c399272aa4d06ec4d2af573",
+        "bytes": 2085932,
+        "agentInspected": true,
+        "disposition": "superseded_after_qa",
+        "notes": [
+          "The primary sources are photographed production stills of the1979 set-piece sold as Propstore stock117642. Their collage format and limited resolution constrain fine detail checks.",
+          "The Giger preproduction maquette documents the round platform and broad base only; its pale head and sculptural differences were not treated as definitive film appearance.",
+          "The historical dorsal image was inspected and remains unchanged; its top-down instrument points up despite east metadata. This new image independently reconstructs a right-facing elevated view and does not certify the old drawing.",
+          "Attempt1 was superseded after QA found a narrow cylindrical terminal cap. Attempt2 uses the flattened, softly triangular cap seen in the lower-left production photograph. Aperture count, exact spacing, final surface finish and subtle fossil proportions remain approximations.",
+          "Requested35-degree elevation is not measured. The circular platform anchor is a screen-derived ground-centre estimate; the existing3×3collision and112pixel draw width remain gameplay choices.",
+          "One static scenery prop, no mirroring, no animation or full film-set/topology certification. PNG returned by image_gen remains unchanged; generated review pending."
+        ],
+        "alphaCompositeChecked": true
+      },
+      "output": {
+        "originalFile": "exec-d635ed13-421e-4b2d-90ff-9c7987951095.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          51,
+          89,
+          1227,
+          1188
+        ],
+        "alphaCounts": {
+          "zero": 785125,
+          "low1to31": 24081,
+          "atLeast32": 763310
+        },
+        "sha256": "eaaf4b7b6d3b124096c3e6f604e399336d000faa8c399272aa4d06ec4d2af573",
+        "bytes": 2085932,
+        "disposition": "superseded_not_exported"
+      }
+    },
+    {
+      "attemptId": "prop_space_jockey__three_quarter_east:2",
+      "targetId": "prop_space_jockey__three_quarter_east",
+      "subjectId": "prop_space_jockey",
+      "projection": "three-quarter",
+      "kind": "correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit. Edit the existing transparent Space Jockey game prop in image 1. Make ONE local correction only: the terminal end face of the long observation apparatus must match the actual Alien (1979) production photograph at the LOWER LEFT of image 2. That photographed end is a broad, flattened, softly triangular / rounded trapezoidal cap with many separate dark round apertures, rather than a narrow circular cylindrical muzzle. Broaden and flatten ONLY the terminal end and the immediately adjoining short section into that distinctive softly triangular cap. Reproduce the aperture arrangement directly from the production reference as closely as visible; do not make protruding gun barrels, a smooth cylinder or a fantasy cannon.\nKeep every other part of image 1 unchanged: identical elevated three-quarter camera, right-facing pose, entire fossilised reclining pilot, head, ribcage, chair, all curved supporting ribs, tube lengths and raised angle, circular radial platform, grey-brown/old ivory colours, surface texture, lighting, framing and transparent background. Preserve all transparent margins and exactly one object. No new scene, labels, frame, supports, crew or shadows. This is a local end-cap geometry correction, not a redesign or whole-image restyling.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-d635ed13-421e-4b2d-90ff-9c7987951095.png",
+          "kind": "generated_view",
+          "sha256": "eaaf4b7b6d3b124096c3e6f604e399336d000faa8c399272aa4d06ec4d2af573"
+        },
+        {
+          "file": "jockey_production_03.jpg",
+          "kind": "reference",
+          "sha256": "dce7bb7ae37e514d46dd19ed46b2b9aa98a242876b4f1b39cddbdc473b212b52"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-1e43bcf2-c6f0-4996-bef8-e57322c40874.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          49,
+          52,
+          1221,
+          1189
+        ],
+        "sha256": "d20d9bd925aee32047551ac22aec3a70f52418265f2264b1cd470a38cad9772c",
+        "bytes": 2034449,
+        "agentInspected": true,
+        "disposition": "selected_review_pending",
+        "notes": [
+          "The primary sources are photographed production stills of the1979 set-piece sold as Propstore stock117642. Their collage format and limited resolution constrain fine detail checks.",
+          "The Giger preproduction maquette documents the round platform and broad base only; its pale head and sculptural differences were not treated as definitive film appearance.",
+          "The historical dorsal image was inspected and remains unchanged; its top-down instrument points up despite east metadata. This new image independently reconstructs a right-facing elevated view and does not certify the old drawing.",
+          "Attempt1 was superseded after QA found a narrow cylindrical terminal cap. Attempt2 uses the flattened, softly triangular cap seen in the lower-left production photograph. Aperture count, exact spacing, final surface finish and subtle fossil proportions remain approximations.",
+          "Requested35-degree elevation is not measured. The circular platform anchor is a screen-derived ground-centre estimate; the existing3×3collision and112pixel draw width remain gameplay choices.",
+          "One static scenery prop, no mirroring, no animation or full film-set/topology certification. PNG returned by image_gen remains unchanged; generated review pending."
+        ],
+        "alphaCompositeChecked": false
+      },
+      "output": {
+        "originalFile": "exec-1e43bcf2-c6f0-4996-bef8-e57322c40874.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          49,
+          52,
+          1221,
+          1189
+        ],
+        "alphaCounts": {
+          "zero": 771664,
+          "low1to31": 14931,
+          "atLeast32": 785921
+        },
+        "sha256": "d20d9bd925aee32047551ac22aec3a70f52418265f2264b1cd470a38cad9772c",
+        "bytes": 2034449,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "prop_hadley_uplink__three_quarter:1",
+      "targetId": "prop_hadley_uplink__three_quarter",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "three-quarter",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent environment sprite for the existing Aliens: Survivor game, not a scene or a sheet.\nSubject: the Hadley's Hope uplink tower from ALIENS (1986), exactly the production miniature shown in the four supplied photographs. These are geometry and material references, not edit targets. First reference is the front, second and third are opposing front three-quarter views, fourth is the rear. Preserve its distinctive wide rectangular sloping central communications panel, two narrow perforated-mesh strips alongside it, paired outer louvered equipment wings, twin short hollow antenna housings above, compact central rotating pedestal, bulky polygonal base and splayed lattice-braced support feet. Follow the actual reference shape and relative proportions closely. Do not redesign it as a generic satellite dish or skyscraper. Muted weathered warm grey metal, localized rust and dark grime, fine industrial surface detail, readable at gameplay scale. Remove the white photographic background and miniature display context. No ruler, no captions, no logo added, no surrounding buildings, no people, no landscape, no pedestal slab. All feet and upper protrusions entirely inside the canvas, comfortable transparent margin. Crisp high-detail realistic game asset, neutral diffuse light, minimal self-shadow, no ground shadow baked outside the object. Preserve actual alpha transparency.\nCamera: a single three-quarter orthographic-style view, 35 degrees above the horizontal ground, looking toward the front and right of the tower. Clearly show the front panel and side depth and all visible supports. The tower is upright, not tilted with the image. No dramatic perspective; one complete tower only.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "uplink_full_1.jpg",
+          "kind": "reference",
+          "sha256": "be9a14e65c6b6eefcd9513345abafa2a5a1433db8c0495a9ea30da7ec945adeb"
+        },
+        {
+          "file": "uplink_full_3.jpg",
+          "kind": "reference",
+          "sha256": "0ad7baeecaba9a2824c3193418040511871a90df0564af68f35f48be490244c5"
+        },
+        {
+          "file": "uplink_full_4.jpg",
+          "kind": "reference",
+          "sha256": "12d38abf73cee83494ce96934c9f729f7829dd03eeed35da15feb97e715a4f2c"
+        },
+        {
+          "file": "uplink_full_5.jpg",
+          "kind": "reference",
+          "sha256": "96e9446b6667c8bd79e207791173a8d1edc68518f1e677975d6ae24cb559b554"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1141,
+          1378
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "bounds32": [
+          45,
+          21,
+          1084,
+          1347
+        ],
+        "status": "review_pending",
+        "note": "Complete transparent object; geometry close to inspected miniature; requested camera elevation not calibrated."
+      },
+      "output": {
+        "originalFile": "exec-6ce26f85-3cca-49da-a118-4cfa1a4a63fa.png",
+        "dimensions": [
+          1141,
+          1378
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          45,
+          21,
+          1084,
+          1347
+        ],
+        "alphaCounts": {
+          "zero": 828465,
+          "low1to31": 30372,
+          "atLeast32": 713461
+        },
+        "sha256": "36848b88f57afb3bba98841a729ffb73365b64e59b726cddc9c174d4772a1514",
+        "bytes": 1961491,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png"
+      }
+    },
+    {
+      "attemptId": "prop_hadley_uplink__topdown:1",
+      "targetId": "prop_hadley_uplink__topdown",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "topdown",
+      "kind": "generate_from_reference",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent environment sprite for the existing Aliens: Survivor game, not a scene or a sheet.\nSubject: the Hadley's Hope uplink tower from ALIENS (1986), exactly the production miniature shown in the four supplied photographs. These are geometry and material references, not edit targets. First reference is the front, second and third are opposing front three-quarter views, fourth is the rear. Preserve its distinctive wide rectangular sloping central communications panel, two narrow perforated-mesh strips alongside it, paired outer louvered equipment wings, twin short hollow antenna housings above, compact central rotating pedestal, bulky polygonal base and splayed lattice-braced support feet. Follow the actual reference shape and relative proportions closely. Do not redesign it as a generic satellite dish or skyscraper. Muted weathered warm grey metal, localized rust and dark grime, fine industrial surface detail, readable at gameplay scale. Remove the white photographic background and miniature display context. No ruler, no captions, no logo added, no surrounding buildings, no people, no landscape, no pedestal slab. All feet and upper protrusions entirely inside the canvas, comfortable transparent margin. Crisp high-detail realistic game asset, neutral diffuse light, minimal self-shadow, no ground shadow baked outside the object. Preserve actual alpha transparency.\nCamera: a single strictly zenithal orthographic view, camera vertically above looking straight down at the tower and its radial support footprint, no horizon and no visible upright side elevation. Reconstruct the top surfaces consistently from all four reference photos. Preserve the width of the broad upper assembly and the positions of its antennas, louvres and supports. Align the front of the communications panel toward the bottom of the image. One complete tower only.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "uplink_full_1.jpg",
+          "kind": "reference",
+          "sha256": "be9a14e65c6b6eefcd9513345abafa2a5a1433db8c0495a9ea30da7ec945adeb"
+        },
+        {
+          "file": "uplink_full_3.jpg",
+          "kind": "reference",
+          "sha256": "0ad7baeecaba9a2824c3193418040511871a90df0564af68f35f48be490244c5"
+        },
+        {
+          "file": "uplink_full_4.jpg",
+          "kind": "reference",
+          "sha256": "12d38abf73cee83494ce96934c9f729f7829dd03eeed35da15feb97e715a4f2c"
+        },
+        {
+          "file": "uplink_full_5.jpg",
+          "kind": "reference",
+          "sha256": "96e9446b6667c8bd79e207791173a8d1edc68518f1e677975d6ae24cb559b554"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "size": [
+          1380,
+          1140
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "bounds32": [
+          112,
+          36,
+          1269,
+          1116
+        ],
+        "status": "superseded_qa_projection",
+        "note": "Frontal panel/pedestal too visible for zenithal request; do not export this as a topdown."
+      },
+      "output": {
+        "originalFile": "exec-640d3dc8-c8a2-4dbf-9aa3-6e0399f8c620.png",
+        "dimensions": [
+          1380,
+          1140
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          112,
+          36,
+          1269,
+          1116
+        ],
+        "alphaCounts": {
+          "zero": 767024,
+          "low1to31": 37265,
+          "atLeast32": 768911
+        },
+        "sha256": "9d912b5642daee8f8d7ada62c2387836508df1a87d164bf216b11a08d721c976",
+        "bytes": 2041288,
+        "disposition": "superseded_not_exported"
+      }
+    },
+    {
+      "attemptId": "prop_hadley_uplink__topdown:2",
+      "targetId": "prop_hadley_uplink__topdown",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "topdown",
+      "kind": "edit_projection",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit. The first image is the target image of a Hadleys Hope industrial communications tower. The other two images are front three-quarter and rear geometry references of the same original tower. Correct ONLY the camera viewpoint of the target: it was requested as top-down but is still a frontal elevation. Re-render the complete same object from a camera directly vertically above it, exactly 90 degrees above the horizontal ground, pointing straight down. A true overhead plan sprite for a 2D game: the upper communication assembly must occlude the central upright pedestal below it; no front elevation of the pedestal may remain visible. Show the top surfaces of its broad antenna framework, housing and radial support footprint, strongly foreshorten the slanted front panel as geometrically required. The supports recede radially around the mast, rather than hanging downward like legs in a frontal photo. Keep the two antenna housings, meshes, louvred outer panels, four braced support feet, muted rusty-grey materials and existing industrial design exactly the same subject. Preserve the subject scale ratios; move the camera, do not flatten, tilt, stretch or redraw the tower as a different building. Align the front of the upper communications assembly toward the bottom edge. One complete tower only, real transparent background, no ground, no added text, no shadows outside its footprint, nothing clipped. The result must read immediately as an overhead view, not a front view or three-quarter view.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-640d3dc8-c8a2-4dbf-9aa3-6e0399f8c620.png",
+          "kind": "generated_view",
+          "sha256": "9d912b5642daee8f8d7ada62c2387836508df1a87d164bf216b11a08d721c976"
+        },
+        {
+          "file": "uplink_full_3.jpg",
+          "kind": "reference",
+          "sha256": "0ad7baeecaba9a2824c3193418040511871a90df0564af68f35f48be490244c5"
+        },
+        {
+          "file": "uplink_full_5.jpg",
+          "kind": "reference",
+          "sha256": "96e9446b6667c8bd79e207791173a8d1edc68518f1e677975d6ae24cb559b554"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "status": "review_pending",
+        "note": "Top surfaces and four radial supports visible; central mast occluded. No exact zenithal photograph or camera calibration."
+      },
+      "output": {
+        "originalFile": "exec-b6d80c62-0de3-4dbe-a964-b62059f01773.png",
+        "dimensions": [
+          1380,
+          1140
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          41,
+          85,
+          1337,
+          1072
+        ],
+        "alphaCounts": {
+          "zero": 709092,
+          "low1to31": 41443,
+          "atLeast32": 822665
+        },
+        "sha256": "a3deb9d749f6f2f78c998358496e3cb2d3eeaee957bdf23b9bfdf3ad7226b2a8",
+        "bytes": 2213730,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png"
+      }
+    }
+  ],
+  "historicalReuses": [
+    {
+      "targetId": "fr_mantis_neca_2016__three_quarter_east",
+      "subjectId": "fr_mantis_neca_2016",
+      "kind": "existing_generated_asset_reused_unchanged",
+      "generatedInV155": false,
+      "originalGeneratedOn": "2026-12-05",
+      "sourceRepository": "darknigthmare/alien_base",
+      "sourceCommit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+      "sourceGitBlob": "f4196387b4e5fad1a8ac17274f1119f31b468020",
+      "sourcePath": "data/research/aliens-survivor/2026-12-05/castes/mantis-alien/kenner-tribute-neca-series-10-2016/views-2d/exec-74f4ff2e-78c9-4cb6-a01c-12b26fd46c8e.png",
+      "originalPromptPath": "data/research/aliens-survivor/2026-12-05/provenance/v10/sync_v10/v10_generation_prompts.json",
+      "originalPromptKey": "v10_mantis_kenner_oblique",
+      "qa": {
+        "path": "/workspace/scratch/ef05ec11f48c/references_v155/castes/mantis-previous-three-quarter.png",
+        "filename": "mantis-previous-three-quarter.png",
+        "sha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d",
+        "bytes": 1705973,
+        "dimensions": [
+          1291,
+          1218
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "boundsAlpha32": [
+          18,
+          11,
+          1278,
+          1203
+        ],
+        "transparentPixels": 1021225,
+        "opaquePixels": 1622,
+        "status": "REUSED_UNCHANGED_REVIEW_PENDING",
+        "inspected": true,
+        "acceptedForIntegration": true,
+        "visualObservations": [
+          "Complete right-facing slight-three-quarter profile; source pose, two raptorial arms and two bent legs retained.",
+          "Open shoulder arches, short hooked tail, grey bone plates and green material agree in major silhouette with the NECA photographs."
+        ],
+        "limitations": [
+          "The previous accepted sprite remains slightly more massive and contrasted than photographs.",
+          "Perspective is a slight three-quarter profile, not a calibrated elevated 35 degree camera.",
+          "Tight but complete framing; no eight-direction or animation claim."
+        ]
+      },
+      "originalPrompt": "Use case: precise-object-edit. Make one independent transparent 2D creature sprite for Aliens: Survivor: Mantis Alien, specifically the NECA Kenner Tribute Series 10 design. Input1 controls the exact right-facing slightly three-quarter profile camera, bent stance, complete silhouette and proportions. Input2 clarifies the front, input3 the rear anatomy only; do not copy the strong backlight or dark backdrop in input3. Preserve exactly TWO exceptionally long raptorial arms with their hooked serrated lower segments and TWO bent legs, the very elongated backwards-curving head with pierced bone-grey plates and serrated upper ridge, large open shoulder arches, narrow ribbed torso and the thick relatively short rear tail ending in a brown hook. Match the long arm-to-leg and head-to-torso proportions precisely to input1. Preserve all major hook shapes, foot claws, green material regions, bone-grey armour and brown/gold mouth and claw details. The green sections have an internal translucent material quality as in the object, but no emitted light, green aura or glow. Translate the photographed sculpt into crisp realistic biological game-asset materials, smoothing only toy joint seams without redesigning anatomy. Full creature, head crest, entire tail, both complete forearms and feet inside generous clear margins. Genuine transparent alpha background and open gaps through shoulder arches and between appendages. No floor, pedestal, cast shadow, smoke, neon halo, text, frame or additional creature.",
+      "originalInputs": [
+        "/workspace/scratch/27e920680ac1/references/v10/castes/neca_series10_1200x-51619-Mantis3-.jpg",
+        "/workspace/scratch/27e920680ac1/references/v10/castes/neca_series10_1200x-51619-Mantis1-.jpg",
+        "/workspace/scratch/27e920680ac1/references/v10/castes/neca_series10_1200x-51619-Mantis5-.jpg"
+      ],
+      "reuseId": "fr_mantis_neca_2016__three_quarter_east:alien_base_v10",
+      "projection": "three-quarter",
+      "dimensions": [
+        1291,
+        1218
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        18,
+        11,
+        1278,
+        1203
+      ],
+      "alphaCounts": {
+        "zero": 1021225,
+        "low1to31": 54921,
+        "atLeast32": 496292
+      },
+      "sha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d",
+      "bytes": 1705973,
+      "selectedPath": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png"
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_mantis_neca_2016",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016.png"
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_east",
+      "subjectId": "fr_mantis_neca_2016",
+      "projection": "three-quarter",
+      "status": "reused_unchanged_review_pending",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png"
+    },
+    {
+      "id": "vehicle_ud4l__three_quarter_east",
+      "subjectId": "vehicle_ud4l",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/vehicles/individual_v155/ud4l__three_quarter_east.png"
+    },
+    {
+      "id": "prop_space_jockey__three_quarter_east",
+      "subjectId": "prop_space_jockey",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/props/individual_v155/prop_space_jockey__three_quarter_east.png"
+    },
+    {
+      "id": "prop_hadley_uplink__three_quarter",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__three_quarter.png"
+    },
+    {
+      "id": "prop_hadley_uplink__topdown",
+      "subjectId": "prop_hadley_uplink",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/environment/individual_v155/prop_hadley_uplink__topdown.png"
+    }
+  ],
+  "summary": {
+    "toolCalls": 7,
+    "generatedOutputs": 7,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 5,
+    "historicalReusedPngs": 1,
+    "selectedPngs": 6,
+    "supersededOutputs": 2,
+    "rejectedQaOutputs": 0
+  }
+}

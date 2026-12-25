@@ -1,0 +1,39 @@
+{
+  "version": 167,
+  "reviewScope": "Visual inspection of the two native Archives proof boards after the successful V167 runtime harness. This is separate from the source-asset and costume review.",
+  "reviewedFiles": [
+    "docs/art/v167/npc-company-states.png",
+    "docs/art/v167/npc-armorer-states.png"
+  ],
+  "verdict": "No blocking placement, flank-selection or annotation defect observed in the delivered NPC bodies. One preexisting seed/door placement limitation is exposed and retained explicitly.",
+  "observations": [
+    "Company employee: the blue shirt, gray jacket, document board and body silhouette remain readable at nominal gameplay scale. The east and west bodies use their own image; they are not mirrored duplicates.",
+    "The employee stays attached to the same native support point in waiting and following states. Her overhead label and yellow/red health gauge remain separate from her head, including when the existing hazard-Joe depth probes overlap her body.",
+    "The dead employee does not leave a standing individual sprite. The historical casualty mark is small and low contrast on this floor; this lot does not replace the casualty renderer or supply a death animation.",
+    "Armorer: the brown apron and work silhouette remain distinct from the gray Company employee. The label reflects three services, two remaining after the first real supply operation, and the closed counter after the third.",
+    "The armorer's service ring stays on the ground plane and disappears once depleted. The separate west body remains anchored at the same native point.",
+    "Foreground and rear depth probes visibly overlap the NPCs in the expected order, while the labels and health gauge remain above the actor pass. The probes are controlled QA fixtures and are not represented as a natural encounter."
+  ],
+  "existingPlacementLimitation": {
+    "mission": "mission_salvage",
+    "seed": 9,
+    "subjectId": "pnj_armurier_comptoir",
+    "nativeSupport": [720, 624],
+    "door": "hangar_bulkhead",
+    "doorWorldRectangle": {"x": 704, "y": 608, "width": 32, "height": 128},
+    "finding": "The original seed selects the first traversable cell of the open bulkhead for the fixed service NPC. The new upright body makes its overlap with the old flat door-frame drawing more evident.",
+    "scope": "The spawn coordinate, open-door collision, door art and placement rules are unchanged. This is not an error in the PNG foot anchor and is not concealed by moving the NPC for the proof.",
+    "sourceFiles": [
+      "prototype/core.mjs",
+      "prototype/contenu-lot4-v143.mjs",
+      "prototype/hangar-art.mjs",
+      "scripts/npc_v167_fixtures.mjs"
+    ]
+  },
+  "limits": [
+    "Native Canvas boards use staged states and the real mission draw pass. Browser behavior, manual navigation and phone performance have not been tested here.",
+    "Useful height is harmonized to the existing V160/V162 display reference. It is not a canonical physical measurement.",
+    "The legacy player and other NPCs without authored oblique art retain their existing renderers; this review does not certify their perspective or size.",
+    "Two static flanks do not establish walking, interaction, death animation, eight directions or 1:1 film fidelity."
+  ]
+}

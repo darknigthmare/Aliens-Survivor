@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "version": "V166",
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "reviewDate": "2026-12-14",
+  "decision": "NO_BLOCKER_FOUND_READ_ONLY_REVIEW",
+  "independentOfAuthorship": true,
+  "scope": "Independent source, diff, retained-receipt and image review. No runtime, registry, manifest, CI or author proof files were changed; only this independent report was written.",
+  "reviewedHashes": {
+    "prototype/environment-prop-art-v166.mjs": "d9d779987e5ddfecb75ab45ae5b033a7605f35c256c15d96631f56c48fbb9094",
+    "prototype/containment.mjs": "fa669ff1b103cd427bc45632e3e2962a34b5b079e59814f99a6610ee3a9db023",
+    "prototype/outpost-fixtures.mjs": "f45d61041ba032cccc098902a115f937f57c2fe09ae0f8bf0959534fce05a7b6",
+    "prototype/view.mjs": "fc30067762e80165aa6d46dbceafbbb0ecb9ecf8640454bc67f3b317ac5fdf1f",
+    "prototype/environment-prop-art-v166.test.mjs": "108c49f1767ec4def7389701885ca67ec53605c074c1643fb8ac19e90ecbaad0",
+    "prototype/individual-sprite-registry-current.mjs": "d038016851b9a2db626d4350438c9122245bdeaeef05b42c267569b799845c29",
+    "prototype/individual-sprite-registry-v166.mjs": "d2ea762f552041f474d770c447fe58937ced7e34290695ab1664b48c2a627507",
+    "prototype/individual-sprite-missions-v151.mjs": "68fc1a77cc994f54c82ca54cd467017837843095a65988a902f2718ff6c06c70",
+    "prototype/galerie-individuels.mjs": "132df599f9e396908c4d105de26baa82b0ca44a0d5b6c57e7bdabb3b203945b1",
+    "scripts/build_individual_sprite_registry_v166.py": "afc9ccc0adad773ed94d278f8849d5de8b125c481e7042fe05ad77bfc4ba3582",
+    "scripts/validate_individual_sprites_v166.py": "75dac227a3e505a57112df7dca42c59e8fc1112d208e0d82ce3c3c0d06c07a8c",
+    "scripts/verify_art_builds_v166.py": "cc44c39bc8a53333bf7834c3ba600635742a048cd93d10e39a670c0a1db91aa9",
+    "docs/art/v166/freight-projection-guide.mjs": "8f6e96f751920fdeda34b2c895ef5e0f3c00ea6428290ca37d2be44565d1d040",
+    "scripts/render_environment_props_v166.mjs": "7ea863b1f7893f448563464adbaa3cf850ae356ae9ea277033187961a342254d"
+  },
+  "reviewMethod": {
+    "runtime": "Full helper source and targeted test read; changed containment/outpost/view code and existing projection/cache/depth call sites inspected against the pinned base.",
+    "registry": "V166 compiler, validator, current-registry composition, mission-route and gallery changes read without modification.",
+    "build": "V166 verifier read against V165 and local sequential build runner inspected; retained final build report matched to current source hashes.",
+    "native": "Actual native proof script read, final report and hashes reconciled, six boards visually inspected; no proof script rerun by reviewer.",
+    "runtimeSourceMutationPerformed": false,
+    "targetedTestsRerun": false,
+    "broadTestsRerun": false,
+    "buildsRerun": false,
+    "imageGenerationCalls": 0
+  },
+  "checks": [
+    {
+      "id": "explicit_prop_selection",
+      "result": "pass",
+      "evidence": "The helper accepts only the three known subject/state IDs. It checks prop category, explicit south-authored direction, three-quarter projection, projectionDefault:false, mirrorSafe:false, runtimeUse, anchor, positive drawWidth, actual decoded dimensions and bounded alpha rectangle. Generic subject selection and mirrored views are not introduced."
+    },
+    {
+      "id": "historical_state_fallback",
+      "result": "pass",
+      "evidence": "Topdown stays on the historical path. An absent, pending, failed or invalid authored shutter falls back to the corresponding existing open/closed state; unavailable freight leaves the historical floor-painted stack. No ready authored body is selected before its geometry and image are valid."
+    },
+    {
+      "id": "floor_shutter_and_text",
+      "result": "pass",
+      "evidence": "The shutter is painted in the floor pass before actors. Its already-projected PNG preserves native aspect ratio; it does not receive a second ground compression. Only its text is queued upright after actor bodies. The interaction radius remains 42 world units and stays ground-projected."
+    },
+    {
+      "id": "freight_depth_and_single_body",
+      "result": "pass",
+      "evidence": "Freight selection is captured once per frame. The same ready resource removes the historical terrain body, enters the cache asset key and queues exactly two elevated bodies at the unchanged footprint south edges: [176,576] and [432,544]. The existing depth sort puts the rear actor before the stack and the front actor after it; unavailable art does not remove the fallback."
+    },
+    {
+      "id": "existing_scene_conditions",
+      "result": "pass",
+      "evidence": "The authored freight uses the same exclusions as the existing outpost fixtures: station, brood, Betty, closed missions, quartiers and film sites remain excluded. Extraction, Archives and Hangar Patrol use the existing two stacks. No new mission or collision footprint is created."
+    },
+    {
+      "id": "loading_and_cache_scope",
+      "result": "pass",
+      "evidence": "The cache asset key includes the selected image or null, coupled to the same per-frame readiness decision. Actual oblique rendering keeps the existing non-identity-transform direct-render guard; the native record reports builds=0/hits=0/direct=9 in these transitions. Topdown parity exercises real bitmap cache builds/hits; a separate identity-matrix unit harness covers the cache-key change. No oblique bitmap-cache hit is claimed."
+    },
+    {
+      "id": "gameplay_and_save_invariance",
+      "result": "pass",
+      "evidence": "core.mjs, save.mjs, mission-projection.mjs and terrain-cache.mjs are byte-identical to the pinned V165 base. Existing shutterClosed, capture/escape logic and 96x96 freight collision footprints remain authoritative. The native script compares serialized state before and after each render and drives containment phases through the existing movement/interaction functions."
+    },
+    {
+      "id": "registry_scope_and_equipment_screening",
+      "result": "pass",
+      "evidence": "The compiler and validator add only two ORI prop subjects and three views with explicit state use. Historical catalogue entries and the blocked list remain pinned. Three deferred human candidates are recorded with zero new calls and zero new refusals; an unblocked human ID does not erase the separately recorded Model 37-12/M56 equipment concerns. No enemy identity or enemy art is compiled in V166."
+    },
+    {
+      "id": "geometry_guide_provenance",
+      "result": "pass",
+      "evidence": "The new freight guide is generated from Canvas polygons using a stated 35-degree orthographic ground projection, with no image input or source-image editing. It is separate from historical pins and cannot be the sole identity reference for a generation attempt. Its source hash is retained; portable reproduction must pass an explicit output directory because its unchanged default path is local scratch."
+    },
+    {
+      "id": "web_verifier_and_receipt",
+      "result": "pass",
+      "evidence": "Default CLI verification reads the real web tree. The optional internal receipt is rechecked against the current manifest hash, exact expected asset rows, exact module/interface lists and current source hashes. The local runner records successful web verification first, rejects symlinks, hashes each temporary asset copy against its source and only then removes those verified temporary copies. The verifier itself performs no deletion."
+    },
+    {
+      "id": "standalone_package_guards",
+      "result": "pass",
+      "evidence": "All six standalone pages are checked for nonempty complete HTML, a closing tag near the end, a valid import map and the expected bootstrapped entry module. Three relevant payload pages check unique selected-asset keys, strict base64 decoding and exact PNG bytes. Bounded mmap payload reads retain the V165 memory behavior. No transformed-JavaScript equivalence or complete legacy-asset audit is claimed."
+    },
+    {
+      "id": "native_proof_and_visual_review",
+      "result": "pass",
+      "evidence": "The frozen native report contains eight scenes, five interaction checkpoints, 29 exact historical pixel comparisons and seven stationary availability transitions. Its script, four runtime source hashes, three selected PNG hashes and six proof hashes match the current tree. The freight detail crop now shows whole rear heads; placement and alpha boards agree with the reported ground anchors and preserve unedited source pixels."
+    },
+    {
+      "id": "recorded_build_sources_match",
+      "result": "pass",
+      "evidence": "The completed parent build receipt matches the current verifier, manifest, ten web modules, two interface files and all twelve selected PNG checks across web plus three standalone pages. This review reads and reconciles that receipt; it does not rerun or claim to have executed those builds."
+    }
+  ],
+  "blockers": [],
+  "unchangedSupportingSources": {
+    "prototype/core.mjs": {
+      "sha256": "b94fa94c9b322ac699cce76491d6c35b402ceedb1f1512d2d99fd3b22b4f4d68",
+      "byteIdenticalToBase": true
+    },
+    "prototype/save.mjs": {
+      "sha256": "8a46b2371ad51284009363eb6c9e08b9c9e6c4b15d9f28193cf50dc355762e66",
+      "byteIdenticalToBase": true
+    },
+    "prototype/mission-projection.mjs": {
+      "sha256": "a97897d66ee04dc82a1f7a3121bcefd52ac82d0274a09725a73b0df3d2f32ddd",
+      "byteIdenticalToBase": true
+    },
+    "prototype/terrain-cache.mjs": {
+      "sha256": "9a95da89e403beee6ebf7b934985b2bb5bfedad29cda9ebd5054b9e209509161",
+      "byteIdenticalToBase": true
+    }
+  },
+  "nativeEvidence": {
+    "path": "docs/art/v166/environment-props-runtime-review.json",
+    "sha256": "3293a829d1900478e14f241a97ff01e69973e44d735c5bd17bff4afce70365f9",
+    "evidenceScript": {
+      "path": "scripts/render_environment_props_v166.mjs",
+      "sha256": "7ea863b1f7893f448563464adbaa3cf850ae356ae9ea277033187961a342254d"
+    },
+    "totals": {
+      "scenes": 8,
+      "interactionCheckpoints": 5,
+      "pixelParityComparisons": 29,
+      "stationaryCacheTransitions": 7
+    },
+    "allHistoricalComparisonsIdentical": true,
+    "sourceHashesCurrent": true,
+    "selectedPngHashesCurrent": true,
+    "proofHashesCurrent": true,
+    "allRecordedRendersPreserveSerializedState": true,
+    "boardsInspected": [
+      {
+        "path": "docs/art/v166/environment-props-containment.png",
+        "sha256": "e1e7f72f56bbc4c0913a313e512629369a8d1c7496a21c7b331eada48de8c930"
+      },
+      {
+        "path": "docs/art/v166/environment-props-freight.png",
+        "sha256": "52ee01707364ed7178adbc810cbd18be00b0d3c4ce4c55702afbb2613dcf881b"
+      },
+      {
+        "path": "docs/art/v166/environment-props-quartiers.png",
+        "sha256": "aa06268902c2f32894feace87455f5d296ba54eda749692e5e0a5e2b88d09125"
+      },
+      {
+        "path": "docs/art/v166/shutter-placement-pair.png",
+        "sha256": "24b1048e586942dda4c5c8acbc56506414c612155d7396ac86f6cbc01ed5f00d"
+      },
+      {
+        "path": "docs/art/v166/freight-alpha-native-probe.png",
+        "sha256": "4e26d7114f9c8c2717ac867ca80523072fa8b32c4756d14a3fd67a1feb7ded59"
+      },
+      {
+        "path": "docs/art/v166/freight-placement-review.png",
+        "sha256": "ee1e92c29f600695aec1c84d23a7594e4c2248e5dc5381c29ddf987b71fdd109"
+      }
+    ],
+    "visualObservations": [
+      "Open/closed shutters remain flat under actors; projected reach rings and upright labels are legible in the mission board.",
+      "Freight spans the existing three-tile width. Front actors remain in front; rear bodies are partially occluded. The final detail crop includes the full rear heads.",
+      "No duplicated historical freight underlay is visible in the ready scenes. The quartiers control contains no new authored prop bodies.",
+      "Native checker/light/dark compositions at game size and enlarged size show no objectionable freight halo. The numeric exterior probe reports at most one RGB level of residual change outside its padded alpha>=4 rectangle."
+    ],
+    "artReview": {
+      "path": "docs/art/v166/independent-prop-art-review.json",
+      "sha256": "dd4c1d9834dee59778e341d4c974951252ccb01ac4d278d2509c73f6eb36983c",
+      "status": "technical_review_complete",
+      "technicalAcceptance": true
+    }
+  },
+  "recordedValidation": {
+    "executedByReviewer": false,
+    "authorTargetedTests": {
+      "passed": 17,
+      "total": 17,
+      "attribution": "Runtime author freeze message; corresponding test source reviewed, not rerun."
+    },
+    "parentNode": {
+      "path": "docs/art/v166/node-validation.json",
+      "sha256": "00cd8eabf202a2af2686484e81b0657c7801246c4fd46d02556faabf32c8c068",
+      "files": 224,
+      "tests": 1951,
+      "passed": 1951,
+      "sourcesStable": true,
+      "qualification": "Final aggregate combines 1,936 initial completed tests and the successfully recovered interrupted worker. The original process exited 1 after SIGKILL; no claim that the first process exited 0."
+    },
+    "parentPython": {
+      "path": "docs/art/v166/python-validation.json",
+      "sha256": "afb3dc88bdf2db3a33dc33ca39fcdcb43b93f2b496f05dafcdf5573433eb20b9",
+      "passed": 25,
+      "failed": 0
+    }
+  },
+  "recordedBuildEvidence": {
+    "path": "docs/art/v166/build-validation.json",
+    "sha256": "ef2869ff98aad12283f5aef92fa6a18792ebf6cf4a723032a298d27a5c597a01",
+    "passed": true,
+    "standalonePages": 6,
+    "assetHashChecks": 12,
+    "webRuntimeModules": 10,
+    "webInterfaceSources": 2,
+    "verifiedBeforeTemporaryAssetCleanup": true,
+    "currentReceiptSourceHashesMatch": true,
+    "sourcesStable": true,
+    "allRecordedCommandsExitZero": true,
+    "temporaryWebCopies": {
+      "outputOverriddenInMemory": true,
+      "originalBuilderUnmodified": true,
+      "builderSha256": "1579e213839a78975bb07bf4f1044dd691cf3be7d8640b3c92cec55a47ba16b7",
+      "assetCopiesVerifiedThenReleased": 848,
+      "bytesReleased": 323796389,
+      "completeWebTreeVerifiedBeforeRelease": true
+    },
+    "localRunnerRead": {
+      "path": "/workspace/scratch/2169bfb9f440/v166/run_builds.py",
+      "sha256": "e3197a5749bfb81aacf05dfca8dbdf70b712a6a8dd8e26ac991df0d9a1e55fe3",
+      "role": "Constrained local orchestration only; normal repository verifier defaults to actual web-tree verification."
+    }
+  },
+  "limits": [
+    "This is an independent read-only review of source and recorded evidence, not a new execution of the targeted/full test suites, native proof script or builds.",
+    "No interactive browser, touch device or human gameplay session was performed. Native scenes use genuine mission plans and interaction code with staged inspection positions; two Bishop-copy fixtures establish depth, not combat balance.",
+    "Historical native comparison pins the V165 view pass and historical containment/outpost modules; other unchanged helpers remain current and peripheral effects are muted. It is not a full historical-client screenshot comparison.",
+    "Actual oblique terrain follows the existing direct-render guard. The separate cache-key harness must not be described as real oblique bitmap-cache reuse.",
+    "The sprites are static authored states. Anchors and top-plane geometry are visual 2D estimates; the accepted shutter front widening/depth difference and freight projected-depth excess remain documented. No photographic 1:1 fidelity or exact camera calibration is certified.",
+    "The geometry guide generator needs an explicit output-directory argument for portable reproduction; its original local scratch default was intentionally preserved byte-for-byte.",
+    "The receipt path does not re-read deleted temporary web assets. Standalone checks verify selected embedded PNGs, complete pages and entry points, not every legacy asset or the byte equivalence of every transformed JavaScript module."
+  ]
+}

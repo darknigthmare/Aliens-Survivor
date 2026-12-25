@@ -180,7 +180,7 @@ export function drawBroodQueen(ctx,s,bank) {
   ctx.restore();
 }
 
-export function drawBroodGuide(ctx,s,ox,oy,width,height) {
+export function drawBroodGuide(ctx,s,ox,oy,width,height,verticalScale=1) {
   if (s.state!=="run" || s.paused) return;
   const {point}=queenObjective(s);
   const dx=point.x-s.p.x,dy=point.y-s.p.y;
@@ -190,7 +190,7 @@ export function drawBroodGuide(ctx,s,ox,oy,width,height) {
   let target=point;
   if (s.queen.phase==="approach" && s.p.x<24*32) target={x:24.5*32,y:23*32};
   if (s.queen.freed && s.p.x>=24*32) target={x:23.5*32,y:14*32};
-  const x=target.x-ox,y=target.y-oy;
+  const x=target.x-ox,y=(target.y-oy)*verticalScale;
   if (near || (x>=25&&x<=width-25&&y>=25&&y<=height-25)) return;
   const vx=x-width/2,vy=y-height/2;
   const k=Math.min((width/2-24)/Math.max(1,Math.abs(vx)),(height/2-25)/Math.max(1,Math.abs(vy)));

@@ -1,0 +1,259 @@
+{
+  "version": 160,
+  "date": "2026-12-14",
+  "dateTimezone": "Europe/Paris",
+  "baseCommit": "b93dbd9f7e49abf146c93a63105d04ebdcce7fdd",
+  "generatorCalls": 0,
+  "generatedFiles": 0,
+  "attempts": [],
+  "entries": [],
+  "recommendedSubject": {
+    "id": "fr_colonial_agent",
+    "plannedViewId": "fr_colonial_agent__three_quarter_east",
+    "sourceWork": "ORI",
+    "decision": "ready_for_original_design_continuity",
+    "referenceFiles": [
+      {
+        "path": "data/content-archetypes.v142.json",
+        "sha256": "8edc98bf362cc18ef93f32dc4c940f67cfa9e2adcca26a4a538a1a3500cb71e2",
+        "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/b93dbd9f7e49abf146c93a63105d04ebdcce7fdd/data/content-archetypes.v142.json"
+      },
+      {
+        "path": "docs/art/V145_FACTION_NPC_PROMPTS.md",
+        "sha256": "3a42cd312be03ac0927b45180efc551b988f97a2e961b85cef762437fa588d00",
+        "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/b93dbd9f7e49abf146c93a63105d04ebdcce7fdd/docs/art/V145_FACTION_NPC_PROMPTS.md"
+      },
+      {
+        "path": "data/individual-sprites-v145.json",
+        "sha256": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+        "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/b93dbd9f7e49abf146c93a63105d04ebdcce7fdd/data/individual-sprites-v145.json"
+      },
+      {
+        "path": "assets/characters/individual_v145/fr_colonial_agent.png",
+        "sha256": "423166fede32fec4882fb4329bc78aafc5e2b0c073fadf995adbc81bf03e9b86",
+        "url": "https://github.com/darknigthmare/Aliens-Survivor/blob/b93dbd9f7e49abf146c93a63105d04ebdcce7fdd/assets/characters/individual_v145/fr_colonial_agent.png"
+      }
+    ],
+    "originalEntry": {
+      "id": "fr_colonial_agent",
+      "name": "Agent de l'administration coloniale",
+      "category": "enemy",
+      "path": "assets/characters/individual_v145/fr_colonial_agent.png",
+      "sourceWork": "ORI",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/data/content-archetypes.v142.json"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        286,
+        400,
+        975,
+        878
+      ],
+      "sha256": "423166fede32fec4882fb4329bc78aafc5e2b0c073fadf995adbc81bf03e9b86",
+      "bytes": 504730,
+      "generationMethod": "image_gen",
+      "limitations": [
+        "One initial static pose; action and directional animation and visual source approval remain incomplete."
+      ],
+      "widthFactor": 6,
+      "drawWidth": 56,
+      "inspection": "Création originale du projet : agent colonial anonyme, distinct du Marshal de Sevastopol et des personnages canoniques."
+    },
+    "observedDesign": [
+      "Adult human male, short dark graying hair and no headgear. Face is not visible in overhead image.",
+      "Slate grey worn field jacket with light shirt collar, unarmoured shoulders and sleeve seams.",
+      "Brown leather shoulder-holster straps and belt, black radio plus tan paper pouch at rear waist.",
+      "Subdued navy trousers and dark brown practical lace-up boots.",
+      "Compact black pistol in two hands; no independent new weapon subject proposed."
+    ],
+    "reconstructionLimits": [
+      "Front jacket closure, shirt front and face are not established by this overhead sprite; conservative original design work is required.",
+      "This is project-original ORI; no canonical franchise model, film costume or actor likeness may be claimed.",
+      "The 35-degree three-quarter view is a requested production projection, not a calibrated measurement from the source.",
+      "Anchor, occupied height, widthFactor and drawWidth must be measured after generation and validated in the real renderer.",
+      "Do not alter, mirror or erase historical V145 PNG. New pose is a separate sibling image."
+    ],
+    "runtime": {
+      "category": "enemy",
+      "existingRadius": 10,
+      "existingHp": 40,
+      "existingSpeed": 60,
+      "existingContactDamage": 6,
+      "existingShot": "kinetic",
+      "existingShotDamage": 6,
+      "faction": "administration_coloniale",
+      "existingMission": "mission_salvage",
+      "note": "Keep current group, statistics and route; no gameplay or source classification change proposed."
+    }
+  },
+  "referenceOnlyReviews": [
+    {
+      "subjectId": "fr_joe_hazard",
+      "decision": "still_deferred_reference_gap",
+      "newGeneratorCalls": 0,
+      "newReferenceImagesInspected": 0,
+      "reason": "New search results mostly repeat the standard Joe, fan-made ports/cosplay or text. The original-game body, gloves, boots and back were not established. Prior V159 restrictions retained.",
+      "newPages": [
+        {
+          "url": "https://www.selfsimilar.org/page/23/",
+          "decision": "excluded_secondary_reposts",
+          "detail": "Author explicitly states that the Alien Isolation screenshots were taken from random sites on the web. No media downloaded."
+        },
+        {
+          "url": "https://michaelleask.ca/2022/12/07/alien-isolation-helpful-tips/",
+          "decision": "text_only_personal_walkthrough",
+          "detail": "Text describes the two Joe variants; no identified complete Hazmat body image available in retrieved page."
+        },
+        {
+          "url": "https://www.imfdb.org/wiki/Alien%3A_Isolation",
+          "decision": "access_unavailable",
+          "detail": "Web open returned Internal Error, one public direct page request then returnedHTTP403. Stopped; no alternate API, CDN or mirror attempted."
+        }
+      ]
+    },
+    {
+      "subjectIds": [
+        "fr_dd_cultist",
+        "fr_lethe_cultist",
+        "fr_lethe_cult_gunner"
+      ],
+      "decision": "deferred_final_model_reference_gap",
+      "newGeneratorCalls": 0,
+      "primaryArtistPage": {
+        "url": "https://sebray.artstation.com/projects/JvgEP0",
+        "pageTitle": "Ennemies for Aliens dark descent : The Fanatics, Androids, Weyland yutani Commando",
+        "textObserved": "Artist text identifies fanatics concept sketches and a rejected Guardian V01 as too mutant. It does not certify every image as a final released model.",
+        "retrieval": "Web text available; public direct page requestHTTP403. No alternative ArtStation API, alias or CDN attempted after denial.",
+        "imagesInspected": 0
+      },
+      "newImagesInspected": [
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/60717288fa44b4252e051906/0d944068-71fe-4298-91da-155c6972a6b6/gameplay-aliens-dark-descent-4.jpeg",
+          "sourcePage": "https://carnation-dragonfly-jtmt.squarespace.com/actualites/aliens-dark-descent",
+          "inspected": true,
+          "status": 200,
+          "bytes": 221867,
+          "sha256": "1cf4cc48874a2d0e5c1b18723e269d509bbbc4c02b9240b6604d4656066519d7",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "observation": "Marine squad and two yellow vehicles in a rainy street. No ordinary cultist. Excluded.",
+          "usedForGeneration": false,
+          "sourceClass": "game_publicity_still_republished_with_developer_interview"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/60717288fa44b4252e051906/a31cd01e-9f3d-4832-b7af-e0575cde9a69/gameplay-aliens-dark-descent-3.jpeg",
+          "sourcePage": "https://carnation-dragonfly-jtmt.squarespace.com/actualites/aliens-dark-descent",
+          "inspected": true,
+          "status": 200,
+          "bytes": 466601,
+          "sha256": "31f60b2760bc98e0f02885845bfd912a8e7371c3c3f72bad606aec67436a54b3",
+          "dimensions": [
+            1920,
+            1080
+          ],
+          "observation": "Marines firing at three white-armoured corporate commandos, plus explosions. These are not the ordinary miner-costume cultists. Not substituted for G13 PMC or G23 Fanatic.",
+          "usedForGeneration": false,
+          "sourceClass": "game_publicity_still_republished_with_developer_interview"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/60717288fa44b4252e051906/a40562b6-84e4-4e36-a0a0-da6e5afd168c/aliens-dark-descent.jpeg",
+          "sourcePage": "https://carnation-dragonfly-jtmt.squarespace.com/actualites/aliens-dark-descent",
+          "inspected": true,
+          "status": 200,
+          "bytes": 630482,
+          "sha256": "36773c8a2406d146ca1741b0e338260c0fbf7c09a4c8cab7abecf12945136a57",
+          "dimensions": [
+            2500,
+            1406
+          ],
+          "observation": "Promotional key art with Marines and Maeko Hayes, xenomorphs around the frame. No Fanatic. Excluded.",
+          "usedForGeneration": false,
+          "sourceClass": "game_publicity_still_republished_with_developer_interview"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/60717288fa44b4252e051906/bab94eab-f9d8-40cf-9e9b-2e9d372c6f2f/gameplay-aliens-dark-descent-6.jpeg",
+          "sourcePage": "https://carnation-dragonfly-jtmt.squarespace.com/actualites/aliens-dark-descent",
+          "inspected": true,
+          "status": 200,
+          "bytes": 85808,
+          "sha256": "5c2db0ff4064a2607d0cbd7af1cc5eaf04fd35d45baf655f905a3eacb0b9ac59",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "observation": "Cinematic close-up of armed Marines in military armour. No Fanatic. Excluded.",
+          "usedForGeneration": false,
+          "sourceClass": "game_publicity_still_republished_with_developer_interview"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/60717288fa44b4252e051906/cb4b3e61-9b71-4d35-9a36-afe33ee2d367/gameplay-aliens-dark-descent-5.jpeg",
+          "sourcePage": "https://carnation-dragonfly-jtmt.squarespace.com/actualites/aliens-dark-descent",
+          "inspected": true,
+          "status": 200,
+          "bytes": 342105,
+          "sha256": "09157d8b1216f96a4a959f802a6fe040888ea52be56294cce38dda788d3d8097",
+          "dimensions": [
+            1920,
+            1080
+          ],
+          "observation": "Marines and xenomorphs at consoles, supporting figures at far left/right. No identified complete Fanatic body. Excluded.",
+          "usedForGeneration": false,
+          "sourceClass": "game_publicity_still_republished_with_developer_interview"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/60717288fa44b4252e051906/ec979d4a-d712-4be0-984f-3748a3636e05/gameplay-aliens-dark-descent-2.jpeg",
+          "sourcePage": "https://carnation-dragonfly-jtmt.squarespace.com/actualites/aliens-dark-descent",
+          "inspected": true,
+          "status": 200,
+          "bytes": 256024,
+          "sha256": "25e5e82fe418f4801775470ea1a3176bdc45eb52738a499e0f1b98fd8e943d3c",
+          "dimensions": [
+            1920,
+            1080
+          ],
+          "observation": "Four military figures among hive machinery; distant view, no ordinary cultist model identified. Excluded for Fanatic costume.",
+          "usedForGeneration": false,
+          "sourceClass": "game_publicity_still_republished_with_developer_interview"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/60717288fa44b4252e051906/f30d533d-56f5-4a3a-a0d1-94fe635d5aac/gameplay-aliens-dark-descent.jpeg",
+          "sourcePage": "https://carnation-dragonfly-jtmt.squarespace.com/actualites/aliens-dark-descent",
+          "inspected": true,
+          "status": 200,
+          "bytes": 316923,
+          "sha256": "31c75a3fbac324fc4c073400b46b1aab273d2f6f2d9b5e1ef7833941dd2cf7f5",
+          "dimensions": [
+            1920,
+            1080
+          ],
+          "observation": "Full gameplay scene with Marines fighting a xenomorph in a red-lit hive. No identifiable ordinary cultist; effects obscure lower silhouettes. Excluded for Fanatic costume.",
+          "usedForGeneration": false,
+          "sourceClass": "game_publicity_still_republished_with_developer_interview"
+        }
+      ],
+      "reason": "Seven publisher-marked gameplay/publicity images linked by the developer-interview page were inspected; none provides an identified complete ordinary Fanatic body. No Guardian, G23 Commando or Marine is substituted for the cultist."
+    }
+  ],
+  "refusalAudit": {
+    "scratchFilename": "refusal-screening.json",
+    "sha256": "4bd4bb64ff3bc2fedf5f19eb4ddeab59792ac73853c46c93a95faecfce46f9c5"
+  },
+  "referenceMediaPolicy": "Downloaded third-party source images stay in scratch for inspection only; no source media redistribution into GitHub is proposed."
+}

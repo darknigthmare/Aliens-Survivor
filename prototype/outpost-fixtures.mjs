@@ -1,4 +1,6 @@
+import {dessinerEau, sillage} from "./liquides-v173.mjs";
 import {CONTAINMENT, COOLANT_BANKS, FLOODED_ZONES, FREIGHT_STACKS, HEAT_ZONES, TILE, VENT_NODES} from "./core.mjs";
+import {drawEnvironmentProp} from "./environment-prop-art-v166.mjs";
 
 export function loadOutpostFixtures() {
   const sprites = {};
@@ -22,8 +24,8 @@ function drawFixture(ctx, image, x, y, width, height, fill, stroke) {
   ctx.strokeRect(x, y, width, height);
 }
 
-export function drawOutpostFixtures(ctx, sprites, containment) {
-  for (const stack of FREIGHT_STACKS) {
+export function drawOutpostFixtures(ctx, sprites, containment, freightReady=false) {
+  for (const stack of freightReady?[]:FREIGHT_STACKS) {
     drawFixture(ctx, sprites.freight_stack, stack.x*TILE, stack.y*TILE,
       stack.w*TILE, stack.h*TILE, "#48545f", "#be9d73");
   }
@@ -31,6 +33,17 @@ export function drawOutpostFixtures(ctx, sprites, containment) {
     // drawContainmentSite places the objective's open/closed shutter at this anchor.
     if (containment && vent === CONTAINMENT.vent) continue;
     drawFixture(ctx, sprites.vent_grille, vent.x-12, vent.y-7, 24, 14, "#718177", "#b9c9b9");
+  }
+}
+
+// Only the two existing original outpost footprints use this received view.
+// The front pallet edge, not its raised top, owns the depth coordinate.
+export function drawOutpostFreight(ctx, art, paintActor) {
+  if(!art)return;
+  for(const stack of FREIGHT_STACKS){
+    const x=(stack.x+stack.w/2)*TILE,y=(stack.y+stack.h)*TILE;
+    const draw=()=>drawEnvironmentProp(ctx,art,x,y);
+    if(paintActor)paintActor(y,draw);else draw();
   }
 }
 
@@ -58,5 +71,27 @@ export function drawFloorZones(ctx, sprites) {
     for (const zone of zones) {
       ctx.fillRect(zone.x*TILE, zone.y*TILE, zone.w*TILE, zone.h*TILE);
     }
+  }
+}
+
+// v1.73 : surface animée des bassins, posée chaque image au-dessus des tuiles en cache (elles, sont fixes).
+// Mètres : 0,048 m par pixel, comme la campagne. Les limites restent celles de la simulation.
+const METRE = .048, rives = new WeakMap();
+const riveDe = z => {
+  let r = rives.get(z);
+  if (!r) {
+    const [x0, y0, x1, y1] = [z.x, z.y, z.x + z.w, z.y + z.h].map(v => v * TILE * METRE);
+    rives.set(z, r = {boite: [x0, y0, x1, y1], rive: (x, y) => Math.min(x - x0, x1 - x, y - y0, y1 - y)});
+  }
+  return r;
+};
+export function drawFloodMotion(ctx, s, scene, view, still = false) {
+  const t = still ? 0 : s.tick / 60, camera = {x: view.x * METRE, y: view.y * METRE, w: view.w * METRE, h: view.h * METRE, scale: 1 / METRE, verticalScale: view.sy};
+  for (const [zones, type] of [[scene.flood, "ruissellement"], [scene.coolant, "refrigerant"]]) for (const z of zones ?? []) {
+    const {boite, rive} = riveDe(z);
+    ctx.save(); ctx.scale(1 / METRE, 1 / METRE);
+    const ok = dessinerEau(ctx, camera, boite, {t, type, rive, vent: .4, couverture: .1}, z);
+    ctx.restore();
+    if (ok && !still) for (const a of [s.p, ...s.enemies]) if (a.hp > 0 && rive(a.x * METRE, a.y * METRE) > .3) sillage(ctx, a, a.x, a.y, t, 12);
   }
 }

@@ -1,0 +1,307 @@
+{
+  "version": 164,
+  "baseCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "batchState": "complete",
+  "status": "SELECTED_FOR_INTEGRATION_ART_APPROVAL_PENDING",
+  "selectedCount": 9,
+  "generatedCount": 9,
+  "rejectedCount": 0,
+  "blockedCount": 0,
+  "imageBytesEditedAfterToolReturn": false,
+  "entries": [
+    {
+      "id": "prop_colony_relay__three_quarter_standby",
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png",
+      "sha256": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "anchor": [
+        0.5023923444976076,
+        0.8054226475279107
+      ],
+      "drawWidth": 45.21899736147757,
+      "supportEvidence": {
+        "method": "Measured 2D support estimate in the persistent base, excluding hanging latches. Pair uses one common scale.",
+        "anchorPx": [
+          630.0,
+          1010.0
+        ],
+        "targetBaseWidthPx": 41,
+        "referenceBaseSpanPx": 1137,
+        "openCaseRegistrationOffsetSourcePx": 0,
+        "notCanonicalMetres": true
+      },
+      "artisticallyApproved": false
+    },
+    {
+      "id": "prop_archive_case__three_quarter_sealed",
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+      "sha256": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "anchor": [
+        0.4984051036682616,
+        0.8293460925039873
+      ],
+      "drawWidth": 52.36188436830835,
+      "supportEvidence": {
+        "method": "Measured 2D support estimate in the persistent base, excluding hanging latches. Pair uses one common scale.",
+        "anchorPx": [
+          625.0,
+          1040.0
+        ],
+        "targetBaseWidthPx": 39,
+        "referenceBaseSpanPx": 934,
+        "openCaseRegistrationOffsetSourcePx": 0,
+        "notCanonicalMetres": true
+      },
+      "artisticallyApproved": false
+    },
+    {
+      "id": "prop_colony_relay__three_quarter_online",
+      "path": "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+      "sha256": "c9ccda0523f22d81a523ea3e7ce2e97f39ab67407368927aa840eeb6ef7531b0",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "anchor": [
+        0.5023923444976076,
+        0.8054226475279107
+      ],
+      "drawWidth": 45.21899736147757,
+      "supportEvidence": {
+        "method": "Measured 2D support estimate in the persistent base, excluding hanging latches. Pair uses one common scale.",
+        "anchorPx": [
+          630.0,
+          1010.0
+        ],
+        "targetBaseWidthPx": 41,
+        "referenceBaseSpanPx": 1137,
+        "openCaseRegistrationOffsetSourcePx": 0,
+        "notCanonicalMetres": true
+      },
+      "artisticallyApproved": false
+    },
+    {
+      "id": "prop_archive_case__three_quarter_open",
+      "path": "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+      "sha256": "1a352f08a786e671700e220cf281749022295ba8b5db21683c201014a7eafe5f",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "anchor": [
+        0.4984051036682616,
+        0.8169856459330144
+      ],
+      "drawWidth": 52.36188436830835,
+      "supportEvidence": {
+        "method": "Measured 2D support estimate in the persistent base, excluding hanging latches. Pair uses one common scale.",
+        "anchorPx": [
+          625.0,
+          1024.5
+        ],
+        "targetBaseWidthPx": 39,
+        "referenceBaseSpanPx": 934,
+        "openCaseRegistrationOffsetSourcePx": -15.5,
+        "notCanonicalMetres": true
+      },
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter",
+      "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png",
+      "sha256": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        0.469970703125,
+        0.9739583333333334
+      ],
+      "drawWidth": 43.805919223000345,
+      "supportEvidence": {
+        "method": "Visual shoe-region selection; x midpoint of alpha>=32 lower-shoe envelope; y bottom alpha>=32 contour at that x. Anchor is the mean of the two contacts. Estimated contact support, not a physical reconstruction.",
+        "contactsPx": [
+          [
+            284.5,
+            1506
+          ],
+          [
+            678,
+            1486
+          ]
+        ],
+        "anchorPx": [
+          481.25,
+          1496
+        ],
+        "visualEstimateTolerancePx": 15,
+        "targetAlphaHeight": 62.92822966507178,
+        "formula": "drawWidth = targetAlphaHeight * imageWidth / (alphaBounds32[3] - alphaBounds32[1]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 11,
+        "reference": "fr_colonial_agent__three_quarter_east (V160)"
+      },
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_seegson_marshal__three_quarter",
+      "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png",
+      "sha256": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace",
+      "dimensions": [
+        1216,
+        1293
+      ],
+      "anchor": [
+        0.45333059210526316,
+        0.9682907965970611
+      ],
+      "drawWidth": 61.118791751379625,
+      "supportEvidence": {
+        "method": "Visual shoe-region selection; x midpoint of alpha>=32 lower-shoe envelope; y bottom alpha>=32 contour at that x. Anchor is the mean of the two contacts. Estimated contact support, not a physical reconstruction.",
+        "contactsPx": [
+          [
+            180,
+            1252
+          ],
+          [
+            922.5,
+            1252
+          ]
+        ],
+        "anchorPx": [
+          551.25,
+          1252
+        ],
+        "visualEstimateTolerancePx": 15,
+        "targetAlphaHeight": 62.92822966507178,
+        "formula": "drawWidth = targetAlphaHeight * imageWidth / (alphaBounds32[3] - alphaBounds32[1]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 10,
+        "reference": "fr_colonial_agent__three_quarter_east (V160)"
+      },
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_west",
+      "path": "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png",
+      "sha256": "fbc91708218de9adbda8850d48bfc23cb852e2d19efef08a22693f96fcd9f4ce",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        0.47998046875,
+        0.9716796875
+      ],
+      "drawWidth": 43.716761992560045,
+      "supportEvidence": {
+        "method": "Visual shoe-region selection; x midpoint of alpha>=32 lower-shoe envelope; y bottom alpha>=32 contour at that x. Anchor is the mean of the two contacts. Estimated contact support, not a physical reconstruction.",
+        "contactsPx": [
+          [
+            280.5,
+            1482
+          ],
+          [
+            702.5,
+            1503
+          ]
+        ],
+        "anchorPx": [
+          491.5,
+          1492.5
+        ],
+        "visualEstimateTolerancePx": 15,
+        "targetAlphaHeight": 62.92822966507178,
+        "formula": "drawWidth = targetAlphaHeight * imageWidth / (alphaBounds32[3] - alphaBounds32[1]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 11,
+        "reference": "fr_colonial_agent__three_quarter_east (V160)"
+      },
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_joe_hazard__topdown_revised",
+      "path": "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png",
+      "sha256": "9249afc596cbf8169146d79c835f4e068b2b18c5cc284c16bdd83a69354ffefe",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 51.65217391304348,
+      "supportEvidence": {
+        "method": "Retained historical overhead body-centre pivot; oblique sole-anchor convention is not applied to the overhead rotation. Preserve historical useful forward silhouette width, with changed stance extent documented.",
+        "anchorPx": [
+          627,
+          627
+        ],
+        "historicalAlphaWidth": 684,
+        "historicalCanvasWidth": 66,
+        "historicalImageWidth": 1254,
+        "targetAlphaWidth": 36,
+        "formula": "drawWidth = 36 * 1254 / 874; widthFactor = drawWidth / 11",
+        "actualEnemyRadius": 11,
+        "visualEstimateTolerancePx": 15,
+        "limitation": "New overhead stance is wider laterally; useful width stays 36 px and height becomes 38.30663615560641 px instead of 25.526315789473685. No collision or anisotropic scaling change."
+      },
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_seegson_marshal__three_quarter_west",
+      "path": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png",
+      "sha256": "06e65da6351a84c647fd30473daa4c6c590b3fd295e3d7d3e974b5c28f232b8b",
+      "dimensions": [
+        1216,
+        1294
+      ],
+      "anchor": [
+        0.5215871710526315,
+        0.9671561051004637
+      ],
+      "drawWidth": 60.58648240120926,
+      "supportEvidence": {
+        "method": "Visual shoe-region selection; x midpoint of alpha>=32 lower-shoe envelope; y bottom alpha>=32 contour at that x. Anchor is the mean of the two contacts. Estimated contact support, not a physical reconstruction.",
+        "contactsPx": [
+          [
+            257,
+            1262
+          ],
+          [
+            1011.5,
+            1241
+          ]
+        ],
+        "anchorPx": [
+          634.25,
+          1251.5
+        ],
+        "visualEstimateTolerancePx": 15,
+        "targetAlphaHeight": 62.92822966507178,
+        "formula": "drawWidth = targetAlphaHeight * imageWidth / (alphaBounds32[3] - alphaBounds32[1]); widthFactor = drawWidth / actualEnemyRadius",
+        "actualEnemyRadius": 10,
+        "reference": "fr_colonial_agent__three_quarter_east (V160)"
+      },
+      "artisticallyApproved": false
+    }
+  ],
+  "independentPropArtReview": "docs/art/v164/independent-prop-art-review.json",
+  "nativePropReview": "docs/art/v164/interactive-props-runtime-review.json",
+  "limitations": [
+    "Selection approves integration review, not final franchise fidelity or 1:1 metric reconstruction.",
+    "All outputs are static states or poses, with original source detail gaps documented.",
+    "The crate open anchor compensates its measured shell displacement; full state geometry is not pixel-identical."
+  ],
+  "independentEnemyArtReview": "docs/art/v164/independent-enemy-art-review.json",
+  "nativeEnemyReview": "docs/art/v164/enemy-runtime-review.json",
+  "rootSourceOutputVerification": "docs/art/v164/source-output-verification.json",
+  "galleryVisualReview": "docs/art/v164/gallery-visual-review.json",
+  "technicalValidationScope": "All nine selected PNGs and placements are integrated and verified; technical validation does not change GENERATED_REVIEW_PENDING or certify final artistic fidelity."
+}

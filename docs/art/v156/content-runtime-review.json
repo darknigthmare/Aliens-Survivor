@@ -1,0 +1,369 @@
+{
+  "version": 156,
+  "method": "Actual drawFranchiseEnemy and drawScene on @napi-rs/canvas. Native image/raster-cache origins are traced at real drawImage calls.",
+  "dimensions": [
+    1860,
+    2242
+  ],
+  "panels": 6,
+  "newV156Views": [
+    "fr_snake_neca_2019",
+    "fr_snake_neca_2019__three_quarter_east",
+    "fr_bishop_copy__three_quarter_east",
+    "prop_aps_cooling_tower__three_quarter"
+  ],
+  "historicalCounterparts": [
+    "fr_bishop_copy",
+    null
+  ],
+  "checks": [
+    {
+      "subject": "fr_snake_neca_2019",
+      "projection": "topdown",
+      "entry": "fr_snake_neca_2019",
+      "fromV156": true,
+      "renderer": "drawFranchiseEnemy",
+      "radius": 10,
+      "zoom": 6.666666666666667,
+      "stagedState": "Archives fixture with registered identity; no simulation ticks advanced.",
+      "saveHash": "aab12f4db111f7bcb745fdacf89a82199ff4797e27f114aa38b998b18810d806",
+      "saveUnchanged": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v156/fr_snake_neca_2019.png",
+          "sourceSha256": "55f422bde323d005d7b5f70da4d6b9705a6cc1ef8994138a537bb8009655fea2",
+          "rasterCache": false,
+          "raster": [
+            1774,
+            887
+          ],
+          "destination": [
+            -82.8,
+            -30,
+            120,
+            60
+          ],
+          "matrix": {
+            "a": 6.666666507720947,
+            "b": 0,
+            "c": 0,
+            "d": 6.666666507720947,
+            "e": 602,
+            "f": 310
+          },
+          "bounds": {
+            "left": 50.000013160705635,
+            "right": 849.9999940872192,
+            "top": 110.00000476837158,
+            "bottom": 509.9999952316284
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "fr_snake_neca_2019",
+      "projection": "three-quarter",
+      "entry": "fr_snake_neca_2019__three_quarter_east",
+      "fromV156": true,
+      "renderer": "drawFranchiseEnemy",
+      "radius": 10,
+      "zoom": 6.5,
+      "stagedState": "Archives fixture with registered identity; no simulation ticks advanced.",
+      "saveHash": "aab12f4db111f7bcb745fdacf89a82199ff4797e27f114aa38b998b18810d806",
+      "saveUnchanged": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v156/fr_snake_neca_2019__three_quarter_east.png",
+          "sourceSha256": "ce2e8416685b8faa0c323369b71558d145da597909bd3067bdd9509213f69c50",
+          "rasterCache": false,
+          "raster": [
+            1536,
+            1024
+          ],
+          "destination": [
+            -82.8,
+            -72,
+            120,
+            80
+          ],
+          "matrix": {
+            "a": 6.5,
+            "b": 0,
+            "c": 0,
+            "d": 6.500000476837158,
+            "e": 598.2000122070312,
+            "f": 518
+          },
+          "bounds": {
+            "left": 60.00001220703132,
+            "right": 840.0000122070312,
+            "top": 49.99996566772461,
+            "bottom": 570.0000038146973
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "fr_bishop_copy",
+      "projection": "topdown",
+      "entry": "fr_bishop_copy",
+      "fromV156": false,
+      "renderer": "drawFranchiseEnemy",
+      "radius": 10,
+      "zoom": 8,
+      "stagedState": "Archives fixture with registered identity; no simulation ticks advanced.",
+      "saveHash": "ce7ad8c9c69c8b35e5fcd8ea49d498c79dfb5d5bbf80306252914e254728c725",
+      "saveUnchanged": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/bishop.png",
+          "sourceSha256": "f7fa1ca2e785fff6f20df909012b01664ed5309ad85cdd70f4f8b621183dd698",
+          "rasterCache": false,
+          "raster": [
+            1254,
+            1254
+          ],
+          "destination": [
+            -30,
+            -30,
+            60,
+            60
+          ],
+          "matrix": {
+            "a": 8,
+            "b": 0,
+            "c": 0,
+            "d": 8,
+            "e": 450,
+            "f": 310
+          },
+          "bounds": {
+            "left": 210,
+            "right": 690,
+            "top": 70,
+            "bottom": 550
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "fr_bishop_copy",
+      "projection": "three-quarter",
+      "entry": "fr_bishop_copy__three_quarter_east",
+      "fromV156": true,
+      "renderer": "drawFranchiseEnemy",
+      "radius": 10,
+      "zoom": 8,
+      "stagedState": "Archives fixture with registered identity; no simulation ticks advanced.",
+      "saveHash": "ce7ad8c9c69c8b35e5fcd8ea49d498c79dfb5d5bbf80306252914e254728c725",
+      "saveUnchanged": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v156/fr_bishop_copy__three_quarter_east.png",
+          "sourceSha256": "7e564f0098a46c2086c8a22651854c08dc0b29d52bf51049080ac10a7270c303",
+          "rasterCache": false,
+          "raster": [
+            1024,
+            1536
+          ],
+          "destination": [
+            -19.2,
+            -57.599999999999994,
+            40,
+            60
+          ],
+          "matrix": {
+            "a": 8,
+            "b": 0,
+            "c": 0,
+            "d": 8,
+            "e": 443.6000061035156,
+            "f": 530.7999877929688
+          },
+          "bounds": {
+            "left": 290.0000061035156,
+            "right": 610.0000061035156,
+            "top": 69.9999877929688,
+            "bottom": 549.9999877929688
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    },
+    {
+      "subject": "prop_aps_cooling_tower",
+      "projection": "topdown",
+      "entry": null,
+      "fromV156": false,
+      "renderer": "drawScene",
+      "processor": {
+        "x": 1200,
+        "y": 2680,
+        "w": 146,
+        "h": 120
+      },
+      "layout": null,
+      "solidCenterStillBlocked": true,
+      "stagedState": "beginWorld(hadley); existing Cheyenne placed in flight above processor for the real wide flight camera. No simulation tick or external zoom.",
+      "camera": {
+        "x": 1033.3333333333333,
+        "y": 2535.185185185185,
+        "w": 333.3333333333333,
+        "h": 229.62962962962962,
+        "scale": 2.7,
+        "verticalScale": 1
+      },
+      "saveHash": "074015396c03d5fce8079ddad4e614c97081d238dcc80701f896f69bd3c8f19a",
+      "saveUnchanged": true,
+      "result": {
+        "x": 1033.3333333333333,
+        "y": 2535.185185185185,
+        "w": 333.3333333333333,
+        "h": 229.62962962962962,
+        "scale": 2.7,
+        "verticalScale": 1
+      },
+      "draws": [],
+      "dedicatedOverheadAbsent": true,
+      "historicalRoofRetained": true
+    },
+    {
+      "subject": "prop_aps_cooling_tower",
+      "projection": "three-quarter",
+      "entry": "prop_aps_cooling_tower__three_quarter",
+      "fromV156": true,
+      "renderer": "drawScene",
+      "processor": {
+        "x": 1200,
+        "y": 2680,
+        "w": 146,
+        "h": 120
+      },
+      "layout": {
+        "entry": {
+          "id": "prop_aps_cooling_tower__three_quarter",
+          "name": "Structure de refroidissement APS — trois quarts",
+          "category": "prop",
+          "path": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png",
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "facing": "south",
+          "projection": "three-quarter",
+          "widthFactor": 6,
+          "drawWidth": 200,
+          "sourceWork": "Aliens (1986) production cooling tower miniature",
+          "sourceUrls": [
+            "https://www.thepropgallery.com/aliens-original-aps-cooling-tower-miniature/",
+            "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-01.jpg",
+            "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-02.jpg",
+            "https://www.thepropgallery.com/media/wysiwyg/Aliens-APS-04.jpg",
+            "https://www.thepropgallery.com/media/wysiwyg/aliens-APS-BTS_01.jpg"
+          ],
+          "visualStatus": "GENERATED_REVIEW_PENDING",
+          "limitations": [
+            "Reconstruction d’une seule structure de refroidissement, pas de l’usine complète. Photos de la miniature de tournage et photographie de production inspectées.",
+            "Pas de photographie zénithale directe ni de modèle 3D mesuré. Une seule vue trois quarts demandée à35 degrés, non calibrée.",
+            "Implantation visuelle sur l’empreinte existante du processeur du jeu : échelle et emplacement adaptés, sans valeur métrique film certifiée.",
+            "Aucune nouvelle collision, aucun passage déplacé. Vue de dessus assurée par le décor dorsal existant ; aucun sprite zénithal dédié livré dans ce lot."
+          ],
+          "runtimeUse": "authored_environment_renderer",
+          "subjectId": "prop_aps_cooling_tower",
+          "cameraElevation": 35,
+          "cameraElevationReference": "degrees_above_ground_requested",
+          "mirrorSafe": false,
+          "directionCoverage": [
+            "fixed_south_authored"
+          ],
+          "pose": "static_cooling_facade",
+          "dimensions": [
+            1536,
+            1024
+          ],
+          "src": "file:///workspace/scratch/ef05ec11f48c/Aliens-Survivor/assets/environment/individual_v156/aps_cooling_tower__three_quarter.png"
+        },
+        "width": 128.48,
+        "height": 85.65333333333332,
+        "x": 1200,
+        "y": 2716,
+        "depth": 2740,
+        "bounds": {
+          "x": 1135.76,
+          "y": 2575.62789223779,
+          "w": 128.48,
+          "h": 149.33202953426579
+        }
+      },
+      "solidCenterStillBlocked": true,
+      "stagedState": "beginWorld(hadley); existing Cheyenne placed in flight above processor for the real wide flight camera. No simulation tick or external zoom.",
+      "camera": {
+        "x": 1033.3333333333333,
+        "y": 2449.8264790212816,
+        "w": 333.3333333333333,
+        "h": 400.34704195743734,
+        "scale": 2.7,
+        "verticalScale": 0.573576436351046
+      },
+      "saveHash": "10e35f344b421b4971ed3969f7a3c729008b53031faf20b20d54c097c7d3cc05",
+      "saveUnchanged": true,
+      "result": {
+        "x": 1033.3333333333333,
+        "y": 2449.8264790212816,
+        "w": 333.3333333333333,
+        "h": 400.34704195743734,
+        "scale": 2.7,
+        "verticalScale": 0.573576436351046
+      },
+      "draws": [
+        {
+          "sourcePath": "assets/environment/individual_v156/aps_cooling_tower__three_quarter.png",
+          "sourceSha256": "1ce7fa11dffb3225d9957b09c1120173ee832f78195ccdf61bd55b78e4e000f0",
+          "rasterCache": false,
+          "raster": [
+            1536,
+            1024
+          ],
+          "destination": [
+            -64.24,
+            -80.51413333333332,
+            128.48,
+            85.65333333333332
+          ],
+          "matrix": {
+            "a": 2.700000047683716,
+            "b": 0,
+            "c": 0,
+            "d": 2.700000047683716,
+            "e": 449.999755859375,
+            "f": 412.211181640625
+          },
+          "bounds": {
+            "left": 276.5517527961731,
+            "right": 623.4477589225769,
+            "top": 194.823017801412,
+            "bottom": 426.08702188568117
+          }
+        }
+      ],
+      "fullPngCanvasInsideViewport": true
+    }
+  ],
+  "passed": true,
+  "remainingV156Views": "APC and landed Cheyenne covered by the dedicated vehicle renderer proof in this folder.",
+  "limits": [
+    "Native staged renderer evidence; not browser, mobile, gamepad or human gameplay validation.",
+    "Snake combat and scale are local adaptations. This is a licensed collectible design restricted to Archives, not a film caste.",
+    "Historical Bishop topdown is a labelled comparison, not a new export or newly approved reference.",
+    "Cooling structure is one reconstructed component of the APS, placed on the existing game footprint. Plant scale and complete geometry are not certified.",
+    "No overhead cooling PNG is invented. Topdown retains the existing processor roof. Other surrounding architecture keeps its existing renderer.",
+    "Selected images remain review-pending. Full PNG containment and unchanged saves are checked; no animation, measured 3D geometry or film fidelity certification is implied."
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "id": "content_campagne_apres_v142",
+  "version": "1.42",
+  "tickets": [
+    "BL-LORE-16",
+    "BL-LORE-23"
+  ],
+  "title": "Campagne semi-ouverte « Après »",
+  "status": "tested",
+  "note": "Troisième état jouable : quatre sorties à quatre objectifs, un point à tenir et une élite par sortie, bilan final de campagne après la quatrième. Valeurs PROVISOIRES, aucun équilibrage mesuré, aucun playtest humain. Plans non fidèles, dressés de mémoire.",
+  "frame": {
+    "id": "after",
+    "label": "Après le film",
+    "period": "période du jeu sous licence de 2013"
+  },
+  "classification": {
+    "lieux": "film / jeu sous licence",
+    "scenario": "ORI",
+    "escouade": "ORI",
+    "objectifs": "ORI"
+  },
+  "save_key": "aliens-survivor-campagne-apres-1",
+  "launch": "prototype/expedition.html?campagne=apres (écran de lancement) ; &mort=normal|permanent et &difficulte=recruit|colonial|veteran|nightmare lancent sans écran",
+  "modules": [
+    "prototype/world-apres.mjs",
+    "prototype/campagne-apres-v142.mjs",
+    "prototype/world-apres-v1.mjs",
+    "prototype/campagne-apres-panel.mjs"
+  ],
+  "tests": [
+    "prototype/world-apres.test.mjs",
+    "prototype/campagne-apres-v142.test.mjs",
+    "prototype/campagne-apres-panel.test.mjs",
+    "scripts/sim_campagne_apres_v142.mjs"
+  ],
+  "sectors": [
+    {
+      "id": "apres-hadley",
+      "name": "Hadley en ruine · aire de pose",
+      "source": "Aliens (1986) ; jeu sous licence de 2013",
+      "classification": "ADAPTED",
+      "verification": "à vérifier sur l'œuvre",
+      "fidelity": "plan non fidèle, dressé de mémoire",
+      "visual": "BLOCKOUT",
+      "status": "tested",
+      "exterior": true,
+      "width": 420,
+      "height": 280,
+      "links": [
+        "apres-derelict",
+        "apres-sulaco"
+      ]
+    },
+    {
+      "id": "apres-derelict",
+      "name": "Épave du Derelict · soute",
+      "source": "Alien (1979) ; Aliens (1986) ; jeu sous licence de 2013",
+      "classification": "ADAPTED",
+      "verification": "à vérifier sur l'œuvre",
+      "fidelity": "plan non fidèle, dressé de mémoire",
+      "visual": "BLOCKOUT",
+      "status": "tested",
+      "exterior": false,
+      "width": 220,
+      "height": 150,
+      "links": [
+        "apres-hadley"
+      ]
+    },
+    {
+      "id": "apres-sulaco",
+      "name": "Sulaco · pont du hangar",
+      "source": "Aliens (1986) ; jeu sous licence de 2013",
+      "classification": "ADAPTED",
+      "verification": "à vérifier sur l'œuvre",
+      "fidelity": "plan non fidèle, dressé de mémoire",
+      "visual": "BLOCKOUT",
+      "status": "tested",
+      "exterior": false,
+      "width": 280,
+      "height": 100,
+      "links": [
+        "apres-hadley",
+        "apres-cryo"
+      ]
+    },
+    {
+      "id": "apres-cryo",
+      "name": "Sulaco · baie d’hypersommeil",
+      "source": "Aliens (1986) ; jeu sous licence de 2013",
+      "classification": "ADAPTED",
+      "verification": "à vérifier sur l'œuvre",
+      "fidelity": "plan non fidèle, dressé de mémoire",
+      "visual": "BLOCKOUT",
+      "status": "tested",
+      "exterior": false,
+      "width": 200,
+      "height": 120,
+      "links": [
+        "apres-sulaco"
+      ]
+    }
+  ],
+  "sorties": [
+    {
+      "id": "sortie_apres_1",
+      "world": "apres-1",
+      "order": 1,
+      "title": "Ce qui reste",
+      "sector": "apres-hadley",
+      "classification": "ORI",
+      "status": "tested",
+      "palier": 0,
+      "brief": "Fouillez Hadley en ruine : récupérez l’enregistreur du poste de contrôle, relevez la balise de détresse, inspectez la citerne, puis mettez le relais radio sous tension et tenez-le le temps de l’émission. Une élite rôde. Regagnez ensuite l’aire de pose.",
+      "objectives": [
+        {
+          "id": "sortie_apres_1_objectif_1",
+          "label": "Récupérer l’enregistreur du poste de contrôle",
+          "zone": "apres-hadley",
+          "x": 390,
+          "y": 70
+        },
+        {
+          "id": "sortie_apres_1_objectif_2",
+          "label": "Relever la balise de détresse",
+          "zone": "apres-hadley",
+          "x": 125,
+          "y": 62
+        },
+        {
+          "id": "sortie_apres_1_objectif_3",
+          "label": "Inspecter la citerne éventrée",
+          "zone": "apres-hadley",
+          "x": 360,
+          "y": 250
+        },
+        {
+          "id": "sortie_apres_1_objectif_4",
+          "label": "Tenir le relais radio pendant l’émission",
+          "zone": "apres-hadley",
+          "x": 110,
+          "y": 245
+        }
+      ],
+      "extraction": {
+        "zone": "apres-hadley",
+        "x": 44,
+        "y": 100,
+        "label": "Rejoindre l’aire de pose"
+      },
+      "hold": {
+        "objective": 4,
+        "duration": 95,
+        "range": 12,
+        "status": "PROVISOIRE",
+        "power": {
+          "label": "Démarrer le groupe de secours du relais",
+          "zone": "apres-hadley",
+          "x": 215,
+          "y": 160
+        },
+        "breaches": [
+          {
+            "x": 90,
+            "y": 268,
+            "at": 29
+          },
+          {
+            "x": 135,
+            "y": 270,
+            "at": 62
+          }
+        ]
+      },
+      "elite_at": 120
+    },
+    {
+      "id": "sortie_apres_2",
+      "world": "apres-2",
+      "order": 2,
+      "title": "La soute",
+      "sector": "apres-derelict",
+      "classification": "ORI",
+      "status": "tested",
+      "palier": 4,
+      "brief": "Relevez le jalon de la piste, puis entrez dans l’épave du Derelict. Posez la sonde au fond de la soute, prélevez un fragment de coque, branchez le groupe de la brèche et tenez le point de relevé jusqu’à la fin de la mesure. Une élite rôde. Revenez à l’aire de pose.",
+      "objectives": [
+        {
+          "id": "sortie_apres_2_objectif_1",
+          "label": "Relever le jalon de la piste",
+          "zone": "apres-hadley",
+          "x": 320,
+          "y": 160
+        },
+        {
+          "id": "sortie_apres_2_objectif_2",
+          "label": "Poser la sonde au fond de la soute",
+          "zone": "apres-derelict",
+          "x": 100,
+          "y": 20
+        },
+        {
+          "id": "sortie_apres_2_objectif_3",
+          "label": "Prélever un fragment de coque",
+          "zone": "apres-derelict",
+          "x": 205,
+          "y": 135
+        },
+        {
+          "id": "sortie_apres_2_objectif_4",
+          "label": "Tenir le point de relevé pendant la mesure",
+          "zone": "apres-derelict",
+          "x": 130,
+          "y": 45
+        }
+      ],
+      "extraction": {
+        "zone": "apres-hadley",
+        "x": 44,
+        "y": 100,
+        "label": "Rejoindre l’aire de pose"
+      },
+      "hold": {
+        "objective": 4,
+        "duration": 100,
+        "range": 12,
+        "status": "PROVISOIRE",
+        "power": {
+          "label": "Brancher le groupe de la brèche",
+          "zone": "apres-derelict",
+          "x": 20,
+          "y": 130
+        },
+        "breaches": [
+          {
+            "x": 130,
+            "y": 12,
+            "at": 30
+          },
+          {
+            "x": 170,
+            "y": 48,
+            "at": 65
+          }
+        ]
+      },
+      "elite_at": 110
+    },
+    {
+      "id": "sortie_apres_3",
+      "world": "apres-3",
+      "order": 3,
+      "title": "Pont du hangar",
+      "sector": "apres-sulaco",
+      "classification": "ORI",
+      "status": "tested",
+      "palier": 8,
+      "brief": "Prenez une cellule d’alimentation dans les ruines, puis la navette de liaison jusqu’au Sulaco. Copiez le journal de quart, scellez la soute à munitions, rétablissez l’alimentation du pont et tenez le poste de transmission pendant l’envoi. Une élite rôde. Redescendez à l’aire de pose.",
+      "objectives": [
+        {
+          "id": "sortie_apres_3_objectif_1",
+          "label": "Prendre une cellule d’alimentation dans les ruines",
+          "zone": "apres-hadley",
+          "x": 150,
+          "y": 160
+        },
+        {
+          "id": "sortie_apres_3_objectif_2",
+          "label": "Copier le journal de quart",
+          "zone": "apres-sulaco",
+          "x": 270,
+          "y": 88
+        },
+        {
+          "id": "sortie_apres_3_objectif_3",
+          "label": "Sceller la soute à munitions",
+          "zone": "apres-sulaco",
+          "x": 100,
+          "y": 90
+        },
+        {
+          "id": "sortie_apres_3_objectif_4",
+          "label": "Tenir le poste de transmission pendant l’envoi",
+          "zone": "apres-sulaco",
+          "x": 255,
+          "y": 22
+        }
+      ],
+      "extraction": {
+        "zone": "apres-hadley",
+        "x": 44,
+        "y": 100,
+        "label": "Rejoindre l’aire de pose"
+      },
+      "hold": {
+        "objective": 4,
+        "duration": 110,
+        "range": 12,
+        "status": "PROVISOIRE",
+        "power": {
+          "label": "Rétablir l’alimentation du pont",
+          "zone": "apres-sulaco",
+          "x": 140,
+          "y": 8
+        },
+        "breaches": [
+          {
+            "x": 272,
+            "y": 8,
+            "at": 33
+          },
+          {
+            "x": 236,
+            "y": 10,
+            "at": 72
+          }
+        ]
+      },
+      "elite_at": 100
+    },
+    {
+      "id": "sortie_apres_4",
+      "world": "apres-4",
+      "order": 4,
+      "title": "Dernier relevé",
+      "sector": "apres-cryo",
+      "classification": "ORI",
+      "status": "tested",
+      "palier": 9,
+      "brief": "Reprenez la navette de liaison jusqu’au Sulaco et déverrouillez la cloison au bout du pont du hangar. Dans la baie d’hypersommeil, relevez le registre des capsules, récupérez la mémoire de bord, réarmez le tableau de la baie et tenez le poste de veille pendant le transfert. Une élite rôde. Redescendez à l’aire de pose : c’est la dernière sortie.",
+      "objectives": [
+        {
+          "id": "sortie_apres_4_objectif_1",
+          "label": "Déverrouiller la cloison de la baie",
+          "zone": "apres-sulaco",
+          "x": 210,
+          "y": 50
+        },
+        {
+          "id": "sortie_apres_4_objectif_2",
+          "label": "Relever le registre des capsules",
+          "zone": "apres-cryo",
+          "x": 185,
+          "y": 20
+        },
+        {
+          "id": "sortie_apres_4_objectif_3",
+          "label": "Récupérer la mémoire de bord",
+          "zone": "apres-cryo",
+          "x": 185,
+          "y": 104
+        },
+        {
+          "id": "sortie_apres_4_objectif_4",
+          "label": "Tenir le poste de veille pendant le transfert",
+          "zone": "apres-cryo",
+          "x": 110,
+          "y": 60
+        }
+      ],
+      "extraction": {
+        "zone": "apres-hadley",
+        "x": 44,
+        "y": 100,
+        "label": "Rejoindre l’aire de pose"
+      },
+      "hold": {
+        "objective": 4,
+        "duration": 120,
+        "range": 12,
+        "status": "PROVISOIRE",
+        "power": {
+          "label": "Réarmer le tableau de la baie",
+          "zone": "apres-cryo",
+          "x": 30,
+          "y": 104
+        },
+        "breaches": [
+          {
+            "x": 110,
+            "y": 10,
+            "at": 36
+          },
+          {
+            "x": 110,
+            "y": 112,
+            "at": 78
+          }
+        ]
+      },
+      "elite_at": 90
+    }
+  ],
+  "squad": [
+    {
+      "id": "escouade_apres_marine",
+      "name": "Sorel",
+      "role": "marine",
+      "label": "Marine",
+      "classification": "ORI",
+      "visual": "BLOCKOUT"
+    },
+    {
+      "id": "escouade_apres_medic",
+      "name": "Adjoa",
+      "role": "medic",
+      "label": "Médecin",
+      "classification": "ORI",
+      "visual": "BLOCKOUT"
+    },
+    {
+      "id": "escouade_apres_scout",
+      "name": "Lindqvist",
+      "role": "scout",
+      "label": "Éclaireur",
+      "classification": "ORI",
+      "visual": "BLOCKOUT"
+    }
+  ],
+  "rules": {
+    "horde": "world-horde.mjs, profil de world-progression.mjs selon la difficulté et le palier de la sortie",
+    "progression": "niveau, XP, rangs, évolutions et éliminations reportés ; horloge de horde remise à zéro à chaque sortie",
+    "team": "équipier à terre en fin de sortie : perdu ; équipier loin du point de rassemblement ou sortie perdue : blessé",
+    "death": {
+      "normal": "sortie à refaire",
+      "permanent": "campagne close"
+    },
+    "hold": "règle « operations » du moteur : mise sous tension, puis rester à portée et en vue pendant la durée ; contacts de brèche pendant la tenue",
+    "elite": "première élite de la sortie à l'heure « elite_at » (secondes), puis toutes les 180 s (world-horde.mjs)",
+    "final_report": "après la quatrième sortie accomplie : état de chaque équipier en fin de campagne (rentré, rentré blessé, perdu), sorties engagées et interrompues, éliminations et niveau ; ton de compte rendu de détachement, texte ORI (apresFinal, campagne-apres-v142.mjs)",
+    "cadence": "aucune règle de la campagne ne dépend du pas de temps ; les pertes d'équipiers du pilote varient avec la cadence ET avec la graine d'apparition (tenue du point au moment où l'élite arrive) : variation de trajectoire, pas défaut de cadence"
+  },
+  "home_link": "prototype/accueil.html, liste « campagne-apres »",
+  "save": {
+    "version": 2,
+    "version_1": "migrée",
+    "migration": "sortie en cours reprise au départ ; rang de sortie, journal, équipe, réglages et progression conservés ; première sortie jamais terminée : progression remise à zéro ; campagne close par mort définitive : reste close",
+    "sorties": "la quatrième sortie n'ajoute aucun champ : version 2 inchangée ; une campagne de version 2 achevée à la troisième sortie se relit telle quelle et propose la quatrième"
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "version": 156,
+  "method": "Actual drawScene on @napi-rs/canvas, flight() events consumed once through drawFieldFx, actual fixed-step movement and convoy commands.",
+  "fixtures": "beginWorld(hadley); player staged at the existing dropship to board it. Flight/landing are accepted by the real engine; no new physics. APC manual/convoi retain the player's seat.",
+  "dimensions": [
+    1840,
+    1942
+  ],
+  "checks": [
+    {
+      "transition": "jetLift",
+      "projection": "topdown",
+      "seconds": 0.35,
+      "action": "En vol.",
+      "time": 0.35,
+      "zone": "lv426",
+      "camera": {
+        "x": 812.3333333333334,
+        "y": 340.7037037037037,
+        "w": 333.3333333333333,
+        "h": 192.59259259259258,
+        "scale": 2.7,
+        "verticalScale": 1
+      },
+      "frame": [
+        {
+          "id": "jetLift",
+          "x": 979,
+          "y": 437,
+          "heading": 0,
+          "tick": 0,
+          "at": 0,
+          "index": 1,
+          "progress": 0.2258064516129032
+        }
+      ],
+      "fxStrokes": 6,
+      "vehicleDraws": [
+        {
+          "name": "apc",
+          "fxStrokesAlreadyPainted": 6
+        },
+        {
+          "name": "dropshipShadow",
+          "fxStrokesAlreadyPainted": 6
+        },
+        {
+          "name": "dropship",
+          "fxStrokesAlreadyPainted": 6
+        }
+      ],
+      "changedPixelsAgainstSameStateWithoutTransient": 179,
+      "mix": {
+        "level": 0,
+        "pan": 0,
+        "rate": 1,
+        "occluded": false
+      },
+      "crop": {
+        "x": 393.29999999999995,
+        "y": 216.80000000000007,
+        "w": 113.4,
+        "h": 86.4
+      },
+      "enlargement": 3.7037037037037037,
+      "saveUnchanged": true
+    },
+    {
+      "transition": "jetLift",
+      "projection": "three-quarter",
+      "seconds": 0.35,
+      "action": "En vol.",
+      "time": 0.35,
+      "zone": "lv426",
+      "camera": {
+        "x": 812.3333333333334,
+        "y": 269.11253079204243,
+        "w": 333.3333333333333,
+        "h": 335.7749384159152,
+        "scale": 2.7,
+        "verticalScale": 0.573576436351046
+      },
+      "frame": [
+        {
+          "id": "jetLift",
+          "x": 979,
+          "y": 437,
+          "heading": 0,
+          "tick": 0,
+          "at": 0,
+          "index": 1,
+          "progress": 0.2258064516129032
+        }
+      ],
+      "fxStrokes": 6,
+      "vehicleDraws": [
+        {
+          "name": "dropshipShadow",
+          "fxStrokesAlreadyPainted": 6
+        },
+        {
+          "name": "dropshipThreeQuarter",
+          "fxStrokesAlreadyPainted": 6
+        },
+        {
+          "name": "apcThreeQuarter",
+          "fxStrokesAlreadyPainted": 6
+        }
+      ],
+      "changedPixelsAgainstSameStateWithoutTransient": 110,
+      "mix": {
+        "level": 0,
+        "pan": 0,
+        "rate": 1,
+        "occluded": false
+      },
+      "crop": {
+        "x": 393.29999999999995,
+        "y": 216.79999999999995,
+        "w": 113.4,
+        "h": 86.4
+      },
+      "enlargement": 3.7037037037037037,
+      "saveUnchanged": true
+    },
+    {
+      "transition": "jetSettle",
+      "projection": "topdown",
+      "seconds": 0.3,
+      "action": "Dropship posé.",
+      "time": 1.9666666666666646,
+      "zone": "lv426",
+      "camera": {
+        "x": 914.7142857142857,
+        "y": 399.85714285714283,
+        "w": 128.57142857142858,
+        "h": 74.28571428571429,
+        "scale": 7,
+        "verticalScale": 1
+      },
+      "frame": [
+        {
+          "id": "jetSettle",
+          "x": 979,
+          "y": 437,
+          "heading": 0,
+          "tick": 100,
+          "at": 1.6666666666666656,
+          "index": 1,
+          "progress": 0.2222222222222214
+        }
+      ],
+      "fxStrokes": 6,
+      "vehicleDraws": [
+        {
+          "name": "apc",
+          "fxStrokesAlreadyPainted": 6
+        },
+        {
+          "name": "dropship",
+          "fxStrokesAlreadyPainted": 6
+        }
+      ],
+      "changedPixelsAgainstSameStateWithoutTransient": 790,
+      "mix": {
+        "level": 0,
+        "pan": 0,
+        "rate": 1,
+        "occluded": false
+      },
+      "crop": {
+        "x": 303.00000000000034,
+        "y": 148.00000000000017,
+        "w": 294,
+        "h": 224
+      },
+      "enlargement": 1.4285714285714286,
+      "saveUnchanged": true
+    },
+    {
+      "transition": "jetSettle",
+      "projection": "three-quarter",
+      "seconds": 0.3,
+      "action": "Dropship posé.",
+      "time": 1.9666666666666646,
+      "zone": "lv426",
+      "camera": {
+        "x": 914.7142857142857,
+        "y": 372.24340473407347,
+        "w": 128.57142857142858,
+        "h": 129.513190531853,
+        "scale": 7,
+        "verticalScale": 0.573576436351046
+      },
+      "frame": [
+        {
+          "id": "jetSettle",
+          "x": 979,
+          "y": 437,
+          "heading": 0,
+          "tick": 100,
+          "at": 1.6666666666666656,
+          "index": 1,
+          "progress": 0.2222222222222214
+        }
+      ],
+      "fxStrokes": 6,
+      "vehicleDraws": [
+        {
+          "name": "dropshipLandedThreeQuarter",
+          "fxStrokesAlreadyPainted": 6
+        },
+        {
+          "name": "apcThreeQuarter",
+          "fxStrokesAlreadyPainted": 6
+        }
+      ],
+      "changedPixelsAgainstSameStateWithoutTransient": 905,
+      "mix": {
+        "level": 0,
+        "pan": 0,
+        "rate": 1,
+        "occluded": false
+      },
+      "crop": {
+        "x": 303.00000000000034,
+        "y": 148.0000000000001,
+        "w": 294,
+        "h": 224
+      },
+      "enlargement": 1.4285714285714286,
+      "saveUnchanged": true
+    },
+    {
+      "transition": "jetSettle",
+      "projection": "three-quarter",
+      "seconds": 0.3,
+      "reduced": true,
+      "action": "Dropship posé.",
+      "time": 1.9666666666666646,
+      "zone": "lv426",
+      "camera": {
+        "x": 914.7142857142857,
+        "y": 372.24340473407347,
+        "w": 128.57142857142858,
+        "h": 129.513190531853,
+        "scale": 7,
+        "verticalScale": 0.573576436351046
+      },
+      "frame": [
+        {
+          "id": "jetSettle",
+          "x": 979,
+          "y": 437,
+          "heading": 0,
+          "tick": 100,
+          "at": 1.6666666666666656,
+          "index": 1,
+          "progress": 0.2222222222222214
+        }
+      ],
+      "fxStrokes": 0,
+      "vehicleDraws": [
+        {
+          "name": "dropshipLandedThreeQuarter",
+          "fxStrokesAlreadyPainted": 0
+        },
+        {
+          "name": "apcThreeQuarter",
+          "fxStrokesAlreadyPainted": 0
+        }
+      ],
+      "changedPixelsAgainstSameStateWithoutTransient": 0,
+      "controlDifferenceExamples": [],
+      "mix": {
+        "level": 0,
+        "pan": 0,
+        "rate": 1,
+        "occluded": false
+      },
+      "crop": {
+        "x": 303.00000000000034,
+        "y": 148.0000000000001,
+        "w": 294,
+        "h": 224
+      },
+      "enlargement": 1.4285714285714286,
+      "saveUnchanged": true
+    },
+    {
+      "transition": "jetSettle",
+      "projection": "three-quarter",
+      "seconds": 2,
+      "action": "Dropship posé.",
+      "time": 3.6666666666666585,
+      "zone": "lv426",
+      "camera": {
+        "x": 914.7142857142857,
+        "y": 372.24340473407347,
+        "w": 128.57142857142858,
+        "h": 129.513190531853,
+        "scale": 7,
+        "verticalScale": 0.573576436351046
+      },
+      "frame": [],
+      "fxStrokes": 0,
+      "vehicleDraws": [
+        {
+          "name": "dropshipLandedThreeQuarter",
+          "fxStrokesAlreadyPainted": 0
+        },
+        {
+          "name": "apcThreeQuarter",
+          "fxStrokesAlreadyPainted": 0
+        }
+      ],
+      "changedPixelsAgainstSameStateWithoutTransient": 0,
+      "controlDifferenceExamples": [],
+      "mix": {
+        "level": 0,
+        "pan": 0,
+        "rate": 1,
+        "occluded": false
+      },
+      "crop": {
+        "x": 303.00000000000034,
+        "y": 148.0000000000001,
+        "w": 294,
+        "h": 224
+      },
+      "enlargement": 1.4285714285714286,
+      "saveUnchanged": true
+    },
+    {
+      "apc": true,
+      "projection": "topdown",
+      "action": "Commande réelle forward=1 pendant 0,7 s",
+      "time": 0.7000000000000005,
+      "zone": "lv426",
+      "camera": {
+        "x": 943.3159523809524,
+        "y": 407.85714285714283,
+        "w": 128.57142857142858,
+        "h": 74.28571428571429,
+        "scale": 7,
+        "verticalScale": 1
+      },
+      "frame": [],
+      "fxStrokes": 0,
+      "vehicleDraws": [
+        {
+          "name": "apc",
+          "fxStrokesAlreadyPainted": 0
+        },
+        {
+          "name": "dropship",
+          "fxStrokesAlreadyPainted": 0
+        }
+      ],
+      "changedPixelsAgainstSameStateWithoutTransient": 2,
+      "controlDifferenceExamples": [
+        {
+          "x": 452,
+          "y": 248,
+          "a": [
+            107,
+            91,
+            79,
+            255
+          ],
+          "b": [
+            107,
+            92,
+            79,
+            255
+          ]
+        },
+        {
+          "x": 450,
+          "y": 249,
+          "a": [
+            109,
+            89,
+            74,
+            255
+          ],
+          "b": [
+            109,
+            89,
+            75,
+            255
+          ]
+        }
+      ],
+      "mix": {
+        "level": 0.22539160879243703,
+        "pan": 0,
+        "rate": 1.090723017299379,
+        "occluded": false
+      },
+      "crop": {
+        "x": 373.00000000000034,
+        "y": 200.50000000000017,
+        "w": 154,
+        "h": 119
+      },
+      "enlargement": 2.727272727272727,
+      "saveUnchanged": true
+    },
+    {
+      "apc": true,
+      "convoy": true,
+      "projection": "three-quarter",
+      "action": "Neri au volant · Escorte en approche.",
+      "time": 3.9999999999999907,
+      "zone": "lv426",
+      "camera": {
+        "x": 957.4811697313597,
+        "y": 368.92196894762253,
+        "w": 128.57142857142858,
+        "h": 129.513190531853,
+        "scale": 7,
+        "verticalScale": 0.573576436351046
+      },
+      "frame": [],
+      "fxStrokes": 0,
+      "vehicleDraws": [
+        {
+          "name": "apc",
+          "fxStrokesAlreadyPainted": 0
+        },
+        {
+          "name": "dropshipLandedThreeQuarter",
+          "fxStrokesAlreadyPainted": 0
+        }
+      ],
+      "changedPixelsAgainstSameStateWithoutTransient": 0,
+      "controlDifferenceExamples": [],
+      "mix": {
+        "level": 0.26927541660461707,
+        "pan": 0,
+        "rate": 1.2204664490919113,
+        "occluded": false
+      },
+      "crop": {
+        "x": 373.00000000000034,
+        "y": 200.5000000000001,
+        "w": 154,
+        "h": 119
+      },
+      "enlargement": 2.727272727272727,
+      "saveUnchanged": true
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "Native staging is not browser/mobile or human gameplay validation.",
+    "The scene is rendered muted; no physical listening of the WAV files was performed.",
+    "Audio remains original, not calibrated to the film soundtrack. Vehicle dimensions and effect anchors are existing gameplay adaptations.",
+    "The existing flight state is binary; this effect adds neither altitude, animated landing gear nor collision changes.",
+    "Ground/heading views without a dedicated loaded sprite retain the historical dorsal. The crop only enlarges actual rendered pixels."
+  ]
+}

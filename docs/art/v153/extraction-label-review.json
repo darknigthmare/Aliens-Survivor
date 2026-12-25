@@ -1,0 +1,166 @@
+{
+  "version": 153,
+  "date": "2026-12-13",
+  "reviewer": "v153_runtime",
+  "baseCommit": "6e3bda5b148c92f16dc982c5b607467e2b2706c8",
+  "scope": "Actual extraction badge in Expedition, native Canvas and regression tests; not a browser playtest.",
+  "problem": "The 11 CSS-pixel evacuation cartouche inherited the ground vertical projection and rendered at about 6.31 pixels high in three-quarter view. Its 20-pixel gap became about 11.47 pixels. Its visibility margin also ignored the uncompressed label height.",
+  "fix": "Only the label is compensated vertically and translated beyond the projected range ellipse with a 20-screen-pixel gap. The extraction radius, ground rings, lights, danger marker and simulation remain unchanged. The pad culling margin accounts for vertical projection.",
+  "sourceBeforeSha256": "862ed2b8a2d3c304bb8e1902db2578000c4a812eb4ac689aa717506616b5eaf0",
+  "sourceAfterSha256": "546335d8e5f79bf92c8fbe692ec6cf5e5f7bb34359645cb650999d2fff793b8f",
+  "method": "Native Canvas runs the actual drawHordeSignals with beginWorld(hadleyHorde). Before source is the baseline module with only its import URL resolved to the unchanged dependency. Both runs use identical serialized states and scales.",
+  "before": {
+    "phase": "before",
+    "results": [
+      {
+        "view": "topdown",
+        "verticalScale": 1,
+        "labels": [
+          {
+            "text": "ÉVAC · 15 s",
+            "font": "bold 11px monospace",
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 300,
+              "f": 175
+            },
+            "baseline": {
+              "x": 300,
+              "y": 265.5
+            },
+            "screenFontHeight": 11
+          }
+        ],
+        "groundRadiusPxX": 70,
+        "groundRadiusPxY": 70,
+        "stateUnchanged": true
+      },
+      {
+        "view": "three-quarter",
+        "verticalScale": 0.573576436351046,
+        "labels": [
+          {
+            "text": "ÉVAC · 15 s",
+            "font": "bold 11px monospace",
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 0.5735764503479004,
+              "e": 300,
+              "f": 175
+            },
+            "baseline": {
+              "x": 300,
+              "y": 226.90866875648499
+            },
+            "screenFontHeight": 6.309340953826904
+          }
+        ],
+        "groundRadiusPxX": 70,
+        "groundRadiusPxY": 40.15035054457322,
+        "stateUnchanged": true
+      }
+    ],
+    "method": "Native Canvas, actual drawHordeSignals with actual beginWorld(hadleyHorde), same serialized state",
+    "browserValidated": false
+  },
+  "after": {
+    "phase": "after",
+    "results": [
+      {
+        "view": "topdown",
+        "verticalScale": 1,
+        "labels": [
+          {
+            "text": "ÉVAC · 15 s",
+            "font": "bold 11px monospace",
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 300,
+              "f": 265
+            },
+            "baseline": {
+              "x": 300,
+              "y": 265.5
+            },
+            "screenFontHeight": 11
+          }
+        ],
+        "groundRadiusPxX": 70,
+        "groundRadiusPxY": 70,
+        "stateUnchanged": true
+      },
+      {
+        "view": "three-quarter",
+        "verticalScale": 0.573576436351046,
+        "labels": [
+          {
+            "text": "ÉVAC · 15 s",
+            "font": "bold 11px monospace",
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 300,
+              "f": 235.15036010742188
+            },
+            "baseline": {
+              "x": 300,
+              "y": 235.65036010742188
+            },
+            "screenFontHeight": 11
+          }
+        ],
+        "groundRadiusPxX": 70,
+        "groundRadiusPxY": 40.15035054457322,
+        "stateUnchanged": true
+      }
+    ],
+    "method": "Native Canvas, actual drawHordeSignals with actual beginWorld(hadleyHorde), same serialized state",
+    "browserValidated": false
+  },
+  "checks": {
+    "beforeRegressionTests": {
+      "tests": 3,
+      "pass": 0,
+      "fail": 3
+    },
+    "afterTargetedTests": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "actualDrawSceneExercised": true,
+    "fontScreenHeightAfter": 11,
+    "topdownChangedChannels": 0,
+    "labelGapScreenPixels": 20,
+    "groundRangePreserved": true,
+    "savedStateUnchanged": true,
+    "partlyVisibleLabelStillDrawn": true,
+    "nativeImagesInspected": true
+  },
+  "testCommand": "node --test prototype/runtime-views-v153.test.mjs prototype/world-signals.test.mjs prototype/runtime-views-v152.test.mjs prototype/mission-projection-v147.test.mjs",
+  "proof": "docs/art/v153/extraction-label-comparison.png",
+  "proofSha256": "699e073f3218c9d493ea4f461777546fd29f5e53a12b1f48e97399c561edba90",
+  "limitations": [
+    "No browser layout or interactive mobile validation.",
+    "This correction covers the evacuation cartouche only; it does not reconstruct scenery or change sprite scale.",
+    "Ground rings remain elliptical to represent actual world distances.",
+    "The topdown pixel comparison covers the same staged pad canvas, not every game frame."
+  ],
+  "metricDefinitions": {
+    "fontScreenHeight": "Nominal 11px font size multiplied by the Canvas vertical transform. This is the effective font size in screen coordinates, not the ink bounding box of a particular glyph.",
+    "topdownChangedChannels": "Number of unequal RGBA channels in the 600×380 topdown pad panel between the two native renders.",
+    "labelGapScreenPixels": "Translation between the range ellipse edge and the cartouche centre before its 0.5px text baseline offset."
+  }
+}

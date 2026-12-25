@@ -2,6 +2,9 @@ import {ROOMS,PACKAGES,baseOptions,atBase} from "./world-base.mjs";
 import {MISSIONS} from "./world-career.mjs";
 import {bondStatus} from "./world-specialists.mjs";
 import {steerDialog} from "./expedition-pad.mjs";
+import {endingTerminal} from "./world-ending.mjs";
+import {drawEndingTerminal} from "./world-ending-art.mjs";
+import {generatorStatus} from "./world-generator.mjs";
 
 const get=id=>document.getElementById("base-"+id);
 const element=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
@@ -22,14 +25,14 @@ function schematic(id){
 
 export function commandConsole(onAction){
   const panel=get("panel"),plan=get("plan"),options=get("options");
-  let room="ops",current,site,briefing;
+  let room="ops",current,site,briefing,armed=false;
   for(const [id,title] of Object.entries(ROOMS)){
     const tile=element("button","");
     tile.dataset.room=id;
     tile.setAttribute("aria-controls","base-room");
     tile.innerHTML=schematic(id);
     tile.append(element("b",title),element("small",""));
-    tile.onclick=()=>{room=id;paint();};
+    tile.onclick=()=>{room=id;armed=false;paint();};
     plan.append(tile);
   }
   get("close").onclick=()=>panel.close();
@@ -57,6 +60,8 @@ export function commandConsole(onAction){
         " · Flancs G "+Math.floor(s.recovery.sides[v.kind].left)+" % / D "+Math.floor(s.recovery.sides[v.kind].right)+" %");
     }else if(room==="ops"){
       get("readout").textContent="Un seul soutien par sortie, choix définitif. Matériaux · "+s.defense.materials;
+      // BL-LORE-25 : état du générateur principal, réparable à pied sur place.
+      row("Générateur principal",generatorStatus(s));
     }else{
       const clinic=room==="clinic";
       get("readout").textContent=clinic?"Une perte est définitive. Relevez les équipiers à terre sur le terrain.":
@@ -87,11 +92,46 @@ export function commandConsole(onAction){
       };
       options.append(opt);
     }
+    if(room==="ops")terminal(s,ready);
     get("feedback").textContent=message||(!ready?"Consultation à distance. Revenez à pied à moins de 8 m du départ ou de la plateforme.":
       briefing?"Les choix seront sauvegardés au lancement de la campagne.":"Chaque décision est enregistrée dans le journal de campagne.");
   }
+  // BL-LORE-15 — terminal de fin : visible une fois débloqué, jamais lancé
+  // seul. Premier temps : armer. Second temps : confirmer, ou annuler.
+  function terminal(s,ready){
+    const t=endingTerminal(s,ready);
+    if(!t.visible||t.closed||briefing){armed=false;return;}
+    const box=element("section",""),icon=document.createElement("canvas");
+    box.className="ending-terminal";box.dataset.armed=String(armed);
+    icon.width=120;icon.height=72;icon.setAttribute("aria-hidden","true");
+    const pen=icon.getContext?.("2d");
+    if(pen)drawEndingTerminal(pen,icon.width,icon.height,armed);
+    box.append(icon,element("b","Terminal de fin"),element("small",t.reason+". Le terminal propose de clore la campagne. "+
+      "Rien ne l’impose : vous pouvez continuer à jouer et y revenir plus tard."));
+    const button=(id,label,note,run)=>{
+      const b=element("button","");b.dataset.base=id;
+      b.append(element("b",label),element("span",note));b.onclick=run;box.append(b);return b;
+    };
+    if(t.locked){
+      armed=false;box.append(element("em",t.locked));
+    }else if(!armed){
+      button("ending-arm","Armer la séquence","Étape 1 sur 2",()=>{armed=true;paint();
+        options.querySelector('[data-base="ending-cancel"]')?.focus({preventScroll:true});});
+    }else{
+      box.append(element("em","Action irréversible. Toute l’équipe et les personnes présentes mourront. "+
+        "La campagne sera close dans la sauvegarde et ne pourra plus être reprise. Le Cheyenne est déjà reparti sans passager ; "+
+        "l’APC, les défenses posées et les postes de secours seront détruits ; l’outillage de la colonie restera sur place."));
+      button("ending-cancel","Annuler","Rien ne change",()=>{armed=false;paint();});
+      button("ending","Déclencher définitivement","Étape 2 sur 2",()=>{
+        armed=false;
+        const message=onAction("ops","ending");
+        if(panel.open)paint(message);
+      });
+    }
+    options.append(box);
+  }
   function show(world,s,intro){
-    site=world;current=s;briefing=intro;room="ops";
+    site=world;current=s;briefing=intro;room="ops";armed=false;
     paint();panel.showModal();plan.firstElementChild.focus({preventScroll:true});
     panel.querySelector(".base-scroll").scrollTop=0;
   }

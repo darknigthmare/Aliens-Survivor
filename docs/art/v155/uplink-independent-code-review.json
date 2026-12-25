@@ -1,0 +1,103 @@
+{
+  "version": 155,
+  "date": "2026-12-14",
+  "reviewer": "/root/v155_castes",
+  "independent": true,
+  "scope": "Read-only source review of Hadley uplink placement, view selection, dimensions, culling, depth sorting and image-loading fallback; independent geometry calculations against actual registry data.",
+  "decision": "PASS_NO_BLOCKING_DEFECT_FOUND",
+  "blockingFindings": [],
+  "reviewedFiles": [
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/prototype/world-uplink-v155.mjs",
+      "sha256AtReview": "8b2b6f6b1dd8fa5096aa163e5d0a764f769fa82d72c440c9d19ef47ec3396840"
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/prototype/world-hadley.mjs",
+      "sha256AtReview": "8905403823597e6998bc25e3e85a16bee00aea2c3249a44dd2bf2630659591ec"
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/prototype/world-render.mjs",
+      "sha256AtReview": "07d8d930f3e793bdb6a7accda0b3f34882cb693de085cd07286238fc175afd1b"
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/prototype/individual-sprites-v145.mjs",
+      "sha256AtReview": "4ab64ee68bd0ecb68e38d54abca01a16ccfb847b4bb0167ee5c4baa26e8bcebd"
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/prototype/mission-projection.mjs",
+      "sha256AtReview": "a97897d66ee04dc82a1f7a3121bcefd52ac82d0274a09725a73b0df3d2f32ddd"
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/prototype/individual-sprite-registry-v155.mjs",
+      "sha256AtReview": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37"
+    },
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/Aliens-Survivor/prototype/individual-sprites-v155.test.mjs",
+      "sha256AtReview": "284fd592ac4bec512ec022b488d0b937598961847f4fe3e93660fca6d92e50d2"
+    }
+  ],
+  "checks": [
+    {
+      "area": "placement and simulation",
+      "result": "PASS",
+      "evidence": "artSubject is added to the existing surveyed roof prop after measuredFootprint. The solid wall and existing label remain unchanged. Actual centre (943.5, 533), footprint 21 x 14."
+    },
+    {
+      "area": "projection and aspect",
+      "result": "PASS",
+      "evidence": "Both entries face south and drawHadleyUplink requests heading pi/2. Topdown rotation is exactly zero. Native aspect ratio is used; the 3/4 renderer cancels only the ground vertical compression, matching bounds divided by groundScale."
+    },
+    {
+      "area": "topdown scale",
+      "result": "PASS",
+      "evidence": "Canvas width 16.94736842105263 and height 14 fit the surveyed 21 x 14 footprint. This is a conservative canvas fit, not a diegetic metric height claim."
+    },
+    {
+      "area": "3/4 scale and anchor",
+      "result": "PASS",
+      "evidence": "Canvas width 21, ground-coordinate height 44.217233454586626, bounds x=933,y=494.9731792290555,w=21,h=44.217233454586626. Bottom=539.1904126836421; the front-edge depth key is 540."
+    },
+    {
+      "area": "culling",
+      "result": "PASS",
+      "evidence": "Independent corner-transform calculation exactly matched uplinkLayout bounds for both views. Upper-edge equality is included and an additional 0.001 beyond the viewport is excluded. The cache includes the 3/4 sprite bounds even when its footprint is below the visible region."
+    },
+    {
+      "area": "depth",
+      "result": "PASS",
+      "evidence": "Ready 3/4 art is queued with support/front-edge key p.y+p.h/2 and merged with actorPaints before depthSorted; actors behind it draw first and actors beyond the front edge draw after it. Topdown art remains a scenery draw."
+    },
+    {
+      "area": "loading/error fallback",
+      "result": "PASS_WITH_CONTRACT",
+      "evidence": "With the shipped registry entries, pending or failed images cause uplinkReady/drawHadleyUplink to return false and the existing generic roof path remains available. No asynchronous callback can interleave between ready check and draw within the current synchronous frame."
+    },
+    {
+      "area": "historical simulation/save state",
+      "result": "PASS",
+      "evidence": "The new module performs presentation/loader operations only. No geometry mutation, collision enlargement, enemy state or saved fields is introduced by this integration."
+    }
+  ],
+  "nonBlockingNotes": [
+    {
+      "severity": "robustness",
+      "location": "prototype/world-render.mjs uplink special case / uplinkVisible",
+      "note": "If a projection registry entry or dimensions were absent, uplinkVisible would be false and the early continue would bypass the generic roof fallback. Both shipped views exist with dimensions and registry tests enforce them, so this is not a reachable packaged failure under current invariants. A future optional/missing-registry asset mode should fall back via footprint visibility instead."
+    },
+    {
+      "severity": "art limitation",
+      "note": "The 21 x 14 footprint comes from the existing gameplay plan, not the auction miniature dimensions. The reconstructed 3/4 height and pivot remain presentation choices without a calibrated 3D source."
+    }
+  ],
+  "validationActuallyPerformed": [
+    "Read source and current registry data.",
+    "Executed a read-only Node script computing actual draw corners and comparing them with layout bounds for both projections: both boundsMatch=true.",
+    "Executed upper-edge and just-outside culling probes for both projections: included/excluded as expected.",
+    "Read the four new V155 registry/render tests, including actual drawScene depth and pending-image fallback; execution of that suite remains the parent validation task."
+  ],
+  "notPerformed": [
+    "No code or asset modification.",
+    "No independent full browser play session.",
+    "No final 1:1, calibrated camera or diegetic height certification."
+  ]
+}

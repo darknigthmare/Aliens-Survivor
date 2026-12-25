@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "version": "V165",
+  "baseCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "reviewDate": "2026-12-14",
+  "decision": "NO_BLOCKER_FOUND_READ_ONLY_REVIEW",
+  "independentOfAuthorship": true,
+  "scope": "Read-only inspection of the prop helper, changed call sites/UI and build verifier. No runtime source, manifest or CI edits; no broad test suite or build rerun.",
+  "reviewedHashes": {
+    "prototype/interactive-prop-art-v165.mjs": "4d573203c94674970b8ddca8c52a12bd271c5e72476525f967b525c03f559bc0",
+    "prototype/hangar-art.mjs": "c869fbb27f5697fcad1fd0091657dd5d1f083b3d26c59f6a00f0bb72fbac6ec8",
+    "prototype/field-case.mjs": "01870a2a1a00abc7ed217b199977942572a24b41a17c603300a77156739e47fb",
+    "prototype/view.mjs": "a26fc55c6222a16d77ce0b24701422ceb3da038db9c84a0cb6c96cf2b6e0f192",
+    "prototype/index.html": "cf76fba5b426ab318fd64ba20b395ef4eaf06531d73e694067a39ff6e77dbbff",
+    "prototype/combat-console.css": "3f17917a19ebb0ccfe0f7d9a8e843de2ec79f9f611741c7574dd774442699a5d",
+    "scripts/verify_art_builds_v165.py": "4188690c7fe50a735c5126af7b93ec7d8977897e6d0345b6a9ad0b37887ab5ff"
+  },
+  "reviewMethod": {
+    "newHelper": "Full source read; metadata, state, image readiness, geometry and preview cache reviewed.",
+    "changedRuntimeAndUi": "Diff against baseline plus call-site context, body/overlay queue consumption, existing chest lifecycle and CSS hidden rule.",
+    "buildVerifier": "Full V165 source and comparison with V164 verifier; current retained build evidence and source hashes checked.",
+    "existingTestsRead": "prototype/interactive-prop-art-v165.test.mjs; not rerun by this review.",
+    "runtimeSourceMutationPerformed": false,
+    "broadTestsRerun": false,
+    "buildsRerun": false
+  },
+  "checks": [
+    {
+      "id": "explicit_prop_contract",
+      "result": "pass",
+      "evidence": "Only known subject/state combinations are accepted; exact id, subject, state, category, projection, direction, runtimeUse, anchor, actual image dimensions and bounded alpha rectangle are checked. projectionDefault:false keeps these views out of generic subject selection."
+    },
+    {
+      "id": "matching_state_fallback",
+      "result": "pass",
+      "evidence": "Unavailable or invalid authored images fall back to the existing matching medical state or closed chest rendering. An unavailable open chest does not manufacture a closed or persistent claimed body. Topdown takes the historical path."
+    },
+    {
+      "id": "pending_chest_lifecycle",
+      "result": "pass",
+      "evidence": "The world open body and modal preview require state=upgrade plus the actual pendingChest. Existing core removes the loose chest before assigning pendingChest, restores it on cancel, and leaves pendingChest null for immediate rewards; the new render path does not create double closed/open bodies or save flags."
+    },
+    {
+      "id": "field_case_state",
+      "result": "pass",
+      "evidence": "Medical state remains reserve && tick-openedAt>=18; reach circle remains on the ground, the authored body uses the body queue and progress uses the later overlay queue. Treatment, reserve and retrieval code is unchanged."
+    },
+    {
+      "id": "depth_and_annotations",
+      "result": "pass",
+      "evidence": "terrainActors is initialized before field-case drawing, merged once with enemies/NPCs/player and depth-sorted for the oblique projection. Each authored prop pushes one body. terrainOverlays and NPC overlays are drawn after bodies. Boss label is attached above the authored alpha silhouette; medical gauge is below its footprint."
+    },
+    {
+      "id": "preview_visibility",
+      "result": "pass",
+      "evidence": "Preview starts with hidden, hides again on absent choice, unavailable resource or unavailable 2D context; cached canvas pixels cannot remain visibly stale after cancel because [hidden]{display:none!important} wins over display:block. Canvas dimensions and desktop/mobile CSS preserve the 192:160 ratio."
+    },
+    {
+      "id": "receipt_preserves_web_checks",
+      "result": "pass",
+      "evidence": "verify_web hashes the 10 selected PNGs, 10 modules and index/CSS while the temporary web tree exists. Receipt use rechecks version, passed flag, exact manifest hash, exact expected asset rows, exact module/interface path lists and every corresponding current source hash."
+    },
+    {
+      "id": "standalone_checks_preserved",
+      "result": "pass",
+      "evidence": "The V164 per-page guards remain: 6 nonempty complete HTML files, closing HTML near end, import map and expected entry launcher, unique embedded asset keys on the 3 relevant pages, strict base64 decode and exact PNG SHA. mmap avoids materializing complete HTML/asset maps; complete file hashes are streamed."
+    },
+    {
+      "id": "recorded_evidence_matches_reviewed_sources",
+      "result": "pass",
+      "evidence": "Current retained build report matches the verifier, manifest, 10 web modules and 2 interface source hashes; its 40 asset rows exactly cover 10 entries across web and 3 payload pages. Native enemy proof source hashes also still match the reviewed tree."
+    }
+  ],
+  "blockers": [],
+  "recordedBuildEvidence": {
+    "path": "docs/art/v165/build-validation.json",
+    "sha256": "a9cadee2b5abf9386c3edfb99686534e2fd83331bbd5a30ea8522d88979b1d01",
+    "passed": true,
+    "standalonePages": 6,
+    "assetHashChecks": 40,
+    "webRuntimeModules": 10,
+    "webInterfaceSources": 2,
+    "verifiedBeforeTemporaryAssetCleanup": true,
+    "currentReceiptSourceHashesMatch": true,
+    "buildCommandsReportedExitZero": [
+      {
+        "entry": "web",
+        "exitCode": 0
+      },
+      {
+        "entry": "accueil.html",
+        "exitCode": 0
+      },
+      {
+        "entry": "galerie-marine.html",
+        "exitCode": 0
+      },
+      {
+        "entry": "galerie-creatures.html",
+        "exitCode": 0
+      },
+      {
+        "entry": "galerie-individuels.html",
+        "exitCode": 0
+      },
+      {
+        "entry": "index.html",
+        "exitCode": 0
+      },
+      {
+        "entry": "expedition.html",
+        "exitCode": 0
+      },
+      {
+        "entry": "web",
+        "exitCode": 0
+      }
+    ],
+    "temporaryCleanupEvidence": {
+      "source": "scratch/v165/verified-temporary-build-cleanup.json",
+      "sha256": "4f029241186ca7258acef904a8b409e14f04670d2c952f5d6c980edb5fcd13be",
+      "files": 274,
+      "bytesReleased": 1772392339,
+      "standalonePagesVerified": 6
+    }
+  },
+  "nativeEnemyProofSourceHashesStillCurrent": true,
+  "limits": [
+    "This is a read-only source/evidence review, not a fresh execution of prop tests or all builds. The parent owns the already-run full validation.",
+    "No interactive browser, device or human gameplay session was performed. CSS visibility and modal state are supported by source inspection and existing focused tests, not by a live browser accessibility/layout test.",
+    "After deletion of temporary web copies, the verifier uses the previously captured trusted receipt plus current source hashes; it does not pretend to re-read the deleted web tree. The retained build report records that distinction.",
+    "Standalone validation verifies complete pages, entry points and exact embedded PNGs. It does not byte-compare every transformed embedded JavaScript module against a historical application rebuild.",
+    "When authored art is unavailable, the historical flat rendering order is intentionally retained; the new elevation/depth queue applies to ready authored oblique art."
+  ]
+}

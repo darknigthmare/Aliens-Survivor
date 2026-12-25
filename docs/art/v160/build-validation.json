@@ -1,0 +1,209 @@
+{
+  "version": 160,
+  "passed": true,
+  "web": true,
+  "standalonePages": 6,
+  "assetHashChecks": 16,
+  "uniqueFileAndBuildHashChecks": 16,
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_web.py"
+      ],
+      "exitCode": 0,
+      "seconds": 3.75,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Accueil.html",
+        "--entry",
+        "accueil.html"
+      ],
+      "exitCode": 0,
+      "seconds": 5.66,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Accueil.html — 146 modules, 225 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Marine.html",
+        "--entry",
+        "galerie-marine.html"
+      ],
+      "exitCode": 0,
+      "seconds": 3.88,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Marine.html — 96 modules, 254 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Creatures.html",
+        "--entry",
+        "galerie-creatures.html"
+      ],
+      "exitCode": 0,
+      "seconds": 0.07,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Creatures.html — 6 modules, 12 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Individuels.html",
+        "--entry",
+        "galerie-individuels.html"
+      ],
+      "exitCode": 0,
+      "seconds": 4.19,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Individuels.html — 59 modules, 202 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor.html",
+        "--entry",
+        "index.html"
+      ],
+      "exitCode": 0,
+      "seconds": 7.02,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor.html — 145 modules, 698 ressources de module\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/build_standalone.py",
+        "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Expeditions.html",
+        "--entry",
+        "expedition.html"
+      ],
+      "exitCode": 0,
+      "seconds": 4.41,
+      "stdout": "/workspace/scratch/ca3dacbe40a1/v160/builds/Aliens-Survivor-Expeditions.html — 199 modules, 467 ressources de module\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "sha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5"
+    },
+    {
+      "build": "web",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "sha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5"
+    },
+    {
+      "build": "index.html",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "sha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5"
+    },
+    {
+      "build": "expedition.html",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v160/fr_panther_neca_2022.png",
+      "sha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "sha256": "1b5b88c34f0861caafed9bdf09d2ecf0d7788758dd96d9b597be9387b0647518"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020.png",
+      "sha256": "39a07cfc05ec54945b9dc5a1ee5d0029fca1b2596beccb424a0d8e6b3e277dc5"
+    },
+    {
+      "build": "galerie-individuels.html",
+      "path": "assets/enemies/individual_v160/fr_rhino_neca_2020__three_quarter_east.png",
+      "sha256": "fa9e12ca885c0ac6999e00b6212b83e0d76a3c63d4a3df28144daca3bd586698"
+    }
+  ],
+  "webRuntimeModuleChecks": [
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "465dd8d48a5eedf5393da5afc335cfb1eebe235c0d6d5d7ad98005027f523e52"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "a3c14601275ec61cff5b142ca7e428b040ce711fbf64543d3b32f0ed4a7dbcdd"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v160.mjs",
+      "sha256": "3d99265c716ee3becb017dfa2cc341ab2b5e156e4f6a729c90cfa4143c5a71b4"
+    },
+    {
+      "path": "prototype/contenu-v160.mjs",
+      "sha256": "f26928b462a2d6290beebba5a02d9cce4cfcd325f1ae309028025f122ad9a323"
+    },
+    {
+      "path": "prototype/core.mjs",
+      "sha256": "b94fa94c9b322ac699cce76491d6c35b402ceedb1f1512d2d99fd3b22b4f4d68"
+    },
+    {
+      "path": "prototype/save.mjs",
+      "sha256": "8a46b2371ad51284009363eb6c9e08b9c9e6c4b15d9f28193cf50dc355762e66"
+    }
+  ],
+  "limitations": [
+    "Standalone files built and exact image bytes verified. No interactive browser or device playtest is claimed."
+  ]
+}

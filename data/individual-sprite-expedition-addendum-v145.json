@@ -1,0 +1,146 @@
+{
+  "version": 145,
+  "scope": "four_original_expedition_civilians_outside_initial_178_entry_audit",
+  "baseInventoryCount": 178,
+  "additionalEntries": 4,
+  "sourceFiles": [
+    "prototype/world-civilians.mjs",
+    "prototype/world-civilian-art.mjs",
+    "docs/bible/02_CONTENT.md",
+    "docs/bible/26_SQUADS_COMPANIONS.md"
+  ],
+  "entries": [
+    {
+      "id": "world_civilian_mina",
+      "nativeId": "mina",
+      "name": "Mina",
+      "category": "npc",
+      "path": "assets/characters/individual_v145/world_civilian_mina.png",
+      "work": "ORI",
+      "sourceStatus": "original",
+      "status": "GENERATED_REVIEW_PENDING",
+      "ageStatus": "unspecified_in_sources_adult_visual_interpretation",
+      "site": "Hadley — campagne Avant",
+      "palette": [
+        "#df8835",
+        "#995029"
+      ],
+      "animation": "single_pose_static",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        303,
+        392,
+        998,
+        877
+      ],
+      "sourceURLs": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/prototype/world-civilians.mjs",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/prototype/world-civilian-art.mjs",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/docs/bible/02_CONTENT.md",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/docs/bible/26_SQUADS_COMPANIONS.md"
+      ]
+    },
+    {
+      "id": "world_civilian_ivo",
+      "nativeId": "ivo",
+      "name": "Ivo",
+      "category": "npc",
+      "path": "assets/characters/individual_v145/world_civilian_ivo.png",
+      "work": "ORI",
+      "sourceStatus": "original",
+      "status": "GENERATED_REVIEW_PENDING",
+      "ageStatus": "unspecified_in_sources_adult_visual_interpretation",
+      "site": "Hadley — tour de contrôle, campagne Avant",
+      "palette": [
+        "#55a3ba",
+        "#35627b"
+      ],
+      "animation": "single_pose_static",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        301,
+        396,
+        1007,
+        878
+      ],
+      "sourceURLs": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/prototype/world-civilians.mjs",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/prototype/world-civilian-art.mjs",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/docs/bible/02_CONTENT.md",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/docs/bible/26_SQUADS_COMPANIONS.md"
+      ]
+    },
+    {
+      "id": "world_civilian_elio",
+      "nativeId": "elio",
+      "name": "Elio",
+      "category": "npc",
+      "path": "assets/characters/individual_v145/world_civilian_elio.png",
+      "work": "ORI",
+      "sourceStatus": "original",
+      "status": "GENERATED_REVIEW_PENDING",
+      "ageStatus": "unspecified_in_sources_adult_visual_interpretation",
+      "site": "Fiorina 161 — simulation d'expédition",
+      "palette": [
+        "#b58567",
+        "#724d35"
+      ],
+      "animation": "single_pose_static",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        305,
+        399,
+        997,
+        878
+      ],
+      "sourceURLs": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/prototype/world-civilians.mjs",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/prototype/world-civilian-art.mjs",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/docs/bible/02_CONTENT.md",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/docs/bible/26_SQUADS_COMPANIONS.md"
+      ]
+    },
+    {
+      "id": "world_civilian_sora",
+      "nativeId": "sora",
+      "name": "Sora",
+      "category": "npc",
+      "path": "assets/characters/individual_v145/world_civilian_sora.png",
+      "work": "ORI",
+      "sourceStatus": "original",
+      "status": "GENERATED_REVIEW_PENDING",
+      "ageStatus": "unspecified_in_sources_adult_visual_interpretation",
+      "site": "Planète 4 — simulation d'expédition",
+      "palette": [
+        "#be8568",
+        "#744831"
+      ],
+      "animation": "single_pose_static",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        305,
+        397,
+        995,
+        877
+      ],
+      "sourceURLs": [
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/prototype/world-civilians.mjs",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/prototype/world-civilian-art.mjs",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/docs/bible/02_CONTENT.md",
+        "https://github.com/darknigthmare/Aliens-Survivor/blob/main/docs/bible/26_SQUADS_COMPANIONS.md"
+      ]
+    }
+  ]
+}

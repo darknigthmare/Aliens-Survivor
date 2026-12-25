@@ -1,0 +1,621 @@
+{
+  "method": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+  "scope": "Rendering and coordinate checks for retained V150 subjects only, with labelled historical counterparts. Staged scene is not a canonical mission or browser gameplay certification.",
+  "cameraElevationAboveGroundRequested": 35,
+  "selectedIds": [
+    "fr_offspring__three_quarter_east",
+    "fr_infected_fifield__three_quarter_east",
+    "fr_fte_pathogen_brute__three_quarter_east",
+    "fr_fte_pathogen_stalker__three_quarter_east",
+    "fr_fte_pathogen_popper__three_quarter_east",
+    "fr_spore_pod__three_quarter_east"
+  ],
+  "decodedIds": [
+    "fr_offspring",
+    "fr_offspring__three_quarter_east",
+    "fr_infected_fifield",
+    "fr_infected_fifield__three_quarter_east",
+    "fr_fte_pathogen_brute",
+    "fr_fte_pathogen_brute__three_quarter_east",
+    "fr_fte_pathogen_stalker",
+    "fr_fte_pathogen_stalker__three_quarter_east",
+    "fr_fte_pathogen_popper",
+    "fr_fte_pathogen_popper__three_quarter_east",
+    "fr_spore_pod",
+    "fr_spore_pod__three_quarter_east"
+  ],
+  "boardDimensions": [
+    1600,
+    3101
+  ],
+  "rowLayouts": [
+    {
+      "subject": "fr_offspring",
+      "above": 96.09600000000002,
+      "below": 47.2,
+      "side": 47.2,
+      "contentHeight": 494,
+      "height": 604
+    },
+    {
+      "subject": "fr_infected_fifield",
+      "above": 70.2,
+      "below": 39,
+      "side": 39,
+      "contentHeight": 392,
+      "height": 502
+    },
+    {
+      "subject": "fr_fte_pathogen_brute",
+      "above": 64.75,
+      "below": 40.6,
+      "side": 46.199999999999996,
+      "contentHeight": 381,
+      "height": 491
+    },
+    {
+      "subject": "fr_fte_pathogen_stalker",
+      "above": 36.16666666666667,
+      "below": 28.5,
+      "side": 36.58,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_fte_pathogen_popper",
+      "above": 17.5,
+      "below": 17.5,
+      "side": 18.2,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_spore_pod",
+      "above": 24.768000000000004,
+      "below": 20.4,
+      "side": 20.4,
+      "contentHeight": 360,
+      "height": 470
+    }
+  ],
+  "comparisons": [
+    {
+      "subject": "fr_offspring",
+      "projection": "topdown",
+      "radius": 16,
+      "entry": "fr_offspring",
+      "fromV150": false,
+      "path": "assets/enemies/individual_v145/fr_offspring.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.9,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_offspring",
+      "projection": "three-quarter",
+      "radius": 16,
+      "entry": "fr_offspring__three_quarter_east",
+      "fromV150": true,
+      "path": "assets/enemies/individual_v150/fr_offspring__three_quarter_east.png",
+      "anchor": [
+        0.545,
+        0.91
+      ],
+      "widthFactor": 4.4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_infected_fifield",
+      "projection": "topdown",
+      "radius": 13,
+      "entry": "fr_infected_fifield",
+      "fromV150": false,
+      "path": "assets/characters/individual_v145/fr_infected_fifield.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_infected_fifield",
+      "projection": "three-quarter",
+      "radius": 13,
+      "entry": "fr_infected_fifield__three_quarter_east",
+      "fromV150": true,
+      "path": "assets/enemies/individual_v150/fr_infected_fifield__three_quarter_east.png",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "widthFactor": 4,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_pathogen_brute",
+      "projection": "topdown",
+      "radius": 14,
+      "entry": "fr_fte_pathogen_brute",
+      "fromV150": false,
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_brute.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.8,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_pathogen_brute",
+      "projection": "three-quarter",
+      "radius": 14,
+      "entry": "fr_fte_pathogen_brute__three_quarter_east",
+      "fromV150": true,
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_brute__three_quarter_east.png",
+      "anchor": [
+        0.45,
+        0.925
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_pathogen_stalker",
+      "projection": "topdown",
+      "radius": 10,
+      "entry": "fr_fte_pathogen_stalker",
+      "fromV150": false,
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_stalker.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.7,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_pathogen_stalker",
+      "projection": "three-quarter",
+      "radius": 10,
+      "entry": "fr_fte_pathogen_stalker__three_quarter_east",
+      "fromV150": true,
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_stalker__three_quarter_east.png",
+      "anchor": [
+        0.41,
+        0.875
+      ],
+      "widthFactor": 6.2,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_pathogen_popper",
+      "projection": "topdown",
+      "radius": 7,
+      "entry": "fr_fte_pathogen_popper",
+      "fromV150": false,
+      "path": "assets/enemies/individual_v145/fr_fte_pathogen_popper.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_fte_pathogen_popper",
+      "projection": "three-quarter",
+      "radius": 7,
+      "entry": "fr_fte_pathogen_popper__three_quarter_east",
+      "fromV150": true,
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_popper__three_quarter_east.png",
+      "anchor": [
+        0.52,
+        0.71
+      ],
+      "widthFactor": 5,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_spore_pod",
+      "projection": "topdown",
+      "radius": 8,
+      "entry": "fr_spore_pod",
+      "fromV150": false,
+      "path": "assets/enemies/individual_v145/fr_spore_pod.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.1,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_spore_pod",
+      "projection": "three-quarter",
+      "radius": 8,
+      "entry": "fr_spore_pod__three_quarter_east",
+      "fromV150": true,
+      "path": "assets/enemies/individual_v150/fr_spore_pod__three_quarter_east.png",
+      "anchor": [
+        0.5,
+        0.86
+      ],
+      "widthFactor": 3.6,
+      "draws": 1,
+      "fallback": false
+    }
+  ],
+  "worldDimensions": [
+    1860,
+    2140
+  ],
+  "worldChecks": [
+    {
+      "page": 1,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_offspring",
+        "fr_infected_fifield"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_offspring",
+          "x": 12,
+          "y": 33,
+          "radius": 0.832
+        },
+        {
+          "subject": "fr_infected_fifield",
+          "x": 22,
+          "y": 27,
+          "radius": 0.6759999999999999
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 238.64,
+          "right": 361.36,
+          "top": 423.63999999999993,
+          "bottom": 546.3599999999999,
+          "entry": "fr_offspring"
+        },
+        {
+          "left": 499.3,
+          "right": 600.7,
+          "top": 284.3,
+          "bottom": 385.7,
+          "entry": "fr_infected_fifield"
+        }
+      ],
+      "imageDraws": {
+        "fr_offspring": 1,
+        "fr_infected_fifield": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 1,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_offspring",
+        "fr_infected_fifield"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_offspring",
+          "x": 12,
+          "y": 33,
+          "radius": 0.832
+        },
+        {
+          "subject": "fr_infected_fifield",
+          "x": 22,
+          "y": 27,
+          "radius": 0.6759999999999999
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 250.1216,
+          "right": 341.6416,
+          "top": 285.45107636143297,
+          "bottom": 422.73107636143294,
+          "entry": "fr_offspring__three_quarter_east"
+        },
+        {
+          "left": 516.2,
+          "right": 583.8,
+          "top": 233.07941090877608,
+          "bottom": 334.47941090877606,
+          "entry": "fr_infected_fifield__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_infected_fifield__three_quarter_east": 1,
+        "fr_offspring__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 2,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_fte_pathogen_brute",
+        "fr_fte_pathogen_stalker"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_pathogen_brute",
+          "x": 12,
+          "y": 33,
+          "radius": 0.728
+        },
+        {
+          "subject": "fr_fte_pathogen_stalker",
+          "x": 22,
+          "y": 27,
+          "radius": 0.52
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 247.22,
+          "right": 352.78,
+          "top": 432.21999999999997,
+          "bottom": 537.78,
+          "entry": "fr_fte_pathogen_brute"
+        },
+        {
+          "left": 512.95,
+          "right": 587.05,
+          "top": 297.95,
+          "bottom": 372.05,
+          "entry": "fr_fte_pathogen_stalker"
+        }
+      ],
+      "imageDraws": {
+        "fr_fte_pathogen_brute": 1,
+        "fr_fte_pathogen_stalker": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 2,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_fte_pathogen_brute",
+        "fr_fte_pathogen_stalker"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_pathogen_brute",
+          "x": 12,
+          "y": 33,
+          "radius": 0.728
+        },
+        {
+          "subject": "fr_fte_pathogen_stalker",
+          "x": 22,
+          "y": 27,
+          "radius": 0.52
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 250.85999999999999,
+          "right": 360.06,
+          "top": 326.20087636143296,
+          "bottom": 417.20087636143296,
+          "entry": "fr_fte_pathogen_brute__three_quarter_east"
+        },
+        {
+          "left": 516.954,
+          "right": 597.554,
+          "top": 277.3227442421094,
+          "bottom": 331.0560775754427,
+          "entry": "fr_fte_pathogen_stalker__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_fte_pathogen_stalker__three_quarter_east": 1,
+        "fr_fte_pathogen_brute__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 3,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 13.6,
+        "w": 36,
+        "h": 24.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 310
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_fte_pathogen_popper",
+        "fr_spore_pod"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_pathogen_popper",
+          "x": 9.5,
+          "y": 33.5,
+          "radius": 0.364
+        },
+        {
+          "subject": "fr_spore_pod",
+          "x": 22,
+          "y": 27.5,
+          "radius": 0.416
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 214.75,
+          "right": 260.25,
+          "top": 474.74999999999994,
+          "bottom": 520.2499999999999,
+          "entry": "fr_fte_pathogen_popper"
+        },
+        {
+          "left": 523.48,
+          "right": 576.52,
+          "top": 320.98,
+          "bottom": 374.02,
+          "entry": "fr_spore_pod"
+        }
+      ],
+      "imageDraws": {
+        "fr_fte_pathogen_popper": 1,
+        "fr_spore_pod": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    },
+    {
+      "page": 3,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 4.381259734298386,
+        "w": 36,
+        "h": 43.23748053140323,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 309.99999999999994
+      },
+      "inverseError": 3.552713678800501e-15,
+      "stagedSubjects": [
+        "fr_fte_pathogen_popper",
+        "fr_spore_pod"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_fte_pathogen_popper",
+          "x": 9.5,
+          "y": 33.5,
+          "radius": 0.364
+        },
+        {
+          "subject": "fr_spore_pod",
+          "x": 22,
+          "y": 27.5,
+          "radius": 0.416
+        }
+      ],
+      "renderedBounds": [
+        {
+          "left": 213.84,
+          "right": 259.34,
+          "top": 396.0089151491544,
+          "bottom": 426.3422484824878,
+          "entry": "fr_fte_pathogen_popper__three_quarter_east"
+        },
+        {
+          "left": 531.28,
+          "right": 568.72,
+          "top": 299.31071636316415,
+          "bottom": 336.75071636316414,
+          "entry": "fr_spore_pod__three_quarter_east"
+        }
+      ],
+      "imageDraws": {
+        "fr_spore_pod__three_quarter_east": 1,
+        "fr_fte_pathogen_popper__three_quarter_east": 1
+      },
+      "fullPngCanvasesInsideViewport": true,
+      "noSpecimenOverlap": true
+    }
+  ],
+  "limitations": [
+    "Three-quarter images are authored billboards; camera elevation in the generated PNG is requested, not calibrated.",
+    "East pose and explicit safe horizontal mirror do not provide north/south artwork or walk animation.",
+    "Historical scenery remains a cutaway ground footprint; no reconstructed 3D walls."
+  ],
+  "files": [
+    "projection-creatures.png",
+    "projection-world.png"
+  ],
+  "passed": true
+}

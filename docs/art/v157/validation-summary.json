@@ -1,0 +1,258 @@
+{
+  "version": 157,
+  "date": "2026-12-14",
+  "dateTimezone": "Europe/Paris",
+  "baseCommit": "d76f2657b81ba265be0f8088a3ff589b157b413d",
+  "status": "passed",
+  "scope": "Five newly selected PNGs and one unchanged historical reuse: Call and the recovery camera operator, recovery leader uniform reuse, three dedicated west vehicle states, medical roof attachment and no new camera bullets. Current registry, actual mission navigation, native rendering, web and six standalone builds verified. GitHub CI is tracked separately on the published PR commit.",
+  "generation": {
+    "toolCalls": 6,
+    "generatedOutputs": 6,
+    "technicalFailures": 0,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 5,
+    "historicalReusedPngs": 1,
+    "catalogEntriesAdded": 6,
+    "notSelectedAfterQa": 1
+  },
+  "catalog": {
+    "entries": 205,
+    "uniquePaths": 193,
+    "subjects": 168,
+    "runtimeEligibleEntries": 198,
+    "inspectionEntries": 6,
+    "briefingEntries": 1,
+    "assetPngs": 771,
+    "usableThreeQuarterEnemies": 32,
+    "runtimeEnemySubjects": 93,
+    "missingThreeQuarterEnemies": 61,
+    "newEnemyIdentities": 0,
+    "newBiologicalCastes": 0
+  },
+  "node": {
+    "files": 204,
+    "exitCode": 0,
+    "tests": 1849,
+    "pass": 1849,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "python": {
+    "passed": 16,
+    "failed": 0,
+    "scripts": [
+      "scripts/validate_bible.py",
+      "scripts/validate_expansion.py",
+      "scripts/validate_individual_sprites_v145.py",
+      "scripts/validate_individual_sprites_v146.py",
+      "scripts/validate_individual_sprites_v147.py",
+      "scripts/validate_individual_sprites_v148.py",
+      "scripts/validate_individual_sprites_v149.py",
+      "scripts/validate_individual_sprites_v150.py",
+      "scripts/validate_individual_sprites_v151.py",
+      "scripts/validate_individual_sprites_v152.py",
+      "scripts/validate_individual_sprites_v153.py",
+      "scripts/validate_individual_sprites_v154.py",
+      "scripts/validate_individual_sprites_v155.py",
+      "scripts/validate_individual_sprites_v156.py",
+      "scripts/validate_individual_sprites_v157.py",
+      "scripts/validate_hatchery_art.py"
+    ]
+  },
+  "builds": {
+    "passed": true,
+    "web": true,
+    "standalonePages": 6,
+    "assetHashChecks": 24
+  },
+  "bundledMissionNavigation": {
+    "passed": true,
+    "catalogEntries": 205,
+    "destinationChecks": 243,
+    "allDestinationFilesExist": true,
+    "selectedCameraRetained": true,
+    "lockedArchiveLinkRemoved": true,
+    "browserValidated": false
+  },
+  "nativeRendering": {
+    "characterPanels": 9,
+    "characterSavesUnchanged": true,
+    "vehicleStates": 6,
+    "medicalBeforeAfterCases": 3,
+    "medicalTopdownPixelDifferences": [
+      0,
+      0,
+      0
+    ],
+    "galleryPassed": true,
+    "gallerySelections": 12,
+    "nativeBoardsInspected": [
+      "character-runtime.png",
+      "medical-vehicle-runtime.png",
+      "vehicle-directions-runtime.png",
+      "gallery-oblique.png",
+      "gallery-oblique-narrow.png"
+    ],
+    "method": "Real renderers with native Canvas and documented fixtures; DOM/VM navigation controls, without a browser or mobile playtest."
+  },
+  "cameraBehavior": {
+    "cameraSolo": {
+      "ticks": 600,
+      "framingCycles": 3,
+      "enemyShots": 0,
+      "effects": 0,
+      "playerHp": 100,
+      "initialRng": 157,
+      "finalRng": 157
+    },
+    "commandoControl": {
+      "ticks": 91,
+      "projectileKind": "kinetic",
+      "damage": 7,
+      "playerHp": 93,
+      "distance": 200
+    },
+    "squad": {
+      "ticks": 305,
+      "technicianDisplacement": 173.80000000000655,
+      "initialRng": 158,
+      "finalRng": 158,
+      "role": "flank_left",
+      "midMovementReloadMatches": true,
+      "topdownAndThreeQuarterSnapshotsEqual": true
+    },
+    "resumeDuringWindup": {
+      "atRWindup": 1,
+      "comparedFurtherTicks": 240,
+      "projections": [
+        "topdown",
+        "three-quarter"
+      ],
+      "cameraNewShots": 0,
+      "commandoNewShotOnFirstTick": true
+    },
+    "renderer": {
+      "implementation": "drawFranchiseEnemy with instrumented Canvas context and ready image stubs",
+      "projections": [
+        "topdown",
+        "three-quarter"
+      ],
+      "cameraFramingAndIdleDrawCallsEqual": true,
+      "commandoKeepsRangedTelegraph": true,
+      "savedStateUnaffected": true
+    },
+    "ownerlessLegacyShot": {
+      "preserved": true,
+      "damage": 7,
+      "newCameraShots": 0
+    }
+  },
+  "history": {
+    "unchangedPinnedFiles": 50,
+    "preservedArtBatches": [
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156
+    ],
+    "preservedDefinitions": 199,
+    "preservedNavigationDestinations": true,
+    "explicitlyCorrectedRouteNotes": [
+      {
+        "id": "vehicle_ud4l__three_quarter_east",
+        "routeIndex": 0,
+        "before": "Cheyenne pilotable depuis la plateforme : la vue 3/4 est disponible en vol, dans le secteur Est ; les autres orientations gardent le rendu dorsal.",
+        "after": "Cheyenne pilotable depuis la plateforme : train rentré en vol, cap est ±7,5°. Les autres directions et la pose au sol utilisent leur pose dédiée ou le rendu dorsal.",
+        "navigationUnchanged": true
+      },
+      {
+        "id": "vehicle_m577__three_quarter_east",
+        "routeIndex": 0,
+        "before": "APC M577 pilotable : vue 3/4 dans le secteur Est, en conduite ou à l’arrêt ; les autres orientations gardent le rendu dorsal.",
+        "after": "APC M577 pilotable : flanc est en conduite ou à l’arrêt, cap est ±7,5°. Les autres directions utilisent leur pose dédiée ou le rendu dorsal.",
+        "navigationUnchanged": true
+      },
+      {
+        "id": "vehicle_ud4l__landed_three_quarter_east",
+        "routeIndex": 0,
+        "before": "Cheyenne pilotable depuis la plateforme : cette vue 3/4 montre le train sorti, au sol, dans le secteur Est ; le vol possède sa propre vue.",
+        "after": "Cheyenne pilotable depuis la plateforme : train sorti au sol, cap est ±7,5°. Les autres directions et le vol utilisent leur pose dédiée ou le rendu dorsal.",
+        "navigationUnchanged": true
+      }
+    ]
+  },
+  "independentReviews": {
+    "vehicleArt": "Aucun défaut bloquant identifié dans le périmètre de cette relecture statique. Conserver les trois dessins en review_pending, avec les écarts et limites ci-dessous.",
+    "blockingArtIssues": 0,
+    "runtimeCode": "Read-only independent review of vehicle selection, medical depth and alias registration found no concrete regression; no extra tests claimed for that review."
+  },
+  "limitations": [
+    "All selected poses remain review-pending; exact visual fidelity, calibrated camera angles, diegetic metric scales and complete animation cycles are not certified.",
+    "Call footwear is text-supported reconstruction; the old Call and camera-operator dorsal costumes retain documented differences. New Call art is for the existing hostile simulation copy, not a fully equipped playable hero.",
+    "Enemy east artwork falls back to tactical rendering for unsupported west directions. Vehicle views cover only narrow east/west windows and static flight/landed states.",
+    "The Cheyenne retains an explicit 02 game marking choice, imperfect state-to-state hull matching and reconstructed gear details.",
+    "The medical roof support is an ORI gameplay attachment, not a film prop.",
+    "Already saved ownerless projectiles remain valid; new camera-operator emissions are suppressed. Contact damage and generic squad targeting remain unchanged.",
+    "Native Canvas and DOM/VM fixtures are not a browser, phone or human playtest. No new audio files or physical listening in this lot.",
+    "The draft PR121 continuation does not attest merging or public deployment."
+  ],
+  "reports": [
+    "build-validation.json",
+    "character-runtime.json",
+    "gallery-dom-checks.json",
+    "gallery-visual-review.json",
+    "medical-vehicle-runtime.json",
+    "node-validation.json",
+    "python-validation.json",
+    "recovery-camera-runtime-proof.json",
+    "runtime-audit-current.json",
+    "vehicle-art-independent-review.json",
+    "vehicle-directions-runtime.json"
+  ],
+  "verifiedFilesSha256": {
+    ".github/workflows/validate-bible.yml": "76a89666ecc0904242e5920097b71496f11de798600c334a2cd8b2eca763a00a",
+    "README.md": "6ad723fb0afb40598d9794639eca324b3a6c1e5ed850e914ca389cd5280839d5",
+    "data/art-runtime-reconciliation.v157.json": "4682cd4364d322edd4d805f586d56ac6f744c5ad4f428944a3ee0cb24492eaf2",
+    "data/generation-individual-sprites-v157.json": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+    "data/individual-sprites-v157.json": "1d89a03dfeaba621cc06358ec8ba36a3d7a5df84d6725f417efaae6d271e4124",
+    "docs/bible/05_ROADMAP.md": "b820814d9767c9f94bd68b0aa8da14ecc59f8eed0d3631e2dd3d8db52eb35800",
+    "docs/bible/194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md": "9a82bec0da4a027d55b89ad59c1e4dfa4c53f4025f74ee22f876f7e10541cad5",
+    "docs/bible/README.md": "13df75ca1c85f2e65b86485400d703cf51e889fdb4c97dbc8929fe4641825401",
+    "prototype/core.mjs": "f86712eef8a0ebb044e8a7c18345bb2d352903c0e363b0b22af930b7cbe495a2",
+    "prototype/franchise-art.mjs": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e",
+    "prototype/franchise-roster.mjs": "45661073cef1fb0817f8e750517e3de6467f018a132a78e640bc595b2f7e731b",
+    "prototype/galerie-individuels.mjs": "76afb0f30752dd8a0e9abc25cb05d7f0105b1798e6c8172c936b5c7d0f8c8eec",
+    "prototype/individual-sprite-missions-v151.mjs": "b7f1854ce67a572e455bddf9c604abb898e599906cca68a316b2a3056dc54562",
+    "prototype/individual-sprite-registry-current.mjs": "9d100ae9c2af2c8275bbe5f41fc0d6ee84c2cc893a1fe17afa6c19a98128e95d",
+    "prototype/individual-sprite-registry-v157.mjs": "09c688c16b927ca6e0b163bb63e567a7afef56760bbf6df138077d5fd306bc9d",
+    "prototype/individual-sprites-v145.mjs": "b878946b28c88918b724c3cd069f28899028eda74b03b5da2a23ce126b97cf68",
+    "prototype/individual-sprites-v156.test.mjs": "286c992c8e0488aedf7f775352cbc2083741e691f94f40de36169a00eb73892a",
+    "prototype/individual-sprites-v157.test.mjs": "5518c9b005438b7a3f2b946b5004ecc06a9524b756076bbed267f8b2534ba4d5",
+    "prototype/recovery-camera-v157.test.mjs": "6dd142f819aa933366a9d22e2f1aa1cfff9a4bf339ecef06446c8fa1c46a3a6c",
+    "prototype/save.mjs": "c975a20ba5148b61ddd5f0c0ca7f946c7bd2d55ad96db4577da96e62e0fc9e4a",
+    "prototype/world-medevac-art.mjs": "0fde22d54f35e0b98f066a8b4909c2b1350cea667d15431955f9448a5f5a698a",
+    "prototype/world-render.mjs": "fb4e5a8c7a04211ea44d24e8ddaf3be6d710fcb130ac446c369bc2b769aeb388",
+    "prototype/world-vehicle-overlays-v157.test.mjs": "01ebb07729063388f9d41737c86a28090a4feb3f11ab0ea482892ff0f8085a6a",
+    "prototype/world-vehicles-view-v157.test.mjs": "b62fc13fa75529b15da981331bd3a26b48b8818b2f6b2b53cb576485b3465c04",
+    "prototype/world-vehicles.mjs": "a3fec744696c62a13d951b8faa41afb1fff1a970daae9407e816ddfd141b3f37",
+    "scripts/audit_individual_runtime_v157.mjs": "cabf0b00f2b6c7f2927fd0489e77b1b1d61e767448495fe96fcb3e7ce19b61c6",
+    "scripts/build_individual_sprite_registry_v157.py": "7f2f9cf6372a9b5515672909ca3f5c2c8707b6faa3a253baeb5aaec09d9678a8",
+    "scripts/check_bundled_navigation_v157.mjs": "931e9e546b30714d89f6bbd57d0639520784e165a96a8ee4fb81802e43db6693",
+    "scripts/check_projection_gallery_v157.mjs": "5bcf3b792b688f96c676e27ff3672c2844e6b8c3083d186f4bc39a956597493e",
+    "scripts/render_art_v157.mjs": "145290d5993b4cad0a95b617ad198c1d76817a2c7c8dcb9a04f42d510da5de83",
+    "scripts/render_medevac_v157.mjs": "0dc4cb4de0bf586888061cc45a7bdd1724750c1732a99aee92fb337e19134072",
+    "scripts/render_vehicles_v157.mjs": "ab384152db1add04d5b31f48ca9abf179bd72f8bd64fb3befb595ec478b590f5",
+    "scripts/validate_hatchery_art.py": "19150772adcb97bbfe62f7c99b233d40d6126a75d5ac359fd31809cbd139aae6",
+    "scripts/validate_individual_sprites_v157.py": "2cc7bab55db92a9faee230e0b73e081d8e17a1907d6e011715da1e96f828e0f7"
+  }
+}

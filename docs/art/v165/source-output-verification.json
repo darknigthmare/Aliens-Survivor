@@ -1,0 +1,376 @@
+{
+  "version": 165,
+  "passed": true,
+  "actualToolReceipts": 14,
+  "outputsChecked": 14,
+  "selectedOutputsChecked": 10,
+  "unselectedOutputsChecked": 4,
+  "orderedReferenceChecks": 35,
+  "manifestSha256": "1b046196c5db04ee6b264740789006cae2e725d59a1eefc678795d7c9d8855ee",
+  "generationJournalSha256": "b468f72c717bb190cc1751d0c73d0418991eef89d1f0cbdb5b0638558e0e9cab",
+  "receiptHashes": {
+    "generation-receipts-initial.json": "78c318ace19d4990dd49ec9eeb68b7cf640e983bfa5e9fd3335f08894bc8a8c3",
+    "generation-receipts-batch2.json": "accbf83cd027da74712c9b44f779d79790727c14f96a7ecc6144ed1dcdab48bc",
+    "generation-receipts-batch3.json": "a4218b533e8f074f8db48ae014089315ec3018b1667834b1dc68bfaa69a7c729",
+    "generation-receipts-batch4.json": "534197d4319102ccad545bc7d15692e4d0d0e504ea01b72debb70225a1435c16",
+    "generation-receipts-batch5.json": "3b902bc6ba07ae9fd047b5881fb8fe6a887f09e063ae009ace318e0ca494980f"
+  },
+  "outputs": [
+    {
+      "attemptId": "v165-prop_evolution_chest__three_quarter_closed",
+      "originalFile": "exec-37871b23-e350-4426-98d7-2256a8f33f4a.png",
+      "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/props/individual_v165/prop_evolution_chest__three_quarter_closed.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_closed",
+      "originalFile": "exec-26ef4572-0408-43c5-aaa8-1fc636096ed8.png",
+      "sha256": "dfe813dd86a520a6e18f8302cd8340db6573cedaafd16737de9c25775dda04a7",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": null,
+      "disposition": "not_selected_after_qa"
+    },
+    {
+      "attemptId": "v165-prop_evolution_chest__three_quarter_open",
+      "originalFile": "exec-d88d6546-8c24-4057-8f1b-8f7b5b260f81.png",
+      "sha256": "5aef74f2c02c8cea41a37c4768bd9d9f3a6235616040da723498045cf5df111b",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/props/individual_v165/prop_evolution_chest__three_quarter_open.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_east",
+      "originalFile": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+      "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/characters/individual_v165/fr_lethe_cultist__three_quarter.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_east",
+      "originalFile": "exec-2cb02617-1e5f-4ec1-ba20-c02c345d1cb4.png",
+      "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/characters/individual_v165/fr_wy_pmc__three_quarter.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_closed_alpha_correction",
+      "originalFile": "exec-96bf89b1-2086-4d2a-9d9a-abd0830d99f0.png",
+      "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/props/individual_v165/prop_field_case__three_quarter_closed.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_open",
+      "originalFile": "exec-19348e6b-5df5-467b-bdbb-3070c442a7f2.png",
+      "sha256": "f7a1e0faa8618f557d3016ed7d4e4c30a9ca0dca267767d1f7dad560b277d6cb",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/props/individual_v165/prop_field_case__three_quarter_open.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west",
+      "originalFile": "exec-1a0185bd-9444-475e-b3d4-f268a394949b.png",
+      "sha256": "3c59272a8693bd1193660642d8f4e56c4ef0101d11494adccf0619e19d7a3cf1",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": null,
+      "disposition": "not_selected_after_qa"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__topdown_revised",
+      "originalFile": "exec-3a497a84-c810-4b00-b994-7cee74cdd7fb.png",
+      "sha256": "5aae7c0219eda5b72eb769c96f7e249efa16fdd018d59961de30b8654e25bfd9",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/characters/individual_v165/fr_lethe_cultist__topdown_revised.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west",
+      "originalFile": "exec-ad8002da-118a-41b3-8bd2-a386517ae950.png",
+      "sha256": "acee809ea858323bcbacd578ed21a600b872a17c6ce26b218db280cfa00e3cbc",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": null,
+      "disposition": "not_selected_after_qa"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+      "originalFile": "exec-f0bb9ec2-6534-423b-907d-0fc1dd77ec99.png",
+      "sha256": "d85130a0f1e4df3a0b368a250cd984e0ef6056c7d77235abb8a3cff59b21eeff",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": null,
+      "disposition": "not_selected_after_qa"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__topdown_revised",
+      "originalFile": "exec-9112c42e-1464-4c5d-a703-0a09a2f05543.png",
+      "sha256": "e774b022364769ba58cb721b2273cd3f9d7ec3082217ed95d0d30333b1c3889a",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/characters/individual_v165/fr_wy_pmc__topdown_revised.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_grip_correction",
+      "originalFile": "exec-ac7461b5-fc43-48ff-a13c-0e6463ba97fa.png",
+      "sha256": "0bf94e48109ffe9478407d0f59a0c6b645071946291a654f18a882bb9f700227",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/characters/individual_v165/fr_lethe_cultist__three_quarter_west.png",
+      "disposition": "selected_review_pending"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west_grip_correction",
+      "originalFile": "exec-d0ad7699-9c09-4ea5-b065-3c1dfdb85543.png",
+      "sha256": "b2751028f5b9c6e92fc70d7c35efe2120148c30752b2a71c25839daa5500cd9e",
+      "promptExact": true,
+      "orderedReferenceBytesExact": true,
+      "sourceOutputUnchanged": true,
+      "selectedPath": "assets/characters/individual_v165/fr_wy_pmc__three_quarter_west.png",
+      "disposition": "selected_review_pending"
+    }
+  ],
+  "references": [
+    {
+      "attemptId": "v165-prop_evolution_chest__three_quarter_closed",
+      "referenceKind": "historical_generated_game_view",
+      "sourceName": "evolution_chest.png",
+      "sha256": "45b496945744c5be5f8c6bc342f6c9bd45eb6427b8eec66ac3008bf0bf7924f1"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_closed",
+      "referenceKind": "historical_generated_game_view",
+      "sourceName": "closed.png",
+      "sha256": "8257c71c7a97a91efb39edea9d3d17378161f5bb73e4e8e29f9e5735cb2178c8"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_closed",
+      "referenceKind": "historical_original_game_master",
+      "sourceName": "states.webp",
+      "sha256": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97"
+    },
+    {
+      "attemptId": "v165-prop_evolution_chest__three_quarter_open",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-37871b23-e350-4426-98d7-2256a8f33f4a.png",
+      "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c"
+    },
+    {
+      "attemptId": "v165-prop_evolution_chest__three_quarter_open",
+      "referenceKind": "historical_original_game_master",
+      "sourceName": "archive_case.png",
+      "sha256": "1d4d79923e7b297f0010e6ab89b3bacdd20cbd05efff84e2532447660e74a346"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_east",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "cultist.jpg",
+      "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_east",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "raymond-sebastien-darwin-era-fanatics02.jpg",
+      "sha256": "6eb5ae0ee56149814bbc02aba1173196465581b0d2eec6de590d2d8230543041"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_east",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "raymond-sebastien-cultist-attitude01.jpg",
+      "sha256": "c5c9b9daab0492a0055c1aa5cd4163645b34f87b8a23d832e2e7abd50ce21e00"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_east",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "PMCM39ACMSI.png",
+      "sha256": "5675f245451776d764ccab2843564ede7112effa46107180b882b1945de8b1fd"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_east",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "SidePMCM39ACMSI.png",
+      "sha256": "c175f33db55227bc8bf56043544cdecac54a78ede6b71bcfd5dab5a4281013a6"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_east",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "PMCsM39sSI.png",
+      "sha256": "187ceb3061b54760098522bbbd7f54c1c1b19edc5ac49c97828f936acf434bbd"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_east",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "ACMPMC4.jpg",
+      "sha256": "8da143bb1cb2cbdbab5e8a59e2fce6858f4871e621988959c5a46c18bb9c5dd5"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_closed_alpha_correction",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-26ef4572-0408-43c5-aaa8-1fc636096ed8.png",
+      "sha256": "dfe813dd86a520a6e18f8302cd8340db6573cedaafd16737de9c25775dda04a7"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_open",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-96bf89b1-2086-4d2a-9d9a-abd0830d99f0.png",
+      "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_open",
+      "referenceKind": "historical_generated_game_view",
+      "sourceName": "open.png",
+      "sha256": "356124b8508985dd198b925662d26a7110acf5d5b9a4e114cf2cc400fd80778e"
+    },
+    {
+      "attemptId": "v165-prop_field_case__three_quarter_open",
+      "referenceKind": "historical_original_game_master",
+      "sourceName": "states.webp",
+      "sha256": "a94d5ea6d41d7eaf1896a19726f7dbe7882f64653988b7506048db838bd67e97"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+      "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "cultist.jpg",
+      "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__topdown_revised",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+      "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__topdown_revised",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "cultist.jpg",
+      "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__topdown_revised",
+      "referenceKind": "historical_generated_game_view",
+      "sourceName": "fr_dd_cultist.png",
+      "sha256": "ae33d3d6ad6b4c1ba9b6d1481d18fa603e0f4d9b29526c9ab276ab92a1105c07"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-2cb02617-1e5f-4ec1-ba20-c02c345d1cb4.png",
+      "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "PMCM39ACMSI.png",
+      "sha256": "5675f245451776d764ccab2843564ede7112effa46107180b882b1945de8b1fd"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "SidePMCM39ACMSI.png",
+      "sha256": "c175f33db55227bc8bf56043544cdecac54a78ede6b71bcfd5dab5a4281013a6"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "ACMPMC4.jpg",
+      "sha256": "8da143bb1cb2cbdbab5e8a59e2fce6858f4871e621988959c5a46c18bb9c5dd5"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-1a0185bd-9444-475e-b3d4-f268a394949b.png",
+      "sha256": "3c59272a8693bd1193660642d8f4e56c4ef0101d11494adccf0619e19d7a3cf1"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-2d028b2b-f5c4-4bd9-98d9-492cd9cc4ae5.png",
+      "sha256": "db823e2fdfc14d477cac013ebfee45fb5b848ef89c056cf8bb1762ade106c479"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_asymmetry_correction",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "cultist.jpg",
+      "sha256": "930ee58848a575c7d292091b681132be42dd05980486f50ac2e53091def9d3e5"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__topdown_revised",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-2cb02617-1e5f-4ec1-ba20-c02c345d1cb4.png",
+      "sha256": "1b9a6e78ac4937194620c175adb9d4c4fcea6b789c0823d4faf47126af189315"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__topdown_revised",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "SidePMCM39ACMSI.png",
+      "sha256": "c175f33db55227bc8bf56043544cdecac54a78ede6b71bcfd5dab5a4281013a6"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__topdown_revised",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "ACMPMC4.jpg",
+      "sha256": "8da143bb1cb2cbdbab5e8a59e2fce6858f4871e621988959c5a46c18bb9c5dd5"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__topdown_revised",
+      "referenceKind": "historical_generated_game_view",
+      "sourceName": "fr_wy_pmc.png",
+      "sha256": "f59c612279a9d1a509bf88c0c52d3a12223f591478ce938a9bb3cd24735317c9"
+    },
+    {
+      "attemptId": "v165-fr_lethe_cultist__three_quarter_west_grip_correction",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-f0bb9ec2-6534-423b-907d-0fc1dd77ec99.png",
+      "sha256": "d85130a0f1e4df3a0b368a250cd984e0ef6056c7d77235abb8a3cff59b21eeff"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west_grip_correction",
+      "referenceKind": "prior_generated_subject_view",
+      "sourceName": "exec-ad8002da-118a-41b3-8bd2-a386517ae950.png",
+      "sha256": "acee809ea858323bcbacd578ed21a600b872a17c6ce26b218db280cfa00e3cbc"
+    },
+    {
+      "attemptId": "v165-fr_wy_pmc__three_quarter_west_grip_correction",
+      "referenceKind": "external_visual_reference",
+      "sourceName": "HicksvsMercs.jpg",
+      "sha256": "744d08bdc0e9b17371281e409d7a5d37bdaa4d0e5f43042d9e02fa51f2aec2e6"
+    }
+  ],
+  "limits": [
+    "Verifies exact tool request, reference order and bytes, actual received PNGs and unchanged copies; not an artistic 1:1 certification.",
+    "Two prepared cutout requests in the superseded draft were never executed and are not attempts."
+  ]
+}

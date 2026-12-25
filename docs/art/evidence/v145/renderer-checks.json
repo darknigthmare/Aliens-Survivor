@@ -1,0 +1,70 @@
+{
+  "method": "Native @napi-rs/canvas module rendering, not browser gameplay",
+  "viewport": [
+    1600,
+    900
+  ],
+  "decodedIds": [
+    "sergeant_apone",
+    "cpl_ferro",
+    "bishop",
+    "annalee_call",
+    "arch_expedition_scientist",
+    "arch_scavenger",
+    "arch_synth_2142",
+    "weapon_m41a",
+    "weapon_pistol",
+    "weapon_f44aa",
+    "weapon_motion_tracker",
+    "weapon_auriga_pistol",
+    "prop_derelict_floor",
+    "prop_derelict_wall",
+    "prop_space_jockey",
+    "prop_base_generator",
+    "prop_base_generator_destroyed",
+    "prop_derelict_exterior",
+    "prop_engineer_floor",
+    "prop_engineer_pillar",
+    "prop_engineer_niche"
+  ],
+  "operators": [
+    {
+      "crewId": "sergeant_apone",
+      "weaponId": "weapon_m41a",
+      "hero": true,
+      "weapon": true
+    },
+    {
+      "crewId": "cpl_ferro",
+      "weaponId": "weapon_pistol",
+      "hero": true,
+      "weapon": true
+    },
+    {
+      "crewId": "bishop",
+      "weaponId": "weapon_motion_tracker",
+      "hero": true,
+      "weapon": true
+    },
+    {
+      "crewId": "annalee_call",
+      "weaponId": "weapon_auriga_pistol",
+      "hero": true,
+      "weapon": true
+    },
+    {
+      "crewId": "arch_scavenger",
+      "weaponId": "weapon_f44aa",
+      "hero": true,
+      "weapon": true
+    },
+    {
+      "crewId": "arch_synth_2142",
+      "weaponId": "weapon_f44aa",
+      "hero": true,
+      "weapon": true
+    }
+  ],
+  "derelictSeat": true,
+  "passed": true
+}

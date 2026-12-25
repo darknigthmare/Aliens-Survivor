@@ -1,0 +1,556 @@
+{
+  "version": 158,
+  "baseCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+  "generatedDate": "2026-12-14",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json",
+    "data/individual-sprites-v152.json",
+    "data/individual-sprites-v153.json",
+    "data/individual-sprites-v154.json",
+    "data/individual-sprites-v155.json",
+    "data/individual-sprites-v156.json",
+    "data/individual-sprites-v157.json"
+  ],
+  "historicalSha256": {
+    "data/individual-sprites-v145.json": "0ab22fe7151b9358613de26cf6a64e01cdcc20d0a36fc3055a9e2b43f1d1eba6",
+    "prototype/individual-sprite-registry-v145.mjs": "01da2ac33ffc65d68084dc3fc3e13e5cecf0065dd9ecd36b2d34a30c1dd55228",
+    "data/art-runtime-reconciliation.v145.json": "67fd64fe698ad565bd3f56af59244d36f236585ba21d174d9fc2b5ba20e8e2c7",
+    "data/individual-sprites-v146.json": "6a7480de385fa78e31899927032aee81af0ab4d6f42b1c55ae163078541c65da",
+    "prototype/individual-sprite-registry-v146.mjs": "088cc79c5179ae077be5e387a7d761da5f470640a9958c8dec3ebf17b24611a9",
+    "data/art-runtime-reconciliation.v146.json": "b3846e57dacd30c5821c0560f8d8d4519308d8b638771ef09df429997854b811",
+    "data/individual-sprites-v147.json": "32c358a6b53afa439e29697a7c3524860c98dd75748d17be421996fd1cfd75ca",
+    "prototype/individual-sprite-registry-v147.mjs": "9c129f028b08c5153237d6b54dccf1927ca9d7a0ef78c7e6f91783a478885481",
+    "data/art-runtime-reconciliation.v147.json": "9fd4a71900c7d51d82d9f993f791e232d22fee67ed48cfc2f843cc4141792698",
+    "data/individual-sprites-v148.json": "c0bed0986e7c1f6c402cdaff005b9f5f2bf95d8c7362b995c57cba1ecf178359",
+    "prototype/individual-sprite-registry-v148.mjs": "2fd3fcc2a74bfd2b6daa126a96e4d662ab792392f2fe7995b39d043749e0ec4c",
+    "data/art-runtime-reconciliation.v148.json": "de0d08f5595f46ccc3e4700df5f8ee7a54e4983de74740b8b048ab6bddafe36d",
+    "data/individual-sprites-v149.json": "58153f719e4f603f43b437348a7c177c3931a3b1dd8e8fe061f8389f07da1f6e",
+    "prototype/individual-sprite-registry-v149.mjs": "0f32b22e2e4f50559a49509833d0115c7c80bb6d90e181de9cb6a461ccb54821",
+    "data/art-runtime-reconciliation.v149.json": "dc71e934fe4a6283f2e1f5021298a56105df2f9a4ece9ebbcf25849aa3a8d9ea",
+    "data/individual-sprites-v150.json": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "prototype/individual-sprite-registry-v150.mjs": "d994d3e1c423e177d35cd19c835b08869915f032e8b99c42404c696b0579d3be",
+    "data/art-runtime-reconciliation.v150.json": "7b0e30b68e37153dfe5685dad85d2a48812315333df9ab82f76eab92787fcf07",
+    "data/individual-sprites-v151.json": "654d2e845cdaa0a88b6b77f909f8469f75af774a4e0244e6653bd82771705753",
+    "prototype/individual-sprite-registry-v151.mjs": "af4c33e1f8698bc73a00e118c7acf48e16ea4adc5bb9ff8aa8bfdc786817be11",
+    "data/art-runtime-reconciliation.v151.json": "0cca3a1592b6cc2e26eaad12c3b15ddec6cfaf78815e6b75dafd4d61be95276f",
+    "data/individual-sprites-v152.json": "aaefbdaeb1a435a7fc2b17afcf8547e81ab225779927647572dcafbc7027fc27",
+    "prototype/individual-sprite-registry-v152.mjs": "618e40314cb36a99bfa4b808c0a966aef4f1b723b6114b328c75e672c432af20",
+    "data/art-runtime-reconciliation.v152.json": "d9c7e2ecea8ca3735c74d226e0ec0b7a87a5de7030728ec202008329d7ef2d40",
+    "data/individual-sprites-v153.json": "8a6b5e1a8ffbe71c27ae8cb3bf6f95746dbd91572b90cd379fe8c84c0b7c9489",
+    "prototype/individual-sprite-registry-v153.mjs": "81c28516aecdb43bfee732c71adaaedbad455d743b5183da2b5eaa18b1dce69e",
+    "data/art-runtime-reconciliation.v153.json": "570ffd3e6288e5b0ce0beccdb2f0f72bf900a36fa44136dbe4832e3e53cdacd6",
+    "data/individual-sprites-v154.json": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43",
+    "prototype/individual-sprite-registry-v154.mjs": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a",
+    "data/art-runtime-reconciliation.v154.json": "fc453faab0c92b93c8c1996eab4c92d835324e775659f4c0e2d6a3b21bf61fa8",
+    "data/individual-sprites-v155.json": "b678208e4f5e58817bb2adabc0a8dec83e1a716f1a5af30ada74c86afc7e2ef8",
+    "prototype/individual-sprite-registry-v155.mjs": "5bcde32876a51eaedc4c457d8a073655ea807f7342eb4ce9fd0a2dec41397b37",
+    "data/art-runtime-reconciliation.v155.json": "0a40bceb3d5cc6fc315457d6adb01a1cab880abd30ac42f2a3a6607ce10f5196",
+    "data/individual-sprites-v156.json": "aadf9ba3f978a30d4da6bd17b08a72dc9547f5174fda2f4771c3492bd9b47bc8",
+    "prototype/individual-sprite-registry-v156.mjs": "62b382e99dc156f781fe9ddb731b4c64d94a00a5425299f86a4b3acd8c90fbe0",
+    "data/art-runtime-reconciliation.v156.json": "b399d593a3ceb850878c74f2c0b42ac2f7fd19884f48357fd35be6853b6bbef1",
+    "data/individual-sprites-v157.json": "1d89a03dfeaba621cc06358ec8ba36a3d7a5df84d6725f417efaae6d271e4124",
+    "prototype/individual-sprite-registry-v157.mjs": "09c688c16b927ca6e0b163bb63e567a7afef56760bbf6df138077d5fd306bc9d",
+    "data/art-runtime-reconciliation.v157.json": "4682cd4364d322edd4d805f586d56ac6f744c5ad4f428944a3ee0cb24492eaf2",
+    "data/generation-individual-sprites-v146.json": "2a429dfa6a9b1b6d6dd58bdda0182548622de7bb82f119c82044b4818b515222",
+    "data/generation-individual-sprites-v147.json": "264d2414d0835a91b1d613273f7644343842b9bab47f537f0aef9f80c0ea5d4d",
+    "data/generation-individual-sprites-v148.json": "88b2b0bda6663b6325faa0aa90e088d9e69eb65dfa5d49b3916e00fee5ebf793",
+    "data/generation-individual-sprites-v149.json": "26da382f33669b6f8e29044c4fca14ab9818a7aec58b5d661d9ae914fc9b2c7d",
+    "data/generation-individual-sprites-v150.json": "34d9e75dea8dd2ac3ef56e88ab09a25dcffbcc9dc5349f06a166ac8b138980f8",
+    "data/generation-individual-sprites-v151.json": "c1b37d13582cb1e754011621da816bde4161c9a0a8139a32087c16b5a35f1f0b",
+    "data/generation-individual-sprites-v152.json": "8ad9dcc5ad9316c61ce496103817f632de137c95be9bf8edfaedd62b112e0f2a",
+    "data/generation-individual-sprites-v153.json": "90345f37327ec9d40c1a146cf6e45c1dbf606012772e20895f979d0fb531dd6e",
+    "data/generation-individual-sprites-v154.json": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc",
+    "data/generation-individual-sprites-v155.json": "bd801ea4ef7b95b07d47e4669c4733de1e2de233d80fa713b2397adc5aaa8251",
+    "data/generation-individual-sprites-v156.json": "fb2ca6a20d5e083177767f8793b4a5c9075f6cfb736deb4a7bb648a4277d4127",
+    "data/generation-individual-sprites-v157.json": "f256ee2eaba737e587290c463eb658dadd33f515e26e5b21a94a4900705bd5aa",
+    "assets/characters/individual_v145/annalee_call.png": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+    "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+    "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8",
+    "assets/characters/individual_v145/fr_wy_recovery_tech.png": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63",
+    "assets/weapons/individual_v145/weapon_auriga_pistol.png": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed",
+    "assets/characters/individual_v145/fr_david.png": "b271a19b4ac84ff248ba2a51a215f51fc28c434a7be3363e3ef814685a8f4e7d"
+  },
+  "scope": "Corrected top-down Call and camera-operator costumes; one shared Call body for hero and hostile simulation; active-body readiness and scale follow the selected entry. Referenced Auriga soldier three-quarter east.",
+  "subjects": {
+    "annalee_call": {
+      "name": "Annalee Call",
+      "category": "hero",
+      "centralIdentity": [
+        "synthetics",
+        "call",
+        "alien-resurrection-1997"
+      ],
+      "identityStatus": "existing_playable_identity_corrected_topdown"
+    },
+    "fr_call_copy": {
+      "name": "Copie de Call",
+      "category": "enemy",
+      "centralIdentity": [
+        "synthetics",
+        "call",
+        "alien-resurrection-1997"
+      ],
+      "identityStatus": "existing_simulation_identity_shared_corrected_topdown"
+    },
+    "fr_wy_recovery_tech": {
+      "name": "Technicien d'équipe de récupération — trois quarts",
+      "category": "enemy",
+      "sourceWork": "Alien 3 (1992) — camera operator costume; hostile support role is a local simulation",
+      "identityStatus": "existing_simulation_identity_corrected_topdown",
+      "centralIdentity": [
+        "humans",
+        "weyland-yutani-camera-operator",
+        "alien3-1992"
+      ]
+    },
+    "fr_f97_auriga_soldier": {
+      "name": "Soldat USM Auriga",
+      "category": "enemy",
+      "centralIdentity": [
+        "humans",
+        "usm-auriga-soldier",
+        "alien-resurrection-1997"
+      ],
+      "identityStatus": "existing_enemy_identity_new_view"
+    }
+  },
+  "cameraContract": {
+    "topdownElevationRequested": 90,
+    "threeQuarterElevationRequested": 35,
+    "measuredFrom3D": false
+  },
+  "centralRefusalSnapshot": {
+    "path": "data/alien-base-blocked-subjects.v155.json",
+    "sha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "repository": "darknigthmare/alien_base",
+    "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "sourcePath": "data/research/aliens-survivor/2026-12-05/provenance/v10/sync_v10/blocked_subjects.json"
+  },
+  "plannedExports": [
+    {
+      "id": "annalee_call__topdown_v158",
+      "subjectId": "annalee_call",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "subjectId": "fr_call_copy",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_wy_recovery_tech__topdown_v158",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "topdown"
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_east",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_david__three_quarter_east",
+      "subjectId": "fr_david",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "id": "annalee_call__topdown_v158",
+      "subjectId": "annalee_call",
+      "supersedesView": "annalee_call",
+      "name": "Annalee Call — dessus, tenue bleu marine et grise",
+      "category": "hero",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        187,
+        291,
+        1051,
+        919
+      ],
+      "alphaCounts": {
+        "zero": 1250389,
+        "low1to31": 11780,
+        "atLeast32": 310347
+      },
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+      "bytes": 772343,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 41.611111111111114,
+      "facing": "east",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "unarmed_step_topdown_static",
+      "sourceWork": "Alien Resurrection (1997), retained production costume and film photographs; V157 costume continuity.",
+      "sourceUrls": [
+        "https://propstoreauction.com/lot-details/index/catalog/496/lot/192064/13-Annalee-Call-s-Winona-Ryder-Distressed-Ensemble-ALIEN-RESURRECTION-1997",
+        "https://www.bridgemanimages.com/en-US/noartistknown/alien-resurrection-by-jean-pierre-jeunet-1997/film-still/asset/4044756",
+        "https://theartofcostume.com/2024/04/26/costuming-alien-resurrection-the-nightmare-reborn/",
+        "https://entertainment.ha.com/itm/movie-tv-memorabilia/costumes/alien-resurrection-tcf-1997-winona-ryder-annalee-call-signature-jumpsuit-ensemble/a/7433-38332.s"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One unarmed static top-down pose; no walking, shooting, gripping, interaction or eight-direction animation cycle.",
+        "The requested camera is strictly vertical, 90 degrees above ground. Crown, shoulders and upper back dominate the inspected output; this is a visual assessment, not a calibrated 3D camera measurement.",
+        "The supplied costume photographs do not show the true overhead back. The rear vest construction, back seams, rib placement and hidden anatomy are reconstructed from the visible outfit.",
+        "Footwear is reconstructed from the previously readable Heritage description and the V157 drawing. The blocked Heritage image gallery was not inspected; no new access or workaround was attempted.",
+        "The V145 image was used only for overhead composition, central pivot and arm/hand placement. Its khaki vest and pockets are not appearance authorities and its bytes remain unchanged.",
+        "The original generated PNG has a larger relative silhouette than V145. Display width 41.6111111111 compensates for its 864-pixel occupied width against the old 642 pixels at width 56; this is a local rendering choice, not a canonical metric measurement.",
+        "Separate weapon_auriga_pistol remains the existing 13-pixel layer at offset [6,5]. The inspected overlay is approximately comparable to V145, but the weapon crosses the near hand/wrist area without a newly authored grip, finger occlusion or firing animation. Exact hand-to-weapon registration is not certified.",
+        "One original PNG is intended for playable Call and the existing hostile simulation alias. No separate hostile character image or additional weapon compatibility was generated.",
+        "AI-generated interpretation retained for review; no artistic approval, verified-in-game status or 1:1 fidelity certification."
+      ],
+      "selectedAttemptId": "annalee_call__topdown_v158:1",
+      "widthFactor": 4.458333333333333
+    },
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "subjectId": "fr_call_copy",
+      "supersedesView": "fr_call_copy",
+      "name": "Copie de Call — dessus, tenue bleu marine et grise",
+      "category": "enemy",
+      "projection": "topdown",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        187,
+        291,
+        1051,
+        919
+      ],
+      "alphaCounts": {
+        "zero": 1250389,
+        "low1to31": 11780,
+        "atLeast32": 310347
+      },
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+      "bytes": 772343,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 41.611111111111114,
+      "facing": "east",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "unarmed_step_topdown_static",
+      "sourceWork": "Alien Resurrection (1997), retained production costume and film photographs; V157 costume continuity.",
+      "sourceUrls": [
+        "https://propstoreauction.com/lot-details/index/catalog/496/lot/192064/13-Annalee-Call-s-Winona-Ryder-Distressed-Ensemble-ALIEN-RESURRECTION-1997",
+        "https://www.bridgemanimages.com/en-US/noartistknown/alien-resurrection-by-jean-pierre-jeunet-1997/film-still/asset/4044756",
+        "https://theartofcostume.com/2024/04/26/costuming-alien-resurrection-the-nightmare-reborn/",
+        "https://entertainment.ha.com/itm/movie-tv-memorabilia/costumes/alien-resurrection-tcf-1997-winona-ryder-annalee-call-signature-jumpsuit-ensemble/a/7433-38332.s"
+      ],
+      "visualStatus": "REUSED_SOURCE_REVIEW_PENDING",
+      "generationMethod": "same_identity_reuse",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One unarmed static top-down pose; no walking, shooting, gripping, interaction or eight-direction animation cycle.",
+        "The requested camera is strictly vertical, 90 degrees above ground. Crown, shoulders and upper back dominate the inspected output; this is a visual assessment, not a calibrated 3D camera measurement.",
+        "The supplied costume photographs do not show the true overhead back. The rear vest construction, back seams, rib placement and hidden anatomy are reconstructed from the visible outfit.",
+        "Footwear is reconstructed from the previously readable Heritage description and the V157 drawing. The blocked Heritage image gallery was not inspected; no new access or workaround was attempted.",
+        "The V145 image was used only for overhead composition, central pivot and arm/hand placement. Its khaki vest and pockets are not appearance authorities and its bytes remain unchanged.",
+        "The original generated PNG has a larger relative silhouette than V145. Display width 41.6111111111 compensates for its 864-pixel occupied width against the old 642 pixels at width 56; this is a local rendering choice, not a canonical metric measurement.",
+        "Separate weapon_auriga_pistol remains the existing 13-pixel layer at offset [6,5]. The inspected overlay is approximately comparable to V145, but the weapon crosses the near hand/wrist area without a newly authored grip, finger occlusion or firing animation. Exact hand-to-weapon registration is not certified.",
+        "One original PNG is intended for playable Call and the existing hostile simulation alias. No separate hostile character image or additional weapon compatibility was generated.",
+        "AI-generated interpretation retained for review; no artistic approval, verified-in-game status or 1:1 fidelity certification.",
+        "The hostile copy is an existing local simulation identity, not a newly asserted film character. The new playable body is reused byte-for-byte."
+      ],
+      "widthFactor": 4.458333333333333,
+      "reuseOf": "annalee_call__topdown_v158"
+    },
+    {
+      "id": "fr_wy_recovery_tech__topdown_v158",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "name": "Technicien de récupération — caméra, vue verticale corrigée",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        306,
+        79,
+        1186,
+        945
+      ],
+      "alphaCounts": {
+        "zero": 1032484,
+        "low1to31": 13102,
+        "atLeast32": 527278
+      },
+      "sha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad",
+      "bytes": 2001782,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.795911265767725,
+      "facing": "east",
+      "cameraElevation": 90,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored_topdown_rotatable"
+      ],
+      "pose": "standing_filming_overhead_east",
+      "sourceWork": "Alien 3 (1992) — camera operator costume; hostile support role is a local simulation",
+      "sourceUrls": [
+        "https://entertainment.ha.com/itm/movie-tv-memorabilia/weyland-yutani-camera-man-uniform-from-alien-3/a/997059-1505.s",
+        "https://www.imdb.com/title/tt0103644/mediaviewer/rm2892544768",
+        "https://aliens30anni.wordpress.com/2017/11/08/bishop-ii-luomo-creduto-androide/",
+        "https://dygtyjqp7pi0m.cloudfront.net/i/39836/34247475_1.jpg",
+        "https://images-na.ssl-images-amazon.com/images/M/MV5BMjI4NDUzMzAxN15BMl5BanBnXkFtZTcwNTc0MTI3NA@@._V1_SX1500_CR0,0,1500,999_AL_.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One static overhead pose requested at90degrees, not a measured photogrammetric camera or a complete animation cycle.",
+        "Pale cap, gloves, boots, fur-lined hood and camera were inspected in the production costume and film photographs. Hidden overhead surfaces remain a reconstruction.",
+        "The top-down V145 composition is a camera reference only; its bare head, dark gloves/boots, shoulder badges and bag are intentionally superseded.",
+        "Camera remains a shoulder video camera, not a firearm; V157 suppresses new kinetic shots and firing telegraph without changing the existing simulation squad role.",
+        "Original generated PNG bytes preserved. Native Canvas composition on gray and green shows no visible halo; alpha254 maximum reflects the unedited output.",
+        "Opaque horizontal extent is matched to V145 through drawWidth/widthFactor only. The more separated arms and feet produce a taller top-down silhouette; this is not a certified anatomical scale match.",
+        "No separately authored west three-quarter sprite, eight-direction set, lip movement or filming animation was added."
+      ],
+      "selectedAttemptId": "v158-tech-topdown-1",
+      "drawWidth": 54.0951718138321,
+      "supersedesView": "fr_wy_recovery_tech"
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_east",
+      "subjectId": "fr_f97_auriga_soldier",
+      "name": "Soldat de l’Auriga — trois quarts est",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "sourceWork": "F97",
+      "sourceTitle": "Alien Resurrection (1997)",
+      "sourceUrls": [
+        "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "projection": "three-quarter",
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "anchor": [
+        0.425,
+        0.958
+      ],
+      "widthFactor": 6.4,
+      "pose": "standing_low_ready_usm_shock_rifle_static",
+      "limitations": [
+        "One static east three-quarter pose, no animation or separately authored west. mirrorSafe false; unsupported west must use the existing tactical fallback.",
+        "Camera requested35degrees above ground and visually corrected toward an elevated front-left view; exact angle and photogrammetric fidelity unverified.",
+        "Sleeved bomber jacket and jumpsuit use the grey-green ScreenUsed lot, burgundy zips and anatomical-left Auriga/USM patches. Studio/film lighting differs; rendered colour remains an interpretation.",
+        "Black cap and badge are supported by an inspected primary mixed-costume auction photograph and film frames. The vest and other characters’ sweaters were excluded.",
+        "Exact boot model and anonymous adult face are reconstructed. No inspected full-body film photo identifies these boots; black boots/gloves retain the broad historical game silhouette, not a named actor likeness.",
+        "USM Shock Rifle uses the separate2020 Propstore lot40, PDFpage20/printedpage34. The extracted input is a documentary bitmap, not a generated image. Fine mechanical details and exact handheld registration remain approximations.",
+        "V145 dorsal unchanged: darker marbled fabric, simplified/misplaced shoulder insignia, extra straps and a generic compact firearm. This new documented view is not a1:1 match across the existing projections.",
+        "First output not selected: camera too frontal, extra right-sleeve mark and glowing lamp. Second built-in correction removed those defects. No raster retouch, threshold, crop, mirror or added border.",
+        "Both boot soles are complete. Useful alpha>=32 reaches y1248 of1254, leaving5pixels below; faint low-alpha residue reaches the last row. Tight framing preserved without raster padding.",
+        "Original alpha0–255; faint low alpha remains. Native Canvas on opaque grey/green was inspected without a visible halo. Source bytes untouched.",
+        "widthFactor6.4 and anchor[0.425,0.958] checked at actual radius10 against the V154 commando radius10. Comparable displayed height/support does not certify canonical metric scale.",
+        "Existing hostile simulation role and ranged behaviour unchanged. No new identity, weapon statistic, muzzle origin, firing cycle or save-state behaviour established by the illustration.",
+        "AI-generated interpretation retained as GENERATED_REVIEW_PENDING; no artistic approval, verified-in-game status or1:1 certification."
+      ],
+      "selectedAttemptId": "v158-auriga-three-quarter-2",
+      "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e",
+      "bytes": 1081799,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        245,
+        16,
+        1072,
+        1249
+      ],
+      "alphaBoundsNonzero": [
+        136,
+        13,
+        1208,
+        1254
+      ],
+      "alphaCounts": {
+        "zero": 1117249,
+        "low1to31": 15839,
+        "atLeast32": 439428
+      },
+      "frameMargins32": {
+        "left": 245,
+        "top": 16,
+        "right": 182,
+        "bottom": 5
+      },
+      "alphaAtLeast240": 432718
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "annalee_call__topdown_v158",
+      "subjectId": "annalee_call",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png"
+    },
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "subjectId": "fr_call_copy",
+      "projection": "topdown",
+      "status": "reused_source_review_pending",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png"
+    },
+    {
+      "id": "fr_wy_recovery_tech__topdown_v158",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png"
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_east",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png"
+    },
+    {
+      "id": "fr_david__three_quarter_east",
+      "subjectId": "fr_david",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "reason": "No coherent full-body David cloak reference; inspected candidate photographs show another costume, only the back, or no David."
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v158.json",
+  "aliasReuses": [
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "subjectId": "fr_call_copy",
+      "sourceEntryId": "annalee_call__topdown_v158",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+      "basis": "The hostile simulation copy shares Call’s corrected unarmed top-down body with the playable identity. This is one new PNG, reused without a second generation."
+    }
+  ],
+  "supersededDefaultViews": [
+    {
+      "subjectId": "annalee_call",
+      "projection": "topdown",
+      "oldId": "annalee_call",
+      "newId": "annalee_call__topdown_v158",
+      "historicalPngRetained": true
+    },
+    {
+      "subjectId": "fr_call_copy",
+      "projection": "topdown",
+      "oldId": "fr_call_copy",
+      "newId": "fr_call_copy__topdown_v158",
+      "historicalPngRetained": true
+    },
+    {
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "oldId": "fr_wy_recovery_tech",
+      "newId": "fr_wy_recovery_tech__topdown_v158",
+      "historicalPngRetained": true
+    }
+  ],
+  "deferredTargets": [
+    {
+      "id": "fr_david__three_quarter_east",
+      "subjectId": "fr_david",
+      "sourceWork": "C17",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les sources accessibles inspectées ne documentent pas une silhouette complète et cohérente de David en cape. Le seul dos de cape filmé est occulté par une table. Les autres vues montrent une autre phase de costume, une tunique technique différente ou aucun David. Les sources frontales déjà indisponibles en V154 ne sont pas relancées. Aucune génération suffisamment étayée n’est engagée.",
+        "missingEvidence": [
+          "Vue nette et inspectable de David en cape montrant l’ouverture ou fermeture frontale, le col et le visage dans la même phase du film.",
+          "Vue de la cape entière, de son ourlet et du vêtement inférieur, des jambes et des pieds ; ne pas supposer des bottes à partir du sprite généré V145.",
+          "Confirmation photographique de la longueur et de la couleur des cheveux pour cette tenue sans mélanger le déguisement final de David en Walter."
+        ],
+        "sourceUrls": [
+          "https://www.20thcenturystudios.com/movies/alien-covenant",
+          "https://www.framestore.com/work/alien-covenant",
+          "https://propstoreauction.com/lot-details/index/catalog/456/lot/172257/456-David-s-Michael-Fassbender-Hat-and-Jacket-ALIEN-COVENANT-2017",
+          "https://propstoreauction.com/lot-details/index/catalog/361/lot/106572/Lot-35-ALIEN-COVENANT-2017-Engineer-Cloaks",
+          "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+          "https://www.avpgalaxy.net/alien-movies/alien-covenant/teaser-trailer-breakdown/",
+          "https://www.goodmorningamerica.com/news/video/michael-fassbender-dishes-alien-covenant-47430492",
+          "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+          "https://www.awn.com/vfxworld/vfx-supervisor-charley-henley-unleashes-new-wave-xenomorphs-alien-covenant"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "All images remain static review-pending generated interpretations. No calibrated1:1 certification or full animation cycle is asserted.",
+    "Call’s pistol remains the existing separate layer; approximate grip and hidden costume surfaces remain open.",
+    "The technician retains the existing no-new-shots behavior.",
+    "Historical catalog definitions and PNG bytes stay available; exactly three current dorsal defaults are intentionally revised.",
+    "David’s new view was researched but not generated because the costume references are insufficient."
+  ]
+}

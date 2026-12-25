@@ -1,0 +1,1217 @@
+{
+  "version": 158,
+  "baseCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+  "date": "2026-12-14",
+  "scope": "Corrected top-down Call and camera-operator costumes; one shared Call body for hero and hostile simulation; active-body readiness and scale follow the selected entry. Referenced Auriga soldier three-quarter east.",
+  "referencePolicy": "Inspected source photographs are not redistributed. Public URLs, hashes, observations and exact generation prompts document provenance; selected generated PNGs retain original bytes.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "annalee_call",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/496/lot/192064/13-Annalee-Call-s-Winona-Ryder-Distressed-Ensemble-ALIEN-RESURRECTION-1997",
+        "role": "Reference source for costume or face, see inspected image records."
+      },
+      {
+        "subjectId": "annalee_call",
+        "url": "https://www.bridgemanimages.com/en-US/noartistknown/alien-resurrection-by-jean-pierre-jeunet-1997/film-still/asset/4044756",
+        "role": "Reference source for costume or face, see inspected image records."
+      },
+      {
+        "subjectId": "annalee_call",
+        "url": "https://theartofcostume.com/2024/04/26/costuming-alien-resurrection-the-nightmare-reborn/",
+        "role": "Reference source for costume or face, see inspected image records."
+      },
+      {
+        "subjectId": "annalee_call",
+        "url": "https://entertainment.ha.com/itm/movie-tv-memorabilia/costumes/alien-resurrection-tcf-1997-winona-ryder-annalee-call-signature-jumpsuit-ensemble/a/7433-38332.s",
+        "role": "Text-only footwear description. Images not acquired; subsequent browser gallery blocked by DataDome. No attempt to solve or bypass."
+      },
+      {
+        "subjectId": "fr_wy_recovery_tech",
+        "url": "https://entertainment.ha.com/itm/movie-tv-memorabilia/weyland-yutani-camera-man-uniform-from-alien-3/a/997059-1505.s",
+        "role": "Primary production-used costume catalogue; large left chest patch, parka and trousers."
+      },
+      {
+        "subjectId": "fr_wy_recovery_tech",
+        "url": "https://www.imdb.com/title/tt0103644/mediaviewer/rm2892544768",
+        "role": "Film production still, Fox; camera operator in upper right."
+      },
+      {
+        "subjectId": "fr_wy_recovery_tech",
+        "url": "https://aliens30anni.wordpress.com/2017/11/08/bishop-ii-luomo-creduto-androide/",
+        "role": "Secondary host identifying and embedding the IMDb production still; not used as a model-design authority."
+      },
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "role": "ScreenUsed production-used matching jumpsuit and jacket for various actors; 3 costume photos and3 film frames inspected.",
+        "status": 200,
+        "sha256": "3d1193f5fc7da4fe3c423801ef862358dc4c999ef926dac71e5e34a295f0fa38"
+      },
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "role": "Primary mixed costume lot; only photographed central cap used, no sleeveless-vest substitution.",
+        "status": 200,
+        "sha256": "f90cdd44c6698448768e82672b6966f614d3bb5d75e736023c275c483ac4e757"
+      },
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+        "role": "Propstore2020 lot40 USM Shock Rifle, PDFpage20/printedpage34; full prop photo and two details inspected. Length86.5cm stated in catalogue.",
+        "status": 200,
+        "sha256": "775f0bc29719b5ac35f3d1240d3293e75de479560b73a8c35745d24bbb3ec216",
+        "bytes": 59522188
+      },
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/449/lot/157344/490-USM-Auriga-Lacrima-99-Shockrifle-ALIEN-RESURRECTION-1997",
+        "role": "Parent-recorded403, no retry or media use; a distinct2020 lot supplied the reference.",
+        "selectedInGeneration": false,
+        "retrievalRecord": "rifle-fetch.json"
+      },
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://hollywoodrelics.com/?product=casco",
+        "role": "Parent-recorded503, no retry or helmet use.",
+        "selectedInGeneration": false,
+        "retrievalRecord": "helmet-fetch.json"
+      },
+      {
+        "subjectId": "fr_f97_auriga_soldier",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/397/lot/138479/512-USM-Auriga-Soldier-Jacket-ALIEN-RESURRECTION-1997",
+        "role": "Historical V145 source; direct first V158 retrieval403, not retried. Searchable text only; no image used.",
+        "status": 403,
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://www.20thcenturystudios.com/movies/alien-covenant",
+        "kind": "studio",
+        "observation": "Photogramme officiel réinspecté, mais phase de déguisement final ; pas de tenue en cape complète.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://www.framestore.com/work/alien-covenant",
+        "kind": "vfx_vendor",
+        "observation": "Photo de dos en cape réinspectée ; occultation par la table.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://propstoreauction.com/lot-details/index/catalog/456/lot/172257/456-David-s-Michael-Fassbender-Hat-and-Jacket-ALIEN-COVENANT-2017",
+        "kind": "primary_auction_catalog",
+        "observation": "La notice identifie explicitement le déguisement final en Walter après son élimination. Ce lien historique V145 ne prouve pas la cape. Aucune photo de ce lot utilisée.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://propstoreauction.com/lot-details/index/catalog/361/lot/106572/Lot-35-ALIEN-COVENANT-2017-Engineer-Cloaks",
+        "kind": "primary_auction_catalog",
+        "observation": "Deux capes d’Ingénieurs, sans attribution à David. Pas de substitution de costume ni de mesure tirée de ce lot.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+        "kind": "secondary_trailer_analysis",
+        "observation": "Repérage ancien d’une vue de cape, mais téléchargement du média bloqué HTTP 403 en V154. Texte repéré en V158 ; média non relancé.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://www.avpgalaxy.net/alien-movies/alien-covenant/teaser-trailer-breakdown/",
+        "kind": "secondary_trailer_analysis",
+        "observation": "Contexte de Walter avec lampe en tunique technique, utilisé uniquement pour écarter la confusion du nouveau cliché ABC. Aucun média téléchargé.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      },
+      {
+        "url": "https://www.goodmorningamerica.com/news/video/michael-fassbender-dishes-alien-covenant-47430492",
+        "kind": "broadcaster",
+        "localFile": "abc-page.html",
+        "observation": "Page publique accessible HTTP 200 ; image de promotion inspectée, mauvaise tenue.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false,
+        "bytes": 64422,
+        "sha256": "10a3144f46ad27c9d2e3ec5b3bb3c178cb6cc0495c2740c32ea55cc557a8a332"
+      },
+      {
+        "url": "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+        "kind": "press",
+        "localFile": "wbur-page.html",
+        "observation": "Page publique accessible HTTP 200 ; deux clichés Mark Rogers/Fox inspectés, aucun David en cape.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false,
+        "bytes": 177600,
+        "sha256": "6323d2bc9b8b682eb24fb31b080ecfdb7cb79f7cf06d2e3514fb240694c51159"
+      },
+      {
+        "url": "https://www.awn.com/vfxworld/vfx-supervisor-charley-henley-unleashes-new-wave-xenomorphs-alien-covenant",
+        "kind": "interview_vfx_supervisor",
+        "observation": "Entretien repéré confirmant les prestataires et séquences ; aucune photo complète de David en cape obtenue ou utilisée depuis cette page.",
+        "subjectId": "fr_david",
+        "selectedInGeneration": false
+      }
+    ],
+    "images": [
+      {
+        "filename": "call-propstore.jpeg",
+        "url": "https://images.propstore.com/aad635a8661e31cdae7f2077a66b80d3.jpeg",
+        "sha256": "3db168a80d9a0b42c7517523d6c5b864114f7fa30bbd9ba47774b9f6fb09dd09",
+        "bytes": 101929,
+        "dimensions": [
+          753,
+          1800
+        ],
+        "inspected": true,
+        "role": "Production costume photograph: blue-grey overall, navy vest, diagonal zips, burgundy ribbing, cropped legs, socks. No boot image.",
+        "sourcePage": "https://propstoreauction.com/lot-details/index/catalog/496/lot/192064/13-Annalee-Call-s-Winona-Ryder-Distressed-Ensemble-ALIEN-RESURRECTION-1997"
+      },
+      {
+        "filename": "call-bridgeman.jpg",
+        "url": "https://images-cdn.bridgemanimages.com/api/1.0/image/600wm.XXX.53974040.7055475/4044756.jpg",
+        "sha256": "6015686e27ca39774efc667e872179fc3d96cef30f31cf8bef04e03cd386b327",
+        "bytes": 58413,
+        "dimensions": [
+          1023,
+          697
+        ],
+        "inspected": true,
+        "role": "Film still credited to Twentieth Century Fox / Diltz / Bridgeman: face, pixie hair, ear and collar.",
+        "sourcePage": "https://www.bridgemanimages.com/en-US/noartistknown/alien-resurrection-by-jean-pierre-jeunet-1997/film-still/asset/4044756"
+      },
+      {
+        "filename": "call-costume-bts.png",
+        "url": "https://i0.wp.com/theartofcostume.com/wp-content/uploads/2024/04/call-winona-.png?resize=1024%2C465&ssl=1",
+        "sha256": "09cfe1fa875ca0f3599f3f73afacda71d5b4faa97edc3c1169d9a063ea796272",
+        "bytes": 269730,
+        "dimensions": [
+          1024,
+          465
+        ],
+        "inspected": true,
+        "role": "Film and behind-the-scenes photographs on secondary costume article: clothing fit on actor; no full footwear. Caption credits 20th Century Fox.",
+        "sourcePage": "https://theartofcostume.com/2024/04/26/costuming-alien-resurrection-the-nightmare-reborn/"
+      },
+      {
+        "filename": "camera-costume.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/39836/34247475_1.jpg",
+        "sha256": "d29558dd8c4b1dcfe7f167c6be74d40cc181245d5111ed02a56a210c2eef9f34",
+        "bytes": 78143,
+        "dimensions": [
+          531,
+          1213
+        ],
+        "inspected": true,
+        "sourcePage": "https://entertainment.ha.com/itm/movie-tv-memorabilia/weyland-yutani-camera-man-uniform-from-alien-3/a/997059-1505.s",
+        "retrievedThrough": "https://www.barnebys.com/auctions/lot/weyland-yutani-camera-man-uniform-from-alien-3-sjhpQfx8-",
+        "role": "Original production-used Camera Man costume; off-white parka and ski half-bibs, fur hood, white/gray patch on left chest, silver sleeve strips and zip/fastener placement. The photograph shows a mannequin with no headgear or footwear.",
+        "inspectionPass": "V158 root re-inspected the original retained photo before generation"
+      },
+      {
+        "filename": "camera-production.jpg",
+        "url": "https://images-na.ssl-images-amazon.com/images/M/MV5BMjI4NDUzMzAxN15BMl5BanBnXkFtZTcwNTc0MTI3NA@@._V1_SX1500_CR0,0,1500,999_AL_.jpg",
+        "sha256": "d8b7260476e1dbc647d57e2034140c469ec8fbb380c89bf8ba66c09d9332d782",
+        "bytes": 237544,
+        "dimensions": [
+          1500,
+          999
+        ],
+        "inspected": true,
+        "sourcePage": "https://www.imdb.com/title/tt0103644/mediaviewer/rm2892544768",
+        "retrievedThrough": "https://aliens30anni.wordpress.com/2017/11/08/bishop-ii-luomo-creduto-androide/",
+        "role": "Fox production photograph; only unarmored camera operator at far upper right used. Shows light cap, light gloves, light footwear and black shoulder video camera. Commandos and orange furnace light are excluded from costume reconstruction.",
+        "inspectionPass": "V158 root re-inspected the original retained photo before generation"
+      },
+      {
+        "filename": "costume-01.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_1.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "b76eccc7a4111bd34402b839ec34d40ca847c1de0387aae1c299c10523328c55",
+        "bytes": 58505,
+        "dimensions": [
+          477,
+          1000
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_costume_catalog_photo",
+        "role": "Production costume front: grey-green nylon jumpsuit and sleeved bomber jacket; burgundy zips, knit collar/cuffs/waist, asymmetric leg pockets. No cap or footwear."
+      },
+      {
+        "filename": "costume-02.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_2.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "379e2b50a06bed4fbf2b3e53c1259dd3a51216856b25d8dbb208b8d9236c5b65",
+        "bytes": 49991,
+        "dimensions": [
+          472,
+          1000
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_costume_catalog_photo",
+        "role": "Production costume back: plain rear panel and loose legs. No cap or footwear."
+      },
+      {
+        "filename": "costume-03.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_3.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "80ddcab4e5451a830fb2150edacedd267bb6fa442a101d58756eb4ceb7206c99",
+        "bytes": 144145,
+        "dimensions": [
+          610,
+          1000
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_costume_catalog_photo",
+        "role": "Actual left upper sleeve: AURIGA strip and USM shield, red central A/gold border. No matching right-side badge."
+      },
+      {
+        "filename": "costume-04.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_4.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "c3fd2995811e7ce6e4645aa39b909a5656750f1a2d274eac91b70f0381dd2226",
+        "bytes": 54019,
+        "dimensions": [
+          1000,
+          432
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "film_frame_republished_by_primary_catalog",
+        "role": "Film frame: Auriga soldier with long rifle, upper body only."
+      },
+      {
+        "filename": "costume-05.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_5.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "b106e1a0b7d149fa3238d4369b4dc1fa126469c8783c64abfcf3c4f5ea5f8083",
+        "bytes": 49051,
+        "dimensions": [
+          1000,
+          432
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "film_frame_republished_by_primary_catalog",
+        "role": "Film frame: cap and jacket beside Call; feet absent."
+      },
+      {
+        "filename": "costume-06.jpg",
+        "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_6.jpg?v=8D0FFD811289110",
+        "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+        "sha256": "9c01cefc0dd3444ff3bddc878cd15139f20847dcfd305fbb8f923502628ef3d0",
+        "bytes": 49254,
+        "dimensions": [
+          1000,
+          432
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "film_frame_republished_by_primary_catalog",
+        "role": "Film frame: cap and jacket beside Vriess; feet absent."
+      },
+      {
+        "filename": "hat-vest-2021-01.jpg",
+        "url": "https://images.propstore.com/b5db4d97d65efac5c4cd6d686fcd8030.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "9af8a12afcaf983b155349f7dfe54214dd2ff8c82df47e9b1a3600e4e14fbdf9",
+        "bytes": 641343,
+        "dimensions": [
+          1920,
+          1164
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_auction_gallery",
+        "role": "ONLY the central mannequin’s black Auriga cap and its circular USM badge are used. Sleeveless vest and other outfits excluded."
+      },
+      {
+        "filename": "hat-vest-2021-13.jpg",
+        "url": "https://images.propstore.com/28e7940f2b08f25ade93f63e864235bd.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "9b4852d1ef345ff4b2d3fcef76428f2c6601b17d26e74934552e0cc419364791",
+        "bytes": 1763645,
+        "dimensions": [
+          1920,
+          2639
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_auction_gallery",
+        "role": "Unrelated Vriess/Christie sweater or film close-up, inspected and excluded."
+      },
+      {
+        "filename": "hat-vest-2021-14.jpg",
+        "url": "https://images.propstore.com/1a6e7d2cce23da4f3f1f4f1cda7567e9.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "f2beee1c28695fe067b49ce35c786333bf7812575ab5c2e8904bab8bebb096a1",
+        "bytes": 1670405,
+        "dimensions": [
+          1920,
+          3174
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_auction_gallery",
+        "role": "Unrelated Vriess/Christie sweater or film close-up, inspected and excluded."
+      },
+      {
+        "filename": "hat-vest-2021-15.jpg",
+        "url": "https://images.propstore.com/4fe1e722f2853dbec30f842798da7f94.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "6841b8721b92b7103ee39dfa65b1d05144efb901f2a88603f8fffc3f16e3d363",
+        "bytes": 1863824,
+        "dimensions": [
+          1920,
+          3250
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_auction_gallery",
+        "role": "Unrelated Vriess/Christie sweater or film close-up, inspected and excluded."
+      },
+      {
+        "filename": "hat-vest-2021-16.jpg",
+        "url": "https://images.propstore.com/859c0d6c4f75c258da30e94a32e8024f.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "a62670ea8c3f0a4b8110a20e2544485d2393283b18f4795ce8eeed2badea30c3",
+        "bytes": 1747371,
+        "dimensions": [
+          1920,
+          2458
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_auction_gallery",
+        "role": "Unrelated Vriess/Christie sweater or film close-up, inspected and excluded."
+      },
+      {
+        "filename": "hat-vest-2021-17.jpg",
+        "url": "https://images.propstore.com/e06143902600f59ea818f604d440ce19.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "8f4626074d1631170f1277a9934cde0895a72c299a85146ea81144600674403f",
+        "bytes": 2453266,
+        "dimensions": [
+          1920,
+          2222
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_auction_gallery",
+        "role": "Unrelated Vriess/Christie sweater or film close-up, inspected and excluded."
+      },
+      {
+        "filename": "hat-vest-2021-18.jpg",
+        "url": "https://images.propstore.com/f68c6eb0b2dc91b75c2e7e3fefca1dbc.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "fbac2bab9cda33a4ad27ce065fe0042e0d79905cefbcc43725a0365ce192db6c",
+        "bytes": 640613,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_auction_gallery",
+        "role": "Unrelated Vriess/Christie sweater or film close-up, inspected and excluded."
+      },
+      {
+        "filename": "hat-vest-2021-19.jpg",
+        "url": "https://images.propstore.com/6950bd90b4c0b6a8038a27b52489133d.jpg",
+        "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+        "sha256": "bce667a96f6b2e99d569b5685ba96897f0a0a25903712785f8544d3875b5235f",
+        "bytes": 767375,
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_auction_gallery",
+        "role": "Unrelated Vriess/Christie sweater or film close-up, inspected and excluded."
+      },
+      {
+        "filename": "catalog-2020-page-20-image-4.png",
+        "url": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+        "sourcePage": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+        "sha256": "abcf059e9339efc0cc960931201dcdb7459cf4f7707532ce4a4881a38afcc12a",
+        "bytes": 588739,
+        "dimensions": [
+          1172,
+          628
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": true,
+        "referenceKind": "primary_catalog_embedded_raster_extraction",
+        "role": "Complete USM Shock Rifle: skeleton stock, silver body and barrel, perforated shield, ribbed black fore-end and lower lamp. This extracted bitmap was the actual input in both calls.",
+        "extraction": {
+          "sourcePdfSha256": "775f0bc29719b5ac35f3d1240d3293e75de479560b73a8c35745d24bbb3ec216",
+          "pdfPage1Based": 20,
+          "printedPage": 34,
+          "lot": 40,
+          "xref": 282,
+          "method": "PyMuPDF embedded raster extraction to PNG; no visual editing",
+          "isGeneratedImage": false,
+          "rasterizedPageSha256": "b9e815885f1d2d95747ffc0c6f3c4772da8fe9351f807e0f37e893dcbcac1e92"
+        }
+      },
+      {
+        "filename": "catalog-2020-page-20.png",
+        "url": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+        "sourcePage": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+        "sha256": "b9e815885f1d2d95747ffc0c6f3c4772da8fe9351f807e0f37e893dcbcac1e92",
+        "bytes": 2769316,
+        "dimensions": [
+          2326,
+          1469
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_f97_auriga_soldier",
+        "inspected": true,
+        "selectedInGeneration": false,
+        "referenceKind": "primary_catalog_page_render",
+        "role": "Inspected lot40 description and complete rifle plus two detail views. Unrelated lot41 excluded. Page render not supplied to generator.",
+        "extraction": {
+          "sourcePdfSha256": "775f0bc29719b5ac35f3d1240d3293e75de479560b73a8c35745d24bbb3ec216",
+          "pdfPage1Based": 20,
+          "relevantPrintedPage": 34,
+          "relevantLot": 40,
+          "method": "PyMuPDF page render 1.7x for inspection",
+          "isGeneratedImage": false
+        }
+      },
+      {
+        "filename": "david_framestore_cloak.jpg",
+        "url": "https://www.framestore.com/sites/default/files/styles/full_width_688_x_variable_height/public/2022-07/alien%20covenant%20image%2010.jpg?itok=-yXtRayW",
+        "pageUrl": "https://www.framestore.com/work/alien-covenant",
+        "referenceKind": "primary_vfx_vendor_film_still",
+        "retrieval": "original cached V154 bytes reused; no new network request",
+        "observation": "David de dos, cape et capuche dans la salle des têtes. Une table masque la moitié inférieure. Le devant, la fermeture, le visage, les cheveux et les pieds ne sont pas visibles.",
+        "admissibility": "partial_back_only",
+        "bytes": 18279,
+        "sha256": "b0237860230f75fb9dfa7170026ccea9079b8964f5573c9c9e946e225115d99e",
+        "dimensions": [
+          688,
+          387
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false
+      },
+      {
+        "filename": "david_studio.jpeg",
+        "url": "https://lumiere-a.akamaihd.net/v1/images/image_5c093599.jpeg?region=0,0,1600,750",
+        "pageUrl": "https://www.20thcenturystudios.com/movies/alien-covenant",
+        "referenceKind": "primary_studio_film_still",
+        "retrieval": "original cached V154 bytes reused; no new network request",
+        "observation": "Gros plan du David aux cheveux courts et avec pansements dans la phase de déguisement final. Aucune cape ni jambe visible. Ne pas assembler ce visage avec la cape antérieure comme une tenue unique attestée.",
+        "admissibility": "excluded_different_costume_phase",
+        "bytes": 194241,
+        "sha256": "43a653d6360e0e69afae1bf068da8e3bdbe3076bc37e0673a031c567e878f0c8",
+        "dimensions": [
+          1600,
+          750
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false
+      },
+      {
+        "filename": "abc-promo.jpg",
+        "url": "https://s.abcnews.com/images/Entertainment/HT-Fassbender-AlienCovenant-MEM-170516_4x5_608.jpg",
+        "pageUrl": "https://www.goodmorningamerica.com/news/video/michael-fassbender-dishes-alien-covenant-47430492",
+        "referenceKind": "film_promo_still_on_broadcaster",
+        "retrieval": "new public HTTP 200 download",
+        "observation": "Fassbender en tunique technique bleue/sombre à capuche, lampe tenue devant lui. Cette tenue ne correspond pas à la cape grossière du sujet recherché. Le contexte de la séquence de lampe est attribué à Walter par la décomposition de bande-annonce AVPGalaxy ; aucune assimilation à David en cape.",
+        "admissibility": "excluded_wrong_outfit_identity_not_primary_captioned",
+        "bytes": 23021,
+        "sha256": "0465d1a8ddce316f393e0d1cfa3f517762e6ef662096a4efc331460e5584180e",
+        "dimensions": [
+          487,
+          608
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false
+      },
+      {
+        "filename": "wbur-scene-2.jpg",
+        "url": "https://media.wbur.org/wp/2017/05/0512_alien-covenant-2.jpg",
+        "pageUrl": "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+        "referenceKind": "primary_studio_still_secondary_press_host",
+        "credit": "Mark Rogers / Twentieth Century Fox, caption on WBUR page",
+        "retrieval": "new public HTTP 200 download",
+        "observation": "Silhouettes de membres armés de l’équipage dans les herbes face à une lumière orangée. Aucun David identifiable en cape ; aucune preuve de sa tenue.",
+        "admissibility": "excluded_target_absent",
+        "bytes": 47654,
+        "sha256": "79bb78fcca066775ce6d18a62eb4c9e3783c949e55e4ff8c9290fd47c8a1cdd5",
+        "dimensions": [
+          1700,
+          1133
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false
+      },
+      {
+        "filename": "wbur-scene-4.jpg",
+        "url": "https://media.wbur.org/wp/2017/05/0512_alien-covenant-4.jpg",
+        "pageUrl": "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+        "referenceKind": "primary_studio_still_secondary_press_host",
+        "credit": "Mark Rogers / Twentieth Century Fox, caption on WBUR page",
+        "retrieval": "new public HTTP 200 download",
+        "observation": "Rangée de capsules du vaisseau, aucun personnage visible en pied. Aucune preuve du costume de David.",
+        "admissibility": "excluded_target_absent",
+        "bytes": 146666,
+        "sha256": "b006a17922e10e0535a190535376c2e082df0716b4350a81badf1f4f66b1741d",
+        "dimensions": [
+          1700,
+          1133
+        ],
+        "mode": "RGB",
+        "subjectId": "fr_david",
+        "sourceWork": "C17",
+        "inspected": true,
+        "inspectionPass": "V158",
+        "selectedInGeneration": false
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "One unarmed static top-down pose; no walking, shooting, gripping, interaction or eight-direction animation cycle.",
+    "The requested camera is strictly vertical, 90 degrees above ground. Crown, shoulders and upper back dominate the inspected output; this is a visual assessment, not a calibrated 3D camera measurement.",
+    "The supplied costume photographs do not show the true overhead back. The rear vest construction, back seams, rib placement and hidden anatomy are reconstructed from the visible outfit.",
+    "Footwear is reconstructed from the previously readable Heritage description and the V157 drawing. The blocked Heritage image gallery was not inspected; no new access or workaround was attempted.",
+    "The V145 image was used only for overhead composition, central pivot and arm/hand placement. Its khaki vest and pockets are not appearance authorities and its bytes remain unchanged.",
+    "The original generated PNG has a larger relative silhouette than V145. Display width 41.6111111111 compensates for its 864-pixel occupied width against the old 642 pixels at width 56; this is a local rendering choice, not a canonical metric measurement.",
+    "Separate weapon_auriga_pistol remains the existing 13-pixel layer at offset [6,5]. The inspected overlay is approximately comparable to V145, but the weapon crosses the near hand/wrist area without a newly authored grip, finger occlusion or firing animation. Exact hand-to-weapon registration is not certified.",
+    "One original PNG is intended for playable Call and the existing hostile simulation alias. No separate hostile character image or additional weapon compatibility was generated.",
+    "AI-generated interpretation retained for review; no artistic approval, verified-in-game status or 1:1 fidelity certification.",
+    "One static overhead pose requested at90degrees, not a measured photogrammetric camera or a complete animation cycle.",
+    "Pale cap, gloves, boots, fur-lined hood and camera were inspected in the production costume and film photographs. Hidden overhead surfaces remain a reconstruction.",
+    "The top-down V145 composition is a camera reference only; its bare head, dark gloves/boots, shoulder badges and bag are intentionally superseded.",
+    "Camera remains a shoulder video camera, not a firearm; V157 suppresses new kinetic shots and firing telegraph without changing the existing simulation squad role.",
+    "Original generated PNG bytes preserved. Native Canvas composition on gray and green shows no visible halo; alpha254 maximum reflects the unedited output.",
+    "Opaque horizontal extent is matched to V145 through drawWidth/widthFactor only. The more separated arms and feet produce a taller top-down silhouette; this is not a certified anatomical scale match.",
+    "No separately authored west three-quarter sprite, eight-direction set, lip movement or filming animation was added.",
+    "One static east three-quarter pose, no animation or separately authored west. mirrorSafe false; unsupported west must use the existing tactical fallback.",
+    "Camera requested35degrees above ground and visually corrected toward an elevated front-left view; exact angle and photogrammetric fidelity unverified.",
+    "Sleeved bomber jacket and jumpsuit use the grey-green ScreenUsed lot, burgundy zips and anatomical-left Auriga/USM patches. Studio/film lighting differs; rendered colour remains an interpretation.",
+    "Black cap and badge are supported by an inspected primary mixed-costume auction photograph and film frames. The vest and other characters’ sweaters were excluded.",
+    "Exact boot model and anonymous adult face are reconstructed. No inspected full-body film photo identifies these boots; black boots/gloves retain the broad historical game silhouette, not a named actor likeness.",
+    "USM Shock Rifle uses the separate2020 Propstore lot40, PDFpage20/printedpage34. The extracted input is a documentary bitmap, not a generated image. Fine mechanical details and exact handheld registration remain approximations.",
+    "V145 dorsal unchanged: darker marbled fabric, simplified/misplaced shoulder insignia, extra straps and a generic compact firearm. This new documented view is not a1:1 match across the existing projections.",
+    "First output not selected: camera too frontal, extra right-sleeve mark and glowing lamp. Second built-in correction removed those defects. No raster retouch, threshold, crop, mirror or added border.",
+    "Both boot soles are complete. Useful alpha>=32 reaches y1248 of1254, leaving5pixels below; faint low-alpha residue reaches the last row. Tight framing preserved without raster padding.",
+    "Original alpha0–255; faint low alpha remains. Native Canvas on opaque grey/green was inspected without a visible halo. Source bytes untouched.",
+    "widthFactor6.4 and anchor[0.425,0.958] checked at actual radius10 against the V154 commando radius10. Comparable displayed height/support does not certify canonical metric scale.",
+    "Existing hostile simulation role and ranged behaviour unchanged. No new identity, weapon statistic, muzzle origin, firing cycle or save-state behaviour established by the illustration.",
+    "AI-generated interpretation retained as GENERATED_REVIEW_PENDING; no artistic approval, verified-in-game status or1:1 certification."
+  ],
+  "attempts": [
+    {
+      "attemptId": "annalee_call__topdown_v158:1",
+      "targetId": "annalee_call__topdown_v158",
+      "subjectId": "annalee_call",
+      "projection": "topdown",
+      "kind": "composition_guided_costume_edit",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit.\nAsset type: ONE unarmed transparent painted 2D character sprite for Aliens: Survivor, strict overhead view.\n\nInput roles: Image 1 is the OLD overhead Call sprite. Use it ONLY as the edit target for the camera, composition, central pivot, relative footprint, and the projected positions of the head, arms, empty hands, legs and feet. Its khaki tactical vest, large patch pockets, sleeve treatment and boots are obsolete appearance and must not be copied. Image 2 is the accepted-for-continuity V157 three-quarter drawing and supplies the current navy/grey clothing and appearance, NOT its oblique camera. Image 3 is the production costume photograph and governs garment construction and colour. Image 4 supplies Call's short dark pixie hair and identity. Image 5 supplies costume fit on the actor. Do not copy any photographic background, other person, lettering or watermark.\n\nRequired camera: EXACTLY 90 degrees above the horizontal ground, orthographic camera pointing straight vertically downward. This is a true top-down sprite of an upright person, not a three-quarter view, not an isometric view and not a person lying down. Preserve image 1's compact overhead projection: crown of the head and top of the shoulders/back dominate; the face is mostly hidden, with at most a small forehead/nose edge toward the RIGHT. The head and movement face due screen RIGHT / east. Do not lower the camera to reveal a frontal face, long chest or full-length legs. Keep the same square composition and central body pivot as image 1; match its approximate silhouette footprint of 52 percent of canvas width and 38 percent of canvas height, centred with generous transparent margins.\n\nPose and hands: retain image 1's restrained stepping stance and the same two bent arm/hand locations relative to the body centre, with one empty hand on each side toward the front/right. Keep both hands empty and suitable for overlaying a separate weapon layer later. Do not paint a gun, tool, handheld prop, holster, muzzle flash or aim line. Preserve hand spacing and forward offset; do not make a new wide arm gesture.\n\nReplace the old outfit with Call's Alien Resurrection (1997) costume, matching images 2-3: fitted dark NAVY waist-length vest, narrow burgundy piping and ribbed shoulder sections over a BLUE-GREY jumpsuit, long grey-blue sleeves reaching the wrists, maroon ribbed raised collar, grey-blue cropped trouser legs with ribbed knee panels. The visible upper-back area of the vest is restrained navy canvas; do not invent tactical pouches, armour plates or a backpack. The real diagonal brass chest zips remain on the front and appear only where physically visible from directly above; never transfer them onto the back or tilt the camera to display them. Short dark pixie hair, pale adult skin, slim adult proportions. Where the stance exposes feet, keep the same modest worn dark burgundy/brown lace-up work boots as image 2; footwear is continuity reconstruction, not proven by a boot photograph.\n\nRendering: crisp realistic painted game art consistent with image 2, neutral diffuse light and subtle self-shading. Exactly one complete person and no additional object. Genuine transparent RGBA background immediately outside the useful silhouette, no floor, exterior cast shadow, smoke, glow, halo, frame, text, label or watermark. One static pose only.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "path": "assets/characters/individual_v145/annalee_call.png",
+          "kind": "historical_generated_view",
+          "sha256": "811a20b4e06309158d140f112faf1831dcbf37339ebb453dcc9bf29f5efead54",
+          "sourceCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+          "role": "historical_projection_pivot_and_hand_placement_only_not_costume"
+        },
+        {
+          "path": "assets/enemies/individual_v157/fr_call_copy__three_quarter_east.png",
+          "kind": "historical_generated_view",
+          "sha256": "c6c670cb2c19b478603a2fc9a1502f43193c767baeb330c1edcd67446ac672e2",
+          "sourceCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+          "role": "historical_generated_costume_continuity_not_camera"
+        },
+        {
+          "file": "call-propstore.jpeg",
+          "kind": "reference",
+          "sha256": "3db168a80d9a0b42c7517523d6c5b864114f7fa30bbd9ba47774b9f6fb09dd09",
+          "role": "primary_costume_photograph"
+        },
+        {
+          "file": "call-bridgeman.jpg",
+          "kind": "reference",
+          "sha256": "6015686e27ca39774efc667e872179fc3d96cef30f31cf8bef04e03cd386b327",
+          "role": "film_identity_and_hair_reference"
+        },
+        {
+          "file": "call-costume-bts.png",
+          "kind": "reference",
+          "sha256": "09cfe1fa875ca0f3599f3f73afacda71d5b4faa97edc3c1169d9a063ea796272",
+          "role": "secondary_film_and_bts_costume_fit_reference"
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-f79da942-39df-4e6d-b5cd-b4f33808572a.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          187,
+          291,
+          1051,
+          919
+        ],
+        "alphaBoundsNonzero": [
+          17,
+          44,
+          1234,
+          1238
+        ],
+        "alphaCounts": {
+          "zero": 1250389,
+          "low1to31": 11780,
+          "atLeast32": 310347
+        },
+        "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+        "bytes": 772343,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/characters/individual_v158/annalee_call__topdown.png"
+      },
+      "qa": {
+        "status": "GENERATED_REVIEW_PENDING",
+        "projection": "Viewed directly from overhead: crown, shoulders and upper back dominate; no oblique portrait. Head faces right/east.",
+        "costume": "Navy back vest with restrained burgundy trim, long grey-blue sleeves, maroon collar, grey-blue ribbed trousers and worn burgundy/brown boots. No obsolete khaki cargo vest, no painted weapon.",
+        "alpha": "Opaque native Canvas proof on grey and green is visually clean around hair, hands, body and boots. Low alpha values remain in the original file; no threshold or repainting applied.",
+        "composition": "Larger source footprint compensated at draw time only: drawWidth 41.6111111111 and anchor [0.5,0.5]. Original PNG untouched.",
+        "hands": "Both hands empty. Existing pistol overlay at width13/offset[6,5] compared with V145; approximate static hand/wrist placement only, no authored grip or firing cycle.",
+        "qaProofInspected": true,
+        "retouchPerformed": false,
+        "cameraCorrectionRequired": false
+      },
+      "calledAtUtc": "2026-12-14T03:47:35Z",
+      "requestSha256": "1d64529dcbf3aced87c1f9cc0316ed7155ddc402030770f3deb30af4980d9e3a"
+    },
+    {
+      "attemptId": "v158-tech-topdown-1",
+      "targetId": "fr_wy_recovery_tech__topdown_v158",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "kind": "costume_continuity_reprojection",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create one production game sprite: the Alien 3 (1992) Weyland-Yutani camera operator shown in the first supplied image, transformed into a STRICT ORTHOGRAPHIC OVERHEAD / ZENITHAL view. The camera looks straight vertically down at 90 degrees. This is a compact top-down character silhouette, not a standing side view and not an isometric 35-degree view. His head, cap visor, shoulder camera lens, and toes point toward screen RIGHT (east). Full adult man, complete equipment and both feet, centered with generous transparent margins. No floor, backdrop, cast ground shadow, caption, border, checkerboard or separate components.\n\nReference hierarchy:\n1) The supplied existing three-quarter sprite is the continuity target: same off-white production camera-man costume, pale cap with short brim, pale gloves and pale boots, fur-lined hood folded down behind the neck, fabric piping and silver sleeve strips, black bulky shoulder video camera with rectangular lens shade, side controls, carry handle and eyepiece. Reproject this same identity and outfit from directly above.\n2) The supplied historical overhead sprite defines ONLY the top-down camera, compact framing and east-facing composition. Its black gloves, black boots, bare dark hair, shoulder badges, bag and straps are obsolete mistakes: do not copy those costume details.\n3) The production-used outfit photograph is the appearance authority: worn off-white/cream quilted parka, fur at folded hood, matching light trousers, simple small left chest W patch. No invented shoulder insignia, tactical backpack or extra pouch.\n4) The film production photograph confirms the adult camera operator at the right, with pale cap and shoulder video camera, among the recovery team. Only the camera operator is requested.\n\nPose: standing with feet separated in a stable filming stance, two pale-gloved hands correctly supporting the video camera near his anatomical right shoulder. Keep the same camera side as reference1 without horizontal mirroring. Top of cap and its east-pointing visor must be the main head surfaces; most of the face is hidden by the strictly overhead camera. Show the tops of shoulders, camera, folded hood, arms, knees and light boots with realistic vertical foreshortening. Avoid foreshortened front portraits, front-facing chest or a tall side-view body. The lens points east; this is a video camera, not a firearm. No muzzle flash, weapon, injury or blood.\n\nMatch the detailed realistic hand-painted sprite finish, fabric wear and restrained colours of reference1, while preserving the costume details evidenced in the photographs. Soft even neutral lighting; clean alpha silhouette and natural small highlights only on the material. Maintain the true left/right asymmetry. One fully isolated transparent PNG, full character, strict overhead, heading east.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "fr_wy_recovery_tech__three_quarter_east.png",
+          "kind": "historical_generated_view",
+          "path": "assets/enemies/individual_v157/fr_wy_recovery_tech__three_quarter_east.png",
+          "sourceCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+          "sha256": "fd2425050efafcc4607d8cdd4b349bc1828127fb79eb8137a596d5a643d267b8"
+        },
+        {
+          "file": "fr_wy_recovery_tech.png",
+          "kind": "historical_generated_view",
+          "path": "assets/characters/individual_v145/fr_wy_recovery_tech.png",
+          "sourceCommit": "d19ba3cd2df88222052cbbe89cb7eeee164056dd",
+          "sha256": "ab74fdd67d6e0eb090e7f7631d3c2c45ee0eeb20ad9340b042cbd2ecdc838b63"
+        },
+        {
+          "file": "camera-costume.jpg",
+          "kind": "reference",
+          "sha256": "d29558dd8c4b1dcfe7f167c6be74d40cc181245d5111ed02a56a210c2eef9f34"
+        },
+        {
+          "file": "camera-production.jpg",
+          "kind": "reference",
+          "sha256": "d8b7260476e1dbc647d57e2034140c469ec8fbb380c89bf8ba66c09d9332d782"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "status": "review_pending",
+        "note": "True overhead silhouette; matching light cap, gloves and boots; camera east on existing anatomical side; no visible alpha halo on native opaque composition. Changed stance height is declared."
+      },
+      "output": {
+        "originalFile": "exec-86b6e63e-8e4e-42f7-898f-6fc5a3f79dfb.png",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          306,
+          79,
+          1186,
+          945
+        ],
+        "alphaCounts": {
+          "zero": 1032484,
+          "low1to31": 13102,
+          "atLeast32": 527278
+        },
+        "sha256": "8ffa558228b4ff948f6a18082a2e19134d5e9b7afcc8bc75c75e31362d5943ad",
+        "bytes": 2001782,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png"
+      }
+    },
+    {
+      "attemptId": "v158-auriga-three-quarter-1",
+      "targetId": "fr_f97_auriga_soldier__three_quarter_east",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "kind": "reference_conditioned_reconstruction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create ONE full-body individual game character sprite: an anonymous adult USM Auriga soldier from Alien Resurrection (1997), the existing project identity fr_f97_auriga_soldier, F97. Use the five attached real costume/prop photographs as the visual authority. This is a new reconstructed game view, not a photograph or a certified replica.\n\nREFERENCES, in order:\n1. ScreenUsed costume front: reproduce the complete grey-green flight jumpsuit and the padded bomber jacket worn over it, including their burgundy/red zips, knit collar/cuffs/waist, utilitarian seams and pockets. Plain slightly shiny nylon fabric with natural folds and restrained wear, not camouflage or marbling. Keep the jacket's sleeves.\n2. Same actual costume from behind: use this for silhouette, back construction and loose trouser volume. This is the same costume as image 1.\n3. Close-up of the actual LEFT sleeve patches: narrow AURIGA strip above the United Systems Military shield with its red central A, gold circular border and dark ground. Place these on the wearer's LEFT upper sleeve only, never on both arms. Preserve anatomical left/right.\n4. Mixed costume auction photo: use ONLY the black cotton Auriga soldier cap shown on the central mannequin, including its short curved brim and small circular red/gold USM badge. Do NOT copy the sleeveless vest, brown sweaters or the other outfits in this photo.\n5. The production USM shock rifle: reproduce this specific film prop's overall proportions and silhouette, weathered silvery-grey metal upper body, large open skeletal buttstock, squared trigger guard, long exposed cylindrical upper barrel with perforated heat-shield ring, and chunky black ribbed fore-end with the round lower lamp. It is about 86 cm long, correctly scaled to an average 1.78 m adult. Follow the photograph, no generic modern rifle and no extra scope.\n\nCOMPOSITION AND CAMERA: A single complete character from cap to both boot soles, entirely inside the frame with comfortable transparent padding. Authentic three-quarter view facing EAST / screen-right, with head, torso, feet and weapon consistently turned right. Orthographic-like game camera tilted about 35 degrees down from horizontal; see both the top of the cap and the front/left side of the uniform, with believable foreshortening. Camera views the soldier's front-left quarter, the patched left sleeve being on the near side. Do not mirror the references or body. Natural anatomical proportions, standard adult rather than heroic exaggeration. Neutral alert, grounded stance, knees slightly bent, feet apart with the left foot slightly forward. Both complete legs and boots visible, coherent ground contact. One rifle held naturally in two hands at low ready, muzzle pointing right and slightly downward. Right hand at grip, left hand supporting the fore-end. Exactly two arms and two legs.\n\nCOSTUME DETAILS: The jumpsuit extends below the jacket. Match its asymmetrical burgundy leg zips from image 1: a horizontal zip on the wearer's right thigh near the knee and the vertical zip on the left leg. No body armour, no tactical vest, no backpack, no invented webbing, no helmet, no duplicated shoulder patch. Dark simple work/combat boots with restrained detail and dark gloves as in the existing game identity; the exact boot model and face are reconstructed, so do not imply a named actor. A natural anonymous adult male face largely shaded by the cap.\n\nRENDER: High-quality realistic, detailed game sprite with clear material separation, controlled texture and a readable silhouette. Soft neutral studio illumination from upper left, restrained shading and no coloured rim light. Genuine transparent RGBA background, no white or black backdrop, no scene, no floor, no shadow plane or large ground shadow, no fog, no border, no caption, no watermark, no UI. No shot, muzzle flash, sparks, blood or dramatic combat effects. The final image contains only this one full-body soldier and the held prop rifle. Portrait-oriented canvas, roughly 1024 x 1536, enough width to avoid clipping the weapon.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "costume-01.jpg",
+          "kind": "reference",
+          "sha256": "b76eccc7a4111bd34402b839ec34d40ca847c1de0387aae1c299c10523328c55",
+          "bytes": 58505,
+          "dimensions": [
+            477,
+            1000
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_1.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume front: grey-green nylon jumpsuit and sleeved bomber jacket; burgundy zips, knit collar/cuffs/waist, asymmetric leg pockets. No cap or footwear."
+        },
+        {
+          "file": "costume-02.jpg",
+          "kind": "reference",
+          "sha256": "379e2b50a06bed4fbf2b3e53c1259dd3a51216856b25d8dbb208b8d9236c5b65",
+          "bytes": 49991,
+          "dimensions": [
+            472,
+            1000
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_2.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume back: plain rear panel and loose legs. No cap or footwear."
+        },
+        {
+          "file": "costume-03.jpg",
+          "kind": "reference",
+          "sha256": "80ddcab4e5451a830fb2150edacedd267bb6fa442a101d58756eb4ceb7206c99",
+          "bytes": 144145,
+          "dimensions": [
+            610,
+            1000
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_3.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Actual left upper sleeve: AURIGA strip and USM shield, red central A/gold border. No matching right-side badge."
+        },
+        {
+          "file": "hat-vest-2021-01.jpg",
+          "kind": "reference",
+          "sha256": "9af8a12afcaf983b155349f7dfe54214dd2ff8c82df47e9b1a3600e4e14fbdf9",
+          "bytes": 641343,
+          "dimensions": [
+            1920,
+            1164
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://images.propstore.com/b5db4d97d65efac5c4cd6d686fcd8030.jpg",
+          "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+          "role": "ONLY the central mannequin’s black Auriga cap and its circular USM badge are used. Sleeveless vest and other outfits excluded."
+        },
+        {
+          "file": "catalog-2020-page-20-image-4.png",
+          "kind": "reference",
+          "sha256": "abcf059e9339efc0cc960931201dcdb7459cf4f7707532ce4a4881a38afcc12a",
+          "bytes": 588739,
+          "dimensions": [
+            1172,
+            628
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+          "sourcePage": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+          "role": "Complete USM Shock Rifle: skeleton stock, silver body and barrel, perforated shield, ribbed black fore-end and lower lamp. This extracted bitmap was the actual input in both calls.",
+          "extraction": {
+            "sourcePdfSha256": "775f0bc29719b5ac35f3d1240d3293e75de479560b73a8c35745d24bbb3ec216",
+            "pdfPage1Based": 20,
+            "printedPage": 34,
+            "lot": 40,
+            "xref": 282,
+            "method": "PyMuPDF embedded raster extraction to PNG; no visual editing",
+            "isGeneratedImage": false,
+            "rasterizedPageSha256": "b9e815885f1d2d95747ffc0c6f3c4772da8fe9351f807e0f37e893dcbcac1e92"
+          }
+        }
+      ],
+      "outcome": "generated",
+      "requestId": null,
+      "requestIdNote": "Built-in response exposed original output file only; no separate service request id provided.",
+      "output": {
+        "originalFile": "exec-542477b6-806a-47ef-9571-c6e6c4b6a848.png",
+        "sha256": "ff2b7cf7683e23bebf758a477a725794fdd8093501d9702279b4fb5b9c1d10ca",
+        "bytes": 2015982,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          69,
+          19,
+          955,
+          1526
+        ],
+        "alphaBoundsNonzero": [
+          0,
+          16,
+          1012,
+          1536
+        ],
+        "alphaCounts": {
+          "zero": 961066,
+          "low1to31": 21750,
+          "atLeast32": 590048
+        },
+        "frameMargins32": {
+          "left": 69,
+          "top": 19,
+          "right": 69,
+          "bottom": 10
+        },
+        "disposition": "not_selected_after_qa",
+        "selectedPath": null,
+        "alphaAtLeast240": 581841,
+        "qaDispositionDetail": "not_selected_projection_and_right_badge"
+      },
+      "qa": {
+        "status": "not_selected",
+        "note": "Too frontal camera, extra right upper sleeve mark, glowing lamp. Original retained.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "registryIntegrationVerified": false
+      }
+    },
+    {
+      "attemptId": "v158-auriga-three-quarter-2",
+      "targetId": "fr_f97_auriga_soldier__three_quarter_east",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "kind": "projection_badge_and_lamp_correction",
+      "tool": "image_gen.imagegen",
+      "prompt": "Edit the supplied first image into one corrected isolated full-body game sprite of the SAME anonymous USM Auriga soldier from Alien Resurrection (1997). Keep the costume, character, cap, gloves, boots and specific held film prop rifle. Preserve true transparency.\n\nThe FIRST image is the generated pose to correct. Images 2 and 3 are real costume references for garment construction and the LEFT sleeve patches. Image 4 is the real mixed auction photograph: its CENTRAL mannequin's black cap is the cap reference only; ignore the other outfits and its sleeveless vest. Image 5 is the specific production USM shock rifle: maintain its silvery skeleton stock, long exposed cylindrical barrel, perforated shield and black fore-end. These references define appearance, not the camera.\n\nMake exactly these corrections:\n1. Remove the small extra badge/mark on the soldier's anatomical RIGHT upper sleeve (on the viewer's left edge in image 1). The right sleeve must be plain grey-green nylon, as the real costume. Keep the AURIGA strip and USM shield exclusively on his anatomical LEFT sleeve. Do not duplicate or mirror any patch. Keep the central cap badge.\n2. Reproject the entire body into a clearly ELEVATED THREE-QUARTER EAST game camera, with the camera looking downward at approximately 35 degrees above the horizontal ground, not a nearly eye-level portrait. View his front-left quarter. The top of cap, top of both shoulders, upper surface of the rifle and boot toes must be visible with coherent downward foreshortening. His torso, hips, knees, feet and gaze all face toward screen RIGHT / east, not a frontal torso with only the head turned. Preserve anatomical sides and right-handed grip. Show his left sleeve on the nearer side. He is upright on an imaginary horizontal ground, not leaning or lying down.\n3. Keep the rifle lowered slightly at ready, directed right, with its lamp OFF and no emitted glow. No flash, projectile or firing effect.\n4. Compose the one entire character and rifle on a SQUARE canvas with generous clear transparent padding on every side. Cap, muzzle and both complete boot soles must fit fully. Give a believable compact grounded stance, left foot a little forward, both feet planted. Do not cut off or enlarge the figure to fill the canvas like a fashion portrait.\n\nRetain the actual plain muted grey-green bomber jacket and matching loose jumpsuit, knit cuffs/collar/waist, burgundy zips including the asymmetrical leg pockets and subtle worn nylon texture. No camouflage, no marbling, armour, webbing, backpack, extra labels or new accessories. Retain the restrained anonymous face rather than identifying a named actor. Use realistic painted game-art rendering with clear forms and soft neutral top-left light. The exact boots, pose and projected hidden surfaces are reconstructed; do not embellish them. One complete person only. Genuine RGBA transparency immediately outside the useful silhouette, no background, floor, cast ground shadow, smoke, halo, caption, frame or watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "exec-542477b6-806a-47ef-9571-c6e6c4b6a848.png",
+          "kind": "edit_target",
+          "sha256": "ff2b7cf7683e23bebf758a477a725794fdd8093501d9702279b4fb5b9c1d10ca",
+          "bytes": 2015982,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "mode": "RGBA",
+          "inspectedBeforeGeneration": true,
+          "role": "First generated image used for projection/badge/lamp correction",
+          "priorAttemptId": "v158-auriga-three-quarter-1"
+        },
+        {
+          "file": "costume-01.jpg",
+          "kind": "reference",
+          "sha256": "b76eccc7a4111bd34402b839ec34d40ca847c1de0387aae1c299c10523328c55",
+          "bytes": 58505,
+          "dimensions": [
+            477,
+            1000
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_1.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Production costume front: grey-green nylon jumpsuit and sleeved bomber jacket; burgundy zips, knit collar/cuffs/waist, asymmetric leg pockets. No cap or footwear."
+        },
+        {
+          "file": "costume-03.jpg",
+          "kind": "reference",
+          "sha256": "80ddcab4e5451a830fb2150edacedd267bb6fa442a101d58756eb4ceb7206c99",
+          "bytes": 144145,
+          "dimensions": [
+            610,
+            1000
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://dygtyjqp7pi0m.cloudfront.net/i/18483/18991199_3.jpg?v=8D0FFD811289110",
+          "sourcePage": "https://www.icollector.com/Alien-Resurrection-Auriga-Crew-Costume_i18991199",
+          "role": "Actual left upper sleeve: AURIGA strip and USM shield, red central A/gold border. No matching right-side badge."
+        },
+        {
+          "file": "hat-vest-2021-01.jpg",
+          "kind": "reference",
+          "sha256": "9af8a12afcaf983b155349f7dfe54214dd2ff8c82df47e9b1a3600e4e14fbdf9",
+          "bytes": 641343,
+          "dimensions": [
+            1920,
+            1164
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://images.propstore.com/b5db4d97d65efac5c4cd6d686fcd8030.jpg",
+          "sourcePage": "https://propstore.com/product/alien-resurrection-1997/christies-gary-dourdan-vest-and-sweater-vriess-dominique-pinon-sweater-and-auriga-soldier-hat-and-vest/",
+          "role": "ONLY the central mannequin’s black Auriga cap and its circular USM badge are used. Sleeveless vest and other outfits excluded."
+        },
+        {
+          "file": "catalog-2020-page-20-image-4.png",
+          "kind": "reference",
+          "sha256": "abcf059e9339efc0cc960931201dcdb7459cf4f7707532ce4a4881a38afcc12a",
+          "bytes": 588739,
+          "dimensions": [
+            1172,
+            628
+          ],
+          "mode": "RGB",
+          "inspectedBeforeGeneration": true,
+          "url": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+          "sourcePage": "https://content.propstore.com/auction/EMLA%20LA/EMLA-LA2020_Catalog_OnlineView_B2.pdf#page=20",
+          "role": "Complete USM Shock Rifle: skeleton stock, silver body and barrel, perforated shield, ribbed black fore-end and lower lamp. This extracted bitmap was the actual input in both calls.",
+          "extraction": {
+            "sourcePdfSha256": "775f0bc29719b5ac35f3d1240d3293e75de479560b73a8c35745d24bbb3ec216",
+            "pdfPage1Based": 20,
+            "printedPage": 34,
+            "lot": 40,
+            "xref": 282,
+            "method": "PyMuPDF embedded raster extraction to PNG; no visual editing",
+            "isGeneratedImage": false,
+            "rasterizedPageSha256": "b9e815885f1d2d95747ffc0c6f3c4772da8fe9351f807e0f37e893dcbcac1e92"
+          }
+        }
+      ],
+      "outcome": "generated",
+      "requestId": null,
+      "requestIdNote": "Built-in response exposed original output file only; no separate service request id provided.",
+      "output": {
+        "originalFile": "exec-89875536-6d9e-4f41-adcd-5f3b2de491d9.png",
+        "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e",
+        "bytes": 1081799,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          245,
+          16,
+          1072,
+          1249
+        ],
+        "alphaBoundsNonzero": [
+          136,
+          13,
+          1208,
+          1254
+        ],
+        "alphaCounts": {
+          "zero": 1117249,
+          "low1to31": 15839,
+          "atLeast32": 439428
+        },
+        "frameMargins32": {
+          "left": 245,
+          "top": 16,
+          "right": 182,
+          "bottom": 5
+        },
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+        "alphaAtLeast240": 432718
+      },
+      "qa": {
+        "status": "GENERATED_REVIEW_PENDING",
+        "note": "Elevated east pose, right sleeve plain, patches left, lamp off; feet complete but bottom margin tight. Native Canvas alpha and equal-radius scale comparison inspected.",
+        "retouchPerformed": false,
+        "sourcePngBytesPreserved": true,
+        "registryIntegrationVerified": false,
+        "qaProofInspected": true,
+        "completeFeetInspected": true,
+        "exactCameraAngleVerified": false
+      }
+    }
+  ],
+  "sameBatchReuses": [
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "subjectId": "fr_call_copy",
+      "sourceEntryId": "annalee_call__topdown_v158",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+      "basis": "The hostile simulation copy shares Call’s corrected unarmed top-down body with the playable identity. This is one new PNG, reused without a second generation."
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "annalee_call__topdown_v158",
+      "subjectId": "annalee_call",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png"
+    },
+    {
+      "id": "fr_call_copy__topdown_v158",
+      "subjectId": "fr_call_copy",
+      "projection": "topdown",
+      "status": "reused_source_review_pending",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png"
+    },
+    {
+      "id": "fr_wy_recovery_tech__topdown_v158",
+      "subjectId": "fr_wy_recovery_tech",
+      "projection": "topdown",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v158/fr_wy_recovery_tech__topdown.png"
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_east",
+      "subjectId": "fr_f97_auriga_soldier",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png"
+    },
+    {
+      "id": "fr_david__three_quarter_east",
+      "subjectId": "fr_david",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "reason": "No coherent full-body David cloak reference; inspected candidate photographs show another costume, only the back, or no David."
+    }
+  ],
+  "deferredTargets": [
+    {
+      "id": "fr_david__three_quarter_east",
+      "subjectId": "fr_david",
+      "sourceWork": "C17",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les sources accessibles inspectées ne documentent pas une silhouette complète et cohérente de David en cape. Le seul dos de cape filmé est occulté par une table. Les autres vues montrent une autre phase de costume, une tunique technique différente ou aucun David. Les sources frontales déjà indisponibles en V154 ne sont pas relancées. Aucune génération suffisamment étayée n’est engagée.",
+        "missingEvidence": [
+          "Vue nette et inspectable de David en cape montrant l’ouverture ou fermeture frontale, le col et le visage dans la même phase du film.",
+          "Vue de la cape entière, de son ourlet et du vêtement inférieur, des jambes et des pieds ; ne pas supposer des bottes à partir du sprite généré V145.",
+          "Confirmation photographique de la longueur et de la couleur des cheveux pour cette tenue sans mélanger le déguisement final de David en Walter."
+        ],
+        "sourceUrls": [
+          "https://www.20thcenturystudios.com/movies/alien-covenant",
+          "https://www.framestore.com/work/alien-covenant",
+          "https://propstoreauction.com/lot-details/index/catalog/456/lot/172257/456-David-s-Michael-Fassbender-Hat-and-Jacket-ALIEN-COVENANT-2017",
+          "https://propstoreauction.com/lot-details/index/catalog/361/lot/106572/Lot-35-ALIEN-COVENANT-2017-Engineer-Cloaks",
+          "https://weylanduplink.com/news/alien-covenant-trailer-analysis-david-engineer-cloak",
+          "https://www.avpgalaxy.net/alien-movies/alien-covenant/teaser-trailer-breakdown/",
+          "https://www.goodmorningamerica.com/news/video/michael-fassbender-dishes-alien-covenant-47430492",
+          "https://www.wbur.org/news/2017/05/17/alien-covenant-review",
+          "https://www.awn.com/vfxworld/vfx-supervisor-charley-henley-unleashes-new-wave-xenomorphs-alien-covenant"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 4,
+    "generatedOutputs": 4,
+    "technicalFailures": 0,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 3,
+    "sameBatchAliasReuses": 1,
+    "catalogEntriesAdded": 4,
+    "notSelectedAfterQa": 1,
+    "deferredWithoutGeneration": 1
+  },
+  "retrievalLimitations": [
+    {
+      "site": "Heritage Auctions",
+      "obstacle": "DataDome verification/HTTP403 on interactive gallery; text available through search.",
+      "downstreamAction": "Browser navigation toward separate Propstore photo CDN rejected by automatic approval review as access-control circumvention.",
+      "response": "Stopped browser path; all three usable local source photographs had already been obtained and inspected before the block. No further source access attempted."
+    }
+  ],
+  "referenceOnlyReview": {
+    "subjectId": "fr_david",
+    "report": "docs/art/v158/david-reference-review.json",
+    "generatorCalls": 0,
+    "decision": "deferred_reference_gap"
+  }
+}

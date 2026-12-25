@@ -2,9 +2,23 @@
 
 ## Le dossier de Hadley
 
-La campagne de Hadley est un scénario original **ORI** dans le cadre F86. Le [guide des missions](170_V137_CAMPAGNE_SECOURS.md) décrit les trois premières sorties, le risque de perte définitive et la reprise après une défaite. Le [guide de commandement](171_V138_BASE_ET_DEFENSE.md) décrit les décisions à la plateforme.
+La campagne de Hadley est un scénario original **ORI** dans le cadre F86.
 
-**Signaux de détresse** demande de confirmer l’évacuation d’au moins un civil. **La voie de service** demande de dégager les trois bobines du passage et de laisser une charge en soute. **Dernière transmission** demande de rétablir le courant de secours puis de protéger la liaison d’Opérations pendant 18 secondes de transfert effectif. Il faut regagner la plateforme à pied à chaque sortie.
+### Cadre : trois périodes selon la mission (décision du 12 décembre 2026)
+
+| Cadre | Période | Ce qui s'y joue |
+| --- | --- | --- |
+| Le film | Arrivée de l'unité du film | Survie, Chasse, Opération de la Reine : même histoire que le film |
+| **Avant** | Après la perte de la colonie, avant l'unité du film | **Cette campagne** : escouade et civils ORI |
+| Après | Période d'*Aliens: Colonial Marines* (G13) | Suite à concevoir dans les ruines |
+
+**La fin qui rejoint le film.** En fin de campagne, un terminal propose un événement que le joueur déclenche lui-même. Il tue toute l'équipe et les personnes encore présentes, et laisse la colonie telle que le film la trouve. Les quatre dénouements actuels deviennent des bilans intermédiaires. Spécifié, non codé (BL-LORE-15).
+
+Règles : aucun personnage du film n'est recruté, secouru, nommé ou entendu ; les lieux nommés d'après l'un d'eux changent de nom en campagne ; aucune évacuation n'est un sauvetage définitif ; chaque mission affiche son cadre (BL-LORE-01, BL-LORE-02). 
+
+**Équipe et matériel.** L'équipe est un détachement de Marines arrivé avant l'unité du film. À la fin, l'outillage de la colonie (Power Loader, treuil, générateur) reste sur place, le Cheyenne repart sans passager avant l'événement final, et l'APC comme les défenses sont détruits par cet événement. Le film ne parle pas de ce détachement parce que son envoi n'a jamais été déclaré au commandement de l'unité du film (création du jeu). Le terminal de fin se débloque sous condition : dixième sortie, ou plus tôt si la base tombe, s'il ne reste qu'un membre valide ou si l'alerte est au maximum. Le cadre « après » couvre les ruines de Hadley, le Derelict et le Sulaco. Détail : [175 §3](175_AUDIT_LORE_CONCEPT_V141.md).
+
+**Rang.** La campagne est un mode de **rang 1** ([00 §6](00_VISION.md)) : une carte de campagne qui dure plusieurs sessions tant que le joueur survit. La mort du joueur se règle au lancement : sortie à refaire, ou mort définitive qui arrête la campagne. Elle doit donc recevoir la horde continue, l'XP et la montée de niveau du joueur, qu'elle n'a pas encore (BL-LORE-18).
 
 ### Prolongation volontaire
 

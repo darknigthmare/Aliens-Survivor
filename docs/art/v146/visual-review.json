@@ -1,0 +1,20 @@
+{
+  "method": "Visual inspection of the native output produced by the real franchise renderer",
+  "images": ["renderer-creatures-scale.png", "renderer-creatures-rotations.png"],
+  "scope": "Placement of the authored pivot against the standard gameplay collision circle at four headings, and relative readability at zoom 1, 2 and 3",
+  "anchorChangesRecommended": false,
+  "observations": [
+    {"id":"fr_deacon","anchor":[0.4,0.5],"observation":"Pivot and collision circle are over the torso; head and limbs rotate around that body point."},
+    {"id":"fr_newborn","anchor":[0.43,0.5],"observation":"Pivot remains on the ribbed trunk rather than the forward head; the silhouette stays centred during rotation."},
+    {"id":"fr_romulus_warrior","anchor":[0.54,0.52],"observation":"Pivot sits on the central trunk, independent of the curled tail. This is the smallest and thinnest visible silhouette in this comparison; film-metric body scale remains an artistic review item."},
+    {"id":"fr_dd_warrior","anchor":[0.53,0.5],"observation":"Circle covers the trunk and dorsal structures, not the tail tip. The head and tail rotate consistently around the chosen body pivot."},
+    {"id":"fr_dd_praetorian","anchor":[0.57,0.48],"observation":"Pivot stays on the central body behind the head shield. The existing guard arc rotates towards the target and remains separate from the sprite."}
+  ],
+  "comparison": "Apone and M41A use their existing runtime widths at the same zoom, without fitting every subject into a common box.",
+  "limitations": [
+    "No exact film dimensions or complete anatomical conformity is certified.",
+    "Four rotations transform one static image; they are not authored directional animation frames.",
+    "The browser could not launch because its Chromium binary is missing; these images are native Canvas evidence, not browser screenshots.",
+    "No collision tuning, gameplay balance or performance claim follows from this visual inspection."
+  ]
+}

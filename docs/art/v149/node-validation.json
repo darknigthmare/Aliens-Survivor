@@ -1,0 +1,17 @@
+{
+  "command": "node --test prototype/*.test.mjs",
+  "files": 179,
+  "exitCode": 0,
+  "seconds": 107.75,
+  "tail": [
+    "✔ art tracks the loaded attachment in eight headings, clips distant bays and freezes decorative motion (10.952771ms)",
+    "ℹ tests 1746",
+    "ℹ suites 0",
+    "ℹ pass 1746",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 107586.693477"
+  ]
+}

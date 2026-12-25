@@ -1,0 +1,91 @@
+{
+  "method": "Real drawFranchiseEnemy + drawIndividualHero/drawIndividualWeapon on native @napi-rs/canvas",
+  "scope": "Standard enemy radii and current sprite metadata; not gameplay completion, film-metric certification, or performance measurement",
+  "decodedIds": [
+    "fr_deacon",
+    "fr_newborn",
+    "fr_romulus_warrior",
+    "fr_dd_warrior",
+    "fr_dd_praetorian",
+    "sergeant_apone",
+    "weapon_m41a"
+  ],
+  "creatures": [
+    {
+      "id": "fr_deacon",
+      "name": "Deacon",
+      "radius": 11,
+      "widthFactor": 6.4,
+      "drawWidthAtZoom1": 70.4,
+      "anchor": [
+        0.4,
+        0.5
+      ],
+      "heading": 0,
+      "draws": 1
+    },
+    {
+      "id": "fr_newborn",
+      "name": "Newborn",
+      "radius": 15,
+      "widthFactor": 5.6,
+      "drawWidthAtZoom1": 84,
+      "anchor": [
+        0.43,
+        0.5
+      ],
+      "heading": 0,
+      "draws": 1
+    },
+    {
+      "id": "fr_romulus_warrior",
+      "name": "Xénomorphe de Renaissance",
+      "radius": 10,
+      "widthFactor": 6,
+      "drawWidthAtZoom1": 60,
+      "anchor": [
+        0.54,
+        0.52
+      ],
+      "heading": 0,
+      "draws": 1
+    },
+    {
+      "id": "fr_dd_warrior",
+      "name": "Guerrier (Dark Descent)",
+      "radius": 11,
+      "widthFactor": 6,
+      "drawWidthAtZoom1": 66,
+      "anchor": [
+        0.53,
+        0.5
+      ],
+      "heading": 0,
+      "draws": 1
+    },
+    {
+      "id": "fr_dd_praetorian",
+      "name": "Prétorien (Dark Descent)",
+      "radius": 15,
+      "widthFactor": 6,
+      "drawWidthAtZoom1": 90,
+      "anchor": [
+        0.57,
+        0.48
+      ],
+      "heading": 0,
+      "draws": 1
+    }
+  ],
+  "comparison": {
+    "humanId": "sergeant_apone",
+    "weaponId": "weapon_m41a",
+    "bodyWidth": 56,
+    "weaponWidth": 32
+  },
+  "images": [
+    "renderer-creatures-scale.png",
+    "renderer-creatures-rotations.png"
+  ],
+  "passed": true
+}

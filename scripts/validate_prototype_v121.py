@@ -21,7 +21,11 @@ addition = v130["missionAddition"]
 new_mission = addition["id"]
 addition131 = v131["missionAddition"]
 mission131 = addition131["id"]
-later_dossiers = set(v131["dossiers"]["addedIds"])
+# v1.44 (décision 65) : ajout additif du contrat mission_survival_derelict, déclaré dans un registre non verrouillé.
+v144d = json.loads((ROOT / "data/prototype-v144-derelict.json").read_text(encoding="utf8"))
+addition144 = v144d["missionAddition"]
+mission144 = addition144["id"]
+later_dossiers = set(v131["dossiers"]["addedIds"]) | set(v144d["dossiers"]["addedIds"])
 ALLOWED = {"absent", "prototype_partial", "prototype_tested"}
 CANON = {"original", "film_character_gameplay_adaptation", "gameplay_adaptation"}
 
@@ -89,7 +93,8 @@ crew_ids = set(re.findall(r"^\s+(\w+): \"[^\"]+\"", crew[crew.index("COLONIAL_CR
 seen = set()
 v125_baseline = json.loads((ROOT / "data/prototype-v125.json").read_text(encoding="utf8"))
 v125_heroes = v125_baseline["heroAbilities"]
-for hero in data["heroAbilities"] + v125_heroes:
+v142_heroes = json.loads((ROOT / "data/prototype-v142.json").read_text(encoding="utf8"))["heroAbilities"]
+for hero in data["heroAbilities"] + v125_heroes + v142_heroes:
     cid = hero["crewId"]; seen.add(cid)
     if hero["canon"] not in CANON:
         errors.append(f"UNCLASSIFIED HERO: {cid}")
@@ -140,12 +145,14 @@ for group, missions in data["menus"].items():
     if not match:
         errors.append(f"MENU GROUP MISSING: {group}"); continue
     actual_missions = re.findall(r'value="([^"]+)"', match.group(1))
-    historical_missions = [m for m in actual_missions if m not in (new_mission, mission131)]
+    historical_missions = [m for m in actual_missions if m not in (new_mission, mission131, mission144)]
     if historical_missions != missions:
         errors.append(f"MENU GROUP MISMATCH: {group}")
     if group == addition["menuGroup"]:
         expected_missions = list(missions)
         expected_missions.insert(expected_missions.index(addition["insertAfter"]) + 1, new_mission)
+        if group == addition144["menuGroup"]:
+            expected_missions.insert(expected_missions.index(addition144["insertAfter"]) + 1, mission144)
         if actual_missions != expected_missions:
             errors.append("V1.30 ADDITIVE MENU MISMATCH")
     elif new_mission in actual_missions:
@@ -246,8 +253,8 @@ for src, needle, name in [
     if needle not in src:
         errors.append(f"V1.24 MISMATCH: {name}")
 if runtime:
-    expected_rules = set(v124["rules"]["missions"]) | set(v130["runtimeSets"]["ruleMissionsAdded"]) | set(v131["runtimeSets"]["ruleMissionsAdded"])
-    expected_meta = set(v124["rules"]["missions"]) | set(v125_baseline["filmSurvivals"]) | set(v130["runtimeSets"]["metaMissionsAdded"]) | set(v131["runtimeSets"]["metaMissionsAdded"])
+    expected_rules = set(v124["rules"]["missions"]) | set(v130["runtimeSets"]["ruleMissionsAdded"]) | set(v131["runtimeSets"]["ruleMissionsAdded"]) | set(v144d["runtimeSets"]["ruleMissionsAdded"])
+    expected_meta = set(v124["rules"]["missions"]) | set(v125_baseline["filmSurvivals"]) | set(v130["runtimeSets"]["metaMissionsAdded"]) | set(v131["runtimeSets"]["metaMissionsAdded"]) | set(v144d["runtimeSets"]["metaMissionsAdded"])
     if set(runtime["ruleMissions"]) != expected_rules:
         errors.append("V1.24/V1.30 RUNTIME RULE MISSIONS MISMATCH")
     if set(runtime["metaMissions"]) != expected_meta:
@@ -370,7 +377,7 @@ if runtime:
     migrated130 = runtime["profile130Migration"]
     if runtime["defaultDifficulty"] != df["default"] or runtime["dailyDifficulty"] != df["daily"] or runtime["profileChoice"] != df["default"] or migrated130 != {"fromVersion": df["profileVersion"], "toVersion": runtime["profileVersion"], "valid": True, "difficulty": df["default"], "preservesFields": True}:
         errors.append("V1.30 DEFAULT/DAILY/PROFILE DIFFICULTY MISMATCH")
-    if set(runtime["lockedMissions"]) != (set(v130["runtimeSets"]["lockedMissions"]) | set(v131["runtimeSets"]["lockedMissionsAdded"])) or new_mission not in runtime["difficultyMissions"]:
+    if set(runtime["lockedMissions"]) != (set(v130["runtimeSets"]["lockedMissions"]) | set(v131["runtimeSets"]["lockedMissionsAdded"]) | set(v144d["runtimeSets"]["lockedMissionsAdded"])) or new_mission not in runtime["difficultyMissions"]:
         errors.append("V1.30 ENDLESS SUPPORT OR LOCK MISMATCH")
     endless = runtime["endless"]
     registry = json.loads((ROOT / v130["endless"]["registry"]).read_text(encoding="utf8"))
@@ -409,7 +416,7 @@ if not re.search(rf'<a\b[^>]*data-campaign="{re.escape(addition131["campaignSite
     errors.append("V1.31 CHASSE CAMPAIGN SITE MISMATCH")
 if runtime:
     dossier_ids = runtime["dossierIds"]
-    if len(dossier_ids) != v131["dossiers"]["reachable"] or not later_dossiers.issubset(dossier_ids) or len(dossier_ids) != len(set(dossier_ids)):
+    if len(dossier_ids) != v131["dossiers"]["reachable"] + len(v144d["dossiers"]["addedIds"]) or not later_dossiers.issubset(dossier_ids) or len(dossier_ids) != len(set(dossier_ids)):
         errors.append("V1.31 REACHABLE DOSSIERS MISMATCH")
     if any(id.split(":")[0] not in v131["dossiers"]["categories"] for id in dossier_ids) or any("place:" + m in dossier_ids for m in v131["dossiers"]["excludedMissions"]):
         errors.append("V1.31 PASSIVE OR ENDLESS DOSSIER LEAK")
@@ -546,8 +553,10 @@ for(const mission of ['mission_salvage','mission_survival_endless']){
   const before=runScore(s);choose(s,'reward:score');scoreReward=s.chestRewards.score;
   if(runScore(s)-before!==CHEST_REWARDS.score)throw Error('score fixture did not affect runScore');
   s.chestRewards.damage=10;for(const slot of [s.p,...s.supportWeapons]){slot.ammo=0;slot.reload=100;}
-  box(s);evolve(s);const ammoOffered=s.offers.includes('reward:ammo');choose(s,'reward:ammo');
-  ammoFallback=ammoOffered&&[s.p,...s.supportWeapons].every(slot=>slot.ammo===slot.mag&&slot.reload===0);
+  // Décision 52 (v1.43) : le mode Infini n'est plus plafonné ; le repli sur les munitions se prouve aux Archives, toujours plafonnées.
+  box(s);evolve(s);const ammoOffered=s.offers.includes('reward:ammo');
+  if(mission==='mission_salvage'){choose(s,'reward:ammo');ammoFallback=ammoOffered&&[s.p,...s.supportWeapons].every(slot=>slot.ammo===slot.mag&&slot.reload===0);}
+  else if(ammoOffered||!s.offers.includes('reward:damage')||!choose(s,'reward:damage')||s.chestRewards.damage!==11)throw Error('Infini : reglage de l armurier attendu sans plafond');
   if(mission==='mission_survival_endless'){
     const forged=JSON.parse(serializeRun(s));forged.run.chestRewards.credits=25;forbiddenCreditsRejected=rejected(forged);
     s.state='dead';const p=newProfile(),before=JSON.stringify({credits:p.credits,unlocks:p.unlocks,dossiers:p.dossiers});
@@ -585,6 +594,8 @@ else:
         if live131["fixtures"].keys() != v131["fixtures"].keys():
             errors.append("V1.31 RUNTIME FIXTURE GROUPS MISMATCH")
         for name, expected in v131["fixtures"].items():
+            if name == "passives":  # v1.77, décision 73 : M41A à 99 coups (+2 charges tactiques) ; le registre v1.31 reste intact
+                expected = {**expected, "magazine": 101}
             if live131["fixtures"].get(name) != expected:
                 errors.append(f"V1.31 {name.upper()} FIXTURE MISMATCH: {json.dumps(live131['fixtures'].get(name), ensure_ascii=False)}")
     except (json.JSONDecodeError, KeyError) as exc:
@@ -776,7 +787,10 @@ if probe133.returncode:
 else:
     try:
         live133 = json.loads(probe133.stdout)
-        if live133["parameters"] != v133["parameters"]:
+        expected133 = json.loads(json.dumps(v133["parameters"]))
+        for key, change in v144d["parametersV133"].items():
+            expected133[key].insert(expected133[key].index(change["insertAfter"]) + 1, change["add"])
+        if live133["parameters"] != expected133:
             errors.append("V1.33 PARAMETERS MISMATCH: " + json.dumps(live133["parameters"], ensure_ascii=False))
         for ticket, expected in v133["fixtures"].items():
             if live133["fixtures"].get(ticket) != expected:

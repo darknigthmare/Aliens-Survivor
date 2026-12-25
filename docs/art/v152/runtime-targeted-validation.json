@@ -1,0 +1,26 @@
+{
+  "version": 152,
+  "scope": "Hadley ground cache axes and camera switching; existing mission projection, atmosphere and V151 runtime regressions. Real drawScene with Canvas API fixtures; not browser validation.",
+  "command": [
+    "node",
+    "--test",
+    "prototype/runtime-views-v152.test.mjs",
+    "prototype/mission-projection-v147.test.mjs",
+    "prototype/world-atmosphere.test.mjs",
+    "prototype/runtime-views-v151.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 0.605,
+  "stdout": "✔ new deployments select a view; resumed and legacy runs retain their own camera (1.448504ms)\n✔ the actual settings event synchronises mission controls, saved preference and launch URL (1.864511ms)\n✔ both real save codecs round-trip the optional view and reject unknown camera values (60.258975ms)\n✔ campaign replacement and a replay after loss carry the view through the actual Après save codec (2.695074ms)\n✔ a browser which denies the localStorage getter can still select a session camera (0.545192ms)\n✔ camera elevation, visible ground bounds and inverse point targeting agree at screen edges (1.221672ms)\n✔ screen-relative stick and diagonal movement retain world speed and intended on-screen bearing (0.441005ms)\n✔ offscreen sensor warnings project their contact but retain 11px screen text (0.715119ms)\n✔ changing the presentation field cannot alter either simulation or collision results (50.082931ms)\n✔ projection variants resolve to the logical subject and never borrow a missing camera view (0.209626ms)\n✔ a painted oblique body keeps its feet and aspect; heading can only use an allowed horizontal mirror (0.977184ms)\n✔ depth order uses support Y without mutating actor order, and the real expedition puts the player between contacts (8.582842ms)\n✔ a loaded dorsal wall cannot suppress the three-quarter procedural wall fallback (3.390131ms)\n✔ sample culling includes the complete projected ground viewport without painting beyond it (0.871925ms)\n✔ new castes inherit destinations from actual film and archive pools, including boss appearances (1.415504ms)\n✔ every delivered catalogue entry has an explicit route while inspection-only files retain their separate status (5.005558ms)\n✔ the actual gallery access adapter preserves camera and offline filenames, refreshes locks and clears empty selections (2.007357ms)\n✔ the actual Hadley ground cache paints its landing pad in both camera projections (41.509071ms)\n✔ changing the mission camera rebuilds the ground cache while the same camera reuses it (28.828461ms)\n✔ les fronts et rafales changent sans sauts, les effets réduits figent la dérive (3.48152ms)\n✔ le relief de fumée et les deux couches de brume ne modifient pas la partie (9.316168ms)\n✔ la radio priorise le conduit, suit les secours et ne rejoue pas le journal à la reprise (3.28919ms)\n✔ les six insignes, les défenses et le conduit partagent la projection sans masquer le joueur (12.094818ms)\n✔ les renforts vivants sont dessinés une seule fois dans le secteur et la caméra actifs (25.197576ms)\n✔ les deux indicatifs ont des enveloppes finies, distinctes et reproductibles (6.105606ms)\n✔ la radio fonctionne sans voix, évite le réseau et respecte pause, volume, onglet et délai (5.732114ms)\nℹ tests 26\nℹ suites 0\nℹ pass 26\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 512.575002\n",
+  "stderr": "",
+  "changedFiles": [
+    {
+      "path": "prototype/world-render.mjs",
+      "sha256": "ec54ff4653a481a6154175c408f2d07e3b12c47293f7f132f275779c6b71e589"
+    },
+    {
+      "path": "prototype/runtime-views-v152.test.mjs",
+      "sha256": "c3edbfc9065e38716529ed33c7bf8aea56e760d09c34749a432fe1415004e2b9"
+    }
+  ]
+}

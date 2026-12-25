@@ -1,0 +1,176 @@
+{
+  "version": 167,
+  "approvedByRoot": true,
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "method": "Two visually chosen sole contacts per PNG; normalized midpoint. Source-space uncertainty about15px. Uniform scale preserves native aspect and the V162 useful display height.",
+  "entries": [
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_east",
+      "sha256": "7cc6b9bc6b59fed2d1e82c2f8240b829932e6cdd3a88087fde3d55cc1df94348",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        375,
+        21,
+        835,
+        1291
+      ],
+      "alphaBounds128": [
+        375,
+        22,
+        834,
+        1290
+      ],
+      "footContactPoints": [
+        [
+          475,
+          1272
+        ],
+        [
+          694,
+          1150
+        ]
+      ],
+      "anchor": [
+        0.48748957464553794,
+        0.9230182926829268
+      ],
+      "drawWidth": 59.41019477828431,
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162 NPCs: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height",
+        "notCanonicalMetres": true
+      }
+    },
+    {
+      "id": "pnj_personnel_compagnie__three_quarter_west",
+      "sha256": "02255ba51a141434e14ea03a1c3770eefd3de2772726b387b6af1dc4bba59f07",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        334,
+        23,
+        771,
+        1292
+      ],
+      "alphaBounds128": [
+        335,
+        24,
+        770,
+        1291
+      ],
+      "footContactPoints": [
+        [
+          658,
+          1270
+        ],
+        [
+          490,
+          1150
+        ]
+      ],
+      "anchor": [
+        0.4787322768974145,
+        0.9222560975609756
+      ],
+      "drawWidth": 59.45701132263284,
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162 NPCs: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height",
+        "notCanonicalMetres": true
+      }
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_east",
+      "sha256": "ca464551a23c66e2e06aca4e4ccde0d3e2c26047e993eaf51f00eae393617f9b",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        355,
+        58,
+        888,
+        1271
+      ],
+      "alphaBounds128": [
+        356,
+        59,
+        887,
+        1270
+      ],
+      "footContactPoints": [
+        [
+          445,
+          1255
+        ],
+        [
+          687,
+          1153
+        ]
+      ],
+      "anchor": [
+        0.47206005004170143,
+        0.9176829268292683
+      ],
+      "drawWidth": 62.20193517594482,
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162 NPCs: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height",
+        "notCanonicalMetres": true
+      }
+    },
+    {
+      "id": "pnj_armurier_comptoir__three_quarter_west",
+      "sha256": "fcbf2a371fa1ecd4460a8a47f6a91027b8aa67c7fac23051b096ad6f655844b0",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        363,
+        55,
+        812,
+        1285
+      ],
+      "alphaBounds128": [
+        364,
+        56,
+        811,
+        1284
+      ],
+      "footContactPoints": [
+        [
+          712,
+          1265
+        ],
+        [
+          489,
+          1162
+        ]
+      ],
+      "anchor": [
+        0.5008340283569641,
+        0.9249237804878049
+      ],
+      "drawWidth": 61.34223363286266,
+      "anchorEvidence": "Visual midpoint of two sole-contact landmarks, approximately ±15 source pixels per contact; no measured 3D calibration.",
+      "displayScaleEvidence": {
+        "referenceId": "fr_colonial_agent__three_quarter_east",
+        "referenceUsefulHeightPx": 62.92822966507178,
+        "method": "Same useful height as V162 NPCs: drawWidth = referenceUsefulHeightPx × sourceCanvasWidth / alphaBounds32Height",
+        "notCanonicalMetres": true
+      }
+    }
+  ]
+}

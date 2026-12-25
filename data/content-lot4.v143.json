@@ -1,0 +1,528 @@
+{
+ "version": "1.43",
+ "tickets": [
+  "BL-LORE-22",
+  "BL-LORE-23"
+ ],
+ "lot": "quatrième lot de contenu",
+ "notes": "Castes et armes encore absentes, trois PNJ à poste fixe. Noms, sources et époques rappelés de mémoire : à vérifier sur l'œuvre. Statistiques, comportements et motifs = adaptation de jeu. Visuel = formes géométriques originales BLOCKOUT ; aucune fidélité visuelle n'est déclarée.",
+ "balance_status": "not_measured_with_players",
+ "productionReady": false,
+ "sources": {
+  "F86": "Aliens (1986)",
+  "F97": "Alien Resurrection (1997)",
+  "C17": "Alien: Covenant (2017)",
+  "G13": "Aliens: Colonial Marines (2013)",
+  "G14": "Alien: Isolation (2014)",
+  "G21": "Aliens: Fireteam Elite (2021)",
+  "ORI": "Création originale du projet"
+ },
+ "castes": {
+  "newArchetypes": {},
+  "reusedArchetypes": [
+   "swarm",
+   "ranged",
+   "brute"
+  ],
+  "presence": {
+   "filmSurvivals": {},
+   "archives": {
+    "mission": "mission_salvage",
+    "from": 300,
+    "bandFrom": 0.72,
+    "bandTo": 0.8
+   }
+  },
+  "entries": [
+   {
+    "id": "fr_f97_facehugger",
+    "name": "Facehugger de l'Auriga",
+    "family": "xeno",
+    "source": "F97",
+    "work": "Alien Resurrection",
+    "era": "2381",
+    "edition": "sortie cinéma",
+    "canon": "canon_film",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "archetype": "swarm",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY",
+     "note": "Nuée au contact (archétype existant) ; la prise au visage n'est PAS codée pour cette entrée."
+    },
+    "stats": {
+     "hp": 8,
+     "r": 6,
+     "speed": 108,
+     "damage": 4,
+     "xp": 1
+    },
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "blk_cluster",
+     "body": "#b09a84",
+     "accent": "#4a3a30",
+     "blockout": true
+    },
+    "productionReady": false
+   },
+   {
+    "id": "fr_f97_auriga_soldier",
+    "name": "Soldat de l'Auriga",
+    "family": "human",
+    "source": "F97",
+    "work": "Alien Resurrection",
+    "era": "2381",
+    "edition": "sortie cinéma",
+    "canon": "canon_film",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "archetype": "ranged",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY",
+     "note": "Réutilise le tir d'escouade humaine existant. Son hostilité envers le joueur est une adaptation de jeu : Archives seulement."
+    },
+    "stats": {
+     "hp": 44,
+     "r": 10,
+     "speed": 66,
+     "damage": 6,
+     "xp": 4
+    },
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "blk_square",
+     "body": "#4a5440",
+     "accent": "#d8d2b8",
+     "blockout": true
+    },
+    "productionReady": false
+   },
+   {
+    "id": "fr_c17_facehugger",
+    "name": "Facehugger du Covenant",
+    "family": "xeno",
+    "source": "C17",
+    "work": "Alien: Covenant",
+    "era": "2104",
+    "edition": "sortie cinéma",
+    "canon": "canon_film",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "archetype": "swarm",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY",
+     "note": "Nuée au contact (archétype existant) ; la prise au visage n'est PAS codée pour cette entrée."
+    },
+    "stats": {
+     "hp": 8,
+     "r": 6,
+     "speed": 112,
+     "damage": 4,
+     "xp": 1
+    },
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "blk_cluster",
+     "body": "#c8bca4",
+     "accent": "#5c5244",
+     "blockout": true
+    },
+    "productionReady": false
+   },
+   {
+    "id": "fr_acm_facehugger",
+    "name": "Facehugger (Colonial Marines)",
+    "family": "xeno",
+    "source": "G13",
+    "work": "Aliens: Colonial Marines",
+    "era": "2179",
+    "edition": "jeu de base",
+    "canon": "licensed_game",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "archetype": "swarm",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY",
+     "note": "Nuée au contact (archétype existant) ; la prise au visage du jeu n'est PAS codée pour cette entrée."
+    },
+    "stats": {
+     "hp": 8,
+     "r": 6,
+     "speed": 110,
+     "damage": 4,
+     "xp": 1
+    },
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "blk_cluster",
+     "body": "#bfae90",
+     "accent": "#54483a",
+     "blockout": true
+    },
+    "productionReady": false
+   },
+   {
+    "id": "fr_fte_synth_guardian",
+    "name": "Garde synthétique de combat (Fireteam Elite)",
+    "family": "synthetic",
+    "source": "G21",
+    "work": "Aliens: Fireteam Elite",
+    "era": "2202",
+    "edition": "jeu de base",
+    "canon": "licensed_game",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "archetype": "ranged",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY",
+     "note": "Réutilise le tir à distance existant."
+    },
+    "stats": {
+     "hp": 48,
+     "r": 10,
+     "speed": 60,
+     "damage": 6,
+     "xp": 4
+    },
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "blk_square",
+     "body": "#4c5660",
+     "accent": "#e8e2c8",
+     "blockout": true
+    },
+    "productionReady": false
+   },
+   {
+    "id": "fr_fte_synth_incinerator",
+    "name": "Synthétique de combat Incinerator",
+    "family": "synthetic",
+    "source": "G21",
+    "work": "Aliens: Fireteam Elite",
+    "era": "2202",
+    "edition": "jeu de base",
+    "canon": "licensed_game",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "archetype": "brute",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY",
+     "note": "Réutilise la masse au contact existante ; le jet de flammes du jeu n'est PAS codé."
+    },
+    "stats": {
+     "hp": 96,
+     "r": 13,
+     "speed": 50,
+     "damage": 13,
+     "xp": 7
+    },
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "blk_hex",
+     "body": "#5a4a3c",
+     "accent": "#f0a040",
+     "blockout": true
+    },
+    "productionReady": false
+   }
+  ]
+ },
+ "armes": {
+  "newPatterns": [],
+  "eraRule": {
+   "year": 2179,
+   "hadleySources": [
+    "F86",
+    "G13"
+   ]
+  },
+  "toolLabel": "outil détourné",
+  "entries": [
+   {
+    "id": "weapon_power_loader",
+    "name": "Exosquelette de manutention P-5000",
+    "source": "F86",
+    "work": "Aliens (1986)",
+    "era": 2179,
+    "canon": "canon_film",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "pattern": {
+     "id": "melee",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY"
+    },
+    "stats": {
+     "mag": 1,
+     "interval": 58,
+     "reload": 1,
+     "range": 56,
+     "damage": 20,
+     "bonus": 5,
+     "half": 0.7,
+     "stun": 20
+    },
+    "passive": "passive_circuits",
+    "passiveLabel": "Circuits",
+    "evolution": {
+     "weaponId": "weapon_power_loader",
+     "passiveId": "passive_circuits",
+     "name": "Pince de quai"
+    },
+    "tool": true,
+    "adaptation": "OUTIL de l'œuvre : son emploi comme arme est une ADAPTATION (« outil détourné », bible 25 §1).",
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "blockout": {
+     "forme": "bloc",
+     "longueur": 14,
+     "epaisseur": 9,
+     "teinte": "#d0a430"
+    },
+    "productionReady": false
+   },
+   {
+    "id": "weapon_ion_torch",
+    "name": "Chalumeau ionique de Sévastopol",
+    "source": "G14",
+    "work": "Alien: Isolation (2014)",
+    "era": 2137,
+    "canon": "licensed_game",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "pattern": {
+     "id": "cone",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY"
+    },
+    "stats": {
+     "mag": 30,
+     "interval": 7,
+     "reload": 100,
+     "range": 62,
+     "damage": 3,
+     "bonus": 1,
+     "half": 0.3
+    },
+    "passive": "passive_fuel",
+    "passiveLabel": "Réservoir",
+    "evolution": {
+     "weaponId": "weapon_ion_torch",
+     "passiveId": "passive_fuel",
+     "name": "Découpe de cloison"
+    },
+    "tool": true,
+    "adaptation": "OUTIL de l'œuvre : son emploi comme arme est une ADAPTATION (« outil détourné », bible 25 §1).",
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "blockout": {
+     "forme": "bloc",
+     "longueur": 9,
+     "epaisseur": 4,
+     "teinte": "#7c8894"
+    },
+    "productionReady": false
+   },
+   {
+    "id": "weapon_l33_pike",
+    "name": "Fusil L33 Pike",
+    "source": "G21",
+    "work": "Aliens: Fireteam Elite (2021)",
+    "era": 2202,
+    "canon": "licensed_game",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "pattern": {
+     "id": "burst",
+     "new": false,
+     "status": "ADAPTED_GAMEPLAY"
+    },
+    "stats": {
+     "mag": 30,
+     "interval": 24,
+     "reload": 96,
+     "range": 390,
+     "damage": 7,
+     "bonus": 2,
+     "burst": 3
+    },
+    "passive": "passive_stabilizer",
+    "passiveLabel": "Stabilisateur",
+    "evolution": {
+     "weaponId": "weapon_l33_pike",
+     "passiveId": "passive_stabilizer",
+     "name": "Salve de pique"
+    },
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "blockout": {
+     "forme": "bloc",
+     "longueur": 19,
+     "epaisseur": 4,
+     "teinte": "#5c6a62"
+    },
+    "productionReady": false
+   }
+  ]
+ },
+ "pnj": {
+  "mechanism": {
+   "new": true,
+   "module": "prototype/contenu-lot4-v143.mjs",
+   "status": "ORI_GAMEPLAY",
+   "note": "Un poste de service par partie des Archives, placé par la graine sans tirage aléatoire. Le PNJ ne bouge pas, n'est ni visé ni blessé. Réparation des sentinelles proches, ravitaillement du joueur (nombre de services limité), ou pillard neutre qui devient le survivant hostile du registre v1.25 si le joueur approche en ayant tiré récemment. Valeurs provisoires."
+  },
+  "families": {
+   "service": "Personnel de service",
+   "neutre": "Humains neutres ou ambigus"
+  },
+  "behaviors": {
+   "repare": "À poste fixe : remet à plein les munitions des sentinelles posées près de lui",
+   "ravitaille": "À poste fixe : recharge l'arme principale et les armes d'appui du joueur",
+   "ambigu": "À poste fixe : neutre si le joueur approche sans avoir tiré, hostile s'il approche arme sortie"
+  },
+  "codedBehaviors": [
+   "repare",
+   "ravitaille",
+   "ambigu"
+  ],
+  "rules": {
+   "radius": 9,
+   "reach": 44,
+   "bench": 96,
+   "sentryAmmo": 45,
+   "period": 600,
+   "uses": 3,
+   "watch": 130,
+   "calm": 120,
+   "nearCells": 8,
+   "farCells": 30,
+   "hostileType": "fr_sevastopol_survivor"
+  },
+  "states": [
+   "attente",
+   "service",
+   "epuise",
+   "neutre",
+   "hostile",
+   "absent"
+  ],
+  "entries": [
+   {
+    "id": "pnj_technicien_poste",
+    "name": "Technicien de maintenance à son poste",
+    "role": "Technicien de maintenance à poste fixe",
+    "family": "service",
+    "hostile": false,
+    "source": "ORI",
+    "work": "Création originale",
+    "era": "2179",
+    "canon": "ori",
+    "individual": "ori",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "id": "repare",
+     "coded": true,
+     "status": "ORI_GAMEPLAY"
+    },
+    "realise": "pnj_technicien_colonie",
+    "contracts": [
+     "mission_salvage"
+    ],
+    "bonusScore": 0,
+    "note": "Rôle original. Version codée du technicien inscrit au troisième lot ; la réparation d'une porte n'est PAS codée.",
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "carre",
+     "body": "#d0a040",
+     "accent": "#30281a",
+     "blockout": true
+    },
+    "productionReady": false
+   },
+   {
+    "id": "pnj_armurier_comptoir",
+    "name": "Armurier à son comptoir",
+    "role": "Armurier à poste fixe",
+    "family": "service",
+    "hostile": false,
+    "source": "ORI",
+    "work": "Création originale",
+    "era": "2179",
+    "canon": "ori",
+    "individual": "ori",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "id": "ravitaille",
+     "coded": true,
+     "status": "ORI_GAMEPLAY"
+    },
+    "realise": "pnj_armurier_poste",
+    "contracts": [
+     "mission_salvage"
+    ],
+    "bonusScore": 0,
+    "note": "Rôle original. Version codée de l'armurier inscrit au troisième lot.",
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "croix",
+     "body": "#707a84",
+     "accent": "#e0c060",
+     "blockout": true
+    },
+    "productionReady": false
+   },
+   {
+    "id": "pnj_pillard_guetteur",
+    "name": "Pillard de station aux aguets",
+    "role": "Pillard neutre tant qu'il n'est pas menacé",
+    "family": "neutre",
+    "hostile": false,
+    "source": "G14",
+    "work": "Alien: Isolation",
+    "era": "2137",
+    "canon": "licensed_game",
+    "individual": "ori",
+    "sourceStatus": "to_verify",
+    "verification": "à vérifier sur l'œuvre",
+    "behavior": {
+     "id": "ambigu",
+     "coded": true,
+     "status": "ORI_GAMEPLAY"
+    },
+    "realise": "pnj_pillard_neutre",
+    "contracts": [
+     "mission_salvage"
+    ],
+    "bonusScore": 200,
+    "note": "Rôle de jeu (groupes armés de la station) ; individu original. Version codée du pillard inscrit au troisième lot ; hostile, il devient le survivant hostile du registre v1.25.",
+    "rules_status": "tested",
+    "visual_status": "BLOCKOUT",
+    "look": {
+     "shape": "cercle",
+     "body": "#5c5048",
+     "accent": "#c0a078",
+     "blockout": true
+    },
+    "productionReady": false
+   }
+  ]
+ }
+}

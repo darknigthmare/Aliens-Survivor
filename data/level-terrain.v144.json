@@ -1,0 +1,135 @@
+{
+  "version": "1.44",
+  "bible": "docs/bible/181_LEVEL_DESIGN_QUARTIERS.md",
+  "decision": 59,
+  "notes": "Terrain utilisable, indépendant du plan de carte : le module consomme un descripteur en coordonnées de cases, sur la grille de la partie (64 × 44, ou 128 × 88 sur le plan en quartiers, dont il reçoit le descripteur). Toutes les valeurs sont PROVISOIRES : choisies pour un premier essai, jamais mesurées avec des joueurs. Visuel = formes géométriques et libellés originaux BLOCKOUT ; aucune fidélité visuelle n'est déclarée. Textes originaux.",
+  "balance_status": "not_measured_with_players",
+  "productionReady": false,
+  "browser_status": "not_seen_in_browser",
+  "missions": {"rule": "mission_survival et Survies de film, hors défi quotidien", "excluded": ["mission_survival_apc", "mission_survival_endless", "mission_extract"]},
+  "modules": ["prototype/terrain-v144.mjs"],
+  "tests": ["prototype/terrain-v144.test.mjs"],
+  "activation": "Option de création `terrain` (false, true ou un descripteur), activée par la vue (activerTerrainVue ; paramètre d'adresse &terrain=0 pour s'en passer). Un plan se branche par activerTerrain(s => descripteur), ou par le quatrième argument de terrainCreer : sur le plan en quartiers, le moteur passe quartiersTerrain et le réglage `true` crée le terrain du plan (ailleurs, le descripteur dérivé). Sans l'option, s.terrain vaut null et aucun crochet n'agit : les parties de référence ne changent pas.",
+  "descriptor": {
+    "shape": "{quartiers:[{id, grammaire, cases:[x,y,w,h], eteint, ouvert}], portes:[{x,y,axe,quartier,largeur?}], bouches:[{x,y,quartier}], cuves:[{x,y,quartier}], conduites:[{x,y,dx,dy,quartier}], generateurs:[{x,y,quartier}], appuis:[{id,nom,x,y,w,h,socle:[x,y]|null,quartier}]}",
+    "conventions": [
+      "coordonnées en cases de la grille de la partie : 64 × 44, ou 128 × 88 sur le plan en quartiers ; la taille est lue sur la grille (grille-v144.mjs), jamais supposée",
+      "largeur (facultative, impaire, 1 par défaut, porteLargeurMax au plus) : nombre de cases du passage, centrées sur (x,y) le long de l'axe ; une porte scellée mure toute cette largeur ; l'état d'une porte d'une case ne porte pas le champ",
+      "un quartier fermé (ouvert = false) est inerte : ses éléments ne sont ni contrôlés au sol, ni visés par le geste, ni déclenchés, ni dessinés, jusqu'à terrainOuvrirQuartier(s, id)",
+      "les sas de quartier d'un plan sont hors de tout rectangle de quartier : aucune flaque ne s'y pose",
+      "le premier quartier est le noyau : il est toujours éclairé",
+      "axe \"h\" = battant horizontal (passage traversé du nord au sud), axe \"v\" = battant vertical",
+      "(dx,dy) = sens du jet d'une conduite, un seul des deux vaut ±1",
+      "portes, bouches, cuves, conduites, générateurs et socles sont sur des cases de sol ; sinon la création échoue",
+      "une conduite hors d'un quartier « dedale » et un générateur de « ruche » ou d'« epave » sont écartés à la création",
+      "une bouche du descripteur correspond à une bouche du moteur quand elles occupent la même case",
+      "les sentinelles fixes d'un quartier sont les socles de ses points d'appui"
+    ]
+  },
+  "grammaires": ["bloc", "exterieur", "dedale", "ruche", "epave"],
+  "bornes": {"quartiers": 12, "portes": 64, "bouches": 64, "cuves": 32, "conduites": 32, "generateurs": 12, "appuis": 16, "sentinelles": 16},
+  "hooks": {
+    "prototype/core.mjs": ["s.terrain=terrainCreer(s,options,", "s.quartiers?quartiersTerrain:null", "if(s.terrain)terrainMurs(s)", "terrainApproche(s)??nav", "terrainMort(s,e,sceneOf(s).doors)", "if(s.terrain)terrainImpact(s,b)", "if(s.terrain)terrainStep(s,input,", "!(s.terrain&&boucheSoudee(s,v))", "if(s.terrain&&boucheSoudee(s,a))"],
+    "prototype/save.mjs": ["terrainValide(d)"],
+    "prototype/view.mjs": ["activerTerrainVue()", "dessinerTerrain(ctx,s)", "dessinerTerrainEcran(ctx,s,ox,oy,W,H)", "terrain:terrainEntree()"]
+  },
+  "determinism": "Générateur dérivé de la graine, propre au module (s.terrain.rng) : placement du descripteur dérivé et tirage des flaques. Aucun tirage dans s.rng, ni à la création ni dans le pas.",
+  "save": {"fields": ["terrain"], "legacy": "Une sauvegarde antérieure reçoit terrain = null : aucun terrain utilisable. Une sauvegarde du plan en quartiers faite avant le branchement (terrain nul) reprend sans terrain.", "grid": "Bornes contrôlées sur la grille de la sauvegarde (128 × 88 si elle porte les quartiers). Une porte porte `largeur` seulement au-delà d'une case (impaire, bornée). Avec les quartiers, l'ouverture de chaque quartier du terrain doit être celle du plan (contrôlé par quartiersValide)."},
+  "elements": [
+    {
+      "id": "porte", "name": "Porte à sceller", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Geste au contact (touche T) : la porte devient un mur pour la navigation, sur toute la largeur de son passage (une case, ou trois sur le plan en quartiers). Les ennemis coupés du joueur marchent vers elle et s'y pressent ; chacun retire un point de structure par pas, trois comptés au plus. Elle cède, ou se déverrouille seule après la tenue maximale, ou le joueur la rouvre par le même geste ; elle reste alors ouverte un délai avant de pouvoir être scellée à nouveau.",
+      "limit": "Scellement refusé si une case du passage est occupée, ou si un parcours en largeur depuis le joueur ne rejoint plus l'extraction (si elle était déjà hors d'atteinte : s'il lui reste moins de pocheMin cases).",
+      "values": {"key": "t", "gestePortee": 56, "portePv": 480, "portePressionMax": 3, "portePressionPortee": 14, "porteTenueTicks": 1800, "porteDelaiTicks": 600, "porteLargeurMax": 5, "pocheMin": 40}
+    },
+    {
+      "id": "bouche", "name": "Bouche à souder", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Même geste : tant que la soudure tient, la bouche n'est plus choisie pour une embuscade par conduit et une embuscade déjà annoncée n'y passe pas. La soudure lâche seule, puis un délai avant de souder la même bouche.",
+      "limit": "Une bouche au moins reste ouverte par quartier ouvert.",
+      "values": {"soudureTicks": 2700, "soudureDelaiTicks": 900}
+    },
+    {
+      "id": "flaque", "name": "Flaque d'acide", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Une part des xénomorphes tués laisse une flaque durable (en plus de la tache d'acide brève du moteur). Elle blesse quiconque s'y tient, joueur compris, puis s'évapore. Une mort causée par une flaque n'en laisse pas une autre.",
+      "limit": "Jamais sur un sas (cloison de l'avant-poste ou sas de quartier), une porte ou près de l'extraction ; nombre plafonné.",
+      "values": {"flaqueChance": 0.25, "flaqueMax": 14, "flaqueRayon": 26, "flaqueTicks": 720, "flaqueIntervalle": 20, "flaqueDegatsJoueur": 3, "flaqueDegatsEnnemi": 4, "flaqueExclusion": 72}
+    },
+    {
+      "id": "vapeur", "name": "Jet de vapeur", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Un projectile allié qui croise une conduite la perce (la conduite traverse le passage, du mur vers le sens du jet, sur trois cases de sol au plus) : cône court qui blesse et repousse ennemis et joueur quelques secondes, puis un délai avant de la percer à nouveau. Le projectile n'est pas arrêté.",
+      "limit": "Grammaire « dedale » seulement.",
+      "values": {"vapeurTicks": 240, "vapeurDelaiTicks": 600, "vapeurPortee": 112, "vapeurDemiAngle": 0.5, "vapeurIntervalle": 15, "vapeurDegatsJoueur": 4, "vapeurDegatsEnnemi": 6, "vapeurPoussee": 14, "conduiteDemi": 14, "conduiteTravee": 3}
+    },
+    {
+      "id": "cuve", "name": "Cuve inflammable", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Un projectile allié qui entre dans la cuve, ou une zone de feu qui la touche, la fait exploser : souffle qui blesse tout le monde dans le rayon, en vue directe.",
+      "limit": "Une seule explosion.",
+      "values": {"cuveRayon": 120, "cuveDegatsJoueur": 25, "cuveDegatsEnnemi": 60, "cuveDemi": 13, "cuveEclatTicks": 30}
+    },
+    {
+      "id": "obscurite", "name": "Zone éteinte", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Quand le joueur se tient dans un quartier éteint, la vue assombrit tout au-delà d'un rayon autour de lui. Le détecteur a son propre affichage et garde sa portée. Effet de vue seulement : ni les ennemis ni les sentinelles ne sont gênés.",
+      "limit": "Le noyau est toujours éclairé.",
+      "values": {"obscurRayon": 150, "obscurVoile": 0.72}
+    },
+    {
+      "id": "generateur", "name": "Générateur", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Rester à côté, en vue directe, sans interruption : le générateur repart, le quartier est rallumé et une sentinelle fixe s'éveille sur chaque socle des points d'appui du quartier. Elle suit les règles de tir de la sentinelle du moteur, sans occuper un canal du joueur.",
+      "limit": "La ruche et l'épave n'ont pas de générateur.",
+      "values": {"generateurTicks": 180, "generateurPortee": 56, "sentinelleTicks": 3600, "sentinelleMunitions": 45}
+    },
+    {
+      "id": "appui", "name": "Point d'appui", "status": "PROVISOIRE", "visual_status": "BLOCKOUT", "rules_status": "tested",
+      "rule": "Choix retenu : une sentinelle posée sur un socle tire plus loin (420 px au lieu de 300). La durée de la sentinelle ne change pas.",
+      "limit": "Une sentinelle dont la portée est déjà fixée par une autre règle n'est pas modifiée.",
+      "values": {"soclePortee": 420, "socleRayon": 22}
+    }
+  ],
+  "derive": {
+    "rule": "terrainDepuisGrille(s, {bouches, sas}) : descripteur modeste tiré d'une carte existante, pour essayer le terrain sans le nouveau plan. Trois bandes verticales : celle du joueur est le noyau, la voisine un dédale, la dernière un bloc éteint avec son générateur. Portes aux passages d'une case de large, bouches existantes, cuves et conduites posées par le générateur dérivé, points d'appui aux lieux nommés de la v1.43 s'ils existent.",
+    "values": {"derivePortes": 6, "deriveCuvesMin": 2, "deriveCuvesMax": 3, "deriveConduitesMin": 2, "deriveConduitesMax": 3, "deriveEcart": 6, "derivePres": 5}
+  },
+  "quartiers": {
+    "status": "branché et testé hors navigateur ; jamais joué",
+    "creation": "Partie créée avec les options quartiers et terrain : terrainCreer reçoit quartiersTerrain(s). Cinq quartiers, portes de trois cases, bouches du plan (celles du moteur), cuves de l'extérieur, conduites du processeur, générateurs de l'habitation et du processeur, quatre points d'appui.",
+    "opening": "quartiersStep appelle terrainOuvrirQuartier(s, id) à l'ouverture d'un quartier : ses bouches, cuves, conduites, générateur et portes deviennent utilisables.",
+    "ruche": "ni porte, ni générateur, toujours éteinte (bible 181 §3) : contrôlé par le validateur de plan et par les tests"
+  },
+  "performance": {
+    "status": "indice hors navigateur, sans rendu ; ce n'est pas un benchmark",
+    "date": "2026-12-12",
+    "machine": "conteneur Linux, 4 cœurs Intel Xeon 2,30 GHz, Node 22.23.5, charge moyenne 0,2 à 0,7 pendant la mesure",
+    "method": "create puis 14 400 pas (4 minutes simulées), Marine tenu en vie, déplacement en va-et-vient, geste de terrain demandé toutes les 2 s ; moyenne de trois graines (7, 21, 12345) après une partie de chauffe",
+    "ms_per_step": {
+      "ancien plan, sans terrain": 0.062,
+      "ancien plan, terrain actif": 0.052,
+      "plan en quartiers, sans terrain": 0.044,
+      "plan en quartiers, terrain actif": 0.039,
+      "ancien plan, terrain actif, mesure répétée": 0.057,
+      "plan en quartiers, terrain actif, tous quartiers ouverts dès 0:00": 0.137,
+      "ancien plan, terrain actif, fenêtre 22:00 à 26:00 (239 ennemis en moyenne)": 0.266,
+      "plan en quartiers, terrain actif, fenêtre 22:00 à 26:00, tout ouvert (239 ennemis en moyenne)": 0.317
+    },
+    "slowest_step_ms": {"ancien plan, terrain actif, 22:00 à 26:00": 3.6, "plan en quartiers, terrain actif, 22:00 à 26:00": 13.6},
+    "navigation_ms": {"recalcul de navigation, ancien plan": 0.21, "recalcul, quartiers, noyau seul": 0.15, "recalcul, quartiers, tout ouvert": 0.84, "garde-fou d'issue (deux parcours), ancien plan": 0.31, "garde-fou, quartiers, tout ouvert": 1.1},
+    "reading": "Les quatre premières minutes du plan en quartiers ne jouent que le noyau (1 170 cases de sol contre 1 513 sur l'ancien plan) : le pas n'y coûte pas plus cher. Le surcoût de la grande carte apparaît quartiers ouverts : recalcul de navigation environ quatre fois plus long à chaque changement de case du joueur. Les écarts entre lignes tiennent aussi au nombre d'ennemis, qui diffère d'un plan à l'autre. Rien n'est mesuré en navigateur (rendu, voile des zones éteintes)."
+  },
+  "limits": [
+    "Rien n'a été vu dans un navigateur ; aucune valeur n'est équilibrée.",
+    "Le dessin est un BLOCKOUT : cadres, disques, jauges et libellés ; aucun sprite.",
+    "Geste au clavier seulement (touche T) : ni bouton tactile, ni manette, ni mention dans l'aide de la page.",
+    "Bouche soudée : seules les embuscades par conduit de la Survie sont bloquées ; les apparitions ordinaires de la horde et les événements de la v1.43 ne passent pas par les bouches.",
+    "Porte scellée : les projectiles s'y arrêtent comme sur un mur ; un échantillon ou une caisse resté dans la case attend la réouverture.",
+    "Porte scellée : la tenue maximale et la réouverture par le joueur sont des ajouts d'implémentation à valider par la conception.",
+    "Flaque : les xénomorphes y sont blessés comme le demande la règle, bien que leur sang soit acide ; à confirmer par la conception. Les morts par flaque, vapeur ou cuve comptent pour le joueur (éliminations, échantillons).",
+    "Vapeur et cuve : un coup fatal est rangé sous « contact rapproché » dans le bilan, faute de catégorie propre.",
+    "Vapeur et cuve : tout projectile allié les déclenche, sentinelles comprises ; les grenades et les souffles ne percent pas une conduite.",
+    "Zone éteinte : effet de vue seulement ; coût du voile en navigateur non mesuré.",
+    "Descripteur dérivé : bandes arbitraires, sans rapport avec les quartiers du nouveau plan ; il ne sert que sur les anciennes cartes.",
+    "Plan en quartiers : les points d'appui sont encadrés deux fois (cadre du terrain et cadre du plan) ; libellés à revoir une fois vus à l'écran.",
+    "Plan en quartiers : le geste vise le milieu de la porte (56 px) ; depuis une case latérale d'un passage de trois cases, la portée n'a jamais été essayée en jeu.",
+    "Plan en quartiers : s'enfermer dans une salle à une porte reste permis tant que le pad est hors d'atteinte et que la poche fait au moins pocheMin cases ; à valider par la conception.",
+    "Sauvegarde : la position et la largeur des portes ne sont pas recoupées avec le plan de la graine ; seules la forme, les bornes et l'ouverture des quartiers le sont.",
+    "Coût : indice mesuré hors navigateur seulement (voir performance) ; rien sur le rendu."
+  ]
+}

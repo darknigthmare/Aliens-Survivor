@@ -1,0 +1,242 @@
+{
+  "version": 149,
+  "baseCommit": "9b180844ad03e0517fd758d205a43df5994172c9",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json"
+  ],
+  "generatedDate": "2026-12-13",
+  "scope": "Additional source-specific three-quarter views for existing subjects and preserved overhead action cycles.",
+  "cameraContract": {
+    "threeQuarterElevation": 35,
+    "elevationReference": "degrees_above_ground_requested",
+    "overheadElevation": 90,
+    "orthographic": true,
+    "measuredFrom3D": false
+  },
+  "plannedExports": [
+    {
+      "id": "fr_hammerpede__three_quarter_east",
+      "subjectId": "fr_hammerpede",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_trilobite__three_quarter_east",
+      "subjectId": "fr_trilobite",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_red_warrior__three_quarter_east",
+      "subjectId": "fr_red_warrior",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_rogue_king__three_quarter_east",
+      "subjectId": "fr_rogue_king",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_fte_spitter__three_quarter_east",
+      "subjectId": "fr_fte_spitter",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_raven__three_quarter_east",
+      "subjectId": "fr_raven",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_trilobite__three_quarter_east",
+      "subjectId": "fr_trilobite",
+      "projection": "three-quarter",
+      "name": "Trilobite — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        38,
+        78,
+        1452,
+        989
+      ],
+      "alphaCounts": {
+        "zero": 1019766,
+        "low1to31": 102190,
+        "atLeast32": 450908
+      },
+      "sha256": "c19eaa7dec88ab2b0c878c6278b6036af0b79ade95566b92f20654f417bb50dd",
+      "bytes": 2032725,
+      "anchor": [
+        0.48,
+        0.65
+      ],
+      "widthFactor": 5.9,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "East-facing grounded crawling adaptation: compact central body raised over six long bifid tentacles, thin oral appendages visible at the anterior right edge.",
+      "sourceWork": "Prometheus (2012)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/tru-exclusives/coming-soon-prometheus-battle-damaged-engineer-vs-trilobite-2-pack-is-toys-r-us-exclusive",
+        "https://www.wetafx.co.nz/films/filmography/prometheus",
+        "https://necaonline.com/wp-content/uploads/2012/10/prometheus-trilobite-engineer-2pk-1.jpg",
+        "https://www.wetafx.co.nz/assets/Uploads/images/imagegallery/desktop/prometheus-pro-140er-545-1052-galleryoverlay-desktop2.jpg",
+        "https://necaonline.com/wp-content/uploads/2012/10/prometheus-trilobite-engineer-2pk-action4.jpg",
+        "https://necaonline.com/wp-content/uploads/2012/10/prometheus-trilobite-engineer-2pk-action7.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_trilobite__three_quarter_east:2",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "One east-facing static pose; west may be horizontally mirrored, other authored views and cycles remain absent.",
+        "Generated adaptation from licensed NECA photographs and Weta FX film reference, not an extracted production model or certified 1:1 match.",
+        "The corrected compact dorsal body resolves the rejected broad mantle, but detailed folds and exact proportions still require source approval.",
+        "Camera elevation of 35 degrees and ground anchor are visually reconstructed rather than recovered from a calibrated 3D model.",
+        "Ground locomotion pose is a gameplay adaptation.",
+        "Width factor preserves approximate nontransparent V145 sprite reach; it is not a canonical film measurement.",
+        "Dorsal tissue remains more bulbous and folded than the NECA model.",
+        "Ventral mouth is more exposed than a naturally low crawling pose likely would show.",
+        "Exact 35 degree camera elevation is not calibrated.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_rogue_king__three_quarter_east",
+      "subjectId": "fr_rogue_king",
+      "projection": "three-quarter",
+      "name": "Rogue King — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        31,
+        15,
+        1226,
+        1237
+      ],
+      "alphaCounts": {
+        "zero": 1015437,
+        "low1to31": 82832,
+        "atLeast32": 474247
+      },
+      "sha256": "3f3a5f8ceb90f14111be2b3a132fca094696dd9091dd3754b312ce95009fad52",
+      "bytes": 1597864,
+      "anchor": [
+        0.555,
+        0.903
+      ],
+      "widthFactor": 6,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "Grounded alert biped, frontal three-quarter turned east/right; planted feet, empty clawed hands, long coiled tail and full cranial crown.",
+      "sourceWork": "Aliens: Rogue (Dark Horse, 1993)",
+      "sourceUrls": [
+        "https://www.prime1studio.com/dhal-rogue-alien-battle-diorama/PMDHAL-04.html",
+        "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dw42ed1a42/images/PMDHAL-04/catalog/pmdhal-04_a06.jpg",
+        "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dw9e2f8302/images/PMDHAL-04/catalog/pmdhal-04_a05.jpg",
+        "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dwaf11a5f8/images/PMDHAL-04/catalog/pmdhal-04_b01.jpg",
+        "https://www.prime1studio.com/on/demandware.static/-/Sites-p1s-master-catalog/default/dwa3cbbbd8/images/PMDHAL-04/catalog/pmdhal-04_a02.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_rogue_king__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Generated reconstruction of the licensed Prime 1 sculpt; not an original extracted game asset or certified 1:1 match.",
+        "Requested 35 degree elevation is not calibrated; the pose is a frontal three-quarter turned right rather than a strict east profile.",
+        "Top and bottom opaque margins are narrow: 15px and17px. Complete silhouette, no pixel with alpha>=32 on image borders.",
+        "The historical V145 overhead has a more generic head and shortened tail; cross-view anatomical matching remains pending.",
+        "One static pose; no north/south artwork or complete locomotion/attack/damage cycle.",
+        "Fingers overlap the near shin slightly in this pose; no extra hand or limb identified.",
+        "Dark burgundy-purple material has brighter highlights than some manufacturer photos; photographed lighting varies across sources.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_hammerpede__three_quarter_east",
+      "subjectId": "fr_hammerpede",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_trilobite__three_quarter_east",
+      "subjectId": "fr_trilobite",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png"
+    },
+    {
+      "id": "fr_red_warrior__three_quarter_east",
+      "subjectId": "fr_red_warrior",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_rogue_king__three_quarter_east",
+      "subjectId": "fr_rogue_king",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_spitter__three_quarter_east",
+      "subjectId": "fr_fte_spitter",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    },
+    {
+      "id": "fr_raven__three_quarter_east",
+      "subjectId": "fr_raven",
+      "projection": "three-quarter",
+      "status": "generation_blocked",
+      "path": null
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v149.json",
+  "aliasReuses": [],
+  "limitations": [
+    "Six sujets déjà présents dans le jeu ; aucune nouvelle caste ajoutée par un changement de vue.",
+    "Les sorties refusées et le candidat rejeté après revue restent documentés comme tels.",
+    "Les anciens dorsaux gardent leurs propres écarts anatomiques ; aucun remplacement silencieux.",
+    "Poses statiques à revoir, aucune certification 1:1 ni animation complète."
+  ]
+}

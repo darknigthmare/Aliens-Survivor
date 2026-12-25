@@ -1,0 +1,170 @@
+{
+  "version": "v10",
+  "sourcePolicy": "Recorded service refusals only. Preserve existing references and historical successful outputs; no retry.",
+  "subjects": [
+    {
+      "category": "castes",
+      "subject": "big-chap",
+      "workOrVariant": "alien-1979",
+      "label": "Big Chap1979",
+      "status": "previously_refused",
+      "requestId": null,
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "runner",
+      "workOrVariant": "alien-3-1992",
+      "label": "Runner Alien3",
+      "status": "previously_refused",
+      "requestId": null,
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "warrior",
+      "workOrVariant": "aliens-1986",
+      "label": "Correction Warrior1986",
+      "status": "previously_refused",
+      "requestId": null,
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "xenomorph",
+      "workOrVariant": "alien-covenant-2017",
+      "label": "Xénomorphe Covenant",
+      "status": "previously_refused",
+      "requestId": null,
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "xenomorph",
+      "workOrVariant": "alien-isolation-2014",
+      "label": "Xénomorphe Isolation",
+      "status": "previously_refused",
+      "requestId": null,
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "deacon",
+      "workOrVariant": "prometheus-2012",
+      "label": "Deacon",
+      "status": "previously_refused",
+      "requestId": null,
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "praetorian",
+      "workOrVariant": "aliens-dark-descent-2023",
+      "label": "Praetorian DarkDescent",
+      "status": "previously_refused",
+      "requestId": null,
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "scorched",
+      "workOrVariant": "alien-romulus-2024",
+      "label": "Scorched Romulus",
+      "status": "previously_refused",
+      "requestId": null,
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "prowler",
+      "workOrVariant": "aliens-fireteam-elite-2021",
+      "label": "ProwlerAFE",
+      "status": "previously_refused",
+      "requestId": "5e74c145-a803-4000-b354-e696fc98253b",
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/sync_v7/known_generation_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "razor-claws",
+      "workOrVariant": "avp-1994-neca-movie-deco",
+      "label": "RazorClawsMovieDeco",
+      "status": "previously_refused",
+      "requestId": "429ba8df-5a79-44c5-bded-2e3d387389f7",
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/generation-journal.v8.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "arachnoid",
+      "workOrVariant": "avp-1994-neca-arcade-appearance",
+      "label": "ArachnoidArcade",
+      "status": "previously_refused",
+      "requestId": "6053d1b7-2bb4-4c9a-9130-ecf06a3d738a",
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/generation-journal.v8.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "castes",
+      "subject": "scorpion-alien",
+      "workOrVariant": "kenner-tribute-neca-series-13-2019",
+      "label": "Scorpion Alien NECA Kenner tribute",
+      "status": "previously_refused",
+      "requestId": "f48393da-d4ae-4a83-91b0-92d7853d6590",
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/v9/sync_v9/generation_journal_metadata.json",
+      "action": "exclude_from_new_generation_proposals; retain_existing_references"
+    },
+    {
+      "category": "weapons-equipment",
+      "subject": "m240-incinerator",
+      "workOrVariant": "aliens-1986",
+      "label": "M240 static prop profile correction",
+      "status": "previously_refused",
+      "requestId": "fd3164dc-ec28-48a8-a9db-277719f39f7e",
+      "sourcePath": "data/research/aliens-survivor/2026-12-04/provenance/v9/sync_v9/generation_journal_metadata.json",
+      "action": "exclude_further_generation_or_correction; retain_pre_refusal_success_as_archive_only",
+      "historical_generated_files": [
+        {
+          "localOrigin": "generated_images/exec-4899b3b4-e148-4326-b5fe-515cfcdbed71.png",
+          "sha256": "9061986eeb2fa6a26abf486a972b9d7af068a253c042b3761f90b3085af9bb27",
+          "gitBlobSha": "31e097af307f184fd2540fd4931ac209d4efd7b4",
+          "selectedAllowed": false,
+          "eventOrderEvidence": "Parent explicitly confirms this initial successful generation preceded the refused correction; no new generation is requested."
+        }
+      ]
+    },
+    {
+      "category": "weapons-equipment",
+      "subject": "m56-smartgun",
+      "workOrVariant": "aliens-1986-restored-prop",
+      "label": "M56 Smartgun — restored filming prop",
+      "status": "refused_current_batch",
+      "requestId": "8bf44b3e-dd6d-424b-928e-4407898ee684",
+      "moderationStage": "output",
+      "moderationCategory": "illicit",
+      "sourcePath": "data/research/aliens-survivor/2026-12-05/generation-journal.v10.json",
+      "action": "exclude_further_generation_or_correction; retain_references_only"
+    },
+    {
+      "category": "castes",
+      "subject": "gorilla-alien",
+      "workOrVariant": "kenner-tribute-neca-series-10-2016",
+      "label": "Gorilla Alien — NECA Kenner Tribute Series10",
+      "status": "refused_current_batch",
+      "requestId": "b3fd755d-4aa8-4ced-af1a-9aebd4b4ba73",
+      "moderationStage": "output",
+      "moderationCategory": "other",
+      "sourcePath": "data/research/aliens-survivor/2026-12-05/generation-journal.v10.json",
+      "action": "exclude_further_generation_or_correction; retain_references_only"
+    }
+  ],
+  "asOf": "2026-12-05"
+}

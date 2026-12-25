@@ -1,0 +1,32 @@
+{
+  "version": "1.50",
+  "baseCommit": "1f3c228aaeb6bcf45ad38f04f455ee2707ccd3c9",
+  "scope": "New authored views of existing gameplay identities; refused and QA-rejected outputs have no replacement PNG.",
+  "previousReconciliation": {
+    "path": "data/art-runtime-reconciliation.v149.json",
+    "sha256": "dc71e934fe4a6283f2e1f5021298a56105df2f9a4ece9ebbcf25849aa3a8d9ea",
+    "totalPngCount": 737
+  },
+  "individualManifest": {
+    "path": "data/individual-sprites-v150.json",
+    "sha256": "e56c10ad9ebdd0e1fa135c0a1f43831773bc04e9f15c2929d56d15bc820a5739",
+    "entryCount": 6,
+    "uniquePathCount": 6
+  },
+  "newRuntimePngCount": 6,
+  "totalPngCount": 743,
+  "topdownExportCount": 0,
+  "threeQuarterExportCount": 6,
+  "aliasReuseCount": 0,
+  "subjectsInBatch": [
+    "fr_fte_pathogen_brute",
+    "fr_fte_pathogen_popper",
+    "fr_fte_pathogen_stalker",
+    "fr_infected_fifield",
+    "fr_offspring",
+    "fr_spore_pod"
+  ],
+  "remainingPlannedExportIds": [],
+  "completeAnimationCyclesAdded": 0,
+  "certified1to1Assets": 0
+}

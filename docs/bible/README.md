@@ -1,8 +1,16 @@
 # Index de la bible
 
-**Version v1.41.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.69 (bible, Apone, synthétique de bord, colon et Mantis).** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+**Nouveau lot :** [218 — Niveaux garnis](218_V181_NIVEAUX_GARNIS.md) ; précédent : [217](217_V180_HEROS_DEBOUT.md).
+
+**Lots précédents :** [205 — Marines, synthétique de service et flancs de castes](205_V168_MARINES_SYNTHETIQUE_ET_CASTES.md) · [204 — Personnel de la Compagnie et armurier](204_V167_PERSONNEL_ET_ARMURIER.md) · [203 — Clapet au sol, fret et profondeur](203_V166_CLAPET_FRET_ET_PROFONDEUR.md) · [202 — Coffres, soins et escouades en trois quarts](202_V165_COFFRES_SOINS_ET_ESCOUADES.md) · [201 — Objets interactifs et tenues d’Isolation](201_V164_OBJETS_ET_TENUES_ISOLATION.md) · [200 — Architecture, parements et profondeur](200_V163_ARCHITECTURE_ET_PAREMENTS.md).
+
+**Livraison actuelle :** [199 — PNJ en trois quarts et synthétique original](199_V162_PNJ_ET_SYNTHETIQUE.md) · [198 — Générateurs en trois quarts et profondeur](198_V161_GENERATEURS_ET_PROFONDEUR.md) · [197 — Rhino des Archives et agent colonial](197_V160_RHINO_ET_AGENT_COLONIAL.md) · [196 — Auriga, costume dorsal et orientations](196_V159_AURIGA_ET_DIRECTIONS.md) · [195 — tenues cohérentes et soldat de l’Auriga](195_V158_TENUES_ET_AURIGA.md) · [194 — Call, récupération, flancs des véhicules et secours](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) · [193 — Snake, Bishop, véhicules et effets](193_V156_CASTES_VEHICULES_ET_EFFETS.md) · [192 — Mantis, Cheyenne, décors et météo](192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md) · [191 — personnages et générateur en trois quarts](191_V154_PERSONNAGES_ET_GENERATEUR.md) · [190 — synthétiques et extraction en trois quarts](190_V153_SYNTHETIQUES_ET_EXTRACTION.md) · [189 — Facehuggers, Warden et terrain](189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md) · [188 — créatures et raccordement aux missions](188_V151_CREATURES_RACCORDEMENT_MISSIONS.md) · [187 — films et Pathogen en trois quarts](187_V150_FILMS_ET_PATHOGEN_TROIS_QUARTS.md) · [186 — vues complémentaires et cycles restaurés](186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md) · [185 — nouvelles vues et profils des Archives](185_V148_CREATURES_VUES_ET_ARCHIVES.md) · [184 — castes et vue de trois quarts en mission](184_V147_CASTES_PERSPECTIVE_MISSION.md) · [183 — complément de créatures V1.46](183_V146_COMPLEMENT_CREATURES.md) · [182 — exports individuels V1.45](182_V145_SPRITES_INDIVIDUELS.md).
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
+
+**Audit en cours :** [175 — lore et concept](175_AUDIT_LORE_CONCEPT_V141.md) · [chronologie, éditions et noms](06_CANON.md) · [[176 — contenu manquant](176_PLAN_INSERTION_CONTENU_V142.md) · tickets BL-LORE-01 à 32](14_BACKLOG_EXECUTION.md#suivi-v142--audit-de-lore-et-de-concept-12-décembre-2026)
 
 Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) → [07_ABILITIES](07_ABILITIES.md) → [11_SYSTEMES_EQUILIBRAGE](11_SYSTEMES_EQUILIBRAGE.md) → [22_MODES_META_ECONOMY](22_MODES_META_ECONOMY.md) → [153 audit de cohérence](153_AUDIT_COHERENCE_CONCEPT_V121.md).
 
@@ -10,22 +18,22 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 
 | Ch. | Titre | Lignes |
 | ---: | --- | ---: |
-| 0 | [Vision et périmètre](00_VISION.md) | 123 |
+| 0 | [Vision et périmètre](00_VISION.md) | 130 |
 | 1 | [Boucle de jeu, combat et progression](01_GAMEPLAY.md) | 181 |
-| 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 98 |
+| 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 130 |
 | 3 | [Bible visuelle, animations, VFX, SFX et conformité 1:1](03_ART_AUDIO.md) | 68 |
-| 4 | [Architecture technique et contrats de données](04_TECH.md) | 52 |
-| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 209 |
-| 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 58 |
+| 4 | [Architecture technique et contrats de données](04_TECH.md) | 68 |
+| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 251 |
+| 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 111 |
 | 7 | [Armes, passifs, évolutions et héros (gameplay)](07_ABILITIES.md) | 138 |
 | 8 | [Liaison bidirectionnelle avec ALIEN_BASE](08_ALIEN_BASE.md) | 52 |
-| 9 | [Bestiaire, adversaires et boss : conception avancée](09_ENEMIES_BOSSES.md) | 78 |
-| 10 | [Architecture des niveaux, missions et échelles](10_STAGES_MISSIONS.md) | 64 |
+| 9 | [Bestiaire, adversaires et boss : conception avancée](09_ENEMIES_BOSSES.md) | 127 |
+| 10 | [Architecture des niveaux, missions et échelles](10_STAGES_MISSIONS.md) | 111 |
 | 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 153 |
 | 12 | [Pipeline art 2D HD et protocole de fidélité visuelle 1:1](12_PIPELINE_VISUEL_1_1.md) | 67 |
 | 13 | [Méga-extension originale : PROTOCOLE KESTREL](13_EXTENSION_ORIGINALE.md) | 65 |
-| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 470 |
-| 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 36 |
+| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 511 |
+| 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 58 |
 | 16 | [Interface, son, atmosphère et accessibilité](16_UI_AUDIO_ACCESSIBILITE.md) | 37 |
 
 ## E — Audits de cohérence
@@ -39,6 +47,50 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 157 | [Prototype v1.24 : convoi APC, Route de la Betty, horde en monde ouvert, méta complète, chambre par seed](157_V124_CONTRATS_META.md) | 164 |
 | 158 | [Prototype v1.25 : franchise complète en ennemis, classes USCM, armes manquantes, Survie par film](158_V125_FRANCHISE.md) | 203 |
 | 159 | [Prototype v1.26 : secteurs de film, escouades humaines, sons par motif, déblocages, fiches de Dossiers](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) | 170 |
+| 175 | [Audit de la bible face au lore et au concept (v1.41)](175_AUDIT_LORE_CONCEPT_V141.md) | 241 |
+| 176 | [Plan d'insertion du contenu manquant (v1.42)](176_PLAN_INSERTION_CONTENU_V142.md) | 97 |
+| 177 | [Code v1.42 : lore appliqué, campagne de rang 1, fin de campagne](177_V142_CODE_LORE_CAMPAGNE.md) | 113 |
+| 178 | [Contenu inséré en v1.42 : castes, armes, archétypes, factions, cartes](178_V142_CONTENU_INSERE.md) | 249 |
+| 179 | [Écart avec le genre : mécaniques de survivor-like à adapter](179_ECART_GENRE_SURVIVOR.md) | 69 |
+| 180 | [v1.43 : mécaniques de genre, PNJ vulnérables, fin de la campagne « Après »](180_V143_MECANIQUES_GENRE.md) | 186 |
+| 181 | [Level design : quartiers, zones qui s'ouvrent, terrain utilisable](181_LEVEL_DESIGN_QUARTIERS.md) | 453 |
+| 182 | [Sprites individuels, raccordement et manquants explicites](182_V145_SPRITES_INDIVIDUELS.md) | 164 |
+| 183 | [Complément de créatures et raccordement additif V1.46](183_V146_COMPLEMENT_CREATURES.md) | 92 |
+| 184 | [Castes et perspective de mission V1.47](184_V147_CASTES_PERSPECTIVE_MISSION.md) | 90 |
+| 185 | [Nouvelles vues et profils des Archives V1.48](185_V148_CREATURES_VUES_ET_ARCHIVES.md) | 105 |
+| 186 | [Vues complémentaires et cycles restaurés V1.49](186_V149_VUES_COMPLEMENTAIRES_ET_CYCLES.md) | 100 |
+| 187 | [Films et Pathogen en trois quarts V1.50](187_V150_FILMS_ET_PATHOGEN_TROIS_QUARTS.md) | 100 |
+| 188 | [Créatures et raccordement aux missions V1.51](188_V151_CREATURES_RACCORDEMENT_MISSIONS.md) | 101 |
+| 189 | [Facehuggers, Warden et terrain en trois quarts V1.52](189_V152_FACEHUGGERS_WARDEN_TROIS_QUARTS.md) | 101 |
+| 190 | [Synthétiques et extraction en trois quarts V1.53](190_V153_SYNTHETIQUES_ET_EXTRACTION.md) | 87 |
+| 197 | [Rhino des Archives et agent colonial V1.60](197_V160_RHINO_ET_AGENT_COLONIAL.md) | 121 |
+| 198 | [Générateurs en trois quarts et profondeur V1.61](198_V161_GENERATEURS_ET_PROFONDEUR.md) | 82 |
+| 199 | [PNJ en trois quarts et synthétique original V1.62](199_V162_PNJ_ET_SYNTHETIQUE.md) | 99 |
+| 200 | [Architecture, parements et profondeur V1.63](200_V163_ARCHITECTURE_ET_PAREMENTS.md) | 79 |
+| 201 | [Objets interactifs et tenues d’Isolation V1.64](201_V164_OBJETS_ET_TENUES_ISOLATION.md) | 102 |
+| 202 | [Coffres, soins et escouades en trois quarts V1.65](202_V165_COFFRES_SOINS_ET_ESCOUADES.md) | 140 |
+| 203 | [Clapet au sol, fret et profondeur V1.66](203_V166_CLAPET_FRET_ET_PROFONDEUR.md) | 111 |
+| 204 | [Personnel de la Compagnie et armurier V1.67](204_V167_PERSONNEL_ET_ARMURIER.md) | 92 |
+| 205 | [Marines, synthétique de service et castes V1.68](205_V168_MARINES_SYNTHETIQUE_ET_CASTES.md) | 101 |
+| 206 | [Apone, synthétique de bord, colon et Mantis V1.69](206_V169_APONE_SYNTHETIQUE_COLON_MANTIS.md) | 107 |
+| 207 | [Textures, portes animées et props générés V1.70](207_V170_TEXTURES_PORTES_PROPS.md) | 43 |
+| 208 | [Matières de campagne, props animés et marche V1.71](208_V171_MATIERES_PROPS_ANIMES_MARCHE.md) | 93 |
+| 209 | [Météo, éclairage en lumens, LOD et streaming V1.72](209_V172_METEO_LUMENS_LOD_STREAMING.md) | 127 |
+| 210 | [Liquides ombrés par pixel V1.73](210_V173_LIQUIDES.md) | 73 |
+| 211 | [Volume des modèles et eau à pleine résolution V1.74](211_V174_VOLUME_MODELES.md) | 60 |
+| 212 | [Remaniement du level design V1.75](212_V175_REMANIEMENT_NIVEAUX.md) | 65 |
+| 213 | [Fidélité à la franchise V1.76](213_V176_FIDELITE_FRANCHISE.md) | 53 |
+| 214 | [M41A à 99 coups et lot de sprites V1.77](214_V177_M41A_99_LOT_SPRITES.md) | 42 |
+| 215 | [Dessins par code en volume V1.78](215_V178_DESSINS_EN_VOLUME.md) | 26 |
+| 216 | [Silhouettes des 50 armes V1.79](216_V179_SILHOUETTES_ARMES.md) | 27 |
+| 217 | [Héros debout dessinés par code V1.80](217_V180_HEROS_DEBOUT.md) | 27 |
+| 218 | [Niveaux garnis V1.81](218_V181_NIVEAUX_GARNIS.md) | 36 |
+| 196 | [Auriga, costume dorsal et orientations V1.59](196_V159_AURIGA_ET_DIRECTIONS.md) | 102 |
+| 195 | [Tenues cohérentes et soldat de l’Auriga V1.58](195_V158_TENUES_ET_AURIGA.md) | 106 |
+| 194 | [Call, récupération, flancs des véhicules et secours V1.57](194_V157_PERSONNAGES_VEHICULES_ET_SECOURS.md) | 115 |
+| 193 | [Snake, Bishop, véhicules et effets V1.56](193_V156_CASTES_VEHICULES_ET_EFFETS.md) | 111 |
+| 192 | [Mantis, Cheyenne, décors et météo V1.55](192_V155_CASTES_METEO_ET_ENVIRONNEMENTS.md) | 113 |
+| 191 | [Personnages et générateur en trois quarts V1.54](191_V154_PERSONNAGES_ET_GENERATEUR.md) | 77 |
 
 ## B — Approfondissements de conception
 
@@ -53,17 +105,17 @@ Une **ébauche** (≤ 5 lignes) ne fait pas autorité : la règle se trouve dans
 | 21 | [Catalogue de production et couverture](21_CONTENT_PRODUCTION.md) | 10 | Spécification | 03, 12 |
 | 22 | [Modes, progression méta et économie](22_MODES_META_ECONOMY.md) | 162 | Actualisé v1.34 | — |
 | 23 | [IA, événements et missions dynamiques](23_AI_DIRECTOR_MISSIONS.md) | 75 | Meute et réseau v1.41 | 09, 11, 171–174 |
-| 24 | [Architecture, performance, QA et release](24_TECH_QA_RELEASE.md) | 5 | Ébauche | 04 |
-| 25 | [Arsenal et équipements](25_ARSENAL_EQUIPMENT.md) | 3 | Ébauche | 07 |
+| 24 | [Architecture, performance, QA et release](24_TECH_QA_RELEASE.md) | 51 | Complété v1.42 | 04 |
+| 25 | [Arsenal et équipements](25_ARSENAL_EQUIPMENT.md) | 79 | Actualisé v1.42 | 07, 175 |
 | 26 | [Escouades, compagnons et civils](26_SQUADS_COMPANIONS.md) | 126 | Prototype solo v1.41 | 01, 169–174 |
 | 27 | [Véhicules et déployables](27_VEHICLES_DEPLOYABLES.md) | 110 | Véhicules et défenses v1.41 | 07, 169–174 |
-| 28 | [Biologie et écologie de la ruche](28_HIVE_ECOLOGY.md) | 2 | Ébauche | 09 |
-| 29 | [Biomes, props et simulation environnementale](29_BIOMES_PROPS_INTERACTION.md) | 2 | Ébauche | 10 |
-| 30 | [Campagne, narration et événements](30_NARRATIVE_CAMPAIGN.md) | 65 | Campagne v1.41 | 15, 170–174 |
-| 31 | [Animation, caméra et production visuelle](31_ANIMATION_CAMERA_ART.md) | 2 | Ébauche | 03, 12 |
-| 32 | [Éditeur et outils de contenu](32_EDITOR_MODDING.md) | 2 | Ébauche | 04 |
-| 33 | [Équilibrage, accessibilité et plateformes](33_BALANCE_ACCESSIBILITY_PLATFORM.md) | 2 | Ébauche | 11, 16 |
-| 34 | [Matrice de production et jalons](34_PRODUCTION_MATRIX.md) | 2 | Ébauche | 05 |
+| 28 | [Biologie et écologie de la ruche](28_HIVE_ECOLOGY.md) | 58 | Actualisé v1.42 | 09, 06 |
+| 29 | [Biomes, props et simulation environnementale](29_BIOMES_PROPS_INTERACTION.md) | 55 | Complété v1.42 | 10 |
+| 30 | [Campagne, narration et événements](30_NARRATIVE_CAMPAIGN.md) | 79 | Campagne v1.41, cadres v1.42 | 15, 170–175 |
+| 31 | [Animation, caméra et production visuelle](31_ANIMATION_CAMERA_ART.md) | 41 | Complété v1.42 | 03, 12 |
+| 32 | [Éditeur et outils de contenu](32_EDITOR_MODDING.md) | 48 | Complété v1.42 | 04 |
+| 33 | [Équilibrage, accessibilité et plateformes](33_BALANCE_ACCESSIBILITY_PLATFORM.md) | 58 | Complété v1.42 | 11, 16 |
+| 34 | [Matrice de production et jalons](34_PRODUCTION_MATRIX.md) | 48 | Complété v1.42 | 05 |
 
 ## D — Notes de version du prototype
 

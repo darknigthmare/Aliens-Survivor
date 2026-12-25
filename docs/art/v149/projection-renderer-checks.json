@@ -1,0 +1,185 @@
+{
+  "method": "Actual drawFranchiseEnemy and drawScene on existing @napi-rs/canvas",
+  "scope": "Rendering and coordinate checks for retained V149 subjects only, with labelled historical counterparts. Staged scene is not a canonical mission or browser gameplay certification.",
+  "cameraElevationAboveGroundRequested": 35,
+  "selectedIds": [
+    "fr_trilobite__three_quarter_east",
+    "fr_rogue_king__three_quarter_east"
+  ],
+  "decodedIds": [
+    "fr_trilobite",
+    "fr_trilobite__three_quarter_east",
+    "fr_rogue_king",
+    "fr_rogue_king__three_quarter_east"
+  ],
+  "boardDimensions": [
+    1600,
+    1168
+  ],
+  "rowLayouts": [
+    {
+      "subject": "fr_trilobite",
+      "above": 48.45,
+      "below": 48.45,
+      "side": 52.156000000000006,
+      "contentHeight": 360,
+      "height": 470
+    },
+    {
+      "subject": "fr_rogue_king",
+      "above": 92.10600000000001,
+      "below": 51,
+      "side": 56.61000000000001,
+      "contentHeight": 494,
+      "height": 604
+    }
+  ],
+  "comparisons": [
+    {
+      "subject": "fr_trilobite",
+      "projection": "topdown",
+      "radius": 17,
+      "entry": "fr_trilobite",
+      "fromV149": false,
+      "path": "assets/enemies/individual_v145/fr_trilobite.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 5.7,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_trilobite",
+      "projection": "three-quarter",
+      "radius": 17,
+      "entry": "fr_trilobite__three_quarter_east",
+      "fromV149": true,
+      "path": "assets/enemies/individual_v149/fr_trilobite__three_quarter_east.png",
+      "anchor": [
+        0.48,
+        0.65
+      ],
+      "widthFactor": 5.9,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_rogue_king",
+      "projection": "topdown",
+      "radius": 17,
+      "entry": "fr_rogue_king",
+      "fromV149": false,
+      "path": "assets/enemies/individual_v145/fr_rogue_king.png",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    },
+    {
+      "subject": "fr_rogue_king",
+      "projection": "three-quarter",
+      "radius": 17,
+      "entry": "fr_rogue_king__three_quarter_east",
+      "fromV149": true,
+      "path": "assets/enemies/individual_v149/fr_rogue_king__three_quarter_east.png",
+      "anchor": [
+        0.555,
+        0.903
+      ],
+      "widthFactor": 6,
+      "draws": 1,
+      "fallback": false
+    }
+  ],
+  "worldDimensions": [
+    1600,
+    665
+  ],
+  "worldChecks": [
+    {
+      "page": 1,
+      "projection": "topdown",
+      "camera": {
+        "x": 0,
+        "y": 15.6,
+        "w": 30.8,
+        "h": 20.8,
+        "scale": 25,
+        "verticalScale": 1
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 260
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_trilobite",
+        "fr_rogue_king"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_trilobite",
+          "x": 4,
+          "y": 31,
+          "radius": 0.884
+        },
+        {
+          "subject": "fr_rogue_king",
+          "x": 10,
+          "y": 22,
+          "radius": 0.884
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "projection": "three-quarter",
+      "camera": {
+        "x": 0,
+        "y": 7.868153325540579,
+        "w": 30.8,
+        "h": 36.26369334891884,
+        "scale": 25,
+        "verticalScale": 0.573576436351046
+      },
+      "playerScreen": {
+        "x": 200,
+        "y": 260
+      },
+      "inverseError": 0,
+      "stagedSubjects": [
+        "fr_trilobite",
+        "fr_rogue_king"
+      ],
+      "stagedPositions": [
+        {
+          "subject": "fr_trilobite",
+          "x": 4,
+          "y": 31,
+          "radius": 0.884
+        },
+        {
+          "subject": "fr_rogue_king",
+          "x": 10,
+          "y": 22,
+          "radius": 0.884
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Three-quarter images are authored billboards; camera elevation in the generated PNG is requested, not calibrated.",
+    "East pose and explicit safe horizontal mirror do not provide north/south artwork or walk animation.",
+    "Historical scenery remains a cutaway ground footprint; no reconstructed 3D walls."
+  ],
+  "files": [
+    "projection-creatures.png",
+    "projection-world.png"
+  ],
+  "passed": true
+}

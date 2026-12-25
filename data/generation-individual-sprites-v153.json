@@ -1,0 +1,682 @@
+{
+  "version": 153,
+  "date": "2026-12-13",
+  "scope": "Source-specific three-quarter views for existing synthetic identities; source gaps retained explicitly and evacuation-label projection corrected.",
+  "referencePolicy": "Source images inspected locally. Repository holds source URLs/hashes and exact prompts, not downloaded source photographs. Selected generated PNG bytes unchanged.",
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_fte_working_joe",
+        "url": "https://www.focus-entmt.com/fr/games/aliens-fireteam-elite",
+        "role": "publisher screenshot gallery"
+      },
+      {
+        "subjectId": "fr_fte_working_joe",
+        "url": "https://arstechnica.com/gaming/2021/08/aliens-fireteam-elite-review-finally-co-op-action-worthy-of-this-franchise/",
+        "role": "original in-game capture, not a secondary redraw"
+      },
+      {
+        "subjectId": "fr_fte_working_joe",
+        "url": "https://www.aliensfireteamelite.com/en/",
+        "role": "additional official screenshots inspected and excluded as subject inputs"
+      },
+      {
+        "subjectId": "fr_fte_working_joe",
+        "url": "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "role": "secondary textual role check; not visual geometry or generation input"
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "primaryVisualCandidate": true,
+        "observation": "Article de lancement ouvert ; seules deux images sont exposées, explicitement légendées Warden et Heavy. Sections Sniper et Incinerator textuelles sans leurs images dédiées."
+      },
+      {
+        "subjectId": "fr_fte_synth_incinerator",
+        "url": "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "primaryVisualCandidate": true,
+        "observation": "Article de lancement ouvert ; seules deux images sont exposées, explicitement légendées Warden et Heavy. Sections Sniper et Incinerator textuelles sans leurs images dédiées."
+      },
+      {
+        "subjectId": "fr_ash",
+        "url": "https://www.20thcenturystudios.com/movies/alien",
+        "primaryVisualCandidate": true,
+        "observation": "Galerie officielle du studio. Images12 et14 identifient Ash/Ian Holm ; deux photogrammes téléchargés et inspectés. Le premier montre Ash au premier plan gauche avec visage et haut d’uniforme lisibles. Bas du corps masqué."
+      },
+      {
+        "subjectId": "fr_ash",
+        "url": "https://www.oafe.net/yo/necaalash.php",
+        "primaryVisualCandidate": false,
+        "observation": "Photographies secondaires d’une figurine NECA sous licence, déjà citée par le manifeste V145. Complément de coupe des pantalons, genoux et chaussures ; ne remplace pas le photogramme primaire pour la ressemblance."
+      },
+      {
+        "subjectId": "fr_ash",
+        "url": "https://propstoreauction.com/lot-details/index/catalog/347/lot/112698",
+        "primaryVisualCandidate": true,
+        "observation": "Chemise créée pour la production, notice consultée. Images non téléchargées après HTTP403 ; aucune image de ce lot fournie au générateur."
+      }
+    ],
+    "images": [
+      {
+        "url": "https://www.aliensfireteamelite.com/assets/img/screen-1.jpg",
+        "filename": "screen-1.jpg",
+        "sha256": "41918e4d72f8634779e50b7c66f4c5f5f3855cb08954e79eaac7a9069fba7f9d",
+        "bytes": 1449880,
+        "inspected": true,
+        "inspection": "Inspected official Pathogen environment screenshot; no Working Joe. Excluded as subject input.",
+        "usedForGeneration": false
+      },
+      {
+        "url": "https://www.aliensfireteamelite.com/assets/img/screen-2.jpg",
+        "filename": "screen-2.jpg",
+        "sha256": "54f3c74dbf3c1fed6fd61cb07bebe0cc72eb08a478516d3d1873ca5efdeb600c",
+        "bytes": 1340249,
+        "inspected": true,
+        "inspection": "Inspected official Pathogen combat screenshot; no Working Joe. Excluded as subject input.",
+        "usedForGeneration": false
+      },
+      {
+        "url": "https://www.aliensfireteamelite.com/assets/img/screen-3.jpg",
+        "filename": "screen-3.jpg",
+        "sha256": "0518b6cc6aa47ba7a09094b29c6b08e262dc85472298a522244e9e98f95ff069",
+        "bytes": 1205261,
+        "inspected": true,
+        "inspection": "Inspected official Pathogen combat screenshot; no Working Joe. Excluded as subject input.",
+        "usedForGeneration": false
+      },
+      {
+        "url": "https://www.aliensfireteamelite.com/assets/img/screen-4.jpg",
+        "filename": "screen-4.jpg",
+        "sha256": "cb7de683d9250e833fb6b58258192cf4ade0d28e847026ace069e81120324280",
+        "bytes": 987751,
+        "inspected": true,
+        "inspection": "Inspected official Pathogen combat screenshot; no Working Joe. Excluded as subject input.",
+        "usedForGeneration": false
+      },
+      {
+        "url": "https://cdn.focus-home.com/fhi-fastforward-admin/resources/games/aliens-fireteam/images/17032021_92f933bb3bb5467f9ce0edeb7fb48606.jpeg",
+        "filename": "17032021_92f933bb3bb5467f9ce0edeb7fb48606.jpeg",
+        "sha256": "6ce0b0009775ff06e0d729625eb0e7453274fc13cbfde8a22ab04b58d80f8b5d",
+        "bytes": 323747,
+        "inspected": true,
+        "inspection": "Inspected publisher screenshot of Marines in hive; no Working Joe. Excluded as subject input.",
+        "usedForGeneration": false
+      },
+      {
+        "url": "https://cdn.focus-home.com/fhi-fastforward-admin/resources/games/aliens-fireteam/images/17032021_92f9337be60e49c0a5c8ab27af2d1547.jpeg",
+        "filename": "17032021_92f9337be60e49c0a5c8ab27af2d1547.jpeg",
+        "sha256": "922dbca223eaa4f743072635b19943504d78adf7e6b73fb19fe329098c0cfd88",
+        "bytes": 309332,
+        "inspected": true,
+        "inspection": "Inspected publisher screenshot of Marines and xenomorphs; no Working Joe. Excluded as subject input.",
+        "usedForGeneration": false
+      },
+      {
+        "url": "https://cdn.focus-home.com/fhi-fastforward-admin/resources/games/aliens-fireteam/images/17032021_92f92ee9f38c4bc78440ee274664eb73.png",
+        "filename": "17032021_92f92ee9f38c4bc78440ee274664eb73.png",
+        "sha256": "5d8e2877cab0c7926e91882ff283f051e69a52c027d05ca0fd1a6151e9e2e056",
+        "bytes": 1865770,
+        "inspected": true,
+        "inspection": "Inspected publisher game screenshot: two Working Joes in docking cradles in the right background. Orange hood and sleeves, pale face, dark bib and lower body. Primary game-image reference; lower legs partly obscured by rails.",
+        "usedForGeneration": true
+      },
+      {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2021/08/20210816113914_1-2048x1152.jpg",
+        "caption": "Androids in the distance.",
+        "captionId": "caption-1787641",
+        "filename": "20210816113914_1-2048x1152.jpg",
+        "sha256": "1e7a3e7469b3048bb7d5357468e2588b1fe963f0e31fd96b256861874e05dcc3",
+        "bytes": 249763,
+        "inspected": true,
+        "inspection": "Inspected original review capture: armored synths far away behind cover, insufficient subject detail. Excluded as Working Joe input.",
+        "usedForGeneration": false
+      },
+      {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2021/08/20210816120337_1-2048x1152.jpg",
+        "caption": "Extra-strong synths are approaching.",
+        "captionId": "caption-1787642",
+        "filename": "20210816120337_1-2048x1152.jpg",
+        "sha256": "396f87f21473eedaa492ff8327e42858b12d9845bc0288b3fb64f6e6ef059d72",
+        "bytes": 219621,
+        "inspected": true,
+        "inspection": "Inspected original review capture: HUD explicitly labels SYNTH HEAVY. Excluded as Incinerator or Working Joe input.",
+        "usedForGeneration": false
+      },
+      {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2021/08/20210816113650_1-2048x1152.jpg",
+        "caption": "Spoiler: These Joes don’t stay asleep for long.",
+        "captionId": "caption-1787643",
+        "filename": "20210816113650_1-2048x1152.jpg",
+        "sha256": "ca7302cf8cad43f08e48c05e5f4981e6a87c1d48470f984a3e0506fb7831276f",
+        "bytes": 180179,
+        "inspected": true,
+        "inspection": "Inspected original in-game review capture: Working Joes in docking cradles, most readable pair on the right. Confirms orange hood/sleeves, pale face and dark bib, not precise lower-body geometry.",
+        "usedForGeneration": true
+      },
+      {
+        "filename": "ash_studio_console.jpeg",
+        "url": "https://lumiere-a.akamaihd.net/v1/images/ac-0406_22df78d6.jpeg?region=1,0,1298,730",
+        "sha256": "379a96d7c4448fd18a71671a58debe28c585912d6ea18e3b2ed444d6a03dbc8f",
+        "bytes": 120772,
+        "dimensions": [
+          1298,
+          730
+        ],
+        "inspected": true,
+        "subjectId": "fr_ash",
+        "selectedInGeneration": true,
+        "referenceKind": "primary_film_still",
+        "observation": "Ash au premier plan gauche : visage, cheveux courts, chemise bleu clair à manches courtes, poignets pâles, écusson Nostromo au bras droit, silhouette compacte. Corps inférieur caché. Éclairage coloré non repris."
+      },
+      {
+        "filename": "ash_studio_table.jpeg",
+        "url": "https://lumiere-a.akamaihd.net/v1/images/image_73d5b777.jpeg?region=0,0,1800,968",
+        "sha256": "f6b4d72f9729f7258f9230ef3b78e9e72456f75e35119c795877484399ed77cc",
+        "bytes": 99400,
+        "dimensions": [
+          1800,
+          968
+        ],
+        "inspected": true,
+        "subjectId": "fr_ash",
+        "selectedInGeneration": false,
+        "referenceKind": "primary_film_still",
+        "observation": "Ash assis au fond gauche du centre, derrière Parker : même uniforme bleu et cheveux courts ; jambes et partie de la poitrine masquées par la table."
+      },
+      {
+        "filename": "ash_neca_review_front.jpg",
+        "url": "https://www.oafe.net/yo/art/necaalash1.jpg",
+        "sha256": "e31fecadadf996c22427e221444c5d1d9766adbb69f67b580775bc9158f46e23",
+        "bytes": 47417,
+        "dimensions": [
+          250,
+          495
+        ],
+        "inspected": true,
+        "subjectId": "fr_ash",
+        "selectedInGeneration": true,
+        "referenceKind": "secondary_licensed_figure",
+        "observation": "Figurine photographiée de face : chemise bleu clair, liserés rouges poches/col, sous-manches blanches, ceinture noire, pantalons à poches et genoux matelassés, chaussures blanches. Figurine dérivée, proportions/sculpture non certifiées film."
+      },
+      {
+        "filename": "ash_neca_review_details.jpg",
+        "url": "https://www.oafe.net/yo/art/necaalash3.jpg",
+        "sha256": "f8cad6220c222b61b6c727bd2266776a666ce2525823d9f4dc4a53a76194a1eb",
+        "bytes": 48907,
+        "dimensions": [
+          260,
+          335
+        ],
+        "inspected": true,
+        "subjectId": "fr_ash",
+        "selectedInGeneration": false,
+        "referenceKind": "secondary_licensed_figure",
+        "observation": "Détail chemise/poches/boutons/ceinture, écusson au bras droit. Inspection complémentaire, non fourni au générateur."
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "New Working Joe view keeps source specificity; historical generated costume errors are documented rather than treated as reference authority.",
+    "Three reference gaps reassessed without generation; Crusher FTE identity confirmed by official2023 patch notes but visual geometry still missing.",
+    "Aucun appel image_gen pour Sniper ou Incinerator : les deux lacunes restent deferred_reference_gap.",
+    "Un appel image_gen réussi pour Ash, un PNG reçu, aucun refus pendant cette sous-tâche.",
+    "Photographies sources conservées uniquement en scratch pour inspection ; elles ne sont pas des assets à livrer.",
+    "Aucun asset historique ou code de jeu modifié par cette sous-tâche."
+  ],
+  "attempts": [
+    {
+      "attemptId": "fr_fte_working_joe__three_quarter_east:1",
+      "targetId": "fr_fte_working_joe__three_quarter_east",
+      "subjectId": "fr_fte_working_joe",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Create ONE individual transparent-background game sprite of the Working Joe maintenance synthetic from Aliens: Fireteam Elite (2021). Use the two attached actual game screenshots as the visual authority. The subject is the orange-hooded pale-faced android standing in a wall docking cradle in the RIGHT BACKGROUND of both screenshots, NOT the marine or the xenomorph in the foreground.\n\nFaithfully reconstruct this android as a full-body three-quarter game view, orthographic camera about 35 degrees above the horizontal ground, torso facing screen RIGHT and slightly toward the viewer. Entire figure visible from hood crown to both boot soles, both hands visible, centered with generous transparent margins. One adult human-proportioned maintenance android, slim ordinary workman build, about 7.5 heads tall, never bulky combat armor or heroic proportions.\n\nMatch the specific recognizable costume from the screenshots: dull industrial orange hood around a smooth chalk-pale hairless synthetic face; orange utility fabric at shoulders, sleeves and under the dark front bib; dark brown-charcoal work overalls with a large simple front bib and two broad straps; small muted mustard rectangular chest marking; practical dark work trousers, low-profile dark work boots and dark work gloves. Subtle cloth wear, sewn seams and working-clothes folds. The face is plain, inexpressive and slightly uncanny, pale eyes, no hair, no beard, no helmet, no visor. The dark bib is soft utility clothing, not rigid chest armor. Do not copy the heavy shoulder armor, a large letter S, an elaborate wrist device, a rifle or any Marine equipment.\n\nPose: neutral maintenance standby, a slight natural weight shift with one foot a little forward, arms relaxed with a small gap from the torso and EMPTY hands, like an android that has just stepped away from its docking cradle. Feet remain on a common implied ground plane. This is a single static idle pose, not an attack frame. The dark lower legs are partly hidden in the sources; reconstruct only simple conservative work trousers and boots without invented insignia, extra pockets, machinery, or a weapon.\n\nStyle: crisp detailed game-ready cutout, physically plausible material lighting, restrained realistic render, clear silhouette at small runtime size. Soft neutral upper-left lighting, readable orange hood and pale face, no dramatic colored environment light. Truly transparent background including between arms and torso and between legs. No ground plane, no cast shadow, no pedestal, no docking cradle, no second figure, no UI, no lettering, no captions, no grid, no opaque background.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "17032021_92f92ee9f38c4bc78440ee274664eb73.png",
+          "kind": "reference"
+        },
+        {
+          "file": "20210816113650_1-2048x1152.jpg",
+          "kind": "reference"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "rootInspected": true,
+        "disposition": "selected_review_pending",
+        "notes": [
+          "Primary publisher screenshot and original game capture constrain the orange hood, pale hairless face and dark utility bib; tiny facial and costume details remain reconstructed.",
+          "The sources partly conceal the legs, boots, back and sides. Generated seams, shoulder fabric reinforcements, trousers and footwear are conservative estimates, not measured game geometry.",
+          "Historical V145 dorsal includes heavy shoulder pieces, a large S marking and an interpreted tool. It was inspected for comparison but deliberately not used as a canonical image input; cross-view costume agreement remains open.",
+          "Static unarmed maintenance standby pose follows the docking reference. It does not depict a wrench attack or provide a complete movement cycle.",
+          "Three-quarter view facing right and slightly toward camera; 35 degrees above ground was requested, not geometrically measured from a 3D model.",
+          "Full silhouette is inside the canvas, with tight 13px top and 8px bottom alpha>=32 margins. Background RGB is hidden by alpha0; original PNG is not retouched.",
+          "Ground anchor and width factor4 are visual game presentation estimates. Horizontal mirror is allowed for this unarmed pose without a readable asymmetric insignia."
+        ],
+        "independentReview": "docs/art/v153/independent-art-review.json"
+      },
+      "output": {
+        "originalFile": "exec-602fed17-0b8d-4e80-801b-33fe2c712cf6.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          246,
+          13,
+          731,
+          1528
+        ],
+        "alphaCounts": {
+          "zero": 1114443,
+          "low1to31": 18961,
+          "atLeast32": 439460
+        },
+        "sha256": "5c69578854e0a68352554daf7ddc9470a29e62540e3a5cf4072b4992b08a120a",
+        "bytes": 1560052,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png"
+      }
+    },
+    {
+      "attemptId": "fr_ash__three_quarter_east:1",
+      "targetId": "fr_ash__three_quarter_east",
+      "subjectId": "fr_ash",
+      "projection": "three-quarter",
+      "kind": "initial",
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset type: one individual transparent HD painted 2D game character sprite for Aliens: Survivor.\n\nCreate one new full-body THREE-QUARTER gameplay sprite of ASH, the Nostromo science officer portrayed by Ian Holm in ALIEN (1979), in his intact unarmed crew uniform.\n\nInput image 1 is the PRIMARY FILM VISUAL REFERENCE from the official 20th Century Studios gallery. Ash is the short-haired, clean-shaven man in pale blue at the LEFT FOREGROUND, leaning toward the console. Use only his face, hairstyle, proportions and uniform design; ignore every other person, the console, lighting colors and scenery.\nInput image 2 is a SECONDARY LICENSED FIGURE photographed by OAFE, for the complete costume arrangement, trousers and footwear only. Translate its clothing into believable human fabric; do not copy toy joints, glossy plastic, the toy face or the photo background.\nInput image 3 is the project's HISTORICAL GENERATED TOP-DOWN ASH sprite, for continuity of restrained painted materials and powder-blue/white palette only. It is not a canonical source. Do not copy its overhead camera, spread-legged crouching appearance or any unsupported costume details.\n\nIdentity and materials: compact middle-aged man with Ian Holm's restrained Ash expression, pale natural human skin, short dark brown hair with a receding hairline, clean-shaven face. Powder-blue short-sleeve crew shirt with folded collar, shoulder tabs, flap chest pockets with fine dark red piping, over plain off-white long sleeves. Matching powder-blue work trousers with thigh pockets, quilted knee panels and close cuffs; a narrow black belt with small metallic buckle; soft off-white lace-up crew shoes. Place the Nostromo shoulder patch on his anatomical RIGHT upper sleeve, matching the film reference, and small restrained science-officer collar insignia. Human-scale cloth seams and slight wear. No armor, lab coat, helmet, weapon, backpack, blood or damage.\n\nCamera and pose: one complete standing character, facing screen RIGHT/east, body turned enough to show the front and one side. Orthographic elevated three-quarter camera, approximately 35 degrees above the horizontal ground, visibly looking down over the top of his head, shoulders and shoes. Two clearly separated feet grounded at the same level. Relaxed alert stance with empty hands slightly away from the torso; arms, hands, legs and shoes all fully visible. Keep the upper and lower body in one coherent elevated perspective, not a frontal portrait and not a flat top-down silhouette. Do not copy the screenshot composition.\n\nStyle: clean detailed painted HD game sprite with restrained cinematic materials, soft neutral illumination and readable edges. Preserve the observed costume and calm expression. No exaggerated musculature or extra equipment.\n\nComposition: one character only, full body centered in a tall portrait canvas, comfortable transparent margin around every extremity including head and both soles. Actual transparent background with clean alpha. No floor, no scenery, no cast shadow, no aura, no labels, no border, no watermark.",
+      "transparentBackground": true,
+      "referencedImages": [
+        {
+          "file": "ash_studio_console.jpeg",
+          "kind": "reference"
+        },
+        {
+          "file": "ash_neca_review_front.jpg",
+          "kind": "reference"
+        },
+        {
+          "file": "fr_ash.png",
+          "kind": "historical_export",
+          "path": "assets/characters/individual_v145/fr_ash.png",
+          "sha256": "79e9edfe3fc5ac5dc998c0d2a6556218a1b1e5423ff0e9a4774b6fdcde994210"
+        }
+      ],
+      "outcome": "generated",
+      "qa": {
+        "schemaVersion": 1,
+        "version": 153,
+        "subjectId": "fr_ash",
+        "targetId": "fr_ash__three_quarter_east",
+        "reviewer": "v153_reference_audit",
+        "selection": "review_pending",
+        "materialDefectFound": false,
+        "absoluteOneToOneCertified": false,
+        "asset": {
+          "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-2fd8394b-e220-451f-9109-a3e39caf56de.png",
+          "sha256": "acad858f37881323c8d2bc864a38903a75998aa21c7819c5eb50ab612f0daf44",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "mode": "RGBA"
+        },
+        "references": [
+          {
+            "path": "/workspace/scratch/ef05ec11f48c/references_v153/sources/ash_studio_console.jpeg",
+            "sha256": "379a96d7c4448fd18a71671a58debe28c585912d6ea18e3b2ed444d6a03dbc8f",
+            "role": "primary studio film still; Ash front left, upper costume",
+            "visuallyInspected": true
+          },
+          {
+            "path": "/workspace/scratch/ef05ec11f48c/references_v153/sources/ash_studio_table.jpeg",
+            "sha256": "f6b4d72f9729f7258f9230ef3b78e9e72456f75e35119c795877484399ed77cc",
+            "role": "primary studio film still; Ash behind Parker, upper costume",
+            "visuallyInspected": true
+          },
+          {
+            "path": "/workspace/scratch/ef05ec11f48c/references_v153/sources/ash_neca_review_front.jpg",
+            "sha256": "e31fecadadf996c22427e221444c5d1d9766adbb69f67b580775bc9158f46e23",
+            "role": "secondary licensed figure photograph, full-body clothing guide; not film geometry",
+            "visuallyInspected": true
+          }
+        ],
+        "checks": {
+          "identity": {
+            "result": "visually_consistent_reconstructed_likeness",
+            "observed": "Short dark hair, receding hairline and mature human face broadly consistent with the named Ash reference; exact likeness remains reconstructed."
+          },
+          "costume": {
+            "result": "consistent_broad_design",
+            "observed": "Blue-grey short-sleeve work uniform over white undersleeves, dark red pocket/collar piping, dark belt, trousers with quilted knees and light shoes. Upper outfit is supported by primary stills; lower-body construction and footwear are chiefly supported by secondary figure photo."
+          },
+          "poseAndLimbs": {
+            "result": "pass",
+            "observed": "Upright empty-hand rest pose; one head, two distinct arms and hands, two legs and two complete feet. No obvious duplication, limb merger or missing contact region."
+          },
+          "perspective": {
+            "result": "pass_reconstructed_angle",
+            "observed": "Elevated front three-quarter view facing image right. Chest front, anatomical right shoulder and top shoe surfaces visible; no exact camera calibration from supplied references."
+          },
+          "contact": {
+            "result": "pass",
+            "observed": "Near left-image boot ends lower than far right-image boot, coherent with projected ground plane. Soles are complete and not materially clipped."
+          },
+          "patchSide": {
+            "result": "asymmetrical_no_mirroring",
+            "observed": "Generated NOSTROMO patch is on anatomical right upper arm, which is on image left in this view. Mirroring would put patch and readable lettering on wrong side."
+          },
+          "alpha": {
+            "result": "pass_with_minor_low_alpha_residue",
+            "alphaExtrema": [
+              0,
+              254
+            ],
+            "boundsAlphaGreater32": [
+              221,
+              25,
+              761,
+              1520
+            ],
+            "transparentPixelCount": 1078518,
+            "lowAlpha1to32PixelCount": 20646,
+            "observed": "Raw preview glow lies in hidden RGB at sampled surrounding positions, all alpha0; no opaque background panel observed. Alpha1..32 residue exists near edges and should not be described as universally zero.",
+            "samples": [
+              {
+                "xy": [
+                  100,
+                  600
+                ],
+                "rgba": [
+                  23,
+                  24,
+                  23,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  180,
+                  600
+                ],
+                "rgba": [
+                  75,
+                  76,
+                  77,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  190,
+                  1000
+                ],
+                "rgba": [
+                  34,
+                  29,
+                  27,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  800,
+                  700
+                ],
+                "rgba": [
+                  81,
+                  68,
+                  60,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  800,
+                  1200
+                ],
+                "rgba": [
+                  7,
+                  7,
+                  8,
+                  0
+                ]
+              },
+              {
+                "xy": [
+                  500,
+                  1500
+                ],
+                "rgba": [
+                  96,
+                  92,
+                  85,
+                  0
+                ]
+              }
+            ],
+            "compositedPreviewInspected": false,
+            "inspectionScope": "Original source and result previews visually inspected, full alpha histogram and threshold bounds computed, selected surrounding RGBA pixels sampled. No light/dark composited derivative was created or visually inspected by this reviewer."
+          }
+        },
+        "proposedRuntime": {
+          "mirrorSafe": false,
+          "reason": "Right shoulder patch and readable text require side preservation. Do not silently use mirrored west view as certified reference."
+        },
+        "limitations": [
+          "Exact actor likeness, patch micrographic, name tag, fabric weave and wear reconstructed.",
+          "Blue hue depends on very different source lighting; no colorimetric certification.",
+          "Secondary figure supports lower costume but cannot establish full film geometry 1:1.",
+          "V145 dorsal not used as canonical geometry and not modified.",
+          "No in-game rendering or scale test performed by this independent art review."
+        ],
+        "imageEdits": 0,
+        "productionFilesChanged": 0,
+        "reviewType": "independent_visual_QA",
+        "path": "/workspace/scratch/ef05ec11f48c/generated_images/exec-2fd8394b-e220-451f-9109-a3e39caf56de.png",
+        "sha256": "acad858f37881323c8d2bc864a38903a75998aa21c7819c5eb50ab612f0daf44",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alpha32Bounds": [
+          221,
+          25,
+          761,
+          1520
+        ],
+        "observations": [
+          "Short dark hair, receding hairline and mature human face broadly consistent with the named Ash reference; exact likeness remains reconstructed.",
+          "Blue-grey short-sleeve work uniform over white undersleeves, dark red pocket/collar piping, dark belt, trousers with quilted knees and light shoes. Upper outfit is supported by primary stills; lower-body construction and footwear are chiefly supported by secondary figure photo.",
+          "Upright empty-hand rest pose; one head, two distinct arms and hands, two legs and two complete feet. No obvious duplication, limb merger or missing contact region.",
+          "Elevated front three-quarter view facing image right. Chest front, anatomical right shoulder and top shoe surfaces visible; no exact camera calibration from supplied references.",
+          "Near left-image boot ends lower than far right-image boot, coherent with projected ground plane. Soles are complete and not materially clipped.",
+          "Generated NOSTROMO patch is on anatomical right upper arm, which is on image left in this view. Mirroring would put patch and readable lettering on wrong side.",
+          "Raw preview glow lies in hidden RGB at sampled surrounding positions, all alpha0; no opaque background panel observed. Alpha1..32 residue exists near edges and should not be described as universally zero."
+        ],
+        "decision": "usable_geometry_review_pending",
+        "artisticallyApproved": false,
+        "reviewStatus": "completed",
+        "sourceAgentReview": "Original preview inspected and reference roles checked. Parent also reviewed the generated pose. Independent alpha validation used histogram, threshold bounds and six surrounding samples; no light/dark composite was inspected during this source subtask. Runtime rendering review remains with parent.",
+        "actualToolCallsForSubject": 1,
+        "canonicalFidelityCertified": false,
+        "independentReviewFile": "/workspace/scratch/ef05ec11f48c/references_v153/audit/ash-art-review-independent.json"
+      },
+      "output": {
+        "originalFile": "exec-2fd8394b-e220-451f-9109-a3e39caf56de.png",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          221,
+          25,
+          761,
+          1520
+        ],
+        "alphaCounts": {
+          "zero": 1078518,
+          "low1to31": 20577,
+          "atLeast32": 473769
+        },
+        "sha256": "acad858f37881323c8d2bc864a38903a75998aa21c7819c5eb50ab612f0daf44",
+        "bytes": 1781981,
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png"
+      }
+    }
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_fte_working_joe__three_quarter_east",
+      "subjectId": "fr_fte_working_joe",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png"
+    },
+    {
+      "id": "fr_ash__three_quarter_east",
+      "subjectId": "fr_ash",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Le nom et le rôle du Sniper sont établis dans les guides du jeu de 2021, mais aucune capture primaire suffisamment lisible et identifiée du corps et de son fusil spécifique n’a été inspectée pendant cette passe. La silhouette promotionnelle sombre à yeux rouges ne suffit pas à verrouiller l’identité ni l’arme finale.",
+        "sourceUrls": [
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+          "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+          "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/"
+        ],
+        "missingEvidence": [
+          "Capture du jeu publié identifiant le Synth Sniper et montrant le corps complet.",
+          "Détails du fusil effectivement utilisé par le Sniper ; le L33 Pike de la galerie Art Bully n’est pas assimilé à cette arme sans preuve.",
+          "Au moins une vue permettant de reconstruire les côtés et l’équipement caché en trois quarts.",
+          "La base centrale alien_base au commit b7aad70211333c4d71859cd3adf5756eae706e8f ne fournit pas de capture dédiée supplémentaire pour cette variante."
+        ]
+      }
+    },
+    {
+      "id": "fr_fte_synth_incinerator__three_quarter_east",
+      "subjectId": "fr_fte_synth_incinerator",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les textes du guide de lancement et de la mission Evacuate établissent la variante Incinerator, mais la photographie GameSpot est légendée Synth Heavy et aucune capture inspectée ne montre l’Incinerator complet avec son lance-flammes et ses réservoirs. Les pages candidates Neoseeker/AVPG n’étaient pas accessibles au téléchargement (HTTP403).",
+        "sourceUrls": [
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.neoseeker.com/aliens-fireteam-elite/walkthrough/Evacuate",
+          "https://www.neoseeker.com/aliens-fireteam-elite/walkthrough/Breach",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/"
+        ],
+        "missingEvidence": [
+          "Capture primaire identifiée de l’Incinerator de Fireteam Elite 2021, sans confusion avec Heavy ou Fireteam Elite 2.",
+          "Armure, casque, lance-flammes et attaches des réservoirs visibles.",
+          "Vue arrière ou latérale des réservoirs pour leur reconstruction et le choix d’un miroir éventuel.",
+          "La base centrale alien_base au commit b7aad70211333c4d71859cd3adf5756eae706e8f ne fournit pas de capture dédiée supplémentaire pour cette variante."
+        ]
+      }
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "A new primary official patch note confirms the original-game Crusher identity, but the new walkthrough image source could not be inspected (Neoseeker HTTP403). The existing Gamepressure screenshot remains the previously reviewed obstructed view. No new complete primary visual resolves the body, crest, limbs and tail.",
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/releasenotes/",
+          "https://www.neoseeker.com/aliens-fireteam-elite/walkthrough/Recon",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/search/zdf32b"
+        ],
+        "missingEvidence": [
+          "Complete readable primary image of the released FTE2021 Crusher.",
+          "Side or three-quarter anatomy with head crest, torso, all four limbs and tail sufficiently visible."
+        ]
+      }
+    },
+    {
+      "id": "fr_iso_facehugger__three_quarter_east",
+      "subjectId": "fr_iso_facehugger",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "The new location guide supplies encounter descriptions but no inspectable full-body Facehugger image in its retrieved content; its original Steam page reports the item removed. The previously inaccessible MobyGames and Isolation Wiki images were not retried. Search results still primarily expose the same egg-emergence screenshot and unrelated film/fan models. No new inspected complete game image.",
+        "sourceUrls": [
+          "https://steamsolo.com/guide/facehugger-locations-alien-isolation/",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=3537301769",
+          "https://blog.playstation.com/archive/2014/10/07/creative-assembly-brought-iconic-monster-life-alien-isolation"
+        ],
+        "missingEvidence": [
+          "Readable complete final-game Isolation Facehugger body and tail.",
+          "Overhead or oblique view showing the eight limb roots and proportions."
+        ]
+      }
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "The new original Chordian playthrough screenshot was downloaded and inspected, but shows the reactor structure and no usable view of a Hazard Joe. SuperSoluce chapter13 and the Xenopedia gallery could not be inspected through available public retrieval. The Jack Perry portfolio was not retried after its prior403. Costume, hood, hands and footwear remain insufficiently constrained.",
+        "sourceUrls": [
+          "https://blog.chordian.net/2016/01/12/alien-isolation/",
+          "https://www.supersoluce.com/soluce/alien-isolation/chapitre-13-consultation",
+          "https://avp.fandom.com/wiki/Working_Joe",
+          "https://sinhouse.artstation.com/projects/zlvVD"
+        ],
+        "missingEvidence": [
+          "Complete primary released-game Hazard/Industrial Joe costume, including hood, gloves and boots.",
+          "Readable side or three-quarter volume of this exact variant, not standard Joe or FTE Working Joe."
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 2,
+    "generatedOutputs": 2,
+    "blockedOutputs": 0,
+    "selectedPngs": 2,
+    "supersededOutputs": 0,
+    "rejectedQaOutputs": 0,
+    "deferredViews": 0,
+    "referenceDeferredViews": 5
+  }
+}

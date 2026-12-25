@@ -1,0 +1,1860 @@
+{
+  "version": 169,
+  "passed": true,
+  "method": "Actual view.mjs Extraction/Archives terrain, depth-sorted actors, weapons and field-FX pass on @napi-rs/canvas with decoded PNGs and traced native transforms.",
+  "fixtureReview": {
+    "idleDepthProbesSeparated": true,
+    "horizontalOffsets": [
+      -65,
+      65
+    ],
+    "verticalOffsets": [
+      -12,
+      12
+    ],
+    "reason": "Move the two existing depth probes away from each resting hero so its complete idle silhouette remains reviewable; runtime and attack fixtures are unchanged."
+  },
+  "reproduction": {
+    "command": "node scripts/render_characters_v169.mjs [output-directory]",
+    "dependency": "@napi-rs/canvas",
+    "dependencyResolution": "CODEX_PRIMARY_RUNTIME_NODE_MODULES or normal Node resolution"
+  },
+  "inputs": {
+    "baseCommit": "1e7af1d78674fe41b3b3af18d73e1fb4721b2d95",
+    "runtimeSources": [
+      {
+        "path": "prototype/view.mjs",
+        "sha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9"
+      },
+      {
+        "path": "prototype/core.mjs",
+        "sha256": "c115617faf157801b1d4dd3e63f5b41b016513b32cea7ab0b31c5898b3c00962"
+      },
+      {
+        "path": "prototype/field-cues.mjs",
+        "sha256": "82f7465a3a08a6c0ef478709d2a860bcd718c2716860853a5044bb0bd8c5364e"
+      },
+      {
+        "path": "prototype/hero-art-v168.mjs",
+        "sha256": "e8c060ea9fead514c0e61eee8fa3466aa3e5eec73870394913ecc9f99a670a41"
+      },
+      {
+        "path": "prototype/hero-art-v169.mjs",
+        "sha256": "b08d36d68603225962a25d369cf247ccde0d60831e895f22d77feb4f0823e04c"
+      },
+      {
+        "path": "prototype/marine.mjs",
+        "sha256": "80efab3b87627b026bb7d63ecae3873b17aa3daa1a024b0312678d049a10f6d6"
+      },
+      {
+        "path": "prototype/individual-sprites-v145.mjs",
+        "sha256": "0f8eb84f399712cc9057e47e02c40bd1ade80b4c6052cb2baf94060f94710107"
+      },
+      {
+        "path": "prototype/npc-art-v162.mjs",
+        "sha256": "ae32c9f498b0351aa8bf4610b865ebf30968c30a467e2d22a82c7272d3891096"
+      },
+      {
+        "path": "prototype/franchise-art.mjs",
+        "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+      },
+      {
+        "path": "prototype/field-fx.mjs",
+        "sha256": "1f791a0266b3619fe32ebc6a2dcb8fbd9ab9bccecd7791dc006b21155c9693df"
+      },
+      {
+        "path": "scripts/render_characters_v169.mjs",
+        "sha256": "3096bb7b7c3f4943204a061e36cd4220ea20cf9eca8a9576d881306588622ef7"
+      }
+    ]
+  },
+  "sourceAssets": [
+    {
+      "id": "arch_synth_2122__three_quarter_east",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_east.png",
+      "sha256": "9149159fd2419c5324991f3ec023d34ab59e20ace0fba7a223bad6ef3a0e8dfa"
+    },
+    {
+      "id": "arch_synth_2122__three_quarter_west",
+      "path": "assets/characters/individual_v169/arch_synth_2122__three_quarter_west.png",
+      "sha256": "94222391cc5f71523c84ee24451ecb857f3d2e042d8c55c9e67f9c8e94bcf1ad"
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_west",
+      "path": "assets/enemies/individual_v169/fr_mantis_neca_2016__three_quarter_west.png",
+      "sha256": "0fd927fef8308a2c55da3f9ef5b84942f26a8bcdeeb9de44eeef7c3e3ef5f150"
+    },
+    {
+      "id": "pnj_colon_survivant__three_quarter_east",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_east.png",
+      "sha256": "1d3f5842101430ba0d76db2a78e0ae38c69c330db631503a65d63069bd82ea34"
+    },
+    {
+      "id": "pnj_colon_survivant__three_quarter_west",
+      "path": "assets/characters/individual_v169/pnj_colon_survivant__three_quarter_west.png",
+      "sha256": "fdef1942e50b197547cb7518085bd7cbbb02d645cb8feaa4de535c0a46b059ee"
+    },
+    {
+      "id": "sergeant_apone__three_quarter_east",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_east.png",
+      "sha256": "2c1219114f99a8380892851bc110fc50246cf1415c2ddda7b7a4e953ae74fa6f"
+    },
+    {
+      "id": "sergeant_apone__three_quarter_west",
+      "path": "assets/characters/individual_v169/sergeant_apone__three_quarter_west.png",
+      "sha256": "412b5393e3eaeb979b1e115812f984c2b8d7c3b0d529b1cfe95536ec1b118bb5"
+    },
+    {
+      "id": "fr_mantis_neca_2016__three_quarter_east",
+      "path": "assets/enemies/individual_v155/fr_mantis_neca_2016__three_quarter_east.png",
+      "sha256": "8ad404959144472f59318a032e75788c86411da8a562b8b4c613e40c47b2026d"
+    }
+  ],
+  "checks": [
+    {
+      "subjectId": "sergeant_apone",
+      "file": "hero-apone-states.png",
+      "phase": "idle",
+      "side": "east",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [],
+        "enemies": [],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        }
+      },
+      "depthFixtures": [
+        {
+          "id": 1,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 175,
+          "y": 676
+        },
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 305,
+          "y": 700
+        }
+      ],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "34de557a54d53ad64e8d75b218438aa3c81826f5999f8e81e06f3bc9a2da7d32",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "sergeant_apone__three_quarter_east",
+        "projected": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "sergeant_apone__three_quarter_east",
+          "destination": [
+            -27.135159436113167,
+            -61.47644584310074,
+            66.2013422818792,
+            66.2013422818792
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": [
+          "rear existing enemy",
+          "hero",
+          "front existing enemy"
+        ],
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "sergeant_apone",
+      "file": "hero-apone-states.png",
+      "phase": "firing",
+      "side": "east",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": false,
+      "staged": {
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 330,
+            "y": 688,
+            "hp": 95,
+            "role": "actual auto-attack target"
+          }
+        ],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        }
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "7adf07a502d2dda5038350a8f34afda939eb346200328b94730ae687f86a3870",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "sergeant_apone__three_quarter_east",
+        "projected": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "sergeant_apone__three_quarter_east",
+          "destination": [
+            -27.135159436113167,
+            -61.47644584310074,
+            66.2013422818792,
+            66.2013422818792
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [
+          {
+            "op": "muzzle-core",
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 268.349365234375,
+              "f": 217.38169860839844
+            }
+          }
+        ],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "sergeant_apone",
+      "file": "hero-apone-states.png",
+      "phase": "firing",
+      "side": "west",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 150,
+            "y": 688,
+            "hp": 95,
+            "role": "actual auto-attack target"
+          }
+        ],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        }
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "ee551d70533edab63a169fccda584dbfa9428b9485ff26a50fac08317f7a7fae",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "sergeant_apone__three_quarter_west",
+        "projected": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "sergeant_apone__three_quarter_west",
+          "destination": [
+            -35.04991283110739,
+            -60.327263511178366,
+            60.55453239841177,
+            66.2615066778284
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [
+          {
+            "op": "muzzle-core",
+            "matrix": {
+              "a": -1,
+              "b": 0,
+              "c": 0,
+              "d": -1,
+              "e": 212.37420654296875,
+              "f": 217.31463623046875
+            }
+          }
+        ],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "sergeant_apone",
+      "file": "hero-apone-states.png",
+      "phase": "past-shot",
+      "side": "east",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 330,
+            "y": 688,
+            "hp": 95,
+            "role": "actual auto-attack target"
+          }
+        ],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "postShotObserverMove": {
+          "x": 6,
+          "y": 2,
+          "marineHeading": 3.141592653589793
+        }
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 236.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "b748123b41f65682a480fe5f9ed5380682b05a1d95c9067dab01d558551758c8",
+      "crop": {
+        "x": 141,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "sergeant_apone__three_quarter_west",
+        "projected": {
+          "x": 246,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "sergeant_apone__three_quarter_west",
+          "destination": [
+            -35.04991283110739,
+            -60.327263511178366,
+            60.55453239841177,
+            66.2615066778284
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 246,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 246,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [
+          {
+            "op": "muzzle-core",
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 1,
+              "e": 268.349365234375,
+              "f": 216.2345428466797
+            }
+          }
+        ],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "sergeant_apone",
+      "file": "hero-apone-states.png",
+      "phase": "reload",
+      "side": "west",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [
+          {
+            "reload": true
+          }
+        ],
+        "enemies": [],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "magazineBefore": 0
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "2a954fb1364da6de66d11d5bc99089d5f0fe102fd1006b5c9c06e965ef5b41a3",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "sergeant_apone__three_quarter_west",
+        "projected": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "sergeant_apone__three_quarter_west",
+          "destination": [
+            -35.04991283110739,
+            -60.327263511178366,
+            60.55453239841177,
+            66.2615066778284
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "arch_synth_2122",
+      "file": "hero-synth2122-states.png",
+      "phase": "idle",
+      "side": "east",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [],
+        "enemies": [],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        }
+      },
+      "depthFixtures": [
+        {
+          "id": 1,
+          "type": "fr_joe_hazard",
+          "side": "rear",
+          "x": 175,
+          "y": 676
+        },
+        {
+          "id": 2,
+          "type": "fr_joe_hazard",
+          "side": "front",
+          "x": 305,
+          "y": 700
+        }
+      ],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "cc77f56867c970221fa6a63bbf52cfe1ded9f26141e3136ad0cf9729602d5b8b",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_synth_2122__three_quarter_east",
+        "projected": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_synth_2122__three_quarter_east",
+          "destination": [
+            -15.475980048557993,
+            -62.86142687349526,
+            45.604039049563696,
+            68.40605857434554
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": [
+          "rear existing enemy",
+          "hero",
+          "front existing enemy"
+        ],
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "arch_synth_2122",
+      "file": "hero-synth2122-states.png",
+      "phase": "moving",
+      "side": "west",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [
+          {
+            "x": -1
+          },
+          {
+            "x": -1
+          },
+          {
+            "x": -1
+          }
+        ],
+        "enemies": [],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        }
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "a2e07bc2aaeb711d14cd462f372baa48f01b7433886f1f80591a1f01e5e8e44f",
+      "crop": {
+        "x": 126,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_synth_2122__three_quarter_west",
+        "projected": {
+          "x": 231,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_synth_2122__three_quarter_west",
+          "destination": [
+            -29.98242521438323,
+            -59.834113109517695,
+            44.62500497024481,
+            66.93750745536721
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 231,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 231,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "arch_synth_2122",
+      "file": "hero-synth2122-states.png",
+      "phase": "discharge",
+      "side": "east",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 280,
+            "y": 688,
+            "hp": 95,
+            "role": "actual auto-attack target"
+          }
+        ],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "movementHeadingBefore": 3.141592653589793
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "361b442697146f2d4af7cfa8f7da624c50e0f9622276ee33a338f5bda672d00b",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_synth_2122__three_quarter_east",
+        "projected": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_synth_2122__three_quarter_east",
+          "destination": [
+            -15.475980048557993,
+            -62.86142687349526,
+            45.604039049563696,
+            68.40605857434554
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [
+          {
+            "op": "ground-prod",
+            "arc": [
+              240,
+              688,
+              64,
+              -1.1,
+              1.1
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 0.5735764503479004,
+              "e": 0,
+              "f": -134.50367736816406
+            }
+          }
+        ],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": 0,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "arch_synth_2122",
+      "file": "hero-synth2122-states.png",
+      "phase": "discharge",
+      "side": "west",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 200,
+            "y": 688,
+            "hp": 95,
+            "role": "actual auto-attack target"
+          }
+        ],
+        "removed": [],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "movementHeadingBefore": 0
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "c0c1799e85aa8befe76cdd45616312b772b2ad86e2508983b8f35f03f98c21f1",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_synth_2122__three_quarter_west",
+        "projected": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_synth_2122__three_quarter_west",
+          "destination": [
+            -29.98242521438323,
+            -59.834113109517695,
+            44.62500497024481,
+            66.93750745536721
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [
+          {
+            "op": "ground-prod",
+            "arc": [
+              240,
+              688,
+              64,
+              2.041592653589793,
+              4.241592653589793
+            ],
+            "matrix": {
+              "a": 1,
+              "b": 0,
+              "c": 0,
+              "d": 0.5735764503479004,
+              "e": 0,
+              "f": -134.50367736816406
+            }
+          }
+        ],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": 3.141592653589793,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "arch_synth_2122",
+      "file": "hero-synth2122-states.png",
+      "phase": "expired",
+      "side": "east",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "inputs": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 280,
+            "y": 688,
+            "hp": 95,
+            "role": "actual auto-attack target"
+          }
+        ],
+        "removed": [
+          1
+        ],
+        "initialSupport": {
+          "x": 240,
+          "y": 688
+        },
+        "movementHeadingBefore": 3.141592653589793
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "46d8f1367d6834de9cc14d055f36365a6b24ea3f4c10566d1c8dbf5a0e80d042",
+      "crop": {
+        "x": 135,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "arch_synth_2122__three_quarter_west",
+        "projected": {
+          "x": 240,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "arch_synth_2122__three_quarter_west",
+          "destination": [
+            -29.98242521438323,
+            -59.834113109517695,
+            44.62500497024481,
+            66.93750745536721
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 240,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 240,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "pnj_colon_survivant",
+      "file": "colon-rescue-states.png",
+      "phase": "waiting",
+      "side": "east",
+      "mission": "mission_extract",
+      "seed": 2,
+      "reducedEffects": true,
+      "staged": {
+        "nativeNpc": {
+          "x": 976,
+          "y": 240
+        },
+        "observerMoves": [
+          {
+            "x": 1076,
+            "y": 240
+          }
+        ],
+        "calls": [],
+        "enemies": []
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 626,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "e9f55b5dbeb61851897c04fc5db33a1a2df6349b608bcddf2a89e0e7781ce38f",
+      "crop": {
+        "x": 245,
+        "y": 18,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_colon_survivant__three_quarter_east",
+        "projected": {
+          "x": 350,
+          "y": 137.65834472425104
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_colon_survivant__three_quarter_east",
+          "destination": [
+            -20.59146584244944,
+            -60.93121250362733,
+            45.44323496264704,
+            68.16485244397056
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 350,
+            "f": 137.65835571289062
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 350,
+            "y": 137.65835571289062
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "pnj_colon_survivant",
+      "file": "colon-rescue-states.png",
+      "phase": "following",
+      "side": "west",
+      "mission": "mission_extract",
+      "seed": 2,
+      "reducedEffects": true,
+      "staged": {
+        "nativeNpc": {
+          "x": 976,
+          "y": 240
+        },
+        "observerMoves": [
+          {
+            "x": 876,
+            "y": 240
+          },
+          {
+            "x": 966,
+            "y": 240
+          },
+          {
+            "x": 876,
+            "y": 240
+          }
+        ],
+        "calls": [
+          "lot3PnjStep: nearby contact"
+        ],
+        "enemies": []
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 426,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "b3fc857542525d76217810358d5f4301826bc65b11003bef1874968d233a405f",
+      "crop": {
+        "x": 445,
+        "y": 18,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "pnj_colon_survivant__three_quarter_west",
+        "projected": {
+          "x": 550,
+          "y": 137.65834472425104
+        },
+        "usefulHeight": 62.92822966507178,
+        "body": {
+          "op": "drawImage",
+          "id": "pnj_colon_survivant__three_quarter_west",
+          "destination": [
+            -22.37448165869219,
+            -60.48102073365232,
+            44.74896331738438,
+            67.12344497607657
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 550,
+            "f": 137.65835571289062
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 550,
+            "y": 137.65835571289062
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "PNJ"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "pnj_colon_survivant",
+      "file": "colon-rescue-states.png",
+      "phase": "lost",
+      "side": "east",
+      "mission": "mission_extract",
+      "seed": 2,
+      "reducedEffects": true,
+      "staged": {
+        "nativeNpc": {
+          "x": 976,
+          "y": 240
+        },
+        "observerMoves": [
+          {
+            "x": 1076,
+            "y": 240
+          },
+          {
+            "x": 986,
+            "y": 240
+          },
+          {
+            "x": 1076,
+            "y": 240
+          }
+        ],
+        "calls": [
+          "lot3PnjStep: nearby contact",
+          "lot3PnjStep: fatal contact"
+        ],
+        "enemies": [
+          {
+            "id": 1,
+            "type": "fr_joe_hazard",
+            "x": 977,
+            "y": 240
+          }
+        ],
+        "healthBefore": 1,
+        "removed": [
+          1
+        ]
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 626,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "0bec0a9dc1f4600ec61f7442a2446f7f2b5e2c489c635ee6f18b63b6d48b8022",
+      "crop": {
+        "x": 245,
+        "y": 18,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": null,
+        "projected": {
+          "x": 350,
+          "y": 137.65834472425104
+        },
+        "usefulHeight": null,
+        "body": null,
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "PERDU"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "pnj_colon_survivant",
+      "file": "colon-rescue-states.png",
+      "phase": "saved",
+      "side": "west",
+      "mission": "mission_extract",
+      "seed": 2,
+      "reducedEffects": true,
+      "staged": {
+        "nativeNpc": {
+          "x": 976,
+          "y": 240
+        },
+        "observerMoves": [
+          {
+            "x": 876,
+            "y": 240
+          },
+          {
+            "x": 966,
+            "y": 240
+          },
+          {
+            "x": 876,
+            "y": 240
+          },
+          {
+            "x": 1740,
+            "y": 656
+          }
+        ],
+        "calls": [
+          "lot3PnjStep: nearby contact",
+          "lot3PnjExtract"
+        ],
+        "enemies": [],
+        "extractionPlacement": {
+          "x": 1840,
+          "y": 656
+        },
+        "bonus": 500
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 1148,
+        "oy": 202.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "e13a535fa900c1425951d35eb63a7fea3552785e2907ef027e25db8b4ae226b1",
+      "crop": {
+        "x": 587,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": null,
+        "projected": {
+          "x": 692,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": null,
+        "body": null,
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "fr_mantis_neca_2016",
+      "file": "mantis-directions.png",
+      "phase": "idle",
+      "side": "east",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "injectedCollectorProbe": {
+          "id": 1,
+          "type": "fr_mantis_neca_2016",
+          "x": 150,
+          "y": 688
+        },
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        }
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "2b11a355f5b0ee57705f97d3ca6db21f2cee4404feed4df21c004ea32524e5ed",
+      "crop": {
+        "x": 45,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "fr_mantis_neca_2016__three_quarter_east",
+        "projected": {
+          "x": 150,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 59.092176607281175,
+        "body": {
+          "op": "drawImage",
+          "id": "fr_mantis_neca_2016__three_quarter_east",
+          "destination": [
+            -25.6,
+            -58.26776142525174,
+            64,
+            60.38109992254066
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 150,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 150,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "fr_mantis_neca_2016",
+      "file": "mantis-directions.png",
+      "phase": "idle",
+      "side": "west",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "injectedCollectorProbe": {
+          "id": 1,
+          "type": "fr_mantis_neca_2016",
+          "x": 330,
+          "y": 688
+        },
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        }
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "fcf2d982a7e24ee25cb8df40c2712e7b839afa83e33a73075f2ef1598ad1f0b3",
+      "crop": {
+        "x": 225,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": "fr_mantis_neca_2016__three_quarter_west",
+        "projected": {
+          "x": 330,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": 59.092176607281175,
+        "body": {
+          "op": "drawImage",
+          "id": "fr_mantis_neca_2016__three_quarter_west",
+          "destination": [
+            -30.2258668348665,
+            -57.53839710733622,
+            60.88873415409252,
+            60.88873415409251
+          ],
+          "matrix": {
+            "a": 1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 330,
+            "f": 260.116943359375
+          },
+          "alpha": 1,
+          "pivot": {
+            "x": 330,
+            "y": 260.116943359375
+          },
+          "rasterCache": true
+        },
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    },
+    {
+      "subjectId": "fr_mantis_neca_2016",
+      "file": "mantis-directions.png",
+      "phase": "failed",
+      "side": "west",
+      "mission": "mission_salvage",
+      "seed": 169,
+      "reducedEffects": true,
+      "staged": {
+        "injectedCollectorProbe": {
+          "id": 1,
+          "type": "fr_mantis_neca_2016",
+          "x": 330,
+          "y": 688
+        },
+        "nativePlayer": {
+          "x": 240,
+          "y": 688
+        }
+      },
+      "depthFixtures": [],
+      "camera": {
+        "ox": 0,
+        "oy": 234.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "saveUnchanged": true,
+      "resumedUnchanged": true,
+      "saveHash": "fcf2d982a7e24ee25cb8df40c2712e7b839afa83e33a73075f2ef1598ad1f0b3",
+      "crop": {
+        "x": 225,
+        "y": 140,
+        "width": 210,
+        "height": 170
+      },
+      "detail": {
+        "id": null,
+        "projected": {
+          "x": 330,
+          "y": 260.1169138851994
+        },
+        "usefulHeight": null,
+        "body": null,
+        "depthOrder": null,
+        "flashes": [],
+        "groundArcs": [],
+        "labels": [
+          "À SECOURIR"
+        ],
+        "primaryMeleeHeading": null,
+        "staticPose": true
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "subjectId": "sergeant_apone",
+      "side": "east",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "93ef89b31836342aede8e035afebed376b595df2ce83590bb3ad7951306c3758",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "8dc94b9885da7d01188ae166f6f80ffbb4c3559948a22f2e2e34e3221387b49c",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "93ef89b31836342aede8e035afebed376b595df2ce83590bb3ad7951306c3758",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "8dc94b9885da7d01188ae166f6f80ffbb4c3559948a22f2e2e34e3221387b49c",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "sergeant_apone",
+      "side": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "8465ad6686d73f3bf4dfb7746de5f6988151c193ea177b4cf3bdcd8c224cf7e0",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "a6a9bcdc48093777fd3dc373367aa0b763e4938c9a2e6790994741ff15b0eec5",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "8465ad6686d73f3bf4dfb7746de5f6988151c193ea177b4cf3bdcd8c224cf7e0",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "a6a9bcdc48093777fd3dc373367aa0b763e4938c9a2e6790994741ff15b0eec5",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "arch_synth_2122",
+      "side": "east",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "5ea1c538d54d36221b56609040ed044eec39f9d28ebd18c6ca6b7553aad79fce",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "8c851f952f91d08dcb3925d0c57fa6faa6f653ee95686929c79a8985aa7945e9",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "5ea1c538d54d36221b56609040ed044eec39f9d28ebd18c6ca6b7553aad79fce",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "8c851f952f91d08dcb3925d0c57fa6faa6f653ee95686929c79a8985aa7945e9",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "arch_synth_2122",
+      "side": "west",
+      "cameraUnchanged": true,
+      "failedRestoresPendingPixels": true,
+      "recoveredRestoresReadyPixels": true,
+      "frames": [
+        {
+          "mode": "pending",
+          "hash": "5ea973084b9695a27750061008485f6772cec177ef19aaa323306d02242b6771",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "1426c2e4361bbb919542fd7c212ff4339c83297e6fc53244a120bf70982df687",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "failed",
+          "hash": "5ea973084b9695a27750061008485f6772cec177ef19aaa323306d02242b6771",
+          "bodyCount": 0,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        },
+        {
+          "mode": "ready",
+          "hash": "1426c2e4361bbb919542fd7c212ff4339c83297e6fc53244a120bf70982df687",
+          "bodyCount": 1,
+          "camera": {
+            "ox": 0,
+            "oy": 234.5,
+            "W": 900,
+            "H": 520,
+            "sy": 0.573576436351046
+          }
+        }
+      ]
+    }
+  ],
+  "files": [
+    "hero-apone-states.png",
+    "hero-synth2122-states.png",
+    "colon-rescue-states.png",
+    "mantis-directions.png"
+  ],
+  "limits": [
+    "Native staged snapshots; no browser, network, mobile performance or human playtest.",
+    "Seven new PNGs are static authored flanks. They do not provide locomotion, reloading, death or melee-strike animation, eight directions or measured 3D geometry.",
+    "Two existing heroes opt in only with their painted primary kits. Other kits and loading failures keep the existing fallback renderers.",
+    "The cattle prod is baked into the synthetic body. Only its own attributed live primary effect temporarily chooses the attack-facing flank; support, old or restored effects never infer an owner. The arc, damage, stun, range, timing and player movement heading keep the existing simulation.",
+    "The M41A visual muzzle follows the measured socket of the emitted body flank and world position. Existing projectiles still use the ground-plane trajectory; no arbitrary-angle ballistic-to-barrel alignment is certified.",
+    "Hero positions begin at native Archives spawns. Attack targets, depth probes, empty magazine and the post-shot observer move are declared fixture inputs; firing, melee, movement, reload and effect expiry call core.step.",
+    "The colon spawns naturally for Extraction seed 2. Observer moves, one-hit health and placement at the extraction point are declared fixtures. Rescue, loss and one-time bonus call the existing PNJ rules. The fatal probe is removed for legibility.",
+    "Mantis contacts are deliberately placed in Archives to inspect the existing identity. These frames do not claim a naturally reached spawn or change its 300-second eligibility.",
+    "Unrelated HUD, darkness, pickups, shoulder lamp, sentries and input loop are not exercised. Camera elevation, on-screen stature and foot anchors are visual estimates, not canonical measured dimensions."
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "version": 153,
+  "date": "2026-12-13",
+  "baseCommit": "6e3bda5b148c92f16dc982c5b607467e2b2706c8",
+  "reviewer": "v153_reference_audit",
+  "method": "Direct visual inspection of both original generator PNGs and five reference images, then full alpha histogram/threshold bounds and selected surrounding RGBA samples. Both runtime PNG hashes were previously matched to their original outputs and manifest hashes. Final independent visual inspection now includes all three parent-assembled native projection, world and gallery composite proof sheets. No sprite pixels were edited and no live browser/play session was inspected.",
+  "reviewScope": {
+    "originalPngs": 2,
+    "sourceImages": 5,
+    "assembledProofSheets": 3,
+    "newSpriteRuntimeFilesMatched": true,
+    "lightDarkCompositeInspection": false,
+    "liveBrowserInspection": false,
+    "photogrammetricCalibration": false,
+    "formalArtisticApproval": false,
+    "nativeCompositedProofsInspected": true,
+    "lightDarkCompositeNote": "The supplied native dark-grid/world/checkerboard proofs were inspected; a separate paired white/dark-background stress sheet was not created or claimed."
+  },
+  "proofSheets": [
+    {
+      "path": "docs/art/v153/projection-creatures.png",
+      "sha256": "338d9a79ae0873281ff13d6c0c6fcf1469b4e8e5dbb1440b53d6bd07ed5bc27c",
+      "dimensions": [
+        1600,
+        1034
+      ],
+      "visuallyInspected": true,
+      "observations": [
+        "Both selected V153 sprites are complete, upright and readable at the same collision radius10 with widthFactor4.0. Their original aspect ratios are preserved relative to the projected ground grid.",
+        "Joe and Ash ground markers lie between their projected soles; both figures read as standing on the grid, with complete feet and no material clipping.",
+        "The historical dorsal comparison is visibly a different pose and remains labelled historical. Joe holds an old tool in that comparator; the new source-supported V153 view correctly keeps empty hands.",
+        "The35-degree text records the requested projection, not a calibrated measurement of the painted anatomy. No metric1:1 conformity is inferred."
+      ]
+    },
+    {
+      "path": "docs/art/v153/projection-world.png",
+      "sha256": "c4e8f1361a96568f21a26e1362b6b4c14df57aa984c9cec234d7857d654c1c66",
+      "dimensions": [
+        1860,
+        780
+      ],
+      "visuallyInspected": true,
+      "observations": [
+        "Both projections show the same controlled scene. The selected Joe and Ash bodies remain fully visible at gameplay scale, without overlapping each other.",
+        "In the three-quarter panel both figures stand over their ground markers and retain comparable adult humanoid scale. No opaque halo/background rectangle appears around either body.",
+        "This is a native Canvas fixture of the expedition renderer, not a played session, a browser capture, or proof that these characters were added to new natural encounter pools."
+      ]
+    },
+    {
+      "path": "docs/art/v153/gallery-oblique.png",
+      "sha256": "621c14112588181abca05e94e5316100e100494212cd6f81c17706f1d434cd40",
+      "dimensions": [
+        1280,
+        564
+      ],
+      "visuallyInspected": true,
+      "observations": [
+        "Both originals are rendered completely over the gallery checkerboard, including hands and both shoes. No opaque or smoky colour halo remains around the silhouettes in this composite.",
+        "Joe retains the orange hood, dark work bib and empty-hand rest pose. Ash retains the light-blue work uniform, white undersleeves and the anatomical-right shoulder patch.",
+        "The gallery preserves aspect ratio and original authored direction. Its display size is an inspection layout, not a metric gameplay size measurement.",
+        "The sheet explicitly identifies native Canvas and DOM-test adapters and states that it is not a browser screenshot."
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "fr_fte_working_joe__three_quarter_east",
+      "subjectId": "fr_fte_working_joe",
+      "path": "assets/enemies/individual_v153/fr_fte_working_joe__three_quarter_east.png",
+      "sha256": "5c69578854e0a68352554daf7ddc9470a29e62540e3a5cf4072b4992b08a120a",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alpha32Bounds": [
+        246,
+        13,
+        731,
+        1528
+      ],
+      "selectedAttemptId": "fr_fte_working_joe__three_quarter_east:1",
+      "anchor": [
+        0.455,
+        0.965
+      ],
+      "widthFactor": 4.0,
+      "mirrorSafe": true,
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "decision": "usable_geometry_review_pending",
+      "originalQaReviewer": "v153_reference_audit",
+      "generationAndReviewIndependence": "Generated by another agent; source captures and received original PNG visually inspected independently. No claim of independent artistic certification.",
+      "sourceUrls": [
+        "https://www.focus-entmt.com/fr/games/aliens-fireteam-elite",
+        "https://arstechnica.com/gaming/2021/08/aliens-fireteam-elite-review-finally-co-op-action-worthy-of-this-franchise/",
+        "https://www.aliensfireteamelite.com/en/",
+        "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "https://cdn.focus-home.com/fhi-fastforward-admin/resources/games/aliens-fireteam/images/17032021_92f92ee9f38c4bc78440ee274664eb73.png",
+        "https://cdn.arstechnica.net/wp-content/uploads/2021/08/20210816113650_1-2048x1152.jpg"
+      ],
+      "sourceImagesInspected": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v153/root/17032021_92f92ee9f38c4bc78440ee274664eb73.png",
+          "sha256": "5d8e2877cab0c7926e91882ff283f051e69a52c027d05ca0fd1a6151e9e2e056",
+          "visuallyInspected": true,
+          "role": "official Focus game capture, two Joes at rear right",
+          "scope": "Released Fireteam Elite appearance; figures small, dim and partly occluded"
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v153/root/20210816113650_1-2048x1152.jpg",
+          "sha256": "ca7302cf8cad43f08e48c05e5f4981e6a87c1d48470f984a3e0506fb7831276f",
+          "visuallyInspected": true,
+          "role": "Ars game capture, stationary Joes in right stasis alcoves",
+          "scope": "Released Fireteam Elite appearance; figures small, dim and partly occluded"
+        }
+      ],
+      "checks": {
+        "identity": {
+          "result": "consistent_at_available_reference_resolution",
+          "observed": "Pale synthetic face, close orange hood, orange sleeves and dark industrial bib/overalls match both game captures. No Isolation Hazard substitution is claimed."
+        },
+        "costume": {
+          "result": "broad_forms_supported_details_reconstructed",
+          "observed": "Dark shoulder straps and torso bib, muted yellow chest rectangle, orange outer garment, dark gloves and lower work clothing. Source figures too small/dark to verify every seam, buckle, shoulder reinforcement, pocket and boot detail."
+        },
+        "pose": {
+          "result": "pass",
+          "observed": "Upright idle/rest stance; two empty hands alongside thighs, no weapon or tool. Broadly matches stationary source Joes."
+        },
+        "anatomyAndProportions": {
+          "result": "visually_coherent_not_metric_verified",
+          "observed": "Single head and torso; two distinct arms, hands, legs and boots. No obvious duplicate limb, merged arm or missing foot. Adult humanlike proportions are coherent but exact ratios cannot be certified from the distant references."
+        },
+        "perspective": {
+          "result": "pass_with_reconstruction_limit",
+          "observed": "Front three-quarter view facing image right with modest elevation; chest front, side of body and upper boot surfaces readable. No calibrated camera angle available in sources."
+        },
+        "groundContact": {
+          "result": "pass",
+          "observed": "Two complete soles; nearer left-image boot ends lower than farther right-image boot, coherent with projected ground plane. Proposed anchor lies between their projected contact regions."
+        },
+        "transparency": {
+          "result": "pass_with_low_alpha_edge_residue",
+          "alphaExtrema": [
+            0,
+            254
+          ],
+          "boundsAlphaGreater32": [
+            246,
+            13,
+            731,
+            1528
+          ],
+          "transparentPixelCount": 1114443,
+          "lowAlpha1to32PixelCount": 19009,
+          "observed": "Apparent warm halo in raw preview corresponds to hidden RGB at sampled surrounding points, all alpha0. No opaque background panel. Pixels with alpha1..32 exist and are not assumed all invisible. Alpha maximum254 is a minor technical characteristic, not an observed blocking defect.",
+          "samples": [
+            {
+              "xy": [
+                150,
+                600
+              ],
+              "rgba": [
+                27,
+                15,
+                5,
+                0
+              ]
+            },
+            {
+              "xy": [
+                200,
+                500
+              ],
+              "rgba": [
+                45,
+                26,
+                11,
+                0
+              ]
+            },
+            {
+              "xy": [
+                750,
+                700
+              ],
+              "rgba": [
+                61,
+                43,
+                30,
+                0
+              ]
+            },
+            {
+              "xy": [
+                800,
+                1100
+              ],
+              "rgba": [
+                1,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                480,
+                50
+              ],
+              "rgba": [
+                158,
+                93,
+                43,
+                253
+              ]
+            }
+          ],
+          "compositedPreviewInspected": true,
+          "inspectionScope": "Original source/result previews and alpha data reviewed first. Subsequently inspected all three supplied native projection, world and checkerboard gallery composites; no visible opaque halo or rectangle observed. Separate paired white/dark stress composites were not inspected."
+        },
+        "framing": {
+          "result": "pass_tight_bottom_margin",
+          "observed": "Head and both boots retained. Alpha>32 silhouette spans y13..1527, leaving a small bottom margin; verify sprite scaling does not clip the nearer boot."
+        }
+      },
+      "limitations": [
+        "Generated microdetail and lighting remain interpretive.",
+        "Back geometry, precise leg garment construction and footwear not securely established by the available source pixels.",
+        "No canonical colorimetric, metric, camera-angle or animation-cycle certification.",
+        "V145 dorsal is not a canonical reference, was not modified and its different shoulder/tool details were not used to reject this source-supported empty-hand view.",
+        "Primary publisher screenshot and original game capture constrain the orange hood, pale hairless face and dark utility bib; tiny facial and costume details remain reconstructed.",
+        "The sources partly conceal the legs, boots, back and sides. Generated seams, shoulder fabric reinforcements, trousers and footwear are conservative estimates, not measured game geometry.",
+        "Historical V145 dorsal includes heavy shoulder pieces, a large S marking and an interpreted tool. It was inspected for comparison but deliberately not used as a canonical image input; cross-view costume agreement remains open.",
+        "Static unarmed maintenance standby pose follows the docking reference. It does not depict a wrench attack or provide a complete movement cycle.",
+        "Three-quarter view facing right and slightly toward camera; 35 degrees above ground was requested, not geometrically measured from a 3D model.",
+        "Full silhouette is inside the canvas, with tight 13px top and 8px bottom alpha>=32 margins. Background RGB is hidden by alpha0; original PNG is not retouched.",
+        "Ground anchor and width factor4 are visual game presentation estimates. Horizontal mirror is allowed for this unarmed pose without a readable asymmetric insignia.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles.",
+        "Native fixture inspection confirms the selected visual presentation at configured scale; no live play session or official metric calibration was performed."
+      ],
+      "nativeProofFindings": {
+        "completeSilhouette": true,
+        "coherentGroundContact": true,
+        "coherentRelativeScale": true,
+        "opaqueHaloObserved": false,
+        "fixtureOnly": true
+      }
+    },
+    {
+      "id": "fr_ash__three_quarter_east",
+      "subjectId": "fr_ash",
+      "path": "assets/enemies/individual_v153/fr_ash__three_quarter_east.png",
+      "sha256": "acad858f37881323c8d2bc864a38903a75998aa21c7819c5eb50ab612f0daf44",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alpha32Bounds": [
+        221,
+        25,
+        761,
+        1520
+      ],
+      "selectedAttemptId": "fr_ash__three_quarter_east:1",
+      "anchor": [
+        0.49,
+        0.95
+      ],
+      "widthFactor": 4.0,
+      "mirrorSafe": false,
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "decision": "usable_geometry_review_pending",
+      "originalQaReviewer": "v153_reference_audit",
+      "generationAndReviewIndependence": "Generated by another agent; source captures and received original PNG visually inspected independently. No claim of independent artistic certification.",
+      "sourceUrls": [
+        "https://www.20thcenturystudios.com/movies/alien",
+        "https://www.oafe.net/yo/necaalash.php",
+        "https://propstoreauction.com/lot-details/index/catalog/347/lot/112698",
+        "https://lumiere-a.akamaihd.net/v1/images/ac-0406_22df78d6.jpeg?region=1,0,1298,730",
+        "https://www.oafe.net/yo/art/necaalash1.jpg"
+      ],
+      "sourceImagesInspected": [
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v153/sources/ash_studio_console.jpeg",
+          "sha256": "379a96d7c4448fd18a71671a58debe28c585912d6ea18e3b2ed444d6a03dbc8f",
+          "role": "primary studio film still; Ash front left, upper costume",
+          "visuallyInspected": true
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v153/sources/ash_studio_table.jpeg",
+          "sha256": "f6b4d72f9729f7258f9230ef3b78e9e72456f75e35119c795877484399ed77cc",
+          "role": "primary studio film still; Ash behind Parker, upper costume",
+          "visuallyInspected": true
+        },
+        {
+          "path": "/workspace/scratch/ef05ec11f48c/references_v153/sources/ash_neca_review_front.jpg",
+          "sha256": "e31fecadadf996c22427e221444c5d1d9766adbb69f67b580775bc9158f46e23",
+          "role": "secondary licensed figure photograph, full-body clothing guide; not film geometry",
+          "visuallyInspected": true
+        }
+      ],
+      "checks": {
+        "identity": {
+          "result": "visually_consistent_reconstructed_likeness",
+          "observed": "Short dark hair, receding hairline and mature human face broadly consistent with the named Ash reference; exact likeness remains reconstructed."
+        },
+        "costume": {
+          "result": "consistent_broad_design",
+          "observed": "Blue-grey short-sleeve work uniform over white undersleeves, dark red pocket/collar piping, dark belt, trousers with quilted knees and light shoes. Upper outfit is supported by primary stills; lower-body construction and footwear are chiefly supported by secondary figure photo."
+        },
+        "poseAndLimbs": {
+          "result": "pass",
+          "observed": "Upright empty-hand rest pose; one head, two distinct arms and hands, two legs and two complete feet. No obvious duplication, limb merger or missing contact region."
+        },
+        "perspective": {
+          "result": "pass_reconstructed_angle",
+          "observed": "Elevated front three-quarter view facing image right. Chest front, anatomical right shoulder and top shoe surfaces visible; no exact camera calibration from supplied references."
+        },
+        "contact": {
+          "result": "pass",
+          "observed": "Near left-image boot ends lower than far right-image boot, coherent with projected ground plane. Soles are complete and not materially clipped."
+        },
+        "patchSide": {
+          "result": "asymmetrical_no_mirroring",
+          "observed": "Generated NOSTROMO patch is on anatomical right upper arm, which is on image left in this view. Mirroring would put patch and readable lettering on wrong side."
+        },
+        "alpha": {
+          "result": "pass_with_minor_low_alpha_residue",
+          "alphaExtrema": [
+            0,
+            254
+          ],
+          "boundsAlphaGreater32": [
+            221,
+            25,
+            761,
+            1520
+          ],
+          "transparentPixelCount": 1078518,
+          "lowAlpha1to32PixelCount": 20646,
+          "observed": "Raw preview glow lies in hidden RGB at sampled surrounding positions, all alpha0; no opaque background panel observed. Alpha1..32 residue exists near edges and should not be described as universally zero.",
+          "samples": [
+            {
+              "xy": [
+                100,
+                600
+              ],
+              "rgba": [
+                23,
+                24,
+                23,
+                0
+              ]
+            },
+            {
+              "xy": [
+                180,
+                600
+              ],
+              "rgba": [
+                75,
+                76,
+                77,
+                0
+              ]
+            },
+            {
+              "xy": [
+                190,
+                1000
+              ],
+              "rgba": [
+                34,
+                29,
+                27,
+                0
+              ]
+            },
+            {
+              "xy": [
+                800,
+                700
+              ],
+              "rgba": [
+                81,
+                68,
+                60,
+                0
+              ]
+            },
+            {
+              "xy": [
+                800,
+                1200
+              ],
+              "rgba": [
+                7,
+                7,
+                8,
+                0
+              ]
+            },
+            {
+              "xy": [
+                500,
+                1500
+              ],
+              "rgba": [
+                96,
+                92,
+                85,
+                0
+              ]
+            }
+          ],
+          "compositedPreviewInspected": true,
+          "inspectionScope": "Original source/result previews and alpha data reviewed first. Subsequently inspected all three supplied native projection, world and checkerboard gallery composites; no visible opaque halo or rectangle observed. Separate paired white/dark stress composites were not inspected."
+        }
+      },
+      "limitations": [
+        "Exact actor likeness, patch micrographic, name tag, fabric weave and wear reconstructed.",
+        "Blue hue depends on very different source lighting; no colorimetric certification.",
+        "Secondary figure supports lower costume but cannot establish full film geometry 1:1.",
+        "V145 dorsal not used as canonical geometry and not modified.",
+        "Deux photogrammes officiels contraignent le visage et le haut du costume ; les jambes et chaussures sont complétées d’après une figurine NECA secondaire, non d’après un photogramme entier.",
+        "La pose debout trois quarts et les faces cachées du vêtement sont reconstruites ; les coutures, écussons fins et ressemblance exacte ne sont pas certifiés.",
+        "Le dorsal V145 n’est fourni que pour la continuité de palette et de matériaux ; ce dessin généré historique n’est pas une source canonique.",
+        "Caméra à 35 degrés au-dessus du sol demandée mais non mesurée sur un modèle 3D. Corps, mains et semelles entiers.",
+        "Écusson Nostromo latéralisé au bras droit : miroir horizontal interdit ; seule la direction Est est dessinée.",
+        "Une pose statique générée, sans cycle complet ni certification 1:1, reste GENERATED_REVIEW_PENDING.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles.",
+        "Native fixture inspection confirms the selected visual presentation at configured scale; no live play session or official metric calibration was performed."
+      ],
+      "nativeProofFindings": {
+        "completeSilhouette": true,
+        "coherentGroundContact": true,
+        "coherentRelativeScale": true,
+        "opaqueHaloObserved": false,
+        "fixtureOnly": true
+      }
+    }
+  ],
+  "attemptDisposition": {
+    "selectedGeneratedImages": 2,
+    "deferredReferenceGaps": [
+      {
+        "id": "fr_fte_synth_sniper__three_quarter_east",
+        "subjectId": "fr_fte_synth_sniper",
+        "status": "deferred_reference_gap",
+        "attempted": false,
+        "path": null
+      },
+      {
+        "id": "fr_fte_synth_incinerator__three_quarter_east",
+        "subjectId": "fr_fte_synth_incinerator",
+        "status": "deferred_reference_gap",
+        "attempted": false,
+        "path": null
+      },
+      {
+        "id": "fr_fte_crusher__three_quarter_east",
+        "subjectId": "fr_fte_crusher",
+        "status": "deferred_reference_gap",
+        "attempted": false,
+        "path": null
+      },
+      {
+        "id": "fr_iso_facehugger__three_quarter_east",
+        "subjectId": "fr_iso_facehugger",
+        "status": "deferred_reference_gap",
+        "attempted": false,
+        "path": null
+      },
+      {
+        "id": "fr_joe_hazard__three_quarter_east",
+        "subjectId": "fr_joe_hazard",
+        "status": "deferred_reference_gap",
+        "attempted": false,
+        "path": null
+      }
+    ],
+    "generationCallsByReviewer": 0,
+    "imageEditsByReviewer": 0
+  },
+  "sourceAttributionNotes": [
+    "Working Joe references are the supplied Focus official FTE game capture and Ars FTE gameplay capture. The figures are distant/dim and support broad costume/pose more strongly than microgeometry.",
+    "Ash upper-body identity/costume is compared to two supplied studio film stills. Lower-body clothing is chiefly supported by the separately identified secondary licensed figure review photograph.",
+    "Historical V145 dorsals are not canonical references and were not used to override source-supported costume or empty-hand poses."
+  ],
+  "findings": {
+    "blockingMaterialDefectsObserved": 0,
+    "joeEmptyHands": true,
+    "ashAsymmetricRightShoulderPatch": true,
+    "finalWidthFactors": {
+      "fr_fte_working_joe": 4.0,
+      "fr_ash": 4.0
+    },
+    "finalAnchors": {
+      "fr_fte_working_joe": [
+        0.455,
+        0.965
+      ],
+      "fr_ash": [
+        0.49,
+        0.95
+      ]
+    },
+    "finalMirrorSafe": {
+      "fr_fte_working_joe": true,
+      "fr_ash": false
+    },
+    "alphaScope": "The original RGB halo was absent from all three subsequently inspected native composites. Checkerboard and scene remain visible around each complete silhouette. Low-alpha source residue remains documented; no opaque background panel observed.",
+    "nativeProofInspection": {
+      "sheets": 3,
+      "blockingVisualDefectsObserved": 0,
+      "silhouettesComplete": true,
+      "pivotsBetweenProjectedSoles": true,
+      "relativeScaleCoherent": true,
+      "newNaturalEncounterClaim": false,
+      "liveBrowserOrPlayClaim": false
+    }
+  },
+  "conclusion": "Both selected images are usable as static generated three-quarter candidates with review-pending status. All three native proof sheets show complete silhouettes, coherent relative scale and ground pivots, and no opaque halos. Retain the five explicit reference gaps. Final scale factors and pivots match the V153 manifest; this does not certify1:1 fidelity, calibrated anatomy or a played session.",
+  "limitations": [
+    "No 1:1, calibrated camera, official metric size, complete animation or formal artistic approval claimed.",
+    "No live browser, mobile, performance or gameplay balance playtest performed.",
+    "The three inspected render proofs are controlled native Canvas/module fixtures, not a live browser, natural-spawn demonstration or completed gameplay session."
+  ],
+  "relatedReports": [
+    "docs/art/v153/runtime-targeted-validation.json",
+    "docs/art/v153/contract-validation.json",
+    "docs/art/v153/projection-renderer-checks.json",
+    "docs/art/v153/gallery-dom-checks.json"
+  ]
+}

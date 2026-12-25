@@ -1,0 +1,82 @@
+{
+  "version": "1.56",
+  "scope": "One NECA Kenner Tribute collector identity, Archives simulation only",
+  "gameplayStatus": "ADAPTED_GAMEPLAY",
+  "productionReady": false,
+  "cameraAffectsSpawns": false,
+  "minimumExportMeaning": "Two static poses are available; no animation, metric scale or certified 1:1 fidelity is implied",
+  "presence": {
+    "mission": "mission_salvage",
+    "filmSurvivals": [],
+    "hadley": false,
+    "horde": {
+      "mission": "mission_salvage",
+      "from": 300,
+      "bandFrom": 0.38,
+      "bandTo": 0.4,
+      "configured": [
+        "fr_snake_neca_2019"
+      ],
+      "active": [
+        "fr_snake_neca_2019"
+      ],
+      "selection": "Existing two archive draws; local interval, no additional RNG"
+    }
+  },
+  "entries": [
+    {
+      "id": "fr_snake_neca_2019",
+      "name": "Snake Alien (NECA Kenner Tribute 2019)",
+      "family": "xeno",
+      "source": "EXT",
+      "work": "NECA Kenner Tribute Series 13 (2019)",
+      "canon": "licensed_collectible",
+      "sourceStatus": "manufacturer_photographs_inspected",
+      "identityKind": "licensed_collectible_design",
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-aliens-series-13-godzilla-1963",
+      "sourceIdentity": "Corps serpentiforme sans jambes ni bras humanoïdes, crâne allongé à crête cuivrée ajourée, deux défenses claires, éventail costal à projections crochues et longue queue segmentée à pointe sombre ; face vert charbon et dos cuivré de la sculpture NECA.",
+      "identityBoundary": "Réinterprétation NECA Series 13 du Snake Alien Kenner ; identité distincte du Scorpion de la même série. Aucune apparition de ce design dans un film, aucune nouvelle caste biologique certifiée, aucune taille diégétique déduite des dimensions du jouet.",
+      "centralReference": {
+        "repository": "darknigthmare/alien_base",
+        "commit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+        "path": "data/entities.v1.json",
+        "blobSha": "393e88526dd16cd67c730761f23f68c4d8b97145",
+        "entityId": "profile.whw.extended.kenner-snake"
+      },
+      "biologicalCasteClaim": false,
+      "filmAppearanceClaim": false,
+      "metricScaleCertified": false,
+      "officialCombatClaim": false,
+      "gameplayStatus": "ADAPTED_GAMEPLAY",
+      "balanceStatus": "not_measured_with_players",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "productionReady": false,
+      "art_ready": true,
+      "requiredExports": [
+        "topdown",
+        "three-quarter"
+      ],
+      "availableExports": [
+        "topdown",
+        "three-quarter"
+      ],
+      "exportProvenance": {
+        "topdown": "generated_v156",
+        "threeQuarter": "generated_v156"
+      },
+      "archetype": "chaser",
+      "hp": 36,
+      "r": 10,
+      "speed": 74,
+      "damage": 8,
+      "xp": 3,
+      "look": {
+        "shape": "blk_diamond",
+        "body": "#242b23",
+        "accent": "#8c604b",
+        "blockout": true
+      },
+      "behaviorNote": "Poursuite et contact de mêlée de l'archétype chaser existant. Sang acide générique hérité de la famille xeno : adaptation de simulation, sans venin ni attaque inventée et sans importer les statistiques des jeux sources. Archives seulement ; aucun changement de combat selon la caméra."
+    }
+  ]
+}

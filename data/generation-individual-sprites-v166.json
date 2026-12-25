@@ -1,0 +1,392 @@
+{
+  "version": 166,
+  "baseCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+  "baseTree": "d0cd480612714376b49e0db3ae459afc6ad09104",
+  "batchState": "complete",
+  "scope": "Three authored south-facing views for the existing ORI floor containment shutter and static freight pile; explicit states and unchanged gameplay footprints. No character export.",
+  "summary": {
+    "toolCalls": 6,
+    "generatedOutputs": 6,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 3,
+    "newRuntimePngs": 3,
+    "notSelectedAfterQa": 3,
+    "pendingReviewOutputs": 0
+  },
+  "references": "docs/art/v166/reference-provenance.json",
+  "attempts": [
+    {
+      "attemptId": "v166-prop_containment_vent__three_quarter_closed",
+      "subjectId": "prop_containment_vent",
+      "targetId": "prop_containment_vent__three_quarter_closed",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: stylized-concept. Create one independent finished game sprite of the CLOSED FLOOR CONTAINMENT HATCH shown in image 1. Image 1 is the exact top-down design reference for this original game prop. Preserve the chamfered square dark gunmetal frame, four recessed corner bolts, one small amber indicator at the northwest corner (upper-left), worn silver edges, and exactly two brushed steel shutter plates meeting at a central north-south seam. Each plate has five short raised east-west ribs. The two plates are shut flush inside the frame.\nCAMERA AND PHYSICAL PLACEMENT: this hatch is embedded horizontally into the FLOOR, with a very shallow lip. It is not a standing door, not a crate, and not a raised block. Redraw it with an orthographic game camera looking down at 35 degrees above the horizontal, directly from south, zero horizontal yaw. The front and rear edges run horizontally across the image. A square ground footprint therefore appears as a broad low rectangle with its north-south depth about 0.574 of its width. Show the subtle shallow bevels coherently; no vertical facade underneath the rim. Keep the four corners, the recessed rails, the indicator and central seam consistent with the source design.\nSTYLE: realistic restrained hand-painted industrial game artwork, fine readable material wear, neutral light from upper left, crisp edges. Entire single hatch visible, centered with at least 8 percent clear margin on every edge. True transparent background OUTSIDE the physical frame. No surrounding floor patch, no scenery, no cast-shadow plane, no pedestal, no characters, no particles, no text, no duplicate views or sprite sheet. One complete closed hatch only.",
+      "promptSha256": "0974dc8c842d014e37ae3621cc55db15f3d3bb5463106e5c9b7631fe754e59af",
+      "referencedImages": [
+        {
+          "path": "masters/outpost_containment_vent_closed.png",
+          "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+          "sha256": "3a2e70735e3c79cdd1fc9c14df78878d0f4c9308f396231b927605193eb85987",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Original V109/V114 game master: prop identity, arrangement, materials and construction."
+        }
+      ],
+      "startedAt": "2026-12-14T12:56:38.719Z",
+      "finishedAt": "2026-12-14T12:57:11.900Z",
+      "receiptFile": "generation-receipts-initial.json",
+      "receiptSha256": "0a24ec8ec12769a0ca157fb3b18feb1373f984dcf639ac6ee8c6b12988d86d4b",
+      "outcome": "generated",
+      "output": {
+        "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2",
+        "bytes": 1986237,
+        "dimensions": [
+          1647,
+          955
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          112,
+          114,
+          1548,
+          862
+        ],
+        "alphaCounts": {
+          "zero": 548532,
+          "low1to31": 18900,
+          "atLeast32": 1005453
+        },
+        "originalFile": "exec-a049cfd2-b76d-4b2d-b765-077732a2b45a.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v166/prop_containment_vent__three_quarter_closed.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v166/selection-review.json",
+        "review": "Actual output approved for integration with measured 2D placement; global artistic approval remains pending."
+      }
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south",
+      "subjectId": "prop_freight_stack",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: stylized-concept. Create one independent finished game sprite of the exact original FREIGHT PALLET arrangement in image 1. Image 1 is the top-down design and arrangement reference. Keep exactly FOUR broad squat reinforced cargo cases in one 2 by 2 ground layer, plus exactly ONE smaller olive equipment case on top of the northeast (back-right) case. They are all secured to the same low metal pallet by TWO long ochre webbing straps running north-south, one through each column, with the same two metal buckles near the middle. Preserve the checkerboard case colors: northwest/back-left blue-gray with long ribs, northeast/back-right olive with a diagonal panel and the small case; southwest/front-left olive with transverse ribs, southeast/front-right blue-gray with a recessed panel and two longitudinal ribs. Keep the steel corner protectors, restrained scratches and worn metal pallet. No extra cargo, barrels or labels.\nCAMERA: orthographic three-quarter game view looking down 35 degrees above the horizontal directly from south, zero horizontal yaw. All front and rear edges are horizontal across the image, the north-south square ground footprint is foreshortened to about 0.574 of its width, and vertical case sides rise upward. Show the complete south fronts of the front-row cases and the coherent tops of all four cases, with the smaller case visible at back-right. This is a broad low industrial obstruction, not a tower: each main case height is roughly half its own square footprint width; the small top case is shallower. Keep the straps continuing naturally over the tops and down the south front to the pallet, without merging case identities.\nSTYLE: realistic restrained hand-painted industrial game sprite matching image 1 materials and palette, neutral overhead-left lighting, sharp readable silhouette. Center the ENTIRE pallet and all cargo with at least 8 percent clear margin on every edge. True transparent background, no floor patch, no scenery, no shadow plane, no UI, no typography, no characters, no alternate views or sprite sheet. One complete freight pallet only.",
+      "promptSha256": "f908414b2c65f90818e62fe15741dae5c52d4f8ce53e9be86e185b4605ea5377",
+      "referencedImages": [
+        {
+          "path": "masters/outpost_fixtures_v114/freight_stack.png",
+          "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+          "sha256": "73e9bf57bae808e3a0005ab0e658cb339e90374f2cedc23310eb4855966a4722",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Original V109/V114 game master: prop identity, arrangement, materials and construction."
+        }
+      ],
+      "startedAt": "2026-12-14T12:56:38.720Z",
+      "finishedAt": "2026-12-14T12:57:58.720Z",
+      "receiptFile": "generation-receipts-initial.json",
+      "receiptSha256": "0a24ec8ec12769a0ca157fb3b18feb1373f984dcf639ac6ee8c6b12988d86d4b",
+      "outcome": "generated",
+      "output": {
+        "sha256": "cdf9cc57802aeeda6b5e66f532277125962f705267780bf126cd3d16e31047b3",
+        "bytes": 2123054,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          101,
+          134,
+          1154,
+          1121
+        ],
+        "alphaCounts": {
+          "zero": 598377,
+          "low1to31": 23077,
+          "atLeast32": 951062
+        },
+        "originalFile": "exec-1a1bd0de-be6b-447c-aa76-87a703b3b290.png",
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": false,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v166/selection-review.json",
+        "review": "Not selected: view too close to top-down; the four main case tops were too deep relative to their width."
+      }
+    },
+    {
+      "attemptId": "v166-prop_containment_vent__three_quarter_open",
+      "subjectId": "prop_containment_vent",
+      "targetId": "prop_containment_vent__three_quarter_open",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Make only the OPEN SHUTTER STATE of the exact horizontal floor hatch in IMAGE1. IMAGE1 is the edit target and the authority for camera, footprint, frame, bolts, amber lamp, wear, lighting and composition. IMAGE2 is only a construction reference for the retracted plates and the dark recessed conduit; do not copy its top-down camera.\nChange only the two central steel shutter plates: retract them fully sideways into the existing left and right rails, revealing a dark empty conduit below the same frame. The opening is a painted dark recess with coherent inner walls and subdued internal horizontal supports; it is not transparent through the center. Keep the entire external frame and its four bolts, upper-left amber indicator and outside silhouette in exactly the same positions and at the same scale as IMAGE1. No hinge, no lifted panel, no external sliding wings, no extra rails, no standing wall. This is a shallow hatch embedded horizontally in the floor. Retain the same low orthographic view from south, zero yaw, horizontal front edge and foreshortened north-south depth.\nKeep all materials and colors unchanged, with the same restrained realistic game-painting finish. One complete open hatch, transparent background outside its frame, no floor patch, no scenery, no shadow plane, no text, no characters or contents, no duplicate views. Preserve the same canvas and clear margins as IMAGE1.",
+      "promptSha256": "10e3c0215a7106eff4ba59914b12355995044b00f68a0bbcf5d0c327f467f033",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v166-prop_containment_vent__three_quarter_closed",
+          "sourceOutputFile": "exec-a049cfd2-b76d-4b2d-b765-077732a2b45a.png",
+          "sha256": "b39f04052ffcb9904f038391fa6d761ec684f13bc0300c13f8c21a96eada7fd2",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier same-subject output for state or projection correction; its prior selection status is retained."
+        },
+        {
+          "path": "masters/outpost_containment_vent_open.png",
+          "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+          "sha256": "ddbbdad43265f0523b3ecd2c4d14d58b96b7c35dc085d97f78d4a284220b7fb9",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Original V109/V114 game master: prop identity, arrangement, materials and construction."
+        }
+      ],
+      "startedAt": "2026-12-14T13:01:36.074Z",
+      "finishedAt": "2026-12-14T13:02:47.320Z",
+      "receiptFile": "generation-receipts-batch2.json",
+      "receiptSha256": "fde34dbf12d1405b1fdc3ed877aff1fbb842993c7018ce30235a8557414ef275",
+      "outcome": "generated",
+      "output": {
+        "sha256": "778ee1e14164b5485cfbdc28d9e4ddb70f238ea3ac269a0ac18a2681dc704f9c",
+        "bytes": 1690809,
+        "dimensions": [
+          1647,
+          955
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          111,
+          111,
+          1549,
+          862
+        ],
+        "alphaCounts": {
+          "zero": 549075,
+          "low1to31": 14395,
+          "atLeast32": 1009415
+        },
+        "originalFile": "exec-29181360-0a32-4f79-8afb-93608e86d822.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v166/prop_containment_vent__three_quarter_open.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v166/selection-review.json",
+        "review": "Actual output approved for integration with measured 2D placement; global artistic approval remains pending."
+      }
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_correction",
+      "subjectId": "prop_freight_stack",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Correct ONLY the viewpoint of this exact freight pallet. Preserve the same four large cases in a single2by2 ground layer, the ONE small olive case on the back-right large case, the two long ochre north-south straps and buckles, the case colors/ribs/corner brackets and the low metal pallet. Do not add a layer of crates or change their arrangement.\nThe current image is too close to top-down. Move the orthographic camera substantially LOWER to35 degrees above the horizontal, directly SOUTH of the pallet, with zero sideways yaw. The camera must reveal the substantial upright SOUTH FRONTS of the two front cases. The visible TOP of each square case should now be a wide shallow rectangle: north-south projected top depth about57percent of its east-west width. Each large case's upright FRONT should have a projected height about40percent of that case's width, not the tiny sliver in the current image. Front and rear horizontal edges stay perfectly horizontal, with parallel left/right edges. The large cases are squat boxes roughly half as tall as their individual footprint width. The small top case remains on the northeast/back-right corner with both front latches visible. Maintain physically continuous straps over the tops and down the fronts to the pallet, and preserve the original checkerboard gray-blue/olive colors.\nCreate a complete corrected standalone game sprite with coherent35-degree low orthographic geometry, realistic restrained worn metal materials, neutral upper-left lighting and crisp edges. Entire pallet and all cargo visible, centered with at least8percent clear margin on all sides. True transparent background, no ground, no pedestal, no cast-shadow plane, no scenery, no text, no duplicate views. Use a canvas wide enough for the new low viewpoint; keep proportions naturally drawn and do not squash the existing picture.",
+      "promptSha256": "b39c5cffea633684ee574231891b67c8302d6391415586c545c6d1a82a389039",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v166-prop_freight_stack__three_quarter_south",
+          "sourceOutputFile": "exec-1a1bd0de-be6b-447c-aa76-87a703b3b290.png",
+          "sha256": "cdf9cc57802aeeda6b5e66f532277125962f705267780bf126cd3d16e31047b3",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier same-subject output for state or projection correction; its prior selection status is retained."
+        }
+      ],
+      "startedAt": "2026-12-14T13:01:36.074Z",
+      "finishedAt": "2026-12-14T13:02:17.334Z",
+      "receiptFile": "generation-receipts-batch2.json",
+      "receiptSha256": "fde34dbf12d1405b1fdc3ed877aff1fbb842993c7018ce30235a8557414ef275",
+      "outcome": "generated",
+      "output": {
+        "sha256": "206be71dce437a1507d11c8df32005bc26bb33d1487b912f23d4287666fe570c",
+        "bytes": 2521799,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          135,
+          109,
+          1401,
+          947
+        ],
+        "alphaCounts": {
+          "zero": 567053,
+          "low1to31": 38996,
+          "atLeast32": 966815
+        },
+        "originalFile": "exec-d7c65498-9aff-4477-9adb-9a987784b61b.png",
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": false,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v166/selection-review.json",
+        "review": "Not selected: the camera correction became too low; native composition confirmed the alpha background itself was not a reason to reject."
+      }
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__camera_refinement",
+      "subjectId": "prop_freight_stack",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Make one targeted camera refinement to the exact freight pallet in IMAGE1. Keep its exact five cases, colors, ribs, corner brackets, two ochre straps/buckles and low pallet. IMAGE2 is only a comparison showing a view that is too high; do not copy it. IMAGE1 is slightly too low, around26–27degrees, and its top surfaces are too short front-to-back. The required view is BETWEEN these two images: orthographic camera35degrees above the horizontal, directly from SOUTH with zero horizontal yaw.\nGeometry correction: increase the visible north-south DEPTH OF THE CASE TOPS by about25–30percent compared with IMAGE1 while retaining their east-west widths. A square case TOP should project to a rectangle with depth0.574times its width. There are two equal rows of square case footprints in the north-south direction. The total ground footprint is square, so the two rows together must visibly have that same0.574depth/width ratio, before adding the vertical case fronts. This must be a redraw from a higher camera, not a stretched bitmap. Keep front and rear edges horizontal and parallel, and preserve the physical box heights and the upright fronts. Do not turn the cases diagonally or change the contents.\nIdentity invariants: one single2by2 layer of four large cases: back-left blue-gray ribbed, back-right olive diagonal-panel with ONE smaller olive equipment case on top, front-left olive transverse ribs, front-right blue-gray panel with two ribs. Exactly two ochre straps run over both rows and down the south fronts to the pallet. All four main cases remain squat boxes. No extra cargo or stacked main-case layers. Maintain the same realistic restrained worn industrial materials and neutral upper-left lighting.\nEntire pallet and all cargo completely visible with8percent clear margin. Transparent background, crisp clean silhouette, no floor patch, no scenery, no shadow plane, no UI, no lettering or marks, no alternate views. One corrected finished game sprite only.",
+      "promptSha256": "47ab50d98b6083dec9d52b5f432b3dda79a3d7c706bb723ea66513616aa933af",
+      "referencedImages": [
+        {
+          "sourceAttemptId": "v166-prop_freight_stack__three_quarter_south__camera_correction",
+          "sourceOutputFile": "exec-d7c65498-9aff-4477-9adb-9a987784b61b.png",
+          "sha256": "206be71dce437a1507d11c8df32005bc26bb33d1487b912f23d4287666fe570c",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier same-subject output for state or projection correction; its prior selection status is retained."
+        },
+        {
+          "sourceAttemptId": "v166-prop_freight_stack__three_quarter_south",
+          "sourceOutputFile": "exec-1a1bd0de-be6b-447c-aa76-87a703b3b290.png",
+          "sha256": "cdf9cc57802aeeda6b5e66f532277125962f705267780bf126cd3d16e31047b3",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier same-subject output for state or projection correction; its prior selection status is retained."
+        }
+      ],
+      "startedAt": "2026-12-14T13:07:48.470Z",
+      "finishedAt": "2026-12-14T13:08:33.096Z",
+      "receiptFile": "generation-receipts-batch3.json",
+      "receiptSha256": "48da0586253e61f7d5cb61b3aabbfce3b057e6cefacc75a09367fd423b100e04",
+      "outcome": "generated",
+      "output": {
+        "sha256": "4c515212c5deb61ffc6c5545ca9d9cd86545a756a594e3a5bcfa23dbcf5c9471",
+        "bytes": 2404826,
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          101,
+          81,
+          1215,
+          1117
+        ],
+        "alphaCounts": {
+          "zero": 477179,
+          "low1to31": 18538,
+          "atLeast32": 1077371
+        },
+        "originalFile": "exec-d9e3ac1f-3eee-45aa-afda-b272f093ef1d.png",
+        "disposition": "not_selected_after_qa"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": false,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v166/selection-review.json",
+        "review": "Not selected: camera refinement returned to a view too close to top-down; replaced by a separately generated geometry-guided candidate."
+      }
+    },
+    {
+      "attemptId": "v166-prop_freight_stack__three_quarter_south__guided_projection",
+      "subjectId": "prop_freight_stack",
+      "targetId": "prop_freight_stack__three_quarter_south",
+      "requestId": null,
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: sketch-to-render. Create one finished realistic industrial game sprite by following the EXACT PROJECTED GEOMETRY in IMAGE1 and applying the cargo design, materials and details from IMAGE2.\nIMAGE1 is a mathematically constructed35-degree orthographic camera guide: it is the ONLY authority for the positions, projected top rectangles, upright front rectangles, box heights, arrangement, proportions and outer silhouette. Keep that geometry. Do not copy its flat diagram style or black outline strokes. IMAGE2 is ONLY the material/design reference for reinforced worn metal cases, ribs, corner protectors, ochre straps and pallet construction. IGNORE IMAGE2's top-down camera.\nPrecisely follow IMAGE1's single layer of FOUR large squat boxes in a2by2 ground arrangement, plus ONE smaller olive equipment case on the northeast/back-right box. Preserve the width and front-to-back depth of the top faces from IMAGE1 and their upright south front heights. The camera looks from SOUTH,35degrees above the horizontal, zero yaw. All front edges are horizontal. Every square large-case top has a projected depth0.574times its width. Keep the same pallet footprint and all case corners in the projection guide; only bevel the edges slightly as required by IMAGE2's construction. Do not flatten the upright fronts or shorten the top faces.\nUse IMAGE2's exact design identities: northwest/back-left blue-gray lid with long ribs; northeast/back-right olive diagonal-panel lid under the small case; southwest/front-left olive transverse ribs; southeast/front-right blue-gray inset lid with two ribs. Steel corner guards and visible bolts. Exactly TWO worn ochre straps over the rows and down the south fronts to the pallet, with the same two middle metal buckles; right strap continues over the small case. The small case retains its two front latches. Single low steel pallet, no other cargo or extra layer.\nFinish as a detailed restrained hand-painted realistic game asset, neutral upper-left lighting, readable fine wear and clean edges, no cartoon or wireframe. One complete pallet with all five cases, enough transparent margin on every edge, no cropped corners. True transparent background; no scene, no floor patch, no labels, no UI, no diagram lines, no characters, no alternate views.",
+      "promptSha256": "d8c0e19099e972af04055bbd6d039079af195ce362ee421a91af8f58ce9555a2",
+      "referencedImages": [
+        {
+          "referenceId": "v166-freight-orthographic-construction",
+          "kind": "constructed_projection_guide",
+          "path": "docs/art/v166/freight-projection-guide.png",
+          "sha256": "8103413bda23cbe5e8dcd9a8a650c871e30e5d894075141b36d1ef6caf2242c3",
+          "sourceWork": "ORI",
+          "cameraOnly": true,
+          "inspectedBeforeGeneration": true,
+          "role": "Numerical original orthographic camera and layout guide; no source image edited, no finished sprite or film calibration."
+        },
+        {
+          "path": "masters/outpost_fixtures_v114/freight_stack.png",
+          "sourceCommit": "4a279841348671de91d5dac0db514aa0b61aa743",
+          "sha256": "73e9bf57bae808e3a0005ab0e658cb339e90374f2cedc23310eb4855966a4722",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Original V109/V114 game master: prop identity, arrangement, materials and construction."
+        }
+      ],
+      "startedAt": "2026-12-14T13:13:11.090Z",
+      "finishedAt": "2026-12-14T13:13:54.846Z",
+      "receiptFile": "generation-receipts-batch4.json",
+      "receiptSha256": "9345fc47ed8a3a57084379f7845248c72ee19a3a0ce9c7bd1c2adab8f1a1a596",
+      "outcome": "generated",
+      "output": {
+        "sha256": "6c0a970bd0307cf052726d2fae081a8bce6d183c7a47ab755bc4d3c8a71b722f",
+        "bytes": 2220156,
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          173,
+          83,
+          1279,
+          1054
+        ],
+        "alphaCounts": {
+          "zero": 541207,
+          "low1to31": 29695,
+          "atLeast32": 1001626
+        },
+        "originalFile": "exec-0241fd37-d22b-4853-b20a-2120a8bd6971.png",
+        "disposition": "selected_review_pending",
+        "selectedPath": "assets/props/individual_v166/prop_freight_stack__three_quarter_south.png"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v166/selection-review.json",
+        "review": "Actual output approved for integration with measured 2D placement; global artistic approval remains pending."
+      }
+    }
+  ],
+  "sourceCaveats": [
+    "Only actual tool receipts are counted. Prepared prompts and deferred human candidates are not generation attempts.",
+    "The exact returned PNG bytes are copied into selected exports; QA rejection does not convert a successful image return into a tool refusal.",
+    "The numerical guide is an original constructed diagram, not an image-generation output, new game asset or canonical reference.",
+    "Original filenames and hashes preserve lineage; private scratch locations are not promised as permanent public retrieval URLs.",
+    "No third-party reference photograph is published."
+  ]
+}

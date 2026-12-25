@@ -1,0 +1,629 @@
+{
+  "version": 168,
+  "passed": true,
+  "method": "Actual galerie-individuels.mjs, declared DOM fixture, native Canvas and original local PNG decoding",
+  "scope": "Every selected V168 entry at620/350px, ready source, headings and controls, paired existing subject projections, preserved Auriga west selection and actual mission links",
+  "selectedIds": [
+    "pnj_synthetique_service__three_quarter_east",
+    "pnj_synthetique_service__three_quarter_west",
+    "class_tech__three_quarter_east",
+    "class_tech__three_quarter_west",
+    "arch_ship_armorer__three_quarter_east",
+    "arch_ship_armorer__three_quarter_west",
+    "fr_snake_neca_2019__three_quarter_west",
+    "fr_rhino_neca_2020__three_quarter_west"
+  ],
+  "assetAccounting": {
+    "catalogEntriesAdded": 8,
+    "newUniquePngs": 8,
+    "aliasEntries": 0,
+    "runtimeEntries": 8,
+    "inspectionOnlyEntries": 0,
+    "newPaths": [
+      "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png",
+      "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png"
+    ]
+  },
+  "catalog": "259 entrées · 246 fichiers · 176 sujets",
+  "results": [
+    {
+      "id": "pnj_synthetique_service__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.35",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.33",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "class_tech__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.25",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : flancs est et ouest dessinés, sans miroir. Le technicien garde les mains libres ; ses mines sont déployées au sol. Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.",
+      "runtimeUse": "Opérateur raccordé · kit mines au sol",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "class_tech__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.28",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : flancs est et ouest dessinés, sans miroir. Le technicien garde les mains libres ; ses mines sont déployées au sol. Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.",
+      "runtimeUse": "Opérateur raccordé · kit mines au sol",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.32",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : flancs est et ouest dessinés, sans miroir. Cette pose comprend le M41A du kit de l’armurier. Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.",
+      "runtimeUse": "Opérateur raccordé · kit M41A",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.35",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : flancs est et ouest dessinés, sans miroir. Cette pose comprend le M41A du kit de l’armurier. Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.",
+      "runtimeUse": "Opérateur raccordé · kit M41A",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.78",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_west",
+      "width": 620,
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "path": "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.87",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.21",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "pnj_synthetique_service__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/pnj_synthetique_service__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.21",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontre choisie par la mission, selon son tirage et les conditions du terrain. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "class_tech__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.25",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : flancs est et ouest dessinés, sans miroir. Le technicien garde les mains libres ; ses mines sont déployées au sol. Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.",
+      "runtimeUse": "Opérateur raccordé · kit mines au sol",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "class_tech__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/class_tech__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.24",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : flancs est et ouest dessinés, sans miroir. Le technicien garde les mains libres ; ses mines sont déployées au sol. Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.",
+      "runtimeUse": "Opérateur raccordé · kit mines au sol",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_east.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "east",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.33",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · est",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : flancs est et ouest dessinés, sans miroir. Cette pose comprend le M41A du kit de l’armurier. Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.",
+      "runtimeUse": "Opérateur raccordé · kit M41A",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "arch_ship_armorer__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "path": "assets/characters/individual_v168/arch_ship_armorer__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.3",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Trois quarts : flancs est et ouest dessinés, sans miroir. Cette pose comprend le M41A du kit de l’armurier. Les autres kits gardent leur rendu de secours. Les poses restent statiques, sans cycle de tir ni huit directions.",
+      "runtimeUse": "Opérateur raccordé · kit M41A",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Dans Pause → Déploiement, sélectionner l’arme compatible puis cet opérateur. Les conditions de déblocage restent appliquées."
+        }
+      ]
+    },
+    {
+      "id": "fr_snake_neca_2019__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v168/fr_snake_neca_2019__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×2.13",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    },
+    {
+      "id": "fr_rhino_neca_2020__three_quarter_west",
+      "width": 350,
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "path": "assets/enemies/individual_v168/fr_rhino_neca_2020__three_quarter_west.png",
+      "projection": "three-quarter",
+      "projectionLabel": "Trois quarts · cible : 35° au-dessus du sol · angle non mesuré",
+      "facing": "west",
+      "displayOnly": false,
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×3.32",
+      "headingChecks": [
+        {
+          "requested": 180,
+          "label": "Pose dessinée · ouest",
+          "disabled": true
+        }
+      ],
+      "coverage": "Zénithale : fichier disponible. Trois quarts : fichier disponible. Une pose latérale dessinée, sans direction nord/sud ni marche complète.",
+      "runtimeUse": "Rendu raccordé · animations à compléter",
+      "missionDestinations": [
+        {
+          "kind": "mission",
+          "destination": "mission_salvage",
+          "href": "./index.html?contrat=mission_salvage&vue=three-quarter",
+          "note": "Rencontres aléatoires dès 5 min 00. Les apparitions dépendent de la mission et de son déroulement ; aucune rencontre n’est garantie au lancement."
+        }
+      ]
+    }
+  ],
+  "batchFilters": [
+    {
+      "batch": "168",
+      "projection": "topdown",
+      "selectedIds": []
+    },
+    {
+      "batch": "168",
+      "projection": "three-quarter",
+      "selectedIds": [
+        "arch_ship_armorer__three_quarter_east",
+        "arch_ship_armorer__three_quarter_west",
+        "class_tech__three_quarter_east",
+        "class_tech__three_quarter_west",
+        "fr_rhino_neca_2020__three_quarter_west",
+        "fr_snake_neca_2019__three_quarter_west",
+        "pnj_synthetique_service__three_quarter_east",
+        "pnj_synthetique_service__three_quarter_west"
+      ]
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "weapon",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": [
+    {
+      "subjectId": "pnj_synthetique_service",
+      "from": "pnj_synthetique_service",
+      "to": "pnj_synthetique_service__three_quarter_east",
+      "backTo": "pnj_synthetique_service"
+    },
+    {
+      "subjectId": "class_tech",
+      "from": "class_tech",
+      "to": "class_tech__three_quarter_east",
+      "backTo": "class_tech"
+    },
+    {
+      "subjectId": "arch_ship_armorer",
+      "from": "arch_ship_armorer",
+      "to": "arch_ship_armorer__three_quarter_east",
+      "backTo": "arch_ship_armorer"
+    },
+    {
+      "subjectId": "fr_snake_neca_2019",
+      "from": "fr_snake_neca_2019",
+      "to": "fr_snake_neca_2019__three_quarter_east",
+      "backTo": "fr_snake_neca_2019"
+    },
+    {
+      "subjectId": "fr_rhino_neca_2020",
+      "from": "fr_rhino_neca_2020",
+      "to": "fr_rhino_neca_2020__three_quarter_east",
+      "backTo": "fr_rhino_neca_2020"
+    }
+  ],
+  "inspectionCases": [],
+  "inheritedAurigaWestPreserved": true,
+  "profileFixture": "Valid synthetic local profile with seven chapter victories; read-only storage fixture. No real profile accessed.",
+  "browserStatus": "NOT_RUN: these fixtures do not certify browser layout, CSS, HTTP, phone performance or gameplay.",
+  "previews": [
+    {
+      "width": 620,
+      "boardDimensions": [
+        1280,
+        1974
+      ],
+      "filename": "gallery-oblique.png"
+    },
+    {
+      "width": 350,
+      "boardDimensions": [
+        740,
+        1974
+      ],
+      "filename": "gallery-oblique-narrow.png"
+    }
+  ],
+  "visualInspectionStatus": "Manual inspection is separate from this report."
+}

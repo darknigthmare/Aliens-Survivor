@@ -1,0 +1,5 @@
+# PNG decoding and alpha bounds, matching the V161 local validation runtime.
+# Release: https://pypi.org/project/pillow/13.0.0/
+Pillow==13.0.0
+# Détourage du lot de sprites v1.77 (scripts/lot_sprites_v177.py).
+numpy==2.5.5

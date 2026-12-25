@@ -1,9 +1,10 @@
-import {CHAPTERS,missionAccess,worldAccess,isLegacyAccess} from "./progression.mjs";
+import {CHAPTERS,FREE_CHAPTERS,missionAccess,worldAccess,isLegacyAccess} from "./progression.mjs";
 // Panneau « Dossier du Marine » : crédits, réquisitions permanentes, déblocages (bible 22, prototype v1.23).
 import {dossierSheet} from "./dossier-sheets.mjs";
+import {ficheV143ParDossier, repertoireV143} from "./dossier-fiches-v143.mjs";
 const CANON_NAMES = {canon_film: "film", licensed_game: "jeu licencié", extended: "univers étendu", ori: "création originale"};
 import {REQUISITIONS,UNLOCKS,rankCost,canBuy,buyRequisition,refundRequisition,refundAll,metaPower,runMeta,isUnlocked,totalSpent} from "./meta.mjs";
-import {DIRECTIVES,MAX_DIRECTIVES,MAX_ALERT,ALERT,dailyDate} from "./rules.mjs";
+import {DIRECTIVES,MAX_DIRECTIVES,MAX_ALERT,ALERT,dailyDate,DAILY_MISSIONS} from "./rules.mjs";
 import {WEAPON_DEFS,PASSIVE_LABELS} from "./core.mjs";
 
 function el(tag, text, attrs = {}) {
@@ -78,7 +79,10 @@ export function renderMetaPanel(root, profile, onChange, actions = {}) {
   const daily = el("p", undefined, {class: "meta-daily"});
   const dailyButton = el("button", `Défi quotidien du ${today}`, {type: "button", id: "daily-start"});
   dailyButton.onclick = () => actions.onDaily?.(today);
-  daily.append(dailyButton, ` Survie, Marine au M41A, seed du jour, sans réquisition ni directive. Meilleur score du jour : ${profile.daily.date === today ? profile.daily.best.toLocaleString("fr-FR") : "—"}`);
+  // v1.44 (décision 70) : même seed du jour sur le plan du Derelict ; le défi de Hadley reste le premier, inchangé.
+  const derelictButton = el("button", "Défi du jour sur le Derelict", {type: "button", id: "daily-start-derelict"});
+  derelictButton.onclick = () => actions.onDaily?.(today, DAILY_MISSIONS[1]);
+  daily.append(dailyButton, " ", derelictButton, ` Survie, Marine au M41A, seed du jour, sans réquisition ni directive. Meilleur score du jour : ${profile.daily.date === today ? profile.daily.best.toLocaleString("fr-FR") : "—"}`);
   root.append(daily);
 
   // Dossiers (22 §2) et recettes d'évolution découvertes.
@@ -87,7 +91,8 @@ export function renderMetaPanel(root, profile, onChange, actions = {}) {
   root.append(el("h3", `Dossiers · ${profile.dossiers.length}`));
   root.append(el("p", Object.entries(groups).map(([k, label]) => `${label} ${counts[k]}`).join(" · "), {class: "meta-note"}));
   // v1.26 (BL-COH-34) : fiches rédigées des Dossiers découverts, avec classement canon.
-  const sheets = profile.dossiers.map(dossierSheet).filter(Boolean);
+  const sheets = profile.dossiers.map(id => ficheV143ParDossier(id) ?? dossierSheet(id)).filter(Boolean); // v1.43 : fiches du contenu v1.42 et v1.43
+  root.append(repertoireV143(el));
   if (sheets.length) {
     const details = el("details", undefined, {class: "meta-sheets"});
     details.append(el("summary", `Fiches (${sheets.length}) · classement : film, jeu licencié, univers étendu, création originale`));
@@ -108,7 +113,7 @@ export function renderMetaPanel(root, profile, onChange, actions = {}) {
 
   root.append(el("h3","Progression des chapitres"));
   const career=el("ul",undefined,{class:"meta-unlocks"});
-  for(const chapter of CHAPTERS){
+  for(const chapter of [...CHAPTERS,...FREE_CHAPTERS]){ // v1.44 : le Derelict, chapitre libre (décisions 69 et 70)
     const gate=missionAccess(profile,chapter.missionId),legacy=isLegacyAccess(profile,"chapter:"+chapter.id);
     const won=profile.progression.wins.includes(chapter.id),colonial=profile.progression.colonialWins.includes(chapter.id);
     const state=won?"Survie réussie"+(colonial?" · Colonial Marine ou plus":""):legacy?"Accès conservé · victoire non enregistrée":gate.allowed?"Accessible":"Verrouillé";

@@ -1,6 +1,7 @@
 // Recadrages des images du dépôt à 512 px. On saute uniquement les marges
 // entièrement transparentes, sans rogner l’anticrénelage. Les limites sont
 // vérifiées par lecture alpha dans scripts/bench_render_v141.cjs.
+import {filmCreatureForWorld} from "./film-creatures.mjs";
 export const windows={
   prowl_a:[0,112,392,336],prowl_b:[0,120,376,328],
   crawl_a:[68,10,384,450],crawl_b:[92,20,326,466]
@@ -23,7 +24,7 @@ export function drawCrowd(ctx,s,art,c,single){
     const reach=elite?5.5:3.3;
     if(e.zone!==s.zone||x+reach<c.x||y+reach<c.y||x-reach>c.x+c.w||y-reach>c.y+c.h)continue;
     const hugger=kind==="hugger";
-    if(!matrix||e.motion||(!hugger&&kind!=="warrior"&&kind!=="elite")){
+    if(!matrix||e.motion||filmCreatureForWorld(s.worldId,kind)||(!hugger&&kind!=="warrior"&&kind!=="elite")){
       if(matrix)ctx.setTransform(matrix);
       ctx.save();
       if(elite){

@@ -1,0 +1,75 @@
+{
+  "version": 163,
+  "primaryPhotoReferences": [
+    {
+      "referenceId": "prometheus_set_11.jpg",
+      "url": "https://static.wixstatic.com/media/abcb44_d6333c85a7c7494c901253d5232485f8~mv2.jpg",
+      "sha256": "6f6166d51c1859b9b88c35ab21799f726496c197058a6ead87fd0187ab456845",
+      "bytes": 345642,
+      "sourcePage": "https://www.robsollisceramics.co.uk/prometheus-film-set",
+      "sourceWork": "Prometheus (2012)",
+      "kind": "production_set_photo",
+      "imageInspectedBy": "/root",
+      "observation": "Wall continuity and material context.",
+      "use": "Secondary construction vocabulary behind the preserved V145 modular plan; low cutaway elevation, not a 1:1 reconstruction.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "referenceId": "prometheus_set_12.jpg",
+      "url": "https://static.wixstatic.com/media/abcb44_2a47ea6b15774ab19bffb0e6285352d2~mv2.jpg",
+      "sha256": "3da84757196670f9a5278542c24f6b35f7eed14ecf419df0b5f5f20d70ef2eeb",
+      "bytes": 283696,
+      "sourcePage": "https://www.robsollisceramics.co.uk/prometheus-film-set",
+      "sourceWork": "Prometheus (2012)",
+      "kind": "production_set_photo",
+      "imageInspectedBy": "/root",
+      "observation": "Monumental niche or frame; no measured height inferred.",
+      "use": "Secondary construction vocabulary behind the preserved V145 modular plan; low cutaway elevation, not a 1:1 reconstruction.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "referenceId": "prometheus_set_13.jpg",
+      "url": "https://static.wixstatic.com/media/abcb44_b211f06a24ea4c62b8fc2b04fd3cb27a~mv2.jpg",
+      "sha256": "84725053aa5f0d8431b3cbb0106389bcef7fda08010482215733bed80fab144d",
+      "bytes": 334478,
+      "sourcePage": "https://www.robsollisceramics.co.uk/prometheus-film-set",
+      "sourceWork": "Prometheus (2012)",
+      "kind": "production_set_photo",
+      "imageInspectedBy": "/root",
+      "observation": "Vertical fluted or banded pillars and flared footings.",
+      "use": "Secondary construction vocabulary behind the preserved V145 modular plan; low cutaway elevation, not a 1:1 reconstruction.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "referenceId": "giger_production_maquette_54408.jpeg",
+      "url": "https://natedsanders.com/ItemImages/000047/Alien-Model-for-Pilot-Space-Jockey-Cavern-by-H.R.-Giger-54408_med.jpeg",
+      "sha256": "28e1c9ca1c5ba4ae838fa11e7cbca4009ebeb71085a7e3f7422bf46004a9cb05",
+      "bytes": 327926,
+      "sourcePage": "https://natedsanders.com/LotDetail.aspx?inventoryid=47791",
+      "sourceWork": "Alien (1979)",
+      "kind": "historical_production_maquette_photo",
+      "imageInspectedBy": "/root",
+      "observation": "Four photographed views of the production maquette establish fossilised ribbed wall vocabulary.",
+      "use": "Secondary material and rib construction reference behind the V145 modular plan; no surveyed level height or exact film-set floor plan claimed.",
+      "imagePublishedInRepository": false
+    }
+  ],
+  "documentarySources": [
+    {
+      "url": "https://www.robsollisceramics.co.uk/prometheus-film-set",
+      "verified": "Page identifies photographs taken by Rob Sollis with access to the Pinewood sets."
+    },
+    {
+      "url": "https://www.hrgiger.com/alien.htm",
+      "verified": "Artist official Alien page; supports design provenance, not dimensions of this modular wall."
+    },
+    {
+      "url": "https://d23.com/prometheus-10th-anniversary-celebration/",
+      "verified": "Walt Disney Archives page identifies Ampoule room and pyramid dome concepts by Steve Messing. No source artwork imported."
+    }
+  ],
+  "inheritedUnresolvedLink": {
+    "url": "https://www.behance.net/gallery/21577341/prometheus-engineers",
+    "status": "Not accessible in the web retrieval tool during this review; retained solely as historical V145 provenance."
+  }
+}

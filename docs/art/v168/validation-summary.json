@@ -1,0 +1,236 @@
+{
+  "version": 168,
+  "passed": true,
+  "baseCommit": "54d2b6fbed0decd1283f8351cc45505bf17fffab",
+  "prototypeSha256": "29cb1ed8af80a967aee7f79c8bcdce9f12b7fbf2f4a0b04f483168df5777b825",
+  "results": {
+    "localNodeTests": 1975,
+    "localNodeFiles": 229,
+    "localNodeFailures": 0,
+    "localNodeLogSha256": "c0b65397900391971e5d75c5aab5899f8ac5e21f34f9c4eb330753fe801dc818",
+    "initialNodePassed": 1974,
+    "initialNodeFailed": 1,
+    "pythonValidations": 28,
+    "pythonFailures": 0,
+    "webBuildsFinal": 1,
+    "standalonePages": 6,
+    "standaloneBytes": 1889846833,
+    "newAssetHashChecks": 32,
+    "webRuntimeModuleChecks": 13,
+    "nativeScenes": 22,
+    "nativeHistoricalParityCases": 32,
+    "nativeLoadingTransitions": 7,
+    "galleryCases": 16,
+    "bundledDestinationChecks": 314,
+    "historicalDestinationsPreserved": 306,
+    "historicalFileHashChecks": 189,
+    "exactPromptAndOutputChecks": 11,
+    "orderedReferenceChecks": 30,
+    "localDocumentLinks": 521
+  },
+  "generation": {
+    "toolCalls": 11,
+    "generatedOutputs": 11,
+    "newSelectedPngs": 8,
+    "newRuntimePngs": 8,
+    "notSelectedAfterQa": 3,
+    "blockedOutputs": 0,
+    "technicalFailures": 0
+  },
+  "accounting": {
+    "entries": 259,
+    "distinctSubjects": 176,
+    "uniquePaths": 246,
+    "runtimeEligibleEntries": 251,
+    "inspectionOnlyEntries": 7,
+    "briefingEntries": 1,
+    "routedEntries": 258,
+    "unroutedEntries": 1,
+    "assetPngs": 824,
+    "newPngs": 8,
+    "newGameplayIdentities": 0,
+    "npcSubjectsWithIndividualThreeQuarter": 5,
+    "npcCatalogueSubjects": 16,
+    "heroCatalogueSubjectsWithIndividualThreeQuarter": 2,
+    "heroCatalogueSubjects": 25,
+    "heroScope": "Only class_tech with weapon_mines and arch_ship_armorer with weapon_m41a use the new authored body.",
+    "enemiesWithIndividualThreeQuarter": 40,
+    "enemyRoster": 94
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v168/build-execution.json",
+      "sha256": "7940ff243c153ecf92a87c14f574dd36063f9ea93632082496ba12ad524d786e"
+    },
+    {
+      "path": "docs/art/v168/build-validation.json",
+      "sha256": "07d5e9bc64035e3fe0ff7722f36bc64a97f4412c3ba767d6b8b03c148942c2c0"
+    },
+    {
+      "path": "docs/art/v168/caste-reference-review.json",
+      "sha256": "20e27aec21e32d34979f706baf7ec232f6e9346dbce734007742d7cf056336a3"
+    },
+    {
+      "path": "docs/art/v168/caste-reference-review.md",
+      "sha256": "ebd435d29829ca5407e1b6a181525b6b3138253cef9504d7440168382179035d"
+    },
+    {
+      "path": "docs/art/v168/caste-west-states.png",
+      "sha256": "fb8ec0dea229b187f0c49c41915ad4ba025bba032a396b287052e688862a392f"
+    },
+    {
+      "path": "docs/art/v168/casts-synth-runtime-review.json",
+      "sha256": "4984e7df5143007f86251f5b0b462f0cd0b3fa3ea2523cbe32d2e62c542277ba"
+    },
+    {
+      "path": "docs/art/v168/central-refresh-check.json",
+      "sha256": "c1aa03bec7f535bd012bd10837409443683410303f3a3c8bc5f3653ae05bbca0"
+    },
+    {
+      "path": "docs/art/v168/character-reference-review.json",
+      "sha256": "7895bece2d953095b49d28688b5c570c6a9bef247dba0d0e9a3bf53a7cf29c40"
+    },
+    {
+      "path": "docs/art/v168/character-reference-review.md",
+      "sha256": "62b6e9a45f3e207465987580625bb45da7498d422105cfa3b634e6aa093d7be2"
+    },
+    {
+      "path": "docs/art/v168/documentation-final-gates.json",
+      "sha256": "3541c4952e60f30b97680455242ddad9e5edfc94053ac0dd6d59ce1145328d0a"
+    },
+    {
+      "path": "docs/art/v168/documentation-link-check.json",
+      "sha256": "c1aab234b01cc6f9f2a2b070260d9005635a6f508fc26e2dee6a96607725ab27"
+    },
+    {
+      "path": "docs/art/v168/gallery-dom-checks.json",
+      "sha256": "a4630cdda7ba2c50bcfe80c90f3a398d7854b31a647c9f2e219c5bb263d37014"
+    },
+    {
+      "path": "docs/art/v168/gallery-oblique-narrow.png",
+      "sha256": "9de35718c1374b390a6ec90456a30fa13c01b9ba06e5cd30aaf2ffdaf669620e"
+    },
+    {
+      "path": "docs/art/v168/gallery-oblique.png",
+      "sha256": "2a9fc7a39e46ede181b990faddc9a8ef60835e7f38a48362e9d7b17eb9e18b33"
+    },
+    {
+      "path": "docs/art/v168/hero-armorer-states.png",
+      "sha256": "b2bdb19730cac3ebc75c74035730f3aae2f79410315b20ff6c7dfe6c4fbed142"
+    },
+    {
+      "path": "docs/art/v168/hero-runtime-review.json",
+      "sha256": "a4a49852d18d28c0c7c3c75437b58944a270144f3bd5248c8a952d6898740408"
+    },
+    {
+      "path": "docs/art/v168/hero-technician-states.png",
+      "sha256": "cfcf949e2a7f749ad96c2dcfead1ccd9ea02e5ed816db01e2509b40c166c5a7b"
+    },
+    {
+      "path": "docs/art/v168/historical-pins.json",
+      "sha256": "14d05f251f781e6714802ca1153e3e326b27ae92aff362aebf7f25405431313a"
+    },
+    {
+      "path": "docs/art/v168/historical-test-followup.json",
+      "sha256": "c16d5fe53eac976162acb3577ab4ad2ecfa8a09eedcf838b30d97f550c52a916"
+    },
+    {
+      "path": "docs/art/v168/independent-visual-review.json",
+      "sha256": "ff0924a1b5abd90a2004341bced1383940b0ba21aab997bf3c37cc296af60dc4"
+    },
+    {
+      "path": "docs/art/v168/independent-visual-review.md",
+      "sha256": "95a68aece40dfa0f0b4a80e4ca13b76df7b79b262cccfeb519b98be278b27951"
+    },
+    {
+      "path": "docs/art/v168/m41a-reference-review.json",
+      "sha256": "4669460b84a4f5b51eb2b06647f340565fc7fbd2034d53789dd8262d681f7e1c"
+    },
+    {
+      "path": "docs/art/v168/native-source-verification.json",
+      "sha256": "fef49a32637a8eb667831b33dceed2fa59d9cd1816b08f97f9fdb1eed975e844"
+    },
+    {
+      "path": "docs/art/v168/navigation-bundled.json",
+      "sha256": "c54bdbf9618c0da3487068dc417d8b76b523412dc6bf72d5c2779fc279f3098a"
+    },
+    {
+      "path": "docs/art/v168/node-validation-initial.json",
+      "sha256": "79efcd1ab4787760ffe92bcba8b814cfa3e3b5a43ac2aaa19cfbdfd731f0dff3"
+    },
+    {
+      "path": "docs/art/v168/node-validation.json",
+      "sha256": "82260b1282336466cf55a4b9af2e22c8721ccf716c8b5ae2262e7137c9da2d93"
+    },
+    {
+      "path": "docs/art/v168/python-validation.json",
+      "sha256": "54409188e383e2e34e8d6a5e6d9fe25966a8a28cf170ec9eee9b05adfad52c0f"
+    },
+    {
+      "path": "docs/art/v168/qa-human-six-alpha-composite.jpg",
+      "sha256": "104bdd5c4c660c095535847de4521d2be9ceae711c67ed30439824bf726c4cd4"
+    },
+    {
+      "path": "docs/art/v168/qa-rhino-west-alpha-composite.jpg",
+      "sha256": "2c7abc8e02ab34ef0c1c2344414ef838ca0cb9f0ac000f4c4bc9822716cc3605"
+    },
+    {
+      "path": "docs/art/v168/qa-snake-west-alpha-composite.jpg",
+      "sha256": "314a4af761a18af81fcc0d8d3ae27cd587725202a61d64a85bf5f9c748478f3f"
+    },
+    {
+      "path": "docs/art/v168/reference-provenance.json",
+      "sha256": "f77f63caafb5670f90e71805e2ab3631565b66b59772c58d46d59dad61e47d9b"
+    },
+    {
+      "path": "docs/art/v168/root-final-visual-review.json",
+      "sha256": "d4857d43675a5d2bf2c702622aa3b5da52f171e4e38b8e4b55f7ca797a93b178"
+    },
+    {
+      "path": "docs/art/v168/runtime-audit-current.json",
+      "sha256": "ea3afc1709523946a70f55efb423f30fa4d5a3caea899dd5655c47faf18509fb"
+    },
+    {
+      "path": "docs/art/v168/selection-review.json",
+      "sha256": "b2c3a16408635c14cd88c1d86b8f2b84befcc81037880df73e262acde252ddec"
+    },
+    {
+      "path": "docs/art/v168/service-synth-states.png",
+      "sha256": "ed9e428f784f915cbb0f90a0df89b6261950501c1d1b6604cbf8c7b99eb14d79"
+    },
+    {
+      "path": "docs/art/v168/source-output-verification.json",
+      "sha256": "9076d0ddb211a4d5595281ecffca672fc90da89eeaa19c4889d919ce15669e0c"
+    },
+    {
+      "path": "docs/art/v168/source-screening.json",
+      "sha256": "7c54631534c5644b2fab5bf65f530036bd3689e9cace8825c1b9e697b912ccb3"
+    },
+    {
+      "path": "data/individual-sprites-v168.json",
+      "sha256": "b6e1fc53fbb533f3cd08894a5b48e2c9518b596ab6024a9caef7a69dadcab0ea"
+    },
+    {
+      "path": "data/generation-individual-sprites-v168.json",
+      "sha256": "e8574b56e2168bd6d67e681b2add7eb9daca1b9d7504baea84593b574548e249"
+    },
+    {
+      "path": "data/art-runtime-reconciliation.v168.json",
+      "sha256": "05732f10bfaefc6577861caf53089cde15049e36db58cd0740dcb92c2bf98b0d"
+    },
+    {
+      "path": "docs/bible/205_V168_MARINES_SYNTHETIQUE_ET_CASTES.md",
+      "sha256": "7e6dd71b6a6971855babc54e0bc63a73342e499d325270d7b28c105e0027e87f"
+    }
+  ],
+  "limits": [
+    "Eight static views of five existing subjects; no complete animation cycle, eight-direction body rig or globally certified 1:1 reproduction.",
+    "The M41A body contains its weapon; visual flash uses the upper muzzle while projectiles retain their ground-plane trajectory. Other kits and unavailable images use the historical body/weapon together.",
+    "Three original character designs reconstruct faces and hidden surfaces. Snake/Rhino follow their named NECA collector editions; hidden features and camera/scale are not a calibrated 3D scan.",
+    "All selected silhouettes are complete, but each misses at least one requested padding or occupancy constraint. The Rhino has five independently visible dorsal tubes; sixth region is occluded.",
+    "Alpha-aware composites corrected an initial broad-halo diagnosis. Unselected Snake outputs are not reported as defective rendered alpha. Original PNG bytes are unchanged.",
+    "The first full Node run found one obsolete V160 missing-west assertion, retained in the initial report. The dated catalogue is now asserted explicitly; the final full suite passes on stable sources.",
+    "Native scenes and declared DOM fixtures do not certify a browser/mobile playthrough, CSS responsiveness or FPS.",
+    "Publication, hosted CI and preview availability are verified separately after the exact commit is sent."
+  ]
+}

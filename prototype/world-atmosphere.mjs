@@ -35,7 +35,7 @@ export function updateRadio(s){
   }
   const warning=s.pack?.warning?.zone===s.zone?s.pack.warning:null;
   const v=s.vehicles[s.seat],low=v&&v.maintenance.fuel<=15;
-  const holding=s.horde?.hold>0,ready=s.horde?.elapsed>=HORDE.duration;
+  const holding=s.horde?.hold>0,ready=!s.career&&s.horde?.elapsed>=HORDE.duration;
   const phase=s.operations?.phase,items=s.defense?.items.length??0;
   const supplies=s.freight?.supplies??0;
   const patient=s.recovery?.patient,incident=s.incident?.phase;

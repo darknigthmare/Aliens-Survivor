@@ -1,0 +1,55 @@
+{
+  "version": 161,
+  "passed": 6,
+  "failed": 0,
+  "commands": [
+    {
+      "script": "scripts/validate_level_terrain_v144.py",
+      "exitCode": 0,
+      "seconds": 0.81,
+      "stdout": "PASS level terrain v1.44 : 8 éléments de terrain utilisable, touche T, toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur",
+      "stderr": "",
+      "scriptSha256": "bbad9aa0c4303cf233ae9f7e09feafade2e1d4af1057cd9df0e0ef7c4ede50bb"
+    },
+    {
+      "script": "scripts/validate_level_quartiers_v144.py",
+      "exitCode": 0,
+      "seconds": 12.96,
+      "stdout": "PASS level quartiers v1.44 : carte 128 × 88, 5 quartiers, 7 sas, ouverture à 4:00, 10:00, 16:00, 22:00, 1 000 graines valides (0 repli), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur",
+      "stderr": "",
+      "scriptSha256": "bbfd3abd863cb66bc4cb17ac9916f973baa667195a7f0aabc6a7e82e0facb40d"
+    },
+    {
+      "script": "scripts/validate_level_quartiers_cartes_v144.py",
+      "exitCode": 0,
+      "seconds": 7.68,
+      "stdout": "PASS level quartiers cartes v1.44 : 4 cartes fermées en 3 quartiers (96 × 64, 104 × 70, 96 × 58, 88 × 58), ouverture par balise ou à 5:00, 10:00, 4000 plans valides (0 repli), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur",
+      "stderr": "",
+      "scriptSha256": "0c4a3f5e08a77e378808eb6f62c322e40bfaf0a061efe81a2b3c77b5647f028b"
+    },
+    {
+      "script": "scripts/validate_level_quartiers_survies_v144.py",
+      "exitCode": 0,
+      "seconds": 14.77,
+      "stdout": "PASS level quartiers survies v1.44 : 6 Survies de film et cartes sans fin en 3 ou 4 quartiers (88 × 58, 104 × 70, 96 × 58, 112 × 64, 102 × 64, 116 × 64), ouverture à 4:00, 10:00, 16:00 ou par commande de sas, par paliers [2, 4, 6] en carte sans fin, 6000 plans valides (0 repli), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur",
+      "stderr": "",
+      "scriptSha256": "4217e751b331d8d1222a04ec885402815a844d876b195e8d3c51b5462ef0d7b5"
+    },
+    {
+      "script": "scripts/validate_level_monde_quartiers_v144.py",
+      "exitCode": 0,
+      "seconds": 0.32,
+      "stdout": "PASS level monde quartiers v1.44 : 13 mondes, 78 zones avec grammaire et repères, 33 portes à sceller, 16 conduites de vapeur, flaques d'acide hors extérieur (hadley, hadley-horde, fury161, nostromo, sevastopol, auriga, renaissance), 21 zones éteintes, 7 tableaux, 13 accès verrouillés par objectif ; valeurs du registre de terrain converties, toutes PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur",
+      "stderr": "",
+      "scriptSha256": "d15672795e4c3871003c4c71ee46109dcdd405c0ffe7e3ca8b99c9736f5712fb"
+    },
+    {
+      "script": "scripts/validate_level_quartiers_derelict_v144.py",
+      "exitCode": 0,
+      "seconds": 7.18,
+      "stdout": "PASS level quartiers derelict v1.44 : Survie sur le Derelict en 5 quartiers (128 × 88), contrat mission_survival, ouverture à 4:00, 10:00, 16:00, 22:00 ou par commande de sas, 1000 plans valides (0 repli), ni porte ni générateur ni conduite, épave éteinte, 15 œufs dans la soute, trois formes (habillage, contrat distinct, carte sans fin hors de la liste à six), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur",
+      "stderr": "",
+      "scriptSha256": "313c061dd719b3cad9dbfdf0a3e375854b097f7f1eb24966646481b56c4fc555"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "reviewer": "v152_audit",
+  "reviewType": "independent_read_only_code_review",
+  "reviewedAtDate": "2026-12-13",
+  "scope": [
+    "Hadley cachedGround change in world-render.mjs",
+    "New runtime-views-v152.test.mjs regressions",
+    "Camera transform contract in mission-projection.mjs and drawScene"
+  ],
+  "findings": [],
+  "conclusion": "No concrete regression found in the reviewed diff. The new vertical scale fixes projected world bounds and invalidates the cache when the mission projection changes.",
+  "reasoning": [
+    "drawScene applies an axis-aligned positive transform with horizontal c.scale and vertical c.scale*c.verticalScale. Reading transform.d as scaleY matches this call path, including an existing DPR transform. No rotation or shear is introduced before cachedGround.",
+    "Cache extents g.x/g.y and dimensions remain in device pixels. Deprojecting the y origin and height by scaleY instead of scale makes the cache world rectangle exactly match its paint transform. The horizontal path is unchanged.",
+    "Comparing g.scaleY alongside g.scale correctly invalidates topdown -> three-quarter -> topdown transitions while deterministic same-view transforms reuse the same cache. Old g objects are replaced in the WeakMap, with no accumulation of retained per-view caches.",
+    "The compositing step saves and restores the caller context, temporarily paints in device pixel coordinates and preserves the existing world-space clip. Camera pan displacement logic stays in pixel coordinates, consistent with the new cache transform.",
+    "The tests force ready real ground tiles and activate the actual Hadley ground-cache path, assert the real landing-pad footprint, inspect its paint transform and rectangle coverage, and separately assert same-camera reuse / view-change rebuild. Their mocked matrix multiplication matches 2D affine Canvas behavior for this path.",
+    "The draw fixture checks serialized game state remains unchanged and that save/restore is balanced. Test globals OffscreenCanvas and DOMMatrix are restored using their original descriptors."
+  ],
+  "limitations": [
+    "Read-only review only; I did not run an additional validator or broaden tests during the parent assembly.",
+    "The new tests cover projection transitions and ordinary camera draws, not a new independent browser/DPR/boarding/pan playthrough. Their untested branches are not a defect identified in this diff.",
+    "The original renderer assumes an axis-aligned camera transform. General rotated/sheared context support is outside this change and no call path requiring it was found."
+  ],
+  "sourceHashes": {
+    "prototype/world-render.mjs": "ec54ff4653a481a6154175c408f2d07e3b12c47293f7f132f275779c6b71e589",
+    "prototype/runtime-views-v152.test.mjs": "c3edbfc9065e38716529ed33c7bf8aea56e760d09c34749a432fe1415004e2b9",
+    "prototype/mission-projection.mjs": "a97897d66ee04dc82a1f7a3121bcefd52ac82d0274a09725a73b0df3d2f32ddd"
+  },
+  "version": 152,
+  "baseCommit": "f4c05b5a1ab45709127a1d207bea44e1bbac8f45",
+  "sourceAttributionCorrection": "The formation rightmost figure is not a verified Incinerator. The published guide attributes the heavyweight role to Heavy; the Incinerator inference was discarded and was never used in a generation request.",
+  "sourceHashesVerifiedAtPublication": {
+    "prototype/world-render.mjs": true,
+    "prototype/runtime-views-v152.test.mjs": true,
+    "prototype/mission-projection.mjs": true
+  }
+}

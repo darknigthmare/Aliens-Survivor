@@ -1,0 +1,315 @@
+{
+  "version": "159",
+  "baseCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+  "date": "2026-12-14",
+  "scope": "Source-specific reference review for existing G21 Synth Sniper; deferred without generation.",
+  "entries": [],
+  "attempts": [],
+  "referenceCatalog": {
+    "pages": [
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.aliensfireteamelite.com/en/",
+        "kind": "official_game_site",
+        "retrieval": "search_index",
+        "role": "Confirme le jeu original et la présence de synthétiques Weyland-Yutani. Aucune image spécifique Sniper inspectée depuis cette page.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "kind": "launch_guide",
+        "retrieval": "web_open",
+        "role": "Section Synth Sniper textuelle. Les deux photos de synthétiques exposées sont explicitement Warden et Heavy ; aucune photo dédiée du Sniper.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.avpcentral.com/combat-androids",
+        "kind": "secondary_host_of_promotional_render",
+        "retrieval": "web_open_and_public_image_download",
+        "role": "Formation promotionnelle de quatre synthétiques, même image déjà citée en V151. Figure centrale aux yeux rouges et tenue sombre réinspectée ; aucune attribution nominative individuelle ni fusil long lisible.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+        "kind": "secondary_forum",
+        "retrieval": "search_index_text; web_open_internal_error",
+        "role": "Description secondaire d’une tenue noire et d’yeux rouges. Aucune image acquise. Ouverture web échouée avant repérage de la mention HTTP403 du V153 dans le dossier Incinerator ; aucune relance ensuite.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+        "kind": "press_preview",
+        "retrieval": "search_index_text; web_open_internal_error",
+        "role": "Contexte de preview et rôle Sniper ; aucune nouvelle image acquise. Ouverture web échouée avant repérage de la mention HTTP403 du V153 dans le dossier Incinerator ; aucune relance ensuite.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+        "kind": "primary_art_vendor_portfolio",
+        "retrieval": "web_open",
+        "role": "La galerie nomme le L33 Pike parmi les armes produites. Aucun lien visible ne l’attribue au Synth Sniper. Aucun média d’arme téléchargé ni utilisé.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+        "kind": "secondary_discussion",
+        "retrieval": "search_index_text; web_open_internal_error",
+        "role": "Discussion non probante sur un modèle de fusil différent des armes joueur. Aucune capture inspectée ; ne valide aucune identification du fusil.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+        "kind": "walkthrough_with_original_game_captures_candidate",
+        "retrieval": "web_open_text; direct_public_page_http403",
+        "role": "Nouvelle piste : mission Contact de Giants in the Earth, passage décrivant un Sniper avec laser rouge. Les liens image exposés par le parseur ne sont pas accessibles ; téléchargement direct de la page HTTP403. Aucune image locale inspectée ; arrêt après refus.",
+        "selectedInGeneration": false
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "url": "https://www.gamepro.de/artikel/aliens-fireteam-elite-test%2C3372789.html",
+        "kind": "review_image_candidate",
+        "retrieval": "image_search_only",
+        "role": "Capture de combat contre synthétiques proposée par recherche image. Média renvoie HTTP403 ; aucune image acquise ou utilisée, aucune relance.",
+        "selectedInGeneration": false
+      }
+    ],
+    "images": [
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "filename": "promo-formation.jpg",
+        "url": "https://www.avpcentral.com/images/combat-androids/aliens-fireteam-elite-security-synthetics.jpg",
+        "sourcePage": "https://www.avpcentral.com/combat-androids",
+        "referenceKind": "promotional_render_on_secondary_host",
+        "sha256": "69a1b512379114294e6bed3c571e6912322bdf669aca1704905bac78c22391b0",
+        "bytes": 109573,
+        "dimensions": [
+          1150,
+          750
+        ],
+        "inspected": true,
+        "selectedInGeneration": false,
+        "observation": "Quatre synthétiques en formation. Candidat central : visage pâle chauve, yeux rouges, col droit, torse et épaules foncés, pantalon sombre et bottes. Une partie du côté gauche et l’arme sont masquées ; le fusil précis du Sniper n’est pas montré lisiblement. Absence d’étiquette individuelle : attribution au Sniper plausible mais non certifiée. La source ne justifie pas les grandes plaques blanches de l’ancien dorsal."
+      },
+      {
+        "subjectId": "fr_fte_synth_sniper",
+        "path": "assets/characters/individual_v145/fr_fte_synth_sniper.png",
+        "referenceKind": "historical_generated_view",
+        "sourceCommit": "419c256e77d8151e978dd813167cb2fc5f29027c",
+        "sha256": "6cc0d940b246b1370bcc7cb13c118d9b8f673be7fe6acf4f14767de3933655f2",
+        "bytes": 526012,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "inspected": true,
+        "selectedInGeneration": false,
+        "observation": "Dorsal historique vers l’est : tête lisse pâle, plusieurs grandes plaques claires sur les épaules et le dos, vêtement sombre, long fusil clair à lunette. Illustration générée, non preuve du modèle de jeu. Construction du costume et identité de l’arme non résolues ; aucun réemploi comme autorité visuelle."
+      }
+    ]
+  },
+  "sourceCaveats": [
+    "Une image promotionnelle sur un hôte secondaire a été téléchargée et inspectée ; elle ne fournit pas une identification nominative complète du Sniper ni son fusil de jeu.",
+    "Les descriptions textuelles du rôle et les images de Warden/Heavy ne remplacent pas une référence visuelle de cette variante.",
+    "L33 Pike non attribué au Sniper. M42A/M42A3 sont des sujets d’armes déjà refusés dans le journal local ; aucune génération de ces armes ni réinterprétation sous un nouvel ID.",
+    "Le dorsal V145 reste inchangé et non approuvé. Ses plaques blanches divergent du candidat promotionnel sombre ; aucune prétention de fidélité1:1.",
+    "Aucun appel image_gen, aucune sortie PNG, aucune retouche raster, aucun manifeste/code modifié et aucun commit/push pendant la phase de recherche. Les seuls ajouts ultérieurs sont les rapports documentaires.",
+    "Le rayon runtime r=9 et les paramètres historiques widthFactor6/anchor[0.5,0.5] sont documentaires ; aucune nouvelle ancre/échelle trois quarts n’a été mesurée faute d’asset retenu.",
+    "Les médias de référence ne sont pas redistribués. Le présent dossier ne conserve que les URLs, observations, dimensions, empreintes et limites."
+  ],
+  "plannedOutcomes": [
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "sourceWork": "G21",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les recherches V159 n’apportent pas de vue du modèle final du Synth Sniper identifiée et assez complète. La formation promotionnelle inspectée montre une figure sombre aux yeux rouges, mais ne la nomme pas individuellement et ne fournit pas son fusil spécifique. Le dorsal généré V145 possède de grandes plaques blanches qui ne concordent pas avec ce candidat ; il ne peut servir d’autorité pour recréer le costume. La nouvelle piste de capture Contact reste non inspectable. Aucun appel image_gen n’est engagé.",
+        "missingEvidence": [
+          "Capture du jeu publié de 2021 ou planche finale d’un artiste de production, clairement nommée Synth Sniper, montrant le corps complet et le costume final. La seule formation promotionnelle ne suffit pas à attribuer chaque figure.",
+          "Vue nette du fusil porté par ce même Sniper : longueur relative, forme du corps, crosse, lunette, chargeur, canon et prises des deux mains. Ne pas substituer L33 Pike, M42A3 ni le fusil généré V145 sans preuve ; les armes refusées restent exclues.",
+          "Une vue latérale ou trois quarts permettant de lire épaule, flanc, col, ceinture, genoux, bottes et équipement dorsal ; les surfaces masquées ne peuvent pas être déduites d’un autre synthétique.",
+          "Concordance entre la silhouette sombre décrite pour le Sniper et la capture attribuée du modèle final avant de corriger les plaques blanches du dorsal V145.",
+          "Comparaison d’échelle avec un humanoïde de la même scène pour l’identité finale ; le rayon runtime r=9 est une statistique locale et ne prouve aucune taille canonique."
+        ],
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.avpcentral.com/combat-androids",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+          "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+          "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+          "https://www.gamepro.de/artikel/aliens-fireteam-elite-test%2C3372789.html"
+        ]
+      }
+    }
+  ],
+  "deferredTargets": [
+    {
+      "id": "fr_fte_synth_sniper__three_quarter_east",
+      "subjectId": "fr_fte_synth_sniper",
+      "sourceWork": "G21",
+      "projection": "three-quarter",
+      "facing": "east",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les recherches V159 n’apportent pas de vue du modèle final du Synth Sniper identifiée et assez complète. La formation promotionnelle inspectée montre une figure sombre aux yeux rouges, mais ne la nomme pas individuellement et ne fournit pas son fusil spécifique. Le dorsal généré V145 possède de grandes plaques blanches qui ne concordent pas avec ce candidat ; il ne peut servir d’autorité pour recréer le costume. La nouvelle piste de capture Contact reste non inspectable. Aucun appel image_gen n’est engagé.",
+        "missingEvidence": [
+          "Capture du jeu publié de 2021 ou planche finale d’un artiste de production, clairement nommée Synth Sniper, montrant le corps complet et le costume final. La seule formation promotionnelle ne suffit pas à attribuer chaque figure.",
+          "Vue nette du fusil porté par ce même Sniper : longueur relative, forme du corps, crosse, lunette, chargeur, canon et prises des deux mains. Ne pas substituer L33 Pike, M42A3 ni le fusil généré V145 sans preuve ; les armes refusées restent exclues.",
+          "Une vue latérale ou trois quarts permettant de lire épaule, flanc, col, ceinture, genoux, bottes et équipement dorsal ; les surfaces masquées ne peuvent pas être déduites d’un autre synthétique.",
+          "Concordance entre la silhouette sombre décrite pour le Sniper et la capture attribuée du modèle final avant de corriger les plaques blanches du dorsal V145.",
+          "Comparaison d’échelle avec un humanoïde de la même scène pour l’identité finale ; le rayon runtime r=9 est une statistique locale et ne prouve aucune taille canonique."
+        ],
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+          "https://www.avpcentral.com/combat-androids",
+          "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+          "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+          "https://www.artbully.co/aliens-fireteam-elite-weapons-gallery",
+          "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+          "https://www.gamepro.de/artikel/aliens-fireteam-elite-test%2C3372789.html"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 0,
+    "generatedOutputs": 0,
+    "technicalFailures": 0,
+    "blockedOutputs": 0,
+    "newSelectedPngs": 0,
+    "sameBatchAliasReuses": 0,
+    "catalogEntriesAdded": 0,
+    "notSelectedAfterQa": 0,
+    "deferredWithoutGeneration": 1,
+    "generatorCalls": 0,
+    "decision": "deferred_reference_gap"
+  },
+  "requestedView": {
+    "subjectId": "fr_fte_synth_sniper",
+    "projection": "three-quarter",
+    "facing": "east",
+    "cameraElevationRequested": 35,
+    "cameraElevationCertified": false,
+    "mirrorSafe": false,
+    "directionCoverage": [
+      "east_authored"
+    ],
+    "status": "not_generated",
+    "anchor": null,
+    "widthFactor": null
+  },
+  "identityAudit": {
+    "id": "fr_fte_synth_sniper",
+    "name": "Synthétique de combat tireur d’élite",
+    "sourceWork": "G21",
+    "work": "Aliens: Fireteam Elite",
+    "edition": "jeu de base 2021",
+    "rosterSource": "data/content-lot2.v142.json",
+    "rosterSourceStatus": "to_verify",
+    "runtimeRadius": 9,
+    "aliasesReviewed": [
+      "Synth Sniper",
+      "Combat Synth Sniper",
+      "Synthétique de combat tireur d’élite"
+    ],
+    "exclusions": [
+      "Synth Warden",
+      "Synth Guard",
+      "Synth Trooper",
+      "Synth Heavy",
+      "Synth Incinerator",
+      "Aliens Fireteam Elite2",
+      "L33 Pike or M42A3 without same-model proof"
+    ],
+    "runtimeRadiusVerifiedVia": "node import ROSTER_BY_ID from prototype/franchise-roster.mjs; actual value9"
+  },
+  "refusalAudit": {
+    "report": "docs/art/v159/sniper-refusal-audit.json",
+    "localBlockedSubjectCount": 58,
+    "centralBlockedSubjectCount": 15,
+    "countPolicy": "The two sets overlap and are not additive.",
+    "subjectBlockedLocally": false,
+    "subjectBlockedCentrally": false,
+    "centralSnapshot": "data/alien-base-blocked-subjects.v155.json",
+    "centralSnapshotSha256": "2bc45528b3a1007eb09a7fcc2ac515fa6c89053619a3e3c719c11e8de724771a",
+    "centralSourceCommit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "decision": "Eligible identity, insufficient visual references; no generation.",
+    "sha256": "4fe2d23b4707b554c462756f06e9268ae901eccb843fc6589e11f1a881a8f05d"
+  },
+  "retrievalLimitations": [
+    {
+      "url": "https://images.cgames.de/images/gsgp/226/aliens-fireteam-elite-shooter-passage_6150414.jpg",
+      "outcome": "HTTP403",
+      "downloaded": false,
+      "retriedAfterDenial": false
+    },
+    {
+      "url": "https://www.gamepressure.com/aliens-fireteam-elite/contact/zef323",
+      "outcome": "Direct HTTP403 after successful text extraction through web tool",
+      "downloaded": false,
+      "retriedAfterDenial": false
+    },
+    {
+      "url": "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/631513656.jpg",
+      "outcome": "Web click Internal Error; no local image",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/631513703.jpg",
+      "outcome": "Web click Internal Error; no local image",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/forum/index.php?topic=64799.0",
+      "outcome": "Web open Internal Error",
+      "historicalDenial": "V153 Incinerator referenceGap lists this candidate under AVPG HTTP403 resources.",
+      "auditNote": "The failed web open occurred before that V153 denial mention was found. No direct download or subsequent open was made.",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+      "outcome": "Web open Internal Error",
+      "historicalDenial": "V153 Incinerator referenceGap lists this candidate under AVPG HTTP403 resources.",
+      "auditNote": "The failed web open occurred before that V153 denial mention was found. No direct download or subsequent open was made.",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.reddit.com/r/AliensFireteamElite/comments/1lpg2h9/is_there_any_way_to_obtain_the_synthetic_snipers/",
+      "outcome": "Web open Internal Error",
+      "downloaded": false
+    },
+    {
+      "url": "https://www.uspto.report/company/20th-century-games-a-a-d-o-disney-online",
+      "outcome": "irrelevant_administrative_search_result_excluded",
+      "downloaded": false,
+      "visualEvidence": false,
+      "detail": "An administrative copyright-record index appeared in search results but supplies no inspectable model image. Excluded from the fidelity reference catalogue and all referenceGap sourceUrls; not retained as a useful visual lead."
+    }
+  ],
+  "referenceOnlyReview": {
+    "subjectId": "fr_fte_synth_sniper",
+    "generatorCalls": 0,
+    "decision": "deferred_reference_gap",
+    "report": "docs/art/v159/sniper-reference-review.json",
+    "narrativeReport": "docs/art/v159/sniper-reference-review.md"
+  },
+  "referenceMediaPolicy": "External source images are metadata-only records. Filename fields identify the privately inspected source bytes, not packaged repository files. Existing generated historical sprites remain at their recorded repository paths."
+}

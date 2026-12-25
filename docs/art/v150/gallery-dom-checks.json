@@ -1,0 +1,181 @@
+{
+  "method": "Actual galerie-individuels.mjs, DOM interface fixture and native Canvas with real local PNG decoding",
+  "scope": "Retained V150 entries only: batch/view/category controls, same-subject switching when a paired view exists, safe mirror, coverage text, file links, dimensions and native preview rendering. No browser layout, HTTP/network or CSS validation.",
+  "selectedIds": [
+    "fr_offspring__three_quarter_east",
+    "fr_infected_fifield__three_quarter_east",
+    "fr_fte_pathogen_brute__three_quarter_east",
+    "fr_fte_pathogen_stalker__three_quarter_east",
+    "fr_fte_pathogen_popper__three_quarter_east",
+    "fr_spore_pod__three_quarter_east"
+  ],
+  "catalog": "176 entrées · 165 fichiers · 162 sujets",
+  "boardDimensions": [
+    1280,
+    1504
+  ],
+  "results": [
+    {
+      "id": "fr_offspring__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v150/fr_offspring__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.39"
+    },
+    {
+      "id": "fr_infected_fifield__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v150/fr_infected_fifield__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6"
+    },
+    {
+      "id": "fr_fte_pathogen_brute__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1374,
+        1145
+      ],
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_brute__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6"
+    },
+    {
+      "id": "fr_fte_pathogen_stalker__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_stalker__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6"
+    },
+    {
+      "id": "fr_fte_pathogen_popper__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_popper__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6"
+    },
+    {
+      "id": "fr_spore_pod__three_quarter_east",
+      "width": 620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v150/fr_spore_pod__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6"
+    },
+    {
+      "id": "fr_offspring__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v150/fr_offspring__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.39"
+    },
+    {
+      "id": "fr_infected_fifield__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "path": "assets/enemies/individual_v150/fr_infected_fifield__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6"
+    },
+    {
+      "id": "fr_fte_pathogen_brute__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1374,
+        1145
+      ],
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_brute__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.38"
+    },
+    {
+      "id": "fr_fte_pathogen_stalker__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_stalker__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×4.23"
+    },
+    {
+      "id": "fr_fte_pathogen_popper__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "path": "assets/enemies/individual_v150/fr_fte_pathogen_popper__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×5.25"
+    },
+    {
+      "id": "fr_spore_pod__three_quarter_east",
+      "width": 350,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "path": "assets/enemies/individual_v150/fr_spore_pod__three_quarter_east.png",
+      "projection": "three-quarter",
+      "requestedZoom": 6,
+      "effectiveZoomLabel": "×6"
+    }
+  ],
+  "emptyFilter": {
+    "tested": true,
+    "category": "hero",
+    "clearsOldLink": true
+  },
+  "sameSubjectSwitch": {
+    "tested": true,
+    "subject": "fr_offspring",
+    "from": "fr_offspring",
+    "to": "fr_offspring__three_quarter_east"
+  },
+  "missingView": {
+    "tested": false,
+    "reason": "Every retained V150 subject has both runtime views; no unrelated subject substituted."
+  },
+  "browserStatus": "NOT_RUN: this script does not use a browser. Native Canvas/DOM checks do not certify browser layout or gameplay.",
+  "preview": "gallery-oblique.png",
+  "passed": true
+}

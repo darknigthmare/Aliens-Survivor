@@ -7,6 +7,7 @@
   <title>Expéditions · Aliens: Survivor</title>
   <link rel="stylesheet" href="./expedition-hud.css">
   <link rel="stylesheet" href="./expedition-career.css">
+  <link rel="stylesheet" href="./campagne-apres-panel.css">
   <link rel="stylesheet" href="./expedition-base.css">
 
 </head>
@@ -340,6 +341,7 @@
       </details>
       <details><summary>Commandes de terrain</summary><p id="field-commands">Flèches, ZQSD ou WASD pour avancer. À pied, Maj pour courir, pointeur pour viser, clic ou Espace pour tirer. E pour interagir, V pour monter ou descendre. Au volant, haut accélère, bas freine puis enclenche la marche arrière, gauche et droite orientent le véhicule. En dropship, F décolle ou atterrit à faible vitesse. T sort le détecteur orienté vers l’avant. Le tir le range et reprend le M41A. Échap met en pause.</p><p id="field-pad-commands">Manette standard · Stick gauche pour avancer, stick droit pour viser, RT / R2 pour tirer ou sonder. A / Croix interagit, X / Carré embarque, B / Rond pilote le décollage, Y / Triangle sort le détecteur. RB / R1 pour courir, LB / L1 pour les pas feutrés. Affichage / Create ouvre la carte, Menu / Options la pause. Dans le journal, haut ou bas sélectionne une commande, gauche ou droite règle une valeur, A / Croix valide.</p></details>
       <details><summary>Réglages</summary>
+        <label for="mission-view-expedition">Vue de la mission</label><select id="mission-view-expedition" data-mission-view aria-describedby="mission-view-expedition-status"><option value="topdown">Zénithale</option><option value="three-quarter">Trois quarts</option></select><p id="mission-view-expedition-status" data-view-status role="status"></p>
         <label class="setting" for="volume">Volume <output id="volume-value" for="volume"></output></label><input id="volume" type="range" min="0" max="100" step="5">
         <label class="check"><input id="reduced" type="checkbox"> Réduire les effets</label>
         <label id="radio-option" class="check" hidden><input id="radio-voice" type="checkbox"> Voix radio locale · si disponible</label>
@@ -395,6 +397,14 @@
       <div id="career-story-ledger"></div>
       <details id="career-calls"><summary>Journal radio</summary><ol></ol></details>
     </aside>
+    <div id="career-death" role="group" aria-labelledby="career-death-title" hidden>
+      <h3 id="career-death-title">Réglages définitifs pour cette campagne</h3>
+      <p>Mort du joueur</p>
+      <div id="career-death-modes"></div>
+      <p>Difficulté · la horde grossit de la première à la dixième sortie</p>
+      <div id="career-difficulty-modes"></div>
+    </div>
+    <p id="career-progress"></p>
     <p id="career-risk">Une perte est définitive pour cette campagne. Relevez les équipiers à terre et rassemblez l’équipe à moins de 7 m, en vue, avant d’extraire. Un retardataire revient blessé.</p>
     <div class="career-heading"><h3>État du personnel</h3><span id="career-stores"></span></div>
     <div id="career-roster"></div>
@@ -412,7 +422,31 @@
       <button class="primary" id="career-advance" hidden>Sortie suivante</button>
       <button class="primary" id="career-extend" hidden>Accepter la relève</button>
       <button class="primary" id="career-frontier" hidden>Répondre à Sacha</button>
+      <button class="primary" id="career-free" hidden>Sortie libre</button>
     </div>
+  </footer>
+</dialog>
+<dialog id="apres-panel" aria-labelledby="apres-title">
+  <header><div><small>Après le film &nbsp; / &nbsp; Campagne « Après »</small><h2 id="apres-title"></h2></div><button id="apres-close" hidden>Fermer</button></header>
+  <section class="apres-sheet">
+    <p id="apres-brief"></p>
+    <div id="apres-launch" role="group" aria-labelledby="apres-launch-title" hidden>
+      <h3 id="apres-launch-title">Réglages définitifs pour cette campagne</h3>
+      <p>Mort du joueur</p>
+      <div id="apres-death-modes"></div>
+      <p>Difficulté · la horde grossit d’une sortie à l’autre</p>
+      <div id="apres-difficulty-modes"></div>
+    </div>
+    <div id="apres-bilan" hidden>
+      <p id="apres-figures"></p>
+      <h3 id="apres-team-titre">Équipe</h3>
+      <ul id="apres-team"></ul>
+      <div id="apres-final" hidden></div>
+    </div>
+  </section>
+  <footer>
+    <p id="apres-feedback" role="status"></p>
+    <div class="career-actions"><a href="./accueil.html?menu=1">Retour au menu</a><button class="primary" id="apres-go"></button></div>
   </footer>
 </dialog>
 <dialog id="atlas" class="atlas" aria-labelledby="chart-title">

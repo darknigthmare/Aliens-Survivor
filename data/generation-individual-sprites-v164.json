@@ -1,0 +1,996 @@
+{
+  "version": 164,
+  "baseCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+  "scope": "Four original V113 interactive prop state views, four authored G14 enemy flanks, and one corrected Joe dorsal; historical definitions, sources and gameplay roles preserved.",
+  "referenceCatalog": [
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/environment/colony_hangar/v113/relay_standby.png",
+      "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+      "sha256": "1e9bd5d98acbfaf6cb4cccb8ea0250af3529db5e4e74f8d1fb5ad942fbd31639",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing V113 original prop design and state."
+    },
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/environment/colony_hangar/v113/archive_sealed.png",
+      "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+      "sha256": "ef58e1db8a4afb0aad05744403d090120c2951e1966e98088e0b72e59f057e80",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing V113 original prop design and state."
+    },
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/environment/colony_hangar/v113/archive_open.png",
+      "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+      "sha256": "49d306816c9e97ef8a0997f31693fb4c5cc4552484bceb1ca010440570df446c",
+      "sourceWork": "ORI",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Existing V113 original prop design and state."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v164-relay-standby",
+      "sourceOutputFile": "exec-85f1a50b-7f50-4f95-ab6d-b3e247b65868.png",
+      "sha256": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906",
+      "sourceWork": "ORI",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v164-archive-sealed",
+      "sourceOutputFile": "exec-0421f3d7-bb53-47e6-ac7c-af3bbb03bc92.png",
+      "sha256": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071",
+      "sourceWork": "ORI",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-HazmatWJ2",
+      "filename": "HazmatWJ2.png",
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/f/f5/HazmatWJ2.png/revision/latest?cb=20260710120529",
+      "sourcePage": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "sha256": "1509cd97f0f1be05927360cb10359b889f3fc1feec7aae39c90d0c410599ae56",
+      "bytes": 169184,
+      "sourceWork": "G14",
+      "sourceClass": "released_game_capture_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "Hazard Joe frontal, crown enclosed by orange hood with black face seal, central zip, circular fitting on anatomical upper-left chest and second lower-right torso, black gloves and shoulder reinforcements. Boots cropped.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-HazmatWJ1",
+      "filename": "HazmatWJ1.jpg",
+      "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/9/95/HazmatWJ1.jpg/revision/latest?cb=20260710120458",
+      "sourcePage": "https://alienisolation.fandom.com/wiki/Working_Joe",
+      "sha256": "66b1122abff8dbcda549008bfae1ad44e032fa57a2b846205ffd69f457c67ffd",
+      "bytes": 31544,
+      "sourceWork": "G14",
+      "sourceClass": "released_game_capture_secondary_host",
+      "inspectedBeforeGeneration": true,
+      "role": "Close face/hood/zip/shoulder reinforcement. No lower body or rear.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-jack-perry-joe-04",
+      "filename": "jack-perry-joe-04.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/010/120/267/large/jack-perry-joe-04.jpg?1522692504",
+      "sourcePage": "https://sinhouse.artstation.com/projects/zlvVD",
+      "sha256": "c228337209b06f331573a08b8f017c8745a7c22fb0c5b111fadc5e4b8c682ba0",
+      "bytes": 157766,
+      "sourceWork": "G14",
+      "sourceClass": "primary_production_artist",
+      "inspectedBeforeGeneration": true,
+      "role": "Final standard Joe face and work jacket; face/material anatomy reference only. NOT Hazard costume.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-sega-waits-final",
+      "filename": "sega-waits-final.jpg",
+      "url": "https://alienisolation.sega.jp/img/news150508_1_11.jpg",
+      "sourcePage": "https://alienisolation.sega.jp/story.html",
+      "sha256": "434bb27bb2b37cc78bb4fe28df0549c11f81656a57c4c07554b284220fbf8c4d",
+      "bytes": 43694,
+      "sourceWork": "G14",
+      "sourceClass": "primary_publisher_final_game",
+      "inspectedBeforeGeneration": true,
+      "role": "Waits: navy jacket, pale blue shirt and black tie, gold round collar pins, MARSHAL cap, circular upper-left-arm Marshal/Sevastopol patch, compact square-housed revolver in right trigger hand/left support. Upper body only.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-alien-isolation-screenshot-061",
+      "filename": "alien-isolation-screenshot-061.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-061.jpg",
+      "sourcePage": "https://www.avpgalaxy.net/games/alien-isolation/gallery/screenshots/",
+      "sha256": "74cecd642a14b9896faf98f02ae46e5703fa4fd24f2dcc6578c7f996162aba19",
+      "bytes": 888005,
+      "sourceWork": "G14",
+      "sourceClass": "publisher_screenshot_rehosted_secondary",
+      "inspectedBeforeGeneration": true,
+      "role": "Waits costume, star badge at anatomical left breast, gray trousers. Lower shoes are cropped; official provenance asserted by archive, original publisher URL not traced for this copy.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "external_visual_reference",
+      "referenceId": "v164-alien-isolation-screenshot-066",
+      "filename": "alien-isolation-screenshot-066.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-066.jpg",
+      "sourcePage": "https://www.avpgalaxy.net/games/alien-isolation/gallery/screenshots/",
+      "sha256": "6d3487e8c99e284c4a41d6f1e525c1bdf26cce4e3cda12b39125bae5f849996b",
+      "bytes": 842860,
+      "sourceWork": "G14",
+      "sourceClass": "publisher_screenshot_rehosted_secondary",
+      "inspectedBeforeGeneration": true,
+      "role": "Close-up of cap, face, shirt, collar pins, left chest star and worn dark jacket.",
+      "imagePublishedInRepository": false
+    },
+    {
+      "kind": "historical_generated_game_view",
+      "path": "assets/characters/individual_v145/fr_seegson_marshal.png",
+      "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+      "sha256": "8a2cbe3074e1f02330b4276e2e204a5abffcbcfeb7b361f0d973fabf69b81ada",
+      "sourceWork": "G14",
+      "isPhotographicReference": false,
+      "inspectedBeforeGeneration": true,
+      "role": "Historical generated Marshal role drawing; secondary continuity aid, not primary costume evidence."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v164-joe-hazard-east",
+      "sourceOutputFile": "exec-806f320d-751d-47a1-8f16-46b7127e8797.png",
+      "sha256": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+      "sourceWork": "G14",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+    },
+    {
+      "kind": "prior_generated_subject_view",
+      "sourceAttemptId": "v164-marshal-east",
+      "sourceOutputFile": "exec-5f72ba3c-cdf3-410c-9755-8271af4eae79.png",
+      "sha256": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace",
+      "sourceWork": "G14",
+      "inspectedBeforeGeneration": true,
+      "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+    }
+  ],
+  "attempts": [
+    {
+      "attemptId": "v164-relay-standby",
+      "subjectId": "prop_colony_relay",
+      "targetId": "prop_colony_relay__three_quarter_standby",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Asset type: one independent transparent HD 2D game prop sprite for Aliens: Survivor. Input image 1 is the established ORIGINAL game design of the colony relay in its amber standby state, not a photograph of a film prop. Redraw this same compact industrial console at a lower three-quarter game camera, approximately 35 degrees above the horizontal floor, looking from the south and slightly from the right. Show its real vertical front, modest top depth and right side. Preserve the recognizable rectangular olive-grey scratched metal housing, the large plain bolted upper cover, large inset rounded CRT on the left with exactly three amber stepped signal traces, one round amber indicator at upper right, and beige keypad of three columns and four rows below that light. Preserve the same fasteners, wear, material palette and relative face layout. This is a low self-contained box resting directly on the floor, no pedestal, legs, extra monitor, keyboard or new machinery. Front faces image bottom. Orthographic camera, no dramatic perspective or fisheye. Painted photoreal HD game sprite matching the reference's worn industrial material. Complete object including base; clear floor-contact edges; no floor plane or cast shadow. Neutral readable lighting, subtle amber light only on the glass. Single object on genuinely transparent RGBA canvas, preferably square 1024x1024 with at least 8 percent transparent margin on every side. No scene, no text, no labels, no border, no UI.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/environment/colony_hangar/v113/relay_standby.png",
+          "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+          "sha256": "1e9bd5d98acbfaf6cb4cccb8ea0250af3529db5e4e74f8d1fb5ad942fbd31639",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing V113 original prop design and state."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-85f1a50b-7f50-4f95-ab6d-b3e247b65868.png",
+        "sha256": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906",
+        "bytes": 1995146,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          56,
+          143,
+          1193,
+          1111
+        ],
+        "alphaCounts": {
+          "zero": 503153,
+          "low1to31": 16235,
+          "atLeast32": 1053128
+        },
+        "selectedPath": "assets/props/individual_v164/prop_colony_relay__three_quarter_standby.png",
+        "disposition": "selected_review_pending"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v164-archive-sealed",
+      "subjectId": "prop_archive_case",
+      "targetId": "prop_archive_case__three_quarter_sealed",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Asset type: one independent transparent HD 2D game prop sprite for Aliens: Survivor. Input image 1 is the established ORIGINAL game's SEALED archive case; input image 2 shows the same design opened and is supporting construction reference only. Render ONE sealed case, lid closed, at an orthographic three-quarter game camera about 35 degrees above the horizontal floor, looking from the south and slightly from the right. Preserve exactly the design family: compact squat olive-grey rectangular metal hard case, two parallel blue bands across the lid, two raised longitudinal strengthening ribs, silver worn bolted corner plates, two metal latches on the front, same rear hinge arrangement and weathering. Show the top, front vertical face and a modest right side; front latches face the image bottom. No carrying wheels, no feet or new handles, no extra compartments, no added text. The case is a small low cargo box, not a tall chest. Neutral light, photoreal painted HD game asset matching the references. Preserve the object's complete silhouette with genuinely transparent RGBA background, no cast shadow and no ground plane. Prefer a square 1024x1024 canvas: place the case in the lower half, front ground contacts around y=900, width around 800 pixels, reserve clear upper space for a later raised-lid state on the same canvas. Leave at least 8 percent transparent margin on the sides and below. Exactly one sealed state, no split panel or sheet.",
+      "referencedImages": [
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/environment/colony_hangar/v113/archive_sealed.png",
+          "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+          "sha256": "ef58e1db8a4afb0aad05744403d090120c2951e1966e98088e0b72e59f057e80",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing V113 original prop design and state."
+        },
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/environment/colony_hangar/v113/archive_open.png",
+          "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+          "sha256": "49d306816c9e97ef8a0997f31693fb4c5cc4552484bceb1ca010440570df446c",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing V113 original prop design and state."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-0421f3d7-bb53-47e6-ac7c-af3bbb03bc92.png",
+        "sha256": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071",
+        "bytes": 1160447,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          159,
+          578,
+          1093,
+          1190
+        ],
+        "alphaCounts": {
+          "zero": 1059693,
+          "low1to31": 10623,
+          "atLeast32": 502200
+        },
+        "selectedPath": "assets/props/individual_v164/prop_archive_case__three_quarter_sealed.png",
+        "disposition": "selected_review_pending"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v164-relay-online",
+      "subjectId": "prop_colony_relay",
+      "targetId": "prop_colony_relay__three_quarter_online",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Make only the activated ONLINE state of this same original game relay. Change ONLY the amber phosphor/glow in the CRT screen and the round amber indicator to pale mint-green/turquoise. Keep exactly the three existing stepped traces, now pale mint-green, with the same positions and shapes. Preserve the whole olive-grey box, every scratch, bolt, 3-column 4-row keypad, shape, camera, scale, silhouette, base location and lighting elsewhere. Preserve the original 1254x1254 transparent canvas and the object position on it. No geometry change, no extra detail, no text, no ground or shadow. Output one RGBA sprite with genuinely transparent background. This is a minimal state edit; unchanged metal and button regions should remain visually identical.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v164-relay-standby",
+          "sourceOutputFile": "exec-85f1a50b-7f50-4f95-ab6d-b3e247b65868.png",
+          "sha256": "a7191ddf21845ea84d76259f50af0a805d72843ce57044c45eb83735fc71a906",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-35035914-5d23-4dfd-ab29-6705a031b9b1.png",
+        "sha256": "c9ccda0523f22d81a523ea3e7ce2e97f39ab67407368927aa840eeb6ef7531b0",
+        "bytes": 1831102,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          54,
+          141,
+          1195,
+          1111
+        ],
+        "alphaCounts": {
+          "zero": 498006,
+          "low1to31": 16063,
+          "atLeast32": 1058447
+        },
+        "selectedPath": "assets/props/individual_v164/prop_colony_relay__three_quarter_online.png",
+        "disposition": "selected_review_pending"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v164-archive-open",
+      "subjectId": "prop_archive_case",
+      "targetId": "prop_archive_case__three_quarter_open",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Input image 1 is the new SEALED view of our original archive case and is the edit target. Input image 2 is the older OPEN design and is reference ONLY for the hinges and two empty rectangular foam wells. Create the OPEN state of image 1: rotate its lid upward on the two REAR hinges so the lid stands approximately upright, revealing the olive-metal inside lid and two empty deep black foam wells divided by a central foam strip. The rear hinge axis must remain at the same back edge. Release the two FRONT metal latches, preserving them on the front base. Retain the exact existing lower case/base geometry, footprint, front contact line, horizontal position, scale and three-quarter camera of image 1. Do not recenter or enlarge the base; preserve its ground position and the 1254x1254 canvas. Use the empty upper area for the raised lid. Keep the olive-grey scratched finish, silver bolted corner plates, two blue stripes on the OUTSIDE of the lid (mostly hidden when raised), all ribs and hardware coherent. No contents in the foam wells, no added handles or lettering, no floor, no shadow. Whole raised lid must fit with a clear transparent margin. One independent RGBA game prop sprite, genuinely transparent background, not a sheet.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v164-archive-sealed",
+          "sourceOutputFile": "exec-0421f3d7-bb53-47e6-ac7c-af3bbb03bc92.png",
+          "sha256": "83f6196fc5818170b81813f5bc1a43abee8cc053c815b33286b7a36061137071",
+          "sourceWork": "ORI",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+        },
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/environment/colony_hangar/v113/archive_open.png",
+          "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+          "sha256": "49d306816c9e97ef8a0997f31693fb4c5cc4552484bceb1ca010440570df446c",
+          "sourceWork": "ORI",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Existing V113 original prop design and state."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-5951940a-83d8-48e5-a37c-d2c9635dd5ab.png",
+        "sha256": "1a352f08a786e671700e220cf281749022295ba8b5db21683c201014a7eafe5f",
+        "bytes": 2030738,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          159,
+          44,
+          1079,
+          1210
+        ],
+        "alphaCounts": {
+          "zero": 634317,
+          "low1to31": 18184,
+          "atLeast32": 920015
+        },
+        "selectedPath": "assets/props/individual_v164/prop_archive_case__three_quarter_open.png",
+        "disposition": "selected_review_pending"
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v164-joe-hazard-east",
+      "subjectId": "fr_joe_hazard",
+      "targetId": "fr_joe_hazard__three_quarter",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one individual full-body transparent HD 2D game enemy sprite, Alien: Isolation (2014) Working Joe in HAZARDOUS-ENVIRONMENT PROTECTIVE SUIT. Input1 is the in-game suit/body reference, input2 confirms the hood and face opening, input3 is the original character artist's head reference ONLY, not a clothing reference. Reconstruct the exact visible suit identity as a game sprite: worn orange rubber protective coverall with the hood UP over the whole skull, close dark rim around the uncovered pale artificial face, central front zipper, dark shoulder reinforcement and long black rubber gloves. Two distinct round metal-rimmed suit fittings must stay anatomical: upper fitting on HIS LEFT chest; second fitting lower on HIS RIGHT upper abdomen. No bare scalp, no blue pads, no belt bag, no backpack, gas mask, helmet or extra hoses. Porcelain-waxy bald synthetic face visible inside the hood, no eyebrows or hair, two small red-pink luminous pupils. Black work boots and restrained heavy fabric folds consistent with the suit; undocumented rear and boot detail should be simple, no invented equipment. Full body facing EAST, toward IMAGE RIGHT, seen from a three-quarter FRONT-RIGHT camera approximately35 degrees above the horizontal floor. His anatomical RIGHT flank is nearest the viewer; maintain chest-port asymmetry. Head, torso and feet all oriented right; alert slow approach stance with feet planted apart, arms slightly bent and open unarmed hands at waist height. Normal adult human proportions, not hunched into a monster. Painterly realistic HD sprite, crisp readable silhouette, subtle neutral lighting. One character only, full hood-to-soles, genuine transparent RGBA background, no cast shadow, no floor, no HUD, no captions. Leave a clear8 percent margin on every side.",
+      "referencedImages": [
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-HazmatWJ2",
+          "filename": "HazmatWJ2.png",
+          "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/f/f5/HazmatWJ2.png/revision/latest?cb=20260710120529",
+          "sourcePage": "https://alienisolation.fandom.com/wiki/Working_Joe",
+          "sha256": "1509cd97f0f1be05927360cb10359b889f3fc1feec7aae39c90d0c410599ae56",
+          "bytes": 169184,
+          "sourceWork": "G14",
+          "sourceClass": "released_game_capture_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "Hazard Joe frontal, crown enclosed by orange hood with black face seal, central zip, circular fitting on anatomical upper-left chest and second lower-right torso, black gloves and shoulder reinforcements. Boots cropped.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-HazmatWJ1",
+          "filename": "HazmatWJ1.jpg",
+          "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/9/95/HazmatWJ1.jpg/revision/latest?cb=20260710120458",
+          "sourcePage": "https://alienisolation.fandom.com/wiki/Working_Joe",
+          "sha256": "66b1122abff8dbcda549008bfae1ad44e032fa57a2b846205ffd69f457c67ffd",
+          "bytes": 31544,
+          "sourceWork": "G14",
+          "sourceClass": "released_game_capture_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "Close face/hood/zip/shoulder reinforcement. No lower body or rear.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-jack-perry-joe-04",
+          "filename": "jack-perry-joe-04.jpg",
+          "url": "https://cdnb.artstation.com/p/assets/images/images/010/120/267/large/jack-perry-joe-04.jpg?1522692504",
+          "sourcePage": "https://sinhouse.artstation.com/projects/zlvVD",
+          "sha256": "c228337209b06f331573a08b8f017c8745a7c22fb0c5b111fadc5e4b8c682ba0",
+          "bytes": 157766,
+          "sourceWork": "G14",
+          "sourceClass": "primary_production_artist",
+          "inspectedBeforeGeneration": true,
+          "role": "Final standard Joe face and work jacket; face/material anatomy reference only. NOT Hazard costume.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-806f320d-751d-47a1-8f16-46b7127e8797.png",
+        "sha256": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+        "bytes": 1783065,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          197,
+          37,
+          851,
+          1508
+        ],
+        "alphaCounts": {
+          "zero": 1055857,
+          "low1to31": 16665,
+          "atLeast32": 500342
+        },
+        "selectedPath": "assets/characters/individual_v164/fr_joe_hazard__three_quarter.png",
+        "disposition": "selected_review_pending",
+        "backgroundProbes": {
+          "upperLeft": {
+            "box": [
+              0,
+              0,
+              256,
+              184
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "leftMargin": {
+            "box": [
+              0,
+              307,
+              122,
+              1228
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "rightMargin": {
+            "box": [
+              921,
+              0,
+              1024,
+              1536
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v164-marshal-east",
+      "subjectId": "fr_seegson_marshal",
+      "targetId": "fr_seegson_marshal__three_quarter",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Asset type: one independent full-body transparent HD 2D game sprite of the Sevastopol Colonial Marshal role from Alien: Isolation (2014), using the final Waits uniform as its exact costume reference. Input1 is the official SEGA final uniform and two-handed weapon pose, input2 confirms the trousers and front uniform, input3 confirms the chest badge, collar insignia and face; input4 is the existing game's overhead sprite for rendering-style continuity only. Preserve the final in-game costume: dark navy-black work jacket with zipper and lower patch pockets, light blue-grey collared shirt, narrow dark tie, grey-taupe straight trousers, dark belt with square buckle, black leather work shoes. Black/navy baseball cap reading exactly MARSHAL. Eight-point gold badge on HIS LEFT breast; small circular gold insignia on BOTH shirt collar points; circular Marshal/Sevastopol shoulder patch on HIS LEFT upper sleeve ONLY. Middle-aged pale male face, short grey-brown hair below cap, no beard or sunglasses. The character is facing EAST toward IMAGE RIGHT in an alert two-handed aiming pose, viewed from the FRONT-RIGHT at approximately35 degrees above the horizontal floor. His anatomical RIGHT side is nearest the camera, so the LEFT sleeve patch is on the far arm and may be obscured, NEVER move it to the right sleeve. Hold the compact squared grey-and-black revolver shown in input1 in HIS RIGHT firing hand, supported by his LEFT hand, muzzle towards image right. Follow the visible weapon silhouette from input1, no rifle or extra weapon. Adult realistic proportions, full body and both soles visible, clear floor-contact edges, no floating feet. Painted realistic HD game sprite matching input4 quality, muted material colours, neutral readable lighting. Single character, genuine transparent RGBA background, no cast shadow, no scene, no HUD or captions. Leave clear8 percent transparent margins around all extremities and muzzle.",
+      "referencedImages": [
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-sega-waits-final",
+          "filename": "sega-waits-final.jpg",
+          "url": "https://alienisolation.sega.jp/img/news150508_1_11.jpg",
+          "sourcePage": "https://alienisolation.sega.jp/story.html",
+          "sha256": "434bb27bb2b37cc78bb4fe28df0549c11f81656a57c4c07554b284220fbf8c4d",
+          "bytes": 43694,
+          "sourceWork": "G14",
+          "sourceClass": "primary_publisher_final_game",
+          "inspectedBeforeGeneration": true,
+          "role": "Waits: navy jacket, pale blue shirt and black tie, gold round collar pins, MARSHAL cap, circular upper-left-arm Marshal/Sevastopol patch, compact square-housed revolver in right trigger hand/left support. Upper body only.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-alien-isolation-screenshot-061",
+          "filename": "alien-isolation-screenshot-061.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-061.jpg",
+          "sourcePage": "https://www.avpgalaxy.net/games/alien-isolation/gallery/screenshots/",
+          "sha256": "74cecd642a14b9896faf98f02ae46e5703fa4fd24f2dcc6578c7f996162aba19",
+          "bytes": 888005,
+          "sourceWork": "G14",
+          "sourceClass": "publisher_screenshot_rehosted_secondary",
+          "inspectedBeforeGeneration": true,
+          "role": "Waits costume, star badge at anatomical left breast, gray trousers. Lower shoes are cropped; official provenance asserted by archive, original publisher URL not traced for this copy.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-alien-isolation-screenshot-066",
+          "filename": "alien-isolation-screenshot-066.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-066.jpg",
+          "sourcePage": "https://www.avpgalaxy.net/games/alien-isolation/gallery/screenshots/",
+          "sha256": "6d3487e8c99e284c4a41d6f1e525c1bdf26cce4e3cda12b39125bae5f849996b",
+          "bytes": 842860,
+          "sourceWork": "G14",
+          "sourceClass": "publisher_screenshot_rehosted_secondary",
+          "inspectedBeforeGeneration": true,
+          "role": "Close-up of cap, face, shirt, collar pins, left chest star and worn dark jacket.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "historical_generated_game_view",
+          "path": "assets/characters/individual_v145/fr_seegson_marshal.png",
+          "sourceCommit": "eb86d7f5a494b55cf3ef288bfe9c80b32eb58b48",
+          "sha256": "8a2cbe3074e1f02330b4276e2e204a5abffcbcfeb7b361f0d973fabf69b81ada",
+          "sourceWork": "G14",
+          "isPhotographicReference": false,
+          "inspectedBeforeGeneration": true,
+          "role": "Historical generated Marshal role drawing; secondary continuity aid, not primary costume evidence."
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-5f72ba3c-cdf3-410c-9755-8271af4eae79.png",
+        "sha256": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace",
+        "bytes": 998050,
+        "dimensions": [
+          1216,
+          1293
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          130,
+          14,
+          1038,
+          1266
+        ],
+        "alphaCounts": {
+          "zero": 1111141,
+          "low1to31": 20425,
+          "atLeast32": 440722
+        },
+        "selectedPath": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter.png",
+        "disposition": "selected_review_pending",
+        "backgroundProbes": {
+          "upperLeft": {
+            "box": [
+              0,
+              0,
+              304,
+              155
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "leftMargin": {
+            "box": [
+              0,
+              258,
+              145,
+              1034
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "rightMargin": {
+            "box": [
+              1094,
+              0,
+              1216,
+              1293
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v164-joe-hazard-west",
+      "subjectId": "fr_joe_hazard",
+      "targetId": "fr_joe_hazard__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Input1 is the accepted EAST game sprite of the hazard-suit Working Joe; input2 verifies the original in-game asymmetric suit. Create its separately drawn WEST-facing counterpart, facing IMAGE LEFT, viewed from the FRONT-LEFT at the same approximate35-degree camera elevation. Turn the character bodily; do NOT mirror the image. His anatomical LEFT flank is now nearest the viewer. Preserve this exact character's hood, pale artificial face, red-pink luminous pupils, worn orange rubber coverall, centered zipper, dark shoulder reinforcement, long black gloves and boots. Preserve port anatomy: the HIGH round fitting stays on HIS LEFT chest (now the nearer chest side), the LOWER fitting stays on HIS RIGHT abdomen (far side, partly obscured if needed). Never swap their height or body side. Preserve adult proportions, body bulk, materials, amount of wear and scale. Full hood-to-soles, alert slow approach stance with feet planted and open hands at waist level; no weapon. Head, torso and feet face left; left body side visibly nearest. Same neutral lighting and HD painted realistic style, no new pouches, hoses, backpack or bare scalp. Genuine transparent RGBA canvas, no orange haze, no shadow, no ground or scene. Leave visible transparent margins around all extremities. One complete character, no sheet or captions.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v164-joe-hazard-east",
+          "sourceOutputFile": "exec-806f320d-751d-47a1-8f16-46b7127e8797.png",
+          "sha256": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+          "sourceWork": "G14",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-HazmatWJ2",
+          "filename": "HazmatWJ2.png",
+          "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/f/f5/HazmatWJ2.png/revision/latest?cb=20260710120529",
+          "sourcePage": "https://alienisolation.fandom.com/wiki/Working_Joe",
+          "sha256": "1509cd97f0f1be05927360cb10359b889f3fc1feec7aae39c90d0c410599ae56",
+          "bytes": 169184,
+          "sourceWork": "G14",
+          "sourceClass": "released_game_capture_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "Hazard Joe frontal, crown enclosed by orange hood with black face seal, central zip, circular fitting on anatomical upper-left chest and second lower-right torso, black gloves and shoulder reinforcements. Boots cropped.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-5c831194-23cd-4fdd-8728-fcce12598043.png",
+        "sha256": "fbc91708218de9adbda8850d48bfc23cb852e2d19efef08a22693f96fcd9f4ce",
+        "bytes": 1879535,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaBounds32": [
+          173,
+          31,
+          784,
+          1505
+        ],
+        "alphaCounts": {
+          "zero": 1072778,
+          "low1to31": 24559,
+          "atLeast32": 475527
+        },
+        "selectedPath": "assets/characters/individual_v164/fr_joe_hazard__three_quarter_west.png",
+        "disposition": "selected_review_pending",
+        "backgroundProbes": {
+          "upperLeft": {
+            "box": [
+              0,
+              0,
+              122,
+              184
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "leftMargin": {
+            "box": [
+              0,
+              307,
+              102,
+              1228
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "rightMargin": {
+            "box": [
+              962,
+              0,
+              1024,
+              1536
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v164-joe-hazard-topdown",
+      "subjectId": "fr_joe_hazard",
+      "targetId": "fr_joe_hazard__topdown_revised",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Input1 establishes the accepted corrected costume and proportions of this hazard-suit Working Joe; input2 verifies the in-game suit. Create a TRUE OVERHEAD/TOP-DOWN game sprite of the SAME character facing EAST, towards IMAGE RIGHT. The camera looks almost vertically down at the floor: clearly see the top of the orange hood, the shoulders and upper back, with strong natural body foreshortening. This must not be another standing side portrait. His head is towards the image right and the planted feet extend behind it towards the lower-left and upper-left as a compact overhead alert walking silhouette, like a top-down 2D game actor. Preserve orange hood fully worn over the skull, dark face rim, pale artificial face only where the right-facing profile can be seen, dark shoulder panels, black gloves/boots, same orange rubber texture and natural adult anatomy. Arms are bent slightly forward, open unarmed hands, no equipment or belt bag. The suit zipper and asymmetrical round fittings keep their FRONT-body locations (upper on HIS LEFT chest, lower on HIS RIGHT abdomen); if hidden by the overhead angle, keep them hidden rather than relocating onto the back or hood. No bare scalp, no blue padding, no backpack. Full body and all extremities included, no cast shadow or ground, genuine transparent RGBA square canvas with comfortable margins. Painterly realistic HD sprite matching input1, no scene, captions, multiple views or UI.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v164-joe-hazard-east",
+          "sourceOutputFile": "exec-806f320d-751d-47a1-8f16-46b7127e8797.png",
+          "sha256": "c48f0b966d2cf64adf4c0bb7e38171deaeefbc3223baf50a9401d7294bcb4de2",
+          "sourceWork": "G14",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-HazmatWJ2",
+          "filename": "HazmatWJ2.png",
+          "url": "https://static.wikia.nocookie.net/alienisolation_gamepedia/images/f/f5/HazmatWJ2.png/revision/latest?cb=20260710120529",
+          "sourcePage": "https://alienisolation.fandom.com/wiki/Working_Joe",
+          "sha256": "1509cd97f0f1be05927360cb10359b889f3fc1feec7aae39c90d0c410599ae56",
+          "bytes": 169184,
+          "sourceWork": "G14",
+          "sourceClass": "released_game_capture_secondary_host",
+          "inspectedBeforeGeneration": true,
+          "role": "Hazard Joe frontal, crown enclosed by orange hood with black face seal, central zip, circular fitting on anatomical upper-left chest and second lower-right torso, black gloves and shoulder reinforcements. Boots cropped.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-9e3aa6be-c92e-49c8-ba5a-a7b0180f3708.png",
+        "sha256": "9249afc596cbf8169146d79c835f4e068b2b18c5cc284c16bdd83a69354ffefe",
+        "bytes": 1023354,
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          152,
+          143,
+          1026,
+          1073
+        ],
+        "alphaCounts": {
+          "zero": 1079374,
+          "low1to31": 33881,
+          "atLeast32": 459261
+        },
+        "selectedPath": "assets/characters/individual_v164/fr_joe_hazard__topdown_revised.png",
+        "disposition": "selected_review_pending",
+        "backgroundProbes": {
+          "upperLeft": {
+            "box": [
+              0,
+              0,
+              150,
+              150
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "leftMargin": {
+            "box": [
+              0,
+              250,
+              125,
+              1003
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "rightMargin": {
+            "box": [
+              1178,
+              0,
+              1254,
+              1254
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    },
+    {
+      "attemptId": "v164-marshal-west",
+      "subjectId": "fr_seegson_marshal",
+      "targetId": "fr_seegson_marshal__three_quarter_west",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "prompt": "Use case: identity-preserve. Input1 is the accepted EAST game sprite of the Sevastopol Colonial Marshal; input2 and input3 are final Alien: Isolation uniform references. Create a separately drawn WEST-facing view of the same character, aiming towards IMAGE LEFT, viewed from the FRONT-LEFT at the same approximate35-degree camera elevation. Rotate his actual body; do NOT horizontally mirror the sprite. His anatomical LEFT flank is now nearest the camera, so the circular Marshal/Sevastopol patch must appear on the NEAR LEFT upper sleeve, and the eight-point gold badge stays on his LEFT breast. Keep the two small gold collar insignia, navy-black work jacket and pockets, pale blue-grey shirt, dark narrow tie, grey-taupe trousers, dark belt with square buckle, black leather shoes, grey-brown hair and middle-aged face. The cap still reads MARSHAL correctly, never reversed. He holds the same compact squared grey-and-black revolver in HIS RIGHT firing hand, with his LEFT hand supporting it; do not make him left-handed. Both arms point image left, left support arm nearest the camera. Preserve the character's proportions, clothing layout, material wear and general standing alert pose; consistent scale with input1. Full cap-to-soles and complete muzzle, neutral lighting, HD painted realistic game sprite. Genuine transparent RGBA background, no cast shadow, no ground, no UI, no caption or additional person. Leave clear transparent margins at all sides.",
+      "referencedImages": [
+        {
+          "kind": "prior_generated_subject_view",
+          "sourceAttemptId": "v164-marshal-east",
+          "sourceOutputFile": "exec-5f72ba3c-cdf3-410c-9755-8271af4eae79.png",
+          "sha256": "825e5d9e8b09f0721402fbdeecf5e03b5b891fa498da2f8449c419a7581b4ace",
+          "sourceWork": "G14",
+          "inspectedBeforeGeneration": true,
+          "role": "Earlier retained drawing of the same subject; preserve state materials or anatomical accessory placement."
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-sega-waits-final",
+          "filename": "sega-waits-final.jpg",
+          "url": "https://alienisolation.sega.jp/img/news150508_1_11.jpg",
+          "sourcePage": "https://alienisolation.sega.jp/story.html",
+          "sha256": "434bb27bb2b37cc78bb4fe28df0549c11f81656a57c4c07554b284220fbf8c4d",
+          "bytes": 43694,
+          "sourceWork": "G14",
+          "sourceClass": "primary_publisher_final_game",
+          "inspectedBeforeGeneration": true,
+          "role": "Waits: navy jacket, pale blue shirt and black tie, gold round collar pins, MARSHAL cap, circular upper-left-arm Marshal/Sevastopol patch, compact square-housed revolver in right trigger hand/left support. Upper body only.",
+          "imagePublishedInRepository": false
+        },
+        {
+          "kind": "external_visual_reference",
+          "referenceId": "v164-alien-isolation-screenshot-066",
+          "filename": "alien-isolation-screenshot-066.jpg",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien-isolation-screenshot-066.jpg",
+          "sourcePage": "https://www.avpgalaxy.net/games/alien-isolation/gallery/screenshots/",
+          "sha256": "6d3487e8c99e284c4a41d6f1e525c1bdf26cce4e3cda12b39125bae5f849996b",
+          "bytes": 842860,
+          "sourceWork": "G14",
+          "sourceClass": "publisher_screenshot_rehosted_secondary",
+          "inspectedBeforeGeneration": true,
+          "role": "Close-up of cap, face, shirt, collar pins, left chest star and worn dark jacket.",
+          "imagePublishedInRepository": false
+        }
+      ],
+      "outcome": "generated",
+      "output": {
+        "originalFile": "exec-cf3fdc20-34bc-4ae3-b57a-2264b2646da9.png",
+        "sha256": "06e65da6351a84c647fd30473daa4c6c590b3fd295e3d7d3e974b5c28f232b8b",
+        "bytes": 981973,
+        "dimensions": [
+          1216,
+          1294
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaBounds32": [
+          165,
+          11,
+          1064,
+          1274
+        ],
+        "alphaCounts": {
+          "zero": 1126105,
+          "low1to31": 16312,
+          "atLeast32": 431087
+        },
+        "selectedPath": "assets/characters/individual_v164/fr_seegson_marshal__three_quarter_west.png",
+        "disposition": "selected_review_pending",
+        "backgroundProbes": {
+          "upperLeft": {
+            "box": [
+              0,
+              0,
+              145,
+              155
+            ],
+            "alphaExtrema": [
+              0,
+              0
+            ]
+          },
+          "leftMargin": {
+            "box": [
+              0,
+              258,
+              121,
+              1035
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          },
+          "rightMargin": {
+            "box": [
+              1143,
+              0,
+              1216,
+              1294
+            ],
+            "alphaExtrema": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "qa": {
+        "sourcePngBytesPreserved": true,
+        "imageBytesEditedAfterToolReturn": false,
+        "report": "docs/art/v164/selection-review.json",
+        "review": "Root retained the original output after visual inspection; independent art and native renderer evidence are recorded separately."
+      }
+    }
+  ],
+  "summary": {
+    "toolCalls": 9,
+    "generatedOutputs": 9,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 9,
+    "newRuntimePngs": 9,
+    "notSelectedAfterQa": 0
+  },
+  "recordingNotes": [
+    "Only returned image_gen events are recorded; all nine selected source PNGs are preserved byte for byte.",
+    "Prior deferred Joe source gaps are not tool refusals. No blocked result occurred in this batch.",
+    "Raw output basenames and SHA256 preserve event provenance without promising that transient source paths can be reopened.",
+    "Generated transparency is measured from the alpha channel; low-alpha edge traces are not described as an opaque background."
+  ]
+}

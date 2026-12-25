@@ -1,0 +1,348 @@
+{
+  "version": "1.42",
+  "ticket": "BL-LORE-23",
+  "date": "2026-12-12",
+  "scope": "Cartes fermées : un lieu borné, une partie, une extraction. Lieux de film ; plans de salles originaux écrits de mémoire ; scénario original.",
+  "code": {
+    "rules": "prototype/cartes-fermees-v142.mjs",
+    "art": "prototype/cartes-fermees-v142-art.mjs",
+    "pilot": "prototype/cartes-fermees-v142-pilote.mjs",
+    "tests": "prototype/cartes-fermees-v142.test.mjs"
+  },
+  "tuning": {
+    "enemyCap": 90,
+    "minSpawnDistance": 300,
+    "eliteHp": [
+      150,
+      210
+    ],
+    "packMax": 3
+  },
+  "pilotMethod": "Pilote scripté vulnérable (prototype/cartes-fermees-v142-pilote.mjs), Marine par défaut, arme de départ de la carte, entrées du joueur seulement. Node v22.23.5.",
+  "limits": [
+    "Aucun playtest humain ; aucun essai en navigateur dans ce lot.",
+    "Plans écrits de mémoire : aucun n'est fidèle à un décor ; à vérifier sur l'œuvre.",
+    "Rendu BLOCKOUT : aucune fidélité visuelle revendiquée.",
+    "Le pilote prouve qu'une partie complète est possible, pas un équilibrage.",
+    "Les élites gardent la silhouette d'élite du prototype (pas de silhouette d'époque).",
+    "Pas de fiche de Dossiers ni de variante sans fin pour ces cartes."
+  ],
+  "cards": [
+    {
+      "id": "carte_fermee_sulaco_hangar",
+      "missionId": "mission_carte_sulaco",
+      "label": "Carte fermée : Sulaco, pont du hangar",
+      "place": "USS Sulaco · pont du hangar",
+      "work": "Aliens (1986)",
+      "source": "F86",
+      "placeCanon": "canon_film",
+      "placeNote": "Vaisseau de transport des Colonial Marines du film ; le pont et ses salles sont un agencement original.",
+      "layoutCanon": "ori",
+      "scenarioCanon": "ori",
+      "fidelity": "ADAPTED",
+      "faithful": false,
+      "verification": "à vérifier sur l'œuvre",
+      "frame": "simulation",
+      "frameReason": "Matériel d'époque (M41A, 2179), mais le film ne montre aucune horde à bord : scénario original, donc Simulation.",
+      "starterWeapon": "weapon_m41a",
+      "periodGear": true,
+      "periodHero": "marine (classe ORI) ou tout Colonial Marine de F86",
+      "size": {
+        "cols": 64,
+        "rows": 44,
+        "tile": 32,
+        "floorTiles": 1063,
+        "zones": 5,
+        "corridors": 4,
+        "seals": 2,
+        "spawnMouths": 13
+      },
+      "zones": [
+        "HYPERSOMMEIL",
+        "ARMURERIE",
+        "PONT DU HANGAR",
+        "BAIE DE LARGAGE",
+        "RÉSERVE"
+      ],
+      "objectives": [
+        {
+          "id": "ratelier",
+          "label": "Râtelier de l’armurerie",
+          "holdSeconds": 40
+        },
+        {
+          "id": "elevateur",
+          "label": "Pupitre de l’élévateur",
+          "holdSeconds": 50
+        },
+        {
+          "id": "largage",
+          "label": "Console de largage",
+          "holdSeconds": 60
+        }
+      ],
+      "extraction": {
+        "label": "NAVETTE",
+        "condition": "trois objectifs tenus et chef neutralisé, puis Interagir sur le point d'extraction"
+      },
+      "horde": [
+        {
+          "type": "warrior",
+          "fromSeconds": 0,
+          "weight": 1
+        },
+        {
+          "type": "hugger",
+          "fromSeconds": 90,
+          "weight": 0.15
+        }
+      ],
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "balance_status": "not_measured_with_players",
+      "pilot": {
+        "referenceSeed": 7,
+        "reference": {
+          "state": "won",
+          "seconds": 168,
+          "kills": 132,
+          "level": 6,
+          "minHp": 60,
+          "elites": 1,
+          "bossDefeated": true,
+          "seenTypes": [
+            "elite",
+            "hugger",
+            "warrior"
+          ]
+        },
+        "seeds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          42,
+          1986
+        ],
+        "won": 12,
+        "dead": 0,
+        "meanWonSeconds": 170
+      }
+    },
+    {
+      "id": "carte_fermee_fiorina_fonderie",
+      "missionId": "mission_carte_fonderie",
+      "label": "Carte fermée : Fiorina 161, fonderie",
+      "place": "Fiorina 161 · fonderie de plomb",
+      "work": "Alien 3 (1992)",
+      "source": "F92",
+      "placeCanon": "canon_film",
+      "placeNote": "Fonderie de plomb de la prison du film ; halle, galerie et puits sont un agencement original.",
+      "layoutCanon": "ori",
+      "scenarioCanon": "ori",
+      "fidelity": "ADAPTED",
+      "faithful": false,
+      "verification": "à vérifier sur l'œuvre",
+      "frame": "simulation",
+      "frameReason": "Arme de départ du film, mais aucun héros d'époque n'existe dans le jeu et le film ne montre qu'une créature : Simulation.",
+      "starterWeapon": "weapon_fiorina_lead",
+      "periodGear": true,
+      "periodHero": null,
+      "size": {
+        "cols": 64,
+        "rows": 44,
+        "tile": 32,
+        "floorTiles": 1080,
+        "zones": 5,
+        "corridors": 4,
+        "seals": 2,
+        "spawnMouths": 14
+      },
+      "zones": [
+        "ENTRÉE DES TUNNELS",
+        "GALERIE DES MOULES",
+        "HALLE DE LA FONDERIE",
+        "PUITS DE COULÉE",
+        "POSTE DE VEILLE"
+      ],
+      "objectives": [
+        {
+          "id": "piston",
+          "label": "Vanne du piston",
+          "holdSeconds": 40
+        },
+        {
+          "id": "coulee",
+          "label": "Commande de coulée",
+          "holdSeconds": 50
+        },
+        {
+          "id": "moule",
+          "label": "Levier du moule",
+          "holdSeconds": 60
+        }
+      ],
+      "extraction": {
+        "label": "MONTE-CHARGE",
+        "condition": "trois objectifs tenus et chef neutralisé, puis Interagir sur le point d'extraction"
+      },
+      "horde": [
+        {
+          "type": "fr_runner",
+          "fromSeconds": 0,
+          "weight": 1
+        }
+      ],
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "balance_status": "not_measured_with_players",
+      "pilot": {
+        "referenceSeed": 7,
+        "reference": {
+          "state": "won",
+          "seconds": 167,
+          "kills": 131,
+          "level": 7,
+          "minHp": 42,
+          "elites": 1,
+          "bossDefeated": true,
+          "seenTypes": [
+            "elite",
+            "fr_runner"
+          ]
+        },
+        "seeds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          42,
+          1986
+        ],
+        "won": 9,
+        "dead": 3,
+        "meanWonSeconds": 168
+      }
+    },
+    {
+      "id": "carte_fermee_betty_ponts",
+      "missionId": "mission_carte_betty",
+      "label": "Carte fermée : Betty, ponts du navire",
+      "place": "Betty · ponts du navire des mercenaires",
+      "work": "Alien Resurrection (1997)",
+      "source": "F97",
+      "placeCanon": "canon_film",
+      "placeNote": "Navire des mercenaires du film ; ponts et salles sont un agencement original.",
+      "layoutCanon": "ori",
+      "scenarioCanon": "ori",
+      "fidelity": "ADAPTED",
+      "faithful": false,
+      "verification": "à vérifier sur l'œuvre",
+      "frame": "simulation",
+      "frameReason": "Héroïne et arme d'époque disponibles, mais le film ne montre aucune horde à bord : scénario original, donc Simulation.",
+      "starterWeapon": "weapon_johner_gun",
+      "periodGear": true,
+      "periodHero": "annalee_call",
+      "size": {
+        "cols": 64,
+        "rows": 44,
+        "tile": 32,
+        "floorTiles": 881,
+        "zones": 6,
+        "corridors": 5,
+        "seals": 2,
+        "spawnMouths": 15
+      },
+      "zones": [
+        "SAS D’AMARRAGE",
+        "SOUTE",
+        "SALLE DES MACHINES",
+        "QUARTIERS",
+        "COQUERIE",
+        "POSTE DE PILOTAGE"
+      ],
+      "objectives": [
+        {
+          "id": "treuil",
+          "label": "Treuil des attaches",
+          "holdSeconds": 40
+        },
+        {
+          "id": "derivation",
+          "label": "Dérivation des moteurs",
+          "holdSeconds": 50
+        },
+        {
+          "id": "separation",
+          "label": "Pupitre de séparation",
+          "holdSeconds": 60
+        }
+      ],
+      "extraction": {
+        "label": "DÉPART",
+        "condition": "trois objectifs tenus et chef neutralisé, puis Interagir sur le point d'extraction"
+      },
+      "horde": [
+        {
+          "type": "fr_resurrection_warrior",
+          "fromSeconds": 0,
+          "weight": 1
+        },
+        {
+          "type": "hugger",
+          "fromSeconds": 120,
+          "weight": 0.1
+        }
+      ],
+      "rules_status": "tested",
+      "visual_status": "BLOCKOUT",
+      "balance_status": "not_measured_with_players",
+      "pilot": {
+        "referenceSeed": 7,
+        "reference": {
+          "state": "won",
+          "seconds": 178,
+          "kills": 145,
+          "level": 9,
+          "minHp": 12,
+          "elites": 1,
+          "bossDefeated": true,
+          "seenTypes": [
+            "elite",
+            "fr_resurrection_warrior",
+            "hugger"
+          ]
+        },
+        "seeds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          42,
+          1986
+        ],
+        "won": 8,
+        "dead": 4,
+        "meanWonSeconds": 175
+      }
+    }
+  ]
+}

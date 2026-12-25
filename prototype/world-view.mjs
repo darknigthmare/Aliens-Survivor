@@ -1,5 +1,8 @@
+import {initialiseMissionView, carryMissionView, screenToWorld, screenDirectionToWorld, screenHeadingToWorld} from "./mission-projection.mjs";
+import {bindMissionViewControls, missionViewStorage} from "./mission-view-ui.mjs";
 import {readExpeditionPad,steerDialog} from "./expedition-pad.mjs";
-import {bearingName,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emergencyReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
+import {missionFrame,frameBanner,placeLabel} from "./mission-frame.mjs";
+import {bearingName,campaignReadout,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emergencyReadout,energyReadout,fieldPrompt,freightReadout,loaderTarget,logisticsPoints,orderName,passageReadout,pilotInstructions,roleName,roster,squadReadout,vehicleReadout} from "./expedition-briefing.mjs";
 import {atDriverDock,interventionGoal,interventionHud,interventionMenu,interventionPoints,issueIntervention,renderIntervention,sectorPassage} from "./expedition-interventions.mjs";
 import {stretcherActive} from "./world-stretcher.mjs";
 import {fieldAlerts,renderFortifications,showSquadSection,squadTools} from "./expedition-support.mjs";
@@ -43,8 +46,17 @@ import {worldDossier,zoneDossier} from "./dossier-sheets.mjs";
 import {hordeOrders,hordeClock} from "./horde-navigation.mjs";
 import {CAREER_KEY,MISSIONS,missionCount,canExtend,canContinue,startCareer,advanceCareer,careerFinished,trainMember,writeCareer} from "./world-career.mjs";
 import {careerConsole,convoyHud,frontierHud} from "./expedition-career.mjs";
+import {freeplayCard,freeplayOutcome,freeplayCountdown} from "./world-freeplay.mjs";
+import {hordeNeed,campaignClosed,awaitingLaunch as awaitingSettings,launchCampaign,contextCommand,CAMPAIGN_ORDERS,CAMPAIGN_COMMANDS} from "./world-progression.mjs";
 import {commandConsole} from "./expedition-base.mjs";
 import {baseAction,PACKAGES} from "./world-base.mjs";
+// BL-LORE-16/23 : campagne « Après », lancée par « ?campagne=apres » (options « mort » et « difficulte »).
+import {APRES_WORLDS} from "./world-apres.mjs";
+import {APRES_KEY,beginApres,advanceApres,readApres,writeApres,apresCard,apresOutcome,apresNextLabel,apresSummary,apresReglages,apresLaunch,apresBilan,apresText,decodeApres,APRES_MIGRATION_NOTE} from "./campagne-apres-v142.mjs";
+import {apresConsole} from "./campagne-apres-panel.mjs";
+import {activerMondeQuartiersVue,dessinerMondeQuartiers} from "./monde-quartiers-v144.mjs";
+const apresMode=new URL(location.href).searchParams.get("campagne")==="apres";
+function apresFirst(){try{return readApres(localStorage)?.world??APRES_WORLDS[0];}catch{return APRES_WORLDS[0];}}
 
 prepareOfflineNavigation(()=>{
   const results = {};
@@ -56,7 +68,7 @@ prepareOfflineNavigation(()=>{
 });
 prepareFieldAudio();
 import {frameHistory,frameReport,fieldDensity,LIGHT_KEY} from "./expedition-performance.mjs";
-const worlds=[hadley,hadleyHorde,...otherWorlds], $=id=>document.getElementById(id);
+const worlds=[hadley,hadleyHorde,...otherWorlds,...(apresMode?APRES_WORLDS:[])], $=id=>document.getElementById(id);
 const pacing=frameHistory();
 let lightCanvas=false;
 try{lightCanvas=localStorage.getItem(LIGHT_KEY)==="1";}catch{}
@@ -75,7 +87,8 @@ function accessProfile(){try{return loadProfile(localStorage).profile;}catch{ret
 let profile=accessProfile(),activeAccess={allowed:true,reason:"",legacyResume:false},accessNotice="";
 const worldGate=(site,run=null)=>worldAccess(profile,site.id,{legacyResume:run?.worldId===site.id&&run.accessVersion===LEGACY_WORLD_ACCESS_VERSION});
 const query=new URL(location.href).searchParams;
-const firstWorld=worlds.find(w=>w.id===query.get("monde"))||hadley;
+activerMondeQuartiersVue(query); // v1.44 : plan en quartiers des mondes (&quartiers=0 pour s'en passer)
+const firstWorld=apresMode?apresFirst():worlds.find(w=>w.id===query.get("monde"))||hadley;
 const campaignMode=firstWorld===hadley&&query.get("campagne")==="1";
 const careerUI=careerConsole(careerAction);
 const baseUI=commandConsole(commitBase);
@@ -89,10 +102,18 @@ let trackerViewer,fieldPad=null,padInUse=false,lastPaint=-Infinity;
 let saveBaseline=null, saveProblem="", storageFailed=false;
 let receipt=null,wasHolding=false,shownRecipes="",shownChests="";
 let world,s,camera,paused=false,choice="next",custom=null,points=[],lastTime=0,acc=0,lastHud=0,lastSave=0,toastUntil=0,pointer=null,mouseFire=false;
+const refreshMissionView=bindMissionViewControls({getRun:()=>s,onChange:()=>{camera=null;persist();}});
 const key=id=>"aliens-survivor-expedition-1-"+id;
-const slot=site=>campaignMode&&site===hadley?CAREER_KEY:key(site.id);
+const slot=site=>campaignMode&&site===hadley?CAREER_KEY:apresMode&&site.apres?APRES_KEY:key(site.id);
+// Campagne « Après » : textes du point à tenir, à la place de ceux de la console de Hadley.
+const worded=text=>s?.apres?apresText(world,text):text;
 function savedWorld(site){
   try{
+    if(apresMode&&site.apres){
+      // decodeApres migre une sauvegarde de la première version (campagne-apres-v142.mjs).
+      const raw=localStorage.getItem(APRES_KEY),saved=raw===null?null:decodeApres(raw);
+      return {raw,run:saved?.world===site?saved.s:null,migrated:!!saved?.migrated};
+    }
     const raw=localStorage.getItem(slot(site)),run=raw===null?null:decodeWorld(raw,site);
     return {raw,run:!!run?.career===(slot(site)===CAREER_KEY)?run:null};
   }catch{return {raw:null,run:null};}
@@ -106,9 +127,11 @@ function careerAction(action,id,skill){
   if(!s.career||saveProblem&&!(action==="reset"&&saveProblem==="invalid"))return;
   const next=action==="reset"?startCareer(world):action==="advance"?advanceCareer(world,s):
     action==="extend"?advanceCareer(world,s,true):
-    action==="frontier"?advanceCareer(world,s,"frontier"):
+    action==="frontier"?advanceCareer(world,s,"frontier"):action==="free"?advanceCareer(world,s,"free"):
     action==="train"?structuredClone(s):awaitingLaunch?s:null;
   if(!next||action==="train"&&!trainMember(next,id,skill))return;
+  carryMissionView(s,next);
+  if(action==="launch"&&awaitingSettings(next)&&!launchCampaign(next,id,skill))return;
   try{
     const status=writeCareer(localStorage,world,next,saveBaseline);
     if(status==="changed"){
@@ -129,9 +152,38 @@ function careerAction(action,id,skill){
     return;
   }
   careerUI.panel.close();load(world,false,true);
-  note(MISSIONS[s.career.stage].title+" · E pour recruter au départ");
+  note((freeplayCard(s)??MISSIONS[s.career.stage]).title+" · E pour recruter au départ");
 }
-$("career-open").onclick=$("career-review").onclick=openCareer;
+// Campagne « Après » : le même bouton passe à la sortie suivante, ou refait la sortie perdue.
+function apresNext(){
+  if(!s.apres||saveProblem)return;
+  const next=advanceApres(s);
+  if(!next)return;
+  carryMissionView(s,next);
+  try{
+    persist();
+    if(writeApres(localStorage,next,saveBaseline)!=="saved")throw Error("Invalid campaign state");
+  }catch{note("Journal indisponible. Libérez de l’espace ou autorisez le stockage, puis réessayez.");return;}
+  load(APRES_WORLDS[next.apres.sortie],false,true);
+  note(apresCard(s).title+" · E pour recruter au départ");
+}
+// Écran de lancement et bilan de sortie de la campagne « Après » (campagne-apres-panel.mjs).
+const apresUI=apresConsole(apresStart,()=>{apresUI.panel.close();apresNext();});
+let apresShown=false;
+function apresStart(death,difficulty){
+  const next=apresMode&&awaitingLaunch?beginApres({death,difficulty}):null;
+  if(!next)return;
+  s=carryMissionView(s,next);refreshMissionView();awaitingLaunch=false;persist();
+  // Stockage refusé : l'écran reste ouvert, la campagne n'est pas lancée.
+  if(storageFailed){awaitingLaunch=true;apresUI.error("Journal indisponible. Libérez de l’espace ou autorisez le stockage, puis réessayez.");return;}
+  apresUI.panel.close();hud();
+  if(!saveProblem)note(apresCard(s).title+" · E pour recruter au départ");
+}
+function apresReview(){
+  const view=s.apres&&!saveProblem?apresBilan(s):null;
+  if(view)apresUI.bilan(view);
+}
+$("career-open").onclick=$("career-review").onclick=()=>apresMode?apresReview():openCareer();
 function commitBase(room,id){
   if(!baseUI.panel.open||saveProblem||!checkWorldAccess())return "Journal indisponible.";
   const next=structuredClone(s),message=baseAction(world,next,room,id);
@@ -153,6 +205,7 @@ function commitBase(room,id){
   Object.assign(s,{...next,squad:s.squad,bonds:s.bonds});
   if(selectedMember)selectedMember=s.squad.members.find(m=>m.id===selectedMember.id)??null;
   destinations();hud();
+  if(s.ending?.closed){baseUI.panel.close();openCareer();}
   return message;
 }
 $("base-open").onclick=$("career-base").onclick=$("base-review").onclick=()=>{
@@ -174,6 +227,8 @@ baseUI.panel.addEventListener("close",()=>{
 });
 function refreshWorldChoices(){
   if(campaignMode){$("world-access-note").hidden=true;return;}
+  // Campagne « Après » : la note sur l'expédition de survie ne la concerne pas (bible 178 §8, défaut 7).
+  if(apresMode){$("world-access-note").textContent=accessNotice;$("world-access-note").hidden=!accessNotice;return;}
   const freshHorde=worldGate(hadleyHorde);
   if(freshHorde.allowed)accessNotice="";
   for(const opt of $("world-select").options){
@@ -219,6 +274,8 @@ function persist(report=false){
 function load(worldNext,reset=false,reload=false){
   pacing.reset();
   if(campaignMode&&worldNext!==hadley)return false;
+  if(apresMode&&!worldNext.apres)return false;
+  if(apresMode&&reset)worldNext=APRES_WORLDS[0];
   profile=accessProfile();
   const saved=savedWorld(worldNext),gate=worldGate(worldNext,reset?null:saved.run);
   if(!gate.allowed){
@@ -235,11 +292,19 @@ function load(worldNext,reset=false,reload=false){
   $("toast").textContent="";toastUntil=0;
   saveProblem="";saveBaseline=null;
   saveBaseline=saved.raw;
-  s=restored||(campaignMode?startCareer(world):beginWorld(world));choice="next";custom=null;paused=false;pointer=null;acc=0;
-  awaitingLaunch=campaignMode&&saved.raw===null;
-  $("career-review").hidden=!campaignMode;
+  const apresSetup=apresMode?apresLaunch(query):null;
+  const previousView=s?.viewProjection;
+  s=restored||(campaignMode?startCareer(world):apresMode?beginApres(apresSetup):beginWorld(world));
+  if(!restored&&previousView)s.viewProjection=previousView;
+  initialiseMissionView(s,{query,storage:missionViewStorage(),resumed:!!restored});refreshMissionView();
+  choice="next";custom=null;paused=false;pointer=null;acc=0;
+  awaitingLaunch=campaignMode&&(saved.raw===null||awaitingSettings(restored))||
+    apresMode&&!restored&&!apresSetup.direct&&(saved.raw===null||reset);
+  apresShown=false;apresUI.panel.close();
+  $("career-review").hidden=!campaignMode&&!apresMode;
+  if(apresMode)$("restart").textContent="Nouvelle campagne";
   $("base-open").hidden=$("base-review").hidden=!s.base;
-  $("world-select").hidden=document.querySelector('label[for="world-select"]').hidden=campaignMode;
+  $("world-select").hidden=document.querySelector('label[for="world-select"]').hidden=campaignMode||apresMode;
   if(campaignMode){
     $("restart").textContent="Nouvelle campagne";
     $("restart-heading").textContent="Effacer cette campagne ?";
@@ -247,7 +312,7 @@ function load(worldNext,reset=false,reload=false){
     $("reset").textContent="Effacer et recommencer";
   }
   receipt=null;wasHolding=false;shownRecipes="";shownChests=s.horde?.rewards.chests.map(c=>c.id).join()??"";
-  $("horde-legend").hidden=!world.horde;
+  $("horde-legend").hidden=!s.horde;
   $("squad").hidden=$("squad-legend").hidden=!s.squad;
   $("radio-option").hidden=!s.pack;
   $("cargo-legend").hidden=$("loader-controls").hidden=!s.freight;
@@ -277,11 +342,12 @@ function load(worldNext,reset=false,reload=false){
       $("field-pad-commands").textContent+=" L3 ouvre les secours et le treuil. Utilisez gauche et droite pour choisir un équipier puis A / Croix pour valider.";
     }
   }
+  if(s.campaign)$("field-commands").textContent+=CAMPAIGN_COMMANDS;
   shownOffers="";
   clearInputs();$("run").setAttribute("aria-pressed","false");$("world-select").value=world.id;$("world-name").textContent=world.name;$("description").textContent=world.description;
-  if(s.career)$("description").textContent=MISSIONS[s.career.stage].brief;
+  if(s.career)$("description").textContent=(freeplayCard(s)??MISSIONS[s.career.stage]).brief;
   const url=new URL(location.href);url.searchParams.set("monde",world.id);
-  if(!campaignMode)url.searchParams.delete("campagne");
+  if(!campaignMode&&!apresMode)url.searchParams.delete("campagne");
   try{history.replaceState(null,"",url);}catch{}
   $("zone-select").replaceChildren();for(const z of world.zones)option($("zone-select"),z.id,z.name);
   destinations();refreshWorldChoices();
@@ -292,8 +358,9 @@ function load(worldNext,reset=false,reload=false){
   }
   if(!reset && saveBaseline!==null && !restored)protectSave("invalid");
   else if(reset || (world.horde && s.result!=="playing"))persist();
-  else if(restored)note(restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
-  if(awaitingLaunch)openCareer();
+  else if(restored)note(saved.migrated?APRES_MIGRATION_NOTE:restored.result==="playing"?"Expédition reprise.":"Bilan de l’expédition.");
+  if(awaitingLaunch&&apresMode)apresUI.launch(apresCard(s),apresSetup);
+  else if(awaitingLaunch)openCareer();
   hud();
   return true;
 }
@@ -310,9 +377,9 @@ function destinations(){
   if(incident)points.push(incident);
   for(let i=0;!world.horde && i<world.objectives.length;i++){
     if(s.career&&(s.career.stage!==2||i>0))break;
-    if(!s.checked.includes(i))points.push(objectivePoint(world,s,i));
+    if(!s.checked.includes(i)){const o=objectivePoint(world,s,i);points.push(s.apres?{...o,label:worded(o.label)}:o);}
   }
-  for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,zone:zone.id});
+  for(const zone of world.zones)for(const lm of zone.landmarks||[])points.push({...lm,label:placeLabel(lm.label,!!s.career),zone:zone.id});
   points.push(world.extraction,...chestPoints());
   const select=$("waypoint"),previous=select.selectedOptions[0]?.textContent;
   select.replaceChildren();option(select,"next",world.horde?"Repli vers la plateforme":"Suivre les objectifs");
@@ -382,7 +449,7 @@ function squadHud(){
   const cargo=s.freight?freightReadout(s.freight,freightCount(s)):"";
   const passage=s.freight?passageReadout(s):"";
   const civilians=s.civilians?civilianReadout(civilianSummary(s)):"";
-  textAt("expedition-logistics",[crew,civilians&&"Civils · "+civilians,cargo,passage].filter(Boolean).join("\n"));
+  textAt("expedition-logistics",[crew,civilians&&"Civils · "+civilians,cargo,passage,campaignReadout(s)].filter(Boolean).join("\n"));
   textAt("squad-summary",crew);
   $("cargo-summary").hidden=$("passage-summary").hidden=!s.freight;
   textAt("cargo-summary",cargo);
@@ -686,8 +753,9 @@ function hordeHud(orders){
   $("horde-status").hidden=!h || s.result!=="playing";
   $("horde-protocols").hidden=!h;
   $("horde-orders").hidden=!h || s.result!=="playing";
-  $("expedition-kind").textContent=s.career?"Campagne · "+(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title:
-    h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits";
+  // BL-LORE-01/03 : cadre de la mission, affiché en tête du bandeau de terrain.
+  $("expedition-kind").textContent=frameBanner(missionFrame({world:world.id,campaign:!!s.career}))+" · "+(s.career?"Campagne · "+(freeplayCard(s)?.title??(s.career.stage+1)+"/"+missionCount(s)+" · "+MISSIONS[s.career.stage].title):
+    s.apres?"Campagne · "+apresCard(s).title+" · "+apresReglages(s):h?"Tir automatique à pied · Coffres d’élite sur le plan":"Exploration libre · mode bonus · ni XP ni crédits");
   showOffers();
   if(!h)return;
   const chestKey=h.rewards.chests.map(c=>c.id).join();
@@ -698,6 +766,7 @@ function hordeHud(orders){
   }
   renderRecipes(h);
   if(s.result!=="playing")return;
+  orders??=CAMPAIGN_ORDERS;
   const phase=hordePhase(h);
   if(wasHolding && !orders.holding)note("Appel interrompu. Revenez dans le cercle à pied pour relancer l’extraction.");
   wasHolding=orders.holding;
@@ -707,8 +776,8 @@ function hordeHud(orders){
   const contacts=h.enemies.filter(e=>e.zone===s.zone).length+s.enemies.filter(e=>e.zone===s.zone && e.hp>0).length;
   $("horde-count").textContent=contacts+(contacts>1?" contacts":" contact");
   $("horde-level").textContent="Niv. "+h.level+" · "+h.kills+" élim.";
-  $("horde-xp-label").textContent="XP "+h.xp+"/"+hordeNeeded(h.level);
-  $("horde-xp").max=hordeNeeded(h.level);$("horde-xp").value=h.xp;
+  $("horde-xp-label").textContent="XP "+h.xp+"/"+hordeNeed(s);
+  $("horde-xp").max=hordeNeed(s);$("horde-xp").value=h.xp;
   $("horde-hold").hidden=!orders.holding;
   $("horde-hold").max=HORDE.holdDuration;$("horde-hold").value=h.hold;
   if($("horde-warning").textContent!==phase.warning)$("horde-warning").textContent=phase.warning;
@@ -743,7 +812,7 @@ function hud(){
   $("health-gauge").value=s.hp;
   $("health").closest(".vitals").classList.toggle("critical",s.hp<=30);
 
-  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : orders && (orders.holding || (choice==="next"&&!goal.route)) ? orders.objective : goal.label;
+  $("objective").textContent=s.result==="complete" ? "Extraction réussie" : orders && (orders.holding || (choice==="next"&&!goal.route)) ? orders.objective : worded(goal.label);
   const metres=via?Math.hypot(via.x-pos.x,via.y-pos.y):null;
   $("bearing").dataset.metres=via?metres.toFixed(1):"";
   const leg=via?.detour?"Détour":goal.zone===s.zone?"Destination":via?"Passage vers "+getZone(world,via.to).name:"";
@@ -800,7 +869,7 @@ function hud(){
     const warning=world.operations.vents.find(vent=>vent.at>s.operations.elapsed && vent.at-s.operations.elapsed<=2);
     const status=!operationsLinked(world,s)?"Signal interrompu. Revenez dans le périmètre de la console.":
       warning?"Bruit dans le conduit. Surveillez la grille ambre.":"Liaison établie. Couvrez les conduits.";
-    if($("uplink-hint").textContent!==status)$("uplink-hint").textContent=status;
+    if($("uplink-hint").textContent!==worded(status))$("uplink-hint").textContent=worded(status);
   }
   const carrying=stretcherActive(s),atDock=atDriverDock(s);
   const action=!v||v.kind==="loader"||s.medevac?.carrier?nearbyAction(world,s):null,near=v||carrying?null:vehicleNear(s);
@@ -850,20 +919,29 @@ function hud(){
   }
   pauseMenu.dataset.result=report?s.result:"";
   if(s.career){
-    textAt("progress","Sortie "+(s.career.stage+1)+" / "+missionCount(s)+" · "+MISSIONS[s.career.stage].title);
-    textAt("career-review",s.result==="playing"?"Dossier de campagne":careerFinished(s)?"Bilan de campagne":"Bilan et sortie suivante");
+    textAt("progress",freeplayCard(s)?[freeplayCard(s).title,freeplayCountdown(s)].filter(Boolean).join(" · "):"Sortie "+(s.career.stage+1)+" / "+missionCount(s)+" · "+MISSIONS[s.career.stage].title);
+    textAt("career-review",s.ending?.closed?"Bilan final":s.result==="playing"?"Dossier de campagne":careerFinished(s)?"Bilan de campagne":"Bilan et sortie suivante");
     $("career-review").disabled=!!saveProblem;
     $("base-review").hidden=s.result!=="playing";
     $("base-review").disabled=!!saveProblem;
     $("career-review").classList.toggle("primary",s.result!=="playing");
     $("resume").hidden=s.result!=="playing";
   }
+  if(s.apres){
+    textAt("progress",apresCard(s).title+" · "+apresSummary(s));
+    textAt("career-review",s.result==="playing"?"Campagne « Après »":"Bilan de sortie");
+    $("career-review").disabled=!!saveProblem||s.result==="playing";
+    $("career-review").classList.toggle("primary",!!apresNextLabel(s));
+  }
   const outcome=saveProblem==="changed"?"Un autre onglet a modifié cette expédition. Rechargez la sauvegarde pour continuer.":
     saveProblem==="invalid"?"Impossible de lire cette sauvegarde. Recommencer permet de la remplacer après confirmation.":
     canExtend(s)?"Campagne accomplie. Deux sorties de secours vous attendent dans le bilan.":
     canContinue(s)?"Le poste Est demande du renfort. Ouvrez le bilan pour répondre à Sacha.":
-    careerFinished(s)?"Campagne accomplie. Consultez le bilan de l’équipe.":
+    s.ending?.closed?"Campagne close. La colonie reste silencieuse. Le bilan final reste consultable.":
+    careerFinished(s)?freeplayOutcome(s):
+    campaignClosed(s)?"Campagne close. Consultez le bilan, puis lancez une nouvelle campagne.":
     s.career&&s.result==="lost"?"Sortie interrompue. Consultez les pertes avant de repartir.":
+    s.apres&&s.result!=="playing"?apresOutcome(s):
     world.horde && s.result!=="playing"?hordeOutcome():
     s.result==="complete"&&world.id==="renaissance"?"Portes fermées. Le cryocarburant est à bord de la cabine.":
     s.result==="lost"&&world.id==="renaissance"&&s.enemies.some(e=>e.hunt?.phase==="attached")?"Un facehugger a saisi Rain. Recommencez l’expédition.":
@@ -879,6 +957,8 @@ function hud(){
   const title=saveProblem?"Journal verrouillé":s.result==="complete"?"Extraction réussie":s.result==="lost"?"Signal perdu":"En pause";
   if($("pause-title").textContent!==title)$("pause-title").textContent=title;
   if((saveProblem || s.result!=="playing") && !pauseMenu.open && !$("atlas").open && !$("confirm").open)openPause();
+  // Campagne « Après » : le bilan par équipier s'ouvre une fois, par-dessus la pause.
+  if(s.apres&&s.result!=="playing"&&!saveProblem&&!apresShown&&!$("atlas").open&&!$("confirm").open){apresShown=true;apresReview();}
   $("telemetry").textContent=v?Math.round(Math.abs(v.speed)*3.6)+" km/h":Math.round(pos.x)+" E / "+Math.round(pos.y)+" S";
 }
 function action(name){
@@ -891,7 +971,7 @@ function action(name){
   const rescued=s.career&&name==="interact"?civilianSummary(s).evacuated:null;
   const msg=name==="board"&&atDriverDock(s)?issueIntervention(world,s,"driver","unload"):
     name==="board"?boardOrLeave(world,s):name==="fly"?flight(world,s):name==="tracker"?toggleTracker(world,s):name==="service"?serviceVehicle(world,s):interact(world,s);
-  if(msg)note(msg);
+  if(msg)note(worded(msg));
   if(s.zone!==before){pointer=null;clearInputs();}
   if(!wasCarrying&&stretcherActive(s)){
     choice="next";
@@ -1221,6 +1301,8 @@ addEventListener("keydown",e=>{
  }
  if(k==="Escape"){
    e.preventDefault();
+   // Écran de lancement ou bilan « Après » ouvert : la pause ne s'ouvre pas par-dessus.
+   if(apresUI.panel.open)return;
    if(!e.repeat){
      if(offerPanel.open && s.horde.rewards.pending)resolveOffer(null);
      else togglePause();
@@ -1250,6 +1332,7 @@ addEventListener("keydown",e=>{
  if(k==="h"&&s.squad&&!activeVehicle(s))action("service");
  if(k==="e")action("interact");if(k==="v")action("board");if(k==="f")action("fly");
  if(k==="t")action("tracker");
+ if(k==="x"&&s.squad&&s.result==="playing"){e.preventDefault();note(contextCommand(world,s));persist();hud();}
 });
 addEventListener("keyup",e=>keys.delete(binding[normalize(e.key)]));
 screen.onpointermove=e=>{if(e.pointerType==="mouse"){const b=screen.getBoundingClientRect();pointer={x:e.clientX-b.left,y:e.clientY-b.top};}};
@@ -1328,9 +1411,11 @@ function pollFieldPad(){
 function command(){
  const all=new Set([...keys,...touches.values()]), val=k=>Number(all.has(k));
  const x=val("right")-val("left")||fieldPad?.x||0,y=val("down")-val("up")||fieldPad?.y||0,p=actor(s);
- return {x,y,turn:x,forward:-y,brake:s.seat>=0&&(all.has("brake")||all.has("sprint")||!!fieldPad?.brake),
+ const movement=activeVehicle(s)?{x,y}:screenDirectionToWorld(x,y,s.viewProjection);
+ const target=pointer&&camera?screenToWorld(pointer,camera):null;
+ return {...movement,turn:x,forward:-y,brake:s.seat>=0&&(all.has("brake")||all.has("sprint")||!!fieldPad?.brake),
    quiet:world.id==="renaissance" && (all.has("quiet") || fieldPad?.pressed.has("noisemaker") || $("quiet").getAttribute("aria-pressed")==="true"),sprint:all.has("sprint")||fieldPad?.pressed.has("medical")||$("run").getAttribute("aria-pressed")==="true",fire:mouseFire||all.has("fire")||fieldPad?.fire,
-   aim:fieldPad?.aim??(pointer&&camera?Math.atan2(pointer.y/camera.scale+camera.y-p.y,pointer.x/camera.scale+camera.x-p.x):undefined)};
+   aim:screenHeadingToWorld(fieldPad?.aim,s.viewProjection)??(target?Math.atan2(target.y-p.y,target.x-p.x):undefined)};
 }
 // v1.26 (BL-COH-06c) : Dossiers de lieux (monde et zones parcourues), sans XP ni crédits.
 let placeKey="";
@@ -1342,7 +1427,7 @@ function frame(now){
  if(!awaitingLaunch)recordPlaces();
  pollFieldPad();
  const dt=Math.min(.08,(now-(lastTime||now))/1000);lastTime=now;
- const live=activeAccess.allowed&&!paused&&!document.hidden&&!baseUI.panel.open&&!careerUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
+ const live=activeAccess.allowed&&!paused&&!document.hidden&&!baseUI.panel.open&&!careerUI.panel.open&&!apresUI.panel.open&&!awaitingLaunch&&!squadPanel.open&&!$("atlas").open&&!$("confirm").open&&!hordeChoosing(s)&&s.result==="playing";
  if(live){
    acc+=dt;const cmd=command(),phase=s.operations?.phase,supported=s.base?.used,convoy=s.relief?.phase;
    const route=s.convoy?.mode,step=s.convoy?.index,works=s.works?.phase,block=s.colony?.phase;
@@ -1362,13 +1447,14 @@ function frame(now){
    }
    if(!supported&&s.base?.used){note(PACKAGES[s.base.prep]+" · Soutien reçu.");persist();}
    if(phase==="transferring" && s.operations.phase==="complete"){
-     destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
+     destinations();note(worded("Plan d’Opérations transmis. Coordonnées enregistrées."));persist();
    }
  }else {acc=0;pacing.suspend();}
- fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
+ fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined,
+   (world.site??world.id)==="hadley"?"hadleyWind":"wind");
  // A suspended world only needs an occasional repaint for resizing and pending textures.
  if(!document.hidden && (live || now-lastPaint>=350)){
-   const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());lastPaint=now;
+   const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());dessinerMondeQuartiers(context,camera,world,s,w,h);lastPaint=now;
    if(live)pacing.sample(now,screen.width,screen.height);
  }
  if(now-lastHud>150){hud();if($("radar").offsetWidth)chartOn($("radar"),getZone(world,s.zone));lastHud=now;}

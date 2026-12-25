@@ -13,8 +13,29 @@ def read(name):
 motion = read('film-creature-motion.v129.json')
 assert motion['newImageCount'] == motion['editedImageCount'] == motion['generationAttempts'] == 0
 assert motion['certified1to1Assets'] == motion['simulationFieldsAdded'] == 0
-for key in ('module', 'loader'):
-    assert sha256((ROOT / motion['sourceFiles'][key]).read_bytes()).hexdigest() == motion['sourceFiles'][key + 'Sha256']
+# The measurements below remain v129 evidence. Preserve and validate exact
+# snapshots of both measured sources; current runtime replacements are pinned
+# separately, without rewriting old hashes or attributing old timings to v145.
+reconciliation = read('art-runtime-reconciliation.v145.json')
+assert reconciliation['version'] == '1.45'
+historical = reconciliation['historicalMotionManifest']
+assert historical['path'] == 'data/film-creature-motion.v129.json'
+assert sha256((ROOT / historical['path']).read_bytes()).hexdigest() == historical['sha256']
+replacements = reconciliation['sourceReplacements']
+assert len(replacements) == 2 and {row['key'] for row in replacements} == {'module', 'loader'}
+for source in replacements:
+    key = source['key']
+    assert source['path'] == motion['sourceFiles'][key]
+    assert source['historicalSha256'] == motion['sourceFiles'][key + 'Sha256']
+    expected_snapshot = 'docs/art/evidence/v145/historical/' + Path(source['path']).name + '.v129.txt'
+    assert source['historicalSnapshot'] == expected_snapshot
+    assert sha256((ROOT / expected_snapshot).read_bytes()).hexdigest() == source['historicalSha256']
+    assert sha256((ROOT / source['path']).read_bytes()).hexdigest() == source['currentSha256']
+for key, expected_path in (('individualManifest', 'data/individual-sprites-v145.json'),
+                           ('filmAdditionsManifest', 'data/film-creature-additions.v145.json')):
+    record = reconciliation[key]
+    assert record['path'] == expected_path
+    assert sha256((ROOT / expected_path).read_bytes()).hexdigest() == record['sha256']
 for reference in motion['references']:
     assert sha256((ROOT / reference['path']).read_bytes()).hexdigest() == reference['sha256']
 for species in ('protomorph', 'stompy'):
@@ -49,4 +70,4 @@ for phase in ('beforeTextureLoad', 'afterTextureLoad'):
 pixels = read('terrain-pixel-qa.v129.json')
 rows = [sample for row in pixels['rows'] for format in ('desktop', 'mobile') for sample in row[format]]
 assert len(rows) == 110 and all(row['maxChannel'] <= 9 and row['rmse'] <= .194 for row in rows)
-print('PASS: unchanged art provenance; 20 active A/B samples; gallery, culling and bounded terrain evidence; no artistic or target-device certification')
+print('PASS: unchanged v129 evidence and exact archived sources; explicit v145 source replacements and PNG manifests; 20 historical A/B samples, gallery, culling and terrain evidence; no new performance or artistic certification')

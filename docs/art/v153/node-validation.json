@@ -1,0 +1,29 @@
+{
+  "command": "node --test prototype/*.test.mjs",
+  "files": 186,
+  "exitCode": 0,
+  "seconds": 95.61,
+  "metrics": {
+    "tests": 1768,
+    "pass": 1768,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "tail": [
+    "✔ parking, rotation and cancel leave the load on its original machine without duplicating it (3.164042ms)",
+    "✔ the gantry cancels if its operator leaves and cannot tick behind a choice (2.10183ms)",
+    "✔ installed systems survive a failed deployment, a suspended load goes back into its cradle (254.13544ms)",
+    "✔ art tracks the loaded attachment in eight headings, clips distant bays and freezes decorative motion (12.988518ms)",
+    "ℹ tests 1768",
+    "ℹ suites 0",
+    "ℹ pass 1768",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 95527.170729"
+  ],
+  "stderr": ""
+}

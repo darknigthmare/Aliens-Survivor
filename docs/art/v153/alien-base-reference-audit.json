@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "version": 153,
+  "asOf": "2026-12-13",
+  "dateTimezone": "Europe/Paris",
+  "scope": {
+    "repository": "darknigthmare/alien_base",
+    "access": "authenticated GitHub connector read only",
+    "headCommit": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "rootTreeSha": "79f02271ade1ed1c117e49882fd7e83c1f65a558",
+    "treeEndpointReportedSha": "b7aad70211333c4d71859cd3adf5756eae706e8f",
+    "treeTruncated": false,
+    "treeEntries": 2099,
+    "treeObservationNote": "git/trees/main response top-level sha equals main commit; authoritative root tree SHA obtained separately from commits/main.",
+    "treeEvidenceFile": "/workspace/scratch/ef05ec11f48c/references_v153/alien_base_tree.json"
+  },
+  "method": [
+    "Read Survivor chapter08 and reference federation manifest.",
+    "Enumerated complete default branch tree without downloading repository archives.",
+    "Read four visual-assets manifests and verified their663 unique asset paths cover all663 tree image paths (png,jpg,jpeg,webp,gif).",
+    "Read qualified FIDELITE documents and source/variant metadata before considering images.",
+    "No central candidate with correct work identity was found; therefore no off-target binary was downloaded or claimed visually inspected."
+  ],
+  "imageMetadataCoverage": {
+    "totalRecords": 663,
+    "uniqueAssetPaths": 663,
+    "treeImages": 663,
+    "uncoveredImages": []
+  },
+  "manifests": [
+    {
+      "path": "data/research/aliens-survivor/2026-12-04/visual-assets.v1.json",
+      "gitBlobSha": "6952fedb78bc5e6369ad0ae4f99758e1d0ec9e73",
+      "totalAssets": 588
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-12-04/visual-assets.v8.json",
+      "gitBlobSha": "8c5d3664a668985d9f94f4c773424f7e49a32221",
+      "totalAssets": 23
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-12-04/visual-assets.v9.json",
+      "gitBlobSha": "7854592586f839de33bee519a8cc37034a876d8d",
+      "totalAssets": 20
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-12-05/visual-assets.v10.json",
+      "gitBlobSha": "f1c4e241d4897a14b695d71e3b8708ba09d9ba27",
+      "totalAssets": 32
+    }
+  ],
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "gitBlobSha": "5609047b3615f511424b1b3f41f8051ec3366633",
+      "url": "https://github.com/darknigthmare/alien_base/blob/main/AGENTS.md",
+      "contents": "# Instructions pour les agents\n\n<!-- BEGIN:shared-ai-tooling -->\n## Outils de développement IA\n\nCe dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),\n[Superpowers](https://github.com/obra/superpowers) et, avec Claude Code,\n[Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios).\n\nLire le [guide d'intégration](.ai-tools/README.md) et les\n[révisions de référence](.ai-tools/sources.json) avant leur première utilisation.\n\n- **Spec Kit** : cadrer une fonctionnalité ou une évolution importante en\n  spécification, plan et tâches ; réutiliser les documents et le suivi existants.\n- **Superpowers** : choisir les pratiques pertinentes pour l'implémentation,\n  le diagnostic, la revue et la vérification. Garder un seul plan de travail.\n- **Claude Code Game Studios** : utiliser les agents spécialisés dans les\n  sessions Claude Code pour les tâches de jeu concernées. Pour un autre type de\n  projet, conserver cette possibilité sans imposer une organisation de studio.\n- Adapter ces outils à la demande en cours et aux contrats du projet. Préserver\n  l'architecture, les conventions, les consignes et les autorisations existantes.\n- Vérifier leur disponibilité réelle avant d'annoncer une commande ou un plugin\n  comme installé. Le guide fournit les étapes d'activation et un diagnostic local.\n\nCes consignes ajoutent des outils au projet ; leurs références externes ne\nconstituent pas une autorisation de modifier les permissions ou de publier.\n<!-- END:shared-ai-tooling -->\n"
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-12-04/castes/crusher/aliens-dark-descent-2023/FIDELITE.md",
+      "gitBlobSha": "2f657c17ab97b199e539d65c9807fec4c6814f66",
+      "url": "https://github.com/darknigthmare/alien_base/blob/main/data/research/aliens-survivor/2026-12-04/castes/crusher/aliens-dark-descent-2023/FIDELITE.md",
+      "contents": "# Crusher — Dark Descent\n\n**Sujet de classement :** crusher · **Œuvre/variante :** aliens-dark-descent-2023.\n\n## Recommandation\n\n- [exec-3a656ce6-b3a3-457f-bb7e-97efcb34368f.png](views-2d/exec-3a656ce6-b3a3-457f-bb7e-97efcb34368f.png) — Four limbs, cranial shield and dorsal tubes; distinct from Fireteam Elite\n\nCes recommandations valent pour les vues et critères documentés. Des états ou projections différents peuvent être retenus simultanément ; aucun classement automatique par date n'est appliqué.\n\n## Limites\n\n- Aucune certification absolue 1:1 ; les reconstructions de projection et l'échelle de jeu restent à vérifier.\n- La présence d'un fichier ne prouve pas son intégration au jeu ni un cycle complet d'animation.\n\n## Fichiers conservés\n\n| Fichier | Nature | Statut | Dimensions |\n| --- | --- | --- | --- |\n| [crusher-dark-descent-kerti-turntable1--01ffcd8f.jpg](references/crusher-dark-descent-kerti-turntable1--01ffcd8f.jpg) | third_party_reference | à vérifier | 1280 × 720 |\n| [crusher-dark-descent-kerti-turntable2--7987db4e.jpg](references/crusher-dark-descent-kerti-turntable2--7987db4e.jpg) | third_party_reference | à vérifier | 1280 × 720 |\n| [crusher-dark-descent-kerti-turntable3--ddc38a5e.jpg](references/crusher-dark-descent-kerti-turntable3--ddc38a5e.jpg) | third_party_reference | à vérifier | 1280 × 720 |\n| [exec-3a656ce6-b3a3-457f-bb7e-97efcb34368f.png](views-2d/exec-3a656ce6-b3a3-457f-bb7e-97efcb34368f.png) | project_generated_view | validée | 1774 × 887 |\n\n## Sources\n\n- [https://www.artstation.com/artwork/Xg6rLa](https://www.artstation.com/artwork/Xg6rLa)\n\n## Contrôles conservés\n\n- [exec-3a656ce6-b3a3-457f-bb7e-97efcb34368f.png](views-2d/exec-3a656ce6-b3a3-457f-bb7e-97efcb34368f.png) — Four limbs, cranial shield and dorsal tubes; distinct from Fireteam Elite\n\n## Identités existantes\n\nAucun ID exact attribué automatiquement. Les liens de contexte éventuels sont indiqués séparément dans le manifeste.\n"
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-12-04/castes/facehugger/oeuvre-a-confirmer/FIDELITE.md",
+      "gitBlobSha": "404a3f758b382984be989ea40f9f278bcf552d60",
+      "url": "https://github.com/darknigthmare/alien_base/blob/main/data/research/aliens-survivor/2026-12-04/castes/facehugger/oeuvre-a-confirmer/FIDELITE.md",
+      "contents": "# Facehugger\n\n**Sujet de classement :** facehugger · **Œuvre/variante :** oeuvre-a-confirmer.\n\n## Recommandation\n\nAucune version n'est proclamée la plus fidèle sans comparaison documentée. Les variantes et références restent disponibles pour revue.\n\n## Limites\n\n- Aucune certification absolue 1:1 ; les reconstructions de projection et l'échelle de jeu restent à vérifier.\n- La présence d'un fichier ne prouve pas son intégration au jeu ni un cycle complet d'animation.\n\n## Fichiers conservés\n\n| Fichier | Nature | Statut | Dimensions |\n| --- | --- | --- | --- |\n| [facehugger-dorsal-ventral-neca--99527a3e.jpg](references/facehugger-dorsal-ventral-neca--99527a3e.jpg) | third_party_reference | à vérifier | 3000 × 3000 |\n| [facehugger-human-scale-neca--bb4c0c87.jpg](references/facehugger-human-scale-neca--bb4c0c87.jpg) | third_party_reference | à vérifier | 1500 × 2250 |\n\n## Sources\n\nLes URL sources manquantes sont explicitement laissées non documentées ; les fichiers de provenance conservent les pistes disponibles.\n\nURL source non retrouvée pour 2 référence(s) de ce dossier. Le manifeste identifie les fichiers concernés ; leurs preuves locales sont conservées sans URL inventée.\n\n## Identités existantes\n\nAucun ID exact attribué automatiquement. Les liens de contexte éventuels sont indiqués séparément dans le manifeste.\n"
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-12-04/castes/production-context/alien-isolation-2014/FIDELITE.md",
+      "gitBlobSha": "4c065a93713e515b05dd7de2d05db083990ddc81",
+      "url": "https://github.com/darknigthmare/alien_base/blob/main/data/research/aliens-survivor/2026-12-04/castes/production-context/alien-isolation-2014/FIDELITE.md",
+      "contents": "# Creative Assembly developers portrait\n\n**Sujet de classement :** production-context · **Œuvre/variante :** alien-isolation-2014.\n\n## Recommandation\n\nAucune version n'est proclamée la plus fidèle sans comparaison documentée. Les variantes et références restent disponibles pour revue.\n\n## Limites\n\n- Aucune certification absolue 1:1 ; les reconstructions de projection et l'échelle de jeu restent à vérifier.\n- La présence d'un fichier ne prouve pas son intégration au jeu ni un cycle complet d'animation.\n\n## Fichiers conservés\n\n| Fichier | Nature | Statut | Dimensions |\n| --- | --- | --- | --- |\n| [isolation-dev-0--d4816bb7.jpg](references/isolation-dev-0--d4816bb7.jpg) | third_party_reference | archive | 640 × 318 |\n\n## Sources\n\n- [https://blog.playstation.com/archive/2014/10/07/creative-assembly-brought-iconic-monster-life-alien-isolation](https://blog.playstation.com/archive/2014/10/07/creative-assembly-brought-iconic-monster-life-alien-isolation)\n\n## Identités existantes\n\nAucun ID exact attribué automatiquement. Les liens de contexte éventuels sont indiqués séparément dans le manifeste.\n"
+    },
+    {
+      "path": "data/research/aliens-survivor/2026-12-04/README.md",
+      "gitBlobSha": "f7337ae88ba12896dfa38d3475ccd1d6ff898cfd",
+      "url": "https://github.com/darknigthmare/alien_base/blob/main/data/research/aliens-survivor/2026-12-04/README.md",
+      "contents": "# Références et vues 2D — 4 décembre 2026\n\nCe lot conserve les références consultées et les générations disponibles, y compris les variantes intermédiaires.\n\n[Parcourir les sujets](INDEX.md) · [Manifeste machine](visual-assets.v1.json)\n\n## Contenu\n\n- 106 vues créées.\n- 474 références tierces.\n- 8 anciennes images du jeu conservées comme comparateurs.\n- 578 contenus image uniques ; les occurrences identiques restent traçables.\n\n## Lecture des statuts\n\n- validée : sélection ou contrôle explicitement enregistré, avec une portée limitée indiquée dans le manifeste.\n- archive : variante antérieure, référence de contexte ou fichier conservé sans recommandation actuelle.\n- à vérifier : classement ou qualité restant à confirmer.\n\n## Fidélité et utilisation\n\nArchive privée de références et de vues 2D créées pour Aliens: Survivor, sur demande explicite du 4 décembre 2026.\nToutes les versions sont conservées ; une recommandation est rattachée à une comparaison ou sélection documentée, jamais à la récence.\nSources tierces, images du jeu existant et générations du projet sont distinguées par originType et references/views-2d.\nUne validation technique ou une sélection ne certifie pas une fidélité métrique 1:1, un canon universel, ni une animation complète.\nYeux fermés, tête baissée et immobilité ne prouvent pas la mort. Les états observables restent décrits.\nArchivage documentaire ; aucun changement implicite de gameplay, de sauvegardes, d'échelle ou d'intégration runtime.\nLes 175 fichiers immuables de novembre restent identiques.\nLes sources et leurs auteurs/éditeurs restent identifiés par la provenance. L'archivage privé n'est pas une déclaration de propriété ou de licence générale.\nLes mesures alpha génériques de l'inventaire ne remplacent pas une QA de silhouette. Les QA v5/v6 documentées emploient un seuil de 11/255.\n\nLes FIDELITE.md distinguent les versions retenues, les motifs disponibles et les limites. Une image plus récente ne devient pas automatiquement meilleure.\n\n## Provenance et intégrité\n\nChaque image conserve exactement ses octets. SHA-256, SHA Git, dimensions, format détecté et chemins d'origine relatifs sont conservés dans le manifeste.\nLes extensions ne sont pas corrigées par conversion : les désaccords extension/format sont signalés. Les caches HTML complets ne sont pas importés.\nLe fichier Torrens local vide est enregistré comme exclusion. La sortie originale récupérée à l'identique, lorsqu'elle figure dans l'inventaire, est conservée séparément ; aucune image n'est reconstruite par ce script.\nLes JSON et notes d'origine sont archivés sous provenance. Leurs anciens chemins locaux sont des informations historiques, pas des liens runtime.\nLes prompts originaux conservent les demandes de production, y compris les diagnostics ensuite infirmés. Les QA finales et les notes FIDELITE font foi pour la décision retenue ; notamment, le halo apparent du Chrysalis était du RVB caché sous alpha nul.\n\n## Périmètre\n\nCe lot prolonge la politique documentaire antérieure à la demande explicite de l'utilisateur. Il demeure privé et séparé du corpus immuable de novembre.\nAucun changement des statistiques, sauvegardes, exports consommateurs ou code du jeu n'est impliqué.\n\n"
+    }
+  ],
+  "subjects": [
+    {
+      "subjectId": "fr_fte_crusher",
+      "targetId": "fr_fte_crusher__three_quarter_east",
+      "status": "deferred_reference_gap",
+      "attempted": false,
+      "identityStatus": "confirmed_in_released_Fireteam_Elite_2021_by_official_April_2023_patch_notes",
+      "centralDecision": "No matching FTE Crusher image in the fully enumerated central visual manifests. Existing Crusher references are Dark Descent2023 and explicitly separate from FTE.",
+      "excludedAssets": [
+        {
+          "id": "visual-acfbaa81197a8b2b",
+          "path": "data/research/aliens-survivor/2026-12-04/castes/crusher/aliens-dark-descent-2023/views-2d/exec-3a656ce6-b3a3-457f-bb7e-97efcb34368f.png",
+          "subject": "crusher",
+          "subjectLabel": "Crusher — Dark Descent",
+          "workOrVariant": "aliens-dark-descent-2023",
+          "originType": "project_generated_view",
+          "gitBlobSha": "915ca5fd6d200752aada11af43c282ba4a52749d",
+          "sha256": "585d7d87f7ccb9a8aeeae92d91c3ee0355b999d4fad56a373fecca8257044bec",
+          "sourceUrls": [],
+          "sourceImageUrls": [],
+          "provenanceNote": null,
+          "referenceEligibleForGeometry": null
+        },
+        {
+          "id": "visual-01ffcd8fac9add40",
+          "path": "data/research/aliens-survivor/2026-12-04/castes/crusher/aliens-dark-descent-2023/references/crusher-dark-descent-kerti-turntable1--01ffcd8f.jpg",
+          "subject": "crusher",
+          "subjectLabel": "Crusher — Aliens: Dark Descent",
+          "workOrVariant": "aliens-dark-descent-2023",
+          "originType": "third_party_reference",
+          "gitBlobSha": "f45f1aa5e21d6b223f6be442846f7aae4bdb8a12",
+          "sha256": "5a42057abf5d94cbafdfc55ee9337d9cc0239a41a30cddf158283ac54b24c69c",
+          "sourceUrls": [
+            "https://www.artstation.com/artwork/Xg6rLa"
+          ],
+          "sourceImageUrls": [],
+          "provenanceNote": "Production artist Tamás Kerti; artist-linked render/turntable frame",
+          "referenceEligibleForGeometry": null
+        },
+        {
+          "id": "visual-7987db4e97a69d69",
+          "path": "data/research/aliens-survivor/2026-12-04/castes/crusher/aliens-dark-descent-2023/references/crusher-dark-descent-kerti-turntable2--7987db4e.jpg",
+          "subject": "crusher",
+          "subjectLabel": "Crusher — Aliens: Dark Descent",
+          "workOrVariant": "aliens-dark-descent-2023",
+          "originType": "third_party_reference",
+          "gitBlobSha": "a2bcde631049018f882f8fa26de367c82cf9c23c",
+          "sha256": "1c10692771ed27a3bc20fdb8349e5a1f09830b24ce7b4df68690ad8e86ab89a7",
+          "sourceUrls": [
+            "https://www.artstation.com/artwork/Xg6rLa"
+          ],
+          "sourceImageUrls": [],
+          "provenanceNote": "Production artist Tamás Kerti; artist-linked render/turntable frame",
+          "referenceEligibleForGeometry": null
+        },
+        {
+          "id": "visual-ddc38a5e0971fa03",
+          "path": "data/research/aliens-survivor/2026-12-04/castes/crusher/aliens-dark-descent-2023/references/crusher-dark-descent-kerti-turntable3--ddc38a5e.jpg",
+          "subject": "crusher",
+          "subjectLabel": "Crusher — Aliens: Dark Descent",
+          "workOrVariant": "aliens-dark-descent-2023",
+          "originType": "third_party_reference",
+          "gitBlobSha": "f860f606171cb48b2e33b51cd218c79e70b6a8b5",
+          "sha256": "0e7002d6aac55c711ea2d022b7244d72a6b8c775a307421f150b4c1e968d44a8",
+          "sourceUrls": [
+            "https://www.artstation.com/artwork/Xg6rLa"
+          ],
+          "sourceImageUrls": [],
+          "provenanceNote": "Production artist Tamás Kerti; artist-linked render/turntable frame",
+          "referenceEligibleForGeometry": null
+        }
+      ],
+      "retainedGap": "Complete released FTE Crusher model geometry and three-quarter evidence remain unverified."
+    },
+    {
+      "subjectId": "fr_iso_facehugger",
+      "targetId": "fr_iso_facehugger__three_quarter_east",
+      "status": "deferred_reference_gap",
+      "attempted": false,
+      "centralDecision": "No Alien:Isolation2014 Facehugger image found in the central visual manifests. Two generic NECA facehugger photos have work identity and source URLs unresolved; Queen Facehugger2016 and Aliens1986 stasis prop are different variants.",
+      "excludedAssets": [
+        {
+          "id": "visual-99527a3e0246279d",
+          "path": "data/research/aliens-survivor/2026-12-04/castes/facehugger/oeuvre-a-confirmer/references/facehugger-dorsal-ventral-neca--99527a3e.jpg",
+          "subject": "facehugger",
+          "subjectLabel": "Facehugger",
+          "workOrVariant": "oeuvre-a-confirmer",
+          "originType": "third_party_reference",
+          "gitBlobSha": "1406a53427b1084e52d80b767c080fbb9f5aa008",
+          "sha256": "2e486cf478824382dd7240b5283c0d2bd3d69d785584fb6baa345d21f346d3de",
+          "sourceUrls": [],
+          "sourceImageUrls": [],
+          "provenanceNote": "Licensed NECA photographs; exact film variant requires source confirmation",
+          "referenceEligibleForGeometry": null
+        },
+        {
+          "id": "visual-bb4c0c87753cde0b",
+          "path": "data/research/aliens-survivor/2026-12-04/castes/facehugger/oeuvre-a-confirmer/references/facehugger-human-scale-neca--bb4c0c87.jpg",
+          "subject": "facehugger",
+          "subjectLabel": "Facehugger",
+          "workOrVariant": "oeuvre-a-confirmer",
+          "originType": "third_party_reference",
+          "gitBlobSha": "7f0ef8cc3a2e18830f1402e5ea6f8837a17b4299",
+          "sha256": "a9b6e5b17d8ac133b9e5e04fd370e69732e11106996270f28fb14bfa07526351",
+          "sourceUrls": [],
+          "sourceImageUrls": [],
+          "provenanceNote": "Licensed NECA photographs; exact film variant requires source confirmation",
+          "referenceEligibleForGeometry": null
+        }
+      ],
+      "retainedGap": "Exact Isolation game model proportions and complete anatomy remain visually unverified; generic film/licensed figure photographs cannot be silently relabeled."
+    },
+    {
+      "subjectId": "fr_joe_hazard",
+      "targetId": "fr_joe_hazard__three_quarter_east",
+      "status": "deferred_reference_gap",
+      "attempted": false,
+      "centralDecision": "No Working Joe/Hazmat/Hazard visual record in any of four central image manifests; Isolation-v11 mirror only lists generic Working Joe and the already known ArtStation zlvVD lead, with verifiedViews empty.",
+      "retainedGap": "Hazardous Environment Joe exact Isolation2014 costume and full-body geometry remain unverified."
+    }
+  ],
+  "relatedSyntheticCheck": {
+    "terms": [
+      "sniper",
+      "synthetic",
+      "synthétique",
+      "working joe",
+      "hazmat",
+      "hazard"
+    ],
+    "matchingVisualAssetRecords": 0,
+    "incineratorMatches": "12 entries for M240 weapon from Aliens1986, no FTE synthetic; communicated to synthetics audit agent."
+  },
+  "counts": {
+    "generationCalls": 0,
+    "centralBinaryDownloads": 0,
+    "centralImagesVisuallyInspected": 0,
+    "centralEligibleVisualReferences": 0,
+    "centralReferenceGapsResolved": 0,
+    "productionFilesChanged": 0,
+    "commits": 0,
+    "pushes": 0
+  },
+  "safetyAndProvenance": [
+    "No repeated403 source requests, host alias retries, bypasses, game model extraction or archive downloads.",
+    "Existing generated views are project output, not primary source geometry.",
+    "Manifest sha256 values for excluded image records are remote archive metadata; binaries not fetched or locally hash-verified in this central pass.",
+    "Coverage is metadata-level examination of current main only, not a claim that every image pixel or historical branch was examined.",
+    "No historical refusals reattempted."
+  ],
+  "artifacts": {
+    "priorWebAudit": "/workspace/scratch/ef05ec11f48c/references_v153/audit/reference-audit.json",
+    "filteredManifestMatches": "/workspace/scratch/ef05ec11f48c/references_v153/audit/alien-base-manifest-matches.json"
+  }
+}

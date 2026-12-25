@@ -1,0 +1,589 @@
+{
+  "version": 170,
+  "date": "2026-12-21",
+  "scope": "Textures de sol et de mur, portes (cadre et battant) et props originaux, générés par l'API d'images OpenAI à partir d'invites écrites pour le jeu.",
+  "referencePolicy": "Aucune image de film ni photo de référence en entrée ; invites originales décrivant une fonction (porte, caisse, sol). Aucune reproduction 1:1 de décor, de créature ou de personnage des films.",
+  "status": "PROVISOIRE",
+  "count": 23,
+  "entries": [
+    {
+      "id": "porte_derelict_battant",
+      "path": "assets/props/individual_v170/porte_derelict_battant.png",
+      "sha256": "0faed36e6ff664462c997dda8309ce3ac950d85ae670e73149e8b51b43035f48",
+      "bytes": 128663,
+      "dimensions": [
+        512,
+        107
+      ],
+      "mode": "RGBA",
+      "kind": "porte",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A single horizontal membrane-like barrier seen from above, a rectangular slab about five times wider than tall made of dark ribbed mineral-organic material with a faint glossy sheen, like layered fossil plates. Not biomechanical, no tubes, no skulls.",
+        "promptSha256": "c4541be37f3aa39b9edb0733b16f9bdcbb4a6966240ab629c91687eac17e590f",
+        "rawSha256": "861c273e438645ec4fae8ef24fe641db00ecd8b35c6900d90b698c6a57f81f72",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "porte_derelict_cadre",
+      "path": "assets/props/individual_v170/porte_derelict_cadre.png",
+      "sha256": "1ff479b7a45e70e509ca5abd578c099fb23d7c180102040e7962c3a991cd660e",
+      "bytes": 118457,
+      "dimensions": [
+        512,
+        155
+      ],
+      "mode": "RGBA",
+      "kind": "porte",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. An opening in an ancient alien wreck wall seen from above, horizontal: two curved ribbed mineral-organic hull lips at left and right, dark brown-black with a wet sheen, an empty gap between them. Not biomechanical, no tubes, no skulls.",
+        "promptSha256": "45775024af9f6f7963871ecba7e27c5c179063b9a337b6f3486f4e23fdc0d013",
+        "rawSha256": "ea37ff79a086d5d9da106a56ed7b3452c6ab9bc8bfb4415dba8579503f0286ac",
+        "referenceImages": []
+      },
+      "ouverture": 0.311
+    },
+    {
+      "id": "porte_fiorina_battant",
+      "path": "assets/props/individual_v170/porte_fiorina_battant.png",
+      "sha256": "2dfc4f680d33f9f6527c19c680250253c27faf6a30da28ec41d350f50ac7f060",
+      "bytes": 107418,
+      "dimensions": [
+        512,
+        116
+      ],
+      "mode": "RGBA",
+      "kind": "porte",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A single horizontal sliding prison gate LEAF seen from above, thick rectangular rusted iron slab with vertical bars and cross braces, about five times wider than tall, soot and rust.",
+        "promptSha256": "677346a0b717b243301b5246cdd44ada995a3e1a7e5fc7a943eee1feebe23341",
+        "rawSha256": "93283483366275fc581d96b63f2b1df7b3a31ddc718940deec7dd1c1b980dd45",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "porte_fiorina_cadre",
+      "path": "assets/props/individual_v170/porte_fiorina_cadre.png",
+      "sha256": "dcc374d70f5e384488bc294829725a5aa77c42697437be0cb2fc2817044c5302",
+      "bytes": 143471,
+      "dimensions": [
+        512,
+        251
+      ],
+      "mode": "RGBA",
+      "kind": "porte",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A heavy prison gate FRAME seen from above, horizontal: two massive rusted iron pillars at left and right with rivets and a red warning lamp, an empty track between them (no gate). Grim foundry prison style.",
+        "promptSha256": "f3990bff9be03d19e02f885bd91bfed5df2dba6fa6b46fb0cba668fabcbdcce1",
+        "rawSha256": "32a1a66dc5c4c79434c1ca40ac11b3ba7791450480fe6e2bfcc8ba80db50d917",
+        "referenceImages": []
+      },
+      "ouverture": 0.645
+    },
+    {
+      "id": "porte_nostromo_battant",
+      "path": "assets/props/individual_v170/porte_nostromo_battant.png",
+      "sha256": "8834ec45f4729cab587c8b93809f69e6dc94e095c0ef71b52cdb131593c21759",
+      "bytes": 187629,
+      "dimensions": [
+        512,
+        190
+      ],
+      "mode": "RGBA",
+      "kind": "porte",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A single horizontal sliding hatch door LEAF seen from above, thick rectangular slab about five times wider than tall, off-white painted metal with dull steel trim, dents, faded yellow stripes, retro industrial cargo-ship style.",
+        "promptSha256": "410fe42652199b53e332fa0de697d4ede54fd30b543b47471a81db505ee7ba77",
+        "rawSha256": "c82ce2bb53d097505b38e8fe0b0edc37e41ce8908524fc48414cff09633a9fb0",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "porte_nostromo_cadre",
+      "path": "assets/props/individual_v170/porte_nostromo_cadre.png",
+      "sha256": "b3afc032b5787b57dbc906c997a965e26bc80f277e82ac0fa92803fe503fc4f5",
+      "bytes": 135459,
+      "dimensions": [
+        512,
+        252
+      ],
+      "mode": "RGBA",
+      "kind": "porte",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A sliding hatch door FRAME seen from above, horizontal: two chunky off-white and dull-metal jambs at left and right with small amber indicator lights and warning decals, an empty recessed track between them (no door leaf). Retro industrial cargo-ship style.",
+        "promptSha256": "bcd7ad5078673266ce8e5c0b7c410833235c2d9f1d1b6bc8d929b25fdcb592a6",
+        "rawSha256": "976a8650e0026f087cc46096466ad248882641f1af52ed64be23960281dd13e8",
+        "referenceImages": []
+      },
+      "ouverture": 0.68
+    },
+    {
+      "id": "porte_quartier_battant",
+      "path": "assets/props/individual_v170/porte_quartier_battant.png",
+      "sha256": "df6353f57035f9aa5d741d876e47728d4c2dd8b84847af9d366d177d37e90c28",
+      "bytes": 179614,
+      "dimensions": [
+        512,
+        160
+      ],
+      "mode": "RGBA",
+      "kind": "porte",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A single horizontal sliding bulkhead door LEAF seen from above, a thick rectangular steel slab about five times wider than tall, worn grey-green colony metal, central seam line, yellow-black hazard chevrons at both ends, bolts, small handle recesses.",
+        "promptSha256": "7fa7b4e05817f4c7ddb64095664094a7a5fd9bc646ed70c83b7575aba9caa43d",
+        "rawSha256": "28fdb0fb79164df3addf32c3bc584a423e0896bc0858d88ceb5605f13f9a6fd2",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "porte_quartier_cadre",
+      "path": "assets/props/individual_v170/porte_quartier_cadre.png",
+      "sha256": "e7a69f72934a385a06140ac3c32792d7abaafa3accd55b31724c564194b2edbb",
+      "bytes": 139114,
+      "dimensions": [
+        512,
+        247
+      ],
+      "mode": "RGBA",
+      "kind": "porte",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient, no shadow on the background. A heavy sliding bulkhead door FRAME seen from above, horizontal, spanning most of the width: two thick steel jambs at left and right with yellow-black hazard stripes and small status lamps, a recessed empty track between them (no door leaf). Worn grey-green industrial colony metal, original design. No text, no logos, no floor, nothing magenta on the object itself.",
+        "promptSha256": "20403481b1311d110c6cfb61375b826414c1641de39e7a7ea315e953ea61e59e",
+        "rawSha256": "ded16f656e9a99c93cfdabdaa121160860b0e32ea3584ce2ed820246573f9397",
+        "referenceImages": []
+      },
+      "ouverture": 0.684
+    },
+    {
+      "id": "prop_bouche_acide",
+      "path": "assets/props/individual_v170/prop_bouche_acide.png",
+      "sha256": "241a0b89863b2c26cda1a871bb47f44835dec28efb06203b3c815df627788595",
+      "bytes": 511768,
+      "dimensions": [
+        506,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A round floor vent hatch seen from above, corroded and partly melted metal grille with bubbling bright yellow-green acid residue around the rim and drips, smoke wisps.",
+        "promptSha256": "f4edceddf11e4682efaef75e38a0f096ede582b556f2507d3a7af3ec6e2e38de",
+        "rawSha256": "a2f40d9abb672aeb36aefb0b4fa305785e307c61fd10d83b5edaa66f4dbdbadd",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "prop_caisse_munitions",
+      "path": "assets/props/individual_v170/prop_caisse_munitions.png",
+      "sha256": "82581acff05c19daa2290e6cf5aabe0ef8ea862d6f1c1360b19c6b59bc552395",
+      "bytes": 352892,
+      "dimensions": [
+        512,
+        498
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A small rugged military ammunition crate seen from above at a slight three-quarter angle, olive drab metal box with stencilled bullet icon (no letters), latches, handle, scuffs.",
+        "promptSha256": "60592c928aa9dbf3a999ac17746b13a921ae20b133b4b37a777bc74933a204c6",
+        "rawSha256": "350088a3e25fb3f4f3245d882582803215d5e32ab3943cf1ef05e0ef792b6ee2",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "prop_caisse_soin",
+      "path": "assets/props/individual_v170/prop_caisse_soin.png",
+      "sha256": "336e74c9ff154972ba2122864766d87f58eb600d168a4d2e8d35bfdab0006afb",
+      "bytes": 407736,
+      "dimensions": [
+        512,
+        467
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A small rugged medical supply crate seen from above at a slight three-quarter angle, off-white hard case with a green cross panel (not red), latches, handle, scuffs.",
+        "promptSha256": "1af0a9a999a39f41ae3615c271bb73264a50ec27f4025c907adb0cdbfc0abd11",
+        "rawSha256": "72f68f289ea5a8ea7b83100c1f78a60b64dd14393d1ba740d813fb2496feb6d2",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "prop_casier",
+      "path": "assets/props/individual_v170/prop_casier.png",
+      "sha256": "a883bfb9bec5053c769f3ac146b8de6e9886146e3f01a079cccf114a8d342f84",
+      "bytes": 278445,
+      "dimensions": [
+        371,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A tall double metal locker seen from above at a slight three-quarter angle, dented grey-green steel, vent slots, one door slightly ajar, stickers without text.",
+        "promptSha256": "c497b961b10ae0f969758d52fde25a49bef3033b5240152bcf4262f5545a999d",
+        "rawSha256": "a85db86d2ca0d1535b5013950ea7a68f68077835a288c97ca38531b510ee08b6",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "prop_cuve",
+      "path": "assets/props/individual_v170/prop_cuve.png",
+      "sha256": "f114e62dbf432c8d76c5879dd4912f8c73be3df5a36041b716ef25591286cd9c",
+      "bytes": 385149,
+      "dimensions": [
+        395,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A cylindrical industrial pressure tank seen from above at a slight three-quarter angle, rusted white and grey steel, valves, pipe stubs, hazard stripe band.",
+        "promptSha256": "b9551b284b61ac6dc612512a101915713d698bb20957ac0edb246b7eebae31e7",
+        "rawSha256": "0b879a66751ed730d6626126d11cce0d6149adf4a08e1b93f285f644125b2075",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "prop_grille_sol",
+      "path": "assets/props/individual_v170/prop_grille_sol.png",
+      "sha256": "807122753a81bd714bba0d2f0d55d6baab8431a732408dbb08bd976d63f7886d",
+      "bytes": 506933,
+      "dimensions": [
+        512,
+        499
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A square heavy floor grating panel seen from directly above, dark steel crossbars with deep gaps showing darkness below, bolted corners, grime.",
+        "promptSha256": "2045761191f1e272cefe7e311418a74ffdbe4a99d9ffb103ed1cd946cf4622a1",
+        "rawSha256": "8158b65fa034b17447c0fc0e145ebe7840fa93a5fe72e0ae76dbcd2e9890f69a",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "prop_terminal",
+      "path": "assets/props/individual_v170/prop_terminal.png",
+      "sha256": "6c1aa277d16a12527fb90b06405747d3b01f8c28104b49b432950464d802c63f",
+      "bytes": 223494,
+      "dimensions": [
+        321,
+        512
+      ],
+      "mode": "RGBA",
+      "kind": "prop",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque, fond magenta retiré localement",
+        "prompt": "2D video game sprite, orthographic top-down view from directly above, on a perfectly flat solid pure magenta background (#FF00FF) with no gradient and no shadow on the background. Nothing magenta on the object itself. No text, no logos, no floor. Original design. A free-standing industrial computer terminal console seen from above at a slight three-quarter angle, chunky grey casing, small glowing green monochrome screen (no readable text), keyboard, cables.",
+        "promptSha256": "3bd1755911af57145b62969762d5dd0f078fb96de697c1ee8462d831ad8b6de0",
+        "rawSha256": "e4ac2d43713bba12bc532f221ca30d8ffaec38b476b85767885dce7f68737cf4",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_derelict_mur",
+      "path": "assets/environment/textures_v170/tex_derelict_mur.png",
+      "sha256": "595b021605c98ae08f7e7ad5e62093f1ac4a858fdaad6c3abdd134bf6cefb7a4",
+      "bytes": 491141,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Interior surface of an ancient alien wreck seen from above: dark ribbed mineral-organic hull, smooth curved ridges like fossilised bone, wet sheen, near-black brown and slate palette. Not biomechanical, no tubes, no skulls.",
+        "promptSha256": "52d81a8c6a2aab5624653fbe1b704c12a59ece8e3b2e212bb070b930bd323637",
+        "rawSha256": "5a08684f0460e9d0dec486a21926ab44bf356b0a349b1934069ee9b45c73f792",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_derelict_sol",
+      "path": "assets/environment/textures_v170/tex_derelict_sol.png",
+      "sha256": "93295f495ee6b60a69483a0ef3fed18f7923b60952ebc46ce6c51ec8fed66864",
+      "bytes": 527350,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Windswept alien planet rock plateau: dark basalt-like stone, cracked slabs, fine grey dust drifts, small pebbles, cold blue-grey palette.",
+        "promptSha256": "81a3999a96f50e320927d05ae4ff1e24377f2ed1b65eb1071709986653924c1c",
+        "rawSha256": "1394179e495bcccc2f95617efb6e82552e544fa3a7151863b2aad67f5b76192c",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_fiorina_mur",
+      "path": "assets/environment/textures_v170/tex_fiorina_mur.png",
+      "sha256": "194d137e2c83b83cc32104482ef61bd80256e77bee0331a8d085aace7d148a12",
+      "bytes": 466181,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Top of a thick prison foundry wall seen from above: blackened riveted iron beams, rust streaks, molten-metal splashes cooled, soot.",
+        "promptSha256": "1cce75691e1daed2268aa6ea2814e50b322ea23a4b4fd13cb49635e2ca3a5bfe",
+        "rawSha256": "307a46fc0ea7fbbd5a0735d92eae1553aa2d94c722f45f29ed8b1c8706c7aca8",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_fiorina_sol",
+      "path": "assets/environment/textures_v170/tex_fiorina_sol.png",
+      "sha256": "e413d3303261cdad50ea3c9f4b02e4d031ee36c0de8c940653ac753d9739cd7d",
+      "bytes": 468872,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Prison foundry floor: rough rusty iron plates and cracked concrete, soot, puddles of dark water, orange rust and grey ash palette.",
+        "promptSha256": "b171a4eeeb544f5bf65d74acbc8677e9fd402b644ac9e6d6f306941b68868eb1",
+        "rawSha256": "8292367765c206e900dea79d2ccfa7cca97bf1dc7ac453d60b698c98c351543a",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_nostromo_mur",
+      "path": "assets/environment/textures_v170/tex_nostromo_mur.png",
+      "sha256": "40c2853be1e083bb4cc48b1a182b4f5e8d20499797c9aec05bf9ffd00330c1ce",
+      "bytes": 449647,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Top of a cargo-ship corridor wall seen from above: padded quilted off-white panels edged with dented metal trim and bundled pipes, aged and stained.",
+        "promptSha256": "8c47fce5b9655219d0e31ac6ce2c55def80af17482c9631bf3d05dcf81ef71e2",
+        "rawSha256": "f8a92a7cba1bf3925adae9eb68a7629199943f29af57531c5bf05af4c39eb889",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_nostromo_sol",
+      "path": "assets/environment/textures_v170/tex_nostromo_sol.png",
+      "sha256": "d1f9b9c37156642ed0176f9a433ccf23ccb8b23571f7e081a50c8324a208a9d2",
+      "bytes": 482188,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Old commercial cargo-ship corridor floor: dull beige-grey deck panels, perforated anti-slip grating strips, worn yellow paint lines, grime in seams, warm dim palette.",
+        "promptSha256": "801a0ddd6601016aa1f59f56d168ed4783ce5b1f741543b107f582865e558da4",
+        "rawSha256": "025d264b77895fb7145ebf6af52f5a75d1bf12efc668d2ce72a241269989d83a",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_quartier_mur",
+      "path": "assets/environment/textures_v170/tex_quartier_mur.png",
+      "sha256": "fcf2ed57f990c768ca9571b7e25e66b9a07ccf70857ce0239a2ee032806e2af2",
+      "bytes": 396285,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game, orthographic view from directly above, no perspective, even lighting, low contrast so characters stay readable on top, no text, no logos, no characters, no objects casting shadows. Edges must tile seamlessly in both directions. Original design. Top of a thick colony bulkhead wall seen from above: dark steel wall-top capping with rivet rows, cable trays and conduit pipes running along it, grime, muted grey-green.",
+        "promptSha256": "6d54388adb8ccbcccb07a6fcfcadb88265ee299d17aab8fd3cb1aa26ee0e8631",
+        "rawSha256": "fd91aadb3992db2444af0aa15de1cd43279cffb3d3b19172e2b05cb9d96c4e3b",
+        "referenceImages": []
+      }
+    },
+    {
+      "id": "tex_quartier_sol",
+      "path": "assets/environment/textures_v170/tex_quartier_sol.png",
+      "sha256": "152873cb221dc7b28a47141155118e9eacd4aefa423c59cc04cd398228f4c478",
+      "bytes": 389071,
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "kind": "texture",
+      "sourceWork": "ORI",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generation": {
+        "api": "OpenAI images/generations",
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "medium",
+        "background": "opaque",
+        "prompt": "Seamless tileable top-down texture for a 2D video game floor, orthographic view from directly above, no perspective. Worn industrial colony deck: dark grey-green steel floor plates with bolted seams, faint hazard paint scuffs, oil stains, subtle scratches. Muted desaturated palette, low contrast so characters stay readable on top. Even lighting, no shadows cast by objects, no text, no logos, no characters. Edges must tile seamlessly in both directions.",
+        "promptSha256": "0190993deeaae6850f2de92ea1dda24c25a11438557981b313c1521daf6528a7",
+        "rawSha256": "c791a657f3a8f3409024e26288dde8a4ddeb5cec4f564d19eaa1acbf299dac2f",
+        "referenceImages": []
+      }
+    }
+  ]
+}

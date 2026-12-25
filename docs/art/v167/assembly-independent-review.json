@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "version": 167,
+  "reviewer": "v167_candidates independent read-only reviewer; final report copy explicitly authorized by root",
+  "reviewedOn": "2026-12-14",
+  "baseCommit": "ba055312c23150ede1ed27e1684b66adecb3b63f",
+  "status": "NO_BLOCKING_ASSEMBLY_DEFECT_FOUND",
+  "scope": "Four final ORI PNGs, journal and selection claims, manifest/compiled registry agreement, authored heading and mission resolution, gallery native boards and labels, V167 documentation links and version, historical pins. No heavyweight suite rerun.",
+  "fileSnapshot": [
+    {
+      "path": "data/individual-sprites-v167.json",
+      "sha256": "0a8120dad989bdd4c8b59f8a3b5a78d161fe53a6a92e2c3f765747ec85b432b3"
+    },
+    {
+      "path": "data/generation-individual-sprites-v167.json",
+      "sha256": "7cc2977cbb42c3b5011246e46c1f371db52bfb63406282d9cff19aec197a9fab"
+    },
+    {
+      "path": "data/art-runtime-reconciliation.v167.json",
+      "sha256": "8d039955860e9275deea71112e8a7230690d140c4a885ebc47673988090b4376"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "c766c1c7ae7387cd705a266caf00005860d2284276c074be9a3d1c3e5c90604f"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v167.mjs",
+      "sha256": "32a719571bd717da111bc4583151f4a06ab0ab980806c7948deb9da9ffff8233"
+    },
+    {
+      "path": "prototype/galerie-individuels.mjs",
+      "sha256": "809359bc795b6645f899fd55fde6e5071a9b7ac53304cb9ffac4dc33ac141337"
+    },
+    {
+      "path": "prototype/galerie-individuels.html",
+      "sha256": "93aee5dc4dc800751c12a3437fbaaedf1a56700ddc780f18c616a17fb3d9e1b3"
+    },
+    {
+      "path": "docs/art/v167/selection-review.json",
+      "sha256": "ad9ee99f29207385d0af50325db600b81d2dec3fc92141fa8dfc4230da56872b"
+    },
+    {
+      "path": "docs/art/v167/source-screening.json",
+      "sha256": "38d9e4c74c632021914b306344414d52b4e1dbf1f7f7eed052b658f5faa42a33"
+    },
+    {
+      "path": "docs/art/v167/reference-provenance.json",
+      "sha256": "f69d91e6f6f9540b773505c129668d2c3152c310ab4da681dbaf029d2f3fa602"
+    },
+    {
+      "path": "docs/art/v167/source-output-verification.json",
+      "sha256": "4d6c25576762d71bc6c2ce6992b30153ce7fd209e88369843386a8c413e45cd1"
+    },
+    {
+      "path": "docs/art/v167/historical-pins.json",
+      "sha256": "da8acf0102911c8e235314efec7d7f10b84d59b97bf43ee21fee0baa2a5ab8ca"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f3570823eb81de523917e03aa3b99bfeef0058b4049cc0323888e44b94a6ef03"
+    },
+    {
+      "path": "docs/bible/05_ROADMAP.md",
+      "sha256": "436e74f79a9e44394cff244324728c6e89606d4947216d25870e9de6841300d6"
+    },
+    {
+      "path": "docs/bible/README.md",
+      "sha256": "f96d5768eb876be7278cd4c5a5ba86394ab8d9028d12d87c317f129dce5319cb"
+    },
+    {
+      "path": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+      "sha256": "c0a93ff354f1f0f1033741043f3766f3b9a518c6ac57922ee9519560e5701cef"
+    },
+    {
+      "path": ".github/workflows/validate-bible.yml",
+      "sha256": "63cbc3a9876d53355ea681864d6088e16984b2037d629f8c3088917eb268b726"
+    }
+  ],
+  "assetAndJournalChecks": {
+    "selectedPngs": 4,
+    "rawSelectedBytesMatchIndependentImageReview": true,
+    "actualShaDimensionsBytesAlpha32Alpha128AndAlphaCountsMatchManifest": true,
+    "allFourDimensions": [
+      1199,
+      1312
+    ],
+    "allFourMode": "RGBA",
+    "anchorsMatchReviewedSoleMidpoints": true,
+    "visualContactToleranceSourcePx": 15,
+    "generationAttempts": 6,
+    "recordedOrderedReferences": 14,
+    "generatedOutputs": 6,
+    "selectedOutputs": 4,
+    "qualityNonSelections": 2,
+    "serviceRefusalsInBatch": 0,
+    "unselectedCandidatesKeptOutOfRuntimeAssets": true,
+    "actualNewPngDirectoryCount": 4,
+    "actualTotalAssetPngCount": 816,
+    "completeAnimationCyclesAdded": 0
+  },
+  "registryAndIdentityChecks": {
+    "catalogueEntries": 251,
+    "uniqueCataloguePngs": 238,
+    "catalogueSubjects": 176,
+    "newGameplayIdentities": 0,
+    "newAliasReuses": 0,
+    "supersededDefaultViews": [],
+    "existingTopdownSubjectRoutesPreserved": true,
+    "authoredEastAndWestResolveToCorrectFourEntries": true,
+    "mirrorSafeFalseAllFour": true,
+    "allFourSourceWorkORI": true,
+    "allFourVisualStatus": "GENERATED_REVIEW_PENDING",
+    "allFourArtisticallyApproved": false,
+    "allFourCompleteAnimationCycle": false,
+    "historicalPinsCheckedAgainstRealFiles": 179,
+    "historicalPinMismatches": [],
+    "screeningRetainsHistoricSubjectsAndDoesNotConvertQaRejectionToServiceRefusal": true
+  },
+  "galleryAndDocumentationChecks": {
+    "latestBatchLabel": "V1.67",
+    "galleryQuery": "prototype/galerie-individuels.html?lot=167",
+    "allFourMissionRoutes": "mission_salvage, conditional npc encounters; no immediate spawn guarantee",
+    "galleryAngleText": "cible : 35° au-dessus du sol · angle non mesuré",
+    "mainReadmeLatestBatch": "V1.67",
+    "roadmapLatestBatch": "V1.67",
+    "bibleIndexVersion": "v1.67",
+    "newChapter": "204_V167_PERSONNEL_ET_ARMURIER.md",
+    "previousChapter203Retained": true,
+    "localLinkChecks": [
+      {
+        "from": "README.md",
+        "target": "prototype/galerie-individuels.html?lot=167",
+        "exists": true
+      },
+      {
+        "from": "README.md",
+        "target": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "exists": true
+      },
+      {
+        "from": "README.md",
+        "target": "prototype/galerie-individuels.html?lot=166",
+        "exists": true
+      },
+      {
+        "from": "README.md",
+        "target": "docs/bible/203_V166_CLAPET_FRET_ET_PROFONDEUR.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/05_ROADMAP.md",
+        "target": "204_V167_PERSONNEL_ET_ARMURIER.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/README.md",
+        "target": "204_V167_PERSONNEL_ET_ARMURIER.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/README.md",
+        "target": "203_V166_CLAPET_FRET_ET_PROFONDEUR.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/README.md",
+        "target": "202_V165_COFFRES_SOINS_ET_ESCOUADES.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/README.md",
+        "target": "201_V164_OBJETS_ET_TENUES_ISOLATION.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/README.md",
+        "target": "200_V163_ARCHITECTURE_ET_PAREMENTS.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/README.md",
+        "target": "204_V167_PERSONNEL_ET_ARMURIER.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../data/individual-sprites-v167.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../prototype/individual-sprite-registry-v167.mjs",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../prototype/galerie-individuels.html?lot=167",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../data/generation-individual-sprites-v167.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/source-output-verification.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/runtime-audit-current.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../data/art-runtime-reconciliation.v167.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../data/content-lot3.v142.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../data/content-lot4.v143.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/reference-provenance.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../data/generation-individual-sprites-v167.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/selection-review.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/independent-visual-review.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/npc-placements.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../prototype/npc-art-v162.mjs",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/npc-runtime-review.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../prototype/individual-sprite-missions-v151.mjs",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../scripts/npc_v167_fixtures.mjs",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/npc-company-states.png",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/npc-armorer-states.png",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/npc-runtime-visual-review.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/source-screening.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/central-refresh-check.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/character-reference-review.md",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/historical-pins.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../scripts/validate_individual_sprites_v167.py",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/source-output-verification.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../prototype/individual-sprites-v167.test.mjs",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../../prototype/npc-art-v167.test.mjs",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/npc-runtime-review.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/gallery-dom-checks.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/gallery-visual-review.json",
+        "exists": true
+      },
+      {
+        "from": "docs/bible/204_V167_PERSONNEL_ET_ARMURIER.md",
+        "target": "../art/v167/independent-visual-review.json",
+        "exists": true
+      }
+    ],
+    "brokenLocalLinks": [],
+    "nativeBoardsInspected": [
+      {
+        "path": "docs/art/v167/gallery-oblique.png",
+        "sha256": "5d94d9243a92b72d119164273d58f2da367b7129dc9510e468051095308f9fce",
+        "size": [
+          1280,
+          1034
+        ]
+      },
+      {
+        "path": "docs/art/v167/gallery-oblique-narrow.png",
+        "sha256": "fac2184a5198aa99a3f90c2e1ddce8402c6386cbab42f98807cb1de6e1c6593a",
+        "size": [
+          740,
+          1034
+        ]
+      }
+    ],
+    "nativeBoardVisualConclusion": "All four bodies, soles, tablet and brush remain fully visible at both canvas widths, titles not overlapping viewports. No horizontal mirror replaces selected west02 views."
+  },
+  "resolvedFindings": [
+    {
+      "file": "prototype/galerie-individuels.mjs",
+      "before": "35 degrees displayed as a definite measured angle.",
+      "after": "Target angle and absence of measurement now explicit."
+    },
+    {
+      "file": "docs/bible/README.md",
+      "before": "Version heading remained v1.66 and immediate previous chapter203 missing from previous-lots line.",
+      "after": "Version v1.67 and chapter203 previous-lot link confirmed."
+    }
+  ],
+  "remainingFindings": [],
+  "limitations": [
+    "Review is for selected static original game artwork; no canonical franchise 1:1 approval, eight-direction set, animation or human gameplay certification.",
+    "New faces/front surfaces, employee resemblance to camera-only doctor guide, narrow margins, low-alpha residue, tablet microdetails, armorer pose difference and unverified second-canister occlusion remain disclosed.",
+    "Visual sole contacts are approximate raster evidence, not calibrated 3D sockets. Runtime scale/anchor conclusions belong to separate native evidence.",
+    "Native gallery boards use actual code and decoded images with a prepared DOM; this reviewer did not validate CSS, browser, phone or runtime performance.",
+    "The existing armorer placement in the open bulkhead and company death marker are disclosed in chapter204; no corrective gameplay/location change is claimed.",
+    "The global Node/Python/build suites were not rerun by this reviewer. Root records their scope and subsequent CI separately; this review does not certify publication or an exact future commit."
+  ],
+  "evidence": [
+    "docs/art/v167/independent-visual-review.json",
+    "docs/art/v167/source-output-verification.json",
+    "docs/art/v167/selection-review.json",
+    "docs/art/v167/source-screening.json",
+    "docs/art/v167/central-refresh-check.json",
+    "docs/art/v167/character-reference-review.json",
+    "docs/art/v167/gallery-dom-checks.json",
+    "docs/art/v167/gallery-visual-review.json"
+  ],
+  "modificationsByReviewer": [
+    "docs/art/v167/assembly-independent-review.json only, copying this authorized final review report. No original PNG, runtime, manifest or identity changed by reviewer."
+  ]
+}

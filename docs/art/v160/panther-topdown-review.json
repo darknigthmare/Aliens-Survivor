@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-14",
+  "reviewer": "/root/v160_castes",
+  "subjectId": "fr_panther_neca_2022",
+  "target": "generated_topdown_east",
+  "independentFromGeneration": true,
+  "restriction": {
+    "subjectId": "fr_panther_neca_2022",
+    "status": "inspection_only_after_same_batch_projection_refusal",
+    "blockedProjection": "three_quarter_east",
+    "outcome": "moderation_blocked",
+    "requestId": "c1a2cf29-d7fd-47ea-a0fe-3b6062250263",
+    "moderationStage": "output",
+    "category": "other",
+    "source": "Parent /root task update, 2026-12-14",
+    "parallelLaunchNote": "Topdown and three-quarter calls launched simultaneously before the refusal was returned. No retry occurred.",
+    "allowedDisposition": "Conserver le PNG overhead pour inspection/provenance uniquement. Aucune entrée roster, aucune mission, aucune relance de génération ni variante destinée à contourner le refus.",
+    "runtimeApproved": false,
+    "rosterApproved": false,
+    "newGenerationApproved": false
+  },
+  "overallDisposition": "inspection_only_not_admitted",
+  "visualConclusion": "Vue dorsale lisible et silhouette Panther reconnaissable; anatomie générale cohérente, détails dorsaux partiellement interprétés. Cette appréciation visuelle ne lève pas la restriction issue du refus de l’autre projection.",
+  "inputAsset": {
+    "scratchFilename": "exec-39faf97e-b4e0-492a-a637-d61c9aa16216.png",
+    "sha256": "847c1c671e0879ddf618e110cb31e0fa5416e22e68439ecfa038a4ad353ff8ca",
+    "bytes": 1707266,
+    "format": "PNG",
+    "mode": "RGBA",
+    "size": [
+      1983,
+      793
+    ],
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaNonZeroBounds": [
+      0,
+      7,
+      1981,
+      793
+    ],
+    "alphaCounts": {
+      "zero": 981984,
+      "nonzero": 590535,
+      "partial1to254": 590144,
+      "opaque255": 391
+    },
+    "alphaBounds": {
+      "1": [
+        0,
+        7,
+        1981,
+        793
+      ],
+      "8": [
+        90,
+        43,
+        1889,
+        728
+      ],
+      "32": [
+        90,
+        43,
+        1888,
+        728
+      ],
+      "128": [
+        91,
+        44,
+        1888,
+        727
+      ],
+      "250": [
+        94,
+        46,
+        1872,
+        726
+      ]
+    },
+    "edgeAlphaExtrema": {
+      "top": [
+        0,
+        0
+      ],
+      "bottom": [
+        0,
+        1
+      ],
+      "left": [
+        0,
+        1
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "alphaMostCommon": [
+      [
+        0,
+        981984
+      ],
+      [
+        252,
+        295838
+      ],
+      [
+        251,
+        88056
+      ],
+      [
+        253,
+        74918
+      ],
+      [
+        1,
+        38177
+      ],
+      [
+        250,
+        23268
+      ],
+      [
+        249,
+        10018
+      ],
+      [
+        2,
+        8129
+      ],
+      [
+        248,
+        5876
+      ],
+      [
+        3,
+        4365
+      ],
+      [
+        247,
+        3671
+      ],
+      [
+        4,
+        2722
+      ]
+    ],
+    "alphaBands": {
+      "zero": 981984,
+      "1to7": 56550,
+      "8to31": 4229,
+      "32to127": 7034,
+      "128to249": 39897,
+      "250to255": 482825
+    },
+    "boundingBoxAt32": [
+      90,
+      43,
+      1888,
+      728
+    ],
+    "visibleMarginsPixels": {
+      "left": 90,
+      "top": 43,
+      "right": 95,
+      "bottom": 65
+    },
+    "visibleMarginsPercent": {
+      "left": 4.54,
+      "top": 5.42,
+      "right": 4.79,
+      "bottom": 8.2
+    },
+    "canvasAspectRatio": 2.5006,
+    "bboxAspectRatio": 2.6248
+  },
+  "inspectedReferences": [
+    {
+      "id": "Panther2",
+      "url": "https://store.necaonline.com/cdn/shop/files/Panther2.jpg?v=1745615805&width=1500",
+      "scratchFilename": "Panther2.jpg",
+      "status": 200,
+      "bytes": 330952,
+      "sha256": "d36037a8b5c7656948c3ed0bbe9311de7181d62e255ffad27b1e440ba024780b",
+      "dimensions": [
+        1333,
+        1333
+      ],
+      "inspected": true,
+      "inspectionMethod": "view_image, inspection visuelle directe",
+      "inspectedBy": "/root/v160_castes",
+      "inspectedOn": "2026-12-14",
+      "inspectionNotes": "Corps complet en quatre appuis, dirigé à droite, trois quarts légèrement élevé; crâne, doigts, pieds, queue complète et proportions lisibles."
+    },
+    {
+      "id": "Panther3",
+      "url": "https://store.necaonline.com/cdn/shop/files/Panther3.jpg?v=1734615133&width=3000",
+      "scratchFilename": "Panther3.jpg",
+      "status": 200,
+      "bytes": 812674,
+      "sha256": "d9c3f844f1b8343a1d12fbbc638f8cb639607392769d5c783f3b02313371cf28",
+      "dimensions": [
+        3000,
+        2000
+      ],
+      "inspected": true,
+      "inspectionMethod": "view_image, inspection visuelle directe",
+      "inspectedBy": "/root/v160_castes",
+      "inspectedOn": "2026-12-14",
+      "inspectionNotes": "Profil droit presque complet; longueur relative du tronc, bras, cuisses et queue, coloris rouge/ivoire/cuivre. Drone dorsal attaché."
+    },
+    {
+      "id": "Panther8",
+      "url": "https://store.necaonline.com/cdn/shop/files/Panther8.jpg?v=1745615805&width=3000",
+      "scratchFilename": "Panther8.jpg",
+      "status": 200,
+      "bytes": 502861,
+      "sha256": "ebcabcc18b3f857b4696ec1a35e5d0b9a4df3fc3854d445b42e2824d7f74b170",
+      "dimensions": [
+        2000,
+        1333
+      ],
+      "inspected": true,
+      "inspectionMethod": "view_image, inspection visuelle directe",
+      "inspectedBy": "/root/v160_castes",
+      "inspectedOn": "2026-12-14",
+      "inspectionNotes": "Trois quarts arrière gauche élevé, dos, drone rouge aplati, colonne vertébrale et queue complète; main avant éloignée partiellement occultée par le décor."
+    }
+  ],
+  "checks": [
+    {
+      "check": "identity",
+      "result": "recognizable_with_qualifications",
+      "evidence": "Crâne rouge translucide allongé, corps ivoire/cuivre-or, deux bras antérieurs longs, deux jambes fléchies, queue annelée complète avec large bout nervuré. La variante Night Cougar noire n’a pas été substituée."
+    },
+    {
+      "check": "projection",
+      "result": "pass_visual",
+      "evidence": "Caméra verticalement au-dessus du dos; tête vers la droite, queue vers la gauche; sommet du crâne, plaque dorsale et colonne visibles. Aucun volume de flanc suffisant pour la confondre avec une vraie vue trois quarts."
+    },
+    {
+      "check": "anatomy_major_parts",
+      "result": "pass_visual",
+      "evidence": "Une tête, deux bras, deux jambes, une queue; aucune extrémité majeure coupée ou isolée. Les bras sont étendus vers l’avant et les jambes nettement fléchies."
+    },
+    {
+      "check": "dorsal_drone_fidelity",
+      "result": "qualified",
+      "evidence": "Drone rouge présent sur le haut du dos, sans ajout de quatre tuyaux. Sa plaque triangulaire multilobée paraît plus étendue/anguleuse que la petite masse arrondie du drone de Panther8; la référence oblique ne suffit pas à certifier une correspondance1:1 en vue verticale."
+    },
+    {
+      "check": "surface_and_palette",
+      "result": "pass_with_minor_edge_caveat",
+      "evidence": "Rouge, cuivre-or et gris ivoire respectés. Aucun socle, décor ni ombre de sol. Un fin liseré coloré rouge/jaune est perceptible à certains contours dans le rendu affiché; aucune comparaison sur fonds alternatifs ni correction n’a été faite."
+    },
+    {
+      "check": "transparency",
+      "result": "rgba_with_low_alpha_residue",
+      "evidence": "Fond réellement transparent. La majeure partie du corps est à alpha250–253; 56550 pixels à alpha1–7 forment un résidu très faible au-delà du contour, jusqu’aux bords gauche et bas (alpha1). Aucun rognage visible à alpha32."
+    },
+    {
+      "check": "canvas_and_margins",
+      "result": "complete_landscape_non_square",
+      "evidence": "PNG1983×793, ratio2.5006. À alpha32, boîte1798×685, marges90/43/95/65px (gauche/haut/droite/bas). L’objet entier tient dans le cadre; la marge visible la plus courte vaut4.54% de la largeur. Pas de validation d’un contrat carré."
+    },
+    {
+      "check": "reference_status",
+      "result": "adapted_not_one_to_one_certified",
+      "evidence": "Les sources sont des photographies NECA de sculpture; pas de vue officielle strictement verticale et aucune taille biologique attestée."
+    }
+  ],
+  "editsPerformed": false,
+  "generationPerformedByReviewer": false,
+  "runtimeTestingPerformed": false,
+  "recommendedAction": "Archiver la provenance, la métrique et l’inspection; maintenir Panther hors roster/pool/missions et arrêter toute nouvelle génération de cette identité."
+}

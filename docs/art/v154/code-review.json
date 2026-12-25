@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "version": 154,
+  "reviewer": "v154_david",
+  "reviewType": "independent_code_review",
+  "baseCommit": "97df3e1f6609fdccbede2d775bfd807ed9ea2f6f",
+  "reviewedAtUtc": "2026-12-13T23:46:43.923187+00:00",
+  "status": "review_complete_finding_fixed",
+  "runtimeBlockingFindings": 0,
+  "reviewedFiles": [
+    {
+      "path": "prototype/world-generator-art.mjs",
+      "sha256": "7eb1e6d48d22ac64d24689613f0b7b26ac495263b668763f24d9ae396207ab09"
+    },
+    {
+      "path": "prototype/runtime-views-v154.test.mjs",
+      "sha256": "c5c61542907409ed808b27f50b116dfb3f941cddb01d246b454e2bce7559a7e7"
+    },
+    {
+      "path": "prototype/individual-sprites-v154.test.mjs",
+      "sha256": "4c9cf7531902c1acf1ddbb9f1d41198569eee385ae322a0019cd8e57a531240c"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "fbdc93f484627c8c259eecc31ce6785f052af333ff4ec18a3ce055cfae7a72ad"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v154.mjs",
+      "sha256": "740c2cd91bf9ea212a63012e4b8011caebf2e250f307859af17289e78a621d6a"
+    },
+    {
+      "path": "scripts/build_individual_sprite_registry_v154.py",
+      "sha256": "d8e00c5ad6a01dfc976f4b653c2712a96990f7b19ad35a166613f755c502c061"
+    },
+    {
+      "path": "scripts/validate_individual_sprites_v154.py",
+      "sha256": "c7ba59965c100f1f9f458428f6d61ce9bb35ae67ccf4a9438ecfba3ed73bccc8"
+    },
+    {
+      "path": "data/individual-sprites-v154.json",
+      "sha256": "f5a40490fab78559c556be43b502bb0f579a5d9d2620cc94045f5abed5519e43"
+    },
+    {
+      "path": "data/generation-individual-sprites-v154.json",
+      "sha256": "657bfb4f18aea09ef53ff9212fcfb18460e4345d2ba97869f99d93b6f0d78bcc"
+    },
+    {
+      "path": "data/art-runtime-reconciliation.v154.json",
+      "sha256": "fc453faab0c92b93c8c1996eab4c92d835324e775659f4c0e2d6a3b21bf61fa8"
+    }
+  ],
+  "scope": [
+    "Diff de drawGenerator : compensation de hauteur du cartouche et de la jauge, marge de visibilité du texte.",
+    "Raccordement des3vues V154 sans remplacement des9registres historiques.",
+    "Correspondance PNG/manifeste/journal/registre,4appels,4sorties,3PNG sélectionnés,1sortie supersédée,David différé sans appel.",
+    "Comportement des tests de rendu réel, restauration de sauvegarde et fallback directionnel."
+  ],
+  "checks": [
+    {
+      "command": "node --test prototype/runtime-views-v154.test.mjs prototype/individual-sprites-v154.test.mjs prototype/world-generator.test.mjs",
+      "exitCode": 0,
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 4363.710921,
+      "note": "Ces18tests sont une sous-sélection de la suite globale ; ne pas les additionner à son total."
+    },
+    {
+      "command": "python3 scripts/validate_individual_sprites_v154.py",
+      "exitCode": 0,
+      "observation": "3PNG originaux,4sorties image_gen,0refus,0rejetQA final,1report de référence ; historique V145–V153 conservé.",
+      "afterFix": true
+    },
+    {
+      "command": "python3 scripts/build_individual_sprite_registry_v154.py --check",
+      "exitCode": 0,
+      "observation": "3entrées,3PNG distincts ; registre et inventaire correspondent au générateur.",
+      "afterFix": true
+    },
+    {
+      "probe": "journal_version_baseCommit_mismatch",
+      "method": "Interception temporaire de json.loads pour le seul contenu du journal V154 pendant validate(), version remplacée par999 et baseCommit par40zéros. Aucun fichier modifié.",
+      "interceptedReads": 1,
+      "acceptedBeforeFix": true,
+      "observation": "Le validateur ne contrôlait pas ces deux champs du journal, bien que leurs valeurs actuelles soient correctes.",
+      "acceptedAfterFix": false,
+      "verifiedBy": "Two independent in-memory mismatch cases in the29-case contract report."
+    },
+    {
+      "command": "python3 /workspace/scratch/ef05ec11f48c/references_v154/runtime/check_contract_cases.py",
+      "exitCode": 0,
+      "passed": 29,
+      "failed": 0,
+      "newCases": 2,
+      "report": "docs/art/v154/contract-validation.json",
+      "note": "27cas antérieurs conservés et2cas de métadonnées ajoutés ; fixtures mises à jour avec leurs vrais en-têtes synthétiques."
+    }
+  ],
+  "findings": [
+    {
+      "id": "V154-REVIEW-01",
+      "severity": "low",
+      "status": "fixed_and_rechecked",
+      "path": "scripts/validate_individual_sprites_v154.py",
+      "summary": "Le journal peut annoncer une autre version et un autre commit de base sans rejet du validateur.",
+      "reproduction": "Mutation en mémoire du journal seulement : version999 et baseCommit0000000000000000000000000000000000000000 ; validate() réussit.",
+      "impact": "Avant correction, les métadonnées du journal n’étaient pas vérifiées. La version réelle était154 ; baseCommit a été ajouté par le parent avec la provenance97df3e1. Les nouvelles assertions rejettent un journal dont l’un des deux champs est absent ou incohérent.",
+      "suggestedFix": "Après lecture du journal, assert journal[\"version\"]==m[\"version\"] et journal[\"baseCommit\"]==BASE_COMMIT. Aucun changement de format ni de gameplay nécessaire.",
+      "fix": {
+        "path": "scripts/validate_individual_sprites_v154.py",
+        "description": "Deux assertions comparent la version et le commit de base du journal au manifeste, à154 et àBASE_COMMIT.",
+        "coordinatedWith": "root",
+        "tests": "Deux nouveaux cas de contrat : version999 et baseCommit de40zéros, tous deux rejetés."
+      }
+    }
+  ],
+  "observations": [
+    "La transformation du sol reste scale×verticalScale ; seule la compensation écran du cartouche/jauge inverse verticalScale.",
+    "Les tailles de texte/jauge restent constantes aux échelles2.7,7,14,25 dans les2projections ; les cas de vie600,300,0 et la scène Expedition sont exercés par les tests.",
+    "La marge horizontale utilise une borne conservatrice de11px par caractère à gauche/droite ; la verticale couvre le cartouche au-dessus de son ancrage. Les objets totalement éloignés restent exclus.",
+    "Les3sprites ont mirrorSafefalse. Le renderer garde le fallback prévu pour la direction Ouest ; aucune vue miroir n’est présentée comme dessinée.",
+    "Les IDs de gameplay et sauvegardes demeurent ceux du roster existant, sans nouveau sujet. David demeure absent de la projection3/4, explicitement différé."
+  ],
+  "limitations": [
+    "Revue de code et tests automatisés avec contexteCanvas instrumenté ; aucun navigateur ni playtest humain exécuté dans cette revue.",
+    "Les images de preuve native et l’approbation artistique sont prises en charge séparément par le parent.",
+    "Aucune mesure de performances, aucun certificat de fidélité1:1, aucune nouvelle validation de la CI distante.",
+    "Le contre-exemple et les29cas de contrat sont des mutations en mémoire uniquement. La seule modification de code effectuée par cette revue est le garde de métadonnées Python coordonné avec le parent ; aucune relance de la suite Node globale nécessaire pour ce changement. Les1774tests globaux rapportés par le parent ne sont pas revendiqués comme exécutés par cette revue."
+  ],
+  "codeChangesMade": [
+    {
+      "path": "scripts/validate_individual_sprites_v154.py",
+      "change": "Deux assertions de cohérence version/commit du journal, autorisées par le parent."
+    }
+  ],
+  "openFindings": 0,
+  "scratchChangesMade": [
+    {
+      "path": "/workspace/scratch/ef05ec11f48c/references_v154/runtime/check_contract_cases.py",
+      "change": "En-têtes de fixture et2cas négatifs correspondants."
+    }
+  ]
+}

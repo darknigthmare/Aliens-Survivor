@@ -1,4 +1,6 @@
 import {CONTAINMENT} from "./core.mjs";
+import {environmentPropArtwork,drawEnvironmentProp} from "./environment-prop-art-v166.mjs";
+import {drawUpright} from "./mission-projection.mjs";
 
 export function loadContainmentSprites() {
   const images = {east:{}, west:{}};
@@ -18,7 +20,7 @@ export function loadContainmentSprites() {
   return images;
 }
 
-export function drawContainmentSite(ctx, run, sprites) {
+export function drawContainmentSite(ctx, run, sprites, paintOverlay) {
   const objective = run.containment;
   const {tray,vent} = CONTAINMENT;
   ctx.save();
@@ -26,8 +28,13 @@ export function drawContainmentSite(ctx, run, sprites) {
   ctx.strokeStyle = objective.phase === "ready" ? "#efcd83" : "#778c8a";
   ctx.fillRect(tray.x-33,tray.y-13,66,26);
   ctx.strokeRect(tray.x-33,tray.y-13,66,26);
+  const authored=environmentPropArtwork(ctx,"prop_containment_vent",objective.shutterClosed?"closed":"open");
   const shutter = objective.shutterClosed ? sprites.closed : sprites.open;
-  if (shutter.complete && shutter.naturalWidth > 0) {
+  // The frame is flush with the deck. A received oblique PNG contains its own
+  // ground foreshortening, but it still belongs below every actor.
+  if(authored) {
+    drawEnvironmentProp(ctx,authored,vent.x,vent.y);
+  } else if (shutter.complete && shutter.naturalWidth > 0) {
     ctx.drawImage(shutter,vent.x-27,vent.y-27,54,54);
   } else {
     ctx.fillStyle = objective.shutterClosed ? "#6f8177" : "#172127";
@@ -35,25 +42,28 @@ export function drawContainmentSite(ctx, run, sprites) {
     ctx.strokeStyle = "#9ca9a5";
     ctx.strokeRect(vent.x-18,vent.y-16,36,32);
   }
-  ctx.strokeStyle = objective.shutterClosed ? "#9be3b6" : "#f3c775";
+  const statusColor=objective.shutterClosed ? "#9be3b6" : "#f3c775";
+  ctx.strokeStyle = statusColor;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(vent.x,vent.y,CONTAINMENT.interactionRadius,0,2*Math.PI);
   ctx.stroke();
-  ctx.fillStyle = ctx.strokeStyle;
-  ctx.font = "bold 12px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText(objective.shutterClosed ? "CLAPET FERMÉ" : "CLAPET OUVERT",vent.x,vent.y-48);
-  if (objective.phase === "ready") {
-    ctx.fillStyle = "#efd9a5";
-    ctx.fillText("OUVRIR LE PLATEAU",tray.x,tray.y-30);
-  } else if (objective.phase === "trapped") {
-    ctx.fillText("RÉCUPÉRER",vent.x,vent.y+57);
-  } else if (objective.phase === "secured") {
-    ctx.fillStyle = "#abe7bc";
-    ctx.fillText(run.state === "won" ? "SPÉCIMEN EXTRAIT" : "EXTRACTION",run.exit.x,run.exit.y-40);
-  }
+  const labels=()=>{
+    ctx.save();ctx.fillStyle=statusColor;ctx.font="bold 12px monospace";ctx.textAlign="center";
+    const text=(label,x,y)=>authored?drawUpright(ctx,x,y,()=>ctx.fillText(label,x,y)):ctx.fillText(label,x,y);
+    text(objective.shutterClosed ? "CLAPET FERMÉ" : "CLAPET OUVERT",vent.x,vent.y-48);
+    if (objective.phase === "ready") {
+      ctx.fillStyle = "#efd9a5";text("OUVRIR LE PLATEAU",tray.x,tray.y-30);
+    } else if (objective.phase === "trapped") {
+      text("RÉCUPÉRER",vent.x,vent.y+57);
+    } else if (objective.phase === "secured") {
+      ctx.fillStyle = "#abe7bc";text(run.state === "won" ? "SPÉCIMEN EXTRAIT" : "EXTRACTION",run.exit.x,run.exit.y-40);
+    }
+    ctx.restore();
+  };
+  if(authored&&paintOverlay)paintOverlay(labels);else labels();
   ctx.restore();
+  return authored??undefined;
 }
 
 export function chestbursterPose(actor,objective) {

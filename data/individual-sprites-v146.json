@@ -1,0 +1,331 @@
+{
+  "version": 146,
+  "baseCommit": "240a069abbe65514be1c07a6b1f925a5caa57aa3",
+  "historicalManifest": "data/individual-sprites-v145.json",
+  "generatedDate": "2026-12-13",
+  "scope": "Additive creature exports. Entries include only delivered PNGs; historical v145 generation outcomes and the four absent authored Big Chap film poses remain unchanged.",
+  "plannedIds": [
+    "fr_big_chap",
+    "fr_deacon",
+    "fr_newborn",
+    "fr_romulus_warrior",
+    "fr_dd_warrior",
+    "fr_dd_praetorian"
+  ],
+  "entries": [
+    {
+      "id": "fr_deacon",
+      "name": "Deacon",
+      "sourceWork": "Prometheus (2012)",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-now-prometheus-series-2-figures-check-out-the-action-shots",
+        "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-4.jpg",
+        "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-3.jpg",
+        "https://necaonline.com/wp-content/uploads/2013/02/51349-Prometheus-S2-Deacon-2.jpg"
+      ],
+      "anchor": [
+        0.4,
+        0.5
+      ],
+      "widthFactor": 6.4,
+      "selectedAttemptId": "fr_deacon",
+      "inspection": "Full silhouette with two arms and two legs; no tail or dorsal tubes. Dorsal view facing east. Low crouched pose.",
+      "limitations": [
+        "Projection zénithale reconstruite depuis des photographies obliques d'une figurine NECA sous licence ; proportions exactes non certifiées.",
+        "Pose très basse de reptation ; ne représente pas une posture debout ni un cycle de déplacement.",
+        "Le crâne masque une partie du torse ; forme supérieure et détails des pieds restent à confronter à d'autres références."
+      ],
+      "path": "assets/enemies/individual_v146/fr_deacon.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        158,
+        213,
+        1106,
+        1030
+      ],
+      "sha256": "b2a3d0ea1db4b372035a4bc039ea1ca3c3a70d8bc2a109c9181c055d47c1d6bd",
+      "bytes": 1201391,
+      "category": "enemy",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "pose": "low_crouch",
+      "generationMethod": "image_gen",
+      "referenceIds": [
+        "deacon_4",
+        "deacon_3",
+        "deacon_2"
+      ],
+      "scaleBasis": "Existing gameplay radius; widthFactor and torso pivot calibrated for readability, not a metric film-size certification.",
+      "completeAnimationCycle": false,
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_newborn",
+      "name": "Newborn",
+      "sourceWork": "Alien: Resurrection (1997)",
+      "sourceUrls": [
+        "https://necaonline.com/2019/02/alien-resurrection-7-scale-action-figure-deluxe-newborn/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn1.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn2.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/02/Newborn3.jpg"
+      ],
+      "anchor": [
+        0.43,
+        0.5
+      ],
+      "widthFactor": 5.6,
+      "selectedAttemptId": "fr_newborn_camera_corrected",
+      "inspection": "Oblique first output replaced by a dorsal camera correction. Two arms, two legs, no tail or dorsal tubes; face occluded by top view.",
+      "limitations": [
+        "Projection zénithale reconstruite depuis des photographies obliques d'une figurine NECA sous licence ; volume supérieur du crâne non attesté directement.",
+        "Pose accroupie, jambes repliées ; les mains et épaules paraissent plus épaisses que sur les références.",
+        "Le visage est occulté par cette vue ; sa ressemblance n'est pas validée par cet export."
+      ],
+      "path": "assets/enemies/individual_v146/fr_newborn.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        76,
+        212,
+        1144,
+        1041
+      ],
+      "sha256": "2afd7a612ea6f9df50c864dbdfbe6d702aa87559df047e05c275a02890523d87",
+      "bytes": 1226809,
+      "category": "enemy",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "pose": "low_crouch",
+      "generationMethod": "image_gen",
+      "referenceIds": [
+        "newborn_1",
+        "newborn_2",
+        "newborn_3"
+      ],
+      "scaleBasis": "Existing gameplay radius; widthFactor and torso pivot calibrated for readability, not a metric film-size certification.",
+      "completeAnimationCycle": false,
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_romulus_warrior",
+      "name": "Xénomorphe de Renaissance",
+      "sourceWork": "Alien: Romulus (2024)",
+      "sourceUrls": [
+        "https://www.legacyefx.com/alien-romulus",
+        "https://images.squarespace-cdn.com/content/v1/5bfdc74875f9ee194f3e0add/1725568371921-HZ6XVTPFRGZHRFRBFKGU/Xeno-SELECTS-21.jpg",
+        "https://images.squarespace-cdn.com/content/v1/5bfdc74875f9ee194f3e0add/1725569695899-V1UWI6LBGY245CBYWL6K/Xeno-Test-Hero-SELECTS-1.jpg"
+      ],
+      "anchor": [
+        0.54,
+        0.52
+      ],
+      "widthFactor": 6,
+      "selectedAttemptId": "fr_romulus_warrior_cranium_corrected",
+      "inspection": "Targeted correction improves posterior dome overlap over neck and shoulders. Full tail, two arms, two legs and four dorsal tubes. Intact generic adult.",
+      "limitations": [
+        "Projection supérieure reconstruite depuis les photographies de fabrication Legacy Effects ; recouvrement exact tête/épaules non certifié.",
+        "Extrémité arrière du dôme très effilée ; posture basse de reptation à réviser avec les futures poses.",
+        "Adulte intact : ne remplace pas une variante Scorched au dôme fissuré."
+      ],
+      "path": "assets/enemies/individual_v146/fr_romulus_warrior.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        42,
+        420,
+        1150,
+        938
+      ],
+      "sha256": "c1bc66bd6520bc4d3d1124f924c5b0563dab6aad66efa8dc21f65ceb8869de89",
+      "bytes": 778280,
+      "category": "enemy",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "pose": "low_crouch",
+      "generationMethod": "image_gen",
+      "referenceIds": [
+        "romulus_21",
+        "romulus_hero_01"
+      ],
+      "scaleBasis": "Existing gameplay radius; widthFactor and torso pivot calibrated for readability, not a metric film-size certification.",
+      "completeAnimationCycle": false,
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_dd_warrior",
+      "name": "Guerrier (Dark Descent)",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/9EKqaN",
+        "https://cdnb.artstation.com/p/assets/images/images/072/017/437/large/tamas-kerti-alien-warrior-realtime-01.jpg?1706461629",
+        "https://cdna.artstation.com/p/assets/images/images/072/017/438/large/tamas-kerti-alien-warrior-realtime-02.jpg?1706461632",
+        "https://cdnb.artstation.com/p/assets/images/images/072/017/441/large/tamas-kerti-alien-warrior-realtime-03.jpg?1706461635"
+      ],
+      "anchor": [
+        0.53,
+        0.5
+      ],
+      "widthFactor": 6,
+      "selectedAttemptId": "fr_dd_warrior",
+      "inspection": "Initial dorsal output retained: the first correction visibly rolled the skull, and a final correction was blocked without a new image. Full segmented tail, two arms, two legs and four dorsal tubes.",
+      "limitations": [
+        "Références : rendus de présentation de Tamás Kerti, artiste du modèle ; ils ne sont pas des captures du jeu en action.",
+        "Projection zénithale reconstruite ; proportions de lecture RTS adaptées à cette caméra.",
+        "Crâne trop avancé par rapport aux épaules, arête médiane trop plate et tubes très réguliers restent des réserves artistiques.",
+        "Pose très basse ; une image statique ne remplace pas les animations du modèle source."
+      ],
+      "path": "assets/enemies/individual_v146/fr_dd_warrior.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        33,
+        244,
+        1203,
+        957
+      ],
+      "sha256": "7e388c982beaf686c26a2a264267e7084d7e302511fabbf5f4f7fdd6715f2f19",
+      "bytes": 1090521,
+      "category": "enemy",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "pose": "low_crouch",
+      "generationMethod": "image_gen",
+      "referenceIds": [
+        "dd_warrior_01",
+        "dd_warrior_02",
+        "dd_warrior_03"
+      ],
+      "scaleBasis": "Existing gameplay radius; widthFactor and torso pivot calibrated for readability, not a metric film-size certification.",
+      "completeAnimationCycle": false,
+      "artisticallyApproved": false
+    },
+    {
+      "id": "fr_dd_praetorian",
+      "name": "Prétorien (Dark Descent)",
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceUrls": [
+        "https://tomycurti.artstation.com/projects/39GyG2",
+        "https://cdna.artstation.com/p/assets/images/images/072/963/526/large/tamas-kerti-alien-praetorian-realtime-04.jpg?1708600411",
+        "https://cdna.artstation.com/p/assets/images/images/072/963/528/large/tamas-kerti-alien-praetorian-realtime-05.jpg?1708600414",
+        "https://cdna.artstation.com/p/assets/images/images/072/963/530/large/tamas-kerti-alien-praetorian-realtime-06.jpg?1708600417"
+      ],
+      "anchor": [
+        0.57,
+        0.48
+      ],
+      "widthFactor": 6,
+      "selectedAttemptId": "fr_dd_praetorian",
+      "inspection": "Broad ridged crown with ochre forehead, long dorsal spines without substituted cylindrical tubes, two arms, two legs, and complete segmented tail.",
+      "limitations": [
+        "Projection zénithale reconstruite depuis les rendus de présentation de l'artiste Tamás Kerti ; les sources ne sont pas des captures de combat.",
+        "Surface ocre frontale et régularité des chevrons de la crête restent à confronter aux vues supérieures du modèle.",
+        "Pose très accroupie ; aucun cycle d'attaque, de garde ou de locomotion n'est ajouté par cette image."
+      ],
+      "path": "assets/enemies/individual_v146/fr_dd_praetorian.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        56,
+        238,
+        1186,
+        1063
+      ],
+      "sha256": "37a76d98cec0b59406a0a870e99ea358210c1cad2353fc374cb72ce929615fda",
+      "bytes": 1061030,
+      "category": "enemy",
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "projection": "topdown",
+      "facing": "east",
+      "pose": "low_crouch",
+      "generationMethod": "image_gen",
+      "referenceIds": [
+        "dd_praetorian_04",
+        "dd_praetorian_05",
+        "dd_praetorian_06"
+      ],
+      "scaleBasis": "Existing gameplay radius; widthFactor and torso pivot calibrated for readability, not a metric film-size certification.",
+      "completeAnimationCycle": false,
+      "artisticallyApproved": false
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_big_chap",
+      "status": "generation_blocked",
+      "reason": "image_gen returned moderation_blocked, category other. No file produced.",
+      "attemptId": "fr_big_chap"
+    },
+    {
+      "id": "fr_deacon",
+      "status": "exported_review_pending",
+      "path": "assets/enemies/individual_v146/fr_deacon.png",
+      "selectedAttemptId": "fr_deacon"
+    },
+    {
+      "id": "fr_newborn",
+      "status": "exported_review_pending",
+      "path": "assets/enemies/individual_v146/fr_newborn.png",
+      "selectedAttemptId": "fr_newborn_camera_corrected"
+    },
+    {
+      "id": "fr_romulus_warrior",
+      "status": "exported_review_pending",
+      "path": "assets/enemies/individual_v146/fr_romulus_warrior.png",
+      "selectedAttemptId": "fr_romulus_warrior_cranium_corrected"
+    },
+    {
+      "id": "fr_dd_warrior",
+      "status": "exported_review_pending",
+      "path": "assets/enemies/individual_v146/fr_dd_warrior.png",
+      "selectedAttemptId": "fr_dd_warrior"
+    },
+    {
+      "id": "fr_dd_praetorian",
+      "status": "exported_review_pending",
+      "path": "assets/enemies/individual_v146/fr_dd_praetorian.png",
+      "selectedAttemptId": "fr_dd_praetorian"
+    }
+  ],
+  "cameraContract": {
+    "projection": "topdown",
+    "angleDegrees": 90,
+    "facing": "east",
+    "authenticTopReferenceAvailable": false
+  },
+  "generationJournal": "data/generation-individual-sprites-v146.json"
+}

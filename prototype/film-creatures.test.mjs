@@ -120,9 +120,9 @@ test('film creatures: loading a late image never reorders the declared cycle or 
   assert.deepEqual(FILM_CREATURE_MOTION.protomorph.excluded,['stalk_b']);
   assert.deepEqual(FILM_CREATURE_MOTION.stompy.excluded,['stalk_b']);
   drawFilmCreature(ctx,body,12,frames,'protomorph',{width:4,pose:'stalk_b'});assert.equal(chosen.at(-1),'stalk_b','original PNG remains inspectable explicitly');
-  for(const id of ['runner','stompy']){
+  for(const [id,expected] of [['runner',['stalk_a','passing','stalk_b']],['stompy',['alert','passing','stalk_a']]]){
     const poses=new Set(Array.from({length:16},(_,stride)=>filmCreaturePose(true,stride,false,id)));
-    assert.deepEqual(poses,new Set(['alert','stalk_a']));
+    assert.deepEqual(poses,new Set(expected));
   }
 });
 
@@ -150,24 +150,26 @@ test('film creatures: per-pose Protomorph foot estimates land on the same actor 
 });
 
 test('film creatures: reduced motion holds the alert at one pivot while the hidden distance phase stays coherent',()=>{
-  const frames=Object.fromEntries(['alert','stalk_a'].map(id=>[id,{complete:true,naturalWidth:768,id}]));
+  const frames=Object.fromEntries(['alert','stalk_a','passing','stalk_b'].map(id=>[id,{complete:true,naturalWidth:768,id}]));
   const poses=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage(image){poses.push(image.id);}};
   const body={x:0,y:0};drawFilmCreature(ctx,body,0,frames,'runner',{width:4,reduced:true});
   for(let tick=1;tick<6;tick++){body.x+=.48;drawFilmCreature(ctx,body,tick,frames,'runner',{width:4,reduced:true});}
   assert.deepEqual(new Set(poses),new Set(['alert']));
-  drawFilmCreature(ctx,body,5,frames,'runner',{width:4});assert.equal(poses.at(-1),'stalk_a','toggle at same tick reveals the sampled distance phase');
+  drawFilmCreature(ctx,body,5,frames,'runner',{width:4});assert.equal(poses.at(-1),'passing','toggle at same tick reveals the sampled distance phase');
 });
 
-test('film creature loader: nine existing PNGs cached once, no requests for missing or rejected images',async()=>{
+test('film creature loader: twelve existing PNGs cached once, no requests for missing or rejected images',async()=>{
   const previous=globalThis.Image,requests=[];
   globalThis.Image=class {set src(value){requests.push(String(value));}};
   try {
-    const {loadFilmCreature}=await import('./film-creature-loader.mjs?cache-test-v129');
+    const {loadFilmCreature}=await import('./film-creature-loader.mjs?cache-test-v145');
     const runner=loadFilmCreature('runner'),proto=loadFilmCreature('protomorph'),stompy=loadFilmCreature('stompy');
-    assert.deepEqual(Object.keys(runner),['alert','stalk_a']);assert.equal(Object.keys(proto).length,4);assert.deepEqual(Object.keys(stompy),['alert','stalk_a','stalk_b']);
+    assert.deepEqual(Object.keys(runner),['alert','stalk_a','passing','stalk_b']);assert.equal(Object.keys(proto).length,4);assert.deepEqual(Object.keys(stompy),['alert','stalk_a','passing','stalk_b']);
     assert.equal(loadFilmCreature('runner'),runner);assert.equal(loadFilmCreature('protomorph'),proto);assert.equal(loadFilmCreature('stompy'),stompy);
     assert.equal(loadFilmCreature('big_chap'),null);assert.equal(loadFilmCreature('unknown'),null);
-    assert.equal(requests.length,9);assert.equal(new Set(requests).size,9);
-    assert.equal(requests.some(url=>url.includes('big_chap')||url.includes('xeno_runner/alien3_1992/passing')||url.includes('xeno_stompy/isolation_2014/passing')),false);
+    assert.equal(requests.length,12);assert.equal(new Set(requests).size,12);
+    assert.equal(requests.some(url=>url.includes('big_chap')),false);
+    assert.equal(requests.some(url=>url.includes('xeno_runner/alien3_1992/passing')),true);
+    assert.equal(requests.some(url=>url.includes('xeno_stompy/isolation_2014/passing')),true);
   } finally {if(previous===undefined)delete globalThis.Image;else globalThis.Image=previous;}
 });

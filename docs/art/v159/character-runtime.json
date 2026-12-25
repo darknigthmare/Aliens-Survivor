@@ -1,0 +1,1006 @@
+{
+  "version": 159,
+  "method": "Actual drawFranchiseEnemy, drawMarine/drawIndividualWeapon and drawVehicle on @napi-rs/canvas using decoded source PNGs. The historical comparator alone uses direct drawIndividualResource. Cached texture origins, draw transforms and isolated per-draw alpha bounds are traced.",
+  "scope": "Two new Auriga PNGs, retained east view, pending west fallback, explicit historical dorsal inspection, and inherited Call/APC regression panels.",
+  "dimensions": [
+    1280,
+    3358
+  ],
+  "panelDimensions": [
+    620,
+    652
+  ],
+  "commonCharacterZoom": 6,
+  "vehicleZoom": 32,
+  "commonGroundPivot": {
+    "x": 310,
+    "y": 423.4198206004522
+  },
+  "boardSha256": "ac28f8d0f547f8e6044a8b1f176c18c4b7214a8afadf1f744f4e00df47cb05b8",
+  "sources": [
+    {
+      "id": "fr_f97_auriga_soldier",
+      "path": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+      "sha256": "b09ab066ce2857ee0e2def1bd39d1ed1915921e9d07fb7a1bbec3328a951de64",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "batch": 145,
+      "fromV159": false,
+      "selectedAttemptId": null,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 56,
+      "widthFactor": 6,
+      "mirrorSafe": null,
+      "projectionDefault": true,
+      "runtimeUse": null,
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          306,
+          393,
+          999,
+          880
+        ],
+        "occupiedPixels": 183054
+      }
+    },
+    {
+      "id": "fr_f97_auriga_soldier__topdown_v159",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+      "sha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "batch": 159,
+      "fromV159": true,
+      "selectedAttemptId": "v159-auriga-topdown-2",
+      "reuseOf": null,
+      "supersedesView": "fr_f97_auriga_soldier",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 33.16923076923077,
+      "widthFactor": 3.553846153846154,
+      "mirrorSafe": false,
+      "projectionDefault": true,
+      "runtimeUse": null,
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          43,
+          229,
+          1213,
+          1058
+        ],
+        "occupiedPixels": 510482
+      }
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_east",
+      "path": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+      "sha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "batch": 158,
+      "fromV159": false,
+      "selectedAttemptId": "v158-auriga-three-quarter-2",
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.425,
+        0.958
+      ],
+      "drawWidth": null,
+      "widthFactor": 6.4,
+      "mirrorSafe": false,
+      "projectionDefault": true,
+      "runtimeUse": null,
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          245,
+          16,
+          1072,
+          1249
+        ],
+        "occupiedPixels": 439428
+      }
+    },
+    {
+      "id": "fr_f97_auriga_soldier__three_quarter_west",
+      "path": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "sha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "batch": 159,
+      "fromV159": true,
+      "selectedAttemptId": "v159-auriga-west-2",
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.54,
+        0.9380103739404546
+      ],
+      "drawWidth": null,
+      "widthFactor": 6.670498732037194,
+      "mirrorSafe": false,
+      "projectionDefault": false,
+      "runtimeUse": "authored_character_direction",
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          215,
+          39,
+          903,
+          1222
+        ],
+        "occupiedPixels": 328682
+      }
+    },
+    {
+      "id": "annalee_call__topdown_v158",
+      "path": "assets/characters/individual_v158/annalee_call__topdown.png",
+      "sha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "batch": 158,
+      "fromV159": false,
+      "selectedAttemptId": "annalee_call__topdown_v158:1",
+      "reuseOf": null,
+      "supersedesView": "annalee_call",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 41.611111111111114,
+      "widthFactor": 4.458333333333333,
+      "mirrorSafe": false,
+      "projectionDefault": true,
+      "runtimeUse": null,
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          187,
+          291,
+          1051,
+          919
+        ],
+        "occupiedPixels": 310347
+      }
+    },
+    {
+      "id": "weapon_auriga_pistol",
+      "path": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+      "sha256": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "batch": 145,
+      "fromV159": false,
+      "selectedAttemptId": null,
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "drawWidth": 13,
+      "widthFactor": null,
+      "mirrorSafe": null,
+      "projectionDefault": true,
+      "runtimeUse": null,
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          128,
+          224,
+          2045,
+          496
+        ],
+        "occupiedPixels": 328466
+      }
+    },
+    {
+      "id": "vehicle_m577__three_quarter_west",
+      "path": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+      "sha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "batch": 157,
+      "fromV159": false,
+      "selectedAttemptId": "vehicle_m577__three_quarter_west:1",
+      "reuseOf": null,
+      "supersedesView": null,
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "drawWidth": 260,
+      "widthFactor": 6,
+      "mirrorSafe": false,
+      "projectionDefault": false,
+      "runtimeUse": "authored_vehicle_renderer",
+      "alpha": {
+        "threshold": 32,
+        "bounds": [
+          42,
+          93,
+          1741,
+          840
+        ],
+        "occupiedPixels": 900377
+      }
+    }
+  ],
+  "modules": [
+    {
+      "path": "prototype/individual-sprites-v145.mjs",
+      "sha256": "465dd8d48a5eedf5393da5afc335cfb1eebe235c0d6d5d7ad98005027f523e52"
+    },
+    {
+      "path": "prototype/marine.mjs",
+      "sha256": "80efab3b87627b026bb7d63ecae3873b17aa3daa1a024b0312678d049a10f6d6"
+    },
+    {
+      "path": "prototype/franchise-art.mjs",
+      "sha256": "b2e809c27ba48254aae2901a870a25932a733c92587b379267e681179d24541e"
+    },
+    {
+      "path": "prototype/world-vehicles.mjs",
+      "sha256": "a3fec744696c62a13d951b8faa41afb1fff1a970daae9407e816ddfd141b3f37"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-current.mjs",
+      "sha256": "bf630b8362ab5df1f713f0b1b3de0a15386b22157229a368dfe57d1654804d5f"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v158.mjs",
+      "sha256": "e08f2eb578869550f5a35ce567e3313566380b253aa262ce43e1c541d26d8c33"
+    },
+    {
+      "path": "prototype/individual-sprite-registry-v159.mjs",
+      "sha256": "c858d39c2505761a64d72dfcff1d3e34054b59ba93811d167c3be329588a14fd"
+    },
+    {
+      "path": "scripts/render_art_v159.mjs",
+      "sha256": "92b8db8a4a95232c000cf1e522df86e67d810c07083633c9e283be5728ec54db"
+    }
+  ],
+  "checks": [
+    {
+      "key": "auriga_history",
+      "subject": "fr_f97_auriga_soldier",
+      "entry": "fr_f97_auriga_soldier",
+      "renderedEntry": "fr_f97_auriga_soldier",
+      "mode": "history",
+      "renderer": "drawIndividualResource (explicit historical inspection)",
+      "projection": "topdown",
+      "heading": 0,
+      "zoom": 6,
+      "radius": 10,
+      "defaultEntry": "fr_f97_auriga_soldier__topdown_v159",
+      "selectedEntry": "fr_f97_auriga_soldier__topdown_v159",
+      "fromV159": false,
+      "historical": true,
+      "inheritedRuntime": false,
+      "groundPivot": {
+        "x": 310,
+        "y": 423.4198206004522
+      },
+      "saveHash": "5207efd0e8a4ccb83e11c9b56697ce3423a0402224f8a7daf3c0e47a69dd106f",
+      "saveCodec": "serializeRun/restoreRun",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 159,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v145/fr_f97_auriga_soldier.png",
+          "sourceSha256": "b09ab066ce2857ee0e2def1bd39d1ed1915921e9d07fb7a1bbec3328a951de64",
+          "rasterCache": false,
+          "destination": [
+            -30,
+            -30,
+            60,
+            60
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 423.419921875
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 130,
+            "right": 490,
+            "top": 243.419921875,
+            "bottom": 603.419921875
+          },
+          "projectedSourceAlpha32Bounds": {
+            "left": 217.8468899521531,
+            "right": 416.79425837320576,
+            "top": 356.24288838217706,
+            "bottom": 496.05150082236844
+          },
+          "nativeTextureAlpha32": {
+            "threshold": 32,
+            "bounds": [
+              218,
+              356,
+              417,
+              496
+            ],
+            "occupiedPixels": 15125
+          },
+          "alphaMeasurementExcludes": "Ground shadow, tactical shapes, grid, collision and pivot guides"
+        }
+      ],
+      "scales": [],
+      "rotations": [
+        0
+      ],
+      "dashes": [],
+      "fills": 0,
+      "projectedPivot": {
+        "x": 310,
+        "y": 423.419921875
+      },
+      "pivotErrorPixels": 0.00010127454777375533,
+      "nativeOccupiedHeightPixels": 140,
+      "nativeOccupiedHeightWorld": 23.333333333333332,
+      "projectedSourceOccupiedHeightWorld": 23.301435406698563
+    },
+    {
+      "key": "auriga_dorsal",
+      "subject": "fr_f97_auriga_soldier",
+      "entry": "fr_f97_auriga_soldier__topdown_v159",
+      "renderedEntry": "fr_f97_auriga_soldier__topdown_v159",
+      "mode": "runtime",
+      "renderer": "drawFranchiseEnemy",
+      "projection": "topdown",
+      "heading": 0,
+      "zoom": 6,
+      "radius": 10,
+      "defaultEntry": "fr_f97_auriga_soldier__topdown_v159",
+      "selectedEntry": "fr_f97_auriga_soldier__topdown_v159",
+      "fromV159": true,
+      "historical": false,
+      "inheritedRuntime": false,
+      "groundPivot": {
+        "x": 310,
+        "y": 423.4198206004522
+      },
+      "saveHash": "5207efd0e8a4ccb83e11c9b56697ce3423a0402224f8a7daf3c0e47a69dd106f",
+      "saveCodec": "serializeRun/restoreRun",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 159,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v159/fr_f97_auriga_soldier__topdown.png",
+          "sourceSha256": "b67eaa96e0dbb826a3529b2f618543891133cfb0c09058e00a4a148eb45c57b5",
+          "rasterCache": true,
+          "destination": [
+            -17.76923076923077,
+            -17.76923076923077,
+            35.53846153846154,
+            35.53846153846154
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 423.419921875
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 203.3846153846154,
+            "right": 416.61538461538464,
+            "top": 316.80453725961536,
+            "bottom": 530.0353064903846
+          },
+          "projectedSourceAlpha32Bounds": {
+            "left": 210.69635627530363,
+            "right": 409.64372469635634,
+            "top": 355.7438085146761,
+            "bottom": 496.7073712677126
+          },
+          "nativeTextureAlpha32": {
+            "threshold": 32,
+            "bounds": [
+              211,
+              356,
+              410,
+              497
+            ],
+            "occupiedPixels": 15008
+          },
+          "alphaMeasurementExcludes": "Ground shadow, tactical shapes, grid, collision and pivot guides"
+        }
+      ],
+      "scales": [],
+      "rotations": [
+        0
+      ],
+      "dashes": [],
+      "fills": 1,
+      "projectedPivot": {
+        "x": 310,
+        "y": 423.419921875
+      },
+      "pivotErrorPixels": 0.00010127454777375533,
+      "nativeOccupiedHeightPixels": 141,
+      "nativeOccupiedHeightWorld": 23.5,
+      "projectedSourceOccupiedHeightWorld": 23.493927125506076
+    },
+    {
+      "key": "auriga_east",
+      "subject": "fr_f97_auriga_soldier",
+      "entry": "fr_f97_auriga_soldier__three_quarter_east",
+      "renderedEntry": "fr_f97_auriga_soldier__three_quarter_east",
+      "mode": "runtime",
+      "renderer": "drawFranchiseEnemy",
+      "projection": "three-quarter",
+      "heading": 0,
+      "zoom": 6,
+      "radius": 10,
+      "defaultEntry": "fr_f97_auriga_soldier__three_quarter_east",
+      "selectedEntry": "fr_f97_auriga_soldier__three_quarter_east",
+      "fromV159": false,
+      "historical": false,
+      "inheritedRuntime": true,
+      "groundPivot": {
+        "x": 310,
+        "y": 423.4198206004522
+      },
+      "saveHash": "db462bf095f1d8546c211e0acc9c103e223ebaebbb21467022fed5c685cf83be",
+      "saveCodec": "serializeRun/restoreRun",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 159,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v158/fr_f97_auriga_soldier__three_quarter_east.png",
+          "sourceSha256": "8a9975b9c12ad984de33615e1326adba4bf0d849241838af02d8a94aafe2179e",
+          "rasterCache": false,
+          "destination": [
+            -27.2,
+            -61.312,
+            64,
+            64
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6.000000476837158,
+            "e": 310,
+            "f": 423.4197998046875
+          },
+          "determinant": 36.00000286102295,
+          "bounds": {
+            "left": 146.8,
+            "right": 530.8,
+            "top": 55.54777056884768,
+            "bottom": 439.5478010864258
+          },
+          "projectedSourceAlpha32Bounds": {
+            "left": 221.8239234449761,
+            "right": 475.067942583732,
+            "top": 60.44729248932714,
+            "bottom": 438.01670048627597
+          },
+          "nativeTextureAlpha32": {
+            "threshold": 32,
+            "bounds": [
+              222,
+              60,
+              475,
+              438
+            ],
+            "occupiedPixels": 41286
+          },
+          "alphaMeasurementExcludes": "Ground shadow, tactical shapes, grid, collision and pivot guides"
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "rotations": [],
+      "dashes": [],
+      "fills": 1,
+      "projectedPivot": {
+        "x": 310,
+        "y": 423.4197998046875
+      },
+      "pivotErrorPixels": 0.00002079576472624467,
+      "nativeOccupiedHeightPixels": 378,
+      "nativeOccupiedHeightWorld": 63,
+      "projectedSourceOccupiedHeightWorld": 62.92823466615814
+    },
+    {
+      "key": "auriga_west",
+      "subject": "fr_f97_auriga_soldier",
+      "entry": "fr_f97_auriga_soldier__three_quarter_west",
+      "renderedEntry": "fr_f97_auriga_soldier__three_quarter_west",
+      "mode": "runtime",
+      "renderer": "drawFranchiseEnemy",
+      "projection": "three-quarter",
+      "heading": 3.141592653589793,
+      "zoom": 6,
+      "radius": 10,
+      "defaultEntry": "fr_f97_auriga_soldier__three_quarter_east",
+      "selectedEntry": "fr_f97_auriga_soldier__three_quarter_west",
+      "fromV159": true,
+      "historical": false,
+      "inheritedRuntime": false,
+      "groundPivot": {
+        "x": 310,
+        "y": 423.4198206004522
+      },
+      "saveHash": "20270ede59be0a03040358f0fe7447c7f5060e91f985d0af3a3c169cd120a77f",
+      "saveCodec": "serializeRun/restoreRun",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 159,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+          "sourceSha256": "d6d9e7f5a8cb44128c9dae5528bbff5927b46f2987d39d65dc19577d5e5ae832",
+          "rasterCache": false,
+          "destination": [
+            -36.02069315300085,
+            -62.569970100075366,
+            66.70498732037194,
+            66.70498732037194
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6.000000476837158,
+            "e": 310,
+            "f": 423.4197998046875
+          },
+          "determinant": 36.00000286102295,
+          "bounds": {
+            "left": 93.8758410819949,
+            "right": 494.10576500422655,
+            "top": 47.999949368548585,
+            "bottom": 448.2299050981968
+          },
+          "projectedSourceAlpha32Bounds": {
+            "left": 162.4958041149134,
+            "right": 382.0796858202526,
+            "top": 60.44729248932708,
+            "bottom": 438.016700486276
+          },
+          "nativeTextureAlpha32": {
+            "threshold": 32,
+            "bounds": [
+              162,
+              61,
+              382,
+              438
+            ],
+            "occupiedPixels": 33564
+          },
+          "alphaMeasurementExcludes": "Ground shadow, tactical shapes, grid, collision and pivot guides"
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "rotations": [],
+      "dashes": [],
+      "fills": 1,
+      "projectedPivot": {
+        "x": 310,
+        "y": 423.4197998046875
+      },
+      "pivotErrorPixels": 0.00002079576472624467,
+      "nativeOccupiedHeightPixels": 377,
+      "nativeOccupiedHeightWorld": 62.833333333333336,
+      "projectedSourceOccupiedHeightWorld": 62.928234666158154
+    },
+    {
+      "key": "auriga_pending",
+      "subject": "fr_f97_auriga_soldier",
+      "entry": "fr_f97_auriga_soldier__three_quarter_west",
+      "renderedEntry": null,
+      "mode": "pending",
+      "renderer": "drawFranchiseEnemy",
+      "projection": "three-quarter",
+      "heading": 3.141592653589793,
+      "zoom": 6,
+      "radius": 10,
+      "defaultEntry": "fr_f97_auriga_soldier__three_quarter_east",
+      "selectedEntry": "fr_f97_auriga_soldier__three_quarter_west",
+      "fromV159": true,
+      "historical": false,
+      "inheritedRuntime": false,
+      "groundPivot": {
+        "x": 310,
+        "y": 423.4198206004522
+      },
+      "saveHash": "20270ede59be0a03040358f0fe7447c7f5060e91f985d0af3a3c169cd120a77f",
+      "saveCodec": "serializeRun/restoreRun",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "state": {
+        "mission": "mission_salvage",
+        "crewId": "marine",
+        "weaponId": "weapon_m41a",
+        "tick": 0,
+        "rWindup": 0,
+        "rTicks": 0,
+        "rng": 159,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [],
+      "scales": [],
+      "rotations": [
+        3.141592653589793
+      ],
+      "dashes": [],
+      "fills": 3
+    },
+    {
+      "key": "call_smoke",
+      "subject": "annalee_call",
+      "entry": "annalee_call__topdown_v158",
+      "renderedEntry": "annalee_call__topdown_v158",
+      "mode": "runtime",
+      "renderer": "drawMarine + drawIndividualWeapon",
+      "projection": "topdown",
+      "heading": 0,
+      "zoom": 6,
+      "radius": 10,
+      "defaultEntry": "annalee_call__topdown_v158",
+      "selectedEntry": "annalee_call__topdown_v158",
+      "fromV159": false,
+      "historical": false,
+      "inheritedRuntime": true,
+      "groundPivot": {
+        "x": 310,
+        "y": 423.4198206004522
+      },
+      "saveHash": "ac0ca38384f9d67b08fc3bbdc43fcf01a8aff81b0e44d765939233b9b784d4a9",
+      "saveCodec": "serializeRun/restoreRun",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "state": {
+        "mission": "mission_survival_f97",
+        "crewId": "annalee_call",
+        "weaponId": "weapon_auriga_pistol",
+        "tick": 0,
+        "rWindup": null,
+        "rTicks": null,
+        "rng": 159,
+        "enemyShots": 0,
+        "effects": 0
+      },
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/characters/individual_v158/annalee_call__topdown.png",
+          "sourceSha256": "9c31cdffb997839e3cdffb771f114515eb45d25479171d250f28449e4eb6d46b",
+          "rasterCache": true,
+          "destination": [
+            -20.805555555555557,
+            -20.805555555555557,
+            41.611111111111114,
+            41.611111111111114
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 310,
+            "f": 423.419921875
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 185.16666666666666,
+            "right": 434.83333333333337,
+            "top": 298.58658854166663,
+            "bottom": 548.2532552083334
+          },
+          "projectedSourceAlpha32Bounds": {
+            "left": 222.39766081871346,
+            "right": 394.4167995746943,
+            "top": 356.52359013656303,
+            "bottom": 481.55601969530835
+          },
+          "nativeTextureAlpha32": {
+            "threshold": 32,
+            "bounds": [
+              222,
+              356,
+              395,
+              482
+            ],
+            "occupiedPixels": 12577
+          },
+          "alphaMeasurementExcludes": "Ground shadow, tactical shapes, grid, collision and pivot guides"
+        },
+        {
+          "sourcePath": "assets/weapons/individual_v145/weapon_auriga_pistol.png",
+          "sourceSha256": "d08cf1c1dfc8d487ee37c928903c8b95af498e00c4235d63f48f3d72cc549bed",
+          "rasterCache": true,
+          "destination": [
+            -6.5,
+            -2.1666666666666665,
+            13,
+            4.333333333333333
+          ],
+          "matrix": {
+            "a": 6,
+            "b": 0,
+            "c": 0,
+            "d": 6,
+            "e": 346,
+            "f": 453.419921875
+          },
+          "determinant": 36,
+          "bounds": {
+            "left": 307,
+            "right": 385,
+            "top": 440.419921875,
+            "bottom": 466.419921875
+          },
+          "projectedSourceAlpha32Bounds": {
+            "left": 311.5966850828729,
+            "right": 380.439226519337,
+            "top": 448.46412077002765,
+            "bottom": 458.2320765711326
+          },
+          "nativeTextureAlpha32": {
+            "threshold": 32,
+            "bounds": [
+              311,
+              448,
+              381,
+              458
+            ],
+            "occupiedPixels": 451
+          },
+          "alphaMeasurementExcludes": "Ground shadow, tactical shapes, grid, collision and pivot guides"
+        }
+      ],
+      "scales": [],
+      "rotations": [
+        0,
+        0
+      ],
+      "dashes": [],
+      "fills": 0,
+      "projectedPivot": {
+        "x": 310,
+        "y": 423.419921875
+      },
+      "pivotErrorPixels": 0.00010127454777375533,
+      "nativeOccupiedHeightPixels": 126,
+      "nativeOccupiedHeightWorld": 21,
+      "projectedSourceOccupiedHeightWorld": 20.838738259790887
+    },
+    {
+      "key": "apc_smoke",
+      "subject": "vehicle_m577",
+      "entry": "vehicle_m577__three_quarter_west",
+      "renderedEntry": "vehicle_m577__three_quarter_west",
+      "mode": "runtime",
+      "renderer": "drawVehicle",
+      "projection": "three-quarter",
+      "heading": 3.141592653589793,
+      "zoom": 32,
+      "radius": null,
+      "defaultEntry": "vehicle_m577__three_quarter_east",
+      "selectedEntry": "vehicle_m577__three_quarter_west",
+      "fromV159": false,
+      "historical": false,
+      "inheritedRuntime": true,
+      "groundPivot": {
+        "x": 310,
+        "y": 423.4198206004522
+      },
+      "saveHash": "464ce0d83ec008daec135fcf59eade180ae04400a28371758c6d1a283008db28",
+      "saveCodec": "encodeWorld/decodeWorld",
+      "saveValid": true,
+      "saveUnchanged": true,
+      "state": {
+        "worldId": "hadley",
+        "kind": "apc",
+        "zone": "lv426",
+        "heading": 3.141592653589793,
+        "airborne": false,
+        "tick": 0
+      },
+      "noMirror": true,
+      "fullPngCanvasInsideViewport": true,
+      "result": true,
+      "draws": [
+        {
+          "sourcePath": "assets/vehicles/individual_v157/m577__three_quarter_west.png",
+          "sourceSha256": "ad05ad870aa55403e36bff6d58e9ecf9cee22b267582e557e1451f964ed04955",
+          "rasterCache": false,
+          "destination": [
+            -4.803060623896409,
+            -3.3621424367274857,
+            9.606121247792817,
+            4.803060623896409
+          ],
+          "matrix": {
+            "a": 32,
+            "b": 0,
+            "c": 0,
+            "d": 32,
+            "e": 310,
+            "f": 423.419921875
+          },
+          "determinant": 1024,
+          "bounds": {
+            "left": 156.30206003531492,
+            "right": 463.6979399646851,
+            "top": 315.8313638997205,
+            "bottom": 469.5293038644055
+          },
+          "projectedSourceAlpha32Bounds": {
+            "left": 163.57975279576223,
+            "right": 457.9797527957622,
+            "top": 331.94625501213955,
+            "bottom": 461.3852191086669
+          },
+          "nativeTextureAlpha32": {
+            "threshold": 32,
+            "bounds": [
+              164,
+              332,
+              458,
+              461
+            ],
+            "occupiedPixels": 27068
+          },
+          "alphaMeasurementExcludes": "Ground shadow, tactical shapes, grid, collision and pivot guides"
+        }
+      ],
+      "scales": [
+        [
+          1,
+          1.7434467956210982
+        ]
+      ],
+      "rotations": [
+        0,
+        3.141592653589793
+      ],
+      "dashes": [],
+      "fills": 0,
+      "projectedPivot": {
+        "x": 310,
+        "y": 423.419921875
+      },
+      "pivotErrorPixels": 0.00010127454777375533,
+      "nativeOccupiedHeightPixels": 129,
+      "nativeOccupiedHeightWorld": 4.03125,
+      "projectedSourceOccupiedHeightWorld": 4.0449676280164795,
+      "vehicleSelection": "Existing authored_vehicle_renderer at heading PI, independent of character alternatives"
+    }
+  ],
+  "comparison": {
+    "alphaThreshold": 32,
+    "reference": "V158 east Auriga, radius 10, occupied source height 1233 of 1254, widthFactor 6.4",
+    "expectedWorldHeight": 62.92822966507177,
+    "eastProjectedSourceWorldHeight": 62.92823466615814,
+    "westProjectedSourceWorldHeight": 62.928234666158154,
+    "eastNativePixels": 378,
+    "westNativePixels": 377,
+    "nativePixelDifference": -1,
+    "commonCharacterZoom": 6,
+    "limit": "Local display normalization, not canonical stature, foot anatomy, calibrated camera or 1:1 certification."
+  },
+  "panels": 7,
+  "newPngCount": 2,
+  "newRuntimePanels": 2,
+  "inheritedRuntimePanels": 3,
+  "historicalInspectionPanels": 1,
+  "pendingFallbackPanels": 1,
+  "passed": true,
+  "limits": [
+    "Native prepared renderer fixtures, not a browser, mobile, gamepad, full scene collision or human gameplay validation.",
+    "Only the historical panel directly inspects an old PNG; current character panels call the shipped renderer and its actual selector.",
+    "The pending west resource is replaced with an undecoded NativeImage during that panel while the east image stays decoded. Rendering leaves the serialized run unchanged.",
+    "Source alpha bounds and native raster bounds are separate measurements. Per-draw alpha diagnostics exclude shadows, tactical fallback shapes and guide marks; low-alpha residue is not removed.",
+    "The equal east/west displayed height is a local normalization against V158, not a canonical stature or calibrated 3D camera.",
+    "Call's separate pistol and APC west texture are inherited regression controls. The expedition APC uses separate world units and zoom 32; it is not a scale comparison against survival actors.",
+    "Two static oblique flanks cover east/west hemispheres with north/south ties kept east; they do not supply authored north/south views, eight directions or animation.",
+    "Generated images remain review-pending. Costume details, anatomy, foot support, weapon grip and 1:1 fidelity are not certified by geometry and save checks."
+  ]
+}

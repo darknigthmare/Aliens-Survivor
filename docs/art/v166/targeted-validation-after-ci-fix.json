@@ -1,0 +1,40 @@
+{
+  "parent": "45655125b8a5187c97156116009bc8179676c731",
+  "viewSha256": "34da03f821dbaef991d4e3eab748f28b33e5e66e7de7d381c19a75cd39b70ec9",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "scripts/validate_level_quartiers_v144.py"
+      ],
+      "exitCode": 0,
+      "seconds": 14.364,
+      "stdout": "PASS level quartiers v1.44 : carte 128 × 88, 5 quartiers, 7 sas, ouverture à 4:00, 10:00, 16:00, 22:00, 1 000 graines valides (0 repli), toutes valeurs PROVISOIRES ; visuel BLOCKOUT ; rien vu en navigateur\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "prototype/environment-prop-art-v166.test.mjs",
+        "prototype/containment.test.mjs",
+        "prototype/outpost-fixtures.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.349,
+      "stdout": "✔ the live specimen uses the F86 story-only entity and stays at rest until approached (56.690966ms)\n✔ closing the grille, collecting the live specimen and extracting survives every checkpoint (29.683716ms)\n✔ an open vent loses the specimen and a deployed sentry can spoil a live capture (10.987614ms)\n✔ saves reject mismatched grille or actor states and keep prior v5 contracts loadable (22.321994ms)\n✔ opposing sprite profiles use their own anchors and mirror only as a fallback (0.84011ms)\n✔ V166 explicit IDs distinguish the floor shutter from the static freight and have no generic alias (0.931907ms)\n✔ V166 geometry preserves native ratios and rejects wrong identities, usages, decoded dimensions or bounds (1.036482ms)\n✔ V166 received shutters remain in the ground pass while only their captions are queued upright (12.502183ms)\n✔ V166 freight leaves no historical underlay and sorts at the existing south pallet edges (2.555702ms)\n✔ V166 pending, failed and invalid resources preserve their matching historical floor drawings (22.223818ms)\n✔ V166 topdown retains the original rectangles and caption positions with no new depth bodies (1.675933ms)\n✔ V166 received state selection follows genuine release, closing, capture and escape without save mutations (49.507534ms)\n✔ V166 selected freight image invalidates cached underlay at a stationary camera and after errors (4.184825ms)\n✔ freight sprites fill their exact blocked footprints and vents stay centered on their anchors (1.537717ms)\n✔ the containment shutter owns its anchor without a second grille underneath (0.245014ms)\n✔ zone textures repeat at a world-aligned two-tile period and stop at the simulation boundaries (0.521837ms)\n✔ floor overlays retain their identifying tint while textures load (0.318013ms)\nℹ tests 17\nℹ suites 0\nℹ pass 17\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 286.563914\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/validate_individual_sprites_v166.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.63,
+      "stdout": "V166: 3 preserved PNGs, 6 real calls, explicit floor/obstacle render uses; 163 historical files unchanged.\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}

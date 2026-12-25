@@ -215,9 +215,9 @@ export function drawStationPeopleAndProps(ctx,run,bank) {
   for(const item of items) item.paint();
 }
 
-export function drawStationGuide(ctx,run,ox,oy,width,height) {
+export function drawStationGuide(ctx,run,ox,oy,width,height,verticalScale=1) {
   if(run.state!=="run" || run.paused) return;
-  const point=stationGoal(run).point, x=point.x-ox, y=point.y-oy;
+  const point=stationGoal(run).point, x=point.x-ox, y=(point.y-oy)*verticalScale;
   if(x>=28 && x<=width-28 && y>=25 && y<=height-25) return;
   const dx=x-width/2, dy=y-height/2;
   const ratio=Math.min((width/2-25)/Math.max(1,Math.abs(dx)),(height/2-25)/Math.max(1,Math.abs(dy)));

@@ -1,0 +1,1251 @@
+{
+  "version": 163,
+  "passed": true,
+  "method": "Actual view.mjs terrain and depth-sorted body pass on native Canvas with decoded delivered PNGs. Real seed-7 plans and native support coordinates; no simulation ticks.",
+  "reproduction": {
+    "command": "node scripts/render_architecture_v163.mjs [output-directory]",
+    "defaultOutput": "docs/art/v163/",
+    "dependency": "@napi-rs/canvas",
+    "dependencyResolution": "CODEX_PRIMARY_RUNTIME_NODE_MODULES or normal Node resolution"
+  },
+  "inputs": {
+    "seed": 7,
+    "missions": [
+      "mission_survival_p12",
+      "mission_survival_c17",
+      "mission_survival_derelict"
+    ],
+    "baselineCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+    "runtimeSources": [
+      {
+        "path": "prototype/view.mjs",
+        "sha256": "3aa8c1088f403d65d713a97bb7806316b634df99c710592ffef635dd5d924ff0"
+      },
+      {
+        "path": "prototype/architecture-art-v163.mjs",
+        "sha256": "dd206199b2e93f5e6e0048db027d8336f754bf79b4e440f40f2c797609927741"
+      },
+      {
+        "path": "prototype/quartiers-art-v144.mjs",
+        "sha256": "e8f9fce4e352bfa6832d1ecb12f541fe7327710606c059a85789b6ce8111b45d"
+      },
+      {
+        "path": "prototype/quartiers-v144.mjs",
+        "sha256": "d1ac19ebab910b156d6eb4df90f066bca62e17d803bd8976abba4d55768cffda"
+      },
+      {
+        "path": "prototype/individual-scenery-v145.mjs",
+        "sha256": "a658792892fd863e9430573c6b2692e1a691fd3db89090bcd27ba1c9420c24f4"
+      },
+      {
+        "path": "prototype/terrain-cache.mjs",
+        "sha256": "9a95da89e403beee6ebf7b934985b2bb5bfedad29cda9ebd5054b9e209509161"
+      },
+      {
+        "path": "prototype/individual-sprites-v145.mjs",
+        "sha256": "690a2dd10a9f9d7312a80e81efe4a8ede223dcb832ad69f91a041c5555f40eb1"
+      }
+    ]
+  },
+  "sourceAssets": [
+    {
+      "id": "prop_derelict_wall__three_quarter_south",
+      "path": "assets/props/individual_v163/prop_derelict_wall__three_quarter_south.png",
+      "sha256": "6e2a78f060d14ca7bc2b8707261a83432e768184fcdda01957501ea9127b4ae2",
+      "anchor": [
+        0.50244140625,
+        0.9244791666666666
+      ],
+      "groundSpanUV": [
+        [
+          0.1904296875,
+          0.9244791666666666
+        ],
+        [
+          0.814453125,
+          0.9244791666666666
+        ]
+      ],
+      "drawWidth": 51.280125195618155,
+      "alphaBounds32": [
+        113,
+        111,
+        911,
+        1422
+      ],
+      "visibleBounds": {
+        "left": -16,
+        "top": -65.55242566510172,
+        "right": 16,
+        "bottom": 0
+      },
+      "nativeAspectPreserved": true
+    },
+    {
+      "id": "prop_engineer_pillar__three_quarter_south",
+      "path": "assets/props/individual_v163/prop_engineer_pillar__three_quarter_south.png",
+      "sha256": "531e57c66df1b516884edb71219acc3139e1b001f0a55d9ee982385454d13b0b",
+      "anchor": [
+        0.5,
+        0.9454177897574124
+      ],
+      "groundSpanUV": [
+        [
+          0.17264150943396225,
+          0.9454177897574124
+        ],
+        [
+          0.8273584905660377,
+          0.9454177897574124
+        ]
+      ],
+      "drawWidth": 48.87608069164265,
+      "alphaBounds32": [
+        183,
+        73,
+        878,
+        1406
+      ],
+      "visibleBounds": {
+        "left": -16,
+        "top": -61.325648414985594,
+        "right": 16,
+        "bottom": 0
+      },
+      "nativeAspectPreserved": true
+    },
+    {
+      "id": "prop_engineer_niche__three_quarter_south",
+      "path": "assets/props/individual_v163/prop_engineer_niche__three_quarter_south.png",
+      "sha256": "f1eb1013c2135fb26d79620c0cfdc27dad3eb75ac7429c1db635069fbb1c3c91",
+      "anchor": [
+        0.4992378048780488,
+        0.920767306088407
+      ],
+      "groundSpanUV": [
+        [
+          0.057926829268292686,
+          0.920767306088407
+        ],
+        [
+          0.9405487804878049,
+          0.920767306088407
+        ]
+      ],
+      "drawWidth": 36.255613126079446,
+      "alphaBounds32": [
+        76,
+        99,
+        1235,
+        1105
+      ],
+      "visibleBounds": {
+        "left": -16,
+        "top": -27.7720207253886,
+        "right": 16,
+        "bottom": 0
+      },
+      "nativeAspectPreserved": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "lv223-normal",
+      "mission": "mission_survival_p12",
+      "seed": 7,
+      "projection": "three-quarter",
+      "camera": {
+        "ox": 2542,
+        "oy": 650.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "player": {
+        "x": 2992,
+        "y": 1104
+      },
+      "gridSha256": "3e927086b16d210709af64385c8122a44a402df231de74e2cabc766c4fe8bdf5",
+      "stateUnchanged": true,
+      "facades": 51,
+      "oneDrawPerSupport": true,
+      "order": [
+        "rear actor",
+        "facade",
+        "front actor"
+      ],
+      "target": {
+        "op": "drawImage",
+        "id": "prop_engineer_pillar__three_quarter_south",
+        "destination": [
+          -24.438040345821328,
+          -64.69164265129683,
+          48.876080691642656,
+          68.42651296829972
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 354,
+          "f": 214.23080444335938
+        },
+        "alpha": 1,
+        "pivot": {
+          "x": 354,
+          "y": 214.23080444335938
+        },
+        "rasterCache": true
+      },
+      "actorFixtures": [
+        {
+          "id": 100001,
+          "type": "fr_infected_fifield",
+          "x": 2896,
+          "y": 1040,
+          "r": 13
+        },
+        {
+          "id": 100002,
+          "type": "fr_infected_fifield",
+          "x": 2896,
+          "y": 976,
+          "r": 13
+        }
+      ],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "architecture-lv223.png",
+      "stationaryLoad": {
+        "cameraUnchanged": true,
+        "pendingFacades": 0,
+        "loadedFacades": 51,
+        "before": "f016cf88d4dfd7548bc3c0dfe4705d033cb2d73e9e1603d9caf751fe14aae8c6",
+        "after": "efb198dafded66be9d1f6f7dc4e436fc72ab1d5b235401ce15f6deb424d869f4",
+        "cacheStats": {
+          "builds": 0,
+          "hits": 0,
+          "direct": 6,
+          "bytes": 0,
+          "avoidedTiles": 0
+        }
+      }
+    },
+    {
+      "name": "lv223-cutaway",
+      "mission": "mission_survival_p12",
+      "seed": 7,
+      "projection": "three-quarter",
+      "camera": {
+        "ox": 2446,
+        "oy": 522.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "player": {
+        "x": 2896,
+        "y": 976
+      },
+      "gridSha256": "3e927086b16d210709af64385c8122a44a402df231de74e2cabc766c4fe8bdf5",
+      "stateUnchanged": true,
+      "facades": 44,
+      "oneDrawPerSupport": true,
+      "order": null,
+      "target": {
+        "op": "drawImage",
+        "id": "prop_engineer_pillar__three_quarter_south",
+        "destination": [
+          -24.438040345821328,
+          -64.69164265129683,
+          48.876080691642656,
+          68.42651296829972
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 450,
+          "f": 287.6485900878906
+        },
+        "alpha": 0.3176470588235294,
+        "pivot": {
+          "x": 450,
+          "y": 287.6485900878906
+        },
+        "rasterCache": true
+      },
+      "actorFixtures": [],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "architecture-lv223.png"
+    },
+    {
+      "name": "lv223-door-closed",
+      "mission": "mission_survival_p12",
+      "seed": 7,
+      "projection": "three-quarter",
+      "doorCells": [
+        {
+          "x": 28,
+          "y": 15,
+          "walkable": false
+        },
+        {
+          "x": 29,
+          "y": 15,
+          "walkable": false
+        },
+        {
+          "x": 30,
+          "y": 15,
+          "walkable": false
+        },
+        {
+          "x": 28,
+          "y": 16,
+          "walkable": false
+        },
+        {
+          "x": 29,
+          "y": 16,
+          "walkable": false
+        },
+        {
+          "x": 30,
+          "y": 16,
+          "walkable": false
+        },
+        {
+          "x": 28,
+          "y": 17,
+          "walkable": false
+        },
+        {
+          "x": 29,
+          "y": 17,
+          "walkable": false
+        },
+        {
+          "x": 30,
+          "y": 17,
+          "walkable": false
+        }
+      ],
+      "authoredFaceOnDoor": false,
+      "camera": {
+        "ox": 398,
+        "oy": 74.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "facades": 0,
+      "gridSha256": "985cde88044b31148bc1e2889ec9df0cd155b7c56a111ffa6e0076c222e913da",
+      "stateUnchanged": true,
+      "file": "architecture-lv223.png"
+    },
+    {
+      "name": "lv223-door-open",
+      "mission": "mission_survival_p12",
+      "seed": 7,
+      "projection": "three-quarter",
+      "doorCells": [
+        {
+          "x": 28,
+          "y": 15,
+          "walkable": true
+        },
+        {
+          "x": 29,
+          "y": 15,
+          "walkable": true
+        },
+        {
+          "x": 30,
+          "y": 15,
+          "walkable": true
+        },
+        {
+          "x": 28,
+          "y": 16,
+          "walkable": true
+        },
+        {
+          "x": 29,
+          "y": 16,
+          "walkable": true
+        },
+        {
+          "x": 30,
+          "y": 16,
+          "walkable": true
+        },
+        {
+          "x": 28,
+          "y": 17,
+          "walkable": true
+        },
+        {
+          "x": 29,
+          "y": 17,
+          "walkable": true
+        },
+        {
+          "x": 30,
+          "y": 17,
+          "walkable": true
+        }
+      ],
+      "authoredFaceOnDoor": false,
+      "camera": {
+        "ox": 398,
+        "oy": 74.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "facades": 37,
+      "gridSha256": "afbf42051e2daa1ccfe36c76754fd1f128fb6e006e89a542fddc20d9bcbbfe11",
+      "stateUnchanged": true,
+      "file": "architecture-lv223.png"
+    },
+    {
+      "name": "planet4-normal",
+      "mission": "mission_survival_c17",
+      "seed": 7,
+      "projection": "three-quarter",
+      "camera": {
+        "ox": 1390,
+        "oy": 74.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "player": {
+        "x": 1840,
+        "y": 528
+      },
+      "gridSha256": "561d7e6c5320620f349128141a19bf322464c7e0d6982c1b2792377f86e95a18",
+      "stateUnchanged": true,
+      "facades": 89,
+      "oneDrawPerSupport": true,
+      "order": [
+        "rear actor",
+        "facade",
+        "front actor"
+      ],
+      "target": {
+        "op": "drawImage",
+        "id": "prop_engineer_pillar__three_quarter_south",
+        "destination": [
+          -24.438040345821328,
+          -64.69164265129683,
+          48.876080691642656,
+          68.42651296829972
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 354,
+          "f": 195.87635803222656
+        },
+        "alpha": 1,
+        "pivot": {
+          "x": 354,
+          "y": 195.87635803222656
+        },
+        "rasterCache": true
+      },
+      "actorFixtures": [
+        {
+          "id": 100001,
+          "type": "fr_neomorph",
+          "x": 1744,
+          "y": 432,
+          "r": 10
+        },
+        {
+          "id": 100002,
+          "type": "fr_neomorph",
+          "x": 1744,
+          "y": 368,
+          "r": 10
+        }
+      ],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "architecture-planet4.png",
+      "stationaryLoad": {
+        "cameraUnchanged": true,
+        "pendingFacades": 0,
+        "loadedFacades": 89,
+        "before": "f19f3641c743464ebae8c4a4c8581c3ac6f8de91392a15a892c8ff0758cefd62",
+        "after": "549f54f20bdc037692d79cd466ba29d00a94a87db6bf7d2e4aebbe5187ab5da8",
+        "cacheStats": {
+          "builds": 0,
+          "hits": 0,
+          "direct": 6,
+          "bytes": 0,
+          "avoidedTiles": 0
+        }
+      }
+    },
+    {
+      "name": "planet4-cutaway",
+      "mission": "mission_survival_c17",
+      "seed": 7,
+      "projection": "three-quarter",
+      "camera": {
+        "ox": 1294,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "player": {
+        "x": 1744,
+        "y": 368
+      },
+      "gridSha256": "561d7e6c5320620f349128141a19bf322464c7e0d6982c1b2792377f86e95a18",
+      "stateUnchanged": true,
+      "facades": 82,
+      "oneDrawPerSupport": true,
+      "order": null,
+      "target": {
+        "op": "drawImage",
+        "id": "prop_engineer_pillar__three_quarter_south",
+        "destination": [
+          -24.438040345821328,
+          -64.69164265129683,
+          48.876080691642656,
+          68.42651296829972
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 450,
+          "f": 238.60780334472656
+        },
+        "alpha": 0.3176470588235294,
+        "pivot": {
+          "x": 450,
+          "y": 238.60780334472656
+        },
+        "rasterCache": true
+      },
+      "actorFixtures": [],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "architecture-planet4.png"
+    },
+    {
+      "name": "planet4-door-closed",
+      "mission": "mission_survival_c17",
+      "seed": 7,
+      "projection": "three-quarter",
+      "doorCells": [
+        {
+          "x": 33,
+          "y": 15,
+          "walkable": false
+        },
+        {
+          "x": 34,
+          "y": 15,
+          "walkable": false
+        },
+        {
+          "x": 35,
+          "y": 15,
+          "walkable": false
+        },
+        {
+          "x": 33,
+          "y": 16,
+          "walkable": false
+        },
+        {
+          "x": 34,
+          "y": 16,
+          "walkable": false
+        },
+        {
+          "x": 35,
+          "y": 16,
+          "walkable": false
+        },
+        {
+          "x": 33,
+          "y": 17,
+          "walkable": false
+        },
+        {
+          "x": 34,
+          "y": 17,
+          "walkable": false
+        },
+        {
+          "x": 35,
+          "y": 17,
+          "walkable": false
+        }
+      ],
+      "authoredFaceOnDoor": false,
+      "camera": {
+        "ox": 558,
+        "oy": 74.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "facades": 0,
+      "gridSha256": "ca864540c38081c91308552f062a682b5890826374f68e3ad71df8d2f7b4934a",
+      "stateUnchanged": true,
+      "file": "architecture-planet4.png"
+    },
+    {
+      "name": "planet4-door-open",
+      "mission": "mission_survival_c17",
+      "seed": 7,
+      "projection": "three-quarter",
+      "doorCells": [
+        {
+          "x": 33,
+          "y": 15,
+          "walkable": true
+        },
+        {
+          "x": 34,
+          "y": 15,
+          "walkable": true
+        },
+        {
+          "x": 35,
+          "y": 15,
+          "walkable": true
+        },
+        {
+          "x": 33,
+          "y": 16,
+          "walkable": true
+        },
+        {
+          "x": 34,
+          "y": 16,
+          "walkable": true
+        },
+        {
+          "x": 35,
+          "y": 16,
+          "walkable": true
+        },
+        {
+          "x": 33,
+          "y": 17,
+          "walkable": true
+        },
+        {
+          "x": 34,
+          "y": 17,
+          "walkable": true
+        },
+        {
+          "x": 35,
+          "y": 17,
+          "walkable": true
+        }
+      ],
+      "authoredFaceOnDoor": false,
+      "camera": {
+        "ox": 558,
+        "oy": 74.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "facades": 40,
+      "gridSha256": "82cf5e3672b33d578b2fd989910175360c70dd4c14a58ed2d477913299813589",
+      "stateUnchanged": true,
+      "file": "architecture-planet4.png"
+    },
+    {
+      "name": "derelict-normal",
+      "mission": "mission_survival_derelict",
+      "seed": 7,
+      "projection": "three-quarter",
+      "camera": {
+        "ox": 2958,
+        "oy": 1834.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "player": {
+        "x": 3408,
+        "y": 2288
+      },
+      "gridSha256": "2f7026f2a5cfa3e9c4266a0c52e6df3311c3cd12e895639acaae527e3806c3af",
+      "stateUnchanged": true,
+      "facades": 43,
+      "oneDrawPerSupport": true,
+      "order": [
+        "rear actor",
+        "facade",
+        "front actor"
+      ],
+      "target": {
+        "op": "drawImage",
+        "id": "prop_derelict_wall__three_quarter_south",
+        "destination": [
+          -25.76525821596244,
+          -71.11111111111111,
+          51.280125195618155,
+          76.92018779342723
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 354,
+          "f": 195.8763427734375
+        },
+        "alpha": 1,
+        "pivot": {
+          "x": 354,
+          "y": 195.8763427734375
+        },
+        "rasterCache": true
+      },
+      "actorFixtures": [
+        {
+          "id": 100001,
+          "type": "fr_burster",
+          "x": 3312,
+          "y": 2192,
+          "r": 10
+        },
+        {
+          "id": 100002,
+          "type": "fr_burster",
+          "x": 3312,
+          "y": 2128,
+          "r": 10
+        }
+      ],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "architecture-derelict.png",
+      "stationaryLoad": {
+        "cameraUnchanged": true,
+        "pendingFacades": 0,
+        "loadedFacades": 43,
+        "before": "4fb7c011099635924aa204b3757f1f12828e46a554893a58ff0a460c1a2d6e73",
+        "after": "55600164110db787c8430c8e8a75c198a280387ea0bc37a76b8b7f7aacb56d22",
+        "cacheStats": {
+          "builds": 0,
+          "hits": 0,
+          "direct": 6,
+          "bytes": 0,
+          "avoidedTiles": 0
+        }
+      }
+    },
+    {
+      "name": "derelict-cutaway",
+      "mission": "mission_survival_derelict",
+      "seed": 7,
+      "projection": "three-quarter",
+      "camera": {
+        "ox": 2862,
+        "oy": 1674.5,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "player": {
+        "x": 3312,
+        "y": 2128
+      },
+      "gridSha256": "2f7026f2a5cfa3e9c4266a0c52e6df3311c3cd12e895639acaae527e3806c3af",
+      "stateUnchanged": true,
+      "facades": 54,
+      "oneDrawPerSupport": true,
+      "order": null,
+      "target": {
+        "op": "drawImage",
+        "id": "prop_derelict_wall__three_quarter_south",
+        "destination": [
+          -25.76525821596244,
+          -71.11111111111111,
+          51.280125195618155,
+          76.92018779342723
+        ],
+        "matrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 450,
+          "f": 287.64849853515625
+        },
+        "alpha": 0.3176470588235294,
+        "pivot": {
+          "x": 450,
+          "y": 287.64849853515625
+        },
+        "rasterCache": true
+      },
+      "actorFixtures": [],
+      "cacheStats": {
+        "builds": 0,
+        "hits": 0,
+        "direct": 3,
+        "bytes": 0,
+        "avoidedTiles": 0
+      },
+      "file": "architecture-derelict.png"
+    },
+    {
+      "name": "derelict-door-closed",
+      "mission": "mission_survival_derelict",
+      "seed": 7,
+      "projection": "three-quarter",
+      "doorCells": [
+        {
+          "x": 62,
+          "y": 12,
+          "walkable": false
+        },
+        {
+          "x": 63,
+          "y": 12,
+          "walkable": false
+        },
+        {
+          "x": 64,
+          "y": 12,
+          "walkable": false
+        },
+        {
+          "x": 62,
+          "y": 13,
+          "walkable": false
+        },
+        {
+          "x": 63,
+          "y": 13,
+          "walkable": false
+        },
+        {
+          "x": 64,
+          "y": 13,
+          "walkable": false
+        },
+        {
+          "x": 62,
+          "y": 14,
+          "walkable": false
+        },
+        {
+          "x": 63,
+          "y": 14,
+          "walkable": false
+        },
+        {
+          "x": 64,
+          "y": 14,
+          "walkable": false
+        }
+      ],
+      "authoredFaceOnDoor": false,
+      "camera": {
+        "ox": 1486,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "facades": 0,
+      "gridSha256": "c20dd374e4ae156122be5b70a3b7b4109fd73cee973d9468be378d0ad8e32723",
+      "stateUnchanged": true,
+      "file": "architecture-derelict.png"
+    },
+    {
+      "name": "derelict-door-open",
+      "mission": "mission_survival_derelict",
+      "seed": 7,
+      "projection": "three-quarter",
+      "doorCells": [
+        {
+          "x": 62,
+          "y": 12,
+          "walkable": true
+        },
+        {
+          "x": 63,
+          "y": 12,
+          "walkable": true
+        },
+        {
+          "x": 64,
+          "y": 12,
+          "walkable": true
+        },
+        {
+          "x": 62,
+          "y": 13,
+          "walkable": true
+        },
+        {
+          "x": 63,
+          "y": 13,
+          "walkable": true
+        },
+        {
+          "x": 64,
+          "y": 13,
+          "walkable": true
+        },
+        {
+          "x": 62,
+          "y": 14,
+          "walkable": true
+        },
+        {
+          "x": 63,
+          "y": 14,
+          "walkable": true
+        },
+        {
+          "x": 64,
+          "y": 14,
+          "walkable": true
+        }
+      ],
+      "authoredFaceOnDoor": false,
+      "camera": {
+        "ox": 1486,
+        "oy": 0,
+        "W": 900,
+        "H": 520,
+        "sy": 0.573576436351046
+      },
+      "facades": 14,
+      "gridSha256": "b274650aec3e0f3f015376045c47a4703ecc774c282417816dcf4ff7cc3e217c",
+      "stateUnchanged": true,
+      "file": "architecture-derelict.png"
+    }
+  ],
+  "joints": {
+    "file": "architecture-derelict-joints.png",
+    "cases": [
+      {
+        "title": "Axes des fûts / caps · RETENU",
+        "retained": true,
+        "spanPx": [
+          [
+            195,
+            1420
+          ],
+          [
+            834,
+            1420
+          ]
+        ],
+        "drawWidth": 51.280125195618155,
+        "visibleHeight": 65.55242566510172
+      },
+      {
+        "title": "Centres des pieds",
+        "retained": false,
+        "spanPx": [
+          [
+            229.5,
+            1420
+          ],
+          [
+            793.5,
+            1420
+          ]
+        ],
+        "drawWidth": 58.09929078014184,
+        "visibleHeight": 74.26950354609929
+      },
+      {
+        "title": "Enveloppe complète",
+        "retained": false,
+        "spanPx": [
+          [
+            113,
+            1420
+          ],
+          [
+            911,
+            1420
+          ]
+        ],
+        "drawWidth": 41.06265664160401,
+        "visibleHeight": 52.49122807017543
+      }
+    ]
+  },
+  "parity": {
+    "baselineCommit": "87998f5f96b0b1ed9849f9bbd7855f77a2f130ed",
+    "pixelsIdentical": true,
+    "cases": [
+      {
+        "mission": "mission_survival_p12",
+        "projection": "three-quarter",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "f016cf88d4dfd7548bc3c0dfe4705d033cb2d73e9e1603d9caf751fe14aae8c6"
+      },
+      {
+        "mission": "mission_survival_p12",
+        "projection": "three-quarter",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "f016cf88d4dfd7548bc3c0dfe4705d033cb2d73e9e1603d9caf751fe14aae8c6"
+      },
+      {
+        "mission": "mission_survival_p12",
+        "projection": "three-quarter",
+        "mode": "invalid",
+        "pixelsIdentical": true,
+        "sha256": "f016cf88d4dfd7548bc3c0dfe4705d033cb2d73e9e1603d9caf751fe14aae8c6"
+      },
+      {
+        "mission": "mission_survival_p12",
+        "projection": "topdown",
+        "mode": "stationary-cache",
+        "pixelsIdentical": true,
+        "sha256": "37953cc193a6dd1bdb687f1d55802e4f6f09cb80abfd711800c9c12baac979cd",
+        "cacheStats": {
+          "builds": 1,
+          "hits": 2,
+          "direct": 2,
+          "bytes": 2211840,
+          "avoidedTiles": 986
+        }
+      },
+      {
+        "mission": "mission_survival_c17",
+        "projection": "three-quarter",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "f19f3641c743464ebae8c4a4c8581c3ac6f8de91392a15a892c8ff0758cefd62"
+      },
+      {
+        "mission": "mission_survival_c17",
+        "projection": "three-quarter",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "f19f3641c743464ebae8c4a4c8581c3ac6f8de91392a15a892c8ff0758cefd62"
+      },
+      {
+        "mission": "mission_survival_c17",
+        "projection": "three-quarter",
+        "mode": "invalid",
+        "pixelsIdentical": true,
+        "sha256": "f19f3641c743464ebae8c4a4c8581c3ac6f8de91392a15a892c8ff0758cefd62"
+      },
+      {
+        "mission": "mission_survival_c17",
+        "projection": "topdown",
+        "mode": "stationary-cache",
+        "pixelsIdentical": true,
+        "sha256": "b8758bd7d543c3bb9ef4f365587e2dddb0c027ab5e7d8003998e32158c5ec8bb",
+        "cacheStats": {
+          "builds": 1,
+          "hits": 2,
+          "direct": 2,
+          "bytes": 2211840,
+          "avoidedTiles": 986
+        }
+      },
+      {
+        "mission": "mission_survival_derelict",
+        "projection": "three-quarter",
+        "mode": "pending",
+        "pixelsIdentical": true,
+        "sha256": "4fb7c011099635924aa204b3757f1f12828e46a554893a58ff0a460c1a2d6e73"
+      },
+      {
+        "mission": "mission_survival_derelict",
+        "projection": "three-quarter",
+        "mode": "failed",
+        "pixelsIdentical": true,
+        "sha256": "4fb7c011099635924aa204b3757f1f12828e46a554893a58ff0a460c1a2d6e73"
+      },
+      {
+        "mission": "mission_survival_derelict",
+        "projection": "three-quarter",
+        "mode": "invalid",
+        "pixelsIdentical": true,
+        "sha256": "4fb7c011099635924aa204b3757f1f12828e46a554893a58ff0a460c1a2d6e73"
+      },
+      {
+        "mission": "mission_survival_derelict",
+        "projection": "topdown",
+        "mode": "stationary-cache",
+        "pixelsIdentical": true,
+        "sha256": "332d0672fe9a23039d110f8ffbc9eea5328295c81fc38c617cde742b52fed6b5",
+        "cacheStats": {
+          "builds": 1,
+          "hits": 2,
+          "direct": 2,
+          "bytes": 2211840,
+          "avoidedTiles": 986
+        }
+      },
+      {
+        "subject": "prop_derelict_wall",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 4,
+        "pixelsIdentical": true,
+        "sha256": "12c767d0e5b0582f63c217daf0e59e95958470a26f9b0c24494cabba8856684f"
+      },
+      {
+        "subject": "prop_derelict_wall",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 15,
+        "pixelsIdentical": true,
+        "sha256": "77c7a97e803960afb3a8bf2a0bc26806c0285ecc14a56366da1fa1198fdf88bf"
+      },
+      {
+        "subject": "prop_derelict_wall",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 240,
+        "pixelsIdentical": true,
+        "sha256": "1416ab0a84a730c794294a2b718836f501bed68c5e9837711e1c6a1761f0b1d1"
+      },
+      {
+        "subject": "prop_derelict_wall",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 0,
+        "pixelsIdentical": true,
+        "sha256": "1a92058e3bd42fa691646ef86b9be952130cc4ab60da59e3eece5d0265b0a40d"
+      },
+      {
+        "subject": "prop_engineer_pillar",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 4,
+        "pixelsIdentical": true,
+        "sha256": "7b2b5b31a13d7d2eb5e454b19025db4948ffbb0684de069d65c895d951f371a2"
+      },
+      {
+        "subject": "prop_engineer_pillar",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 15,
+        "pixelsIdentical": true,
+        "sha256": "35c38b5f9cc31096e7424d23519fd1f25dbfbac94000ad5dc5e8379cfed77f63"
+      },
+      {
+        "subject": "prop_engineer_pillar",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 240,
+        "pixelsIdentical": true,
+        "sha256": "79e2bee9d065cb884bdd5800cfa1d78b6976c463a4d684c7c76bb067a523d2e9"
+      },
+      {
+        "subject": "prop_engineer_pillar",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 0,
+        "pixelsIdentical": true,
+        "sha256": "edc85e9c985b1b65c6f74c8409219f5fb3c697a727bb9ae32b06baf778411c8b"
+      },
+      {
+        "subject": "prop_engineer_niche",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 4,
+        "pixelsIdentical": true,
+        "sha256": "56544f00e8b1a61164a7be985ee27a945bd454ae912e134b0fae3adf2a0d7df2"
+      },
+      {
+        "subject": "prop_engineer_niche",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 15,
+        "pixelsIdentical": true,
+        "sha256": "e7e77d8ca0f831c5f5eede91692019e41deda99d62a0c68332ca9f3d805b8063"
+      },
+      {
+        "subject": "prop_engineer_niche",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 240,
+        "pixelsIdentical": true,
+        "sha256": "79e2bee9d065cb884bdd5800cfa1d78b6976c463a4d684c7c76bb067a523d2e9"
+      },
+      {
+        "subject": "prop_engineer_niche",
+        "projection": "topdown",
+        "mode": "wall-tile",
+        "edges": 0,
+        "pixelsIdentical": true,
+        "sha256": "edc85e9c985b1b65c6f74c8409219f5fb3c697a727bb9ae32b06baf778411c8b"
+      }
+    ]
+  },
+  "files": [
+    "architecture-lv223.png",
+    "architecture-planet4.png",
+    "architecture-derelict.png",
+    "architecture-derelict-joints.png"
+  ],
+  "limits": [
+    "Native staged snapshots, not browser/mobile gameplay or an input-loop/performance benchmark.",
+    "The real seed-7 maps are preserved. District opening states, camera/player and two existing franchise enemies are staged for depth checks without advancing time; these fixtures add no encounter or gameplay rule.",
+    "Pillar and niche deliberately use different cutaway heights. No canonical physical measurement, film 1:1 certification or animation is claimed.",
+    "Only the authored south face (edge4) is elevated. Other normals/corners retain historical low procedural geometry; no image is mirrored or rotated.",
+    "Derelict mounting uses the upper rib axes, cutting outer half-ribs laterally so adjacent bays share a post. The support baseline clips below ground; source PNGs remain unedited.",
+    "An overlapping rear player attenuates the face to32%; the collision cap and the actual grid remain unchanged. Other actors follow normal depth occlusion.",
+    "The actual drawing slice omits DOM HUD, darkness, unrelated pickup/effect renderers and the later input loop. It retains real terrain, district masks, doors, active scenery and the actor queue.",
+    "Oblique terrain is already direct-rendered by the existing cache transform guard. New elevations stay outside that bitmap; stationary pending-to-ready transitions and dorsal cache build/hit are checked.",
+    "The native Canvas context is initialized with a transparent shadow to match the browser default; its native default color string would otherwise force the cache's safe direct fallback. Alpha readback is quantized to8bits.",
+    "Dorsal scene comparisons wait for a stable cache hit (at most8warmup frames). Comparing a first direct frame with a later cached frame can introduce small native resampling differences; historical/current comparisons use the same stabilized path and require exact bytes.",
+    "Pixel comparisons import pinned V162 source with current dependencies and cover the named dorsal and unavailable-facade cases, not every historical application frame."
+  ]
+}

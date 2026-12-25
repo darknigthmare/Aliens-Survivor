@@ -1,3 +1,4 @@
+import {ARCHETYPE_CREW_SOURCES} from "./archetypes-v142.mjs";
 // Arsenal de la franchise (prototype v1.25) : armes manquantes des films et des jeux licenciés, et règle
 // de continuité des armes et des héros par contrat (bible 06 « Un chapitre = une continuité »).
 //
@@ -6,6 +7,11 @@
 // image avant toute production d'asset (aucun sprite n'est produit ici).
 // Motifs de tir (`pattern`) : spread (gerbe), pierce (perforant), burst (rafale), rocket (projectile
 // explosif), cone (flammes), melee (arc au contact, étourdit), zone (flaque persistante).
+
+import {ARMES_V142_SOURCES, ARMES_V142_INCENDIARY} from "./armes-v142.mjs";
+import {LOT2_ARMES_SOURCES} from "./contenu-lot2-v142.mjs";
+import {LOT3_ARMES_SOURCES} from "./contenu-lot3-v142.mjs";
+import {LOT4_ARMES_SOURCES} from "./contenu-lot4-v143.mjs";
 
 export const NEW_WEAPON_DEFS = Object.freeze({
   weapon_ithaca37: {label: "Fusil à pompe Ithaca 37", source: "F86", canon: "canon_film", sourceStatus: "film_seen", pattern: "spread",
@@ -48,15 +54,21 @@ export const WEAPON_SOURCES = Object.freeze({
   weapon_sentry: ["F86"], weapon_motion_tracker: ["F86", "F79"], weapon_apc_support: ["F86"],
   weapon_flare: ["ORI"], weapon_mines: ["ORI"], weapon_em_pulse: ["ORI"], weapon_acid_neutralizer: ["ORI"],
   weapon_f44aa: ["F24"],
-  ...Object.fromEntries(Object.entries(NEW_WEAPON_DEFS).map(([id, w]) => [id, [w.source]]))
+  ...Object.fromEntries(Object.entries(NEW_WEAPON_DEFS).map(([id, w]) => [id, [w.source]])),
+  ...ARMES_V142_SOURCES,
+  ...LOT2_ARMES_SOURCES,
+  ...LOT3_ARMES_SOURCES,
+  ...LOT4_ARMES_SOURCES
 });
-export const INCENDIARY_WEAPONS = Object.freeze(Object.keys(WEAPON_SOURCES).filter(id => id === "weapon_m240" || NEW_WEAPON_DEFS[id]?.pattern === "cone" || id === "weapon_molotov"));
+export const INCENDIARY_WEAPONS = Object.freeze(Object.keys(WEAPON_SOURCES).filter(id => id === "weapon_m240" || NEW_WEAPON_DEFS[id]?.pattern === "cone" || id === "weapon_molotov" || ARMES_V142_INCENDIARY.includes(id)));
 
 // Héros : source de chaque personnage ou classe (bible 07 §5).
 export const CREW_SOURCES = Object.freeze({
   marine: "ORI", dwayne_hicks: "F86", jenette_vasquez: "F86", mark_drake: "F86", william_hudson: "F86", ellen_ripley: "F86",
   sergeant_apone: "F86", robert_frost: "F86", cpl_dietrich: "F86", lieutenant_gorman: "F86", cpl_ferro: "F86", bishop: "F86",
-  rain_carradine: "F24", annalee_call: "F97", walter: "C17", class_scout: "ORI", class_tech: "ORI"
+  rain_carradine: "F24", annalee_call: "F97", walter: "C17", class_scout: "ORI", class_tech: "ORI",
+  carter_burke: "F86", spunkmeyer: "F86", wierzbowski: "F86", crowe: "F86",
+  ...ARCHETYPE_CREW_SOURCES // BL-LORE-22 : chaque archétype reste dans les contrats de son époque.
 });
 
 // L'univers d'Aliens (1986) : film, manuel technique (EXT) et jeux qui le prolongent (G13, G21).

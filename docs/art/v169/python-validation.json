@@ -1,0 +1,334 @@
+{
+  "version": 169,
+  "passed": true,
+  "validatorsRun": 25,
+  "expectedValidators": 25,
+  "scope": "Read-only provenance and PNG metadata validation for individual batches V145 through V169, run sequentially.",
+  "results": [
+    {
+      "version": 145,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v145.py"
+      ],
+      "scriptSha256": "16001b31ed9109f03a094db4f4cc3bcd7e18ec1a7cd2353fce0e3c4c091734aa",
+      "exitCode": 0,
+      "durationSeconds": 0.2,
+      "stdout": "Individual sprites: 151 IDs, 141 unique PNGs; categories {'enemy': 62, 'hero': 25, 'npc': 16, 'prop': 9, 'weapon': 39}; paths, headers, alpha metadata, hashes and offline URLs OK.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 146,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v146.py"
+      ],
+      "scriptSha256": "75acb2c793cd3a468ef94d785978d4b63fdf6939937ef38b3ddb39ba2dad6a98",
+      "exitCode": 0,
+      "durationSeconds": 0.089,
+      "stdout": "V146: 5 delivered creature PNGs verified; 1 planned IDs without a new export; four historical Big Chap film poses still absent. Artistic approval and full animation not assessed.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 147,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v147.py"
+      ],
+      "scriptSha256": "e8839e8e5897e38a21e87c32117f12a3dd431a957b2093b219987d2a81df3600",
+      "exitCode": 0,
+      "durationSeconds": 0.051,
+      "stdout": "V147: 7 PNGs (3 topdown + 4 three-quarter), 1 documented alias; 16 generator outcomes traced, 8 planned views still unavailable. No artistic 1:1 or animation-cycle certification.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 148,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v148.py"
+      ],
+      "scriptSha256": "66f58f443bda8083ebf017282c6c7098c0998dd917f91385c7a8b58a68d51701",
+      "exitCode": 0,
+      "durationSeconds": 0.059,
+      "stdout": "V148: 4 original PNGs; 10 actual tool outcomes; no animation-cycle or 1:1 certification.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 149,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v149.py"
+      ],
+      "scriptSha256": "4629f7fa73232bf23245518cff15fbd9bf4a8d44b8a2067859017642d8c3f8fd",
+      "exitCode": 0,
+      "durationSeconds": 0.068,
+      "stdout": "V149: 2 original PNGs; 7 actual tool outcomes; 4 safety refusals; 1 QA-rejected outputs; historical V145–V148 preserved.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 150,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v150.py"
+      ],
+      "scriptSha256": "8bad580b5277dfe9ff4f36fd82fc90c169d62ee85c89c167199a8cd8dc06d957",
+      "exitCode": 0,
+      "durationSeconds": 0.12,
+      "stdout": "V150: 6 original PNGs; 7 actual tool outcomes; 0 safety refusals; 1 QA-rejected outputs; historical V145–V149 preserved.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 151,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v151.py"
+      ],
+      "scriptSha256": "05b841389aaff1a1a33ffc1209333e47f6c3a983b1fc709b29ab5298ed514743",
+      "exitCode": 0,
+      "durationSeconds": 0.07,
+      "stdout": "V151: 3 original PNGs; 6 actual tool outcomes; 1 safety refusals; 2 QA-rejected outputs; 1 views deferred without generation for missing references; historical V145–V150 preserved.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 152,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v152.py"
+      ],
+      "scriptSha256": "91bb805cb76668f1cad842bf23e0c444e4fe7685f9419530344837f1a591f945",
+      "exitCode": 0,
+      "durationSeconds": 0.07,
+      "stdout": "V152: 3 original PNGs; 4 actual tool outcomes; 0 safety refusals; 1 QA-rejected outputs; 3 views deferred without generation for missing references; historical V145–V151 preserved.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 153,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v153.py"
+      ],
+      "scriptSha256": "966d0fa1b04509a13e6cbe049fcaf50a54fdda23f79a46700dd412641ba7226e",
+      "exitCode": 0,
+      "durationSeconds": 0.07,
+      "stdout": "V153: 2 original PNGs; 2 actual tool outcomes; 0 safety refusals; 0 QA-rejected outputs; 5 views deferred without generation for missing references; historical V145–V152 preserved.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 154,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v154.py"
+      ],
+      "scriptSha256": "c7ba59965c100f1f9f458428f6d61ce9bb35ae67ccf4a9438ecfba3ed73bccc8",
+      "exitCode": 0,
+      "durationSeconds": 0.084,
+      "stdout": "V154: 3 original PNGs; 4 actual tool outcomes; 0 safety refusals; 0 QA-rejected outputs; 1 views deferred without generation for missing references; historical V145–V153 preserved.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 155,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v155.py"
+      ],
+      "scriptSha256": "bda5af2595c1ee8d5b99cb094557832f2a12526529187ec5a3c814f5d4682a3f",
+      "exitCode": 0,
+      "durationSeconds": 0.189,
+      "stdout": "V155: six PNGs (five new + one pinned historical reuse), seven real calls, three original WAV loops; ten historical art batches preserved; local and central refusals checked.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 156,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v156.py"
+      ],
+      "scriptSha256": "85d735e318e31c8c50effb1ef1c8728dc34333d332f585313dc4b3a6dc0eb23e",
+      "exitCode": 0,
+      "durationSeconds": 0.118,
+      "stdout": "V156: six new PNGs, eight returned images, two separate technical failures, three original WAVs; eleven historical batches and explicit landed-state selection preserved.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 157,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v157.py"
+      ],
+      "scriptSha256": "2cc7bab55db92a9faee230e0b73e081d8e17a1907d6e011715da1e96f828e0f7",
+      "exitCode": 0,
+      "durationSeconds": 0.1,
+      "stdout": "V157: five new PNGs, one unchanged reuse, six recorded calls, independent west vehicle states; 50 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 158,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v158.py"
+      ],
+      "scriptSha256": "f2561b5c65c1712b959f7ae1c72e755bd173f50b2ccb3d09c2bed1efd3826023",
+      "exitCode": 0,
+      "durationSeconds": 0.076,
+      "stdout": "V158: three original PNGs, four entries, one same-batch alias, three explicit dorsal revisions; 57 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 159,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v159.py"
+      ],
+      "scriptSha256": "ee1a0c27d0f126705f3c91cb07ea0a387d2b13d1ff66245ce2ea445997d85d84",
+      "exitCode": 0,
+      "durationSeconds": 0.085,
+      "stdout": "V159: two original PNGs, one dorsal revision and one authored west flank; 63 historical files unchanged; two reference-only reports.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 160,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v160.py"
+      ],
+      "scriptSha256": "a6c9ce30c926693e469ce7b46706295c6176ba294c01cfff5a007708eb4b0acb",
+      "exitCode": 0,
+      "durationSeconds": 0.096,
+      "stdout": "V160:4 original PNGs (3 runtime,1 inspection), genuine concurrent refusal and70 immutable historical files verified.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 161,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v161.py"
+      ],
+      "scriptSha256": "1d83a511a1d5cc4c7e57b00522af4cad99b510450214d5296e00133d878ee30b",
+      "exitCode": 0,
+      "durationSeconds": 0.28,
+      "stdout": "V161: 2 unchanged generated PNGs, 3 recorded calls, original-source continuity and attachment geometry verified; 72 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 162,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v162.py"
+      ],
+      "scriptSha256": "96b080a461f8edad42b3a444d1d24c0eaf0bae460a655fd78d918a3cd6ed6afe",
+      "exitCode": 0,
+      "durationSeconds": 0.404,
+      "stdout": "V162: 5 unchanged generated PNGs, 9 recorded calls, original-source continuity and authored flank geometry verified; 86 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 163,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v163.py"
+      ],
+      "scriptSha256": "8cd0de26b1122e085981ab41f9d08b41932ef63e378a6146a3ad7765a2145643",
+      "exitCode": 0,
+      "durationSeconds": 2.544,
+      "stdout": "V163: 3 preserved PNG exports, 5 recorded calls, south-face geometry and niche alpha verified; 103 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 164,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v164.py"
+      ],
+      "scriptSha256": "24f7bebaa57c1df44e8e54e154290aa291d23df1fc58b470dae86c292dc15e1f",
+      "exitCode": 0,
+      "durationSeconds": 0.565,
+      "stdout": "V164: 9 preserved PNG exports, 9 real calls, explicit prop states/character flanks; 119 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 165,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v165.py"
+      ],
+      "scriptSha256": "3a8368a105143cd3275dac8572bff764ea5a28651f736e669ee8402b7ff07665",
+      "exitCode": 0,
+      "durationSeconds": 0.672,
+      "stdout": "V165: 10 preserved PNG exports, 14 real calls, explicit prop states and distinct actor roles; 141 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 166,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v166.py"
+      ],
+      "scriptSha256": "75dac227a3e505a57112df7dca42c59e8fc1112d208e0d82ce3c3c0d06c07a8c",
+      "exitCode": 0,
+      "durationSeconds": 0.476,
+      "stdout": "V166: 3 preserved PNGs, 6 real calls, explicit floor/obstacle render uses; 163 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 167,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v167.py"
+      ],
+      "scriptSha256": "92a60c6cbccb4b7e7eca0710891e3a1e40eb425ada7cefb4c4ab797cf6bcdcc1",
+      "exitCode": 0,
+      "durationSeconds": 0.28,
+      "stdout": "V167: 4 unchanged generated PNGs, 6 recorded calls, original-source continuity and authored flank geometry verified; 179 historical files unchanged.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 168,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v168.py"
+      ],
+      "scriptSha256": "6c14bb6cf3c9f6c8320a2b3df0a8243951a7902c35257ad76efa373146327b8d",
+      "exitCode": 0,
+      "durationSeconds": 0.494,
+      "stdout": "V168: 8 unchanged PNGs; 11 recorded calls; 189 historical files unchanged; source continuity, actual equipment and measured flank geometry verified.\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "version": 169,
+      "command": [
+        "python3",
+        "scripts/validate_individual_sprites_v169.py"
+      ],
+      "scriptSha256": "034733d7d8704193deb8e3f07212b3c06200ed8422d7d97ef61b4f777b67d44c",
+      "exitCode": 0,
+      "durationSeconds": 0.914,
+      "stdout": "V169: 7 unchanged PNGs; 9 recorded calls; 392 historical files unchanged; repository bytes and recorded source comparison verified.\n",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ]
+}

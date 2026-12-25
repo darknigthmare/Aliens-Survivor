@@ -25,6 +25,7 @@ OFFLINE_PAGES = {
     "expedition.html": "Aliens-Survivor-Expeditions.html",
     "galerie-marine.html": "Aliens-Survivor-Marine.html",
     "galerie-creatures.html": "Aliens-Survivor-Creatures.html",
+    "galerie-individuels.html": "Aliens-Survivor-Individuels.html",
 }
 
 
@@ -111,17 +112,23 @@ for (const img of document.querySelectorAll('img[data-offline-copy]')) {
             raise ValueError(f"Unhandled relative URL in {name}")
         modules[name] = data_url("text/javascript", packed.encode("utf-8"))
 
-    asset_map = json.dumps(assets, separators=(",", ":"), sort_keys=True)
-    imports = json.dumps({"imports": modules}, separators=(",", ":"), sort_keys=True)
     entry_name = "survivor/" + (PROTOTYPE / entry).relative_to(PROTOTYPE).as_posix()
-    bundled = (
-        f'<script>const survivorAssets={asset_map};'
-        'globalThis.survivorAssetURL=path=>{if(!Object.hasOwn(survivorAssets,path))'
-        'throw new Error("Sprite absent : "+path);return survivorAssets[path]};</script>'
-        f'<script type="importmap">{imports}</script>'
-        f'<script type="module">import "{entry_name}";</script>'
-    )
-    output.write_text(ENTRY.sub(lambda _: bundled, html), encoding="utf-8")
+    # Emit the same sorted JSON and HTML incrementally. Keeping the asset map,
+    # bundled script, substituted page and UTF-8 output simultaneously made the
+    # largest offline page exhaust memory as the sprite catalogue grew.
+    start, end = ENTRY.search(html).span()
+    with output.open("w", encoding="utf-8") as handle:
+        handle.write(html[:start])
+        handle.write('<script>const survivorAssets=')
+        json.dump(assets, handle, separators=(",", ":"), sort_keys=True)
+        handle.write(
+            ';globalThis.survivorAssetURL=path=>{if(!Object.hasOwn(survivorAssets,path))'
+            'throw new Error("Sprite absent : "+path);return survivorAssets[path]};</script>'
+            '<script type="importmap">'
+        )
+        json.dump({"imports": modules}, handle, separators=(",", ":"), sort_keys=True)
+        handle.write(f'</script><script type="module">import "{entry_name}";</script>')
+        handle.write(html[end:])
     print(f"{output} — {len(modules)} modules, {len(assets)} ressources de module")
 
 

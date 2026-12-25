@@ -1,0 +1,36 @@
+{
+  "version": "1.44",
+  "registre": "Ajout additif, non verrouillé, du contrat mission_survival_derelict (bible 181, décision 65). Les registres data/prototype-v121 à v141 restent inchangés ; validate_prototype_v121.py et validate_survival_v135.py unissent leurs ensembles attendus avec ce que déclare ce fichier, rien de plus.",
+  "decision": "65 : le Derelict et Hadley's Hope sont deux cartes différentes sur LV-426 ; la Survie du Derelict devient un vrai contrat du moteur",
+  "status": "provisoire, jamais joué",
+  "missionAddition": {
+    "id": "mission_survival_derelict",
+    "menuGroup": "Survie",
+    "insertAfter": "mission_survival",
+    "briefingCount": 1
+  },
+  "runtimeSets": {
+    "ruleMissionsAdded": ["mission_survival_derelict"],
+    "metaMissionsAdded": ["mission_survival_derelict"],
+    "lockedMissionsAdded": ["mission_survival_derelict"]
+  },
+  "dossiers": {
+    "addedIds": ["place:mission_survival_derelict"]
+  },
+  "parametersV133": {
+    "dynamicAlertMissions": {"add": "mission_survival_derelict", "insertAfter": "mission_survival"}
+  },
+  "parametersV135": {
+    "missions": {"add": "mission_survival_derelict", "insertAfter": "mission_survival"}
+  },
+  "campagne": {
+    "decision": "70 : dossier de lieu, chapitre de campagne et place dans le défi quotidien ; 69 : contrat libre dès le départ",
+    "status": "provisoire, jamais joué",
+    "dossier": {"id": "place:mission_survival_derelict", "canon": "ori", "layout": "ori", "frame": "creation", "subject": "F79", "sourceLabel": "Création du jeu · sujet : LV-426, Alien (1979)"},
+    "chapitre": {"id": "DER", "label": "Derelict · LV-426", "missionId": "mission_survival_derelict", "libre": true,
+      "chaine": ["F86", "F79", "F92", "F97", "P12", "C17", "F24"],
+      "conditions": "celles de toute Survie de 30 min : 15 min tenues, victoire après l'extraction de 25:00, victoire en Colonial Marine, Vétéran ou Cauchemar ; aucun chiffre nouveau"},
+    "defiQuotidien": {"missions": ["mission_survival", "mission_survival_derelict"], "ajout": "en fin de liste, sans tirage du contrat ; la seed du jour ne dépend que de la date",
+      "meilleurScore": "un seul meilleur score du jour pour les deux défis (forme du profil inchangée)"}
+  }
+}

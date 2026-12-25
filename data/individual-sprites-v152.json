@@ -1,0 +1,339 @@
+{
+  "version": 152,
+  "baseCommit": "f4c05b5a1ab45709127a1d207bea44e1bbac8f45",
+  "historicalManifests": [
+    "data/individual-sprites-v145.json",
+    "data/individual-sprites-v146.json",
+    "data/individual-sprites-v147.json",
+    "data/individual-sprites-v148.json",
+    "data/individual-sprites-v149.json",
+    "data/individual-sprites-v150.json",
+    "data/individual-sprites-v151.json"
+  ],
+  "generatedDate": "2026-12-13",
+  "scope": "Source-specific three-quarter views for existing Auriga, Romulus, Fireteam Elite and Isolation subjects; an explicit historical QA correction and a projected terrain-cache fix.",
+  "cameraContract": {
+    "threeQuarterElevation": 35,
+    "elevationReference": "degrees_above_ground_requested",
+    "overheadElevation": 90,
+    "orthographic": true,
+    "measuredFrom3D": false
+  },
+  "plannedExports": [
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_facehugger_swarm__three_quarter_east",
+      "subjectId": "fr_facehugger_swarm",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_fte_synth_warden__three_quarter_east",
+      "subjectId": "fr_fte_synth_warden",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_iso_facehugger__three_quarter_east",
+      "subjectId": "fr_iso_facehugger",
+      "projection": "three-quarter"
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "name": "Facehugger de l’Auriga — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v152/fr_f97_facehugger__three_quarter_east.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        19,
+        8,
+        1749,
+        847
+      ],
+      "alphaCounts": {
+        "zero": 1080670,
+        "low1to31": 27146,
+        "atLeast32": 465722
+      },
+      "sha256": "3ee6fdab6d874fa07102da514b94a2c1724d27c6170c9d3abe726e949c684079",
+      "bytes": 1270380,
+      "anchor": [
+        0.6,
+        0.6
+      ],
+      "widthFactor": 5.4,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "low crawling stance with four separately traceable limbs on each side",
+      "sourceWork": "Alien Resurrection (1997)",
+      "sourceUrls": [
+        "https://www.avpgalaxy.net/alien-movies/alien-life-cycle/facehugger/",
+        "https://www.avpgalaxy.net/website/interviews/alec-gillis-tom-woodruff-2/"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_f97_facehugger__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Correction ciblée d’un PNG réellement reçu puis rejeté en QA dans V151 ; huit membres et une queue désormais distincts.",
+        "Deux membres lointains se croisent en projection mais leurs racines et extrémités restent traçables.",
+        "Marge supérieure de huit pixels au seuil alpha32 ; aucune coupure opaque constatée.",
+        "Les références Auriga contraignent surtout le corps ; longueur des doigts, pose de marche et élévation restent reconstruites.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_facehugger_swarm__three_quarter_east",
+      "subjectId": "fr_facehugger_swarm",
+      "projection": "three-quarter",
+      "name": "Facehugger de Romulus — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds32": [
+        61,
+        89,
+        2110,
+        663
+      ],
+      "alphaCounts": {
+        "zero": 1314042,
+        "low1to31": 26799,
+        "atLeast32": 231687
+      },
+      "sha256": "8a1cf5bcbfcf710db995f898fc1f0ca1152087cae009670adeaa32fd809d30ac",
+      "bytes": 724744,
+      "anchor": [
+        0.76,
+        0.55
+      ],
+      "widthFactor": 5,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": true,
+      "directionCoverage": [
+        "east_authored",
+        "west_mirrored"
+      ],
+      "pose": "grounded_crawl_ready",
+      "sourceWork": "Alien: Romulus (2024)",
+      "sourceUrls": [
+        "https://www.wetaworkshop.com/projects/alien-romulus",
+        "https://www.wetaworkshop.com/projects/alien-romulus/gallery",
+        "https://www.wetaworkshop.com/web/image/97398-f90c4007/AlienRomulus_Manufacture_016.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_facehugger_swarm__three_quarter_east:2",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "Primary source photographs show practical Romulus puppets in different operation poses; the crawling three-quarter pose is reconstructed, not a directly photographed film-frame pose.",
+        "Eight legs and the complete corrected tail are visible, but exact body-to-limb metrics and camera elevation are not photogrammetrically calibrated.",
+        "The final tail is materially closer to the long whole-puppet reference; no 1:1 proportion certification is claimed.",
+        "Single static east-facing pose only. This supplements the three-quarter display; preserve the existing Romulus dorsal feel/pass/step cycle.",
+        "Generated interpretation remains GENERATED_REVIEW_PENDING; artisticallyApproved false.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    },
+    {
+      "id": "fr_fte_synth_warden__three_quarter_east",
+      "subjectId": "fr_fte_synth_warden",
+      "projection": "three-quarter",
+      "name": "Synthétique Warden — trois quarts",
+      "category": "enemy",
+      "path": "assets/enemies/individual_v152/fr_fte_synth_warden__three_quarter_east.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaBounds32": [
+        175,
+        25,
+        930,
+        1522
+      ],
+      "alphaCounts": {
+        "zero": 1082699,
+        "low1to31": 16974,
+        "atLeast32": 473191
+      },
+      "sha256": "d492c1296f73ac93e3431c6e39febb3615bc54c7b3316655f010995bad0e5cb2",
+      "bytes": 1793668,
+      "anchor": [
+        0.43,
+        0.93
+      ],
+      "widthFactor": 4,
+      "facing": "east",
+      "cameraElevation": 35,
+      "cameraElevationReference": "degrees_above_ground_requested",
+      "mirrorSafe": false,
+      "directionCoverage": [
+        "east_authored"
+      ],
+      "pose": "standing_rifle_ready",
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceUrls": [
+        "https://www.gamespot.com/articles/aliens-fireteam-elite-synthetic-enemy-guide-every-type-and-how-to-kill-them/1100-6495625/",
+        "https://www.avpgalaxy.net/2021/07/30/exclusive-field-intel-on-synthetic-pathogen-enemies-in-aliens-fireteam-elite/",
+        "https://www.avpcentral.com/combat-androids",
+        "https://www.gamespot.com/a/uploads/original/1601/16018044/3872034-afesynths%282%29.jpg"
+      ],
+      "visualStatus": "GENERATED_REVIEW_PENDING",
+      "generationMethod": "image_gen",
+      "selectedAttemptId": "fr_fte_synth_warden__three_quarter_east:1",
+      "artisticallyApproved": false,
+      "completeAnimationCycle": false,
+      "limitations": [
+        "La capture du jeu publié identifie directement le Warden et contraint la casquette, la combinaison, les plaques claires et le fusil ; la formation promotionnelle antérieure n’a pas servi d’entrée.",
+        "Une seule vue finale frontale est disponible ; les détails masqués du fusil, les coutures, les emblèmes et les côtés du costume restent reconstruits.",
+        "Caméra élevée à 35 degrés demandée, sans mesure photogrammétrique ; corps complet dans une seule pose.",
+        "Gâchette tenue de la main droite et équipement asymétrique : miroir vers l’ouest interdit.",
+        "Ancre proposée entre les deux appuis au sol, largeur comparable au Garde synthétique V151 ; calibration finale à vérifier dans le moteur.",
+        "Une pose statique, sans cycle complet ni certification de conformité 1:1.",
+        "Largeur réglée avec le rayon de jeu, sans prétention de dimensions métriques officielles."
+      ]
+    }
+  ],
+  "generationResults": [
+    {
+      "id": "fr_f97_facehugger__three_quarter_east",
+      "subjectId": "fr_f97_facehugger",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v152/fr_f97_facehugger__three_quarter_east.png"
+    },
+    {
+      "id": "fr_facehugger_swarm__three_quarter_east",
+      "subjectId": "fr_facehugger_swarm",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v152/fr_facehugger_swarm__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_synth_warden__three_quarter_east",
+      "subjectId": "fr_fte_synth_warden",
+      "projection": "three-quarter",
+      "status": "generated_review_pending",
+      "path": "assets/enemies/individual_v152/fr_fte_synth_warden__three_quarter_east.png"
+    },
+    {
+      "id": "fr_fte_crusher__three_quarter_east",
+      "subjectId": "fr_fte_crusher",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les quelques vérifications complémentaires n’ont pas apporté de nouvelle image primaire du Crusher FTE 2021 assez complète pour lever la lacune V151. Les résultats FTE2, ACM, Dark Descent et les ports/rendus de fans sont exclus ; la capture de jeu connue reste obstruée. Aucun appel de génération.",
+        "sourceUrls": [
+          "https://www.aliensfireteamelite.com/en/",
+          "https://www.avpgalaxy.net/games/aliens-fireteam/gallery/screenshots/",
+          "https://www.gamespot.com/articles/aliens-fireteam-elite-xenomorph-enemy-guide-every-type-and-how-to-kill-them/1100-6495612/",
+          "https://www.gamepressure.com/aliens-fireteam-elite/gfx/word/632463031.jpg"
+        ],
+        "missingEvidence": [
+          "Vue primaire du Crusher du jeu FTE 2021 montrant le corps entier sans obstruction majeure.",
+          "Vue de profil ou oblique permettant de vérifier les proportions de la crête, du tronc, des membres et de la queue.",
+          "Identification sûre du modèle FTE 2021, distinct des versions ACM, Dark Descent et FTE2."
+        ]
+      }
+    },
+    {
+      "id": "fr_iso_facehugger__three_quarter_east",
+      "subjectId": "fr_iso_facehugger",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Les pages de captures du jeu et la fiche source renvoient403 ; l’image publique de comparaison du labo examinée montre les instruments, pas un Facehugger entier. Le dorsal généré V145 ne suffit pas à valider une nouvelle géométrie3/4 spécifique au jeu.",
+        "sourceUrls": [
+          "https://www.mobygames.com/game/68903/alien-isolation/screenshots/windows/736097/",
+          "https://www.mobygames.com/game/69048/alien-isolation-crew-expendable/screenshots/windows/734878/",
+          "https://alienisolation.fandom.com/wiki/Facehugger",
+          "https://www.pcgamer.com/how-authentic-is-alien-isolation/"
+        ],
+        "missingEvidence": [
+          "Vue lisible du corps entier et de la queue du modèle final Isolation.",
+          "Au moins une vue du dessus ou oblique montrant les attaches et proportions des huit pattes."
+        ]
+      }
+    },
+    {
+      "id": "fr_joe_hazard__three_quarter_east",
+      "subjectId": "fr_joe_hazard",
+      "projection": "three-quarter",
+      "status": "deferred_reference_gap",
+      "path": null,
+      "attempted": false,
+      "referenceGap": {
+        "reason": "Le portfolio primaire de Jack Perry attribue son travail sur les Working Joes à Alien: Isolation, mais ses images n’ont pas été accessibles dans cette recherche (HTTP403). Aucune planche primaire inspectée ne confirme le costume final de la variante de protection du registre. Le Joe standard ou celui de FTE ne peut pas remplacer cette identité. Aucun appel de génération.",
+        "sourceUrls": [
+          "https://sinhouse.artstation.com/projects/zlvVD",
+          "https://www.artstation.com/artwork/zlvVD",
+          "https://www.jeuxvideo.com/wikis-soluce-astuces/1155155/mission-13-consultation.htm"
+        ],
+        "missingEvidence": [
+          "Vue primaire lisible du corps entier de la variante Hazard/Hazmat de Working Joe dans Alien: Isolation.",
+          "Détails visuels confirmant sa tenue de protection, sa tête, ses mains et ses chaussures plutôt que ceux du Joe standard.",
+          "Une vue latérale ou oblique assez nette pour reconstruire le volume de cette variante sans mélanger les modèles."
+        ]
+      }
+    }
+  ],
+  "generationJournal": "data/generation-individual-sprites-v152.json",
+  "aliasReuses": [],
+  "limitations": [
+    "Six sujets déjà présents dans le jeu ; aucune nouvelle caste ajoutée par un changement de vue.",
+    "Chaque appel et chaque décision de revue sont conservés sans réécrire les refus historiques.",
+    "Les anciens dorsaux gardent leurs propres écarts anatomiques ; aucun remplacement silencieux.",
+    "Les sujets différés faute de références de volume n’ont pas fait l’objet d’un appel ; ce n’est pas un refus du générateur.",
+    "Poses statiques à revoir, aucune certification 1:1 ni animation complète."
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "version": 162,
+  "method": "Root and independent visual inspection against the unchanged V145 designs and V160/V159 camera templates; original alpha metrics and separately measured sole landmarks",
+  "status": "REVIEWED_FOR_INTEGRATION_NOT_FINAL_ART_APPROVAL",
+  "independentReview": "docs/art/v162/independent-output-review.json",
+  "findings": [
+    {
+      "subjectId": "fr_wy_combat_synth",
+      "path": "assets/characters/individual_v162/fr_wy_combat_synth__three_quarter_east.png",
+      "sourceReference": "assets/characters/individual_v145/fr_wy_combat_synth.png",
+      "cameraReference": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        202,
+        48,
+        1088,
+        1281
+      ],
+      "canvasEdgeAlphaNonzero": 54,
+      "canvasEdgeAlphaAtLeast32": 0,
+      "footContacts": [
+        [
+          290,
+          1261
+        ],
+        [
+          745,
+          1156
+        ]
+      ],
+      "footContactAlpha": [
+        252,
+        251
+      ],
+      "groundAnchor": [
+        0.4316096747289408,
+        0.9211128048780488
+      ],
+      "drawWidth": 61.19298245614036,
+      "usefulDisplayHeight": 62.92822966507178,
+      "sourcePixelsUnchanged": true,
+      "rootVisualResult": "No blocking defect found; continuity of visible costume/equipment and three-quarter camera accepted for integration review."
+    },
+    {
+      "subjectId": "pnj_technicien_poste",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_east.png",
+      "sourceReference": "assets/characters/individual_v145/pnj_technicien_poste.png",
+      "cameraReference": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        310,
+        38,
+        848,
+        1278
+      ],
+      "canvasEdgeAlphaNonzero": 26,
+      "canvasEdgeAlphaAtLeast32": 0,
+      "footContacts": [
+        [
+          396,
+          1260
+        ],
+        [
+          708,
+          1118
+        ]
+      ],
+      "footContactAlpha": [
+        253,
+        223
+      ],
+      "groundAnchor": [
+        0.4603836530442035,
+        0.90625
+      ],
+      "drawWidth": 60.84753820033957,
+      "usefulDisplayHeight": 62.92822966507178,
+      "sourcePixelsUnchanged": true,
+      "rootVisualResult": "No blocking defect found; continuity of visible costume/equipment and three-quarter camera accepted for integration review."
+    },
+    {
+      "subjectId": "pnj_medecin_colonie",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_east.png",
+      "sourceReference": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+      "cameraReference": "assets/enemies/individual_v160/fr_colonial_agent__three_quarter_east.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        335,
+        27,
+        837,
+        1275
+      ],
+      "canvasEdgeAlphaNonzero": 5,
+      "canvasEdgeAlphaAtLeast32": 0,
+      "footContacts": [
+        [
+          414,
+          1260
+        ],
+        [
+          742,
+          1170
+        ]
+      ],
+      "footContactAlpha": [
+        253,
+        251
+      ],
+      "groundAnchor": [
+        0.48206839032527105,
+        0.9260670731707317
+      ],
+      "drawWidth": 60.457489878542525,
+      "usefulDisplayHeight": 62.92822966507178,
+      "sourcePixelsUnchanged": true,
+      "rootVisualResult": "No blocking defect found; continuity of visible costume/equipment and three-quarter camera accepted for integration review."
+    },
+    {
+      "subjectId": "pnj_technicien_poste",
+      "facing": "west",
+      "path": "assets/characters/individual_v162/pnj_technicien_poste__three_quarter_west.png",
+      "sourceReference": "assets/characters/individual_v145/pnj_technicien_poste.png",
+      "cameraReference": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        341,
+        32,
+        842,
+        1301
+      ],
+      "canvasEdgeAlphaNonzero": 38,
+      "canvasEdgeAlphaAtLeast32": 0,
+      "footContacts": [
+        [
+          465,
+          1136
+        ],
+        [
+          747,
+          1281
+        ]
+      ],
+      "footContactAlpha": [
+        252,
+        252
+      ],
+      "groundAnchor": [
+        0.5054211843202668,
+        0.9211128048780488
+      ],
+      "drawWidth": 59.45701132263284,
+      "usefulDisplayHeight": 62.92822966507178,
+      "sourcePixelsUnchanged": true,
+      "rootVisualResult": "Corrected west view: the right-side tool pouch and tape-measure casing no longer appear on the near left hip; far-side occlusion is plausible. Costume, diagnostic meter, two hands and camera remain consistent. No blocking defect found for integration review."
+    },
+    {
+      "subjectId": "pnj_medecin_colonie",
+      "facing": "west",
+      "path": "assets/characters/individual_v162/pnj_medecin_colonie__three_quarter_west.png",
+      "sourceReference": "assets/characters/individual_v145/pnj_medecin_colonie.png",
+      "cameraReference": "assets/enemies/individual_v159/fr_f97_auriga_soldier__three_quarter_west.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alphaBounds32": [
+        335,
+        42,
+        821,
+        1277
+      ],
+      "canvasEdgeAlphaNonzero": 30,
+      "canvasEdgeAlphaAtLeast32": 0,
+      "footContacts": [
+        [
+          433,
+          1175
+        ],
+        [
+          736,
+          1261
+        ]
+      ],
+      "footContactAlpha": [
+        255,
+        252
+      ],
+      "groundAnchor": [
+        0.48748957464553794,
+        0.9283536585365854
+      ],
+      "drawWidth": 61.09388450884297,
+      "usefulDisplayHeight": 62.92822966507178,
+      "sourcePixelsUnchanged": true,
+      "rootVisualResult": "Corrected west view: the misplaced near-left sleeve cross is removed. Strap direction and medical packet remain coherent. The far-side satchel is largely occluded and its precise attachment cannot be certified from this view. No blocking defect found for integration review."
+    }
+  ],
+  "limitations": [
+    "Static authored flanks, not eight directions or animation cycles.",
+    "No browser, physical-device or human playtest is implied.",
+    "Source-file metrics and camera consistency do not certify film 1:1 fidelity; these identities are original project designs."
+  ],
+  "independentWestInitialReview": "docs/art/v162/west-initial-review.json",
+  "independentWestFinalReview": "docs/art/v162/west-final-review.json"
+}

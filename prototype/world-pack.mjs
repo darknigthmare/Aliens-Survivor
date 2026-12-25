@@ -172,7 +172,7 @@ export function stepPack(world,s,input,dt){
   listenHere(s);
   const zone=getZone(world,s.zone),p=s.pack;
   listen(s,zone,input,dt);
-  if(s.horde)return;
+  if(world.horde)return; // BL-LORE-18 : en campagne, la horde n'éteint ni les embuscades ni les conduits de la balise.
   if(p.enemies.some(e=>e.hp<=0))p.enemies=p.enemies.filter(e=>e.hp>0);
   if(signalNotice(world,s,dt))return;
   if(p.warning?.kind==="operations")p.warning=null;

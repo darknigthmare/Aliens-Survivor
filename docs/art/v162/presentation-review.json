@@ -1,0 +1,29 @@
+{
+  "version": 162,
+  "reviewer": "root assistant",
+  "method": "Direct visual inspection of the original local native-rendered proof images",
+  "inspected": [
+    {
+      "path": "docs/art/v162/gallery-oblique-narrow.png",
+      "sha256": "3ddf5025e74ab692a2891a3afee9a2210eb562bf4f5f79dd5dc88bb7fc543409"
+    },
+    {
+      "path": "docs/art/v162/npc-salvage-depth.png",
+      "sha256": "be8097e37b66179703c89e5ed40e43967567ed13cc40e978a57cb837d47b9bef"
+    },
+    {
+      "path": "docs/art/v162/npc-salvage-west.png",
+      "sha256": "078eb41fd3df525646aa9192709fe5d095f2349e08d3005880e25cb4abdecbdb"
+    }
+  ],
+  "findings": [
+    "All five gallery silhouettes fit the 350 px specimen cells, with visible feet and ground anchor markers.",
+    "The two east NPC bodies appear between the rear and front synthetic actors; text and health readouts remain legible above the scene.",
+    "The west scene uses the two separate corrected NPC views and the existing procedural synthetic fallback; the red health gauge and closed-workshop label remain visible."
+  ],
+  "blockingDefectsFound": [],
+  "limitations": [
+    "These are prepared native Canvas/DOM proofs, not a browser or physical-device playtest.",
+    "No complete animation or final human artistic approval is implied."
+  ]
+}

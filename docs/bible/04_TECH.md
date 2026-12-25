@@ -1,6 +1,22 @@
 # 04 — Architecture technique et contrats de données
 
-**État actuel :** aucun moteur de jeu implémenté dans ce dépôt. Les propositions ci-dessous ne sont pas des packages installés ni des tests réussis.
+**Version v1.42 (12 décembre 2026).** La mention « aucun moteur » datait de la v0.67. Un prototype existe ; il n'est pas l'architecture cible.
+
+## État réel du prototype v1.41
+
+| Sujet | Réalité | Écart avec la cible |
+| --- | --- | --- |
+| Langage | Modules ES en JavaScript, sans transpilation ni dépendance | Cible : TypeScript et outil de build, non décidé |
+| Rendu | Canvas 2D, six pages HTML (`index`, `expedition`, `accueil`, trois galeries) | Cible : WebGL 2D à évaluer après mesures |
+| Simulation | Pas fixe, déterministe par graine ; essais à 30 et 60 pas par seconde | Conforme au principe |
+| Deux moteurs | `core.mjs` (contrats de combat, grille de 32 px) et `world-engine.mjs` (expéditions, mètres) | À unifier ou à déclarer définitivement séparés |
+| Données | Tables dans le code ; `data/*.json` sert surtout de preuve d'essai et de registre | Cible : contenu chargé depuis `data/` |
+| Sauvegarde | Stockage local du navigateur, formats versionnés et migrés ; profil méta séparé | Conforme au contrat ci-dessous |
+| Tests | 131 fichiers `*.test.mjs` lancés par Node, scénarios Chromium, validateurs Python | Aucun test sur appareil physique |
+| Hors ligne | `scripts/package_offline.py` produit des pages autonomes | — |
+| Plafonds | 260 ennemis en Survie, 110 en monde ouvert, 140 en Chasse | Cible de 500 non atteinte en jeu ; bancs synthétiques seulement |
+
+Volume : environ 300 fichiers dans `prototype/`, 150 scripts. Ce volume est une dette : une décision d'architecture est attendue avant d'ajouter un moteur ou un mode (BL-LORE-13).
 
 ## Architecture candidate
 - PC/navigateur : **TypeScript + Vite**, rendu **Canvas/WebGL 2D via PixiJS ou moteur équivalent à valider**. Pas de dépendance imposée avant spike technique.
@@ -24,7 +40,7 @@
 ## Contrats de données
 - IDs ASCII snake_case et source_id explicite ; aucune dépendance à un libellé affiché.
 - Un acteur peut avoir variants/costume, mais tous pointent vers une identité ; stats/pouvoirs ne changent pas la source.
-- `continuity` = F79 | F86 | F92 | F97 | P12 | C17 | F24 | EXT | ORI ; classification informative pas une déclaration juridique de canon.
+- `continuity` = F79 | F86 | F92 | F97 | P12 | C17 | F24 | G13 | G14 | G21 | EXT | ORI, avec suffixe d'édition éventuel (`F86-SE`, `F79-DC`, `F92-AC`, [06](06_CANON.md)) ; classification informative pas une déclaration juridique de canon.
 - `production_status` = planned | ref_collected | blockout | drawn | reviewed | approved | integrated | verified_in_game.
 - `gameplay_status` = spec_only | prototype | coded | tested ; aucun contenu ne devient intégré sans les deux suivis.
 - Champs obligatoires d'asset : id, source_ref, variant, directions, pivot, animation_ids, hitbox, width/height, license, credit, visual_qa, gameplay_qa.

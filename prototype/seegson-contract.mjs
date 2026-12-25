@@ -3,6 +3,8 @@ import {signalField} from "./field-cues.mjs";
 
 export const SEEGSON_MISSION="mission_seegson_lockdown";
 export const BATON="weapon_stun_baton";
+// BL-LORE-07 : la matraque électrique vient d'Alien: Isolation (G14). Elle reste propre au contrat de Sévastopol.
+export const BATON_SOURCE="G14";
 export const SEEGSON_UPGRADES=Object.freeze({
   "seegson:charge":"Charge de contact",
   "seegson:capacitor":"Condensateur de champ",

@@ -1,0 +1,251 @@
+{
+  "version": 165,
+  "passed": true,
+  "baseCommit": "607a8c64649855f79eeccdd66ef9d6f4439d8c60",
+  "prototypeSha256": "85a8b971d582b099c54694c16eeb519122caab8cd24603be47ae7202f230d972",
+  "results": {
+    "nodeTests": 1940,
+    "nodeTestFiles": 222,
+    "nodeFailures": 0,
+    "pythonValidations": 24,
+    "pythonFailures": 0,
+    "webBuilds": 1,
+    "standalonePages": 6,
+    "newAssetHashChecks": 40,
+    "webRuntimeModuleChecks": 10,
+    "webInterfaceSourceChecks": 2,
+    "gallerySelections": 20,
+    "projectionRoundTrips": 2,
+    "bundledDestinationChecks": 297,
+    "preservedHistoricalDestinations": 279,
+    "newDestinations": 18,
+    "nativePropScenes": 12,
+    "nativeEnemyScenes": 2,
+    "nativeScenes": 14,
+    "nativePropInteractions": 12,
+    "runtimeAuditTransitions": 27,
+    "previewConditions": 5,
+    "propPixelComparisonsWithV164": 48,
+    "enemyPixelComparisonsWithV164": 22,
+    "pixelComparisonsWithV164": 70,
+    "pixelComparisonsIdentical": true,
+    "historicalFileHashChecks": 141,
+    "genericProjectionDefaultChanges": 4,
+    "originalImageAndPromptChecks": 14,
+    "orderedReferenceByteChecks": 35
+  },
+  "generation": {
+    "toolCalls": 14,
+    "generatedOutputs": 14,
+    "blockedOutputs": 0,
+    "technicalFailures": 0,
+    "newSelectedPngs": 10,
+    "newRuntimePngs": 10,
+    "notSelectedAfterQa": 4,
+    "pendingReviewOutputs": 0
+  },
+  "accounting": {
+    "newPngs": 10,
+    "newSubjects": 2,
+    "newGameplayIdentities": 0,
+    "catalogEntries": 244,
+    "catalogUniquePngs": 231,
+    "subjects": 174,
+    "runtimeEligibleEntries": 236,
+    "inspectionOnlyEntries": 7,
+    "briefingEntries": 1,
+    "routedEntries": 243,
+    "assetPngs": 809,
+    "interactivePropStates": 4,
+    "characterViews": 6,
+    "enemyIdentitiesWithIndividualThreeQuarter": 40,
+    "enemyIdentities": 94,
+    "enemyIdentitiesStillMissingIndividualThreeQuarter": 54
+  },
+  "evidence": [
+    {
+      "path": "docs/art/v165/build-validation.json",
+      "sha256": "a9cadee2b5abf9386c3edfb99686534e2fd83331bbd5a30ea8522d88979b1d01"
+    },
+    {
+      "path": "docs/art/v165/character-reference-review.json",
+      "sha256": "ee1b472d19395829db33c439c505ea9416ad092c2b2adb0c85aabf4b60db547f"
+    },
+    {
+      "path": "docs/art/v165/character-reference-review.md",
+      "sha256": "ff7c87c3f7887793f061982b3148cf4c4a296aa8894e03a97dd6e053beee0c50"
+    },
+    {
+      "path": "docs/art/v165/documentation-link-check.json",
+      "sha256": "43ae34ec4452f6125366124cc9285257c626e182f62c5251ddcb2c028e7bba94"
+    },
+    {
+      "path": "docs/art/v165/enemy-alpha-review.png",
+      "sha256": "5d69c444d63dac7b57af7366eabcc13e4b2eaf22ee8e032a0e127c734dd9a563"
+    },
+    {
+      "path": "docs/art/v165/enemy-placements.json",
+      "sha256": "d679b75831b3ef721aca6b455c8c976e68cf2a89da0b42ddb48b64e06d2af5ce"
+    },
+    {
+      "path": "docs/art/v165/enemy-pose-review.png",
+      "sha256": "f0a3844db6e02347c63125a25d021d8ff469a0bb6f0e3d32381f09d8ef850b7b"
+    },
+    {
+      "path": "docs/art/v165/enemy-runtime-review.json",
+      "sha256": "7235d10da5933b897e5c17caf2a08aecd9a7ca154e100f2f81e3f2771c1d1ae7"
+    },
+    {
+      "path": "docs/art/v165/enemy-salvage-east.png",
+      "sha256": "a089838ba11a83c89f1b7c06fda34671c31b68eabaa359355858fced87ac5abb"
+    },
+    {
+      "path": "docs/art/v165/enemy-salvage-west.png",
+      "sha256": "f5d1efbd9b24538001887e40521aa7561c0db1bfea05b71e643b4998b9a740f5"
+    },
+    {
+      "path": "docs/art/v165/gallery-dom-checks.json",
+      "sha256": "4c003dba853c75c88cec1b250ba71abab1091e49fe382e6d8f06a01a3ac38068"
+    },
+    {
+      "path": "docs/art/v165/gallery-oblique-narrow.png",
+      "sha256": "1d309a58fca3bedd9cada9571b0a4466c5ede9bb5f6949d1680a96b116dd74db"
+    },
+    {
+      "path": "docs/art/v165/gallery-oblique.png",
+      "sha256": "e5c6bb86be2084562dd805e5c78f239173cd9783b55529db7cf4b4b434673f80"
+    },
+    {
+      "path": "docs/art/v165/gallery-visual-review.json",
+      "sha256": "b29f4089956415af62caf52b6ce8e8d04947d5b4b353425469b96d8402999d66"
+    },
+    {
+      "path": "docs/art/v165/historical-pins.json",
+      "sha256": "a0ae7cdc65134183398ce84124bb96a8b430ca99b18e42d3499c284ff899a320"
+    },
+    {
+      "path": "docs/art/v165/independent-enemy-art-review.json",
+      "sha256": "ef36cffa91271de7f7000843907073df483fbd80f3a2a199797622b0194c83a4"
+    },
+    {
+      "path": "docs/art/v165/independent-enemy-art-review.md",
+      "sha256": "d4f7712bd7ca64baa700a3a111cc0dc7fcb2a17683688dbaeddcbdf8b3b0fecb"
+    },
+    {
+      "path": "docs/art/v165/independent-prop-art-review.json",
+      "sha256": "7921e05de9d0af617f9bd1690f2acbcf9ee3ee733adb19a1ff278f872b3236d0"
+    },
+    {
+      "path": "docs/art/v165/independent-prop-art-review.md",
+      "sha256": "d5db44725a833d2619db960091d1bc2f6fc58f9628a9c2e1e8026b5ef57362bb"
+    },
+    {
+      "path": "docs/art/v165/interactive-props-choice-preview.png",
+      "sha256": "7de388a1d05228d3581103a32f6909886742a865f84cf118bbe955000239a1cb"
+    },
+    {
+      "path": "docs/art/v165/interactive-props-extract.png",
+      "sha256": "13c29889f9b7df71bcc68d1c550304177d6f2f5202c7360616c2a35db4ac8931"
+    },
+    {
+      "path": "docs/art/v165/interactive-props-runtime-review.json",
+      "sha256": "6be0b5fea057246a0bbf06f46b44423341fc9f28c6bdf0097fb2589c95a2a9f4"
+    },
+    {
+      "path": "docs/art/v165/interactive-props-runtime-review.md",
+      "sha256": "bd971c4e81bac5dc1fe1b4adc5f4fd2f19e6429084b929185587e1abb91a5bc3"
+    },
+    {
+      "path": "docs/art/v165/interactive-props-salvage.png",
+      "sha256": "183c191d0d4baed7ffb4bfb8fec6d4c33e4a91eee83e013d1741b80f5529c5f1"
+    },
+    {
+      "path": "docs/art/v165/interactive-props-survival.png",
+      "sha256": "2f6ba27e005c21c8a30baf2eeafe9c716a999fd5884fa80de7b206a3a15db24e"
+    },
+    {
+      "path": "docs/art/v165/medical-alpha-native-probe.json",
+      "sha256": "8561a7e75cf9c8418039bf73fd0a7dc84d0d98b695bf9d9d927c92c7e41f38bb"
+    },
+    {
+      "path": "docs/art/v165/medical-alpha-native-probe.png",
+      "sha256": "811505e3301a819ebb2d9ff66e6c14a25e301812d8ef10592509672a48176cf6"
+    },
+    {
+      "path": "docs/art/v165/navigation-bundled.json",
+      "sha256": "dfc5e647b75ce64977e3358b08a410c50e80b0c0aa83b7f22c81693ef69636a2"
+    },
+    {
+      "path": "docs/art/v165/node-validation.json",
+      "sha256": "ccef1bf099ecab73678c4148fe40d86fb7edbd38c3b17614cc5a1a3f04ab63c5"
+    },
+    {
+      "path": "docs/art/v165/placement-pairs.png",
+      "sha256": "679f59d5358fa6413df503b4dc68344e8592313a73266338549ac2081176c14f"
+    },
+    {
+      "path": "docs/art/v165/prop-candidate-audit.json",
+      "sha256": "8bb1eaa27649e8d02b8c894e49932f4b82a5f22ea21192d7f0012e1c83f218eb"
+    },
+    {
+      "path": "docs/art/v165/prop-placements.json",
+      "sha256": "0c306d0d2c7728fa945697faf80e6a5fde39108e06bd9255b92bc1a760f9624f"
+    },
+    {
+      "path": "docs/art/v165/python-validation.json",
+      "sha256": "0d7495cf6dd02a46152be6e19c86273f073f35d0ced1c494acf6c6de75b39b31"
+    },
+    {
+      "path": "docs/art/v165/reference-provenance.json",
+      "sha256": "80651a6a757f1ce6fff2744e3cad462067d185d0ebb905e4504adf44f601fb55"
+    },
+    {
+      "path": "docs/art/v165/root-final-visual-review.json",
+      "sha256": "507c779e1029048a1a3b821ee80422bb9b6d5865a7fdc641e0826847f6b370fd"
+    },
+    {
+      "path": "docs/art/v165/runtime-audit-current.json",
+      "sha256": "8693d3a6e656650b82ecc391b7bf570128390a4dc43c1d42c19bae91bd5b09b3"
+    },
+    {
+      "path": "docs/art/v165/runtime-independent-review.json",
+      "sha256": "4f99b1efd265d87c3e32502d4daeb52b6f2e7536b7a3d8dd8830124cb7b9f124"
+    },
+    {
+      "path": "docs/art/v165/selection-review.json",
+      "sha256": "bd37bbf0cbcdf2e2416ccbb42100e1c94e9760d3588aeb5e618209357af1a2ea"
+    },
+    {
+      "path": "docs/art/v165/source-output-verification.json",
+      "sha256": "75146fa9935e03b20a591d2c729e2e9585e8ed090557c34752fc89d5b094cfa9"
+    },
+    {
+      "path": "docs/art/v165/source-screening.json",
+      "sha256": "e533eb3f51fc219830a5ba805b22edf11f72e064b889625642aab20da470ed7f"
+    },
+    {
+      "path": "data/individual-sprites-v165.json",
+      "sha256": "1b046196c5db04ee6b264740789006cae2e725d59a1eefc678795d7c9d8855ee"
+    },
+    {
+      "path": "data/generation-individual-sprites-v165.json",
+      "sha256": "b468f72c717bb190cc1751d0c73d0418991eef89d1f0cbdb5b0638558e0e9cab"
+    },
+    {
+      "path": "data/art-runtime-reconciliation.v165.json",
+      "sha256": "ab2808793a061af2e59e5ce3345b48924148312ab90c35504a7b2e1bbff0f390"
+    }
+  ],
+  "limits": [
+    "Native Canvas and declared DOM fixtures; no browser/device playthrough, frame-timing benchmark or public-site deployment.",
+    "Native mission scenes use real plans with prepared actor positions and selected rendering passes. Real state transitions and pool gates are checked separately; staged encounters are not automatic encounter recordings.",
+    "Pixel equality covers70 named historical/loading/error/invalid cases against the V164 baseline. The two revised current dorsals intentionally differ.",
+    "Four fixed prop state views and six character views do not imply complete turnarounds, locomotion, attacks or a frame-perfect hinge animation.",
+    "Support anchors, useful display heights and requested camera elevation are technical presentation choices, not canonical dimensions or calibrated3D geometry. Field-case open pose remains slightly more frontal with0.981285px residual contact drift.",
+    "Reference gaps remain at back, soles and fine costume details. All adaptations remain GENERATED_REVIEW_PENDING with artisticallyApproved false; technical acceptance is not1:1 certification.",
+    "ORI prop designs already exist in the game. Third-party reference images are recorded by URLs and hashes only; primary production concepts and secondary hosted gameplay captures remain distinguished.",
+    "The ranged fr_dd_cultist keeps its shared historical dorsal and mechanics. New Lethe projections and corrected dorsal apply only to the contact role.",
+    "The central refusal registry remains an explicitly recorded local snapshot, with no live synchronization claimed.",
+    "Temporary build copies were deleted only after complete byte/hash and navigation verification; source, build scripts and evidence remain. Local success does not by itself attest hosted CI completion."
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "version": 165,
+  "scope": "Four received state PNGs and placement pairs approved by root after native alpha/placement inspection; full mission proof follows.",
+  "entries": [
+    {
+      "id": "prop_evolution_chest__three_quarter_closed",
+      "subjectId": "prop_evolution_chest",
+      "propState": "closed",
+      "inputPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-37871b23-e350-4426-98d7-2256a8f33f4a.png",
+      "exportPath": "assets/props/individual_v165/prop_evolution_chest__three_quarter_closed.png",
+      "sha256": "eecd48a047a1558ba05cef2989958cfe5d9c6f7df2bf8a7a0f3d578d0d8af42c",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        120,
+        216,
+        1145,
+        1027
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBoundsByThreshold": {
+        "1": [
+          0,
+          31,
+          1240,
+          1230
+        ],
+        "4": [
+          118,
+          214,
+          1147,
+          1029
+        ],
+        "8": [
+          120,
+          215,
+          1146,
+          1028
+        ],
+        "16": [
+          120,
+          216,
+          1146,
+          1027
+        ],
+        "32": [
+          120,
+          216,
+          1145,
+          1027
+        ],
+        "64": [
+          121,
+          216,
+          1145,
+          1027
+        ],
+        "128": [
+          121,
+          217,
+          1145,
+          1027
+        ],
+        "224": [
+          122,
+          217,
+          1144,
+          1026
+        ]
+      },
+      "backgroundProbes": [
+        {
+          "name": "left",
+          "box": [
+            0,
+            0,
+            110,
+            1254
+          ],
+          "maxAlpha": 1,
+          "meanAlpha": 0.0007684500507467015,
+          "nonzeroPixels": 106
+        },
+        {
+          "name": "right",
+          "box": [
+            1160,
+            0,
+            1254,
+            1254
+          ],
+          "maxAlpha": 1,
+          "meanAlpha": 0.0023923444976076554,
+          "nonzeroPixels": 282
+        },
+        {
+          "name": "top",
+          "box": [
+            0,
+            0,
+            1254,
+            200
+          ],
+          "maxAlpha": 1,
+          "meanAlpha": 0.000386762360446571,
+          "nonzeroPixels": 97
+        },
+        {
+          "name": "bottom",
+          "box": [
+            0,
+            1050,
+            1254,
+            1254
+          ],
+          "maxAlpha": 1,
+          "meanAlpha": 0.005574319041811302,
+          "nonzeroPixels": 1426
+        }
+      ],
+      "drawWidth": 44.04292682926829,
+      "usefulWidthPx": 36,
+      "anchorPx": [
+        600,
+        822
+      ],
+      "anchor": [
+        0.4784688995215311,
+        0.6555023923444976
+      ],
+      "frontShellContactsPx": [
+        [
+          350,
+          1025
+        ],
+        [
+          1060,
+          951
+        ]
+      ],
+      "estimatedRearLeftShellContactPx": [
+        140,
+        693
+      ],
+      "frontContactMidpointPx": [
+        705,
+        988
+      ],
+      "anchorMethod": "Front shell midpoint minus half the estimated left-side ground-depth vector (front-left minus rear-left). A visual 2D placement estimate, not 3D calibration. Latches excluded.",
+      "contactUncertaintySourcePx": 12,
+      "verdict": "accepted_by_root_for_integration_with_documented_limits",
+      "observedIdentity": [
+        "Two ochre lid bands, not the blue archive identity",
+        "Two longitudinal lid ribs",
+        "Four metal corner plates",
+        "Two front latches",
+        "Worn olive body, metal fasteners and base fully in frame"
+      ],
+      "limitations": [
+        "Single static pose; no hinge transition frames",
+        "Camera judged visually oblique; exact optical elevation not certified",
+        "Sparse distant alpha1 pixels remain; measured exterior probes show no opaque halo",
+        "Open pair and scene alignment remain to be checked"
+      ],
+      "imageEditingPerformed": false,
+      "placementApprovedByRoot": true
+    },
+    {
+      "id": "prop_evolution_chest__three_quarter_open",
+      "subjectId": "prop_evolution_chest",
+      "propState": "open",
+      "inputPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-d88d6546-8c24-4057-8f1b-8f7b5b260f81.png",
+      "exportPath": "assets/props/individual_v165/prop_evolution_chest__three_quarter_open.png",
+      "sha256": "5aef74f2c02c8cea41a37c4768bd9d9f3a6235616040da723498045cf5df111b",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alphaBounds32": [
+        151,
+        62,
+        1100,
+        1156
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "anchorPx": [
+        584.1549295774648,
+        968.5211267605634
+      ],
+      "anchor": [
+        0.46583327717501183,
+        0.7723453961408002
+      ],
+      "drawWidth": 47.02327526132404,
+      "usefulWidthPx": 35.58619475518063,
+      "frontShellContactsPx": [
+        [
+          350,
+          1155
+        ],
+        [
+          1015,
+          1093
+        ]
+      ],
+      "contactUncertaintySourcePx": 12,
+      "observedIdentity": [
+        "Two empty foam cavities",
+        "Two hinges",
+        "Ochre identity retained",
+        "Raised complete lid; no new contents"
+      ],
+      "limitations": [
+        "Uniform scale correction 710/665 matches shell span; slight front edge slope variation leaves contact Y residuals +/-0.1371 game pixels",
+        "Not a frame-perfect hinge animation"
+      ],
+      "imageEditingPerformed": false,
+      "verdict": "accepted_by_root_for_integration_with_documented_limits",
+      "placementApprovedByRoot": true,
+      "anchorMethod": "Closed: estimated center of projected ground footprint from front shell contacts and rear-left corner. Open: match the transformed midpoint of the same front shell contacts after uniform scale normalization; slight pose differences remain."
+    },
+    {
+      "id": "prop_field_case__three_quarter_closed",
+      "subjectId": "prop_field_case",
+      "propState": "closed",
+      "inputPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-96bf89b1-2086-4d2a-9d9a-abd0830d99f0.png",
+      "exportPath": "assets/props/individual_v165/prop_field_case__three_quarter_closed.png",
+      "sha256": "c46490e29f4d9ddf1016c6bce9aa1ebf69a403f1861a49f806604e2f50290e75",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaBounds32": [
+        92,
+        139,
+        1453,
+        867
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "anchorPx": [
+        727.5,
+        626
+      ],
+      "anchor": [
+        0.4736328125,
+        0.611328125
+      ],
+      "drawWidth": 37.24320352681852,
+      "usefulWidthPx": 33.00000000000001,
+      "frontShellContactsPx": [
+        [
+          340,
+          865
+        ],
+        [
+          1340,
+          737
+        ]
+      ],
+      "contactUncertaintySourcePx": 12,
+      "observedIdentity": [
+        "Worn olive hard shell",
+        "Blue lid band and white cross",
+        "Two front latches and black handle",
+        "Lid reinforcement bands and ribbed end panels"
+      ],
+      "limitations": [
+        "Alpha maximum254; near-opaque body",
+        "RGB halo in the source preview is not an opaque game halo: unchanged source passed native composition at nominal scale and x8",
+        "Ground center is a visual 2D estimate"
+      ],
+      "imageEditingPerformed": false,
+      "verdict": "accepted_by_root_for_integration_with_documented_limits",
+      "estimatedRearLeftShellContactPx": [
+        115,
+        515
+      ],
+      "anchorMethod": "Closed: estimated center of projected ground footprint from front shell contacts and rear-left corner. Open: match the transformed midpoint of the same front shell contacts after uniform scale normalization; slight pose differences remain.",
+      "placementApprovedByRoot": true
+    },
+    {
+      "id": "prop_field_case__three_quarter_open",
+      "subjectId": "prop_field_case",
+      "propState": "open",
+      "inputPath": "/workspace/scratch/2169bfb9f440/generated_images/exec-19348e6b-5df5-467b-bdbb-3070c442a7f2.png",
+      "exportPath": "assets/props/individual_v165/prop_field_case__three_quarter_open.png",
+      "sha256": "f7a1e0faa8618f557d3016ed7d4e4c30a9ca0dca267767d1f7dad560b277d6cb",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaBounds32": [
+        220,
+        31,
+        1321,
+        947
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "anchorPx": [
+        694.375,
+        762.25
+      ],
+      "anchor": [
+        0.4520670572916667,
+        0.744384765625
+      ],
+      "drawWidth": 43.81553356096297,
+      "usefulWidthPx": 31.40683753295588,
+      "frontShellContactsPx": [
+        [
+          365,
+          931
+        ],
+        [
+          1215,
+          891
+        ]
+      ],
+      "contactUncertaintySourcePx": 12,
+      "observedIdentity": [
+        "Three strapped rows of bandages on the left; no certified six-roll count",
+        "Three silver packets at center",
+        "Two rolls at right",
+        "Cyan tube and cable inside lid",
+        "Two hinges, same shell type, handle and front latches"
+      ],
+      "limitations": [
+        "Open view is slightly more frontal than closed; no exact camera or pixel-identical body claim",
+        "Uniform scale1000/850 matches front shell span; contact Y residuals +/-0.9817 game pixels",
+        "Alpha maximum254; source RGB preview must not be interpreted without alpha"
+      ],
+      "imageEditingPerformed": false,
+      "verdict": "accepted_by_root_for_integration_with_documented_limits",
+      "anchorMethod": "Closed: estimated center of projected ground footprint from front shell contacts and rear-left corner. Open: match the transformed midpoint of the same front shell contacts after uniform scale normalization; slight pose differences remain.",
+      "placementApprovedByRoot": true
+    }
+  ],
+  "generationCallsByReviewer": 0,
+  "approvedByRoot": true,
+  "pairs": [
+    {
+      "subjectId": "prop_evolution_chest",
+      "uniformScaleRatio": 1.0676691729323309,
+      "contactsGamePx": [
+        [
+          [
+            -8.780487804878048,
+            7.129756097560975
+          ],
+          [
+            16.156097560975606,
+            4.530731707317073
+          ]
+        ],
+        [
+          [
+            -8.78048780487805,
+            6.992701265358516
+          ],
+          [
+            16.156097560975606,
+            4.667786539519528
+          ]
+        ]
+      ],
+      "contactDeltasGamePx": [
+        [
+          -1.7763568394002505e-15,
+          -0.13705483220245895
+        ],
+        [
+          0.0,
+          0.1370548322024554
+        ]
+      ],
+      "maximumAllowedContactDriftGamePx": 0.2,
+      "pixelIdenticalBodiesClaimed": false,
+      "exactCameraCalibrationClaimed": false
+    },
+    {
+      "subjectId": "prop_field_case",
+      "uniformScaleRatio": 1.1764705882352942,
+      "contactsGamePx": [
+        [
+          [
+            -9.395664952241,
+            5.795003673769288
+          ],
+          [
+            14.851212343864807,
+            2.691403379867744
+          ]
+        ],
+        [
+          [
+            -9.395664952241,
+            4.813718286726888
+          ],
+          [
+            14.851212343864809,
+            3.6726887669101447
+          ]
+        ]
+      ],
+      "contactDeltasGamePx": [
+        [
+          0.0,
+          -0.9812853870423996
+        ],
+        [
+          1.7763568394002505e-15,
+          0.9812853870424005
+        ]
+      ],
+      "maximumAllowedContactDriftGamePx": 1.1,
+      "pixelIdenticalBodiesClaimed": false,
+      "exactCameraCalibrationClaimed": false
+    }
+  ],
+  "rootApproval": "Root inspected placement-pairs.png, medical-alpha-native-probe.png and the measurements; accepted all four PNGs and the medical-case residual contact drift +/-0.9813 game pixels with a documented slight camera difference. No further generation for this limit."
+}

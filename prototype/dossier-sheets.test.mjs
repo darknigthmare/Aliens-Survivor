@@ -32,6 +32,8 @@ test("une fiche par identifiant atteignable, classée et sous le plafond du prof
   for (const id of Object.keys(WEAPON_DEFS)) assert.ok(dossierSheet("weapon:" + id) && dossierSheet("evolution:" + id), id);
   for (const id of Object.keys(MISSION_DEFS)) {
     if (id === ENDLESS_MISSION) continue; // Infini ne décerne que du score, aucun Dossier.
+    // v1.42 (BL-LORE-23) : cartes fermées sans fiche pour l'instant ; les décomptes v1.26 à v1.31 sont verrouillés.
+    if (id.startsWith("mission_carte_")) { assert.equal(dossierSheet("place:" + id), null, id); continue; }
     assert.ok(dossierSheet("place:" + id), id);
   }
   assert.equal(dossierSheet("place:" + ENDLESS_MISSION), null);

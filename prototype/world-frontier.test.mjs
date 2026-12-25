@@ -6,6 +6,7 @@ import {advanceCareer,careerFinished,careerGoal,careerReady,canContinue,missionC
 import {frontierEnding,frontierMeter,frontierPoints,frontierLog,nearbyFrontier,frequencyWindow,
   holdDuration,stepFrontier,RADIO_SITES} from "./world-frontier.mjs";
 import {drawFrontier} from "./world-frontier-art.mjs";
+import {chooseHorde} from "./world-horde.mjs";
 import {fifthDebrief,frontierTour} from "../scripts/sim_frontier_v140.mjs";
 
 // Cache immutable snapshots obtained through commands, then isolate edge cases
@@ -35,7 +36,7 @@ function call(s,id){
   assert.ok(reload(s));
 }
 function until(s,n,hz=60){
-  for(let i=0;i<n;i++)stepWorld(world,s,{},1/hz);
+  for(let i=0;i<n;i++){stepWorld(world,s,{},1/hz);while(s.horde?.offers.length)chooseHorde(s,0);} // BL-LORE-18 : prendre la carte de niveau, sinon le monde attend.
 }
 function connect(s,id){
   call(s,"relay");call(s,id);
@@ -242,6 +243,7 @@ for(const hz of [30,60])test("a blackout and a lost sortie still allow a solo ex
       }
       const scale=1/Math.max(7/hz,d);
       stepWorld(world,s,{x:dx*scale,y:dy*scale,sprint:true},1/hz);
+      while(s.horde?.offers.length)chooseHorde(s,0); // BL-LORE-18 : prendre la carte de niveau, sinon le monde attend.
       assert.equal(s.result,"playing","Failed at "+s.time);
     }
     assert.fail("Blocked on way to "+x+","+y);
