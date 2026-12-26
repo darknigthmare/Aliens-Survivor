@@ -13,6 +13,49 @@ function panel(g,fill,x,y,w,h,r=.1){
   strut(g,"#ffffed80",.018,x+.06,y+r,x+r,y+.04,x+w-r,y+.04);
 }
 
+function berthCanopy(g,p,reduced){
+  // The head hinge stays on the rim. Project the height of the raised lid
+  // toward screen north, independently of the berth's floor orientation.
+  const project=(x,y)=>{const h=(x+1.25)*.29;return [x-Math.sin(p.heading)*h,y-Math.cos(p.heading)*h]};
+  const move=(x,y)=>g.moveTo(...project(x,y)),line=(x,y)=>g.lineTo(...project(x,y));
+  const curve=(a,b,c,d,e,f)=>g.bezierCurveTo(...project(a,b),...project(c,d),...project(e,f));
+  const outline=()=>{
+    g.beginPath();move(-1.25,-.28);curve(-1.18,-.51,-.82,-.64,-.42,-.64);
+    line(.65,-.59);curve(.92,-.55,1.15,-.4,1.19,-.18);
+    curve(1.23,.1,.98,.44,.69,.49);line(-.43,.57);
+    curve(-.82,.57,-1.16,.41,-1.25,.25);g.closePath();
+  };
+  // A soft contact shadow and cool edge distinguish the raised acrylic
+  // from the pale mattress instead of making it read as a solid door.
+  const c=Math.cos(p.heading),s=Math.sin(p.heading);
+  g.save();g.translate(.06*c+.085*s,-.06*s+.085*c);outline();g.fillStyle="#364a4911";g.fill();g.restore();
+  outline();
+  const clear=g.createLinearGradient(-1.1,-.65,1.15,.42);
+  clear.addColorStop(0,"#a6d9db42");clear.addColorStop(.22,"#f6fff51e");
+  clear.addColorStop(.58,"#e8ffff08");clear.addColorStop(1,"#91c7ce31");
+  g.fillStyle=clear;g.fill();g.strokeStyle="#6c929285";g.lineWidth=.024;g.stroke();
+  g.save();outline();g.clip();
+  const specular=g.createLinearGradient(-.7,-.7,.7,.7);
+  specular.addColorStop(0,"#e5ffff00");specular.addColorStop(.24,"#f5fff32e");
+  specular.addColorStop(.3,"#fdfffbaa");specular.addColorStop(.34,"#c9efef19");
+  specular.addColorStop(.6,"#ffffff00");specular.addColorStop(1,"#98c9d815");
+  rect(g,specular,-2,-2,4,4);
+  for(let i=0;i<(reduced?0:12);i++){
+    const x=-1.05+(i*17%21)*.095,y=-.43+(i*13%17)*.048;
+    const [u,v]=project(x,y),r=.012+(i%3)*.005;
+    disk(g,"#c2e0d124",u+.009,v+.012,r*1.35);disk(g,"#faffee65",u,v,r);
+  }
+  g.restore();
+  g.strokeStyle="#f5fff0c9";g.lineWidth=.026;
+  g.beginPath();move(-1.22,-.28);curve(-1.14,-.49,-.8,-.6,-.42,-.6);line(.65,-.55);g.stroke();
+  g.strokeStyle="#def9eb9c";g.lineWidth=.016;
+  g.beginPath();move(-.33,.52);line(.69,.44);curve(.94,.39,1.16,.08,1.14,-.18);g.stroke();
+  for(const a of [-1,1]){
+    panel(g,"#899b86",-1.3,a*.32-.065,.19,.13,.035);
+    disk(g,"#dce4c9",-1.21,a*.32,.043);disk(g,"#62776a",-1.21,a*.32,.018);
+  }
+}
+
 export function drawHabitatDeck(g,z,c){
   if(!habitatDeck(z.id))return false;
   g.save();
@@ -62,7 +105,7 @@ export function drawHabitatDeck(g,z,c){
 
 // Original overhead fittings drawn after observing Alien production stills
 // 020 / 061 (berths) and 003 (mess). No film pixels enter the renderer.
-export function drawHabitatFitting(g,p){
+export function drawHabitatFitting(g,p,reduced=false){
   if(!["nostromo-berth","nostromo-mess"].includes(p.model))return false;
   g.save();g.translate(p.x,p.y);
   if(p.model==="nostromo-berth"){
@@ -73,15 +116,18 @@ export function drawHabitatFitting(g,p){
     panel(g,"#687b70",-.92,-.45,2.02,.9,.29);
     panel(g,"#e5e3cb",-.82,-.375,1.84,.75,.23);
     panel(g,"#f7f3d9",-.78,-.31,.43,.62,.15);
+    const recess=g.createLinearGradient(0,-.4,0,.4);
+    recess.addColorStop(0,"#52635765");recess.addColorStop(.16,"#6f7a5015");
+    recess.addColorStop(.72,"#faf4ce16");recess.addColorStop(1,"#4a635758");
+    panel(g,recess,-.81,-.37,1.82,.74,.22);
+    for(let i=0;i<5;i++)strut(g,"#808c7338",.012,-.19+i*.21,-.3,-.17+i*.21,.3);
     for(const a of [-1,1]){
       strut(g,"#fafbed",.09,-1.03,.5*a,-.67,.57*a,1.05,.51*a,1.25,.34*a);
       strut(g,"#b1c5bb7a",.035,-1.1,.46*a,-.52,.68*a,.69,.66*a,1.14,.42*a);
       strut(g,"#f8ffffb3",.028,-1.06,.5*a,-.55,.72*a,.5,.72*a);
       panel(g,"#748c80",-.91,.46*a-.05,.14,.1,.025);
     }
-    // Narrow, raised transparent lids stay visibly hinged at the head end.
-    g.fillStyle="#cfefed19";g.beginPath();g.ellipse(-.25,-.15,1.12,.53,0,0,Math.PI*2);g.fill();
-    strut(g,"#f4fcf2",.035,-1.31,-.34,-1.17,-.55,-.62,-.69,.2,-.68,.7,-.5);
+    berthCanopy(g,p,reduced);
     panel(g,"#dce1cb",-1.34,-.24,.32,.48,.06);
     rect(g,"#344e43",-1.27,-.15,.16,.17);rect(g,"#c4b87b",-1.26,.08,.07,.07);
     rect(g,"#fafaea",1.25,-.21,.11,.42);rect(g,"#819186",1.29,-.15,.04,.3);

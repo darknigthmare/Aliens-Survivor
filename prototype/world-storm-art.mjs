@@ -3,6 +3,7 @@
 const TAU=Math.PI*2;
 import {paintPools} from "./world-imprints.mjs";
 import {TRANSPORT_DETAILS} from "./world-transport-art.mjs";
+import {projectTransport,transportDirection,transportIsPresented} from "./world-transport-views.mjs";
 export {contactTrail as vehicleWake} from "./world-imprints.mjs";
 const lit=(p,c,d)=>p.x>c.x-d&&p.x<c.x+c.w+d&&p.y>c.y-d&&p.y<c.y+c.h+d;
 function line(ctx,x,y,u,v){
@@ -61,7 +62,7 @@ export function drawWetGround(ctx,scenery,c,sky){
 
 export function drawVehicleGround(ctx,v,sky){
   const loader=v.kind==="loader",ship=v.kind==="dropship";
-  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.heading);
+  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(transportIsPresented(v)?transportDirection(v.heading)*Math.PI/4:v.heading);
   if(ship&&v.airborne){
     ctx.strokeStyle="#b6dadd";ctx.lineWidth=.22;
     for(const side of [-1,1])for(let i=0;i<3;i++){
@@ -92,9 +93,11 @@ export function drawVehicleGround(ctx,v,sky){
 export function drawRunningLights(ctx,v,active,sky){
   const loader=v.kind==="loader",ship=v.kind==="dropship";
   const cos=Math.cos(v.heading),sin=Math.sin(v.heading);
-  const x=loader?-.89:ship?-4.1:-4.24,y=loader?.64:ship?4.8:1.08;
+  const projected=transportIsPresented(v);
+  const x=loader?-.89:ship?projected?4.4:-4.1:projected?-4.4:-4.24,y=loader?.64:ship?projected?5.05:4.8:projected?1.27:1.08;
   for(const side of [-1,1]){
-    const dx=v.x+cos*x-sin*y*side,dy=v.y+sin*x+cos*y*side;
+    const p=projected?projectTransport(v,x,y*side,ship?2.74:1.52):{x:cos*x-sin*y*side,y:sin*x+cos*y*side};
+    const dx=v.x+p.x,dy=v.y+p.y;
     const tint=ship?side>0?"#95ebc6":"#ff8b67":loader?"#ffc873":"#ff845f";
     const intensity=active?.9:.47,radius=loader?.108:ship?.211:.158;
     if(active&&!v.airborne)sheen(ctx,dx,dy,loader?.61:1.1,tint,.11+.22*sky.rain,sky.t);
@@ -106,7 +109,8 @@ export function drawRunningLights(ctx,v,active,sky){
       ctx.globalAlpha=1;
       lamp(ctx,dx,dy,"#fff4d4",radius*.52);
       if(!loader&&!ship){
-        const hx=v.x+4.19*cos-.91*side*sin,hy=v.y+4.19*sin+.91*side*cos;
+        const head=projected?projectTransport(v,4.49,1.12*side,.97):{x:4.19*cos-.91*side*sin,y:4.19*sin+.91*side*cos};
+        const hx=v.x+head.x,hy=v.y+head.y;
         lamp(ctx,hx,hy,"#eefbdf",.17);
       }
     }

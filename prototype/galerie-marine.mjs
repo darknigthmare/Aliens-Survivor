@@ -3,11 +3,16 @@ import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {bindFullscreen} from "./display-mode.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
 import {fillCrewSelect} from "./smartgun-crew.mjs";
+import {NOSTROMO_COSTUMES,marineAppearanceId,nostromoCostumePreference,setNostromoCostume} from "./marine-appearance.mjs";
 prepareOfflineNavigation();
 const $=id=>document.getElementById(id);
 const embedded = window.name === "survivor-armory" && window.parent !== window;
 const back = $("armory-return");
 const scope = document.querySelector(".scope");
+const costume=$("costume");
+for(const [id,value] of Object.entries(NOSTROMO_COSTUMES))costume.add(new Option(value.label,id));
+costume.value=nostromoCostumePreference()||"";
+costume.addEventListener("input",()=>setNostromoCostume(costume.value));
 function leaveInspection() {
   if (embedded) window.parent.postMessage({survivorArmory:"close"}, "*");
   else back.click();
@@ -29,6 +34,7 @@ function syncGalleryCrew() {
     if (preferred==="rain_carradine") crew.value=preferred;
   }
   $("crew-label").hidden = !hasOperators && gear!=="other";
+  $("costume-label").hidden=!["weapon_nostromo_incinerator","weapon_cattle_prod"].includes(gear);
 }
 syncGalleryCrew();
 $("gear").addEventListener("input",syncGalleryCrew);
@@ -43,13 +49,15 @@ let playing=!reduced, phase=0, previous=0, elapsed=0;
 function draw(){
   const moving=$("travel").value!=="idle", heading=Number($("angle").value)*Math.PI/180;
   const weaponId=$("gear").value;
-  $("reload-pose-label").hidden=weaponId!=="weapon_f44aa";
-  const reloading=weaponId==="weapon_f44aa" && $("reload-pose").checked;
+  const reloadPose=["weapon_f44aa","weapon_auriga_pistol","weapon_covenant_rifle"].includes(weaponId);
+  $("reload-pose-label").hidden=!reloadPose;
+  const reloading=reloadPose && $("reload-pose").checked;
   $("action").disabled=weaponId==="other" || reloading;
   const active=!$("action").disabled && $("action").checked;
   const p={marineStride:phase*5,marineHeading:heading,marineTravelHeading:moving?Number($("travel").value)*Math.PI/180:heading,
     marineLastStep:moving?10:-1,marineLastShot:active?10:-1,cooldown:active?300:0,reload:reloading?30:0};
-  const run={tick:10,p,weaponId,crewId:$("crew").value};
+  const run={tick:10,p,weaponId,crewId:$("crew").value,costumeId:costume.value};
+  const appearance=marineAppearanceId(run);
   const pose=marineLayers(run);
   const show=document.querySelector('input[name=part]:checked').value;
   const torsoSide=marineTorsoCellSize(pose.torso);
@@ -59,7 +67,7 @@ function draw(){
     actual.height=torsoSide;
   }
   $("cell-size").textContent=torsoSide===56?"56 × 56 px":"Jambes 56 px / buste 72 px";
-  $("specimen").textContent=$("crew").selectedOptions[0]?.textContent || "Marine colonial";
+  $("specimen").textContent=($("crew").selectedOptions[0]?.textContent || "Marine colonial")+(NOSTROMO_COSTUMES[appearance]?" · Tenue "+NOSTROMO_COSTUMES[appearance].label:"");
   scope.style.setProperty("--orientation", $("angle").value + "deg");
   for(const canvas of [$("large"),actual]){
     const ctx=canvas.getContext("2d"), side=canvas.width;
@@ -68,9 +76,9 @@ function draw(){
     ctx.scale(side/torsoSide,side/torsoSide);
     for(const [part,angle,cell] of [["legs",pose.legAngle,56],["torso",pose.torsoAngle,torsoSide]]){
       if(show!==part&&show!=="all")continue;
-      const im=part === "torso" ? marineTorsoImage(sprites,pose.torso,run.crewId) : marineLegImage(sprites,pose.legs,run.crewId);
+      const im=part === "torso" ? marineTorsoImage(sprites,pose.torso,appearance) : marineLegImage(sprites,pose.legs,appearance);
       if(!im.complete||!im.naturalWidth)continue;
-      drawMarinePart(ctx,im,angle,cell,part==="torso"?crewRecoil(run):0,part,pose[part],run.crewId);
+      drawMarinePart(ctx,im,angle,cell,part==="torso"?crewRecoil(run):0,part,pose[part],appearance);
     }
     ctx.restore();
   }

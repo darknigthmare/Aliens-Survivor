@@ -13,6 +13,32 @@ export const MARINE_UNIFORMS=Object.freeze({
   class_tech:{armoured:true,cloth:"#7b7156",helmet:"#635e48",skin:"#ab8868",mark:"tool"}
 });
 
+// Costume names identify an inspected outfit, not a new playable hero.
+export const NOSTROMO_COSTUMES=Object.freeze({
+  nostromo_dallas:{label:"Dallas · chemise de bord",cloth:"#bbc0ac",trousers:"#7b8276",skin:"#bc9778",hair:"#3d3329",beard:true,patch:true},
+  nostromo_brett:{label:"Brett · chemise à motifs",cloth:"#656d5c",trousers:"#777d6b",skin:"#b38d70",hair:"#5b5140",cap:true,capColour:"#534d3c",floral:true,jacket:true},
+  nostromo_parker:{label:"Parker · tenue de mécanicien",cloth:"#a1a798",trousers:"#67776c",skin:"#724b33",hair:"#27291f",headband:true},
+  nostromo_lambert:{label:"Lambert · veste et combinaison",cloth:"#53605a",trousers:"#969e89",skin:"#c29e80",hair:"#5d4e35",jacket:true,undershirt:"#d6d3bc",longHair:true}
+});
+export const NOSTROMO_COSTUME_KEY="as-nostromo-costume";
+const costumeValue=id=>Object.hasOwn(NOSTROMO_COSTUMES,id)?id:null;
+let preferredCostume=null;
+try{if(typeof localStorage!=="undefined")preferredCostume=costumeValue(localStorage.getItem(NOSTROMO_COSTUME_KEY))}catch{}
+if(typeof addEventListener==="function")addEventListener("storage",event=>{
+  if(event.key===NOSTROMO_COSTUME_KEY)preferredCostume=costumeValue(event.newValue);
+});
+export const nostromoCostumePreference=()=>preferredCostume;
+export function setNostromoCostume(id){
+  preferredCostume=costumeValue(id);
+  try{if(preferredCostume)localStorage.setItem(NOSTROMO_COSTUME_KEY,preferredCostume);else localStorage.removeItem(NOSTROMO_COSTUME_KEY)}catch{}
+}
+export function marineAppearanceId(run){
+  const crew=run.crewId||"marine";
+  if(crew!=="marine"||!["weapon_nostromo_incinerator","weapon_cattle_prod"].includes(run.weaponId))return crew;
+  return costumeValue(run.costumeId)||preferredCostume||(run.weaponId==="weapon_cattle_prod"?"nostromo_brett":"nostromo_dallas");
+}
+const costumeFor=id=>MARINE_UNIFORMS[id]||NOSTROMO_COSTUMES[id];
+
 const line=(g,color,width,...p)=>{
   g.beginPath();g.moveTo(p[0],p[1]);
   for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
@@ -42,15 +68,16 @@ function trouserLayer(image,uniform){
   if(uniform.armoured)return image;
   let variants=legPaints.get(image);
   if(!variants){variants=new Map();legPaints.set(image,variants)}
-  if(variants.has(uniform.cloth))return variants.get(uniform.cloth);
+  const colour=uniform.trousers||uniform.cloth;
+  if(variants.has(colour))return variants.get(colour);
   const c=canvas(256);if(!c)return image;
   const g=c.getContext("2d");
   g.filter="grayscale(1)";g.drawImage(image,0,0,256,256);g.filter="none";
   g.globalCompositeOperation="source-atop";g.globalAlpha=.66;
-  box(g,uniform.cloth,0,0,256,256);g.globalAlpha=1;
+  box(g,colour,0,0,256,256);g.globalAlpha=1;
   // Keep the painted folds, boots and foot positions of all eight gait cells.
   g.globalCompositeOperation="multiply";g.globalAlpha=.28;g.drawImage(image,0,0,256,256);
-  variants.set(uniform.cloth,c);return c;
+  variants.set(colour,c);return c;
 }
 
 function costume(g,u,source){
@@ -112,6 +139,23 @@ function costume(g,u,source){
     line(g,"#c4a78065",1.4,232,260,246,274,260,269);
     line(g,"#1b2420",6,301,205,284,219,297,235);
   }
+  if(u.undershirt){
+    g.beginPath();g.moveTo(286,219);g.lineTo(298,239);g.lineTo(286,273);g.lineTo(274,248);g.closePath();
+    g.fillStyle=u.undershirt;g.fill();line(g,"#f6edd055",1.4,286,221,296,239,285,269);
+  }
+  if(u.floral){
+    g.save();g.beginPath();g.ellipse(263,249,34,48,0,0,Math.PI*2);g.clip();
+    for(let i=0;i<14;i++){
+      const x=234+(i*19%58),y=209+(i*31%79);
+      for(let j=0;j<4;j++)oval(g,i%2?"#a49e686f":"#c4b38d74",x+3.1*Math.cos(j*Math.PI/2),y+3.1*Math.sin(j*Math.PI/2),3.2,1.8);
+      oval(g,"#465d416e",x,y,1.9,1.9);
+    }
+    g.restore();
+  }
+  if(u.patch){
+    oval(g,"#33473e",296,206,11,8);oval(g,"#bda76c",296,206,8,6);
+    line(g,"#ccceb0",2,290,207,296,202,302,207);line(g,"#725840",1.4,291,210,302,210);
+  }
   // Reuse the painting's fold and lighting information as a material shader.
   // It adds no new image export and never changes the source PNG.
   g.save();g.filter="grayscale(1)";g.globalCompositeOperation="soft-light";g.globalAlpha=.48;
@@ -146,20 +190,67 @@ function costume(g,u,source){
   }else{
     const scalp=g.createRadialGradient(306,225,2,309,240,31);
     scalp.addColorStop(0,u.hair);scalp.addColorStop(.65,u.hair);scalp.addColorStop(1,"#292921");
-    oval(g,scalp,309,239,28,30);
+    oval(g,scalp,u.longHair?305:309,239,u.longHair?34:28,u.longHair?37:30);
     for(let i=0;i<48;i++){
       const a=i*2.39996,r=5+23*Math.sqrt(i/48),x=309+r*Math.cos(a),y=239+r*Math.sin(a);
       line(g,i%2?"#d6c69d3d":"#100f1140",.9,x,y,x+3,y+1.6);
     }
     if(u.cap){
-      oval(g,"#3b4839",314,240,31,33);oval(g,fabric(g,"#6e7759",304,218,47),315,238,28,29);
+      oval(g,"#3b4839",314,240,31,33);oval(g,fabric(g,u.capColour||"#6e7759",304,218,47),315,238,28,29);
       oval(g,"#3b4939",343,241,16,23);line(g,"#b5bc9b7a",1.4,332,218,344,220,352,229);
+    }
+    if(u.headband){
+      line(g,"#21444c",9,291,217,310,210,331,219);line(g,"#89aeb2",2,292,214,309,208,328,216);
+      line(g,"#33494b",5,291,217,279,208,276,222);
+    }
+    if(u.beard){
+      line(g,"#473e30",5,332,255,339,260,329,272,317,273);
+      for(let i=0;i<12;i++)line(g,"#766b4b73",1,320+i*1.3,270-i%3,320+i*1.3,273-i%3);
     }
   }
 }
 
 export function drawCarriedWeaponDetails(g,pose,crewId){
-  if(pose.startsWith("m41a")){
+  if(pose.startsWith("auriga_pistol")){
+    // Compact vented shell observed in the Call screen image and prop photo.
+    g.beginPath();g.moveTo(404,232);g.lineTo(447,231);g.lineTo(454,236);g.lineTo(476,237);g.lineTo(484,243);g.lineTo(484,251);g.lineTo(443,254);g.lineTo(412,250);g.closePath();
+    g.fillStyle=fabric(g,"#667681",423,232,58);g.fill();
+    line(g,"#adb8ad",1.8,408,232,444,232,454,237,477,238);
+    box(g,"#292f34",473,239,14,9);box(g,"#889496",473,239,12,1.6);
+    for(let x=452;x<471;x+=4)line(g,"#1b2c33",2,x,235,x,249);
+    line(g,"#24333b",3,410,238,438,238);line(g,"#a0a999",1.2,411,237,437,237);
+    box(g,"#3f505b",406,234,7,17);line(g,"#b4b3a0",1.4,414,249,440,251);
+    g.beginPath();g.ellipse(440,258,10,7,0,0,Math.PI*2);g.strokeStyle="#3c4a4b";g.lineWidth=2;g.stroke();
+    if(pose.endsWith("reload")){box(g,"#2a373b",424,271,17,28);box(g,"#889586",425,272,4,22)}
+    if(pose.endsWith("fire"))muzzle(g,489,244,19);
+  }else if(pose.startsWith("covenant_rifle")){
+    // Bullpup rear magazine, raised optic and perforated barrel shroud.
+    g.beginPath();g.moveTo(350,235);g.lineTo(392,230);g.lineTo(423,234);g.lineTo(455,235);g.lineTo(477,240);g.lineTo(478,254);g.lineTo(432,261);g.lineTo(389,263);g.lineTo(351,258);g.closePath();
+    g.fillStyle=fabric(g,"#4d5e5e",393,232,91);g.fill();
+    line(g,"#aab4a5",1.7,353,236,391,232,424,236,474,241);
+    box(g,"#1a272b",470,239,18,10);box(g,"#7d8c85",472,238,16,2);
+    box(g,"#2d3b3d",487,241,7,7);box(g,"#111c20",492,241,3,7);
+    for(let x=429;x<469;x+=8){box(g,"#111f25",x,238,5,4);box(g,"#9aa59a69",x,244,5,1.2)}
+    box(g,"#16242b",392,221,41,12);box(g,"#748477",395,220,35,3);
+    oval(g,"#111d22",432,227,7,7);oval(g,"#6d8d85",434,227,3,4);
+    line(g,"#253638",3,390,233,437,233);
+    if(!pose.endsWith("reload")){box(g,"#243337",363,258,22,18);for(let y=261;y<275;y+=4)line(g,"#829383",1.2,366,y,382,y)}
+    else {box(g,"#1b2c30",359,279,23,29);for(let y=282;y<305;y+=5)line(g,"#81907f",1.3,361,y,379,y)}
+    box(g,"#36464a",435,257,10,16);box(g,"#929d87",438,258,2,12);
+    if(pose.endsWith("fire"))muzzle(g,496,244,12);
+  }else if(pose.startsWith("nostromo_incinerator")){
+    box(g,"#596762",392,237,103,18);box(g,"#acb7a2",395,237,94,3);
+    for(let x=429;x<486;x+=7)box(g,"#2f4240",x,241,3,9);
+    line(g,"#635f3e",4,403,259,453,259,495,251);line(g,"#d2ba77",1.6,405,259,452,259,495,251);
+    line(g,"#4a4332",5,391,256,378,282,353,292,338,275);
+    box(g,"#c3c4aa",493,238,10,14);box(g,"#343e38",500,241,7,8);
+    if(pose.endsWith("fire"))muzzle(g,504,245,4);
+  }else if(pose.startsWith("cattle_prod")){
+    line(g,"#2b3630",7,379,250,493,250);line(g,"#b8bfaa",3,379,247,493,247);
+    for(let x=388;x<417;x+=5)line(g,"#635c41",4,x,244,x,254);
+    line(g,"#a8b8ac",3,491,247,505,239,505,229);line(g,"#8d9f95",3,491,249,505,257,505,266);
+    if(pose.endsWith("fire")){line(g,"#d0f0ea",1.6,505,230,499,238,510,245,502,255,505,265)}
+  }else if(pose.startsWith("m41a")){
     const dy=crewId==="dwayne_hicks"?-9:0;
     // Separate rifle barrel and underslung grenade-launcher pump.
     box(g,"#262b28",458,241+dy,34,5);box(g,"#747765",460,241+dy,28,1.3);
@@ -189,9 +280,14 @@ export function drawCarriedWeaponDetails(g,pose,crewId){
   }
 }
 
+function muzzle(g,x,y,r){
+  g.beginPath();g.moveTo(x-3,y-3);g.lineTo(x+r*.75,y-r*.32);g.lineTo(x+r*.45,y);g.lineTo(x+r,y+r*.24);g.lineTo(x,y+3);g.closePath();g.fillStyle="#ffca6bd1";g.fill();
+  line(g,"#fff2b7",2,x,y,x+r*.7,y);
+}
+
 const torsoPaints=new WeakMap();
 function torsoLayer(image,uniform,pose,crewId){
-  const weapon=/^m(41a|56|240)/.test(pose)&&!(crewId==="ellen_ripley"&&pose.startsWith("m240"));
+  const weapon=/^(m(41a|56|240)|auriga_pistol|covenant_rifle|nostromo_incinerator|cattle_prod)/.test(pose)&&!(crewId==="ellen_ripley"&&pose.startsWith("m240"));
   if(!uniform&&!weapon)return image;
   let variants=torsoPaints.get(image);
   if(!variants){variants=new Map();torsoPaints.set(image,variants)}
@@ -205,7 +301,7 @@ function torsoLayer(image,uniform,pose,crewId){
 }
 
 export function drawMarinePart(g,image,angle,side,recoil=0,part="torso",pose="unarmed",crewId="marine"){
-  const uniform=MARINE_UNIFORMS[crewId];
+  const uniform=costumeFor(crewId);
   const art=part==="legs"?(uniform?trouserLayer(image,uniform):image):torsoLayer(image,uniform,pose,crewId);
   // Compose once, then apply the same invulnerability flash, pivot and recoil
   // to the whole layer. Material masks never affect the surrounding scene.

@@ -574,6 +574,8 @@ jobs:
         run: |
           python3 scripts/validate_warrior_remains_v127.py
           python3 scripts/validate_warrior_death_v146.py
+          python3 scripts/validate_warrior_transition_v147.py
+          python3 scripts/validate_transport_views_v147.py
 
       - name: Validate v1.28 film creature drafts and missing poses
         run: python3 scripts/validate_film_creatures_v128.py

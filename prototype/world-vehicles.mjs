@@ -220,9 +220,10 @@ export function findExit(v,zone,blocked,vehicles=[]) {
 import {drawLoader} from "./world-loader-art.mjs";
 import {rect,panel,disk,strut} from "./world-hardware-art.mjs";
 import {drawTransportFittings,TRANSPORT_DETAILS} from "./world-transport-art.mjs";
+import {loadTransportViews,drawTransportView} from "./world-transport-views.mjs";
 
 export function loadVehicleArt() {
-  const art={};
+  const art={transportViews:loadTransportViews()};
   for (const name of ["m577","ud4l"]) {
     const im=new Image();
     if (name==="ud4l") im.addEventListener("load",()=>{
@@ -364,6 +365,9 @@ export function drawVehicle(ctx,v,art,operation) {
     drawLoader(ctx,v,LOADER_LOAD.offset,operation);
     drawServiceMarks(ctx,v);
     return;
+  }
+  if(drawTransportView(ctx,v,art,operation)){
+    drawServiceMarks(ctx,v);return;
   }
   const k=VEHICLE_TYPES[v.kind], image=art[v.kind];
   ctx.save();

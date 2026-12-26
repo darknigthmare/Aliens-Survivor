@@ -211,9 +211,9 @@ function cachedGround(ctx,art,zone,paint){
   return true;
 }
 
-function prop(ctx,p,art,operations,c){
+function prop(ctx,p,art,operations,c,reduced=false){
   const {kind,x,y,w,h}=p, box=[x-w/2,y-h/2,w,h];
-  if(drawHabitatFitting(ctx,p))return;
+  if(drawHabitatFitting(ctx,p,reduced))return;
   if(kind==="road"||kind==="path"){
     ctx.fillStyle="#414748";ctx.fillRect(...box);
     pattern(ctx,art,art.tiles[p.material]||art.tiles.pavement,6,box);
@@ -301,6 +301,7 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
   if(!world.unarmed && !world.survey && !art.marine)loadMarineWorldArt(art);
   const zone=getZone(world,s.zone),c=cameraFor(zone,s,width,height),v=activeVehicle(s);
   const sky=(world.site??world.id)==="hadley"?hadleyWeather(s.time,refreshFieldSettings()):null;
+  const reducedHabitat=world.id==="nostromo"&&(lightCanvas||refreshFieldSettings());
   if(sky)sky.light=lightCanvas;
   const transition=sky?boardingFrame(s,c,sky.reduced):null;
   const scenery=sky?sceneryFor(zone,c):zone;
@@ -406,7 +407,8 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
       ctx.restore();continue;
     }
     if(p.collectedAt!==undefined && s.checked.includes(p.collectedAt)) continue;
-    if(!roadbed.has(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations,c);
+    const canopy=p.model==="nostromo-berth"?2:0;
+    if(!roadbed.has(p.kind)&&visible(p.x,p.y,p.w+canopy,p.h+canopy,c))prop(ctx,p,art,s.operations,c,reducedHabitat);
   }
   if(zone.theme==="hive")for(const piece of zone.hiveModules||[]){
     if(piece.kind==="cocoon" && visible(piece.x,piece.y,piece.width,piece.width*1.5,c))

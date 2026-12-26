@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.47
+
+La [passe sur les angles, tenues et mouvements](180_V147_ANGLES_ET_MOUVEMENT.md) couvre les [tickets BL-COH-184 à 188](14_BACKLOG_EXECUTION.md#suivi-v147). Les contrôles de rendu et de chronologie sont distincts de la certification artistique.
+
 ## Suivi v1.46
 
 La [passe sur les cinq priorités visuelles](179_V146_CINQ_PRIORITES_VISUELLES.md) couvre les [tickets BL-COH-179 à 183](14_BACKLOG_EXECUTION.md#suivi-v146). La conformité artistique reste distincte des contrôles de rendu.

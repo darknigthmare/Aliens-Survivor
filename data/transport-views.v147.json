@@ -1,0 +1,393 @@
+{
+  "version": "v1.47",
+  "classification": "original_transport_volume_reconstruction",
+  "status": "integrated_reconstruction",
+  "fidelityReview": "pending_art_approval",
+  "modelAndGenerator": "masters/expedition-vehicles/render_v147.py",
+  "modelAndGeneratorSha256": "da844beadb28ddd16f5faa6498f23460c0a344550d9e9d5c77667cb0cf3c1249",
+  "referenceRegistry": "data/transport-reference-inspections.v146.json",
+  "referenceRegistrySha256": "8fdddccba1b31e651e86d95aa3f7a84b372db852f073869044075ce2fd0c8224",
+  "sourcePhotosRedistributed": false,
+  "sourcePaintings": [
+    {
+      "path": "assets/vehicles/expedition/m577.png",
+      "sha256": "d9da83daf70ccd822935dc4926c4475f7ddc88a881b0b60a65ca4ff996ebd164"
+    },
+    {
+      "path": "assets/vehicles/expedition/ud4l.png",
+      "sha256": "4a2eba8397cd3eb046688a8c6e24e3c6682bdc2c7a4a153d8c7a4eaf7dddb1fd"
+    }
+  ],
+  "method": "Original independent three-dimensional hulls, wheels, turrets, nacelles and wings; fixed oblique world camera; existing original dorsal paintings supply colour on upward-facing hull surfaces via UV projection. Gun turret materials and former painted APC gun region excluded. No image-space rotations generate views.",
+  "camera": {
+    "elevationDegrees": 55,
+    "resolution": [
+      1024,
+      1024
+    ],
+    "pivotXY": [
+      0.5,
+      0.5
+    ],
+    "verticalCalibration": "1 / sin(55 degrees), preserves the existing world ground metric",
+    "spanMetres": {
+      "apc": 12.4,
+      "dropship": 33.2
+    }
+  },
+  "imageCount": 16,
+  "directions": [
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest",
+    "north",
+    "northeast"
+  ],
+  "sprites": [
+    {
+      "kind": "apc",
+      "direction": "east",
+      "path": "assets/vehicles/expedition/v147/apc/east.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "456c4496323d84d66a6745dab1635dc30bb970a44ab257fbba1ab0fd6c294625",
+      "alphaBounds": [
+        141,
+        291,
+        889,
+        647
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "north",
+      "path": "assets/vehicles/expedition/v147/apc/north.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3f3580d02988f37cc9e098b5d0e181a9a9e129f4c4b45c3bdf3425e06f641d02",
+      "alphaBounds": [
+        343,
+        128,
+        682,
+        791
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "northeast",
+      "path": "assets/vehicles/expedition/v147/apc/northeast.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "01ba938aa9bac2a7b665e82c2a868f4bbf2aac8b068a16c601ef5479eb3c9eb5",
+      "alphaBounds": [
+        157,
+        139,
+        871,
+        768
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "northwest",
+      "path": "assets/vehicles/expedition/v147/apc/northwest.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "c6c5fa02fdfdac2a3be22ebd1d2f243faee41a19a0ee846365a4d66e5cddc038",
+      "alphaBounds": [
+        153,
+        139,
+        866,
+        768
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "south",
+      "path": "assets/vehicles/expedition/v147/apc/south.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "91719a9355b1cd1e77e17e459908f523804f09714258ec84a8eefd711bf74474",
+      "alphaBounds": [
+        342,
+        131,
+        681,
+        789
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "southeast",
+      "path": "assets/vehicles/expedition/v147/apc/southeast.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "98305e597074c86436ff99f42a20204069ce3c81a8c0789ea31676636315e6fc",
+      "alphaBounds": [
+        158,
+        142,
+        871,
+        769
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "southwest",
+      "path": "assets/vehicles/expedition/v147/apc/southwest.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "98f3dbf11452808a69e0c20c3a58f60cca5a158aad2624fb5718bf7984963026",
+      "alphaBounds": [
+        153,
+        142,
+        866,
+        770
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "west",
+      "path": "assets/vehicles/expedition/v147/apc/west.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "9e03b49e3051572f6aa768d5262dd2551a3e3f79645de5ca7cee272a8596a22e",
+      "alphaBounds": [
+        135,
+        291,
+        883,
+        647
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "east",
+      "path": "assets/vehicles/expedition/v147/dropship/east.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6931917950ce1c4dc48ac7b230cd01e7b009f9018ad2d01911cb29eec2c40dfc",
+      "alphaBounds": [
+        122,
+        331,
+        902,
+        614
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "north",
+      "path": "assets/vehicles/expedition/v147/dropship/north.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "d6797f791d371d7b80e02a21e282d6e3b3004203e0dec82e5457e14448b6c954",
+      "alphaBounds": [
+        350,
+        159,
+        674,
+        794
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "northeast",
+      "path": "assets/vehicles/expedition/v147/dropship/northeast.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1b009eeb1ac116f9d5e1df5ec3616734c205ad75b1641421a07586bb99063a94",
+      "alphaBounds": [
+        159,
+        221,
+        809,
+        760
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "northwest",
+      "path": "assets/vehicles/expedition/v147/dropship/northwest.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7cf850f6fac676edf59cb976156196588dab2fa5176387a825fde6597ab04902",
+      "alphaBounds": [
+        215,
+        221,
+        865,
+        760
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "south",
+      "path": "assets/vehicles/expedition/v147/dropship/south.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "5f00bf61e4d3cef8beb0a51518e8aa6c1b9a68a28f8cde8a712289e6b6ced27e",
+      "alphaBounds": [
+        350,
+        149,
+        674,
+        811
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "southeast",
+      "path": "assets/vehicles/expedition/v147/dropship/southeast.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "b71cb61430ddcedadedef586d40c9ccb69bb2b86cfef06c4dab8e5895c01ef99",
+      "alphaBounds": [
+        159,
+        178,
+        809,
+        722
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "southwest",
+      "path": "assets/vehicles/expedition/v147/dropship/southwest.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8773c32661ba95d6d043dbfbe9892d3af8e2f18d7bafe73dea6338761cf30fc0",
+      "alphaBounds": [
+        215,
+        179,
+        865,
+        723
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "west",
+      "path": "assets/vehicles/expedition/v147/dropship/west.png",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "sha256": "5b01b2daad9b14cbdf32a6f36133296bde32eb369bde00ae56a819865984fa2d",
+      "alphaBounds": [
+        122,
+        331,
+        901,
+        614
+      ],
+      "artisticallyApproved": false
+    }
+  ],
+  "limits": [
+    "Original volumes retain approximated geometry and need artistic primary-reference approval.",
+    "Eight discrete heading selections.",
+    "Static wheel tread geometry, no independently rendered suspension travel.",
+    "The legacy dorsal images remain the temporary and failed-decode fallback."
+  ]
+}

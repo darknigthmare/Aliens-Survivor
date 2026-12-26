@@ -1,0 +1,117 @@
+{
+  "version": "v1.47",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "previousRegistrySha256": "44f4000a19a14dbf843aa91b48d85d4936e9e9b29e112dbcaf741c88c8936f44",
+  "validation": {
+    "method": "paired_browser_render_fixtures_and_local_offline_run",
+    "baseline": "1ba472c1de1381e6d11eaddd8b9a7e2592a8e7d9",
+    "chromium": "156.0.8078.79",
+    "webkit": "26.5",
+    "nodeTestsPassed": 1171,
+    "pythonValidatorsPassed": 60,
+    "offlineChecksPassed": 33,
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "tickets": [
+    {
+      "id": "BL-COH-184",
+      "source": "prototype/world-transport-views.mjs",
+      "registry": "data/transport-views.v147.json",
+      "models": 2,
+      "directions": 8,
+      "newPngs": 16,
+      "bytes": 9341884,
+      "cameraElevationDegrees": 55,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "sourcePaintingsPreserved": true,
+      "physicsChanged": false,
+      "artisticStatus": "original_volumes_on_observed_sources"
+    },
+    {
+      "id": "BL-COH-185",
+      "source": "prototype/marine-appearance.mjs",
+      "registry": "data/civilian-carried-art.v147.json",
+      "costumes": [
+        "nostromo_dallas",
+        "nostromo_brett",
+        "nostromo_parker",
+        "nostromo_lambert"
+      ],
+      "type": "cosmetic_preference",
+      "storageKey": "as-nostromo-costume",
+      "heroIdChanged": false,
+      "saveFormatChanged": false,
+      "artisticStatus": "adapted_top_down_costumes"
+    },
+    {
+      "id": "BL-COH-186",
+      "source": "prototype/marine-appearance.mjs",
+      "weapons": [
+        "weapon_auriga_pistol",
+        "weapon_covenant_rifle"
+      ],
+      "presentations": [
+        "rest",
+        "fire",
+        "reload"
+      ],
+      "directions": 8,
+      "statisticsChanged": false,
+      "artisticStatus": "adapted_carried_profiles"
+    },
+    {
+      "id": "BL-COH-187",
+      "source": "prototype/warrior.mjs",
+      "registry": "data/warrior-transition-art.v147.json",
+      "newPngs": 32,
+      "bytes": 5036563,
+      "totalDirectionalFrames": 56,
+      "stages": 7,
+      "stageTicks": [
+        0,
+        4,
+        8,
+        12,
+        17,
+        22,
+        26
+      ],
+      "fadeStartTick": 360,
+      "lastTick": 420,
+      "mode": "survival",
+      "artisticStatus": "existing_sculpt_articulated_transitions"
+    },
+    {
+      "id": "BL-COH-188",
+      "source": "prototype/world-nostromo-art.mjs",
+      "comparisonHeadings": 8,
+      "berths": 7,
+      "reducedEffectsSupported": true,
+      "reflectionsAnimated": false,
+      "references": "data/prototype-v146.json",
+      "collisionGeometryChanged": false,
+      "artisticStatus": "projected_original_acrylic_and_lighting"
+    }
+  ],
+  "newPngs": 48,
+  "newPngBytes": 14378447,
+  "gallery": {
+    "script": "scripts/build_fidelity_gallery_v147.py",
+    "comparisons": 8,
+    "networkRequired": false
+  },
+  "remainingVisualWork": [
+    "more_transport_headings",
+    "wheel_rotation_and_suspension",
+    "independent_costume_views",
+    "articulated_weapon_reload_gestures",
+    "physical_device_memory_and_frame_measurements"
+  ]
+}

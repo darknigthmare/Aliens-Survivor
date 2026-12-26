@@ -538,3 +538,17 @@ Le [guide des cinq priorités visuelles](179_V146_CINQ_PRIORITES_VISUELLES.md) d
 | BL-COH-183 | Transports | Dix photos de maquettes inspectées, anneaux APC et sorties Cheyenne | Détails intégrés, projections trois quarts indépendantes ouvertes |
 
 Les prochaines priorités visuelles proposées sont les projections indépendantes des transports, les tenues civiles du Nostromo, les armes d’Auriga et de Covenant, les transitions de chute du Guerrier et l’éclairage des couchettes ouvertes.
+
+## Suivi v1.47
+
+Le [guide des angles, tenues et mouvements](180_V147_ANGLES_ET_MOUVEMENT.md) précise les cinq implémentations et les limites.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-184 | Transports en trois quarts | Deux volumes 3D et seize projections, pivot et effets raccordés | Rendu testé dans huit caps, certification artistique ouverte |
+| BL-COH-185 | Tenues civiles F79 | Quatre préférences cosmétiques en inspection et vraie Survie | Rendu testé, héros et sauvegardes conservés |
+| BL-COH-186 | Armes F97 et C17 | Deux profils distincts au repos, tir et rechargement | Rendu testé dans huit caps |
+| BL-COH-187 | Chutes du Guerrier | Quatre poses intermédiaires dans huit directions | Seuils, fade, préchargement et reprise vérifiés |
+| BL-COH-188 | Couchettes ouvertes | Acrylique, reflets, ombres mondiales et condensation réduite | Rendu et culling contrôlés, plan jouable conservé |
+
+Davantage de caps, les roues et suspensions, les costumes multivues, les gestes de recharge et les essais de mémoire sur téléphones restent proposés pour la suite.

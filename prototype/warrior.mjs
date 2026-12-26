@@ -16,6 +16,11 @@ export function loadWarriorRemainsSprites() {
       image.dataset.poseSrc=new URL(`../assets/enemies/xeno_warrior/aliens_1986/remains/v146/${pose}/${direction}.png`,import.meta.url);
       sprites.views[direction][pose]=image;
     }
+    for(const transition of ["tipping","buckling","landing","settling"]){
+      const image=new Image();
+      image.dataset.poseSrc=new URL(`../assets/enemies/xeno_warrior/aliens_1986/remains/v147/${transition}/${direction}.png`,import.meta.url);
+      sprites.views[direction][transition]=image;
+    }
   }
   return sprites;
 }
@@ -31,14 +36,27 @@ export function warriorRemainsPose(age,reduced=false) {
   return age<WARRIOR_REMAINS.fall ? "fall" : age<WARRIOR_REMAINS.collapse ? "collapse" : "grounded";
 }
 
+export const WARRIOR_DEATH_STAGES=Object.freeze(["fall","tipping","buckling","collapse","landing","settling","grounded"]);
+export function warriorRemainsStage(age,reduced=false){
+  if(reduced)return "grounded";
+  if(age<WARRIOR_REMAINS.fall)return WARRIOR_DEATH_STAGES[Math.min(2,Math.floor(Math.max(0,age)*3/WARRIOR_REMAINS.fall))];
+  if(age<WARRIOR_REMAINS.collapse)return WARRIOR_DEATH_STAGES[3+Math.min(2,Math.floor((age-WARRIOR_REMAINS.fall)*3/(WARRIOR_REMAINS.collapse-WARRIOR_REMAINS.fall)))];
+  return "grounded";
+}
+
 export function drawWarriorRemains(ctx,bodies,tick,sprites,reduced=false) {
   for (const body of bodies) {
     const age=tick-body.at;
     if (age<0 || age>=WARRIOR_REMAINS.lifetime) continue;
-    const pose=warriorRemainsPose(age,reduced),frame=sprites.views?.[warriorRemainsDirection(body.heading)]?.[pose];
-    if(frame?.dataset?.poseSrc&&!frame.getAttribute("src"))frame.src=frame.dataset.poseSrc;
-    const directional=!!(frame?.complete&&frame.naturalWidth);
-    const image=directional?frame:sprites[pose];
+    const pose=warriorRemainsPose(age,reduced),stage=warriorRemainsStage(age,reduced);
+    const bank=sprites.views?.[warriorRemainsDirection(body.heading)],frame=bank?.[stage],keyframe=bank?.[pose];
+    // Warm only the next pose of this heading, before its short interval.
+    const next=reduced?null:bank?.[WARRIOR_DEATH_STAGES[WARRIOR_DEATH_STAGES.indexOf(stage)+1]];
+    for(const image of [frame,keyframe,next])
+      if(image?.dataset?.poseSrc&&!image.getAttribute("src"))image.src=image.dataset.poseSrc;
+    const ready=image=>!!(image?.complete&&image.naturalWidth);
+    const directional=ready(frame)||ready(keyframe);
+    const image=ready(frame)?frame:ready(keyframe)?keyframe:sprites[pose];
     if (!image?.complete || !image.naturalWidth) continue;
     ctx.save();ctx.translate(body.x,body.y);
     // Real 3D azimuths never mirror. Preserve the old view only as a fallback.

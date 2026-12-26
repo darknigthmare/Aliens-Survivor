@@ -64,3 +64,20 @@ test("only the Nostromo berths and main mess table use the new fittings",()=>{
   }
   assert.equal(count,8);
 });
+
+test("raised transparent lids project upward in world space at all eight headings",()=>{
+  for(let i=0;i<8;i++){
+    const heading=i*Math.PI/4,p={x:7,y:21,model:"nostromo-berth",heading};
+    const {calls}=render(g=>drawHabitatFitting(g,p));
+    const h=(1.19+1.25)*.29,x=1.19-Math.sin(heading)*h,y=-.18-Math.cos(heading)*h;
+    assert.ok(calls.some(c=>c[0]==="bezierCurveTo"&&Math.abs(c[5]-x)<1e-10&&Math.abs(c[6]-y)<1e-10));
+    const worldX=Math.cos(heading)*x-Math.sin(heading)*y;
+    const worldY=Math.sin(heading)*x+Math.cos(heading)*y;
+    assert.ok(Math.abs(worldX-(Math.cos(heading)*1.19+Math.sin(heading)*.18))<1e-10);
+    assert.ok(Math.abs(worldY-(Math.sin(heading)*1.19-Math.cos(heading)*.18-h))<1e-10);
+    const reduced=render(g=>drawHabitatFitting(g,p,true));
+    assert.equal(reduced.result,true);
+    assert.ok(reduced.calls.some(c=>c[0]==="bezierCurveTo"&&Math.abs(c[5]-x)<1e-10&&Math.abs(c[6]-y)<1e-10));
+    assert.ok(reduced.calls.length<calls.length);
+  }
+});
