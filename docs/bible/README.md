@@ -1,6 +1,8 @@
 # Index de la bible
 
-**Version v1.41.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.42.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[Matières et sprites](175_V142_MATIERES_ET_SPRITES.md) · [Contrôles visuels BL-COH-159 à 163](14_BACKLOG_EXECUTION.md#suivi-v142)
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 
@@ -226,3 +228,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [173 — v1.40 · Dernière fréquence, les sorties 6 à 10 de Hadley](173_V140_DERNIERE_FREQUENCE.md)
 
 - [174 — v1.41 · Interventions de Hadley, évacuation, itinéraires et logements](174_V141_INTERVENTIONS_DE_HADLEY.md)
+
+- [175 — v1.42 · Matières et sprites de Survie et d’Expéditions](175_V142_MATIERES_ET_SPRITES.md)

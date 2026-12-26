@@ -1,4 +1,4 @@
-import {drawFieldMarine} from "./world-crew-art.mjs";
+import {drawFieldMarine,roleColours as colours} from "./world-crew-art.mjs";
 import {moraleState} from "./world-morale.mjs";
 import {actor,clearSight} from "./world-engine.mjs";
 import {memberLost} from "./world-squad.mjs";
@@ -20,8 +20,6 @@ import {crewShadow} from "./world-storm-art.mjs";
 
 const TURN=2*Math.PI;
 const INK="#061516", AMBER="#ffd276", RESCUE="#ff8c76";
-const colours={marine:"#94d7ff",medic:"#92f2c5",scout:"#d8bcff",
-  engineer:"#ffc465",synthetic:"#e7f5ff",pilot:"#5de0ec"};
 
 function badge(ctx,role,down){
   const c=down?RESCUE:colours[role];
@@ -48,35 +46,6 @@ function badge(ctx,role,down){
     ctx.fillRect(-1.25,-2.5,2.5,6);
   }else{
     ctx.beginPath();ctx.arc(0,0,3.8,0,TURN);ctx.stroke();ctx.fillRect(-1,-1,2,2);
-  }
-}
-
-// Équipement original sur le torse existant, orienté avec les épaules. Le sac
-// de chantier dépasse dans le dos, la combinaison du pilote aux deux épaules.
-function specialistGear(ctx,m,heading){
-  if(m.role!=="engineer"&&m.role!=="synthetic"&&m.role!=="pilot")return;
-  ctx.rotate(heading);
-  for(const side of [-1,1]){
-    ctx.save();ctx.scale(1,side);
-    if(m.role==="engineer"){
-      ctx.fillStyle=INK;ctx.fillRect(-.57,0,.4,.5);
-      ctx.fillStyle="#956134";ctx.fillRect(-.51,.03,.29,.4);
-      ctx.fillStyle=colours.engineer;ctx.fillRect(-.51,.04,.16,.37);
-      ctx.fillStyle="#392e20";ctx.fillRect(-.51,.2,.29,.08);
-      ctx.fillStyle="#edbb68";ctx.fillRect(-.17,.37,.31,.11);
-    }else if(m.role==="synthetic"){
-      ctx.fillStyle="#183844";ctx.fillRect(-.31,.2,.48,.29);
-      ctx.fillStyle=colours.synthetic;ctx.fillRect(-.24,.24,.31,.15);
-      ctx.fillStyle="#8fb9c9";ctx.fillRect(-.31,0,.13,.22);
-      ctx.fillStyle=colours.synthetic;ctx.fillRect(.08,.27,.12,.17);
-    }else{
-      ctx.beginPath();ctx.moveTo(-.39,.24);ctx.lineTo(-.24,.56);
-      ctx.lineTo(.22,.45);ctx.lineTo(.15,.26);ctx.closePath();
-      ctx.fillStyle="#185069";ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=.065;ctx.stroke();
-      ctx.fillStyle=colours.pilot;ctx.fillRect(-.18,.33,.23,.09);
-      ctx.fillStyle="#efb25c";ctx.fillRect(.24,0,.09,.16);
-    }
-    ctx.restore();
   }
 }
 
@@ -107,7 +76,6 @@ function drawMember(ctx,m,s,marine,scale,reduced){
   }
   const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced);
   if(porter)drawGrip(ctx,b,m,heading,reduced);
-  if(!down)specialistGear(ctx,m,heading);
   ctx.restore();
 }
 

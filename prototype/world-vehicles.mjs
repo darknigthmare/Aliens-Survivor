@@ -218,6 +218,7 @@ export function findExit(v,zone,blocked,vehicles=[]) {
 }
 
 import {drawLoader} from "./world-loader-art.mjs";
+import {rect,panel,disk,strut} from "./world-hardware-art.mjs";
 
 export function loadVehicleArt() {
   const art={};
@@ -255,6 +256,13 @@ function drawServiceMarks(ctx,v) {
     ctx.save();
     ctx.translate(end*length*.32,end*width*.24);
     ctx.scale(size,size);
+    // Impacts et éraflures solidaires de la caisse. La couleur et le nombre
+    // de stries suivent le dommage, jamais le temps ou l'angle de caméra.
+    for(let i=0;i<Math.ceil((100-integrity)/17);i++){
+      const x=-1.85+i*.5,y=.7*Math.sin(5*i+end);
+      strut(ctx,"#0e1114c5",.24,x,y-.34,x+.84,y+.21);
+      strut(ctx,"#d4cda69c",.06,x,y-.21,x+.84,y+.34);
+    }
     ctx.fillStyle="#130f0ae0";
     ctx.beginPath();ctx.ellipse(0,0,1.3,1,.3,0,TAU);ctx.fill();
     ctx.strokeStyle=!integrity?"#ff8b67":integrity<35?"#ffbd56":"#d6b38a";
@@ -281,6 +289,75 @@ function drawServiceMarks(ctx,v) {
   ctx.restore();
 }
 
+// Les bandes n'avancent qu'en fonction de la distance parcourue dans le
+// repère de la caisse. Le rendu peut s'interrompre sans altérer la sauvegarde.
+const tracks=new WeakMap();
+function rollingTires(ctx,v,reduced){
+  if(reduced||Math.abs(v.speed)<.01){tracks.delete(v);return;}
+  let state=tracks.get(v);
+  if(!state){
+    state={x:v.x,y:v.y,phase:0};tracks.set(v,state);
+  }
+  const travelled=(v.x-state.x)*Math.cos(v.heading)+(v.y-state.y)*Math.sin(v.heading);
+  state.x=v.x;state.y=v.y;state.phase=(state.phase+travelled)%.36;
+  for(const x of [-3.08,1.72])for(const side of [-1,1]){
+    const y=side*1.72;
+    rect(ctx,"#181b1a",x-.69,y-.09,1.38,.18);
+    for(let i=-2;i<=2;i++){
+      const u=i*.36+state.phase;
+      if(Math.abs(u)>.64)continue;
+      strut(ctx,"#746e61",.085,x+u-.05,y-.085,x+u+.05,y+.085);
+    }
+  }
+}
+
+function thrust(ctx,v,t){
+  const speed=Math.min(1,Math.abs(v.speed)/VEHICLE_TYPES.dropship.forward);
+  for(const side of [-1,1]){
+    const y=side*3.35,x=-1.82;
+    const glow=ctx.createRadialGradient(x,y,.18,x,y,3.8);
+    glow.addColorStop(0,"#cefffdda");glow.addColorStop(.26,"#9febe79c");glow.addColorStop(1,"#619abe00");
+    ctx.save();ctx.translate(x,y);ctx.rotate(-side*.19);ctx.scale(1.05+speed,.46);ctx.translate(-x,-y);
+    ctx.fillStyle=glow;ctx.beginPath();
+    ctx.ellipse(x,y,3.8,3.8,0,0,TAU);ctx.fill();
+    ctx.restore();
+    const wave=Math.sin(t*7+side);
+    ctx.fillStyle="#c8fbff91";ctx.beginPath();
+    ctx.ellipse(x-.42,y,1.56+wave*.17,.42+wave*.07,-side*.19,0,TAU);ctx.fill();
+  }
+}
+
+// Profil temporaire lisible si les planches sont en cours de chargement.
+// Les silhouettes distinctes conservent leur cap et leurs dimensions réelles.
+function transitProfile(ctx,kind,k){
+  ctx.save();ctx.scale(k.length,k.width);
+  if(kind==="dropship"){
+    ctx.fillStyle="#495350";ctx.beginPath();
+    for(const side of [-1,1]){
+      ctx.moveTo(-.5,0);ctx.lineTo(-.46,side*.44);ctx.lineTo(-.39,side*.44);
+      ctx.lineTo(-.22,side*.14);ctx.lineTo(-.07,side*.33);ctx.lineTo(.2,side*.33);
+      ctx.lineTo(.25,side*.5);ctx.lineTo(.33,side*.5);ctx.lineTo(.43,side*.18);ctx.lineTo(.45,0);
+    }
+    ctx.fill();
+    panel(ctx,"#73695a",-.29,-.13,.79,.26,.08);
+    for(const side of [-1,1]){
+      panel(ctx,"#5b5146",-.06,side*.235-.08,.46,.16,.047);
+      rect(ctx,"#b77356",.25,side*.428-.03,.065,.06);
+    }
+    panel(ctx,"#243335",.35,-.061,.12,.122,.03);
+  }else{
+    for(const x of [-.42,.09])for(const side of [-1,1])
+      rect(ctx,"#181a18",x,side*.46-.04,.17,.08);
+    panel(ctx,"#64594c",-.5,-.452,1,.904,.115);
+    panel(ctx,"#4c443c",-.44,-.24,.23,.42,.056);
+    for(const y of [-.09,.02])rect(ctx,"#a09680",-.24,y,.13,.04);
+    rect(ctx,"#a8b7b2",.33,-.32,.05,.23);
+    disk(ctx,"#342e29",.39,.14,.088);
+    for(const y of [.105,.165])rect(ctx,"#a09680",.41,y,.06,.034);
+  }
+  ctx.restore();
+}
+
 export function drawVehicle(ctx,v,art,operation) {
   if(v.kind==="loader"){
     drawLoader(ctx,v,LOADER_LOAD.offset,operation);
@@ -303,22 +380,25 @@ export function drawVehicle(ctx,v,art,operation) {
     ctx.restore();
   }
   ctx.rotate(v.heading);
-  if (v.airborne) {
-    ctx.fillStyle="rgba(168,218,222,.46)";
-    for (const side of [-1,1]) {
-      ctx.beginPath(); ctx.ellipse(-k.length*.07,side*k.width*.34,1.1,.45,0,0,Math.PI*2);ctx.fill();
-    }
-  }
+  if(v.airborne)thrust(ctx,v,operation?.reduced?0:operation?.time??0);
   if (image?.complete && image.naturalWidth) {
     ctx.drawImage(image,-k.length/2,-k.width/2,k.length,k.width);
   } else {
-    ctx.fillStyle="#7a8178";ctx.fillRect(-k.length/2,-k.width/2,k.length,k.width);
-    ctx.fillStyle="#aebabb";ctx.fillRect(k.length*.24,-k.width*.3,k.length*.13,k.width*.6);
+    transitProfile(ctx,v.kind,k);
   }
+  if(v.kind==="apc")rollingTires(ctx,v,operation?.reduced);
   if (v.flash>0) {
     const side=v.kind==="apc"?k.width*.14:0;
-    ctx.fillStyle="#ffe5a0";ctx.beginPath();ctx.moveTo(k.length/2,side-.25);
-    ctx.lineTo(k.length/2+1.8,side);ctx.lineTo(k.length/2,side+.25);ctx.fill();
+    const reach=operation?.reduced ? .65 : .52+Math.min(1,v.flash/.095)*1.45;
+    ctx.translate(k.length/2,side);
+    if(!operation?.reduced){
+      disk(ctx,"#ff953629",.12,0,reach*.57);
+      disk(ctx,"#ffac424d",.12,0,reach*.32);
+    }
+    ctx.fillStyle="#ffb258";ctx.beginPath();ctx.moveTo(-.1,-.16);
+    ctx.lineTo(.28,-.43);ctx.lineTo(.26,-.2);ctx.lineTo(reach,0);
+    ctx.lineTo(.23,.18);ctx.lineTo(.37,.45);ctx.lineTo(-.1,.15);ctx.fill();
+    strut(ctx,"#fff9c9",.2,-.12,0,reach*.73,0);
   }
   ctx.restore();
   drawServiceMarks(ctx,v);

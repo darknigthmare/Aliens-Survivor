@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.42
+
+La [revue visuelle](175_V142_MATIERES_ET_SPRITES.md) couvre les [tickets BL-COH-159 à 163](14_BACKLOG_EXECUTION.md#suivi-v142). Les propositions de campagne de la v1.41 restent ouvertes.
+
+### Cinq priorités visuelles proposées
+
+1. Dessiner des cycles de marche, de recul et de recharge propres aux six rôles. Vérifier les mains aux huit caps et les raccords de pas.
+2. Donner des ensembles de mobilier distincts aux ailes médicales, aux logements et à la fonderie. Contrôler chaque passage avec un équipier et une civière.
+3. Relier les empreintes, les éclaboussures et les traces de pneus à la matière du sol, à la vitesse et à la pluie. Limiter leur durée et leur coût.
+4. Animer les étapes de prise en charge du blessé, de la pose des sangles au transfert à bord. Tester une interruption à chaque étape.
+5. Mesurer les temps d’image et la chauffe en mission sur Android et iOS. Comparer les profils standard et allégé pendant un convoi et une extraction.
+
 ## Suivi v1.41 — 12 décembre 2026
 
 Les [interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) ajoutent le transport médical, le trajet libre de l’APC, trois travaux et une évacuation de six habitants. La cadence est consultable en jeu. Les [tickets BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026) distinguent la couverture du prototype et les essais sur appareils physiques.

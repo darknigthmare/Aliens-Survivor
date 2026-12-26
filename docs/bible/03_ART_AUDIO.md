@@ -1,6 +1,9 @@
 # 03 — Bible visuelle, animations, VFX, SFX et conformité 1:1
 
 ## Direction artistique
+
+La [revue v1.42 des matières et des sprites](175_V142_MATIERES_ET_SPRITES.md) décrit les cadres sources, les créations originales et la méthode de comparaison sur les deux moteurs. Les [coordonnées du nouvel atlas](../../data/prototype-v142.json) restent exprimées en pixels. Les volumes, les passages et les points d’interaction d’Expéditions restent en mètres.
+
 - Film SF-horreur : métal peint, condensation, plastique militaire, béton industriel, résine du nid, vapeur, pluie, gyrophares, lumière utilitaire et ombres.
 - Personnages **peints en 2D HD**, non des figurines génériques vues de haut ni des sprites pixel art Vampire Survivors, avec équipement et caractères distincts.
 - Lire les références de production agréées **par œuvre**, ne jamais mélanger casque, arme, couleur ou architecture de productions différentes sous une même entrée.

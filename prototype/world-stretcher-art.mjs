@@ -1,5 +1,7 @@
 // Accessoires de sauvetage ORI. Axe X local vers la tête du blessé.
 // Les prises à ±1,16 m coïncident avec les mains des deux volontaires.
+import {drawWorker} from "./world-civilian-art.mjs";
+import {panel,strut} from "./world-hardware-art.mjs";
 import {AID_POST,stretcherActive} from "./world-stretcher.mjs";
 
 const TAU=Math.PI*2,MINT="#8ff1c5",AMBER="#ffd180",INK="#0b1c1e";
@@ -57,26 +59,33 @@ function litter(ctx,c,b){
   if(b.phase==="stabilize")timer(ctx,1.19,b.elapsed/(b.carriers.length?2:4));
   box(ctx,"#05141870",-.96,-.34,2.16,.94);
   ctx.rotate(b.heading);
-  box(ctx,INK,-1.03,-.45,2.06,.9);
-  box(ctx,"#718780",-.94,-.35,1.88,.7);
+  panel(ctx,"#435955",-1.02,-.44,2.04,.88,.13);
   for(const side of [-1,1]){
     box(ctx,"#bbcec0",-1.16,.34*side-.043,2.32,.086);
+    box(ctx,"#ecf2e7",-.93,.34*side-.04,1.86,.024);
     for(const end of [-1,1]){
       box(ctx,INK,end*1.13-.15,.34*side-.065,.3,.13);
+      for(const grip of [-.08,0,.08])box(ctx,"#51615d",end*1.13+grip,.34*side-.045,.03,.09);
       box(ctx,AMBER,end*.94-.06,.34*side-.065,.12,.13);
     }
-    box(ctx,"#192628",-.84,.13*side-.075,.32,.15);
+    panel(ctx,"#303a3a",-.88,.13*side-.09,.32,.18,.05);
   }
   // Coussin et visage, couverture thermique plissée et deux sangles.
-  box(ctx,"#dde0c3",.39,-.295,.5,.59);
-  lens(ctx,"#42352d",.656,0,.2);lens(ctx,"#cc936d",.602,0,.15);
-  box(ctx,"#bde6d9",.455,-.116,.13,.232);
-  box(ctx,"#2b4240",-.7,-.28,1.16,.56);
-  box(ctx,b.patient==="sacha"?"#ae6841":"#56695e",-.67,-.23,1.1,.46);
-  for(const x of [-.56,-.44,-.26,.08,.28])box(ctx,"#151f2078",x,-.21,.04,.32);
+  panel(ctx,"#c0c6ae",.39,-.295,.5,.59,.08);
+  lens(ctx,"#463630",.656,0,.2);lens(ctx,"#d49870",.602,0,.15);
+  const sacha=b.patient==="sacha";
+  if(sacha)strut(ctx,"#f0e2b9",.066,.68,-.154,.72,.01,.74,.15);
+  panel(ctx,"#bde6d9",.46,-.108,.136,.216,.043);
+  strut(ctx,"#33524e",.046,.52,.06,.52,.21,.33,.32);
+  panel(ctx,sacha?"#ae6841":"#56695e",-.69,-.27,1.14,.54,.11);
+  for(const x of [-.56,-.44,-.26,.08,.28]){
+    strut(ctx,"#141d207e",.048,x,-.18,x+.066,.022,x-.02,.21);
+    strut(ctx,"#ffe5bc66",.027,x-.045,-.18,x+.02,.02);
+  }
   for(const x of [-.37,.17]){
     box(ctx,"#173432",x,-.34,.116,.68);
-    box(ctx,"#a4b8ac",x,-.056,.116,.112);
+    panel(ctx,"#a4b8ac",x-.014,-.068,.144,.136,.032);
+    box(ctx,"#425248",x+.025,-.031,.066,.062);
   }
   cross(ctx,-.055,0,.129,"#fff4d8");
   box(ctx,tone,.62,.316,.25,.07);
@@ -92,12 +101,8 @@ export function drawStretcher(ctx,s,c){
   if(visible(AID_POST,c,4))station(ctx,c,b,offset);
   if(sacha&&b.patient!=="sacha"&&visible(b.sacha,c,3)){
     const p=b.sacha;
-    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-.43);
-    lens(ctx,"#101a1bad",.08,.14,.67);
-    box(ctx,"#322e2b",-.79,-.19,.67,.38);
-    box(ctx,"#c77848",-.28,-.27,.64,.54);
-    box(ctx,"#e7bb83",-.13,-.27,.08,.54);
-    lens(ctx,"#463630",.49,0,.22);lens(ctx,"#d49870",.44,0,.15);
+    ctx.save();ctx.translate(p.x,p.y);
+    drawWorker(ctx,"sacha",{heading:-.43,state:"down"});
     ctx.restore();
     // Au recul de la caméra en véhicule, réserver la ligne du poste.
     const overlap=Math.abs(p.x-AID_POST.x)*c.scale<91&&Math.abs(p.y-1.64-AID_POST.y-offset)*c.scale<22;

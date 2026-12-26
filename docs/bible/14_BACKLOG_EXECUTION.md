@@ -468,3 +468,17 @@ Le [guide des interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) reli
 | BL-COH-158 | Fluidité et compatibilité | Mesurer en jeu la cadence et les intervalles longs. Contrôler la résolution allégée, les anciennes sauvegardes, le navigateur et le hors ligne. Refaire les parcours sur appareils physiques | Prototype intégré · audit sur appareil à faire |
 
 Les [résultats de vérification](174_V141_INTERVENTIONS_DE_HADLEY.md#vérification) distinguent les parcours par commandes, les situations préparées et les contrôles de rendu. La [feuille de route](05_ROADMAP.md#cinq-priorités-proposées-après-interventions-de-hadley) propose les suites.
+
+## Suivi v1.42
+
+Les [preuves et limites](175_V142_MATIERES_ET_SPRITES.md) portent sur les ressources du dépôt et le rendu du prototype. La comparaison artistique avec des références agréées reste ouverte pour les cinq lots.
+
+| ID | Livrable | Contrôle d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-159 | Matériaux et rivages | Vérifier les dix emprises d’eau sur les deux cartes, le contour extérieur, les routes, les conduites, les rails et le brise-vent | Prototype testé |
+| BL-COH-160 | Intérieurs d’Expéditions | Cadrer 84 placements sans déformation, distinguer les sas ouverts et fermés, comparer la ruche témoin | Prototype testé |
+| BL-COH-161 | Équipe et secours | Inspecter six rôles, onze silhouettes civiles et les poses d’assistance sous huit angles. Préserver les pixels hors équipement | Prototype testé |
+| BL-COH-162 | Véhicules et charges | Inspecter les 64 vues de l’APC, de la navette, du Loader, de l’escorte, de l’évacuation et des trois charges | Prototype testé |
+| BL-COH-163 | Survie | Contrôler 19 familles d’accessoires, les sols de six secteurs, les tirs, les caisses et le transport. Comparer les captures du Web et du HTML autonome | Prototype testé |
+
+Les [cinq priorités suivantes](05_ROADMAP.md#cinq-priorités-visuelles-proposées) restent proposées.

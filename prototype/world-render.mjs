@@ -40,6 +40,9 @@ import {trackerScan} from "./world-tracker.mjs";
 import {WEAPON_DEFS} from "./core.mjs";
 import {drawVehicle,loadVehicleArt,VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {loadMarineSprites,drawMarine} from "./marine.mjs";
+import {loadSurfaces,paintSurface,shoreline,drawWater,drawShore,drawConduit,drawBulkhead,drawFitting,drawDeck,deckTone,drawGate,drawRoad,padDetail} from "./world-materials.mjs";
+import {doorSealed} from "./world-defense.mjs";
+import {colonyDoorClosed} from "./world-colony.mjs";
 
 function image(url){const im=new Image();im.src=url;return im;}
 export function loadWorldArt(firstWorld){
@@ -52,6 +55,9 @@ export function loadWorldArt(firstWorld){
 }
 function loadMarineWorldArt(art){
   const {tiles,props,creatures}=art;
+  art.surfaces=loadSurfaces();
+  props.vent=image(new URL("../assets/environment/colony_hangar/v114/vent_grille.png",import.meta.url));
+  tiles.pavement=image(new URL("../assets/environment/hadley_operations/wetConcrete.png",import.meta.url));
   for(const name of ["deck_plate","deck_grate"])
     tiles[name]=image(new URL(`../assets/environment/colony_hangar/v122/${name}.png`,import.meta.url));
   for(const tile of ["basalt","fossil","meadow","slag"]) tiles[tile]=image(new URL(`../assets/worlds/expedition/terrain/${tile}.png`,import.meta.url));
@@ -166,19 +172,18 @@ export function cameraFor(zone,state,width,height){
   function edge(position,range,full){return full<range?(full-range)/2:Math.max(0,Math.min(full-range,position-range/2));}
   return {x:edge(subject.x,w,zone.w),y:edge(subject.y,h,zone.h),w,h,scale};
 }
-const aliases={crate:"archive_sealed",beacon:"relay_online",building:"roof",medbay:"bed",cryopod:"pod",field:"wheat",grate:"deck_grate",vent:"deck_grate"};
+const aliases={crate:"archive_sealed",beacon:"relay_online",building:"roof",medbay:"bed",cryopod:"pod",field:"wheat",grate:"deck_grate"};
 const roadbed=new Set(["road","path","pad","landingPad","water","wheat","field"]);
 function roadLayer(ctx,scenery,art,s,c){
-  for(const p of scenery.props)if(roadbed.has(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
+  for(const p of scenery.props)if(p.kind!=="water"&&roadbed.has(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations,c);
 }
 
-// Seul le revêtement immuable de la surface extérieure est mis en cache. Sa
+// Seuls le revêtement et les cloisons immuables sont mis en cache. Leur
 // résolution est celle du tampon réel, y compris au DPR 2 des écrans mobiles.
 // Limiter à une surface par écran et éviter les allocations pendant un zoom.
 const grounds=new WeakMap();
-function cachedGround(ctx,art,s,zone){
-  if(typeof OffscreenCanvas==="undefined"||!ready(art.tiles.wetScree)||
-     !ready(art.tiles.colonyDeck)||!ready(art.tiles.wetConcrete))return false;
+function cachedGround(ctx,art,zone,paint){
+  if(typeof OffscreenCanvas==="undefined"||!ready(art.surfaces))return false;
   const {a:scale,e,f}=ctx.getTransform(),w=ctx.canvas.width,h=ctx.canvas.height;
   const x=-e,y=-f,pad=104;
   if((w+pad*2)*(h+pad*2)>2600000||!(scale>0))return false;
@@ -194,36 +199,36 @@ function cachedGround(ctx,art,s,zone){
     g.x=Math.floor(x)-pad;g.y=Math.floor(y)-pad;
     const rect={x:g.x/scale,y:g.y/scale,w:g.tile.width/scale,h:g.tile.height/scale};
     g.ctx.setTransform(scale,0,0,scale,-g.x,-g.y);
-    g.ctx.fillStyle=palette[zone.theme];g.ctx.fillRect(rect.x,rect.y,rect.w,rect.h);
-    pattern(g.ctx,art,art.tiles.wetScree,17,[rect.x,rect.y,rect.w,rect.h]);
-    roadLayer(g.ctx,zone,art,s,rect);
+    paint(g.ctx,rect,zone);
   }
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(g.tile,g.x-x,g.y-y);ctx.restore();
   return true;
 }
 
-function prop(ctx,p,art,operations){
+function prop(ctx,p,art,operations,c){
   const {kind,x,y,w,h}=p, box=[x-w/2,y-h/2,w,h];
   if(kind==="road"||kind==="path"){
     ctx.fillStyle="#414748";ctx.fillRect(...box);
-    if(p.material)pattern(ctx,art,art.tiles[p.material],6,box);
+    pattern(ctx,art,art.tiles[p.material]||art.tiles.pavement,6,box);
+    drawRoad(ctx,art.surfaces,box);
     ctx.strokeStyle="#98967471";ctx.lineWidth=.12;ctx.strokeRect(...box);return;
   }
   if(kind==="landingPad"||kind==="pad"){
     ctx.fillStyle="#424a49";ctx.fillRect(...box);pattern(ctx,art,art.tiles[p.material]||art.props.deck_plate,5,box);
+    padDetail(ctx,art.surfaces,p,c);
     ctx.strokeStyle="#d0b980";ctx.lineWidth=.21;ctx.strokeRect(...box);ctx.beginPath();
     ctx.ellipse(x,y,Math.min(w,h)*.34,Math.min(w,h)*.34,0,0,2*Math.PI);ctx.stroke();
     const r=Math.min(w,h)*.15;ctx.beginPath();ctx.moveTo(x-r/2,y-r);ctx.lineTo(x-r/2,y+r);ctx.moveTo(x+r/2,y-r);ctx.lineTo(x+r/2,y+r);ctx.moveTo(x-r/2,y);ctx.lineTo(x+r/2,y);ctx.stroke();return;
   }
-  if(kind==="water"){ctx.fillStyle="#304c52";ctx.fillRect(...box);ctx.strokeStyle="#608087";ctx.lineWidth=.3;ctx.strokeRect(...box);return;}
   if(kind==="pipe"||kind==="rail"){
-    ctx.fillStyle="#515a59";ctx.fillRect(...box);ctx.lineWidth=Math.min(w,h)*.1;ctx.strokeStyle="#9eaaa5";ctx.strokeRect(...box);return;
+    drawConduit(ctx,art.surfaces,kind,box);return;
   }
   let sprite=aliases[kind]||kind;
   if(kind==="operationsBreaker")sprite=operations?.phase==="idle"?"breakerOff":"breakerOn";
   if(kind==="operationsVent")sprite=operations?.elapsed>=p.opensAt?"ventOpen":"ventClosed";
   const src=art.props[sprite];
   if(!ready(src)){ctx.fillStyle="#76847a";ctx.fillRect(...box);return;}
+  if(drawFitting(ctx,p,src))return;
   if (kind.startsWith("lv223_") || kind.startsWith("auriga_") || ["cryofuel","thermostat","callbox"].includes(kind)) {
     const scale = Math.min(w / src.naturalWidth, h / src.naturalHeight);
     const width = src.naturalWidth * scale, height = src.naturalHeight * scale;
@@ -298,21 +303,44 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   ctx.save();ctx.scale(c.scale,c.scale);ctx.translate(-c.x,-c.y);
   ctx.beginPath();ctx.rect(0,0,zone.w,zone.h);ctx.clip();
   const alien=zone.theme==="derelict"||zone.theme==="hive";
-  if(!sky||zone.id!=="lv426"||transition||!cachedGround(ctx,art,s,zone)){
+  const industrial=!world.survey&&!world.unarmed&&!alien&&!zone.backdrop&&!zone.hullEdges;
+  const coast=zone.exterior?shoreline(zone):null;
+  const deck=industrial&&!zone.exterior;
+  const cacheable=deck?ready(art.tiles.deck_plate)&&ready(art.tiles.deck_grate):
+    coast?.bounds.length?ready(art.tiles.meadow)&&ready(art.tiles.pavement)&&ready(art.props.deck_plate)&&ready(art.props.wheat):
+    zone.id==="lv426"&&ready(art.tiles.wetScree)&&ready(art.tiles.colonyDeck)&&ready(art.tiles.wetConcrete);
+  function drawGround(ctx,c,scenery){
     ctx.fillStyle=palette[zone.theme]||"#484b45";ctx.fillRect(c.x,c.y,c.w,c.h);
     let mat=zone.theme==="hive"&&ready(art.hive?.resin_floor)?art.hive.resin_floor:zone.surface?art.tiles[zone.surface]:zone.exterior||alien?art.tiles[terrainByTheme[zone.theme]||"basalt"]:art.props.deck_plate;
     const colonyDeck=zone.surface==="colonyDeck" || (!zone.exterior && !alien && !zone.surface);
     const module=zone.surface==="serviceGrating"?art.tiles.deck_grate:colonyDeck?art.tiles.deck_plate:null;
     if(ready(module))mat=module;
-    pattern(ctx,art,mat,mat===module?6:zone.exterior?17:alien?5:3,[c.x,c.y,c.w,c.h]);
+    const floor=[c.x,c.y,c.w,c.h];
+    if(mat!==art.tiles.basalt||!paintSurface(ctx,art.surfaces,"shale",floor,19))
+      pattern(ctx,art,mat,mat===module?6:zone.exterior?17:alien?5:3,floor);
+    if(mat&&mat===art.tiles.wetScree){
+      ctx.save();ctx.globalAlpha=.31;
+      paintSurface(ctx,art.surfaces,"shale",floor,28,true);ctx.restore();
+    }
+    if(deck)drawDeck(ctx,art.surfaces,zone,c);
     if(zone.theme==="hive" && ready(art.hive?.resin_floor)){
       ctx.fillStyle="#06111678";ctx.fillRect(c.x,c.y,c.w,c.h);
     }
+    if(coast?.bounds.length)drawWater(ctx,art.surfaces,coast,c);
     roadLayer(ctx,scenery,art,s,c);
+    if(deck)for(const rect of scenery.walls){
+      if(zone.scenicWalls?.has(rect))continue;
+      const [x,y,w,h]=rect;
+      if(!visible(x+w/2,y+h/2,w+1,h+1,c))continue;
+      if(zone.id==="block-a"&&zone.props.some(p=>p.kind==="bunk"&&p.x===x+w/2&&p.y===y+h/2))continue;
+      drawBulkhead(ctx,art.surfaces,rect,deckTone(zone));
+    }
   }
+  if(transition||!cacheable||!cachedGround(ctx,art,zone,drawGround))drawGround(ctx,c,scenery);
   if(sky&&zone.exterior)drawWetGround(ctx,scenery,c,sky);
-  for(const rect of scenery.walls){
-    if(zone.scenicWalls?.has(rect))continue;
+  if(coast?.edges.length)drawShore(ctx,coast.edges,c,refreshFieldSettings()?0:s.time);
+  if(!deck)for(const rect of scenery.walls){
+    if(zone.scenicWalls?.has(rect)||coast?.walls.has(rect))continue;
     const [x,y,w,h]=rect;
     if(!visible(x+w/2,y+h/2,w,h,c))continue;
     ctx.fillStyle=zone.exterior?"#34403f":alien?"#151a18":"#1c2a2d";ctx.fillRect(x,y,w,h);
@@ -344,6 +372,10 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     }
   }
   for(const p of scenery.props){
+    if(p.kind==="rib"&&zone.id==="lv426"){
+      if(visible(p.x,p.y,p.w,p.h,c))drawConduit(ctx,art.surfaces,"shield",[p.x-p.w/2,p.y-p.h/2,p.w,p.h]);
+      continue;
+    }
     if(zone.theme==="hive" && p.kind==="rib" && ready(art.hive?.resin_column)){
       if(!visible(p.x,p.y,p.w,p.h,c))continue;
       // Repeat full pieces inside the existing solid rectangle. Their artwork
@@ -363,7 +395,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       ctx.restore();continue;
     }
     if(p.collectedAt!==undefined && s.checked.includes(p.collectedAt)) continue;
-    if(!["road","path","pad","landingPad","wheat","field"].includes(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations);
+    if(!roadbed.has(p.kind)&&visible(p.x,p.y,p.w,p.h,c))prop(ctx,p,art,s.operations,c);
   }
   if(zone.theme==="hive")for(const piece of zone.hiveModules||[]){
     if(piece.kind==="cocoon" && visible(piece.x,piece.y,piece.width,piece.width*1.5,c))
@@ -376,7 +408,11 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       if(vehicle.zone===s.zone&&visible(vehicle.x,vehicle.y,42,42,c))drawVehicleGround(ctx,vehicle,sky);
     }
   }
-  for(const p of zone.portals)if(visible(p.x,p.y,2,2,c))marker(ctx,p.x,p.y,p.requires!==undefined && !s.checked.includes(p.requires)?"#ae8778":"#91e2d3",c.scale,5);
+  for(const p of zone.portals)if(visible(p.x,p.y,5,5,c)){
+    const shut=(p.requires!==undefined&&!s.checked.includes(p.requires))||doorSealed(s,zone,p)||colonyDoorClosed(s,zone,p);
+    if(industrial)drawGate(ctx,zone,p,shut);
+    marker(ctx,p.x,p.y,shut?"#ff9474":"#91e2d3",c.scale,5);
+  }
   for(let i=0;!world.horde && i<world.objectives.length;i++){
     const o=objectivePoint(world,s,i);if(o.zone===s.zone&&!s.checked.includes(i))marker(ctx,o.x,o.y,"#ffbc64",c.scale,8);
   }
@@ -433,13 +469,13 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       occupied:transition?.v===vehicle?(transition.enter?transition.t>.77:transition.t<.27):v===vehicle,
       held:heldCrate(s),clamp:!!worksLoad(s),pilot:art.marine.torso.unarmed,
       freightCase:art.props.freightCase,reduced:refreshFieldSettings()
-    }:undefined);
+    }:{time:s.time,reduced:refreshFieldSettings()});
     if(sky)drawRunningLights(ctx,vehicle,v===vehicle,sky);
     if(s.freight&&vehicle.kind!=="loader")drawHold(ctx,s,vehicle,c,refreshFieldSettings());
   }
   if(s.works)drawWorks(ctx,s,c,sky.reduced);
   if(s.medevac)drawMedevac(ctx,s,c,sky.reduced);
-  if(s.convoy)drawConvoyRoute(ctx,s,c);
+  if(s.convoy)drawConvoyRoute(ctx,s,c,sky.reduced);
   if(s.recovery)drawRecovery(ctx,world,s,zone,c,refreshFieldSettings());
   if(transition)drawBoarding(ctx,transition,art.marine);
   if(s.civilians)drawCivilians(ctx,world,s,zone,c,refreshFieldSettings(),transition);
@@ -449,6 +485,12 @@ export function drawScene(ctx,width,height,world,s,art,destination){
     const p=s.player;
     if(sky)crewShadow(ctx,p,light);
     ctx.save();ctx.translate(p.x,p.y);
+    if(industrial){
+      const pool=ctx.createRadialGradient(0,0,.34,0,0,1.56);
+      pool.addColorStop(0,"#081012ba");pool.addColorStop(.47,"#0e201f87");pool.addColorStop(1,"#0e201f00");
+      ctx.fillStyle=pool;ctx.fillRect(-1.56,-1.56,3.12,3.12);
+      ctx.beginPath();ctx.arc(0,0,.96,0,Math.PI*2);ctx.strokeStyle="#091515a8";ctx.lineWidth=3/c.scale;ctx.stroke();
+    }
     ctx.strokeStyle="rgba(203,243,173,.8)";ctx.lineWidth=1/c.scale;
     for(const start of [.12,Math.PI+.12]){
       ctx.beginPath();ctx.arc(0,0,.96,start,start+Math.PI*.78);ctx.stroke();
@@ -521,11 +563,11 @@ export function drawChart(ctx,w,h,world,s,z,goal,view,labels=false){
   ctx.lineWidth=.6/scale;ctx.strokeStyle="#3a5052";ctx.beginPath();
   for(let i=0;i<=z.w;i+=unit){ctx.moveTo(i,0);ctx.lineTo(i,z.h);}
   for(let i=0;i<=z.h;i+=unit){ctx.moveTo(0,i);ctx.lineTo(z.w,i);}ctx.stroke();
-  for(const p of z.props)if(["road","landingPad","pad","water","roof","derelict","processor","building"].includes(p.kind)){
-    ctx.fillStyle=p.kind==="water"?"#43616c":"#51605c";ctx.fillRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h);
+  for(const p of z.props)if(["road","landingPad","pad","roof","derelict","processor","building"].includes(p.kind)){
+    ctx.fillStyle="#51605c";ctx.fillRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h);
   }
   ctx.fillStyle="#7c9290";for(const b of z.walls)ctx.fillRect(...b);
-  for(const p of z.props)if(p.kind==="water"){ctx.fillStyle="#43616c";ctx.fillRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h);}
+  for(const box of shoreline(z).bounds){ctx.fillStyle="#43616c";ctx.fillRect(...box);}
   for(const p of z.portals)marker(ctx,p.x,p.y,"#80d8ce",scale,3.5);
   for(let i=0;!world.horde && i<world.objectives.length;i++){
     const o=objectivePoint(world,s,i);if(!s.checked.includes(i)&&o.zone===z.id)marker(ctx,o.x,o.y,"#f0b566",scale,4);

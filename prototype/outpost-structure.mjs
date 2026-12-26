@@ -19,16 +19,25 @@ function fixture(ctx, image, x,y,w,h) {
   if (image.complete && image.naturalWidth) ctx.drawImage(image,x-w/2,y-h/2,w,h);
 }
 
-export function drawServiceStructures(ctx, sprites) {
-  for (const rail of RAIL_TRACKS) {
+export function drawRails(ctx, rails, image) {
+  for (const rail of rails) {
     const dx=rail.to.x-rail.from.x,dy=rail.to.y-rail.from.y;
     const length=Math.hypot(dx,dy), count=Math.ceil(length/54), width=length/count;
     ctx.save();
     ctx.translate(rail.from.x,rail.from.y);
     ctx.rotate(Math.atan2(dy,dx));
-    for (let i=0;i<count;i++) fixture(ctx,sprites.rail,(i+.5)*width,0,width+0.5,14);
+    if(image?.complete && image.naturalWidth){
+      for (let i=0;i<count;i++) fixture(ctx,image,(i+.5)*width,0,width+0.5,14);
+    }else{
+      ctx.fillStyle="#7e8987";
+      for(const y of [-6.5,3.5])ctx.fillRect(0,y,length,3);
+    }
     ctx.restore();
   }
+}
+
+export function drawServiceStructures(ctx, sprites) {
+  drawRails(ctx,RAIL_TRACKS,sprites.rail);
   for (const node of TUNNEL_NODES) fixture(ctx,sprites.tunnel,node.x,node.y,29,28);
   for (const post of SCAFFOLD_POSTS) fixture(ctx,sprites.scaffold,post.x,post.y,34,26);
   fixture(ctx,sprites.hatch,HULL_HATCH.x,HULL_HATCH.y,39,31);

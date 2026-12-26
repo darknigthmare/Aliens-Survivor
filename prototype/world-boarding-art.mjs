@@ -1,7 +1,7 @@
 // ORI — raccord visuel entre les deux positions déjà validées par le moteur.
 // Les observations sont propres à la partie affichée, jamais enregistrées.
 import {VEHICLE_TYPES} from "./world-vehicles.mjs";
-import {drawMarine} from "./marine.mjs";
+import {drawRampMarine} from "./world-crew-art.mjs";
 import {drawPassenger} from "./world-civilian-art.mjs";
 
 const observations=new WeakMap();
@@ -132,10 +132,7 @@ function passenger(ctx,marine,p,target,progress,lead=false){
       ctx.strokeStyle="#c2f59e";ctx.lineWidth=.092;
       ctx.beginPath();ctx.arc(0,0,.91,heading+.3,heading+Math.PI*2-.3);ctx.stroke();
     }
-    ctx.scale(.052,.052);
-    const step=marine.legs["walk_"+Math.floor(stride/5)];
-    drawMarine(ctx,{tick:1,weaponId:"unarmed",p:{x:0,y:0,r:8,marineHeading:heading,
-      marineTravelHeading:heading,marineStride:stride,marineLastStep:step?1:-1,marineLastShot:-1}},marine);
+    drawRampMarine(ctx,marine,p.person?.role,heading,stride);
   }
   ctx.restore();
 }

@@ -36,17 +36,17 @@ export function drawOutpostFixtures(ctx, sprites, containment) {
 
 
 const materials = [
-  {zones:FLOODED_ZONES, pose:"flooded_floor", fallback:"#315b7077"},
-  {zones:COOLANT_BANKS, pose:"coolant_floor", fallback:"#a8c4ce38"},
-  {zones:HEAT_ZONES, pose:"heat_floor", fallback:"#9f583f77"}
+  {key:"flood", zones:FLOODED_ZONES, pose:"flooded_floor", fallback:"#315b7077"},
+  {key:"coolant", zones:COOLANT_BANKS, pose:"coolant_floor", fallback:"#a8c4ce38"},
+  {key:"heat", zones:HEAT_ZONES, pose:"heat_floor", fallback:"#9f583f77"}
 ];
 const patterns = new WeakMap();
 
-export function drawFloorZones(ctx, sprites) {
-  for (const {zones, pose, fallback} of materials) {
+export function drawFloorZones(ctx, sprites, site) {
+  for (const {key, zones, pose, fallback} of materials) {
     const image = sprites[pose];
     let pattern = patterns.get(image);
-    if (!pattern && image.complete && image.naturalWidth > 0) {
+    if (!pattern && image?.complete && image.naturalWidth > 0) {
       pattern = ctx.createPattern(image, "repeat");
       if (pattern) {
         // The current world transform moves both the motif and the zone when the camera pans.
@@ -55,7 +55,7 @@ export function drawFloorZones(ctx, sprites) {
       }
     }
     ctx.fillStyle = pattern || fallback;
-    for (const zone of zones) {
+    for (const zone of site ? site[key] ?? [] : zones) {
       ctx.fillRect(zone.x*TILE, zone.y*TILE, zone.w*TILE, zone.h*TILE);
     }
   }
