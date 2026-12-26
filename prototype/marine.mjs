@@ -1,5 +1,11 @@
 import {loadRainSprites} from "./rain.mjs";
 import {WEAPON_DEFS, marineAimsAtTarget} from "./core.mjs";
+import {drawMarinePart,marineAppearanceId} from "./marine-appearance.mjs";
+import {drawMarineReload} from "./marine-reload-rig.mjs";
+import {civilianLocomotion} from "./civilian-views.mjs";
+import {drawCivilianInteraction} from "./civilian-interactions.mjs";
+export {drawMarineReload} from "./marine-reload-rig.mjs";
+export {drawMarinePart} from "./marine-appearance.mjs";
 
 export function loadMarineSprites() {
   const legs = {}, torso = {};
@@ -46,6 +52,12 @@ export function marineTorsoPose(run) {
     if (p.reload>0 && ticksSinceShot>=4) return "f44aa_reload";
     return ticksSinceShot<4 ? "f44aa_fire" : "f44aa";
   }
+  if(["weapon_auriga_pistol","weapon_covenant_rifle"].includes(weaponId)){
+    const pose=weaponId==="weapon_auriga_pistol"?"auriga_pistol":"covenant_rifle";
+    return p.reload>0&&ticksSinceShot>=4?pose+"_reload":ticksSinceShot<4?pose+"_fire":pose;
+  }
+  if(weaponId==="weapon_nostromo_incinerator")return ticksSinceShot<7?"nostromo_incinerator_fire":"nostromo_incinerator";
+  if(weaponId==="weapon_cattle_prod")return ticksSinceShot<4?"cattle_prod_fire":"cattle_prod";
   if (weaponId === "weapon_m41a") return ticksSinceShot < 4 ? "m41a_fire" : "m41a";
   if (weaponId === "weapon_m56") return ticksSinceShot < 4 ? "m56_fire" : "m56";
   if (weaponId === "weapon_m240") return ticksSinceShot < 7 ? "m240_brace" : "m240";
@@ -66,6 +78,10 @@ export function marineLayers(run) {
   const phase = backpedal ? (8 - frame) % 8 : frame;
   const sighted = p.cooldown > 0 && marineAimsAtTarget(run.weaponId);
   const counterSwing = walking && !sighted ? 0.045 * Math.sin(phase * Math.PI / 4) : 0;
+  if(walking&&marineAppearanceId(run).startsWith("nostromo_")){
+    const motion=civilianLocomotion(twist,frame);
+    if(motion)return {legs:motion.pose,torso,legAngle:p.marineHeading+motion.hipOffset,torsoAngle:p.marineHeading};
+  }
   return {legs: walking ? "walk_" + phase : "idle", torso, legAngle, torsoAngle:p.marineHeading + counterSwing};
 }
 
@@ -74,38 +90,42 @@ export function marineTorsoCellSize(pose) {
 }
 
 export function marineLegImage(sprites, pose, crewId) {
+  if(crewId?.startsWith("nostromo_")&&/^(strafe_left|strafe_right|backward)_[0-7]$/.test(pose))return sprites.legs["walk_"+pose.at(-1)];
   return sprites.crew?.[crewId + "_" + pose] ?? sprites.legs[pose];
 }
 
 export function marineTorsoImage(sprites, pose, crewId) {
+  if(pose.startsWith("auriga_pistol"))return sprites.torso.service_pistol;
+  if(pose.startsWith("covenant_rifle")||pose.startsWith("nostromo_incinerator"))return sprites.torso.m41a;
+  if(pose.startsWith("cattle_prod"))return sprites.torso.unarmed;
   if ((pose === "m56" || pose === "m56_fire") && sprites.crew?.[crewId]) return sprites.crew[crewId];
   return sprites.crew?.[crewId + "_" + pose] ?? sprites.torso[pose];
 }
 
 export function crewRecoil(run) {
+  if(["weapon_auriga_pistol","weapon_covenant_rifle"].includes(run.weaponId)){
+    const age=run.tick-run.p.marineLastShot;
+    return run.p.marineLastShot>=0&&age>=0&&age<4?[1.1,.7,.35,.1][age]:0;
+  }
   if (!run.crewId || run.crewId === "marine" || run.weaponId !== "weapon_m56" || run.p.marineLastShot < 0) return 0;
   const age = run.tick - run.p.marineLastShot;
   return age >= 0 && age < 4 ? [1.3, 0.95, 0.55, 0.2][age] : 0;
 }
 
-function drawLayer(ctx, image, angle, side, recoil=0) {
-  ctx.save();
-  ctx.rotate(angle);
-  ctx.drawImage(image,-side/2-recoil,-side/2,side,side);
-  ctx.restore();
-}
-
-export function drawMarine(ctx, run, sprites) {
+export function drawMarine(ctx, run, sprites, reduced=false) {
   const {p} = run;
+  const appearance=marineAppearanceId(run);
   const pose = marineLayers(run);
-  const legs = marineLegImage(sprites,pose.legs,run.crewId);
-  const torso = marineTorsoImage(sprites,pose.torso,run.crewId);
+  const legs = marineLegImage(sprites,pose.legs,appearance);
+  const torso = marineTorsoImage(sprites,pose.torso,appearance);
   ctx.save();
   ctx.translate(p.x,p.y);
   if (p.invuln && run.tick % 6 < 3) ctx.globalAlpha = 0.55;
+  if(appearance.startsWith("nostromo_")&&drawCivilianInteraction(ctx,run,appearance,56,reduced)){ctx.restore();return;}
   if (legs.complete && legs.naturalWidth && torso.complete && torso.naturalWidth) {
-    drawLayer(ctx, legs, pose.legAngle, 56);
-    drawLayer(ctx, torso, pose.torsoAngle, marineTorsoCellSize(pose.torso), crewRecoil(run));
+    drawMarinePart(ctx,legs,pose.legAngle,56,0,"legs",pose.legs,appearance);
+    drawMarinePart(ctx,torso,pose.torsoAngle,marineTorsoCellSize(pose.torso),crewRecoil(run),"torso",pose.torso,appearance);
+    if(pose.torso.endsWith("_reload"))drawMarineReload(ctx,run,pose.torsoAngle,marineTorsoCellSize(pose.torso),reduced,torso);
   } else {
     ctx.beginPath();
     ctx.arc(0,0,p.r,0,2*Math.PI);

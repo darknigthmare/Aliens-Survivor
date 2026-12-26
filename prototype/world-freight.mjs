@@ -4,6 +4,7 @@ import {blocked,clearSight,getZone} from "./world-engine.mjs";
 import {makeVehicle,vehicleDistance,vehicleFits,LOADER_LOAD,VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {signalField} from "./field-cues.mjs";
 import {worksLoad} from "./world-works.mjs";
+import {dropshipRampIssue,setDropshipRamp,recordDropshipRampLoad} from "./world-dropship-ramp.mjs";
 import {PASSAGE,newBlockers,reelIds,isBlocker,cargoName,blocksPassage} from "./world-freight-passage.mjs";
 export {PASSAGE,isBlocker,cargoName,blocksPassage,passageBlocked} from "./world-freight-passage.mjs";
 
@@ -181,6 +182,10 @@ function transfer(s,zone,v,held){
     if(!clearSight(zone,v,edge))continue;
     const name=carrier.kind==="apc"?"APC":"Cheyenne";
     if(Math.abs(carrier.speed)>FREIGHT.stop)return {hint:"Immobiliser le transport"};
+    if(carrier.kind==="dropship"){
+      const issue=dropshipRampIssue(carrier,zone,(x,y,r)=>blocked(zone,x,y,r)||freightBlocked(s,zone,x,y,r),s.vehicles,v);
+      if(issue)return {hint:issue};
+    }
     if(held&&cargo)return {hint:"Soute occupée · Tourner pour poser"};
     if(!held&&(!vehicleFits(v,zone,s.vehicles,true)||!clearDrop(s,zone,v,at,cargo)))
       return {hint:"Reculer pour dégager les pinces"};
@@ -219,6 +224,7 @@ function handling(world,s){
 }
 
 export function freightHint(world,s,manual=false){
+  if(s.trailer)return "Dételer l’APC pour utiliser les pinces.";
   const v=s.vehicles[s.seat];
   if(!s.freight || v?.kind!=="loader")return "";
   const hold=heldCrate(s), action=handling(world,s);
@@ -242,6 +248,7 @@ export function freightHint(world,s,manual=false){
 }
 
 export function freightAction(world,s){
+  if(s.trailer)return;
   if(!s.freight || s.zone!==world.freight.dock.zone || s.result!=="playing")return;
   const v=s.vehicles[s.seat],dock=world.freight.dock;
   if(v?.kind==="loader"){
@@ -264,6 +271,10 @@ export function useFreight(world,s){
     return "Soin du quai · +"+Math.ceil(gain)+" PV";
   }
   const {op,at,crate,carrier}=handling(world,s);
+  if(carrier?.kind==="dropship"){
+    setDropshipRamp(carrier,true,s.time);
+    recordDropshipRampLoad(carrier,crate,op==="embark"?crate:at,s.time,op==="embark");
+  }
   v.speed=0;v.flash=.18;
   Object.assign(crate,at);
   const grip=op==="load"||op==="unload";

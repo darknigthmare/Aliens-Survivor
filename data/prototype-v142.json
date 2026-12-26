@@ -1,0 +1,36 @@
+{
+  "version": "v1.42",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "aef095dc2f2b4ba463c5a887a698fe9c7f3acd3abf2c311ca3d4eff69ab91050",
+  "validation": {
+    "method": "browser_render_fixtures_and_simulation",
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed",
+    "baseline": "f3064a8923d8fe35634004b19047671e7ce53219"
+  },
+  "atlas": {
+    "path": "assets/original/expedition/surfaces.webp",
+    "source": "ORI_image_generation",
+    "size": [1254, 1254],
+    "format": "webp",
+    "bytes": 591644,
+    "sha256": "42a0068a9ac04938e127926c271f32728ec8c4f248420dedfba036208c9685f0",
+    "sourceRects": {
+      "water": [5, 5, 617, 617],
+      "shale": [632, 5, 617, 617],
+      "manifold": [5, 632, 617, 617],
+      "walkway": [632, 632, 617, 617]
+    }
+  },
+  "renderChecks": [
+    {"id": "BL-COH-159", "test": "world-materials", "waterBounds": 10, "pipes": 48, "rails": 4, "shields": 38, "roads": 13},
+    {"id": "BL-COH-160", "test": "world-materials", "fittings": 84, "podFrame": [0, 0, 416, 190]},
+    {"id": "BL-COH-161", "test": "world-crew-art", "roleViews": 48, "civilianViews": 88, "poseViews": 48},
+    {"id": "BL-COH-162", "test": "world-hardware-art", "vehicleAndHardwareViews": 64},
+    {"id": "BL-COH-163", "test": "survival-art", "sectorFamilies": 6, "propFamilies": 19}
+  ]
+}

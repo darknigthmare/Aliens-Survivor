@@ -10,7 +10,7 @@ const TAU=2*Math.PI, BOARD_SPEED=.65;
 
 export function makeVehicle(def) {
   return {kind:def.kind, zone:def.zone, x:def.x, y:def.y, heading:def.heading ?? 0,
-    speed:0, airborne:false, cooldown:0, flash:0,maintenance:newMaintenance(),...(def.kind==="loader"?{stride:0}:{})};
+    speed:0, airborne:false, cooldown:0, flash:0,maintenance:newMaintenance(),...(def.kind==="loader"?{stride:0}:def.kind==="dropship"?{rampOpen:false}:{})};
 }
 
 // Distance to the footprint, in metres. A point inside the hull has zero clearance.
@@ -91,8 +91,8 @@ function canOccupy(v,zone,x,y,heading,airborne,blocked,vehicles,loaded=false) {
   return true;
 }
 
-export function vehicleFits(v,zone,vehicles=[],loaded=false) {
-  return canOccupy(v,zone,v.x,v.y,v.heading,!!v.airborne,null,vehicles,loaded);
+export function vehicleFits(v,zone,vehicles=[],loaded=false,ground=null) {
+  return canOccupy(v,zone,v.x,v.y,v.heading,!!v.airborne,ground,vehicles,loaded);
 }
 
 // A winch draws the disabled chassis without changing its orientation.
@@ -120,6 +120,7 @@ export function validVehicle(v,def,zone) {
   if(v.speed < -k.reverse || v.speed>k.forward || v.cooldown<0 || v.cooldown>(k.interval??0) ||
      v.flash<0 || v.flash>maxFlash || v.x<0 || v.x>zone.w || v.y<0 || v.y>zone.h) return false;
   if(v.airborne && v.kind!=="dropship") return false;
+  if(v.kind==="dropship"?(typeof v.rampOpen!=="boolean"||v.airborne&&v.rampOpen):Object.hasOwn(v,"rampOpen"))return false;
   if(v.kind==="dropship" && !v.airborne && v.speed!==0) return false;
   // Old maps could have different wall geometry when these vehicles were parked.
   if(v.kind!=="loader") return true;
@@ -137,6 +138,7 @@ export function toggleFlight(v,zone,blocked,vehicles=[]) {
   } else if(!canOccupy(v,zone,v.x,v.y,v.heading,true,blocked,vehicles)) return false;
   v.speed=0;
   v.airborne=!v.airborne;
+  if(v.airborne)v.rampOpen=false;
   return true;
 }
 
@@ -218,9 +220,12 @@ export function findExit(v,zone,blocked,vehicles=[]) {
 }
 
 import {drawLoader} from "./world-loader-art.mjs";
+import {rect,panel,disk,strut} from "./world-hardware-art.mjs";
+import {drawTransportFittings,TRANSPORT_DETAILS} from "./world-transport-art.mjs";
+import {loadTransportViews,drawTransportView} from "./world-transport-views.mjs";
 
 export function loadVehicleArt() {
-  const art={};
+  const art={transportViews:loadTransportViews()};
   for (const name of ["m577","ud4l"]) {
     const im=new Image();
     if (name==="ud4l") im.addEventListener("load",()=>{
@@ -255,6 +260,13 @@ function drawServiceMarks(ctx,v) {
     ctx.save();
     ctx.translate(end*length*.32,end*width*.24);
     ctx.scale(size,size);
+    // Impacts et éraflures solidaires de la caisse. La couleur et le nombre
+    // de stries suivent le dommage, jamais le temps ou l'angle de caméra.
+    for(let i=0;i<Math.ceil((100-integrity)/17);i++){
+      const x=-1.85+i*.5,y=.7*Math.sin(5*i+end);
+      strut(ctx,"#0e1114c5",.24,x,y-.34,x+.84,y+.21);
+      strut(ctx,"#d4cda69c",.06,x,y-.21,x+.84,y+.34);
+    }
     ctx.fillStyle="#130f0ae0";
     ctx.beginPath();ctx.ellipse(0,0,1.3,1,.3,0,TAU);ctx.fill();
     ctx.strokeStyle=!integrity?"#ff8b67":integrity<35?"#ffbd56":"#d6b38a";
@@ -281,11 +293,83 @@ function drawServiceMarks(ctx,v) {
   ctx.restore();
 }
 
+// Les bandes n'avancent qu'en fonction de la distance parcourue dans le
+// repère de la caisse. Le rendu peut s'interrompre sans altérer la sauvegarde.
+const tracks=new WeakMap();
+function rollingTires(ctx,v,reduced){
+  if(reduced||Math.abs(v.speed)<.01){tracks.delete(v);return;}
+  let state=tracks.get(v);
+  if(!state){
+    state={x:v.x,y:v.y,phase:0};tracks.set(v,state);
+  }
+  const travelled=(v.x-state.x)*Math.cos(v.heading)+(v.y-state.y)*Math.sin(v.heading);
+  state.x=v.x;state.y=v.y;state.phase=(state.phase+travelled)%.36;
+  for(const x of [-3.08,1.72])for(const side of [-1,1]){
+    const y=side*1.72;
+    rect(ctx,"#181b1a",x-.69,y-.09,1.38,.18);
+    for(let i=-2;i<=2;i++){
+      const u=i*.36+state.phase;
+      if(Math.abs(u)>.64)continue;
+      strut(ctx,"#746e61",.085,x+u-.05,y-.085,x+u+.05,y+.085);
+    }
+  }
+}
+
+function thrust(ctx,v,t){
+  const speed=Math.min(1,Math.abs(v.speed)/VEHICLE_TYPES.dropship.forward);
+  for(const side of [-1,1]){
+    const y=side*TRANSPORT_DETAILS.exhaustSide,x=TRANSPORT_DETAILS.exhaustX-.18;
+    const glow=ctx.createRadialGradient(x,y,.12,x,y,2.8);
+    glow.addColorStop(0,"#e9fffac2");glow.addColorStop(.2,"#b5dfd98a");glow.addColorStop(1,"#619abe00");
+    ctx.save();ctx.translate(x-.7-speed*.5,y);ctx.scale(1+speed,.3);ctx.translate(-x,-y);
+    ctx.fillStyle=glow;ctx.beginPath();
+    ctx.ellipse(x,y,2.8,2.8,0,0,TAU);ctx.fill();
+    ctx.restore();
+    const wave=Math.sin(t*7+side);
+    ctx.fillStyle="#c8e9df79";ctx.beginPath();
+    ctx.ellipse(x-.45,y,.8+speed*.65+wave*.08,.23+wave*.025,0,0,TAU);ctx.fill();
+  }
+}
+
+// Profil temporaire lisible si les planches sont en cours de chargement.
+// Les silhouettes distinctes conservent leur cap et leurs dimensions réelles.
+function transitProfile(ctx,kind,k){
+  ctx.save();ctx.scale(k.length,k.width);
+  if(kind==="dropship"){
+    ctx.fillStyle="#495350";ctx.beginPath();
+    for(const side of [-1,1]){
+      ctx.moveTo(-.5,0);ctx.lineTo(-.46,side*.44);ctx.lineTo(-.39,side*.44);
+      ctx.lineTo(-.22,side*.14);ctx.lineTo(-.07,side*.33);ctx.lineTo(.2,side*.33);
+      ctx.lineTo(.25,side*.5);ctx.lineTo(.33,side*.5);ctx.lineTo(.43,side*.18);ctx.lineTo(.45,0);
+    }
+    ctx.fill();
+    panel(ctx,"#73695a",-.29,-.13,.79,.26,.08);
+    for(const side of [-1,1]){
+      panel(ctx,"#5b5146",-.06,side*.235-.08,.46,.16,.047);
+      rect(ctx,"#b77356",.25,side*.428-.03,.065,.06);
+    }
+    panel(ctx,"#243335",.35,-.061,.12,.122,.03);
+  }else{
+    for(const x of [-.42,.09])for(const side of [-1,1])
+      rect(ctx,"#181a18",x,side*.46-.04,.17,.08);
+    panel(ctx,"#64594c",-.5,-.452,1,.904,.115);
+    panel(ctx,"#4c443c",-.44,-.24,.23,.42,.056);
+    for(const y of [-.09,.02])rect(ctx,"#a09680",-.24,y,.13,.04);
+    rect(ctx,"#a8b7b2",.33,-.32,.05,.23);
+    disk(ctx,"#342e29",.39,.14,.088);
+    for(const y of [.105,.165])rect(ctx,"#a09680",.41,y,.06,.034);
+  }
+  ctx.restore();
+}
+
 export function drawVehicle(ctx,v,art,operation) {
   if(v.kind==="loader"){
     drawLoader(ctx,v,LOADER_LOAD.offset,operation);
     drawServiceMarks(ctx,v);
     return;
+  }
+  if(drawTransportView(ctx,v,art,operation)){
+    drawServiceMarks(ctx,v);return;
   }
   const k=VEHICLE_TYPES[v.kind], image=art[v.kind];
   ctx.save();
@@ -303,22 +387,26 @@ export function drawVehicle(ctx,v,art,operation) {
     ctx.restore();
   }
   ctx.rotate(v.heading);
-  if (v.airborne) {
-    ctx.fillStyle="rgba(168,218,222,.46)";
-    for (const side of [-1,1]) {
-      ctx.beginPath(); ctx.ellipse(-k.length*.07,side*k.width*.34,1.1,.45,0,0,Math.PI*2);ctx.fill();
-    }
-  }
+  if(v.airborne)thrust(ctx,v,operation?.reduced?0:operation?.time??0);
   if (image?.complete && image.naturalWidth) {
     ctx.drawImage(image,-k.length/2,-k.width/2,k.length,k.width);
+    drawTransportFittings(ctx,v.kind);
   } else {
-    ctx.fillStyle="#7a8178";ctx.fillRect(-k.length/2,-k.width/2,k.length,k.width);
-    ctx.fillStyle="#aebabb";ctx.fillRect(k.length*.24,-k.width*.3,k.length*.13,k.width*.6);
+    transitProfile(ctx,v.kind,k);
   }
+  if(v.kind==="apc")rollingTires(ctx,v,operation?.reduced);
   if (v.flash>0) {
     const side=v.kind==="apc"?k.width*.14:0;
-    ctx.fillStyle="#ffe5a0";ctx.beginPath();ctx.moveTo(k.length/2,side-.25);
-    ctx.lineTo(k.length/2+1.8,side);ctx.lineTo(k.length/2,side+.25);ctx.fill();
+    const reach=operation?.reduced ? .65 : .52+Math.min(1,v.flash/.095)*1.45;
+    ctx.translate(k.length/2,side);
+    if(!operation?.reduced){
+      disk(ctx,"#ff953629",.12,0,reach*.57);
+      disk(ctx,"#ffac424d",.12,0,reach*.32);
+    }
+    ctx.fillStyle="#ffb258";ctx.beginPath();ctx.moveTo(-.1,-.16);
+    ctx.lineTo(.28,-.43);ctx.lineTo(.26,-.2);ctx.lineTo(reach,0);
+    ctx.lineTo(.23,.18);ctx.lineTo(.37,.45);ctx.lineTo(-.1,.15);ctx.fill();
+    strut(ctx,"#fff9c9",.2,-.12,0,reach*.73,0);
   }
   ctx.restore();
   drawServiceMarks(ctx,v);

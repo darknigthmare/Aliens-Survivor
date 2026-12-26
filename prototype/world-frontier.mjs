@@ -1,6 +1,7 @@
-// The last five shifts are an optional, original continuation of Hadley.
+// Shifts 6 to 10 and the optional recorder flight at Hadley.
 // Earlier debriefs stay readable. Nothing here changes the free-roam ledger.
 import {signalField} from "./field-cues.mjs";
+import {recorderCalls,initialCall,recorderPoint,recorderAction,recorderMeter,validRecorder,stepRecorder,recorderEnding} from "./world-recorder.mjs";
 
 export const FRONTIER_SHIFTS=Object.freeze([
   {title:"À bout de bras",brief:"Sacha est à terre au sud de la piste. Appelez deux porteurs en mode Suivre ou tirez le brancard à la main. Accompagnez Sacha au poste de secours et restez à proximité pour le transfert."},
@@ -17,6 +18,7 @@ export const RADIO_SITES=Object.freeze({
   beacon:site("beacon",1034,459,"Activer la balise d’évacuation")
 });
 const calls={
+  ...recorderCalls,
   aid:["Poste Est","Sacha ne peut plus marcher. Envoyez deux porteurs au sud de la piste."],
   convoy:["Dépôt","Le fret attend sur le rail nord. Nous suivrons votre APC."],
   network:["Régie","La pression tombe dans trois cellules. Rendez-vous au poste de secteur."],
@@ -66,9 +68,10 @@ export function inheritFrontier(s,next,reserves){
   if(stage>5&&from===5)f.care=s.stretcher.care;
   if(stage>6&&from===6)f.convoy=s.driver.assisted>=55&&s.driver.landed>0?2:1;
   if(stage>=8)f.reserves=reserves;
-  if(stage===9){
+  if(stage>=9){
     f.first=prior.first;f.links=prior.links;
-    if(f.links&1)next.career.kits=Math.min(6,next.career.kits+Number(from===8));
+    if((f.links&1)&&from===8)next.career.kits=Math.min(6,next.career.kits+1);
+    if(stage===10)f.phase=initialCall(f.links);
   }
   radio(next,f.phase);
 }
@@ -81,7 +84,7 @@ export function validFrontier(s,reserves){
     !count(f.transferred,4)||f.transferred<2||!count(f.condition,100)||!count(f.care,100)||
     (a===5&&f.care!==0)||!count(f.convoy,2)||(a<=6)!==(f.convoy===0)||
     !count(f.reserves,3)||f.reserves!==(a>=8?reserves:0)||!count(f.links,3)||
-    !range(f.elapsed,0,22)||!["","tower","shelter"].includes(f.first))return false;
+    !range(f.elapsed,0,a===10?50:22)||!["","tower","shelter"].includes(f.first))return false;
   const m=f.message;
   if(!Array.isArray(f.log)||f.log.length<1||f.log.length>16||
     !f.log.every(id=>typeof id==="string"&&Object.hasOwn(calls,id))||
@@ -96,7 +99,9 @@ export function validFrontier(s,reserves){
     return f.phase==="done"&&m.id===(f.links===3?"both":f.links===1?"air":"light")&&
       f.elapsed===0&&(f.links===bit(f.first)||f.links===3);
   }
-  if(a!==9||!f.first||!(f.links&bit(f.first)))return false;
+  if(!f.first||!(f.links&bit(f.first)))return false;
+  if(a===10)return validRecorder(f);
+  if(a!==9)return false;
   if(m.id!==(f.phase==="done"?"clear":f.phase))return false;
   return f.phase==="hold"?f.elapsed<holdDuration(f):["beacon","done"].includes(f.phase)&&!f.elapsed;
 }
@@ -108,6 +113,7 @@ function source(f){
 export function frontierPoints(s){
   const f=s.frontier;
   if(!f||s.career.stage<8||frontierReady(s))return [];
+  if(s.career.stage===10)return [recorderPoint(f)];
   if(f.phase==="choose")return [RADIO_SITES.shelter,RADIO_SITES.tower];
   return [RADIO_SITES[source(f)]];
 }
@@ -118,6 +124,10 @@ export function frontierGoal(s){
   return {...p,label};
 }
 export function nearbyFrontier(s){
+  if(s.career?.stage===10&&s.result==="playing"&&["navPatch","airPatch","launch","pickup"].includes(s.frontier.phase)){
+    const p=recorderPoint(s.frontier);
+    if(foot(s,p,2.8))return {...p,type:"frontier"};
+  }
   if(!s.frontier||s.result!=="playing"||!["listen","choose","window","beacon"].includes(s.frontier.phase))return;
   const p=frontierPoints(s).find(pt=>foot(s,pt,2.8));
   if(p)return {...p,type:"frontier"};
@@ -125,6 +135,7 @@ export function nearbyFrontier(s){
 export function frontierAction(s){
   const p=nearbyFrontier(s);
   if(!p)return "";
+  if(s.career.stage===10)return recorderAction(s,radio);
   const f=s.frontier;
   f.elapsed=0;
   signalField(s,p.id==="beacon"?"alarm":"radio",p.x,p.y);
@@ -137,6 +148,7 @@ export function frontierAction(s){
 export function frontierMeter(s){
   const f=s.frontier;
   if(!f||s.career.stage<8||s.result!=="playing"||f.phase==="done")return null;
+  if(s.career.stage===10)return recorderMeter(s);
   const {phase,elapsed}=f,p=RADIO_SITES[source(f)],hold=phase==="hold";
   const interrupted=(phase==="link"||hold)&&!foot(s,p,hold?holdRange:relayRange);
   const title={listen:"Relais de secours",choose:"Choisissez le premier appel",link:f.links?"Seconde liaison":"Première liaison",
@@ -153,6 +165,7 @@ export function frontierMeter(s){
 export function stepFrontier(world,s,dt,warnFrontier){
   const f=s.frontier;
   if(!f||s.result!=="playing")return;
+  if(s.career.stage===10)return stepRecorder(world,s,dt,warnFrontier,radio);
   if(f.phase==="window"){
     f.elapsed+=dt;
     if(f.elapsed+1e-8<frequencyWindow(f))return;
@@ -181,6 +194,7 @@ export function stepFrontier(world,s,dt,warnFrontier){
 
 export function frontierEnding(s){
   const f=s.frontier;
+  if(f&&s.career.stage===10&&s.result==="complete")return recorderEnding(s);
   if(!f||s.career.stage!==9||s.result!=="complete")return null;
   if(f.links===1)return {id:"refuge",title:"À l’abri",text:"Les familles respirent à nouveau. Sans guidage, la navette attend une éclaircie. Les premières équipes reviennent chercher les blessés."};
   if(f.links===2)return {id:"passage",title:"Couloir ouvert",text:"La navette franchit le front de cendres. La tour guide les derniers véhicules. L’appel de l’abri reste sans réponse."};

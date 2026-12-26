@@ -1,0 +1,121 @@
+{
+  "version": "v1.46",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "previousRegistrySha256": "cd5b18b41449fcf00ef9ca618f4a824bbbf6056d511a705e1b0e0cbeb014fef4",
+  "validation": {
+    "method": "paired_browser_render_fixtures_and_local_offline_run",
+    "baseline": "70f45ee0fd33cda81a6c1d093c0a914ac20eba2d",
+    "chromium": "156.0.8078.79",
+    "nodeTestsPassed": 1158,
+    "pythonValidatorsPassed": 58,
+    "offlineChecksPassed": 33,
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "tickets": [
+    {
+      "id": "BL-COH-179",
+      "source": "prototype/world-nostromo-art.mjs",
+      "fixtures": [
+        "hypersommeil",
+        "carre"
+      ],
+      "berths": 7,
+      "berthHeadings": 7,
+      "worldWallsChanged": false,
+      "propPlacementChanged": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien1-still-020.jpg",
+          "sha256": "be276bc1a37da01e22bb5f7e27b7d50ce56d2fa456fe4c2d84656b16dced63e0",
+          "kind": "production_publicity_still",
+          "inspectedOn": "2026-12-26",
+          "observed": "Seven radial white berths, raised clear lids, central hub and octagonal base.",
+          "redistributed": false,
+          "finalFilmMatch": "not_certified"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien1-still-061-701x448.webp",
+          "sha256": "d31fcdea2dbaeff6209e51fbcdc2e9b5ffd56b13cd7589181b6cc0bdf163b56c",
+          "kind": "production_publicity_still",
+          "inspectedOn": "2026-12-26",
+          "observed": "Heads toward the hub, curved transparent lids, repeated inset lines in white wall panels.",
+          "redistributed": false,
+          "finalFilmMatch": "not_certified"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien1-still-003-701x453.webp",
+          "sha256": "ebc98baf77ae0993c7791c97948a72692e9db4ef5e0c5e6e4b3f7d1699caf213",
+          "kind": "production_publicity_still",
+          "inspectedOn": "2026-12-26",
+          "observed": "White meal counter, compartment trays, mugs and clear storage containers.",
+          "redistributed": false,
+          "finalFilmMatch": "not_certified"
+        }
+      ],
+      "artisticStatus": "adapted_top_down_projection"
+    },
+    {
+      "id": "BL-COH-180",
+      "source": "prototype/marine-appearance.mjs",
+      "costumes": 10,
+      "directions": 8,
+      "specificPaintingsPreserved": true,
+      "sourceImagePixelsChanged": false,
+      "remainingReferenceWork": [
+        "annalee_call",
+        "walter"
+      ],
+      "artisticStatus": "original_costume_layers"
+    },
+    {
+      "id": "BL-COH-181",
+      "source": "prototype/warrior.mjs",
+      "registry": "data/warrior-death-art.v146.json",
+      "mode": "survival",
+      "directions": 8,
+      "poses": 3,
+      "exports": 24,
+      "bytes": 3817307,
+      "artisticStatus": "existing_model_new_views"
+    },
+    {
+      "id": "BL-COH-182",
+      "source": "prototype/marine-appearance.mjs",
+      "profiles": [
+        "M41A",
+        "M56",
+        "M240"
+      ],
+      "directions": 8,
+      "presentations": 6,
+      "artisticStatus": "original_detail_layers"
+    },
+    {
+      "id": "BL-COH-183",
+      "source": "prototype/world-transport-art.mjs",
+      "registry": "data/transport-reference-inspections.v146.json",
+      "inspectedPhotographs": 10,
+      "directionsTested": 8,
+      "viewsPerVersion": 64,
+      "sourceImagePixelsChanged": false,
+      "independentObliqueProjections": 0,
+      "artisticStatus": "details_on_existing_dorsal_images"
+    }
+  ],
+  "gallery": {
+    "script": "scripts/build_fidelity_gallery_v146.py",
+    "comparisons": 10,
+    "networkRequired": false
+  },
+  "remainingVisualWork": [
+    "independent_transport_projections",
+    "nostromo_civilian_costumes",
+    "auriga_covenant_carried_weapons",
+    "warrior_death_transitions",
+    "open_berth_lighting"
+  ]
+}

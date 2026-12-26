@@ -3,6 +3,7 @@ import {driverGoal,driverPoints,driverStatus,driverAction,STOPS} from "./world-d
 import {GRID,gridBlocked,gridCrosses,gridGoal,gridPoints,gridStatus,gridWalls} from "./world-grid.mjs";
 import {frontierPoints} from "./world-frontier.mjs";
 import {interventionControl} from "./expedition-rescue.mjs";
+import {WARD_ROUTE,wardActive,wardAvailable,wardMarker,wardGoal,wardTurn} from "./world-ward.mjs";
 
 const $=id=>document.getElementById(id);
 function text(id,value){
@@ -13,10 +14,12 @@ function text(id,value){
 // Les repères du plan et les boutons de l’escouade partagent les mêmes routes.
 // Un trajet déjà choisi reste épinglé jusqu’à la fin de son étape.
 export function interventionPoints(s){
-  return [...stretcherPoints(s),...driverPoints(s),...gridPoints(s),...frontierPoints(s)];
+  const ward=wardAvailable(s)&&!stretcherActive(s)?[wardMarker(s)]:[];
+  return [...stretcherPoints(s),...ward,...driverPoints(s),...gridPoints(s),...frontierPoints(s)];
 }
 
 export function interventionGoal(world,s,route){
+  if(route===WARD_ROUTE)return wardGoal(world,s);
   if(route==="grid")return gridGoal(world,s);
   if(route==="stretcher-patient"||route==="stretcher-post")return stretcherGoal(world,s);
   if(route?.startsWith("driver-"))return driverPoints(s).find(p=>p.route===route);
@@ -62,6 +65,7 @@ function sectorDistances(s,walls,goal){
 }
 
 export function sectorPassage(s,goal){
+  if(goal?.route===WARD_ROUTE)return wardTurn(s,goal);
   if(goal?.route!=="grid"||s.seat!==-1||s.grid?.phase!=="fault"||s.zone!==goal.zone)return goal;
   const pos=s.player;
   if(clear(s,pos,goal))return goal;
@@ -82,7 +86,7 @@ export function interventionMenu(world,s){
   $("grid-controls").hidden=!gridPoints(s).length;
   $("stretcher-open").hidden=!aid;
   $("driver-open").hidden=!pilot;
-  if(aid)text("stretcher-brief",stretcherActive(s)?aid.title:"Transport des blessés");
+  if(aid)text("stretcher-brief",stretcherActive(s)?aid.title:wardAvailable(s)?"Noa · Medlab":"Transport des blessés");
   if(pilot)text("driver-brief",s.driver.mode==="auto"?"Reprendre le volant":"APC et escorte");
 }
 
@@ -106,12 +110,17 @@ function driverControls(s,status,buttons,pad,previous){
     "Sur la piste, sélectionnez un équipier à bord puis un trajet. Une direction ou le frein vous rend le volant.");
 }
 
-function stretcherControls(s,pad,onRoute){
-  const [patient]=stretcherPoints(s);
+function stretcherControls(world,s,pad,onRoute){
+  const patient=stretcherGoal(world,s);
   const guide=$("stretcher-guide");
   guide.hidden=!patient;
   guide.textContent=patient?"Guider · "+patient.label:"";
   guide.onclick=patient?()=>onRoute(patient.route):null;
+  if(wardActive(s)){
+    text("stretcher-controls","Guidez les porteurs jusqu’au sas. Franchissez-le avec "+(pad?"A ou Croix":"E ou le bouton d’action")+
+      ". En cas de blocage, faites demi-tour ou prenez le relais. Au poste, restez à l’arrêt 3 s.");
+    return;
+  }
   text("stretcher-controls","À pied, donnez l’ordre Suivre à deux équipiers ou portez seul. Attendez la prise en charge puis marchez vers le poste et immobilisez-vous. Après un choc, stabilisez le blessé "+
     (pad?"avec A ou Croix.":"avec la commande d’action."));
 }
@@ -127,7 +136,12 @@ export function renderIntervention(world,s,group,pad,message,onAction,onRoute){
   const dispatch=(id,patient)=>onAction(group,id,pilot?select.value:patient);
   actions.replaceChildren(...status.actions.map(a=>interventionControl(a,dispatch,group)));
   if(pilot)driverControls(s,status,actions,pad,message?select.value:null);
-  else stretcherControls(s,pad,onRoute);
+  else{
+    if(wardAvailable(s)&&!stretcherActive(s))actions.append(interventionControl({
+      id:"locate",memberId:"ward",label:"Guider · Noa",hint:"Medlab · casino ou bloc E",enabled:true
+    },()=>onRoute(WARD_ROUTE),group));
+    stretcherControls(world,s,pad,onRoute);
+  }
   const enabled=[...actions.querySelectorAll("button:enabled")];
   const old=enabled.find(b=>b.dataset[group]===last?.[group]&&b.dataset.patient===last?.patient);
   const first=pilot&&!select.disabled?select:enabled[0];

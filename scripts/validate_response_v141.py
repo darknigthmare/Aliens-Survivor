@@ -27,7 +27,7 @@ const sites=[hadley,hadleyHorde,...otherWorlds].filter(w=>{
 }).map(w=>w.id);
 const c=convoyStatus(hadley,s);
 console.log(JSON.stringify({responseVersion:s.responseVersion,frontierVersion:s.frontierVersion,
-  initialShifts:missionCount(s),missions:MISSIONS.map(m=>m.title),sites,
+  initialShifts:missionCount(s),missions:MISSIONS.slice(0,10).map(m=>m.title),sites,
   formations:c.formations.map(f=>f.id),speeds:c.speeds.map(f=>f.label),
   stations:WORKS.map(w=>[w.id,w.from.x,w.to.x]),seconds:[SECURE_SECONDS,RIG_SECONDS],
   housing:HOUSING.map(item=>item.id),density:[false,true].map(light=>fieldDensity(2,light)),hordeLimit:HORDE.cap}));

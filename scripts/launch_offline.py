@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
 import webbrowser
+import re
 
 HOME = "Aliens-Survivor-Accueil.html"
 PAGES = {f"Aliens-Survivor{suffix}.html" for suffix in
@@ -23,14 +24,27 @@ class Game(BaseHTTPRequestHandler):
             self.end_headers()
             return
         filename = HOME if route == "/" else route[1:]
-        if not route.startswith("/") or filename not in PAGES:
+        resource = re.fullmatch(r"/Ressources/([0-9a-f]{64})\.(png|webp|wav)", route)
+        if not route.startswith("/") or (filename not in PAGES and resource is None):
             self.send_error(404)
             return
         page = ROOT / filename
+        if not page.is_file() or page.is_symlink() or not page.resolve().is_relative_to(ROOT.resolve()):
+            self.send_error(404)
+            return
+        content_type = {"png": "image/png", "webp": "image/webp", "wav": "audio/wav"}[resource[2]] if resource else "text/html; charset=utf-8"
+        etag = '"' + resource[1] + '"' if resource else None
+        if etag and self.headers.get("If-None-Match") == etag:
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.end_headers()
+            return
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(page.stat().st_size))
-        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Cache-Control", "public, max-age=31536000, immutable" if resource else "no-cache")
+        if etag:
+            self.send_header("ETag", etag)
         self.end_headers()
         if body:
             with page.open("rb") as source:

@@ -39,6 +39,7 @@ export function restoreMedevac(world,s,legacy=false){
 // Le joueur rejoint le marchepied. Les deux porteurs peuvent rester en
 // retrait mais le blessé doit avoir un accès direct à la même coque.
 function loadingIssue(world,s,v){
+  if(s.stretcher.patient==="ward")return "Noa · Rejoignez à pied le relais indiqué.";
   if(s.stretcher.phase!=="carry")return "Attendez la stabilisation du blessé.";
   if(s.seat!==-1||s.zone!==ZONE||!mobile(v))return "À pied, approchez à 2 m de l’APC ou du Cheyenne posé.";
   if(reserved(s,v))return "Cabine réservée au convoi médical.";
@@ -55,6 +56,7 @@ function unloadingIssue(v){
 }
 
 export function medevacStatus(world,s){
+  if(s.stretcher?.patient==="ward")return null;
   if(!s.medevac||!["carry","aboard"].includes(s.stretcher?.phase))return null;
   const b=s.stretcher,t=s.medevac,subject=passenger(s)?.name??"Sacha";
   if(b.phase==="carry"){

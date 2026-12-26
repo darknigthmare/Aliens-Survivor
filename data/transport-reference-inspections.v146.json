@@ -1,0 +1,118 @@
+{
+  "version": "v1.46",
+  "classification": "visual_reference_inspection",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "inspectedOn": "2026-12-26",
+  "sourcePhotosRedistributed": false,
+  "sources": [
+    {
+      "entity": "apc",
+      "url": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+      "object": "Maquette de tournage APC au 1/12, lot 6, novembre 2023",
+      "scope": "Modèle restauré après tournage, pas une mesure des dimensions du véhicule de fiction."
+    },
+    {
+      "entity": "cheyenne",
+      "url": "https://propstore.com/product/aliens-1986/drop-ship-model-miniature/",
+      "object": "Maquette de tournage du dropship, stock 73534, octobre 2017",
+      "scope": "Maquette miniature endommagée, distincte du plein format et de ses détails de fonctionnement."
+    }
+  ],
+  "inspections": [
+    {
+      "entity": "apc",
+      "imageUrl": "https://images.propstore.com/df52cb8662710cdc64e26dc88efb30a1.jpg",
+      "imageSha256": "b612d63d776d5ad3bf8bf175918c9c537db4f344eccabc9f948db46876b505ae",
+      "observed": "Trois-quarts avant. Caisse basse, quatre roues, tourelle de toit reculée, capsule avant décalée et points de levage sur la tôle du toit."
+    },
+    {
+      "entity": "apc",
+      "imageUrl": "https://images.propstore.com/8de3a0f134d6fe252c0232bd7b7455b5.jpg",
+      "imageSha256": "b433833145c9f631d48425708224cb3fff087824b1f5252fa2a81125d3f062c5",
+      "observed": "Détail avant. Deux canons dans la capsule circulaire, glacis creusé et fenêtre de conduite décalée. Les optiques et la patine ne déterminent pas une couleur absolue de pixel."
+    },
+    {
+      "entity": "apc",
+      "imageUrl": "https://images.propstore.com/6be90801cba563ed9db3fe5942e6a1fe.jpg",
+      "imageSha256": "99feacae7af91b592408e951f584c17fefe83d3325593de3a69cf62ba96055a8",
+      "observed": "Vue supérieure de face. Le toit conserve une grande surface dégagée et de petits anneaux de levage. La tourelle principale reste à l’arrière."
+    },
+    {
+      "entity": "cheyenne",
+      "imageUrl": "https://images.propstore.com/e028885fc2d62a16d25c1d12d4705c39.jpg",
+      "imageSha256": "92af8e4dbf0f0a534241c356d9c9139ae98800cf5c71b340971b800302450a45",
+      "observed": "Trois-quarts avant. Cabine centrale en saillie, deux prises frontales, volumes moteurs arrière et empennage en V."
+    },
+    {
+      "entity": "cheyenne",
+      "imageUrl": "https://images.propstore.com/de72efba7325cd1133efc423f7f36eaa.jpg",
+      "imageSha256": "8a90450173809ee1e11ae266af0c9cc8ec52bb2649358ffa154292af83e98e07",
+      "observed": "Profil de bâbord. Longue poutre de queue, épaisseur de la soute et position en hauteur des nacelles. La maquette présente des dommages visibles."
+    },
+    {
+      "entity": "cheyenne",
+      "imageUrl": "https://images.propstore.com/783c9b5e17d8890214ce340f5fb2b40c.jpg",
+      "imageSha256": "18c09b61fb08af64a3153bc8e6c21c1bbdfcb23db40f981d59fed83248944f89",
+      "observed": "Face. Deux prises au-dessus de la cabine et empennages convergents en arrière. Les pods latéraux restent distincts du fuselage."
+    },
+    {
+      "entity": "cheyenne",
+      "imageUrl": "https://images.propstore.com/1e7e29bbe44dbdac0afe14cc2621c669.jpg",
+      "imageSha256": "cf4d9f0f03968c8581c2b8e85d6c67caa260e6e5c936833be98dd8e54af23729",
+      "observed": "Arrière. Deux sorties circulaires en retrait de part et d’autre de la poutre de queue. Cette vue motive les sorties doubles rendues dans le jeu."
+    },
+    {
+      "entity": "cheyenne",
+      "imageUrl": "https://images.propstore.com/29a7009279ace498df74f04df2593e01.jpg",
+      "imageSha256": "ef93c2ff838e8250540e739034e39c4478410da29ffaa4847329efe8f7865e23",
+      "observed": "Plongée supérieure. Les marquages rouges et crème, la soute centrale, les booms et l’empennage correspondent à la structure du PNG dorsal existant."
+    },
+    {
+      "entity": "cheyenne",
+      "imageUrl": "https://images.propstore.com/f3db28fd698f06868db3d213ebcb2c51.jpg",
+      "imageSha256": "fdf12ef759fec8f520e8cdda4e64550861fb0d1a3a05fd09b05fb1534cc2c150",
+      "observed": "Détail nacelle. Lèvre bronze autour d’une ouverture sombre. Le rendu de petites ouvertures au jeu reste une adaptation de lisibilité."
+    },
+    {
+      "entity": "cheyenne",
+      "imageUrl": "https://images.propstore.com/542fcf3aff9bf0b25b4c7fbb79c8b199.jpg",
+      "imageSha256": "a7bbf0f05557e534b1f01aca816a555adf9f55a10afc09088a2ded7d34eac391",
+      "observed": "Détail de queue. Empennages supérieurs en V et panneaux à bordure claire, sans nouveau motif à inventer sur le dos du sprite."
+    }
+  ],
+  "changes": [
+    {
+      "entity": "apc",
+      "source": "prototype/world-transport-art.mjs",
+      "observedFeature": "Points de levage discrets du toit",
+      "adaptation": "Quatre anneaux avec platines, petits traits et attaches. Les coordonnées en mètres sont choisies pour le PNG existant."
+    },
+    {
+      "entity": "cheyenne",
+      "source": "prototype/world-transport-art.mjs",
+      "observedFeature": "Deux sorties sombres entre les nacelles et la queue",
+      "adaptation": "Rebord bronze, bouche sombre et détail de turbine, puis poussée et souffle au sol alignés sur ces sorties. L’intensité lumineuse est une règle de rendu."
+    }
+  ],
+  "validation": {
+    "viewsPerVersion": 64,
+    "headings": 8,
+    "modes": [
+      "apc_ground",
+      "apc_fire",
+      "dropship_ground",
+      "dropship_airborne"
+    ],
+    "scales": "native plus inspection",
+    "sourceImagesChanged": false,
+    "collisionDimensionsChanged": false,
+    "stateChangesDuringDrawing": false,
+    "artistic1to1": "not_certified"
+  },
+  "limitations": [
+    "Les deux PNG restent des vues dorsales reconstituées, tournées dans le plan du sol. Ce ne sont pas huit prises de vue 3/4 indépendantes.",
+    "Aucune texture photographique du dépositaire n’est fournie avec le jeu.",
+    "Les dimensions physiques et statistiques restent celles de la simulation existante."
+  ]
+}

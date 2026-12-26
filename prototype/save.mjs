@@ -1,4 +1,5 @@
 import {validAimLock,smartgunTargetCount} from "./tactical-targeting.mjs";
+import {validWarriorSever} from "./warrior-trauma.mjs";
 import {newAlertState,validAlertState,supportsDynamicAlert,initialAlert,validEnemyBirthAlert} from "./dynamic-alert.mjs";
 import {newChestRewards,validChestRewards} from "./chest-choice.mjs";
 import {DEPLOYMENTS,SENTRY_CHANNELS,sentryCapacity} from "./deployment-evolutions.mjs";
@@ -408,7 +409,8 @@ export function restoreRun(raw){
   require(Array.isArray(s.warriorRemains) && s.warriorRemains.length<=Math.min(WARRIOR_REMAINS.cap,s.kills),"dépouilles du Guerrier");
   let previousWarriorTick=-1;
   for (const body of s.warriorRemains) {
-    require(record(body) && Object.keys(body).sort().join()==="at,heading,id,x,y" && point(body) &&
+    require(record(body) && Object.keys(body).sort().join()===(body.sever===undefined?"at,heading,id,x,y":"at,heading,id,sever,x,y") &&
+      (body.sever===undefined||validWarriorSever(body.sever)) && point(body) &&
       body.x>=0 && body.y>=0 && body.x<COLS*TILE && body.y<ROWS*TILE &&
       integer(body.id) && body.id>0 && body.id<s.nextId && !enemyIds.has(body.id) &&
       finite(body.heading) && Math.abs(body.heading)<=Math.PI && integer(body.at) &&

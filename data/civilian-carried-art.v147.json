@@ -1,0 +1,113 @@
+{
+  "version": "v1.47",
+  "classification": "original_costume_and_carried_weapon_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "sourceImageFilesChanged": false,
+  "balanceChanged": false,
+  "saveFormatChanged": false,
+  "uniformSource": "prototype/marine-appearance.mjs",
+  "weaponSource": "prototype/marine.mjs",
+  "cosmeticPreference": {
+    "key": "as-nostromo-costume",
+    "appliesTo": "generic Marine with F79 equipment only",
+    "defaultByWeapon": {
+      "weapon_nostromo_incinerator": "nostromo_dallas",
+      "weapon_cattle_prod": "nostromo_brett"
+    },
+    "choices": [
+      "nostromo_dallas",
+      "nostromo_brett",
+      "nostromo_parker",
+      "nostromo_lambert"
+    ],
+    "playableHeroIdentity": "marine",
+    "cosmeticIdsArePlayableHeroes": false
+  },
+  "carriedProfiles": [
+    "weapon_auriga_pistol",
+    "weapon_covenant_rifle"
+  ],
+  "weaponPoses": [
+    "rest",
+    "fire",
+    "reload"
+  ],
+  "secondaryRequiredF79EquipmentProfiles": [
+    "weapon_nostromo_incinerator",
+    "weapon_cattle_prod"
+  ],
+  "references": [
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien1-still-030.jpg",
+      "kind": "production_publicity_still",
+      "sha256": "99f9bda4d1805e5c8ebd168ca251fedd1e449629eae4b5326f446aae3cfee7bf",
+      "observed": "Dallas light shirt and shoulder patch, Brett patterned shirt/cap and overshirt, Lambert open jacket over shipboard clothing.",
+      "redistributed": false,
+      "certified": false
+    },
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/alien1-still-003-701x453.webp",
+      "kind": "production_publicity_still",
+      "sha256": "ebc98baf77ae0993c7791c97948a72692e9db4ef5e0c5e6e4b3f7d1699caf213",
+      "observed": "Parker dark skin, blue headband and light shipboard shirt.",
+      "redistributed": false,
+      "certified": false
+    },
+    {
+      "url": "https://www.imfdb.org/images/thumb/3/3f/AlienResurrection_Handgun.jpg/400px-AlienResurrection_Handgun.jpg",
+      "kind": "prop_photo_republished_by_secondary_index",
+      "sha256": "e4905de1af11c94528bb7b619c39b11ba71afefa7e559bfe7cb4e62bac9907f2",
+      "observed": "Compact blue-grey pistol shell, vented muzzle block and broad trigger guard.",
+      "redistributed": false,
+      "certified": false
+    },
+    {
+      "url": "https://www.imfdb.org/images/thumb/9/98/AlienR_12.jpg/600px-AlienR_12.jpg",
+      "kind": "film_frame_republished_by_secondary_index",
+      "sha256": "4f37882a4c7ac46ab4f79c3c10dd1cf11085f2b5aa15787f303ff90ecf12b545",
+      "observed": "Call holds the compact blue-grey pistol in two hands.",
+      "redistributed": false,
+      "certified": false
+    },
+    {
+      "url": "https://www.imfdb.org/images/thumb/6/6c/Alien-Covenant-F90.jpg/450px-Alien-Covenant-F90.jpg",
+      "kind": "production_prop_photo_republished_by_secondary_index",
+      "sha256": "b3f24b0460f85fd92193fc73cca937efcc63703d78a7c1c1985ee2a24fd4bb7d",
+      "observed": "Modified F90 bullpup with rear magazine, raised optic and perforated barrel shroud.",
+      "redistributed": false,
+      "certified": false
+    }
+  ],
+  "validation": {
+    "pairedStatesPerVersion": 80,
+    "directions": 8,
+    "scales": [
+      "native",
+      "2.2x inspection"
+    ],
+    "nodeTestsPassed": 17,
+    "newNodeTests": 5,
+    "restoredF79HeroId": "marine",
+    "browser": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "limits": [
+    "F79 costumes identify clothing inspiration, not new playable movie characters.",
+    "Source photographs and film frames are viewed only, never included in the repository or downloadable game.",
+    "The costume rendering and weapon projection are original overhead adaptations.",
+    "The film-weapon index is secondary and does not certify dimensions or the exact provenance of the republished prop pictures."
+  ]
+}

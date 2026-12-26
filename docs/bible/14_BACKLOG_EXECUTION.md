@@ -468,3 +468,128 @@ Le [guide des interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) reli
 | BL-COH-158 | Fluidité et compatibilité | Mesurer en jeu la cadence et les intervalles longs. Contrôler la résolution allégée, les anciennes sauvegardes, le navigateur et le hors ligne. Refaire les parcours sur appareils physiques | Prototype intégré · audit sur appareil à faire |
 
 Les [résultats de vérification](174_V141_INTERVENTIONS_DE_HADLEY.md#vérification) distinguent les parcours par commandes, les situations préparées et les contrôles de rendu. La [feuille de route](05_ROADMAP.md#cinq-priorités-proposées-après-interventions-de-hadley) propose les suites.
+
+## Suivi v1.42
+
+Les [preuves et limites](175_V142_MATIERES_ET_SPRITES.md) portent sur les ressources du dépôt et le rendu du prototype. La comparaison artistique avec des références agréées reste ouverte pour les cinq lots.
+
+| ID | Livrable | Contrôle d’acceptation | État |
+| --- | --- | --- | --- |
+| BL-COH-159 | Matériaux et rivages | Vérifier les dix emprises d’eau sur les deux cartes, le contour extérieur, les routes, les conduites, les rails et le brise-vent | Prototype testé |
+| BL-COH-160 | Intérieurs d’Expéditions | Cadrer 84 placements sans déformation, distinguer les sas ouverts et fermés, comparer la ruche témoin | Prototype testé |
+| BL-COH-161 | Équipe et secours | Inspecter six rôles, onze silhouettes civiles et les poses d’assistance sous huit angles. Préserver les pixels hors équipement | Prototype testé |
+| BL-COH-162 | Véhicules et charges | Inspecter les 64 vues de l’APC, de la navette, du Loader, de l’escorte, de l’évacuation et des trois charges | Prototype testé |
+| BL-COH-163 | Survie | Contrôler 19 familles d’accessoires, les sols de six secteurs, les tirs, les caisses et le transport. Comparer les captures du Web et du HTML autonome | Prototype testé |
+
+Les [cinq priorités visuelles](05_ROADMAP.md#cinq-priorités-visuelles-proposées) sont suivies ci-dessous.
+
+## Suivi v1.43
+
+Le [chapitre 176](176_V143_GESTES_ET_TERRAIN.md) précise les scénarios, les limites et la méthode de mesure.
+
+| Ticket | Lot | Vérification | État |
+| --- | --- | --- | --- |
+| BL-COH-164 | Gestes | Six rôles, huit instants et huit caps. Vérifier le suivi du tir, les mains et la reprise du mouvement | Prototype testé |
+| BL-COH-165 | Intérieurs | Trois blocs de logements, le secteur médical et la fonderie. Contrôler 44 ouvertures, sept axes et les sorties avec le gabarit d’une civière | Prototype testé |
+| BL-COH-166 | Terrain | Vérifier les traces à quatre cadences, les deux pneus, les flaques au zoom et les interruptions | Prototype testé |
+| BL-COH-167 | Secours | Contrôler les sangles, le masque, l’embarquement et la dépose interrompue en APC et navette | Prototype testé |
+| BL-COH-168 | Fluidité | Comparer les deux profils en convoi et en extraction. Refaire une séance longue avec suivi de chauffe sur Android et iOS | En cours, navigateur testé |
+
+Les [cinq priorités de la v1.43](05_ROADMAP.md#cinq-priorités-proposées-pour-la-suite) sont suivies ci-dessous.
+
+## Suivi v1.44
+
+Le [chapitre 177](177_V144_LA_BOITE_NOIRE.md) rassemble les commandes et les essais.
+
+| Ticket | Lot | Vérification | État |
+| --- | --- | --- | --- |
+| BL-COH-169 | Chargeurs de l’escouade | Épuisement, relève de tir, assistance à deux, portage, ravitaillement et reprise en mode classique | Prototype testé |
+| BL-COH-170 | Medlab | Transférer Noa seule ou avec deux porteurs, franchir deux sas sur chacun des deux parcours, interrompre et reprendre | Prototype testé |
+| BL-COH-171 | Remorquage | Atteler, dégager, freiner, interrompre, reprendre et remettre en marche l’APC, vérifier l’encombrement de l’ensemble | Prototype testé |
+| BL-COH-172 | Onzième sortie | Conserver le choix au bilan 10, gérer les trois états de liaison, récupérer la boîte et extraire l’équipe | Prototype testé |
+| BL-COH-173 | Ajustement automatique | Vérifier les changements de qualité, l’arrêt en pause et la comparaison de début et fin de passage. Mesurer sur deux téléphones | En cours, profils simulés |
+
+Les [cinq priorités après La boîte noire](05_ROADMAP.md#cinq-priorités-après-la-boîte-noire) restent proposées.
+
+## Suivi v1.45
+
+La [revue des silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) distingue les corrections du rendu et la conformité aux œuvres sources, qui reste à certifier.
+
+| Ticket | Écart | Correction | État |
+| --- | --- | --- | --- |
+| BL-COH-174 | Les aplats des paquetages masquent le camouflage | Tissus, sangles, boucles et accessoires des six rôles | Rendu testé dans huit directions, référence artistique ouverte |
+| BL-COH-175 | Patins du Loader masqués par le châssis | Appuis, semelles et harnais lisibles | Rendu testé avec huit états dans huit directions |
+| BL-COH-176 | Thorax de la Reine placé au sol | Projection corrigée, ombre et sac de ponte raccordés, chargement provisoire vertical | 32 vues et chambre restaurée contrôlées |
+| BL-COH-177 | Guerrier générique à bord d’un véhicule | Conserver ses vues détaillées à pied, en APC et en vol | Trois scènes de rendu contrôlées |
+| BL-COH-178 | Nostromo habitable rendu comme une usine de Hadley | Panneaux ivoire, sol mat et cadres des sept caissons | Trois salles contrôlées, machines témoin identiques |
+
+Les uniformes nominatifs, les vrais plans des intérieurs, les profils d’armes portées et les animations de mort dans huit directions demandent encore une confrontation à des sources primaires autorisées.
+
+## Suivi v1.46
+
+Le [guide des cinq priorités visuelles](179_V146_CINQ_PRIORITES_VISUELLES.md) décrit les sources consultées, les contrôles et les limites.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-179 | Intérieurs du Nostromo | Sept couchettes radiales, noyau, couvercles, parois et carré | Rendu testé, projection et plan adaptés |
+| BL-COH-180 | Uniformes | Dix tenues ou variantes différenciées, jeu et galerie partagés | Rendu testé, comparaison primaire de Call et Walter ouverte |
+| BL-COH-181 | Morts du Guerrier | 24 exports 3D, huit directions et trois poses en Survie | Rendu testé, anatomie à certifier |
+| BL-COH-182 | Armes portées | Profils M41A, M56 et M240 au repos et en action | Rendu testé dans huit directions |
+| BL-COH-183 | Transports | Dix photos de maquettes inspectées, anneaux APC et sorties Cheyenne | Détails intégrés, projections trois quarts indépendantes ouvertes |
+
+Les prochaines priorités visuelles proposées sont les projections indépendantes des transports, les tenues civiles du Nostromo, les armes d’Auriga et de Covenant, les transitions de chute du Guerrier et l’éclairage des couchettes ouvertes.
+
+## Suivi v1.47
+
+Le [guide des angles, tenues et mouvements](180_V147_ANGLES_ET_MOUVEMENT.md) précise les cinq implémentations et les limites.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-184 | Transports en trois quarts | Deux volumes 3D et seize projections, pivot et effets raccordés | Rendu testé dans huit caps, certification artistique ouverte |
+| BL-COH-185 | Tenues civiles F79 | Quatre préférences cosmétiques en inspection et vraie Survie | Rendu testé, héros et sauvegardes conservés |
+| BL-COH-186 | Armes F97 et C17 | Deux profils distincts au repos, tir et rechargement | Rendu testé dans huit caps |
+| BL-COH-187 | Chutes du Guerrier | Quatre poses intermédiaires dans huit directions | Seuils, fade, préchargement et reprise vérifiés |
+| BL-COH-188 | Couchettes ouvertes | Acrylique, reflets, ombres mondiales et condensation réduite | Rendu et culling contrôlés, plan jouable conservé |
+
+Davantage de caps, les roues et suspensions, les costumes multivues, les gestes de recharge et les essais de mémoire sur téléphones restent proposés pour la suite.
+
+## Suivi v1.48
+
+Le [guide du roulage et du rechargement](181_V148_ROULAGE_ET_RECHARGEMENT.md) décrit les cinq avancées et sépare les preuves de rendu, les mesures du contenu témoin et la certification artistique encore ouverte.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-189 | Caps des transports | Seize projections de coque par véhicule, 32 WebP sans perte et effets raccordés | Empreintes et rendu avant/après contrôlés aux seize caps ; approbation artistique ouverte |
+| BL-COH-190 | Train roulant de l’APC | Pneus en vraie géométrie projetée, moyeux, crampons, amortisseurs et déplacement de caisse séparés | Distance signée, recul, frein, pause et rendu réduit contrôlés ; suspension de présentation uniquement |
+| BL-COH-191 | Civils du Nostromo multivues | 32 bustes et 64 vues de jambes articulées, 96 WebP de 384 × 384 pixels | Générateur et exports traçables ; anatomie, ressemblances et fidélité artistique à homologuer |
+| BL-COH-192 | Mains et chargeurs | Deux rechargements articulés, pistolet du Betty et fusil du Covenant, horloge réelle de Survie | Contacts, huit caps, galerie, pause et reprise contrôlés ; chorégraphie originale à valider |
+| BL-COH-193 | Poids et mémoire hors ligne | Cinq pages et lanceur conservés, ressources partagées nommées par empreinte, mode autonome disponible | Comparaison du contenu témoin v1.47 mesurée ; session de dix minutes sur téléphones physiques encore ouverte |
+
+Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-roulage-et-rechargement) concernent la marche latérale des civils, les rechargements des six rôles, le train du Cheyenne, le démembrement du Guerrier et les mesures sur appareils physiques. Aucun ticket de ce lot ne certifie une fidélité 1:1 absolue ni une qualité AAA achevée.
+
+## Suivi v1.49
+
+Le [guide des appuis et des impacts](182_V149_APPUIS_ET_IMPACTS.md) suit les quatre priorités de production reprises de v1.48. La cinquième, les essais prolongés sur téléphones physiques, reste ouverte sous BL-COH-193.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-194 | Marche latérale et recul F79 | Trois cycles, huit appuis et huit caps ; 192 nouvelles vues 3D de jambes partagées entre les quatre tenues | Rendu, appuis, visée indépendante et reprise F79 contrôlés ; chorégraphie et anatomie à homologuer |
+| BL-COH-195 | Rechargements des six rôles | Bras à deux segments, prises, chargeurs, réserves et gestes propres au Marine, médecin, éclaireur, ingénieur, synthétique et pilote | Minuteries réelles du mode limité, pause et reprise contrôlées ; cadence conservée, gestes originaux |
+| BL-COH-196 | Train d’atterrissage du Cheyenne | Seize coques sans train peint, quatre jambes et patins projetés, ombres de contact et repli sous la soute | Seize caps, sept phases, effets réduits et UI réelle contrôlés ; reprise canonique, cinématique interprétée |
+| BL-COH-197 | Impacts et démembrement du Guerrier | Cinq séparations, sept poses, huit caps et 400 rendus 3D regroupés dans 48 atlas ; galerie dédiée | Coup fatal balistique admissible, champs `sever` validés et sauvegardés ; dégâts, XP et flaques conservés, anatomie à homologuer |
+
+Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-appuis-et-impacts) portent sur les interactions des civils, les transitions des équipiers, la rampe du Cheyenne, les réactions non fatales du Guerrier et un banc prolongé automatisé. Le contrôle des fichiers, des horloges et des caches ne constitue pas une certification artistique 1:1 ni une validation AAA globale.
+
+## Suivi v1.50
+
+Le [guide des gestes et des accès](183_V150_GESTES_ET_ACCES.md) distingue les cinq implémentations, les contrôles du prototype et les résultats mesurés du banc prolongé. Le registre conserve les six paires avant/après ; les écarts observés sur ordinateur partagé ne constituent pas une mesure de téléphone physique ni une preuve causale.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-198 | Gestes civils F79 | Commande portative ORI, prise de cartouche ORI et protection de la tête ; 672 poses 3D dans 96 atlas | Rendu et déclencheurs reliés au prototype ; gestes, anatomie et costumes à homologuer |
+| BL-COH-199 | Transitions des six rôles | Course, couverture, recharge, portage et retour au tir avec les deux mêmes bras | États réels conservés ; micro-raccords de présentation en table faible, sans persistance ajoutée |
+| BL-COH-200 | Rampe du Cheyenne | Passage ouvert dans le volume, portes et plateau articulés, accès commun aux personnes, civière et fret | Seize caps, collisions, pause, reprise et UI réelle contrôlés ; mécanisme interprété, transfert logique immédiat conservé |
+| BL-COH-201 | Réactions non fatales du Guerrier | 1 152 rendus 3D dont 72 neutres, cinq régions, trois phases et neuf poses sous huit caps | Réactions cosmétiques en Survie et expédition ; IA, dégâts et collisions conservés, aucune blessure non fatale persistée |
+| BL-COH-202 | Banc prolongé avant/après | Six segments par version, script et graines identiques, comparaison des empreintes, workflow manuel | 600,125804 s avant puis 600,09255 s après, six paires et aucune erreur ; surcoût de rendu observé sur ordinateur partagé, sans attribution causale ni mesure physique mobile |
+
+Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-gestes-et-accès) concernent les contacts sur objets, la prise du brancard à deux, les transferts avant engagement final, les réactions contre les obstacles et le rejeu de simulation complète. BL-COH-193 reste ouvert pour les téléphones physiques ; le banc de rendu ne le clôt pas.

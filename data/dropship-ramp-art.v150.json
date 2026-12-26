@@ -1,0 +1,522 @@
+{
+  "version": "v1.50",
+  "classification": "original_articulated_cargo_ramp_interpretation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "artisticOneToOneCertified": false,
+  "baselineCommit": "7c88078ea147a4defcdd72bd78d3748dc945a626",
+  "modelAndGenerator": "masters/expedition-vehicles/render_v150.py",
+  "modelAndGeneratorSha256": "2a7e1a2ea8ada37d7d76b352b4738697e407879364e2ef50e9ae5738b4fc1bb8",
+  "sourceModel": "masters/expedition-vehicles/render_v149.py",
+  "sourceModelSha256": "c7347b345312fe1ebc2e2963786eedf94e162ab8faa686c7b11559c2529c1338",
+  "mechanismSource": "prototype/world-dropship-ramp.mjs",
+  "mechanismSourceSha256": "8fadbaf9c4b7784a936caf096f00ccdb13a40716a1237e3c872b9ba76fd54d06",
+  "referenceRegistry": "data/transport-reference-inspections.v146.json",
+  "referenceRegistrySha256": "8fdddccba1b31e651e86d95aa3f7a84b372db852f073869044075ce2fd0c8224",
+  "sourcePainting": {
+    "path": "assets/vehicles/expedition/ud4l.png",
+    "sha256": "4a2eba8397cd3eb046688a8c6e24e3c6682bdc2c7a4a153d8c7a4eaf7dddb1fd"
+  },
+  "sourcePhotosRedistributed": false,
+  "sourceImagesChanged": false,
+  "collisionDimensionsChanged": false,
+  "referenceScope": "The previously inspected miniature establishes the existing fuselage, booms and silhouette. The cut passage, aft double doors, telescopic deck and transfer kinematics are an original interpretation, not a reconstruction certified by the miniature photographs.",
+  "body": {
+    "method": "Boolean difference in the original Main fuselage and Cargo shell before their unchanged bevel/normal modifiers; cargo floor, inner bulkhead, jambs and guide rails added. Upper spine, tail booms, fins, engines and UV paintings preserved. No pixel cutout.",
+    "cameraElevationDegrees": 55,
+    "sizePx": [
+      768,
+      768
+    ],
+    "spanMetres": 33.2,
+    "pivotXY": [
+      0.5,
+      0.5
+    ],
+    "headings": 16,
+    "imageCount": 16,
+    "imageBytes": 2186392,
+    "runtimeFormat": "lossless WebP / VP8L",
+    "decodedRgbaComparedWithPng": true,
+    "intermediatePngExports": "Reproducible authoring intermediates outside the runtime package."
+  },
+  "mechanism": {
+    "hingeX": -7.28,
+    "floorMetres": 0.8,
+    "telescopicHorizontalSpanMetres": 7,
+    "widthMetres": 2.9,
+    "doorHeightMetres": 2.1,
+    "durationSeconds": 0.65,
+    "landingContact": "Deployed lower toe face at z=0; hinge upper face matches the model floor at z=0.8.",
+    "canonicalState": "Only rampOpen boolean, valid only on dropship and never true airborne. Missing field in old world saves migrates closed.",
+    "presentationState": "WeakMap outside saves; restore chooses canonical door/ramp state and does not replay payload or boarding effects.",
+    "actions": [
+      "E toggles access near the foot or in cockpit",
+      "V boarding/leaving opens the same access after clearance",
+      "medical E load/unload opens the access after clearance",
+      "Loader E cargo transfer opens the access after clearance",
+      "successful F takeoff closes access and cancels presentation transfers"
+    ],
+    "transferChronology": "Existing seat, patient and cargo ownership changes remain immediate after validation. The visible passage is a presentation following that committed transfer.",
+    "collisionSweep": "13 length samples by 3 lanes, plus bounds, world obstacles, freight, incidents, grid and other parked vehicles. The active transfer Loader can be excluded for cargo handling.",
+    "passengers": "One aft gate for crew, civilians, player and litter. Approach routes around the hull; moving actors keep normal controls and cancel the visual transition.",
+    "cargo": "One temporary visible crate/reel, suppressed at the Loader clamp until the unload animation finishes; canonical crate object is never cloned.",
+    "interruption": [
+      "closing the ramp",
+      "successful takeoff",
+      "vehicle motion",
+      "player movement or shot during boarding",
+      "reversed boarding/medical transfer",
+      "save restoration"
+    ],
+    "clock": "World game seconds; pause is exact; reduced effects use canonical poses and skip payload/boarding presentation.",
+    "meshCacheLimit": 48,
+    "phaseBins": 33,
+    "additionalImageCache": 0,
+    "viewCacheLimitPerKind": 4,
+    "emergencyExit": "A blocked cargo ramp does not trap a grounded pilot at zero fuel: the existing validated manual exit remains available, closes the ramp, and does not invent a ramp animation for that separate escape.",
+    "layerOrder": "Gear/deployed ramp, then people/litter/freight through the beforeHull hook, then opaque fuselage/booms; Loader clamp suppresses only the moving unloaded crate."
+  },
+  "sprites": [
+    {
+      "kind": "dropship",
+      "direction": "h00",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "efbe7f2fbb80d7c62ff5ff94f59e389ea35c5d2fbc88add549b4fbed8d629250",
+      "sha256": "bf5ffd2d65faf5dcac0f645d327a0d9110308b8440ca7fb4944f48ac03f4fc09",
+      "pixelSha256": "e62d36e149f13a1309eb56318e47732e05670886ef8a89ad1e994308890bcfb0",
+      "alphaBounds": [
+        92,
+        248,
+        677,
+        461
+      ],
+      "bytes": 118304,
+      "path": "assets/vehicles/expedition/v150/dropship/h00.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h01",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "f33fd0d69a4ae0f5fe51b1adc6771f26a8cd132da2b12f2fad43fac4551494f2",
+      "sha256": "73e89b46b11ed9b84c5ed28c2d59f5861c10d892be996e2b48eacfef1583c2ec",
+      "pixelSha256": "6ee25a715e23c371416eff906bd774750a0947a86f04b2c1006c0e2bcbd92dae",
+      "alphaBounds": [
+        101,
+        181,
+        657,
+        512
+      ],
+      "bytes": 135350,
+      "path": "assets/vehicles/expedition/v150/dropship/h01.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h02",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "ee39592079bf51a790a3b84f6da62715b27f00a635fa4b11be5ca8fdca80c365",
+      "sha256": "5af3c825cdd1dfea3c72ab7686cba25f31a62cb2a10f0390a7592db569c281be",
+      "pixelSha256": "76fb8d9f85cd4160e57979227c219aeeebcb03408c684dded535612cc5398b31",
+      "alphaBounds": [
+        119,
+        134,
+        607,
+        542
+      ],
+      "bytes": 140796,
+      "path": "assets/vehicles/expedition/v150/dropship/h02.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h03",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "9a27055b3ea326f9023aaf9e0afa448f0b3b20c3277f7a516f751f3b140f305e",
+      "sha256": "ff79d0709009286081155b45a883467dfa2174c4d7bb93ecadbdb3ff695136a4",
+      "pixelSha256": "956d924c0d8e2035a05fbf80bde4d2450a720e57d146971b680feda3e1602e2c",
+      "alphaBounds": [
+        177,
+        108,
+        570,
+        592
+      ],
+      "bytes": 144456,
+      "path": "assets/vehicles/expedition/v150/dropship/h03.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h04",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "81058fcc6e0114d1cd917aa25804d35f887cd7e60400b80d6e30e224b2faad4f",
+      "sha256": "1cd43103456ccf8c9450021cfc94c85708beff2c8cb9f71e30c47188d6d1bd31",
+      "pixelSha256": "b57b96110371aa6b0a5755e018ad08a51028125d26bab41cce889dd6144500a6",
+      "alphaBounds": [
+        262,
+        111,
+        506,
+        609
+      ],
+      "bytes": 137168,
+      "path": "assets/vehicles/expedition/v150/dropship/h04.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h05",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "7328199807d3d113cd4b82a23277d028d7a263e3a0b41121ea8365f83c6ce200",
+      "sha256": "92585ec7c2f21fdad09ddd7be1700fbcdfd3f11a4fbf5694723ba6cea9f8337d",
+      "pixelSha256": "f06f0a9fbaa2d7cfed7248c9396d49bc3297e90142946dd9b895576debba9dcd",
+      "alphaBounds": [
+        198,
+        107,
+        591,
+        592
+      ],
+      "bytes": 144976,
+      "path": "assets/vehicles/expedition/v150/dropship/h05.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h06",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "1c33dd238fdf51c3d68570c46d323d85bb857a04d9b26b5dca5cf901527cb9bc",
+      "sha256": "4b07cac86ab06bca8b388a9030c5cee9fe11b0e68ddc1490a2b28e6da9d08797",
+      "pixelSha256": "17a8a2c1ec44d2e207a0ab60220883f8f886b0b7a65bb454a068bd112cabba7a",
+      "alphaBounds": [
+        161,
+        134,
+        649,
+        542
+      ],
+      "bytes": 140528,
+      "path": "assets/vehicles/expedition/v150/dropship/h06.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h07",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "bb483573d600008823c445e3a5ef851ee6c6eef6904c79c477cdb5d2f87f11cc",
+      "sha256": "fea26a9174be0e696ad0f28021f4e7757f5e792884e393d144cc3d5ea95c3e4e",
+      "pixelSha256": "e09234e109cd36b6ea02c9b4a6f5a76c66492429ae5240ef9a93114cab742627",
+      "alphaBounds": [
+        111,
+        182,
+        667,
+        512
+      ],
+      "bytes": 138460,
+      "path": "assets/vehicles/expedition/v150/dropship/h07.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h08",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "f15292eeaf91c17e531ad6c871fd867f8294e4e0677f7c575d7296fe43a77362",
+      "sha256": "23d0893e662dbda41037e7ec77770e0bafab6697c0947787473e80581341fea1",
+      "pixelSha256": "5d03c3ccf9702db9d2e936e4e0ba3a72e69b166c54e27a210d40495266373fe7",
+      "alphaBounds": [
+        91,
+        248,
+        676,
+        461
+      ],
+      "bytes": 119094,
+      "path": "assets/vehicles/expedition/v150/dropship/h08.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h09",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "9d30b6b1b17eea6fa32258a75508e0c1ecc732ed10624a98225907c148e6a8f8",
+      "sha256": "7c6d364722e0c25f6ab3bcec9a16bc3e56844c234620eca311f0dd6b8807a589",
+      "pixelSha256": "cf3c3bb5e659c739bb6e0afe4cbc46738552af7a21634b00eeed9fd66dfe4e31",
+      "alphaBounds": [
+        111,
+        195,
+        667,
+        523
+      ],
+      "bytes": 136202,
+      "path": "assets/vehicles/expedition/v150/dropship/h09.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h10",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "349b35912c061a2254b19ac6c2fafd4b77814e20163ec9fa4eec7157064e35cf",
+      "sha256": "91a0a76f7c4c8c34f8826ad7989d99b4d783f341ade5d4f75c2449eb88b995bd",
+      "pixelSha256": "8d45baefd950ab3fa53534b0dbc461de48799b36879b1e62493a947c2f75cbc8",
+      "alphaBounds": [
+        160,
+        165,
+        649,
+        570
+      ],
+      "bytes": 138494,
+      "path": "assets/vehicles/expedition/v150/dropship/h10.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h11",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "039e765cc365d54d38cacc2b3ae7fe5d71bd62f4f8a1e87b359a3e1aeccf4618",
+      "sha256": "da61af94b1a7697f2ec585611d1812e45fc5c7cf867ffdeaa0b0e9e719ec0101",
+      "pixelSha256": "f8333526752f0df801f51de6108e2d2ae73f5eb94b3a6753e40e2e91d7a5e60d",
+      "alphaBounds": [
+        198,
+        131,
+        591,
+        585
+      ],
+      "bytes": 139444,
+      "path": "assets/vehicles/expedition/v150/dropship/h11.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h12",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "a9096ab1219fb8f8f8c93b1e5c592d396ede6a26e2b7a18fc1a819b7a7d50c2a",
+      "sha256": "582249d85ff6d35b753caa08a1d669ba529a3a72e457c6484946fb517ac25411",
+      "pixelSha256": "567c571a945df00bce3cf765b627daa492482e36825954d8f3bb532736e4a62a",
+      "alphaBounds": [
+        262,
+        119,
+        506,
+        596
+      ],
+      "bytes": 135162,
+      "path": "assets/vehicles/expedition/v150/dropship/h12.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h13",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "e2a8d051778ca06e8ff510f262db8b1980aec9fa4f7d112588c8a025f606b44c",
+      "sha256": "bd2ffb87012d934ad8452f429c566229cb1594a74c0d39c31ba7162fe439617b",
+      "pixelSha256": "721d74fdfa99125475ccd53f939ec7329c31fdc9d5aa2effa986dc4a01d74d5d",
+      "alphaBounds": [
+        177,
+        131,
+        570,
+        585
+      ],
+      "bytes": 140854,
+      "path": "assets/vehicles/expedition/v150/dropship/h13.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h14",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "5696d1f38f6be75c46453271c19b413375c588dddc54deb6e7eff3b788515708",
+      "sha256": "d6cb34bf93045c967c13adbfc2ddea7909463ca81004f2bae3a513e7a900626d",
+      "pixelSha256": "0aedd9b88c5ae4bfcfba2e1bd70af2af3e6baf31746ae7f910b98ab3b5aaf4d5",
+      "alphaBounds": [
+        119,
+        165,
+        607,
+        570
+      ],
+      "bytes": 140486,
+      "path": "assets/vehicles/expedition/v150/dropship/h14.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h15",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "302bdb55215f479680862b447cea45c279d6f8017e817fd5d4aabfc66e39c450",
+      "sha256": "696cae1eeb4d4b61b0fb72252b3973507794c223c6a3a27ad96b4b85ffe0281f",
+      "pixelSha256": "ac5f31bfa3fa9174165a88cb612cccb1746a238879525caa07bfe5d5b6bb7916",
+      "alphaBounds": [
+        101,
+        196,
+        657,
+        523
+      ],
+      "bytes": 136618,
+      "path": "assets/vehicles/expedition/v150/dropship/h15.webp",
+      "artisticallyApproved": false
+    }
+  ],
+  "validation": {
+    "scripts": [
+      "scripts/test_dropship_ramp_art_v150.cjs",
+      "scripts/test_dropship_ramp_ui_v150.cjs"
+    ],
+    "headings": 16,
+    "phases": 7,
+    "nativeAndDetail": true,
+    "pausedPixelsCompared": true,
+    "sourcePixelEqualityLocallyRechecked": true,
+    "uiViewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "uiScenarios": [
+      "foot E/V/F and paused boarding",
+      "single patient and litter load/unload, manual portage recovery",
+      "single Loader crate load/unload, pause and restore",
+      "loaded takeoff retains cargo and closes access",
+      "blocked E/V entry preserves pilot and ownership"
+    ],
+    "manualEscapeAtZeroFuelTested": true,
+    "uiBrowser": "156.0.8078.79",
+    "uiContextsPassed": 10,
+    "uiCanvasFramesCaptured": true,
+    "originalHullFunctionPreservedBeforeOpeningOperations": true
+  },
+  "limits": [
+    "The cargo opening, dimensions and mechanism are an original adaptation and remain artistically unapproved.",
+    "Boarding/payload trajectories illustrate an immediately committed logical transfer; there is no new delayed inventory transaction.",
+    "Ground vehicle footprint and simulation damage/cadence remain unchanged; only ramp deployment clearance is an additional gate.",
+    "Only the authoritative open/closed state is serialized; partial opening, people and payload trajectories do not replay after restoring.",
+    "Application cache ceilings are not physical browser/GPU memory measurements."
+  ]
+}

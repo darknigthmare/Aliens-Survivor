@@ -7,6 +7,7 @@ import {INCIDENT,incidentGoal,incidentStatus} from "./world-incident.mjs";
 import {GRID,gridStatus} from "./world-grid.mjs";
 import {heldCrate} from "./world-freight.mjs";
 import {interventionControl} from "./expedition-rescue.mjs";
+import {trailerHint} from "./world-trailer.mjs";
 
 const $=id=>document.getElementById(id);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -40,7 +41,7 @@ export function fieldGoal(world,s,route){
 }
 export function fieldMenu(world,s){
   const work=worksGoal(world,s),block=colonyGoal(world,s),route=convoyStatus(world,s);
-  const rescue=s.medevac&&(stretcherPoints(s).length||medevacStatus(world,s));
+  const rescue=s.medevac&&s.stretcher?.patient!=="ward"&&(stretcherPoints(s).length||medevacStatus(world,s));
   $("works-guide").hidden=!work;
   $("colony-guide").hidden=!block;
   $("medevac-open").hidden=!rescue;
@@ -187,6 +188,10 @@ export function fieldHud(world,s,pos,goal){
 export function fieldContext(s,device,action,active){
   const v=aboard(s);
   const command=(key,pad,label)=>device==="touch"?label:(device==="pad"?pad:key)+" · "+label;
+  if(s.trailer){
+    if(s.trailer.phase==="repair")return trailerHint(s);
+    return action?command("E","A / ×",action.label):trailerHint(s);
+  }
   if(s.medevac?.elapsed>0)return "Transfert médical · Restez à l’arrêt";
   if(action?.type==="medevac")return command("E ou V","A ou X",action.label);
   if(s.medevac?.carrier&&!v.airborne)return command("Maj","RB / R1","Freiner pour stationner");

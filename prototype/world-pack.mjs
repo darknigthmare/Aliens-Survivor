@@ -31,9 +31,10 @@ const ducts={
   hive:[[33,41],[66,58],[90,25]],
   pilot:[[56,47]]
 };
-// These vents are only powered by the evacuation beacon on shift ten.
+// The transmission and the recovery drone power the same vents.
 export const BEACON_VENTS=[[1046,459],[1034,472],[1021,465],[1043,450],[1047,468]];
-const atBeacon=s=>s.career?.stage===9&&["hold","done"].includes(s.frontier?.phase);
+const atBeacon=s=>s.career?.stage===9&&["hold","done"].includes(s.frontier?.phase)||
+  s.career?.stage===10&&["outbound","pickup","inbound","done"].includes(s.frontier?.phase);
 const motionKeys=["phase","facing","stride","remaining","heading"];
 const bodyKeys=["x","y","zone","kind","hp","heading","moving"];
 function validHunter(world,s,e){

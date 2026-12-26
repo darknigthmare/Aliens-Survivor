@@ -1,0 +1,101 @@
+{
+  "version": "v1.45",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "unchanged",
+  "previousRegistrySha256": "c1d914107548c6409dacc6b54a159e01be68627e2a2b29e3fb69683171f143c6",
+  "validation": {
+    "method": "paired_browser_render_fixtures",
+    "baseline": "7b8938ee3f17ee625f46ac62b41950f7581e8e13",
+    "browser": "156.0.8078.79",
+    "nodeTestsPassed": 1148,
+    "pythonValidatorsPassed": 57,
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed",
+    "gameplayPhysicsChanged": false,
+    "sourceImagesChanged": false
+  },
+  "tickets": [
+    {
+      "id": "BL-COH-174",
+      "subject": "squad_webbing",
+      "source": "prototype/world-crew-art.mjs",
+      "referenceRecords": [
+        "data/marine-patrol-art.v111.json",
+        "data/franchise/references/aliens-1986-uscm-equipment-multiview-v111.json"
+      ],
+      "roleViews": 48,
+      "nativeDrawsPerVersion": 96,
+      "protectedPixelsUnchanged": 285424,
+      "colourThresholdPixelsBefore": 70787,
+      "colourThresholdPixelsAfter": 19848,
+      "metricScope": "threshold diagnostic, not artistic conformity",
+      "artisticStatus": "original_specialists"
+    },
+    {
+      "id": "BL-COH-175",
+      "subject": "loader_stance",
+      "source": "prototype/world-loader-art.mjs",
+      "viewsPerVersion": 128,
+      "reducedEffectPairsPerVersion": 8,
+      "artisticStatus": "original_overhead_reconstruction"
+    },
+    {
+      "id": "BL-COH-176",
+      "subject": "queen_ground_projection",
+      "source": "prototype/queen-art.mjs",
+      "referenceRecords": [
+        "data/queen-hive.v117.json",
+        "masters/queen-hive/render_queen.py"
+      ],
+      "viewsPerVersion": 32,
+      "chamberCaptureWidths": [
+        1440,
+        390
+      ],
+      "sourcePivotUnchanged": true,
+      "presentationShiftPx": 36.59395,
+      "artisticStatus": "existing_reconstruction"
+    },
+    {
+      "id": "BL-COH-177",
+      "subject": "warrior_boarding_art",
+      "source": "prototype/world-render.mjs",
+      "views": [
+        "foot",
+        "apc",
+        "airborne"
+      ],
+      "artisticStatus": "existing_directional_sprites"
+    },
+    {
+      "id": "BL-COH-178",
+      "subject": "nostromo_habitat_materials",
+      "source": "prototype/world-nostromo-art.mjs",
+      "zones": [
+        "nostromo-a",
+        "nostromo-shuttle"
+      ],
+      "cryopods": 7,
+      "controlZone": "nostromo-c",
+      "controlPngSha256": "5b4e5843b2f5778671926fe8b8e056cf55eec3382f3d0b1d2c79d8d901e871d5",
+      "artisticStatus": "original_panels_on_existing_plan"
+    }
+  ],
+  "gallery": {
+    "script": "scripts/build_fidelity_gallery_v145.py",
+    "comparisons": 12,
+    "imageFormat": "PNG",
+    "networkRequired": false
+  },
+  "remainingVisualWork": [
+    "primary_reference_comparison",
+    "nostromo_berth_geometry",
+    "named_character_uniforms",
+    "warrior_eight_direction_deaths",
+    "carried_weapon_profiles",
+    "transport_multiview_review"
+  ]
+}

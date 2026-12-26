@@ -6,6 +6,7 @@ import {vehicleDistance} from "./world-vehicles.mjs";
 import {freightBlocked} from "./world-freight.mjs";
 import {signalField} from "./field-cues.mjs";
 import {expandMorale,moraleAid} from "./world-morale.mjs";
+import {equipSquad} from "./world-ammo.mjs";
 
 export const roles=[
   {role:"marine",name:"Neri",label:"Marine",maxHp:100,range:15,damage:8,cooldown:.86,aid:0},
@@ -67,6 +68,7 @@ export function restoreSpecialists(world,s,legacy=false){
 export function inheritSpecialists(world,prior,next){
   if(!prior.bonds||!next.squad)return;
   if(prior.squad.members.length===6)next.squad.members=squadMembers(world,6);
+  if(prior.squad.ammo?.active)equipSquad(next.squad);
   next.bonds={elapsed:0,scores:[...prior.bonds.scores]};
   zones.set(next.bonds,world);
 }
@@ -86,6 +88,7 @@ export function mobilize(world,s){
   const team=s.squad.members;
   if(team.length===3){
     team.push(...squadMembers(world,6).slice(3));
+    if(s.squad.ammo)equipSquad(s.squad);
     s.bonds.scores.push(...Array(12).fill(0));
     expandMorale(s);
     if(s.career)for(const m of team.slice(3))

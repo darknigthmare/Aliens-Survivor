@@ -47,9 +47,10 @@ function mistClouds(ctx,c,sky,high,focus){
 // grille de quatre pixels CSS, puis les interpoler avant composition. La
 // résolution des lampes, acteurs, ombres, gouttes et fumées reste native.
 export function drawMist(ctx,c,sky,high=false,focus){
-  if(high&&sky.reduced)return;
+  if(high&&(sky.reduced||sky.light))return;
   if(typeof OffscreenCanvas==="undefined")return mistClouds(ctx,c,sky,high,focus);
-  const w=Math.ceil(c.w*c.scale/4),h=Math.ceil(c.h*c.scale/4);
+  const pitch=sky.light?7:4;
+  const w=Math.ceil(c.w*c.scale/pitch),h=Math.ceil(c.h*c.scale/pitch);
   if(w<1||h<1||w*h>256000)return mistClouds(ctx,c,sky,high,focus);
   let layers=fogBanks.get(ctx);
   if(!layers){layers=[];fogBanks.set(ctx,layers);}
@@ -68,7 +69,7 @@ export function drawMist(ctx,c,sky,high=false,focus){
 }
 
 function steam(ctx,p,sky,hot=false){
-  const count=sky.reduced?3:7;
+  const count=sky.reduced?3:sky.light?4:7;
   for(let i=0;i<count;i++){
     const u=(sky.t*.43+i/count+.17)%1,r=.47+u*1.6;
     const x=p.x+u*(.65*Math.sin(i*5+u*3)-.021*sky.velocity);
