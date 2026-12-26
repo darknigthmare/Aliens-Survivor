@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.46
+
+La [passe sur les cinq priorités visuelles](179_V146_CINQ_PRIORITES_VISUELLES.md) couvre les [tickets BL-COH-179 à 183](14_BACKLOG_EXECUTION.md#suivi-v146). La conformité artistique reste distincte des contrôles de rendu.
+
 ## Suivi v1.45
 
 La [passe sur les silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) traite les [écarts BL-COH-174 à 178](14_BACKLOG_EXECUTION.md#suivi-v145). Les comparaisons portent sur le prototype. La conformité artistique aux vues primaires reste ouverte.

@@ -5,8 +5,8 @@ const {execFileSync}=require("node:child_process");
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const target=process.argv[2],base=process.argv.slice(3).find(a=>!a.startsWith("--"));
 const scenes=process.argv.includes("--fidelity")?[
-  ["hypersommeil","nostromo","nostromo-a",8,25],
-  ["carre","nostromo","nostromo-a",33,23],
+  ["hypersommeil","nostromo","nostromo-a",12,28.5],
+  ["carre","nostromo","nostromo-a",33,27],
   ["narcissus","nostromo","nostromo-shuttle",17,10],
   ["machines","nostromo","nostromo-c",35,10],
   ["escouade","hadley","lv426",1034,469,"squad"],

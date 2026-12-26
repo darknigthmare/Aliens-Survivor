@@ -60,7 +60,9 @@ test("roulement asservi au déplacement réel, poussée et tir fixes en effets r
   assert.notDeepEqual(treads(),stationary);
   v.x-=.1;
   assert.deepEqual(treads(),stationary);
-  assert.equal(draw(0,true).filter(([op])=>op==="lineTo").length,0);
+  const reduced=draw(0,true);
+  v.speed=0;
+  assert.deepEqual(draw(0,true),reduced);
   Object.assign(v,vehicle("dropship"),{airborne:true,flash:.095});
   const still=draw(0,true);
   assert.notDeepEqual(draw(0),draw(.2));

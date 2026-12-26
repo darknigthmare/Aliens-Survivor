@@ -571,7 +571,9 @@ jobs:
           if-no-files-found: error
 
       - name: Validate v1.27 Warrior remains and source provenance
-        run: python3 scripts/validate_warrior_remains_v127.py
+        run: |
+          python3 scripts/validate_warrior_remains_v127.py
+          python3 scripts/validate_warrior_death_v146.py
 
       - name: Validate v1.28 film creature drafts and missing poses
         run: python3 scripts/validate_film_creatures_v128.py

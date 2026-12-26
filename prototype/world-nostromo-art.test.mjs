@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {drawHabitatDeck,drawHabitatWall} from "./world-nostromo-art.mjs";
+import {drawHabitatDeck,drawHabitatWall,drawHabitatFitting} from "./world-nostromo-art.mjs";
 import {otherWorlds} from "./world-sites.mjs";
+import {blocked} from "./world-engine.mjs";
 
 function render(callback){
   const calls=[];let depth=0;
@@ -39,4 +40,27 @@ test("offscreen berths are culled and habitat floors remain deterministic",()=>{
   const a=render(g=>drawHabitatDeck(g,z,near));
   assert.deepEqual(a,render(g=>drawHabitatDeck(g,z,near)));
   assert.ok(a.calls.filter(([kind])=>kind==="fill").length>render(g=>drawHabitatDeck(g,z,far)).calls.filter(([kind])=>kind==="fill").length);
+});
+
+test("seven Nostromo berths radiate from one hub inside the existing room",()=>{
+  const z=otherWorlds.find(w=>w.id==="nostromo").zones[0],berths=z.props.filter(p=>p.model==="nostromo-berth");
+  assert.equal(berths.length,7);assert.equal(new Set(berths.map(p=>p.heading)).size,7);
+  for(const p of berths){
+    assert.ok(Math.abs(Math.hypot(p.x-7.5,p.y-25.5)-2.7)<1e-10);
+    assert.ok(Math.abs(Math.atan2(p.y-25.5,p.x-7.5)-p.heading)%(2*Math.PI)<1e-10);
+    for(const a of [-1,1])for(const b of [-1,1])assert.equal(blocked(z,p.x+a*p.w/2,p.y+b*p.h/2,.01),false);
+    const before=JSON.stringify(p),calls=render(g=>drawHabitatFitting(g,p));
+    assert.equal(calls.result,true);assert.ok(calls.calls.some(c=>c[0]==="rotate"&&c[1]===p.heading));
+    assert.equal(JSON.stringify(p),before);
+  }
+});
+
+test("only the Nostromo berths and main mess table use the new fittings",()=>{
+  let count=0;
+  for(const z of otherWorlds.flatMap(w=>w.zones))for(const p of z.props){
+    const {result,calls}=render(g=>drawHabitatFitting(g,p));
+    if(result){assert.equal(z.id,"nostromo-a");count++}
+    else assert.equal(calls.length,0);
+  }
+  assert.equal(count,8);
 });

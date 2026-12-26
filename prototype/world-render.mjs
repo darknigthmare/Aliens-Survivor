@@ -44,6 +44,7 @@ import {loadMarineSprites,drawMarine} from "./marine.mjs";
 import {loadSurfaces,paintSurface,shoreline,drawWater,drawShore,drawConduit,drawBulkhead,drawFitting,drawDeck,deckTone,drawGate,drawRoad,padDetail} from "./world-materials.mjs";
 import {doorSealed} from "./world-defense.mjs";
 import {colonyDoorClosed} from "./world-colony.mjs";
+import {drawHabitatFitting} from "./world-nostromo-art.mjs";
 
 function image(url){const im=new Image();im.src=url;return im;}
 export function loadWorldArt(firstWorld){
@@ -212,6 +213,7 @@ function cachedGround(ctx,art,zone,paint){
 
 function prop(ctx,p,art,operations,c){
   const {kind,x,y,w,h}=p, box=[x-w/2,y-h/2,w,h];
+  if(drawHabitatFitting(ctx,p))return;
   if(kind==="road"||kind==="path"){
     ctx.fillStyle="#414748";ctx.fillRect(...box);
     pattern(ctx,art,art.tiles[p.material]||art.tiles.pavement,6,box);

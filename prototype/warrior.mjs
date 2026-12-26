@@ -1,13 +1,29 @@
 import {WARRIOR,WARRIOR_REMAINS} from "./core.mjs";
 
 export function loadWarriorRemainsSprites() {
-  const sprites={};
+  const sprites={views:{}};
   for (const pose of ["fall","collapse","grounded"]) {
     const image=new Image();
     image.src=new URL(`../assets/enemies/xeno_warrior/aliens_1986/remains/${pose}.png`,import.meta.url);
     sprites[pose]=image;
   }
+  // Only death directions actually drawn fetch their frames. Legacy east
+  // images remain available during decoding and on failed requests.
+  for(const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"]){
+    sprites.views[direction]={};
+    for(const pose of ["fall","collapse","grounded"]){
+      const image=new Image();
+      image.dataset.poseSrc=new URL(`../assets/enemies/xeno_warrior/aliens_1986/remains/v146/${pose}/${direction}.png`,import.meta.url);
+      sprites.views[direction][pose]=image;
+    }
+  }
   return sprites;
+}
+
+export function warriorRemainsDirection(heading){
+  const angle=Number.isFinite(heading)?heading%(2*Math.PI):0;
+  const index=((Math.round(angle/(Math.PI/4))%8)+8)%8;
+  return ["east","southeast","south","southwest","west","northwest","north","northeast"][index];
 }
 
 export function warriorRemainsPose(age,reduced=false) {
@@ -19,13 +35,16 @@ export function drawWarriorRemains(ctx,bodies,tick,sprites,reduced=false) {
   for (const body of bodies) {
     const age=tick-body.at;
     if (age<0 || age>=WARRIOR_REMAINS.lifetime) continue;
-    const image=sprites[warriorRemainsPose(age,reduced)];
-    if (!image.complete || !image.naturalWidth) continue;
+    const pose=warriorRemainsPose(age,reduced),frame=sprites.views?.[warriorRemainsDirection(body.heading)]?.[pose];
+    if(frame?.dataset?.poseSrc&&!frame.getAttribute("src"))frame.src=frame.dataset.poseSrc;
+    const directional=!!(frame?.complete&&frame.naturalWidth);
+    const image=directional?frame:sprites[pose];
+    if (!image?.complete || !image.naturalWidth) continue;
     ctx.save();ctx.translate(body.x,body.y);
-    // One authored oblique view, mirrored east/west only; eight death directions remain open.
-    ctx.scale(Math.cos(body.heading)>=0?1:-1,1);
+    // Real 3D azimuths never mirror. Preserve the old view only as a fallback.
+    if(!directional)ctx.scale(Math.cos(Number.isFinite(body.heading)?body.heading:0)>=0?1:-1,1);
     ctx.globalAlpha*=Math.min(1,(WARRIOR_REMAINS.lifetime-age)/60);
-    ctx.drawImage(image,-45,-72*.85,90,72);
+    ctx.drawImage(image,-45,-72*(directional ? .78 : .85),90,72);
     ctx.restore();
   }
 }

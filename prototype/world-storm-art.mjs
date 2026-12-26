@@ -2,6 +2,7 @@
 // +x vers l’avant. Aucun état de mouvement supplémentaire dans la partie.
 const TAU=Math.PI*2;
 import {paintPools} from "./world-imprints.mjs";
+import {TRANSPORT_DETAILS} from "./world-transport-art.mjs";
 export {contactTrail as vehicleWake} from "./world-imprints.mjs";
 const lit=(p,c,d)=>p.x>c.x-d&&p.x<c.x+c.w+d&&p.y>c.y-d&&p.y<c.y+c.h+d;
 function line(ctx,x,y,u,v){
@@ -66,7 +67,7 @@ export function drawVehicleGround(ctx,v,sky){
     for(const side of [-1,1])for(let i=0;i<3;i++){
       const u=(sky.t*.86+i/3)%1;
       ctx.globalAlpha=.32*(1-u);
-      ctx.beginPath();ctx.ellipse(-1.8-1.6*u,side*3.35,1.4+3.9*u,.7+1.6*u,.22*side,0,TAU);
+      ctx.beginPath();ctx.ellipse(TRANSPORT_DETAILS.exhaustX-1.6*u,side*TRANSPORT_DETAILS.exhaustSide,1.4+3.9*u,.7+1.6*u,.22*side,0,TAU);
       ctx.stroke();
     }
   }else{

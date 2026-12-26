@@ -1,4 +1,4 @@
-import {loadMarineSprites, marineLayers, marineTorsoCellSize, marineTorsoImage, marineLegImage, crewRecoil} from "./marine.mjs";
+import {loadMarineSprites, marineLayers, marineTorsoCellSize, marineTorsoImage, marineLegImage, crewRecoil,drawMarinePart} from "./marine.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {bindFullscreen} from "./display-mode.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
@@ -70,7 +70,7 @@ function draw(){
       if(show!==part&&show!=="all")continue;
       const im=part === "torso" ? marineTorsoImage(sprites,pose.torso,run.crewId) : marineLegImage(sprites,pose.legs,run.crewId);
       if(!im.complete||!im.naturalWidth)continue;
-      ctx.save();ctx.rotate(angle);ctx.drawImage(im,-cell/2-(part==="torso"?crewRecoil(run):0),-cell/2,cell,cell);ctx.restore();
+      drawMarinePart(ctx,im,angle,cell,part==="torso"?crewRecoil(run):0,part,pose[part],run.crewId);
     }
     ctx.restore();
   }

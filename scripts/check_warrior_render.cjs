@@ -17,7 +17,7 @@ page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.statu
 await page.addInitScript(({key,raw})=>localStorage.setItem(key,raw),{key:SAVE_KEY,raw:serializeRun(run)});
 await page.goto((process.argv[2]||'http://127.0.0.1:8765')+'/prototype/index.html?contrat=mission_extract&reprendre=1');
 assert.match(await page.locator('#save-status').textContent(),/Partie restaurée/);
-await page.waitForFunction(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/remains/')&&r.responseEnd>0).length===3);
+await page.waitForFunction(()=>performance.getEntriesByType('resource').filter(r=>r.name.includes('/remains/v146/')&&r.responseEnd>0).length>=3);
 await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(x=>x.close());document.querySelector('#field-console').style.display='none';});
 await page.waitForTimeout(600);
 const capture=process.argv[4]||'/tmp/warrior-death-in-game-v127.png';

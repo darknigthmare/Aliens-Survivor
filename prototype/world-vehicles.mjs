@@ -219,6 +219,7 @@ export function findExit(v,zone,blocked,vehicles=[]) {
 
 import {drawLoader} from "./world-loader-art.mjs";
 import {rect,panel,disk,strut} from "./world-hardware-art.mjs";
+import {drawTransportFittings,TRANSPORT_DETAILS} from "./world-transport-art.mjs";
 
 export function loadVehicleArt() {
   const art={};
@@ -314,16 +315,16 @@ function rollingTires(ctx,v,reduced){
 function thrust(ctx,v,t){
   const speed=Math.min(1,Math.abs(v.speed)/VEHICLE_TYPES.dropship.forward);
   for(const side of [-1,1]){
-    const y=side*3.35,x=-1.82;
-    const glow=ctx.createRadialGradient(x,y,.18,x,y,3.8);
-    glow.addColorStop(0,"#cefffdda");glow.addColorStop(.26,"#9febe79c");glow.addColorStop(1,"#619abe00");
-    ctx.save();ctx.translate(x,y);ctx.rotate(-side*.19);ctx.scale(1.05+speed,.46);ctx.translate(-x,-y);
+    const y=side*TRANSPORT_DETAILS.exhaustSide,x=TRANSPORT_DETAILS.exhaustX-.18;
+    const glow=ctx.createRadialGradient(x,y,.12,x,y,2.8);
+    glow.addColorStop(0,"#e9fffac2");glow.addColorStop(.2,"#b5dfd98a");glow.addColorStop(1,"#619abe00");
+    ctx.save();ctx.translate(x-.7-speed*.5,y);ctx.scale(1+speed,.3);ctx.translate(-x,-y);
     ctx.fillStyle=glow;ctx.beginPath();
-    ctx.ellipse(x,y,3.8,3.8,0,0,TAU);ctx.fill();
+    ctx.ellipse(x,y,2.8,2.8,0,0,TAU);ctx.fill();
     ctx.restore();
     const wave=Math.sin(t*7+side);
-    ctx.fillStyle="#c8fbff91";ctx.beginPath();
-    ctx.ellipse(x-.42,y,1.56+wave*.17,.42+wave*.07,-side*.19,0,TAU);ctx.fill();
+    ctx.fillStyle="#c8e9df79";ctx.beginPath();
+    ctx.ellipse(x-.45,y,.8+speed*.65+wave*.08,.23+wave*.025,0,0,TAU);ctx.fill();
   }
 }
 
@@ -383,6 +384,7 @@ export function drawVehicle(ctx,v,art,operation) {
   if(v.airborne)thrust(ctx,v,operation?.reduced?0:operation?.time??0);
   if (image?.complete && image.naturalWidth) {
     ctx.drawImage(image,-k.length/2,-k.width/2,k.length,k.width);
+    drawTransportFittings(ctx,v.kind);
   } else {
     transitProfile(ctx,v.kind,k);
   }

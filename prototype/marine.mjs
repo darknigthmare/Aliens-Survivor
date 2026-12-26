@@ -1,5 +1,7 @@
 import {loadRainSprites} from "./rain.mjs";
 import {WEAPON_DEFS, marineAimsAtTarget} from "./core.mjs";
+import {drawMarinePart} from "./marine-appearance.mjs";
+export {drawMarinePart} from "./marine-appearance.mjs";
 
 export function loadMarineSprites() {
   const legs = {}, torso = {};
@@ -88,13 +90,6 @@ export function crewRecoil(run) {
   return age >= 0 && age < 4 ? [1.3, 0.95, 0.55, 0.2][age] : 0;
 }
 
-function drawLayer(ctx, image, angle, side, recoil=0) {
-  ctx.save();
-  ctx.rotate(angle);
-  ctx.drawImage(image,-side/2-recoil,-side/2,side,side);
-  ctx.restore();
-}
-
 export function drawMarine(ctx, run, sprites) {
   const {p} = run;
   const pose = marineLayers(run);
@@ -104,8 +99,8 @@ export function drawMarine(ctx, run, sprites) {
   ctx.translate(p.x,p.y);
   if (p.invuln && run.tick % 6 < 3) ctx.globalAlpha = 0.55;
   if (legs.complete && legs.naturalWidth && torso.complete && torso.naturalWidth) {
-    drawLayer(ctx, legs, pose.legAngle, 56);
-    drawLayer(ctx, torso, pose.torsoAngle, marineTorsoCellSize(pose.torso), crewRecoil(run));
+    drawMarinePart(ctx,legs,pose.legAngle,56,0,"legs",pose.legs,run.crewId);
+    drawMarinePart(ctx,torso,pose.torsoAngle,marineTorsoCellSize(pose.torso),crewRecoil(run),"torso",pose.torso,run.crewId);
   } else {
     ctx.beginPath();
     ctx.arc(0,0,p.r,0,2*Math.PI);

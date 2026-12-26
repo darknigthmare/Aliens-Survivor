@@ -162,6 +162,19 @@ assert {(s["pose"], s["facing"]) for s in actor_frames} == {
 }
 assert all(s["sizePx"] == [512, 512] and s["pivotXY"] == [0.5, 0.5] for s in actor_frames)
 assert {s["id"] for s in queen["sprites"] if s.get("repeat")} == {"grating", "deck", "nest", "resin"}
+deaths = load_json("data/warrior-death-art.v146.json")
+check_reference(deaths)
+for key in ("model", "generator"):
+    assert sha256((ROOT / deaths[key]).read_bytes()).hexdigest() == deaths[key + "Sha256"]
+assert {(s["pose"], s["direction"]) for s in deaths["sprites"]} == {
+    (pose, direction) for pose in ("fall", "collapse", "grounded") for direction in directions
+}
+assert len(deaths["sprites"]) == 24
+for sprite in deaths["sprites"]:
+    assert sprite["path"].startswith("assets/enemies/xeno_warrior/aliens_1986/remains/v146/")
+    assert sprite["sizePx"] == [640, 512] and sprite["pivotXY"] == [.5, .78]
+    check_png(sprite, sprite["sizePx"])
+sprites.extend(deaths["sprites"])
 paths = {s["path"] for s in sprites}
 on_disk = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*.png")}
 assert len(paths) == len(sprites) == len({s["sha256"] for s in sprites})

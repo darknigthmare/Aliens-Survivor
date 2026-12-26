@@ -524,3 +524,17 @@ La [revue des silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) dis
 | BL-COH-178 | Nostromo habitable rendu comme une usine de Hadley | Panneaux ivoire, sol mat et cadres des sept caissons | Trois salles contrôlées, machines témoin identiques |
 
 Les uniformes nominatifs, les vrais plans des intérieurs, les profils d’armes portées et les animations de mort dans huit directions demandent encore une confrontation à des sources primaires autorisées.
+
+## Suivi v1.46
+
+Le [guide des cinq priorités visuelles](179_V146_CINQ_PRIORITES_VISUELLES.md) décrit les sources consultées, les contrôles et les limites.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-179 | Intérieurs du Nostromo | Sept couchettes radiales, noyau, couvercles, parois et carré | Rendu testé, projection et plan adaptés |
+| BL-COH-180 | Uniformes | Dix tenues ou variantes différenciées, jeu et galerie partagés | Rendu testé, comparaison primaire de Call et Walter ouverte |
+| BL-COH-181 | Morts du Guerrier | 24 exports 3D, huit directions et trois poses en Survie | Rendu testé, anatomie à certifier |
+| BL-COH-182 | Armes portées | Profils M41A, M56 et M240 au repos et en action | Rendu testé dans huit directions |
+| BL-COH-183 | Transports | Dix photos de maquettes inspectées, anneaux APC et sorties Cheyenne | Détails intégrés, projections trois quarts indépendantes ouvertes |
+
+Les prochaines priorités visuelles proposées sont les projections indépendantes des transports, les tenues civiles du Nostromo, les armes d’Auriga et de Covenant, les transitions de chute du Guerrier et l’éclairage des couchettes ouvertes.
