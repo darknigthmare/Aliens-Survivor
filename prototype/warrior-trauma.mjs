@@ -9,21 +9,22 @@ const finitePoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
 
 // Original cosmetic entry sectors, not per-limb hitboxes or damage modifiers.
 export function warriorHitPart(enemy,source,point){
-  const heading=enemy.motion?.heading??0,c=Math.cos(heading),s=Math.sin(heading);
+  const heading=enemy.motion?.heading??enemy.heading??0,c=Math.cos(heading),s=Math.sin(heading);
   const dx=source.x-enemy.x,dy=source.y-enemy.y,length=Math.hypot(dx,dy);
-  if(length<.001)return WARRIOR_PARTS[Math.abs(enemy.id||0)%5];
+  const identity=Number.isSafeInteger(enemy.id)?enemy.id:0;
+  if(length<.001)return WARRIOR_PARTS[Math.abs(identity)%5];
   const front=(dx*c+dy*s)/length,side=(-dx*s+dy*c)/length;
   if(front<-.55)return "tail";
   const px=finitePoint(point)?point.x-enemy.x:dx,py=finitePoint(point)?point.y-enemy.y:dy;
   const lateral=-px*s+py*c;
-  const left=Math.abs(lateral)>.1?lateral<0:Math.abs(side)>.1?side<0:(enemy.id||0)%2===0;
+  const left=Math.abs(lateral)>.1?lateral<0:Math.abs(side)>.1?side<0:identity%2===0;
   const suffix=Math.abs(side)>.72&&px*c+py*s<0?"Leg":"Arm";
   return (left?"left":"right")+suffix;
 }
 export function recordWarriorImpact(run,enemy,amount,source,weapon,point){
-  if(enemy.type!=="warrior"||!finitePoint(source)||!Number.isFinite(amount)||amount<=0||!ballistic.has(weapon))return null;
+  if((enemy.type??enemy.kind)!=="warrior"||!Number.isSafeInteger(run.tick)||run.tick<0||!finitePoint(source)||!Number.isFinite(amount)||amount<=0||!ballistic.has(weapon))return null;
   const dx=enemy.x-source.x,dy=enemy.y-source.y;
-  const hit={at:run.tick,part:warriorHitPart(enemy,source,point),angle:Math.hypot(dx,dy)>.001?Math.atan2(dy,dx):enemy.motion.heading,
+  const hit={at:run.tick,part:warriorHitPart(enemy,source,point),angle:Math.hypot(dx,dy)>.001?Math.atan2(dy,dx):enemy.motion?.heading??enemy.heading??0,
     cut:amount>=enemy.hp&&amount>=WARRIOR_TRAUMA.minimumSeverDamage&&ballistic.has(weapon)};
   impacts.set(enemy,hit);return hit;
 }

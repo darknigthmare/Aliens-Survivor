@@ -3,6 +3,7 @@
 import {VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {drawRampMarine} from "./world-crew-art.mjs";
 import {drawPassenger} from "./world-civilian-art.mjs";
+import {DROPSHIP_RAMP,dropshipRampGate,dropshipRampFoot,dropshipAccessPose,dropshipAccessDistance,dropshipRampState} from "./world-dropship-ramp.mjs";
 
 const observations=new WeakMap();
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -19,6 +20,7 @@ function remember(h,person){
 // Choisir un seuil sur la face du châssis la plus proche. Les coordonnées sont
 // locales au véhicule, y compris si le joueur amorce déjà une manœuvre.
 export function boardingGate(v,ground){
+  if(v.kind==="dropship")return dropshipRampGate();
   const {length,width}=VEHICLE_TYPES[v.kind];
   const c=Math.cos(v.heading),d=Math.sin(v.heading);
   const dx=ground.x-v.x,dy=ground.y-v.y;
@@ -53,7 +55,10 @@ function change(s,h,v,enter){
     const entry=v.kind!=="loader"&&Math.cos(own.angle-gate.angle)<.5?own:gate;
     riders.set(person,{x:position.x,y:position.y,gate:entry});
   }
-  return {v,enter,gate,riders,litter,x:end.x,y:end.y,from:h.camera,start:s.time,duration:litter?.91:enter?.58:.48};
+  const approach=v.kind==="dropship"?dropshipAccessDistance(v,end):0;
+  const rampDelay=v.kind==="dropship"?(1-dropshipRampState(v,{time:s.time}).rawFraction)*DROPSHIP_RAMP.duration:0;
+  const duration=v.kind==="dropship"?rampDelay+Math.min(14,approach/(litter?3.2:4.5)+(DROPSHIP_RAMP.length+.85)/(litter?2.3:3.8)+.4):litter?.91:enter?.58:.48;
+  return {v,enter,gate,riders,litter,x:end.x,y:end.y,from:h.camera,start:s.time,duration,rampDelay};
 }
 export function boardingFrame(s,c,reduced=false){
   let h=observations.get(s);
@@ -82,11 +87,12 @@ export function boardingFrame(s,c,reduced=false){
   if(tr){
     const t=(s.time-tr.start)/tr.duration;
     // Le tir ou le déplacement à pied reprend la priorité immédiatement.
-    if(t>=1||tr.v.airborne||Math.abs(tr.v.speed)>3||s.shotAt>tr.start||!tr.enter&&s.player.moving||
+    if(t>=1||tr.v.airborne||tr.v.kind==="dropship"&&!tr.v.rampOpen||Math.abs(tr.v.speed)>3||s.shotAt>tr.start||!tr.enter&&s.player.moving||
        tr.litter&&tr.litter.patient!==h.patient){
       h.transition=tr=null;
     }else{
       tr.t=t;tr.open=ease(t*4)*ease((1-t)*5);
+      if(tr.v.kind==="dropship")tr.rampT=Math.max(0,Math.min(1,(s.time-tr.start-tr.rampDelay)/(tr.duration-tr.rampDelay)));
       const progress=ease(t),start=tr.from;
       const scale=mix(start.scale,c.scale,progress);
       const cx=mix(start.x+start.w/2,c.x+c.w/2,progress);
@@ -136,6 +142,16 @@ export function rampPose(x,y,normal,t,enter){
 // Position relative au seuil, axe x vers la rampe et y le long du flanc.
 // La coque masque la portion déjà engagée, sans faire varier l'échelle.
 export function litterOnRamp(tr){
+  if(tr.v.kind==="dropship"){
+    const progress=tr.rampT??tr.t,phase=tr.enter?progress:1-progress;
+    const p=dropshipAccessPose(tr.v,tr.litter,progress,tr.enter);
+    // Local +X is the patient's head. Keep it facing the cargo interior on
+    // the deck: unloading reverses the path feet first, not the patient's
+    // orientation. Blend from the actual ground pose before reaching the toe.
+    const target=Math.round(tr.v.heading/(Math.PI/8))*Math.PI/8;
+    const from=tr.litter.heading,turn=Math.atan2(Math.sin(target-from),Math.cos(target-from));
+    return {projected:true,x:p.x,y:p.screenY,a:from+turn*ease(phase/.38),along:0,across:0,heading:0,alpha:p.alpha};
+  }
   const {v,t,enter,litter:b}=tr,{gate}=b;
   const c=Math.cos(v.heading),d=Math.sin(v.heading);
   const x=v.x+gate.x*c-gate.y*d,y=v.y+gate.x*d+gate.y*c;
@@ -172,6 +188,7 @@ function passenger(ctx,marine,p,target,progress,lead=false){
 }
 
 export function drawBoarding(ctx,tr,marine){
+  if(tr.v.kind==="dropship")return drawDropshipBoarding(ctx,tr,marine);
   const {gate,v,enter,t}=tr,c=Math.cos(v.heading),d=Math.sin(v.heading);
   const x=v.x+gate.x*c-gate.y*d,y=v.y+gate.x*d+gate.y*c;
   ctx.save();ctx.translate(x,y);
@@ -207,4 +224,25 @@ export function drawBoarding(ctx,tr,marine){
     passenger(ctx,marine,{x:tr.x-x,y:tr.y-y},tr,enter?phase:1-phase,true);
   }
   ctx.restore();
+}
+
+// Every Cheyenne passenger uses the same real cargo opening and deck. The
+// generic side threshold is deliberately absent; the ship renderer owns it.
+function drawDropshipBoarding(ctx,tr,marine){
+  const people=[...tr.riders].map(([person,at])=>({...at,person}));
+  people.push({x:tr.x,y:tr.y,lead:true});
+  const stagger=.18/Math.max(1,people.length-1);
+  for(let i=0;i<people.length;i++){
+    const person=people[i],phase=Math.max(0,Math.min(1,((tr.rampT??tr.t)-stagger*i)/.8));
+    const p=dropshipAccessPose(tr.v,person,phase,tr.enter);
+    if(p.alpha<.01)continue;
+    const stride=(phase*(DROPSHIP_RAMP.length+Math.hypot(person.x-tr.v.x,person.y-tr.v.y))*22)%40;
+    ctx.save();ctx.translate(p.x,p.screenY);ctx.globalAlpha*=p.alpha;
+    if(person.person?.state)drawPassenger(ctx,person.person,p.heading,stride);
+    else{
+      if(person.lead){ctx.strokeStyle="#c2f59e";ctx.lineWidth=.085;ctx.beginPath();ctx.arc(0,0,.82,0,Math.PI*2);ctx.stroke()}
+      drawRampMarine(ctx,marine,person.person?.role,p.heading,stride);
+    }
+    ctx.restore();
+  }
 }

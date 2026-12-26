@@ -12,7 +12,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Validate initial bible and AI skills
@@ -591,6 +591,11 @@ jobs:
           python3 scripts/validate_civilian_locomotion_v149.py
           python3 scripts/validate_dropship_gear_v149.py
           python3 scripts/validate_warrior_trauma_v149.py
+          python3 scripts/validate_civilian_interactions_v150.py
+          python3 scripts/validate_team_transitions_v150.py
+          python3 scripts/validate_dropship_ramp_v150.py
+          python3 scripts/validate_warrior_reactions_v150.py
+          python3 scripts/validate_soak_v150.py
 
       - name: Validate v1.28 film creature drafts and missing poses
         run: python3 scripts/validate_film_creatures_v128.py

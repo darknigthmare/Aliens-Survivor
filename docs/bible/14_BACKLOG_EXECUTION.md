@@ -579,3 +579,17 @@ Le [guide des appuis et des impacts](182_V149_APPUIS_ET_IMPACTS.md) suit les qua
 | BL-COH-197 | Impacts et démembrement du Guerrier | Cinq séparations, sept poses, huit caps et 400 rendus 3D regroupés dans 48 atlas ; galerie dédiée | Coup fatal balistique admissible, champs `sever` validés et sauvegardés ; dégâts, XP et flaques conservés, anatomie à homologuer |
 
 Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-appuis-et-impacts) portent sur les interactions des civils, les transitions des équipiers, la rampe du Cheyenne, les réactions non fatales du Guerrier et un banc prolongé automatisé. Le contrôle des fichiers, des horloges et des caches ne constitue pas une certification artistique 1:1 ni une validation AAA globale.
+
+## Suivi v1.50
+
+Le [guide des gestes et des accès](183_V150_GESTES_ET_ACCES.md) distingue les cinq implémentations, les contrôles du prototype et les résultats mesurés du banc prolongé. Le registre conserve les six paires avant/après ; les écarts observés sur ordinateur partagé ne constituent pas une mesure de téléphone physique ni une preuve causale.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-198 | Gestes civils F79 | Commande portative ORI, prise de cartouche ORI et protection de la tête ; 672 poses 3D dans 96 atlas | Rendu et déclencheurs reliés au prototype ; gestes, anatomie et costumes à homologuer |
+| BL-COH-199 | Transitions des six rôles | Course, couverture, recharge, portage et retour au tir avec les deux mêmes bras | États réels conservés ; micro-raccords de présentation en table faible, sans persistance ajoutée |
+| BL-COH-200 | Rampe du Cheyenne | Passage ouvert dans le volume, portes et plateau articulés, accès commun aux personnes, civière et fret | Seize caps, collisions, pause, reprise et UI réelle contrôlés ; mécanisme interprété, transfert logique immédiat conservé |
+| BL-COH-201 | Réactions non fatales du Guerrier | 1 152 rendus 3D dont 72 neutres, cinq régions, trois phases et neuf poses sous huit caps | Réactions cosmétiques en Survie et expédition ; IA, dégâts et collisions conservés, aucune blessure non fatale persistée |
+| BL-COH-202 | Banc prolongé avant/après | Six segments par version, script et graines identiques, comparaison des empreintes, workflow manuel | 600,125804 s avant puis 600,09255 s après, six paires et aucune erreur ; surcoût de rendu observé sur ordinateur partagé, sans attribution causale ni mesure physique mobile |
+
+Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-gestes-et-accès) concernent les contacts sur objets, la prise du brancard à deux, les transferts avant engagement final, les réactions contre les obstacles et le rejeu de simulation complète. BL-COH-193 reste ouvert pour les téléphones physiques ; le banc de rendu ne le clôt pas.

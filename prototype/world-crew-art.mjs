@@ -4,7 +4,8 @@ import {marineLayers,marineLegImage,marineTorsoImage} from "./marine.mjs";
 import {disk,panel,rect,strut} from "./world-hardware-art.mjs";
 import {crewMotion} from "./world-crew-motion.mjs";
 import {magazine} from "./world-ammo.mjs";
-import {drawTeamReloadBody,drawTeamReloadFittings} from "./world-team-reload.mjs";
+import {drawTeamReloadBody,drawTeamReloadFittings,TEAM_RELOAD_PROFILES} from "./world-team-reload.mjs";
+import {teamTransitionFrame} from "./world-team-transitions.mjs";
 const poses=new WeakMap(),TURN=Math.PI*2;
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const lerpAngle=(a,b,t)=>a+wrap(b-a)*Math.min(1,t);
@@ -213,8 +214,8 @@ function serviceArm(g,rifle,move,light){
 // Bouche mesurée sur les deux calques de feu. Le trait et la flamme
 // partagent le même point, même lorsque le personnage se déplace de côté.
 const rifleTip=[223,-15],pistolTip=[186,-21];
-function muzzle(g,rifle){
-  const [x,y]=rifle?rifleTip:pistolTip,size=rifle?42:31;
+function muzzle(g,rifle,point){
+  const [x,y]=point??(rifle?rifleTip:pistolTip),size=rifle?42:31;
   disk(g,"#ffc46542",x+7,y,size*.76);
   g.fillStyle="#ffa842";g.beginPath();g.moveTo(x-3,y);
   for(const [u,v] of [[.5,-.35],[.36,-.09],[1,0],[.44,.09],[.57,.34]])
@@ -252,18 +253,21 @@ function uniform(ctx,marine,layers,role,pose,pitch,sway,move,reload){
   ctx.save();ctx.rotate(layers.torsoAngle);
   const tx=.22*pose.down+pitch+.069*pose.forward,ty=sway+.094*pose.lateral+.071*pose.bank;
   const rifle=layers.torso.startsWith("m41a");
-  if(move?.scale){
-    const [x,y]=rifle?rifleTip:pistolTip;
+  if(move?.scale&&(!reload?.state||reload.fire)){
+    const [x,y]=reload?.muzzle?reload.muzzle.map(v=>v-256):rifle?rifleTip:pistolTip;
     if(move.range>tx+x*pixel){
       ctx.strokeStyle="#b6e4ffb0";ctx.lineWidth=1.1/move.scale;
-      ctx.beginPath();ctx.moveTo(tx+x*pixel,ty+y*pixel);ctx.lineTo(move.range,0);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(tx+x*pixel,ty+y*pixel);ctx.lineTo(move.aimPoint?.[0]??move.range,move.aimPoint?.[1]??0);ctx.stroke();
     }
   }
   ctx.translate(tx,ty);
   ctx.rotate(.32*pose.down);
   if(ready(torso)){
     if(reload?.active&&torso===base){
-      ctx.save();ctx.scale(pixel,pixel);drawTeamReloadBody(ctx,torso,reload);ctx.restore();
+      ctx.save();ctx.scale(pixel,pixel);
+      if(!drawTeamReloadBody(ctx,torso,reload))ctx.drawImage(torso,-256,-256,512,512);
+      if(reload.fire){ctx.save();ctx.translate(reload.muzzle[0]-256,reload.muzzle[1]-256);ctx.rotate(reload.weaponTransform.angle);muzzle(ctx,rifle,[0,0]);ctx.restore()}
+      ctx.restore();
     }else if(move?.reload&&torso===base){
       ctx.save();ctx.scale(pixel,pixel);
       // Détourer uniquement l’avant-bras et le chargeur de l’image au repos.
@@ -303,16 +307,23 @@ export function drawRampMarine(ctx,marine,role,heading,stride){
   uniform(ctx,marine,layers,role,upright,0,0);
 }
 
-export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceScale=0,reload=null){
+export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceScale=0,reload=null,withTransitions=false){
   const pose=crewPose(m,s,reduced),stride=m.stride%40;
+  const transitioned=withTransitions&&!!TEAM_RELOAD_PROFILES[m.role]&&m.recruited&&m.hp>0&&!m.aboard;
+  if(transitioned)weaponId=TEAM_RELOAD_PROFILES[m.role].weapon;
   const armed=weaponId!=="unarmed"&&m.hp!==0;
-  const move=m.role&&!reduced&&armed?crewMotion(m,s.time,pose.walk,magazine(s,m)):null;
+  let move=m.role&&!reduced&&armed?crewMotion(m,s.time,pose.walk,magazine(s,m)):null;
+  if(transitioned&&!reduced){
+    const still=crewMotion(m,s.time,false,{reload:0}),walk=crewMotion(m,s.time,true,{reload:0});move={...walk};
+    for(const key of ["pitch","sway","roll","rock"])move[key]=still[key]+(walk[key]-still[key])*pose.drive;
+  }
   if(move?.reload&&m.role==="scout")weaponId="weapon_pistol";
   const shooting=(m.role?m.shotAt:s.shotAt);
-  const fire=!reduced&&s.time-shooting>=0&&s.time-shooting<(m.role?.08:.065);
+  const carrier=transitioned&&s.stretcher?.carriers.includes(m.id);
+  const fire=!carrier&&!reduced&&s.time-shooting>=0&&s.time-shooting<(m.role?.08:.065);
   const state={tick:s.tick,weaponId,p:{
     x:0,y:0,r:8,marineHeading:pose.heading,marineTravelHeading:pose.travel,marineStride:stride,
-    marineLastStep:pose.walk?s.tick:-1,marineLastShot:fire?s.tick:-1,cooldown
+    marineLastStep:pose.walk?s.tick:-1,marineLastShot:transitioned?-1:fire?s.tick:-1,cooldown
   }};
   const layers=marineLayers(state);
   if(move){
@@ -327,8 +338,18 @@ export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceSc
   if(!m.role&&s.hurt>.45)ctx.globalAlpha=reduced?.83:.79+.12*Math.cos((s.hurt-.45)*22);
   const phase=stride*TURN/40;
   const breath=reduced||pose.walk||pose.down>.05?0:.016*Math.sin(s.time*2.7+(m.role?.76:0));
-  const pitch=move?move.pitch+breath:(fire?-.051:0)+(pose.walk?.033*Math.sin(phase*2):breath);
-  uniform(ctx,marine,layers,m.role,pose,pitch,move?move.sway:pose.walk?.042*Math.sin(phase):0,move,reload);
+  let pitch=move?move.pitch+breath:(fire?-.051:0)+(pose.walk?.033*Math.sin(phase*2):breath),sway=move?move.sway:pose.walk?.042*Math.sin(phase):0;
+  if(transitioned){
+    const gesture=teamTransitionFrame(m,s,reduced,{heading:pose.heading,
+      offset:[.22*pose.down+.069*pose.forward,.094*pose.lateral+.071*pose.bank],motion:{pitch,sway,roll:move?.roll??0,rock:move?.rock??0}});
+    if(gesture){
+      reload=gesture;layers.torsoAngle=gesture.heading;layers.legAngle-=move?.rock??0;layers.legAngle+=gesture.motion.rock;
+      pitch=gesture.motion.pitch;sway=gesture.motion.sway;
+      if(gesture.fire&&traceScale&&move){move.scale=traceScale;move.range=Math.hypot(m.aimX-m.x,m.aimY-m.y)}
+      if(move?.scale){const dx=m.aimX-m.x,dy=m.aimY-m.y,c=Math.cos(gesture.heading),d=Math.sin(gesture.heading);move.aimPoint=[dx*c+dy*d,-dx*d+dy*c]}
+    }
+  }
+  uniform(ctx,marine,layers,m.role,pose,pitch,sway,move,reload);
   ctx.restore();
   return layers.torsoAngle;
 }

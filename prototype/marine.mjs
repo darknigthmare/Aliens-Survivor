@@ -3,6 +3,7 @@ import {WEAPON_DEFS, marineAimsAtTarget} from "./core.mjs";
 import {drawMarinePart,marineAppearanceId} from "./marine-appearance.mjs";
 import {drawMarineReload} from "./marine-reload-rig.mjs";
 import {civilianLocomotion} from "./civilian-views.mjs";
+import {drawCivilianInteraction} from "./civilian-interactions.mjs";
 export {drawMarineReload} from "./marine-reload-rig.mjs";
 export {drawMarinePart} from "./marine-appearance.mjs";
 
@@ -120,6 +121,7 @@ export function drawMarine(ctx, run, sprites, reduced=false) {
   ctx.save();
   ctx.translate(p.x,p.y);
   if (p.invuln && run.tick % 6 < 3) ctx.globalAlpha = 0.55;
+  if(appearance.startsWith("nostromo_")&&drawCivilianInteraction(ctx,run,appearance,56,reduced)){ctx.restore();return;}
   if (legs.complete && legs.naturalWidth && torso.complete && torso.naturalWidth) {
     drawMarinePart(ctx,legs,pose.legAngle,56,0,"legs",pose.legs,appearance);
     drawMarinePart(ctx,torso,pose.torsoAngle,marineTorsoCellSize(pose.torso),crewRecoil(run),"torso",pose.torso,appearance);

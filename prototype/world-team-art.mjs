@@ -73,29 +73,8 @@ function drawMember(ctx,m,s,marine,scale,reduced){
     ctx.lineWidth=3.5/scale;ctx.strokeStyle="#071316ae";ctx.stroke();
     ctx.lineWidth=1.5/scale;ctx.strokeStyle=c;ctx.stroke();
   }
-  const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced,scale,reload);
-  if(porter)drawGrip(ctx,b,m,heading,reduced);
+  drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced,scale,reload,true);
   ctx.restore();
-}
-
-// Épaules liées au torse et mains liées aux deux poignées du brancard.
-// En marche arrière, les pieds inversent leur cycle, le porteur regarde le lit.
-function drawGrip(ctx,b,m,heading,reduced){
-  const u=Math.cos(b.heading),v=Math.sin(b.heading);
-  const end=(m.x-b.x)*u+(m.y-b.y)*v>0?1:-1;
-  const dx=b.x-m.x+1.16*end*u,dy=b.y-m.y+1.16*end*v;
-  const c=Math.cos(heading),d=Math.sin(heading);
-  const swing=m.moving&&!reduced?.038*Math.sin(m.stride*TURN/40):0;
-  ctx.lineCap="round";
-  for(const side of [-1,1]){
-    const tx=dx+side*end*v*.34,ty=dy-side*end*u*.34;
-    const x=-side*.32*d,y=side*.32*c;
-    ctx.beginPath();ctx.moveTo(x,y);
-    ctx.lineTo((x+tx)*.5-d*(side*.13+swing),(y+ty)*.5+c*(side*.13+swing));
-    ctx.lineTo(tx,ty);ctx.strokeStyle="#121a16";ctx.lineWidth=.21;ctx.stroke();
-    ctx.strokeStyle="#79795c";ctx.lineWidth=.13;ctx.stroke();
-    ctx.fillStyle="#c8b083";ctx.beginPath();ctx.arc(tx,ty,.085,0,TURN);ctx.fill();
-  }
 }
 
 const SIDES=[[0,-1],[0,1],[-1,0],[1,0],[-.71,.71],[.71,.71],[-.71,-.71],[.71,-.71]];

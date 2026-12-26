@@ -10,13 +10,14 @@ import {hadleyWeather,updateRadio} from "./world-atmosphere.mjs";
 import {drawHadleyLight,drawMist,drawVentWarning,drawVentPin,ventPin} from "./world-atmosphere-art.mjs";
 import {drawDefense,drawDefenseMap} from "./world-defense-art.mjs";
 import {boardingFrame,drawBoarding} from "./world-boarding-art.mjs";
+import {rampCargoForDrawing,drawDropshipRampLoad} from "./world-dropship-ramp.mjs";
 import {drawFieldMarine} from "./world-crew-art.mjs";
 import {drawCrowd} from "./world-crowd-art.mjs";
 import {drawConvoy} from "./world-relief-art.mjs";
 import {drawConvoyRoute,drawConvoyRouteMap} from "./world-convoy-art.mjs";
 import {drawDriver} from "./world-driver-art.mjs";
 import {drawGrid} from "./world-grid-art.mjs";
-import {drawStretcher} from "./world-stretcher-art.mjs";
+import {drawStretcher,drawDropshipStretcher} from "./world-stretcher-art.mjs";
 import {drawColony} from "./world-colony-art.mjs";
 import {drawWorks,drawWorksFloor} from "./world-works-art.mjs";
 import {worksLoad} from "./world-works.mjs";
@@ -271,7 +272,7 @@ function enemy(ctx,e,state,art,i){
   if(e.motion && e.kind==="warrior"){
     art.warriors??=loadWarriorSprites(true);
     ctx.save();ctx.translate(e.x,e.y);ctx.scale(WARRIOR_METRES_PER_PIXEL,WARRIOR_METRES_PER_PIXEL);
-    drawWarrior(ctx,{x:0,y:0,r:11,motion:e.motion},art.warriors);ctx.restore();
+    drawWarrior(ctx,{x:0,y:0,r:11,motion:e.motion,visualSource:e},art.warriors,Math.floor(state.time*60),refreshFieldSettings());ctx.restore();
     return;
   }
   const phase=e.moving && (Math.floor(state.time*6+i)%2);
@@ -480,9 +481,15 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
     if(vehicle.zone!==s.zone||!visible(vehicle.x,vehicle.y,extent,extent,c))continue;
     drawVehicle(ctx,vehicle,art.vehicles,vehicle.kind==="loader"?{
       occupied:transition?.v===vehicle?(transition.enter?transition.t>.77:transition.t<.27):v===vehicle,
-      held:heldCrate(s),clamp:!!worksLoad(s),pilot:art.marine.torso.unarmed,
+      held:rampCargoForDrawing(s,heldCrate(s),refreshFieldSettings()),clamp:!!worksLoad(s),pilot:art.marine.torso.unarmed,
       freightCase:art.props.freightCase,reduced:refreshFieldSettings()
-    }:{time:s.time,reduced:refreshFieldSettings()});
+    }:{time:s.time,reduced:refreshFieldSettings(),beforeHull:vehicle.kind==="dropship"?()=>{
+      if(transition?.v===vehicle){
+        drawBoarding(ctx,transition,art.marine);
+        drawDropshipStretcher(ctx,s,transition,sky?.reduced??refreshFieldSettings());
+      }
+      drawDropshipRampLoad(ctx,vehicle,s.time,art.props.freightCase,refreshFieldSettings());
+    }:undefined});
     if(sky)drawRunningLights(ctx,vehicle,v===vehicle,sky);
     if(s.freight&&vehicle.kind!=="loader")drawHold(ctx,s,vehicle,c,refreshFieldSettings());
   }
@@ -490,7 +497,7 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
   if(s.medevac)drawMedevac(ctx,s,c,sky.reduced);
   if(s.convoy)drawConvoyRoute(ctx,s,c,sky.reduced);
   if(s.recovery)drawRecovery(ctx,world,s,zone,c,refreshFieldSettings());
-  if(transition)drawBoarding(ctx,transition,art.marine);
+  if(transition&&transition.v.kind!=="dropship")drawBoarding(ctx,transition,art.marine);
   if(s.civilians)drawCivilians(ctx,world,s,zone,c,refreshFieldSettings(),transition);
   if(s.stretcher)drawStretcher(ctx,s,c,sky.reduced,transition);
   if(s.squad)drawSquad(ctx,s,zone,c,art.marine,refreshFieldSettings(),transition,light);

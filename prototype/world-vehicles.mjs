@@ -10,7 +10,7 @@ const TAU=2*Math.PI, BOARD_SPEED=.65;
 
 export function makeVehicle(def) {
   return {kind:def.kind, zone:def.zone, x:def.x, y:def.y, heading:def.heading ?? 0,
-    speed:0, airborne:false, cooldown:0, flash:0,maintenance:newMaintenance(),...(def.kind==="loader"?{stride:0}:{})};
+    speed:0, airborne:false, cooldown:0, flash:0,maintenance:newMaintenance(),...(def.kind==="loader"?{stride:0}:def.kind==="dropship"?{rampOpen:false}:{})};
 }
 
 // Distance to the footprint, in metres. A point inside the hull has zero clearance.
@@ -120,6 +120,7 @@ export function validVehicle(v,def,zone) {
   if(v.speed < -k.reverse || v.speed>k.forward || v.cooldown<0 || v.cooldown>(k.interval??0) ||
      v.flash<0 || v.flash>maxFlash || v.x<0 || v.x>zone.w || v.y<0 || v.y>zone.h) return false;
   if(v.airborne && v.kind!=="dropship") return false;
+  if(v.kind==="dropship"?(typeof v.rampOpen!=="boolean"||v.airborne&&v.rampOpen):Object.hasOwn(v,"rampOpen"))return false;
   if(v.kind==="dropship" && !v.airborne && v.speed!==0) return false;
   // Old maps could have different wall geometry when these vehicles were parked.
   if(v.kind!=="loader") return true;
@@ -137,6 +138,7 @@ export function toggleFlight(v,zone,blocked,vehicles=[]) {
   } else if(!canOccupy(v,zone,v.x,v.y,v.heading,true,blocked,vehicles)) return false;
   v.speed=0;
   v.airborne=!v.airborne;
+  if(v.airborne)v.rampOpen=false;
   return true;
 }
 

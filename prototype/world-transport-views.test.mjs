@@ -71,3 +71,11 @@ test("turning keeps four requested caps per vehicle and releases evicted decoded
     }
   }finally{if(previous===undefined)delete globalThis.Image;else globalThis.Image=previous}
 });
+
+test("Cheyenne payload layer is above its deck and below its opaque body",()=>{
+  const v=makeVehicle({kind:"dropship",zone:"lv426",x:40,y:50,heading:0}),im={complete:true,naturalWidth:768};
+  const art={transportViews:{dropship:{h00:im}}},g=context(),saved=JSON.stringify(v);
+  drawVehicle(g.ctx,v,art,{time:10,beforeHull:ctx=>ctx.fillRect(123,456,.01,.02)});
+  const marker=g.calls.findIndex(c=>c[0]==="fillRect"&&c[1]===123),body=g.calls.findIndex(c=>c[0]==="drawImage"&&c[1]===im);
+  assert.ok(marker>0&&body>marker);assert.ok(g.calls.slice(0,marker).some(c=>c[0]==="fill"));g.balanced();assert.equal(JSON.stringify(v),saved);
+});

@@ -1,5 +1,6 @@
 import {apcRunningState,apcPresentationHeight,drawApcRunning} from "./world-apc-running.mjs";
 import {dropshipGearState,dropshipPresentationHeight,drawDropshipGear} from "./world-dropship-gear.mjs";
+import {dropshipRampState,drawDropshipRamp} from "./world-dropship-ramp.mjs";
 // Original volumes rendered beneath a fixed oblique world camera.
 // Vertical calibration keeps every ground point in the game's metre grid.
 export const TRANSPORT_CAMERA=Object.freeze({elevation:55,sine:Math.sin(55*Math.PI/180),heightScale:1/Math.tan(55*Math.PI/180)});
@@ -19,7 +20,7 @@ export function loadTransportViews(){
     for(const direction of ["h00","h01","h02","h03","h04","h05","h06","h07","h08","h09","h10","h11","h12","h13","h14","h15"]){
       const im=new Image();im.dataset.poseSrc=kind==="apc"?
         new URL(`../assets/vehicles/expedition/v148/apc/${direction}.webp`,import.meta.url):
-        new URL(`../assets/vehicles/expedition/v149/dropship/${direction}.webp`,import.meta.url);
+        new URL(`../assets/vehicles/expedition/v150/dropship/${direction}.webp`,import.meta.url);
       views[kind][direction]=im;
     }
   }
@@ -96,10 +97,16 @@ export function drawTransportView(g,v,art,operation){
   const running=v.kind==="apc"?apcRunningState(v,operation):null;
   g.save();g.translate(v.x,v.y);
   if(gear)drawDropshipGear(g,v,gear);
+  if(gear)drawDropshipRamp(g,v,dropshipRampState(v,operation));
   if(v.airborne){
     plume(g,v,reduced?0:operation?.time??0,reduced);
   }
   if(running)drawApcRunning(g,v,running);
+  if(gear&&typeof operation?.beforeHull==="function"){
+    // Payloads and people stand above the deployed deck but below the opaque
+    // fuselage/booms. Restore world coordinates for the renderer's callback.
+    g.save();g.translate(-v.x,-v.y);operation.beforeHull(g);g.restore();
+  }
   const lift=running?.heave??gear?.lift??0;
   g.drawImage(im,-span/2,-span/(2*TRANSPORT_CAMERA.sine)-lift*TRANSPORT_CAMERA.heightScale,span,span/TRANSPORT_CAMERA.sine);
   if(v.airborne)engineMouths(g,v,operation?.time??0,reduced);

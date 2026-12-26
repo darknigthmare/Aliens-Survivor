@@ -3,12 +3,18 @@ import assert from "node:assert/strict";
 import {hadley as world} from "./world-hadley.mjs";
 import {beginWorld,stepWorld,boardOrLeave,interact,encodeWorld,decodeWorld} from "./world-engine.mjs";
 import {stretcherAction,SACHA,AID_POST} from "./world-stretcher.mjs";
-import {carePose,drawStretcher} from "./world-stretcher-art.mjs";
+import {carePose,drawStretcher,drawDropshipStretcher} from "./world-stretcher-art.mjs";
 import {boardingFrame,boardingGate,litterOnRamp} from "./world-boarding-art.mjs";
+import {DROPSHIP_RAMP,dropshipRampFoot} from "./world-dropship-ramp.mjs";
 
 const cam=()=>({x:1000,y:430,w:75,h:60,scale:14});
 const advance=(s,n,hz=60,input={})=>{
   for(let i=0;i<n;i++)stepWorld(world,s,input,1/hz);
+};
+// Match the renderer's observation cadence while the longer aft-deck
+// connection runs; a gap of more than .75 s deliberately discards it.
+const advanceBoarding=(s,n)=>{
+  for(let i=0;i<n;i++){advance(s,1);boardingFrame(s,cam());}
 };
 function setup(kind,patient="sacha"){
   const s=beginWorld(world);
@@ -37,6 +43,7 @@ function frame(s,reduced=false,tr=null,c=cam()){
     });
   }});
   const before=encodeWorld(s);
+  if(tr?.v.kind==="dropship")drawDropshipStretcher(ctx,s,tr,reduced);
   drawStretcher(ctx,s,c,reduced,tr);
   assert.equal(stack.length,0);
   assert.equal(encodeWorld(s),before);
@@ -112,29 +119,35 @@ test("APC et Cheyenne. Le blessé n’emprunte jamais aussi la rampe à pied. Re
     const tr=boardingFrame(s,cam());
     assert.equal(tr.litter.patient,patient);
     assert.ok(![...tr.riders.keys()].some(m=>m.id===patient));
-    advance(s,27);
+    advanceBoarding(s,Math.round(tr.duration*30));
     const middle=boardingFrame(s,cam());
     assert.ok(middle.t>.4&&middle.t<.6);
-    assert.equal(frame(s,false,middle).filter(([op])=>op==="clip").length,1);
+    const drawn=frame(s,false,middle);
+    // APC uses the side clip. Cheyenne is drawn once below its opaque hull.
+    assert.equal(drawn.filter(([op])=>op==="clip").length,kind==="apc"?1:0);
+    const heads=drawn.filter(([op,,x,y,r])=>op==="arc"&&x===.656&&y===0&&r===.2);
+    assert.equal(heads.length,1);
     assert.equal(frame(s,true,middle).filter(([op])=>op==="clip").length,0);
     const copy=decodeWorld(encodeWorld(s),world);
     assert.equal(boardingFrame(copy,cam()),null);
-    advance(s,33);
+    advanceBoarding(s,Math.ceil(tr.duration*30)+2);
     assert.equal(boardingFrame(s,cam()),null);
     boardOrLeave(world,s);
     const out=boardingFrame(s,cam());
     assert.equal(out.enter,false);assert.equal(out.litter.patient,patient);
     assert.ok(![...out.riders.keys()].some(m=>m.id===patient));
-    advance(s,12);
-    assert.ok(frame(s,false,boardingFrame(s,cam())).some(([op])=>op==="clip"));
+    advanceBoarding(s,Math.round(out.duration*15));
+    const exiting=frame(s,false,boardingFrame(s,cam()));
+    assert.equal(exiting.filter(([op,,x,y,r])=>op==="arc"&&x===.656&&y===0&&r===.2).length,1);
+    assert.equal(exiting.filter(([op])=>op==="clip").length,kind==="apc"?1:0);
     stretcherAction(world,s,"cancel");
     assert.equal(boardingFrame(s,cam()),null);
   }
 });
 
-test("le seuil et la civière restent alignés dans les huit caps, à l’aller comme au retour",()=>{
-  for(const kind of ["apc","dropship"])for(let i=0;i<8;i++){
-    const heading=i*Math.PI/4,v={x:10,y:15,heading,kind};
+test("le seuil et la civière restent alignés dans les seize caps, à l’aller comme au retour",()=>{
+  for(const kind of ["apc","dropship"])for(let i=0;i<16;i++){
+    const heading=i*Math.PI/8,v={x:10,y:15,heading,kind};
     const c=Math.cos(heading),d=Math.sin(heading);
     for(const side of [-1,1]){
       const litter={x:v.x-d*8*side,y:v.y+c*8*side,heading:heading-.4};
@@ -145,8 +158,28 @@ test("le seuil et la civière restent alignés dans les huit caps, à l’aller 
       assert.ok(Math.abs(p.y+Math.sin(p.a)*p.along+Math.cos(p.a)*p.across-litter.y)<1e-8);
       for(const t of [0,.25,.5,.75,1])assert.deepEqual(at(t,true),at(1-t,false));
       const inside=at(1,true);
-      assert.ok(inside.along<-1.3);
-      assert.ok(Math.cos(inside.heading)<-.99999);
+      if(kind==="dropship"){
+        const x=DROPSHIP_RAMP.hingeX+.85;
+        assert.ok(Math.abs(inside.x-(v.x+x*c))<1e-8);
+        assert.ok(Math.abs(inside.y-(v.y+x*d-DROPSHIP_RAMP.floor/Math.tan(55*Math.PI/180)))<1e-8);
+        assert.deepEqual(litter.gate,{x:DROPSHIP_RAMP.hingeX,y:0,angle:Math.PI});
+        const toe=at(.38,true),foot=dropshipRampFoot(v);
+        assert.ok(Math.hypot(toe.x-foot.x,toe.y-foot.y)<1e-8);
+        // +X is the head; front and rear handles stay on this rigid axis.
+        // The inverse journey must not rotate patient or handles by pi.
+        for(const t of [.38,.5,.75,1])for(const enter of [true,false]){
+          const pose=at(enter?t:1-t,enter),axis=pose.a+pose.heading;
+          assert.ok(Math.cos(axis-heading)>.99999);
+          const head={x:pose.x+.656*Math.cos(axis),y:pose.y+.656*Math.sin(axis)};
+          const front={x:pose.x+1.16*Math.cos(axis),y:pose.y+1.16*Math.sin(axis)};
+          const rear={x:pose.x-1.16*Math.cos(axis),y:pose.y-1.16*Math.sin(axis)};
+          assert.ok((head.x-pose.x)*c+(head.y-pose.y)*d>0);
+          assert.ok(Math.abs(Math.hypot(front.x-rear.x,front.y-rear.y)-2.32)<1e-8);
+        }
+      }else{
+        assert.ok(inside.along<-1.3);
+        assert.ok(Math.cos(inside.heading)<-.99999);
+      }
     }
   }
 });

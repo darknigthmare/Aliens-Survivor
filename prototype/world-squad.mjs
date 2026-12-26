@@ -574,7 +574,7 @@ function engage(s,zone,m,role,contacts,mate){
     if(cover)m.cooldown*=.8;
     spendBurst(m,clip);
   }else recordCrewShot(m);
-  damageWorldContact(s,nearest,injured(s,m)?Math.round(role.damage*.75):role.damage);
+  damageWorldContact(s,nearest,injured(s,m)?Math.round(role.damage*.75):role.damage,{from:m,weapon:m.role==="marine"?"weapon_m41a":"weapon_pistol"});
 }
 
 function tend(s,zone,medic){

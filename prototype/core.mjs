@@ -21,6 +21,7 @@ import {crewAllowed,defaultCrew} from "./smartgun-crew.mjs";
 import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,replenishFieldCase} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
+import {recordCivilianInteraction} from "./civilian-actions.mjs";
 import {recordWarriorImpact} from "./warrior-trauma.mjs";
 import {UTILITY_EVOLUTIONS,isEmpTarget,isAcidShot,acidShieldActive,expireUtilityState,empChain,addUtilityEffect} from "./utility-evolutions.mjs";
 import {GENERAL_PASSIVES,GENERAL_PASSIVE_IDS,generalRank,generalDamageFactor,mentorshipFactor,pickupFactor,awarenessTicks,composureFactor,mobilityFactor,generalIntervalFactor,healingAmount,tacticalCharges,logisticsReloadFactor,logisticsCrateFactor,ricochetChance,initialPassiveState,recoveryPerTick,defensiveTerrainFactor,precisionRangeFactor,precisionPierce,stabilizerSpreadFactor} from "./passives.mjs";
@@ -294,6 +295,7 @@ export function toggleDoor(s,id){
   restoreGrid(s);
   const socket=doorCenter(def);
   signalField(s,"door",socket.x,socket.y);
+  recordCivilianInteraction(s,"door",socket);
   event(s,s.doors[id]?"Sas ouvert.":"Sas fermé.");
   return true;
 }
@@ -320,6 +322,7 @@ export function interactCache(s){
   const c=s.cacheTerminals.find(c=>!c.claimed&&dist(s.p,c)<48&&clearLine(s.grid,s.p,c));
   if(!c)return false;
   c.claimed=true;s.p.xp+=6;
+  recordCivilianInteraction(s,"pickup",c);
   recordNoisyObjective(s,'cache:'+c.id);
   // The optional salvage contract calls the horde, not a new canonical creature.
   signalField(s,"alarm",c.x,c.y);
@@ -2329,7 +2332,7 @@ export function step(s,input={}){
   if(s.drops.length)collectSamples(s,SAMPLE.reach*(1+permanentBonus(s,"magnet"))*pickupFactor(s),longRun,TICK,clearLine);
   if(s.state==="dead"){finishDeadStep(s);return;}
   stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));
-  if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;recordNoisyObjective(s,'relay');signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
+  if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;recordCivilianInteraction(s,"panel",s.terminal);recordNoisyObjective(s,'relay');signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
   else if(input.interact&&isQueenSite(s.missionId))evolve(s);
   const extraction=usesExtractionHold(s.missionId)?stepExtractionHold(s,canExtract(s),input.interact):null;
   if(s.pendingChest)return;

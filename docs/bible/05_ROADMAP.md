@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.50
+
+La [passe sur les gestes et les accès](183_V150_GESTES_ET_ACCES.md) couvre les [tickets BL-COH-198 à 202](14_BACKLOG_EXECUTION.md#suivi-v150) : gestes civils, transitions des équipiers, rampe du Cheyenne, réactions non fatales du Guerrier et banc prolongé reproductible. Les quatre premiers lots sont intégrés au prototype. Le banc a mesuré 600,125804 secondes avant puis 600,09255 après, sans erreur, sur six paires identiques. Les p95 du travail de rendu augmentent dans les six paires ; ce surcoût observé sur un ordinateur partagé ne permet pas d’attribuer l’écart au seul code. Les essais physiques mobiles de BL-COH-193 et l’approbation artistique 1:1 restent ouverts.
+
+### Cinq priorités après Gestes et accès
+
+1. **Contacts des civils avec les objets.** Ajouter une courte approche vers une poignée, une borne ou un coffre, puis ancrer la main sur ce point pendant le geste. Conserver la commande portative lorsque l’objet reste hors de portée ; vérifier marche, tir, interruption et reprise.
+2. **Prise et pose du brancard à deux.** Raccorder les mains aux poignées pendant l’accroupissement, la levée, la pose et le changement de porteur. Conserver un seul patient et vérifier une interruption à chaque étape, avec une commande manuelle de repli.
+3. **Transferts du Cheyenne avant engagement final.** Ajouter une étape d’approche et de chargement annulable avant de changer définitivement le siège ou la propriété du colis. Sauvegarder cette étape sans duplication, puis vérifier l’annulation par obstacle, fermeture, mouvement et décollage.
+4. **Réactions du Guerrier près des obstacles.** Limiter le recul visuel du thorax et des membres contre une cloison, puis raccorder le retour à l’appui et à la phase d’attaque existante. Vérifier les pieds et la silhouette sans changer les volumes de collision ni les dégâts.
+5. **Rejeu prolongé de la simulation complète.** Ajouter un pilote déterministe qui utilise les vrais déplacements, tirs, ordres et interactions pendant dix minutes. Comparer les résultats et le rendu sur les mêmes graines, en conservant les morts et les échecs réels ; distinguer ce parcours du banc de rendu à positions imposées.
+
 ## Suivi v1.49
 
 La [passe sur les appuis et les impacts](182_V149_APPUIS_ET_IMPACTS.md) couvre les [tickets BL-COH-194 à 197](14_BACKLOG_EXECUTION.md#suivi-v149). Elle reprend les quatre priorités de production du lot précédent : déplacements latéraux et recul des civils, rechargements des six rôles, train du Cheyenne et démembrement du Guerrier. Les comparaisons portent sur le rendu et les états du prototype. Les mesures physiques mobiles de BL-COH-193 et l’approbation artistique 1:1 restent ouvertes.

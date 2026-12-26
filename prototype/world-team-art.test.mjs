@@ -6,6 +6,7 @@ import {drawVehicle,LOADER_LOAD} from "./world-vehicles.mjs";
 import {cameraFor,mapProjection} from "./world-render.mjs";
 import {drawAssignments,drawSquad,expeditionPins} from "./world-team-art.mjs";
 import {drawFreight} from "./world-freight-art.mjs";
+import {teamTransitionFrame,clearTeamTransitions} from "./world-team-transitions.mjs";
 
 const sprite=id=>({id,complete:true,naturalWidth:512});
 const pilot=sprite("unarmed"),freightCase=sprite("freightCase");
@@ -136,10 +137,16 @@ test("les quatre mains suivent les poignées, le patient ne double pas son portr
       m.heading=bed.heading+(end===1?Math.PI:0);
     }
     const calls=render();
-    assert.deepEqual(images(calls),["idle","unarmed","idle","unarmed"]);
-    const grips=calls.filter(([op,x,y,r])=>op==="arc"&&r===.085);
-    assert.equal(grips.length,4);
-    for(const [,x,y] of grips)assert.ok(Math.abs(Math.hypot(x,y)-Math.hypot(.31,.34))<1e-8);
+    assert.deepEqual(images(calls),["idle","m41a","idle","service_pistol"]);
+    assert.equal(calls.filter(([op])=>op==="ellipse").length,6); // two shadows and four rig palms
+    assert.equal(calls.filter(([op,x,y,r])=>op==="arc"&&r===.085).length,0); // no duplicate grip overlay
+    for(const m of [a,b]){
+      clearTeamTransitions();const f=teamTransitionFrame(m,s,true);
+      for(const hand of [f.holding.hand,f.working.hand]){
+        const x=(hand[0]-256)*2.912/512,y=(hand[1]-256)*2.912/512;
+        assert.ok(Math.abs(Math.hypot(x,y)-Math.hypot(.31,.34))<1e-8);
+      }
+    }
   }
   bed.phase="approach";
   assert.deepEqual(images(render()),["idle","m41a","idle","service_pistol"]);

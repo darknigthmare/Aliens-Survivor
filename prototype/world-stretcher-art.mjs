@@ -179,6 +179,14 @@ function litter(ctx,b,pose,heading){
   ctx.restore();
 }
 
+// The Cheyenne's opaque hull must occlude the patient and litter. The world
+// renderer calls this layer before the vehicle rather than above its roof.
+export function drawDropshipStretcher(ctx,s,transition,reduced=false){
+  if(reduced||transition?.v?.kind!=="dropship"||!transition.litter||transition.litter.patient!==s.stretcher?.patient)return;
+  const p=litterOnRamp(transition);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha*=p.alpha;
+  litter(ctx,s.stretcher,carePose(s,reduced),p.heading);ctx.restore();
+}
+
 export function drawStretcher(ctx,s,c,reduced=false,transition=null){
   if(!s.stretcher)return;
   const ward=wardActive(s),noa=wardPatient(s),outside=s.zone===AID_POST.zone;
@@ -212,9 +220,11 @@ export function drawStretcher(ctx,s,c,reduced=false,transition=null){
     tag(ctx,c,p,overlap||blocked?Math.max(1.7,AID_POST.y+offset-p.y+22/c.scale):-1.64,"SACHA",AMBER);
   }
   if(atRamp){
+    if(transition.v.kind==="dropship")return;
     const p=litterOnRamp(transition);
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
-    ctx.beginPath();ctx.rect(0,-16,16,32);ctx.clip();
+    if(p.projected)ctx.globalAlpha*=p.alpha;
+    else{ctx.beginPath();ctx.rect(0,-16,16,32);ctx.clip()}
     ctx.translate(p.along,p.across);litter(ctx,b,pose,p.heading);
     ctx.restore();
   }else if(onFoot){

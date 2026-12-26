@@ -4,6 +4,7 @@ import {advanceSwimmer,validSwim} from "./world-swimmer.mjs";
 import {BREATH_SECONDS,breathe,hasAir} from "./world-auriga.mjs";
 import {stormConditions,validSurveySave} from "./world-prometheus.mjs";
 import {signalField} from "./field-cues.mjs";
+import {restoreDropshipRamps,setDropshipRamp,dropshipRampIssue,nearbyDropshipRamp} from "./world-dropship-ramp.mjs";
 import {advanceTracker,stowTracker} from "./world-tracker.mjs";
 import {LOADER_LOAD, VEHICLE_TYPES, makeVehicle, stepVehicle, findExit, toggleFlight, boardingDistance, validVehicle} from "./world-vehicles.mjs";
 import {newFreight,restoreFreight,heldCrate,carryFreight,freightAction,useFreight,stowedFreight,freightObstacles,freightBlocked} from "./world-freight.mjs";
@@ -177,7 +178,7 @@ export function decodeWorld(text, world) {
   if(pre139?["morale","recovery","incident","relief"].some(k=>Object.hasOwn(s,k))||s.career?.stage>=3:s.reliefVersion!==139)return null;
   if ((pre137?Object.hasOwn(s,"career"):s.fieldVersion!==FIELD_VERSION) ||
       (!legacy && s.soloVersion!==SOLO_VERSION) || (legacy && Object.hasOwn(s,"squad")) ||
-      !restoreMaintenance(s,pre137) ||
+      !restoreMaintenance(s,pre137) || !restoreDropshipRamps(s.vehicles) ||
       !s.vehicles.every((v,i)=>v && validVehicle(v,world.vehicles[i],getZone(world,v.zone))) ||
       (activeVehicle(s) && activeVehicle(s).zone!==s.zone) ||
       !restoreFreight(world,s,legacy,pre137) || s.vehicles.length!==world.vehicles.length) return null;
@@ -291,9 +292,14 @@ export function transferVehicle(world,s,acceptExit=null){
   if(s.trailer)return "Dételer l’APC dans les secours avant de descendre.";
   const v=activeVehicle(s), zone=getZone(world,s.zone);
   if (v) {
+    const emergency=v.kind==="dropship"&&!!dropshipRampClearance(world,s,v);
     const exit=findExit(v,zone,groundBlocked(zone,s,v,true),s.vehicles);
     if (!exit) return v.airborne?"Posez le dropship avant de descendre.":"Immobilisez le véhicule près d’un espace dégagé.";
     if(acceptExit&&!acceptExit(exit))return "Espace insuffisant pour déposer la civière. Déplacez le véhicule.";
+    // A blocked cargo ramp must not trap a grounded pilot at zero fuel. Keep
+    // the existing validated manual exit as an emergency route; no ramp or
+    // passenger animation is invented for that separate escape.
+    if(v.kind==="dropship")setDropshipRamp(v,!emergency,s.time);
     interruptWorks(s);
     Object.assign(s.player,exit,{moving:false,heading:v.heading,travelHeading:v.heading});
     s.seat=-1;v.flash=0;
@@ -303,10 +309,15 @@ export function transferVehicle(world,s,acceptExit=null){
     squadVehicle(world,s);
     civilianVehicle(world,s);
     signalField(s,"door",v.x,v.y);
-    return "À pied.";
+    return emergency?"Sortie de secours · À pied.":"À pied.";
   }
   const near=vehicleNear(s);
-  if (!near || !clearSight(zone,s.player,near.v)) return "Approchez-vous d’un véhicule.";
+  if (!near) return "Approchez-vous d’un véhicule.";
+  if(near.v.kind==="dropship"){
+    const issue=dropshipRampClearance(world,s,near.v);if(issue)return issue;
+  }
+  if(!clearSight(zone,s.player,near.v))return "Approchez-vous d’un véhicule.";
+  if(near.v.kind==="dropship")setDropshipRamp(near.v,true,s.time);
   interruptWorks(s);
   s.seat=near.i;
   if (world.horde) s.horde.hold=0;
@@ -325,10 +336,22 @@ export function flight(world,s) {
   if(!v.airborne&&v.maintenance?.fuel===0)return "Ravitaillez le Cheyenne à pied avant le décollage.";
   const zone=getZone(world,s.zone);
   if (!toggleFlight(v,zone,groundBlocked(zone,s,v),s.vehicles)) return "Ralentissez au-dessus d’une aire dégagée.";
+  if(v.airborne)setDropshipRamp(v,false,s.time);
   if(s.medevac)s.medevac.elapsed=0;
   if(s.relief)s.relief.elapsed=0;
   signalField(s,v.airborne?"jetLift":"jetSettle",v.x,v.y);
   return v.airborne?"En vol.":"Dropship posé.";
+}
+
+export function dropshipRampClearance(world,s,v,ignore=null){
+  const zone=getZone(world,v.zone);
+  const solid=(x,y,r)=>blocked(zone,x,y,r)||freightBlocked(s,zone,x,y,r)||incidentBlocked(s,zone,x,y,r)||gridBlocked(s,zone,x,y,r);
+  return dropshipRampIssue(v,zone,solid,s.vehicles,ignore);
+}
+function toggleDropshipRamp(world,s,v){
+  if(v.rampOpen){setDropshipRamp(v,false,s.time);signalField(s,"door",v.x,v.y);return "Rampe du Cheyenne refermée."}
+  const issue=dropshipRampClearance(world,s,v);if(issue)return issue;
+  setDropshipRamp(v,true,s.time);signalField(s,"door",v.x,v.y);return "Rampe du Cheyenne ouverte · Accès à la soute.";
 }
 
 export function nearbyAction(world,s) {
@@ -340,6 +363,7 @@ export function nearbyAction(world,s) {
   if(activeVehicle(s)?.kind==="loader")return nearbyWorks(world,s)??nearbyRecovery(world,s)??freightAction(world,s);
   const choices=[];
   if(s.seat<0){
+    const ramp=nearbyDropshipRamp(s);if(ramp)choices.push(ramp);
     const care=s.stretcher&&nearbyStretcher(world,s);
     if(care)choices.push(care);
     const cell=s.grid&&nearbyGrid(world,s);
@@ -349,6 +373,7 @@ export function nearbyAction(world,s) {
     const building=s.colony&&nearbyColony(world,s);
     if(building)choices.push(building);
   }
+  if(activeVehicle(s)?.kind==="dropship")return nearbyDropshipRamp(s);
   if(s.frontier&&s.seat<0){
     const radio=nearbyFrontier(s);
     if(radio)choices.push(radio);
@@ -396,6 +421,7 @@ export function interact(world,s) {
   const action=nearbyAction(world,s);
   if(s.trailer)return trailerAction(world,s,action?.id);
   if(action?.type==="medevac")return medevacAction(world,s,action.id);
+  if(action?.type==="dropshipRamp")return toggleDropshipRamp(world,s,action.vehicle);
   if(action?.type==="works")return worksAction(world,s,action.id);
   if(action?.type==="colony")return colonyAction(world,s,action.id);
   if(action?.type==="stretcher")return stretcherAction(world,s,action.id,action.memberId);
@@ -593,7 +619,7 @@ function advanceShots(s,zone,dt) {
     if(hit){
       const e=hit.enemy;
       signalField(s,"acid",e.x,e.y,Math.atan2(shot.vy,shot.vx));
-      damageWorldContact(s,hit,shot.damage);
+      damageWorldContact(s,hit,shot.damage,{from:{x:e.x-shot.vx,y:e.y-shot.vy},weapon:s.seat<0?"weapon_m41a":"weapon_apc_support"});
       s.impacts.push({x:e.x,y:e.y,life:.24});shot.life=0;
     }
     Object.assign(shot,end);

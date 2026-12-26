@@ -78,8 +78,8 @@ test("la reprise des commandes et les effets réduits coupent les raccords",()=>
     v.heading=i*Math.PI/4;
     const p={x:v.x-7*Math.sin(v.heading),y:v.y+7*Math.cos(v.heading)};
     const gate=boardingGate(v,p);
-    assert.ok(Math.abs(gate.angle-Math.PI/2)<1e-8);
-    assert.ok(gate.y>0||v.kind==="loader");
+    assert.ok(Math.abs(gate.angle-(v.kind==="dropship"?Math.PI:Math.PI/2))<1e-8);
+    assert.ok(gate.y>0||v.kind==="loader"||v.kind==="dropship");
   }
 });
 

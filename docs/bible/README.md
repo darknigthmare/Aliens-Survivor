@@ -1,6 +1,10 @@
 # Index de la bible
 
-**Version v1.49.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.50.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[Gestes et accès](183_V150_GESTES_ET_ACCES.md) · [Suivi BL-COH-198 à 202](14_BACKLOG_EXECUTION.md#suivi-v150)
+
+Le [banc v1.50](../../data/prolonged-render-profile.v150.json) a terminé ses deux passages de 600 secondes : six paires et aucune erreur. Le chapitre présente le surcoût observé et les limites du Canvas logiciel sur ordinateur partagé ; les mesures physiques mobiles restent ouvertes.
 
 [Appuis et impacts](182_V149_APPUIS_ET_IMPACTS.md) · [Suivi BL-COH-194 à 197](14_BACKLOG_EXECUTION.md#suivi-v149)
 

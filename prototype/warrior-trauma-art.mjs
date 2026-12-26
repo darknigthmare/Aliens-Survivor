@@ -69,8 +69,8 @@ export function drawWarriorSevered(g,body,age,stage,reduced=false){
   g.restore();return true;
 }
 export function drawWarriorImpact(g,enemy,tick,reduced=false){
-  const hit=warriorImpact(enemy,tick);if(!hit)return;
-  warmWarriorTrauma(hit.part,enemy.motion.heading);
+  const hit=warriorImpact(enemy.visualSource??enemy,tick);if(!hit)return;
+  if(!enemy.visualSource)warmWarriorTrauma(hit.part,enemy.motion.heading);
   // Project the authored attachment plane under the living sprite's 12° camera.
   const heading=indexFor(enemy.motion.heading)*Math.PI/4+.10472;
   const point=hit.part==="tail"?[-.18,0,1.17]:hit.part.endsWith("Arm")?[.04,hit.part.startsWith("left")?-.24:.24,1.76]:[-.12,hit.part.startsWith("left")?-.115:.115,1.12];

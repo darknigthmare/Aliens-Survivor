@@ -28,6 +28,14 @@ export function teamReloadFrame(m,s,reduced=false){
   const clip=magazine(s,m),progress=clip?.reload?clamp(1-clip.reload/reloadTime(m)):crewReload(m,s.time,clip);
   const active=!!(clip?clip.reload&&s.time-m.shotAt>=.12:progress);
   if(!clip&&!active)return null;
+  const pose=teamReloadPose(m.role,progress,reduced);
+  return {...pose,active,mode:clip?"limited":"classic",spares:clip?.spares??null,
+    reserveVisible:clip?Math.max(0,clip.spares-(active&&pose.magazine.fresh&&pose.magazine.visible?1:0)):null};
+}
+
+export function teamReloadPose(role,progress=0,reduced=false){
+  const profile=TEAM_RELOAD_PROFILES[role];if(!profile)return null;
+  progress=Number.isFinite(progress)?clamp(progress):0;
   const [a,b,c,d,e]=profile.times,edges=[0,a,b,c,d,e,1];
   const phase=Math.min(5,edges.slice(1).findIndex(end=>progress<end)<0?5:edges.slice(1).findIndex(end=>progress<end));
   const t=reduced?(edges[phase]+edges[phase+1])*.5:progress,rifle=profile.weapon==="weapon_m41a";
@@ -43,8 +51,7 @@ export function teamReloadFrame(m,s,reduced=false){
   const grip=[top[0]-Math.sin(angle)*length*.48,top[1]+Math.cos(angle)*length*.48];
   const target=t<a?lerp(home,grip,t,0,a):t>=e+.04?lerp(grip,home,t,e+.04,1):grip;
   const fresh=t>=c,visible=t<c-.018||t>=c+.018;
-  return {role:m.role,weaponId:profile.weapon,active,mode:clip?"limited":"classic",progress,displayProgress:t,phase,stage:poses[phase],
-    spares:clip?.spares??null,reserveVisible:clip?Math.max(0,clip.spares-(active&&fresh&&t>=c+.018?1:0)):null,
+  return {role,weaponId:profile.weapon,progress,displayProgress:t,phase,stage:poses[phase],
     pouch:[...pouch],cloth:profile.cloth,
     magazine:{top,grip,width,length,angle,visible,fresh,attached:t<a||t>=e},
     holding:solveReloadArm([306,216],rifle?[431,266]:[421,249],-1,72,72),
@@ -102,20 +109,27 @@ export function drawTeamReloadBody(g,source,frame){
   const layers=base(source,frame.weaponId==="weapon_m41a");if(!layers)return false;
   g.save();g.translate(-256,-256);g.drawImage(layers.body,0,0);
   arm(g,frame.holding,frame.cloth,source);arm(g,frame.working,frame.cloth,source);
-  g.drawImage(layers.weapon,0,0);if(frame.magazine.visible)drawMagazine(g,frame.magazine);
+  if(frame.weaponTransform){g.save();g.translate(...frame.weaponTransform.position);g.rotate(frame.weaponTransform.angle);g.translate(...frame.weaponTransform.pivot.map(v=>-v));g.drawImage(layers.weapon,0,0);g.restore()}
+  else g.drawImage(layers.weapon,0,0);
+  if(frame.magazine.visible)drawMagazine(g,frame.magazine);
+  if(frame.trackerTransform){
+    const item=frame.trackerTransform;g.save();g.translate(...item.position);g.rotate(item.angle);
+    g.fillStyle="#26382e";g.fillRect(-12,-14,24,31);g.strokeStyle="#a0ab7c";g.lineWidth=1.5;g.strokeRect(-10,-12,20,27);
+    g.fillStyle="#879d68";g.fillRect(-6,-9,12,10);stroke(g,"#394531",2,-4,10,4,10);g.restore();
+  }
   g.restore();return true;
 }
 export function drawTeamReloadFittings(g,frame,bodyReady=true){
   g.save();g.translate(-256,-256);
   if(frame.reserveVisible!==null)for(let i=0;i<frame.reserveVisible;i++)drawMagazine(g,{top:[frame.pouch[0]-15+i*11,frame.pouch[1]],angle:0,width:8,length:9,fresh:true},true);
   if(frame.active&&bodyReady){
-    if(frame.role==="scout"){
+    if(frame.role==="scout"&&!frame.trackerTransform){
       // Stowed original detector fitting, leaving both hands free for reload.
       g.fillStyle="#303c32";g.fillRect(261,295,24,31);g.strokeStyle="#a0ab7c";g.lineWidth=1.5;g.strokeRect(263,297,20,27);
       g.fillStyle="#879d68";g.fillRect(267,300,12,10);stroke(g,"#394531",2,269,319,277,319);
     }
     for(const rig of [frame.holding,frame.working]){
-      const working=rig===frame.working,attached=working&&frame.magazine.visible&&frame.displayProgress>=TEAM_RELOAD_PROFILES[frame.role].times[0]&&frame.displayProgress<TEAM_RELOAD_PROFILES[frame.role].times[4]+.04;
+      const working=rig===frame.working,attached=working&&frame.magazine.visible&&(frame.magazine.held??(frame.displayProgress>=TEAM_RELOAD_PROFILES[frame.role].times[0]&&frame.displayProgress<TEAM_RELOAD_PROFILES[frame.role].times[4]+.04));
       hand(g,rig,attached?frame.magazine.angle+Math.PI/2:Math.atan2(rig.hand[1]-rig.elbow[1],rig.hand[0]-rig.elbow[0]));
     }
   }
