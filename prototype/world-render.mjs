@@ -21,7 +21,7 @@ import {drawColony} from "./world-colony-art.mjs";
 import {drawWorks,drawWorksFloor} from "./world-works-art.mjs";
 import {worksLoad} from "./world-works.mjs";
 import {drawMedevac} from "./world-medevac-art.mjs";
-import {drawFrontier} from "./world-frontier-art.mjs";
+import {drawFrontier,drawRecorder} from "./world-frontier-art.mjs";
 import {crewShadow,drawRunningLights,drawVehicleGround,drawWetGround,shadowSource} from "./world-storm-art.mjs";
 import {drawTrails} from "./world-imprints.mjs";
 import {drawRecovery,drawRecoveryMap} from "./world-recovery.mjs";
@@ -165,9 +165,13 @@ function pattern(ctx,art,im,metres,box){
 }
 
 export function cameraFor(zone,state,width,height){
-  const v=activeVehicle(state),subject=actor(state);
+  const v=activeVehicle(state),pilot=actor(state);
+  // Keep the entire coupled rig visible through turns, including in portrait.
+  const trailer=state.trailer&&state.vehicles.find(a=>a.kind==="apc");
+  const subject=trailer?{x:(trailer.x+pilot.x)/2,y:(trailer.y+pilot.y)/2}:pilot;
   // Fill the viewport with the illustrated room and follow the actor on its cropped axis.
   const scale=zone.backdrop ? Math.max(32,width/zone.w,height/zone.h) :
+    trailer?Math.min(22,width/26,height/26):
     v?.airborne?2.7:v?.kind==="loader"?Math.max(14,Math.min(22,width/16)):v?7:zone.exterior?14:25;
   const w=width/scale,h=height/scale;
   function edge(position,range,full){return full<range?(full-range)/2:Math.max(0,Math.min(full-range,position-range/2));}
@@ -486,6 +490,7 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
   if(s.civilians)drawCivilians(ctx,world,s,zone,c,refreshFieldSettings(),transition);
   if(s.stretcher)drawStretcher(ctx,s,c,sky.reduced,transition);
   if(s.squad)drawSquad(ctx,s,zone,c,art.marine,refreshFieldSettings(),transition,light);
+  if(s.frontier)drawRecorder(ctx,s,c,sky.reduced);
   if(!v&&!transition){
     const p=s.player;
     if(sky)crewShadow(ctx,p,light);

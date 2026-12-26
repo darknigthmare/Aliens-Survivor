@@ -1,7 +1,45 @@
 // The last 30 active seconds of presentation intervals, not simulation ticks.
 // Nothing leaves this tab. The only persisted value is the player's option.
 export const LIGHT_KEY="as-expedition-light-canvas";
+export const AUTO_KEY="as-expedition-auto-canvas";
 export const fieldDensity=(dpr,light)=>Math.min(light?1:2,dpr>0&&Number.isFinite(dpr)?dpr:1);
+
+// Décision sur des fenêtres actives de 2 s. Les seuils de descente et de
+// remontée sont séparés. Un retour trop coûteux double le délai du prochain
+// essai, pour éviter de redimensionner sans cesse le terrain.
+export function adaptiveField(){
+  let last=null,ms=0,n=0,slow=0,bad=0,good=0,recovery=6,trial=0,changes=0;
+  const suspend=()=>{last=null;};
+  function reset(){
+    suspend();ms=n=slow=bad=good=trial=changes=0;recovery=6;
+  }
+  function sample(now,light){
+    if(!Number.isFinite(now)){suspend();return light;}
+    const dt=last===null?0:now-last;last=now;
+    if(dt<=0||dt>2000)return light;
+    ms+=dt;n++;if(dt>50)slow++;
+    if(ms<2000)return light;
+    const fps=n*1000/ms,ratio=slow/n;
+    ms=n=slow=0;
+    if(!light){
+      bad=fps<32||ratio>=.12?bad+1:0;
+      if(bad>=2){
+        if(trial)recovery=Math.min(60,recovery*2);
+        bad=trial=0;changes++;
+        return true;
+      }
+      if(trial&&!--trial)recovery=6;
+    }else{
+      good=fps>=52&&ratio<.025?good+1:0;
+      if(good>=recovery){
+        good=0;trial=5;changes++;
+        return false;
+      }
+    }
+    return light;
+  }
+  return {sample,reset,suspend,changes:()=>changes};
+}
 const PERIOD=30000,CAPACITY=8192;
 
 export function frameHistory(){

@@ -1,16 +1,22 @@
-// ORI. Les salves d’équipiers sont des événements de combat, sans inventaire.
-// Une entrée par personnage vivant, aucun nouveau champ dans sa sauvegarde.
+import {capacity,reloadTime} from "./world-ammo.mjs";
+
+// En mode classique, le geste seul est rythmé par les salves.
 const magazines=new WeakMap();
 export function recordCrewShot(m){
   const cycle=magazines.get(m)??{count:0};
-  cycle.count=(cycle.count+1)%(m.role==="marine"?6:5);
+  cycle.count=(cycle.count+1)%capacity(m);
   cycle.shotAt=m.shotAt;
   cycle.zone=m.zone;
   cycle.duration=Math.min(.91,m.cooldown-.16);
   magazines.set(m,cycle);
 }
 
-export function crewReload(m,time){
+export function crewReload(m,time,clip){
+  if(clip){
+    if(!m.hp||m.aboard||!clip.reload)return 0;
+    const duration=reloadTime(m);
+    return Math.max(0,(duration-clip.reload-.12)/(duration-.12));
+  }
   const cycle=magazines.get(m);
   if(!cycle||cycle.count||cycle.shotAt!==m.shotAt||cycle.zone!==m.zone||
      !m.hp||m.aboard||!m.cooldown||cycle.duration<=0)return 0;
@@ -29,13 +35,13 @@ const profiles={
   synthetic: {lift:.013,sway:.014,roll:.016,kick:.026,turn:.33,reach:41},
   pilot:     {lift:.045,sway:.032,roll:.064,kick:.071,turn:.60,reach:53}
 };
-export function crewMotion(m,time,walking){
+export function crewMotion(m,time,walking,clip){
   const profile=profiles[m.role];
   const age=time-m.shotAt,aim=age>=0&&age<.18;
   const phase=m.stride*Math.PI/20;
   const step=walking?Math.sin(phase):0;
   const kick=aim?(1-age/.18)**2:0;
-  const reload=crewReload(m,time);
+  const reload=crewReload(m,time,clip);
   const tuck=Math.sin(reload*Math.PI);
   return {
     aim,reload,reach:profile.reach,

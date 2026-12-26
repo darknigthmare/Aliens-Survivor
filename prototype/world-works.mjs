@@ -86,6 +86,7 @@ export function worksPoints(s){
   return p?[p]:[];
 }
 export function worksStatus(s){
+  if(s.trailer)return null;
   const w=s.works,job=w&&WORKS[w.index],v=active(s);
   if(!job||s.zone!==ZONE||s.result!=="playing"||v&&v.kind!=="loader")return null;
   const p=worksGoal(null,s),d=range(v??s.player,p);
@@ -106,6 +107,7 @@ export function worksStatus(s){
   return {title:"Chantier "+(w.index+1)+"/3 · "+job.name,hint,percent,danger};
 }
 export function nearbyWorks(world,s){
+  if(s.trailer)return;
   const w=s.works,job=w&&WORKS[w.index],v=active(s);
   if(!job||s.zone!==ZONE||s.result!=="playing"||hordeChoosing(s))return;
   function action(id,at,label){return {...at,label,d:range(v??s.player,at),type:"works",id};}

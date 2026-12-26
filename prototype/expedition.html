@@ -147,6 +147,12 @@
         </div>
         <p id="stance-hint" class="squad-hint" role="status"></p>
       </div>
+      <h3>Munitions des équipiers</h3>
+      <div class="squad-orders">
+        <button id="ammo-toggle" aria-pressed="false">Chargeurs limités<small id="ammo-mode">Désactivés</small></button>
+        <button id="ammo-supply" hidden><span id="ammo-order">Ravitailler</span><small id="ammo-depot"></small></button>
+      </div>
+      <p class="squad-hint" id="ammo-hint" role="status"></p>
     </section>
     <section id="member-panel" hidden aria-labelledby="member-heading">
       <h3 id="member-heading"></h3>
@@ -348,6 +354,9 @@
       <details id="performance-panel">
         <summary>Fluidité de l’appareil</summary>
         <output id="frame-report" aria-live="polite"></output>
+        <label class="check"><input id="auto-canvas" type="checkbox" aria-describedby="auto-guide"> Ajustement automatique</label>
+        <output id="auto-status" hidden></output>
+        <p id="auto-guide">En cas de ralentissement durable, le jeu passe en mode allégé. Il réessaie le mode standard quand la cadence se stabilise.</p>
         <label class="check"><input id="light-canvas" type="checkbox"> Résolution allégée</label>
         <p>Allège la pluie et la brume et limite le terrain à un pixel par point d’écran. Le plan et les jauges gardent leur précision.</p>
         <div id="frame-comparison" hidden>
@@ -420,6 +429,7 @@
       <button class="primary" id="career-advance" hidden>Sortie suivante</button>
       <button class="primary" id="career-extend" hidden>Accepter la relève</button>
       <button class="primary" id="career-frontier" hidden>Répondre à Sacha</button>
+      <button class="primary" id="career-recorder" hidden>Récupérer la boîte noire</button>
     </div>
   </footer>
 </dialog>

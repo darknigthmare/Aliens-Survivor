@@ -3,6 +3,7 @@
 import {marineLayers,marineLegImage,marineTorsoImage} from "./marine.mjs";
 import {disk,panel,rect,strut} from "./world-hardware-art.mjs";
 import {crewMotion} from "./world-crew-motion.mjs";
+import {magazine} from "./world-ammo.mjs";
 const poses=new WeakMap(),TURN=Math.PI*2;
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const lerpAngle=(a,b,t)=>a+wrap(b-a)*Math.min(1,t);
@@ -267,7 +268,7 @@ export function drawRampMarine(ctx,marine,role,heading,stride){
 export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceScale=0){
   const pose=crewPose(m,s,reduced),stride=m.stride%40;
   const armed=weaponId!=="unarmed"&&m.hp!==0;
-  const move=m.role&&!reduced&&armed?crewMotion(m,s.time,pose.walk):null;
+  const move=m.role&&!reduced&&armed?crewMotion(m,s.time,pose.walk,magazine(s,m)):null;
   if(move?.reload&&m.role==="scout")weaponId="weapon_pistol";
   const shooting=(m.role?m.shotAt:s.shotAt);
   const fire=!reduced&&s.time-shooting>=0&&s.time-shooting<(m.role?.08:.065);

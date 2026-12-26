@@ -16,6 +16,7 @@ import {newPack,restorePack,stepPack,packTarget,warnFrontier} from "./world-pack
 import {restoreBase,stepBase} from "./world-base.mjs";
 import {newMorale,restoreMorale} from "./world-morale.mjs";
 import {newRecovery,restoreRecovery,recoveryDrive,nearbyRecovery,recoveryAction,stepRecovery} from "./world-recovery.mjs";
+import {validTrailer,nearbyTrailer,trailerAction,stepTrailer} from "./world-trailer.mjs";
 import {newIncident,restoreIncident,nearbyIncident,interactIncident,incidentBlocked,stepIncident} from "./world-incident.mjs";
 import {stepConvoy,validRelief} from "./world-relief.mjs";
 import {newDriver,restoreDriver,driverInput,stepDriver,driverLeave} from "./world-driver.mjs";
@@ -25,7 +26,8 @@ import {newColony,restoreColony,nearbyColony,colonyAction,colonyDoorClosed,stepC
 import {newWorks,restoreWorks,worksLoad,worksAction,stepWorks,nearbyWorks,interruptWorks} from "./world-works.mjs";
 import {nearbyFrontier,frontierAction,stepFrontier,validFrontier} from "./world-frontier.mjs";
 import {newGrid,restoreGrid,stepGrid,nearbyGrid,gridAction,gridBlocked,gridReserves} from "./world-grid.mjs";
-import {newStretcher,restoreStretcher,stepStretcher,stretcherActive,stretcherSpeed,nearbyStretcher,stretcherAction} from "./world-stretcher.mjs";
+import {newStretcher,restoreStretcher,stepStretcher,stretcherActive,stretcherSpeed,nearbyStretcher,stretcherAction,crossWardGate} from "./world-stretcher.mjs";
+import {wardActive} from "./world-ward.mjs";
 import {newSquad,restoreSquad,squadVehicle,stepSquad,nearbySquad,commandSquad} from "./world-squad.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
 import {HORDE,hordeState,stepHorde,validHorde,migrateHorde,hordeChoosing,onHordePad} from "./world-horde.mjs";
@@ -245,7 +247,7 @@ export function decodeWorld(text, world) {
   if(!restoreDriver(world,s,pre140)||!restoreGrid(world,s,pre140)||!restoreStretcher(world,s,pre140)||
      !validFrontier(s,gridReserves(s)))return null;
   if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
-     !restoreConvoy(world,s,pre141))return null;
+     !restoreConvoy(world,s,pre141)||!validTrailer(world,s))return null;
   s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;
@@ -286,6 +288,7 @@ export function boardOrLeave(world,s) {
 
 export function transferVehicle(world,s,acceptExit=null){
   if(s.result!=="playing"||hordeChoosing(s))return "";
+  if(s.trailer)return "Dételer l’APC dans les secours avant de descendre.";
   const v=activeVehicle(s), zone=getZone(world,s.zone);
   if (v) {
     const exit=findExit(v,zone,groundBlocked(zone,s,v,true),s.vehicles);
@@ -331,6 +334,7 @@ export function flight(world,s) {
 export function nearbyAction(world,s) {
   const zone=getZone(world,s.zone), pos=actor(s);
   if(s.result!=="playing" || hordeChoosing(s))return;
+  if(s.trailer)return nearbyTrailer(s);
   const evac=s.medevac&&nearbyMedevac(world,s);
   if(evac)return evac;
   if(activeVehicle(s)?.kind==="loader")return nearbyWorks(world,s)??nearbyRecovery(world,s)??freightAction(world,s);
@@ -390,12 +394,14 @@ export function nearbyAction(world,s) {
 export function interact(world,s) {
   if (s.result!=="playing" || hordeChoosing(s)) return "";
   const action=nearbyAction(world,s);
+  if(s.trailer)return trailerAction(world,s,action?.id);
   if(action?.type==="medevac")return medevacAction(world,s,action.id);
   if(action?.type==="works")return worksAction(world,s,action.id);
   if(action?.type==="colony")return colonyAction(world,s,action.id);
   if(action?.type==="stretcher")return stretcherAction(world,s,action.id,action.memberId);
   if(action?.type==="grid")return gridAction(world,s,action.id);
-  if(stretcherActive(s)&&["portal","extract","hordeExtract"].includes(action?.type))return "Terminez ou interrompez le portage.";
+  if(stretcherActive(s)&&["portal","extract","hordeExtract"].includes(action?.type)&&
+     !(action.type==="portal"&&wardActive(s)))return "Terminez ou interrompez le portage.";
   if(action?.type==="frontier")return frontierAction(s);
   if(action?.type==="recovery")return recoveryAction(world,s,action.id);
   if(action?.type==="incident")return interactIncident(world,s);
@@ -420,9 +426,11 @@ export function interact(world,s) {
   if (action.type==="portal") {
     const dest=getZone(world,action.to);
     if (!dest || blocked(dest,action.exitX,action.exitY)||freightBlocked(s,dest,action.exitX,action.exitY,RADIUS)) return "Passage impraticable.";
+    const exit=wardActive(s)?crossWardGate(world,s,action):{x:action.exitX,y:action.exitY};
+    if(typeof exit==="string")return exit;
     s.zone=dest.id;
     if(world.horde) s.horde.hold=0;
-    Object.assign(s.player,{x:action.exitX,y:action.exitY,moving:false});
+    Object.assign(s.player,{...exit,moving:false});
     if (!s.visited.includes(s.zone)) s.visited.push(s.zone);
     s.shots=[]; s.impacts=[];
     signalField(s,"door",s.player.x,s.player.y);
@@ -612,8 +620,10 @@ export function stepWorld(world,s,input,dt) {
     if(s.works?.phase==="secure"&&(input.turn||input.forward&&!input.brake))interruptWorks(s);
     const load=v.kind==="loader" && heldCrate(s);
     const stride=v.stride, speed=Math.abs(v.speed),fuelBefore=v.maintenance.fuel;
-    const bullet=stepVehicle(v,{forward:input.forward||0,turn:input.turn||0,fire:!!input.fire,
-      brake:!!input.brake,loaded:!!load||v.kind==="loader"&&!!worksLoad(s),...recoveryDrive(s)},dt,zone,groundBlocked(zone,s,v),s.vehicles);
+    const drive={forward:input.forward||0,turn:input.turn||0,fire:!!input.fire,
+      brake:!!input.brake,loaded:!!load||v.kind==="loader"&&!!worksLoad(s),...recoveryDrive(s)};
+    const ground=groundBlocked(zone,s,v);
+    const bullet=s.trailer?stepTrailer(s,drive,dt,zone,ground):stepVehicle(v,drive,dt,zone,ground,s.vehicles);
     pilotEconomy(s,v,fuelBefore);
     carryFreight(v,load||stowedFreight(s,v));
     if(v.kind==="loader" && Math.floor(stride/Math.PI)!==Math.floor(v.stride/Math.PI))

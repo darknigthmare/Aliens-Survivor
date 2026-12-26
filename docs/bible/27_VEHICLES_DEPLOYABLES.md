@@ -1,5 +1,7 @@
 # 27 — Véhicules et déployables
 
+Le [remorquage de l’APC au Power Loader](177_V144_LA_BOITE_NOIRE.md#remorquer-lapc) est jouable en exploration libre depuis la v1.44.
+
 ## Usages dans le jeu
 
 | Mode | Rôle du véhicule |

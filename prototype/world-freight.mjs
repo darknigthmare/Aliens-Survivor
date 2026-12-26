@@ -219,6 +219,7 @@ function handling(world,s){
 }
 
 export function freightHint(world,s,manual=false){
+  if(s.trailer)return "Dételer l’APC pour utiliser les pinces.";
   const v=s.vehicles[s.seat];
   if(!s.freight || v?.kind!=="loader")return "";
   const hold=heldCrate(s), action=handling(world,s);
@@ -242,6 +243,7 @@ export function freightHint(world,s,manual=false){
 }
 
 export function freightAction(world,s){
+  if(s.trailer)return;
   if(!s.freight || s.zone!==world.freight.dock.zone || s.result!=="playing")return;
   const v=s.vehicles[s.seat],dock=world.freight.dock;
   if(v?.kind==="loader"){

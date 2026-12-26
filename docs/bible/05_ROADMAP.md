@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.44
+
+[La boîte noire](177_V144_LA_BOITE_NOIRE.md) couvre les [tickets BL-COH-169 à 173](14_BACKLOG_EXECUTION.md#suivi-v144). BL-COH-168 et 173 partagent une vérification encore ouverte sur matériel mobile.
+
+### Cinq priorités après La boîte noire
+
+1. Permettre le partage d’un chargeur entre équipiers en vue et ajouter une consigne d’économie de munitions.
+2. Créer une évacuation en deux temps avec transfert du brancard de Noa dans l’APC ou la navette après le dernier sas.
+3. Donner au pilote un ordre de dépannage autonome du Loader avec approche, vérification des obstacles et reprise manuelle.
+4. Exploiter le registre récupéré dans une douzième sortie dont l’objectif dépend des pertes de la campagne.
+5. Mesurer la cadence et la température en début et en fin d’une session prolongée sur téléphones Android et iOS, puis ajuster les seuils automatiques.
+
 ## Suivi v1.43
 
 La [revue des gestes et du terrain](176_V143_GESTES_ET_TERRAIN.md) couvre les [tickets BL-COH-164 à 168](14_BACKLOG_EXECUTION.md#suivi-v143). La comparaison des profils est disponible en jeu. La validation thermique sur téléphones reste ouverte.

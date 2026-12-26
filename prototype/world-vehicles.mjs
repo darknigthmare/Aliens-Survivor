@@ -91,8 +91,8 @@ function canOccupy(v,zone,x,y,heading,airborne,blocked,vehicles,loaded=false) {
   return true;
 }
 
-export function vehicleFits(v,zone,vehicles=[],loaded=false) {
-  return canOccupy(v,zone,v.x,v.y,v.heading,!!v.airborne,null,vehicles,loaded);
+export function vehicleFits(v,zone,vehicles=[],loaded=false,ground=null) {
+  return canOccupy(v,zone,v.x,v.y,v.heading,!!v.airborne,ground,vehicles,loaded);
 }
 
 // A winch draws the disabled chassis without changing its orientation.

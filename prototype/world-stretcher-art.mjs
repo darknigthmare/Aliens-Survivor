@@ -4,6 +4,7 @@ import {drawWorker} from "./world-civilian-art.mjs";
 import {litterOnRamp} from "./world-boarding-art.mjs";
 import {panel,strut} from "./world-hardware-art.mjs";
 import {AID_POST,stretcherActive} from "./world-stretcher.mjs";
+import {wardActive,wardAvailable,wardPatient,wardPost} from "./world-ward.mjs";
 
 const TAU=Math.PI*2,MINT="#8ff1c5",AMBER="#ffd180",INK="#0b1c1e";
 const visible=(p,c,r)=>p.x+r>c.x&&p.x-r<c.x+c.w&&p.y+r>c.y&&p.y-r<c.y+c.h;
@@ -30,8 +31,8 @@ function timer(ctx,r,fraction){
   ctx.arc(0,0,r,-Math.PI/2,TAU*fraction-Math.PI/2);ctx.stroke();
 }
 
-function station(ctx,c,handoff,offset){
-  ctx.save();ctx.translate(AID_POST.x,AID_POST.y);
+function station(ctx,c,handoff,offset,post=AID_POST){
+  ctx.save();ctx.translate(post.x,post.y);
   lens(ctx,"#62e3be18",0,0,2.8);
   ctx.lineWidth=.075;ctx.strokeStyle="#93e9bdac";
   ctx.beginPath();ctx.arc(0,0,2.8,0,TAU);ctx.stroke();
@@ -59,7 +60,7 @@ function station(ctx,c,handoff,offset){
     }
   }
   ctx.restore();
-  tag(ctx,c,AID_POST,offset,"POSTE DE SOINS",MINT);
+  tag(ctx,c,post,offset,post===AID_POST?"POSTE DE SOINS":"RELAIS MÉDICAL",MINT);
 }
 
 function ease(t){
@@ -110,8 +111,8 @@ function belt(ctx,x,t,side){
 
 function patient(ctx,b,pose){
   const {breathing,blanket,firstBelt,secondBelt,mask,sway}=pose;
-  const sacha=b.patient==="sacha",coat=sacha?"#bd7042":"#56695e";
-  const edge=sacha?"#673e2f":"#34493c";
+  const sacha=b.patient==="sacha",ward=b.patient==="ward",coat=ward?"#57aab4":sacha?"#bd7042":"#56695e";
+  const edge=ward?"#2d6575":sacha?"#673e2f":"#34493c";
   // Pantalon, manches repliées et vêtement du blessé sous la couverture.
   for(const side of [-1,1]){
     panel(ctx,"#525448",-.77,side*.116-.088,.67,.176,.045);
@@ -141,7 +142,7 @@ function patient(ctx,b,pose){
   ctx.restore();
   panel(ctx,"#c0c6ae",.39,-.295,.5,.59,.08);
   lens(ctx,"#463630",.656,0,.2);lens(ctx,"#d49870",.602,0,.15);
-  if(sacha)strut(ctx,"#f0e2b9",.066,.68,-.154,.72,.01,.74,.15);
+  if(sacha||ward)strut(ctx,"#f0e2b9",.066,.68,-.154,.72,.01,.74,.15);
   for(const side of [-1,1])strut(ctx,edge,.022,.603,side*.083,.608,side*.034);
   if(mask>0){
     const y=.24*(1-mask);
@@ -179,17 +180,26 @@ function litter(ctx,b,pose,heading){
 }
 
 export function drawStretcher(ctx,s,c,reduced=false,transition=null){
-  if(!s.stretcher||s.zone!==AID_POST.zone)return;
-  const b=s.stretcher,active=stretcherActive(s),sacha=!b.done&&(!s.career||s.career.stage===5);
+  if(!s.stretcher)return;
+  const ward=wardActive(s),noa=wardPatient(s),outside=s.zone===AID_POST.zone;
+  if(!ward&&wardAvailable(s)&&s.zone===noa.zone&&visible(noa,c,3)){
+    ctx.save();ctx.translate(noa.x,noa.y);
+    drawWorker(ctx,"ward",{heading:-.32,state:"down",breath:reduced?0:Math.sin(s.time*2.55)},reduced);
+    ctx.restore();
+    tag(ctx,c,noa,s.player.y<noa.y?1.64:-1.64,"NOA",AMBER);
+  }
+  if(!outside&&!ward)return;
+  const b=s.stretcher,active=stretcherActive(s),sacha=outside&&!b.done&&(!s.career||s.career.stage===5);
   if(!active&&!sacha)return;
   const near=b.phase==="aboard"&&Math.hypot(b.x-AID_POST.x,b.y-AID_POST.y)<16;
   const offset=near?(s.medevac?.carrier==="dropship"?11:8):3.54;
-  const atPost=visible(AID_POST,c,4),atSacha=sacha&&b.patient!=="sacha"&&visible(b.sacha,c,3);
+  const post=ward?wardPost(s):AID_POST;
+  const atPost=post&&visible(post,c,4),atSacha=sacha&&b.patient!=="sacha"&&visible(b.sacha,c,3);
   const atRamp=!reduced&&transition?.litter?.patient===b.patient;
   const onFoot=active&&b.phase!=="aboard"&&visible(b,c,3);
   if(!(atPost||atSacha||atRamp||onFoot))return;
   const pose=carePose(s,reduced);
-  if(atPost)station(ctx,c,pose.handoff,offset);
+  if(atPost)station(ctx,c,pose.handoff,offset,post);
   if(atSacha){
     const p=b.sacha;
     ctx.save();ctx.translate(p.x,p.y);

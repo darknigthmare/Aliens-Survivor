@@ -2,6 +2,7 @@ import {drawFieldMarine,roleColours as colours} from "./world-crew-art.mjs";
 import {moraleState} from "./world-morale.mjs";
 import {actor,clearSight} from "./world-engine.mjs";
 import {memberLost} from "./world-squad.mjs";
+import {magazine,reloadTime} from "./world-ammo.mjs";
 import {civilianPoints} from "./world-civilians.mjs";
 import {rescuePin} from "./world-civilian-art.mjs";
 import {ventPin} from "./world-atmosphere-art.mjs";
@@ -13,6 +14,7 @@ import {gridPoints} from "./world-grid.mjs";
 import {driverPoints} from "./world-driver.mjs";
 import {frontierPoints} from "./world-frontier.mjs";
 import {stretcherPoints} from "./world-stretcher.mjs";
+import {wardAvailable,wardMarker,wardPost,wardActive} from "./world-ward.mjs";
 import {colonyPoints} from "./world-colony.mjs";
 import {worksPoints} from "./world-works.mjs";
 import {convoyPoints as routePoints} from "./world-convoy.mjs";
@@ -126,6 +128,19 @@ function memberBadge(ctx,m,scale,team,observer,placed,s){
     ctx.fillStyle=m.hp<=m.maxHp*.35?RESCUE:colours[m.role];
     ctx.fillRect(-9,top+1,18*m.hp/m.maxHp,2);
   }
+  const clip=m.recruited&&!down&&magazine(s,m);
+  if(clip&&!s.stretcher?.carriers.includes(m.id)){
+    const top=(y>m.y?7:-11)+(m.hp<m.maxHp?(y>m.y?4:-4):0);
+    ctx.fillStyle=INK;ctx.fillRect(-10,top,20,5);
+    if(clip.reload){
+      ctx.fillStyle=AMBER;ctx.fillRect(-9,top+1,18*(1-clip.reload/reloadTime(m)),3);
+    }else if(!clip.left){
+      ctx.fillStyle=RESCUE;ctx.fillRect(-8,top+2,16,1);
+    }else{
+      ctx.fillStyle=clip.spares?colours[m.role]:AMBER;
+      for(let i=0;i<clip.left;i++)ctx.fillRect(-8.5+3*i,top+1,2,3);
+    }
+  }
   ctx.restore();
 }
 
@@ -223,6 +238,8 @@ export function expeditionPins(world,s,z,w,h,projection){
   if(s.grid)for(const p of gridPoints(s))add(p.route,p);
   if(s.driver)for(const p of driverPoints(s))add(p.route,p);
   if(s.stretcher)for(const p of stretcherPoints(s))add(p.route,p);
+  if(wardAvailable(s)&&!wardActive(s))add("stretcher-ward",wardMarker(s));
+  if(wardActive(s)&&wardPost(s))add("stretcher-post",wardPost(s));
   for(const m of s.squad?.members??[])if(!m.aboard&&!memberLost(s,m)&&s.stretcher?.patient!==m.id)add(m.role,m);
   if(s.freight){
     add("dock",world.freight.dock);

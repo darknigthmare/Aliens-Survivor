@@ -1,6 +1,33 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {activity,fieldProfiles,frameHistory,frameReport,fieldDensity} from "./expedition-performance.mjs";
+import {adaptiveField,activity,fieldProfiles,frameHistory,frameReport,fieldDensity} from "./expedition-performance.mjs";
+
+test("adaptation après deux fenêtres lentes, retour stable et délai doublé si la qualité rechute",()=>{
+  const control=adaptiveField();
+  let t=0,light=control.sample(0,false);
+  const burst=(ms,count)=>{for(let i=0;i<count;i++)light=control.sample(t+=ms,light);};
+  burst(50,40);assert.equal(light,false);
+  burst(20,100);burst(50,40);assert.equal(light,false);
+  control.suspend();t+=65000;control.sample(t,false);burst(50,40);
+  assert.equal(light,true);assert.equal(control.changes(),1);
+  burst(16,749);assert.equal(light,true);
+  burst(16,1);assert.equal(light,false);
+  burst(40,100);assert.equal(light,true);
+  burst(16,1499);assert.equal(light,true);
+  burst(16,1);assert.equal(light,false);assert.equal(control.changes(),4);
+  control.reset();assert.equal(control.changes(),0);
+});
+
+test("les blocages récurrents comptent même à cadence moyenne élevée, une pause isolée ne compte pas",()=>{
+  const control=adaptiveField();
+  let t=0,light=false;
+  for(const time of [0,5,70000,NaN])assert.equal(control.sample(time,light),false);
+  control.sample(t,false);
+  for(let n=0;n<200;n++)light=control.sample(t+=n%5===0?65:10,light);
+  assert.equal(light,true);
+  for(let n=0;n<1500;n++)light=control.sample(t+=20,light);
+  assert.equal(light,true);
+});
 
 test("the light field canvas caps density at one and leaves low density screens alone",()=>{
   for(const [dpr,normal,light] of [[3,2,1],[1.5,1.5,1],[1,1,1],[.8,.8,.8],[0,1,1],[NaN,1,1]]){

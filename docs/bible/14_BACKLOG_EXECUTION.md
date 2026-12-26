@@ -495,4 +495,18 @@ Le [chapitre 176](176_V143_GESTES_ET_TERRAIN.md) précise les scénarios, les li
 | BL-COH-167 | Secours | Contrôler les sangles, le masque, l’embarquement et la dépose interrompue en APC et navette | Prototype testé |
 | BL-COH-168 | Fluidité | Comparer les deux profils en convoi et en extraction. Refaire une séance longue avec suivi de chauffe sur Android et iOS | En cours, navigateur testé |
 
-Les [cinq priorités proposées pour la suite](05_ROADMAP.md#cinq-priorités-proposées-pour-la-suite) restent ouvertes.
+Les [cinq priorités de la v1.43](05_ROADMAP.md#cinq-priorités-proposées-pour-la-suite) sont suivies ci-dessous.
+
+## Suivi v1.44
+
+Le [chapitre 177](177_V144_LA_BOITE_NOIRE.md) rassemble les commandes et les essais.
+
+| Ticket | Lot | Vérification | État |
+| --- | --- | --- | --- |
+| BL-COH-169 | Chargeurs de l’escouade | Épuisement, relève de tir, assistance à deux, portage, ravitaillement et reprise en mode classique | Prototype testé |
+| BL-COH-170 | Medlab | Transférer Noa seule ou avec deux porteurs, franchir deux sas sur chacun des deux parcours, interrompre et reprendre | Prototype testé |
+| BL-COH-171 | Remorquage | Atteler, dégager, freiner, interrompre, reprendre et remettre en marche l’APC, vérifier l’encombrement de l’ensemble | Prototype testé |
+| BL-COH-172 | Onzième sortie | Conserver le choix au bilan 10, gérer les trois états de liaison, récupérer la boîte et extraire l’équipe | Prototype testé |
+| BL-COH-173 | Ajustement automatique | Vérifier les changements de qualité, l’arrêt en pause et la comparaison de début et fin de passage. Mesurer sur deux téléphones | En cours, profils simulés |
+
+Les [cinq priorités après La boîte noire](05_ROADMAP.md#cinq-priorités-après-la-boîte-noire) restent proposées.

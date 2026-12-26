@@ -1,6 +1,8 @@
 # Index de la bible
 
-**Version v1.43.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.44.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[La boîte noire](177_V144_LA_BOITE_NOIRE.md) · [Suivi BL-COH-169 à 173](14_BACKLOG_EXECUTION.md#suivi-v144)
 
 [Gestes et terrain](176_V143_GESTES_ET_TERRAIN.md) · [Contrôles BL-COH-164 à 168](14_BACKLOG_EXECUTION.md#suivi-v143)
 
@@ -234,3 +236,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [175 — v1.42 · Matières et sprites de Survie et d’Expéditions](175_V142_MATIERES_ET_SPRITES.md)
 
 - [176 — v1.43 · Gestes d’escouade, intérieurs, traces, secours et fluidité](176_V143_GESTES_ET_TERRAIN.md)
+
+- [177 — v1.44 · La boîte noire, chargeurs, évacuation intérieure, dépannage et rendu adaptatif](177_V144_LA_BOITE_NOIRE.md)
