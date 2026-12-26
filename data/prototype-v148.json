@@ -1,0 +1,107 @@
+{
+  "version": "v1.48",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "previousRegistrySha256": "e8b68f2f582be7563cf58f358518573ae802e1976f382fa117245b98622d4b8b",
+  "validation": {
+    "method": "paired_browser_render_fixtures_and_local_offline_run",
+    "baseline": "8850a432ce5f307827230eb90e6f1af71f85ea47",
+    "chromium": "156.0.8078.79",
+    "webkit": "26.5",
+    "nodeTestsPassed": 1185,
+    "nodeTestFiles": 152,
+    "pythonValidatorsPassed": 62,
+    "packagingUnitTestsPassed": 4,
+    "offlineChecksPassed": 33,
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "tickets": [
+    {
+      "id": "BL-COH-189",
+      "source": "prototype/world-transport-views.mjs",
+      "registry": "data/transport-motion-art.v148.json",
+      "models": 2,
+      "directions": 16,
+      "newWebp": 32,
+      "bytes": 4855020,
+      "cameraElevationDegrees": 55,
+      "sourcePaintingsPreserved": true,
+      "physicsChanged": false
+    },
+    {
+      "id": "BL-COH-190",
+      "source": "prototype/world-apc-running.mjs",
+      "scope": "signed_travel_wheels_and_damped_presentation_suspension",
+      "wheelRadiusMetres": 0.91,
+      "wheelCacheLimit": 64,
+      "wheelCachePixels": 128,
+      "saveFormatChanged": false,
+      "physicsChanged": false
+    },
+    {
+      "id": "BL-COH-191",
+      "source": "prototype/civilian-views.mjs",
+      "registry": "data/civilian-views.v148.json",
+      "costumes": 4,
+      "directions": 8,
+      "gaits": 8,
+      "newWebp": 96,
+      "bytes": 1702450,
+      "imageLimit": 24,
+      "tintLimit": 16,
+      "saveFormatChanged": false,
+      "heroIdChanged": false
+    },
+    {
+      "id": "BL-COH-192",
+      "source": "prototype/marine-reload-rig.mjs",
+      "registry": "data/reload-rig-art.v148.json",
+      "weapons": [
+        "weapon_auriga_pistol",
+        "weapon_covenant_rifle"
+      ],
+      "scope": "two_bone_arms_hands_and_magazine",
+      "clock": "real_reload_timer",
+      "statisticsChanged": false
+    },
+    {
+      "id": "BL-COH-193",
+      "source": "scripts/package_offline.py",
+      "profiles": [
+        "data/shared-resource-profile.v148.json",
+        "data/resource-cache-profile.v148.json"
+      ],
+      "scope": "shared_content_hashed_resources_and_bounded_runtime_caches",
+      "origin": "http://127.0.0.1:8134/",
+      "legacyStandaloneSupported": true,
+      "physicalDeviceValidation": "pending"
+    }
+  ],
+  "newWebp": 128,
+  "newWebpBytes": 6557470,
+  "gallery": {
+    "script": "scripts/build_fidelity_gallery_v148.py",
+    "comparisons": 8,
+    "networkRequired": false
+  },
+  "remainingVisualWork": [
+    "civilian_strafing_cycles",
+    "six_role_reload_gestures",
+    "cheyenne_landing_gear",
+    "warrior_dismemberment",
+    "physical_android_ios_10min_measurements"
+  ],
+  "localPackage": {
+    "name": "Aliens-Survivor-v1.48.zip",
+    "bytes": 88889602,
+    "sha256": "1edda67caafeed1286cfea2d58c1d2e61d51d80f9a96a9ee5df742e17425c0ae",
+    "entries": 790,
+    "sharedResources": 783,
+    "requiresExtractedResourceFolder": true,
+    "requiresPython3Launcher": true,
+    "scope": "Local tested archive; CI rebuild timestamps may change its ZIP hash"
+  }
+}

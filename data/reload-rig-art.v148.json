@@ -1,0 +1,82 @@
+{
+  "version": "v1.48",
+  "classification": "original_articulated_reload_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "artisticOneToOneCertified": false,
+  "sourceImageFilesChanged": false,
+  "balanceChanged": false,
+  "saveFormatChanged": false,
+  "crewIdentityChanged": false,
+  "baselineCommit": "8850a432ce5f307827230eb90e6f1af71f85ea47",
+  "source": {
+    "path": "prototype/marine-reload-rig.mjs",
+    "sha256": "82c0a5305f37b6ed0886139a80d362f5bbdc6d86f8b9dc663cc27ea748eb21d0",
+    "referenceRegistry": "data/civilian-carried-art.v147.json",
+    "referenceRegistrySha256": "2a2ec56fa400eb366fddabb8f5095495d3867d1be2aa218352150263dc508853",
+    "referenceUse": "Existing pistol and modified F90 prop proportions only; original reload choreography, no claim of film-accurate gestures.",
+    "newExternalAssetsEmbedded": false
+  },
+  "profiles": [
+    {
+      "weaponId": "weapon_auriga_pistol",
+      "crewId": "annalee_call",
+      "pose": "auriga_pistol_reload",
+      "magazineWell": [432, 277],
+      "holdingHand": [430, 258],
+      "magazineSize": [14, 27]
+    },
+    {
+      "weaponId": "weapon_covenant_rifle",
+      "crewId": "walter",
+      "pose": "covenant_rifle_reload",
+      "magazineWell": [374, 274],
+      "holdingHand": [439, 263],
+      "magazineSize": [21, 31]
+    }
+  ],
+  "rig": {
+    "coordinateSpace": "Existing 512 px top-down torso frame; rotation follows the real torso heading.",
+    "method": "Two-bone inverse kinematics, explicit elbow bend, fixed arm lengths.",
+    "upperArmLength": 67,
+    "forearmLength": 78,
+    "holdingShoulder": [306, 217],
+    "workingShoulder": [303, 283],
+    "spareMagazinePouch": [337, 326],
+    "handAttachment": "Rotated local magazine point [0, length * 0.48], held throughout extraction and insertion.",
+    "clock": "1 - p.reload / reloadTicks(run, WEAPON_DEFS[run.weaponId]); no visual time accumulator in Survie.",
+    "stages": [
+      {"range": [0, 0.16], "gesture": "Release magazine, hand approaches the grip."},
+      {"range": [0.16, 0.36], "gesture": "Extract magazine from the weapon well."},
+      {"range": [0.36, 0.48], "gesture": "Move the empty magazine to the pouch."},
+      {"range": [0.48, 0.56], "gesture": "Magazine exchange hidden inside the pouch."},
+      {"range": [0.56, 0.78], "gesture": "Bring the fresh magazine to the well."},
+      {"range": [0.78, 0.88], "gesture": "Seat the magazine with a short push."},
+      {"range": [0.88, 1], "gesture": "Return the working hand to the aiming grip."}
+    ],
+    "reducedEffectsDisplayProgress": [0.08, 0.29, 0.61, 0.8, 0.97],
+    "materials": "Original shaded sleeves, seams, cuff, skin, metallic ribbed magazines; source torso cloth crop reused for sleeve texture.",
+    "staticLayer": "Old fixed arms and magazines masked only for the two new reload poses, once in the existing costume cache.",
+    "dynamicLayer": "Arms, magazines and hands drawn after the static torso; no per-frame 512 px image composition.",
+    "additionalImageCache": false
+  },
+  "validation": {
+    "pairedStatesPerVersion": 120,
+    "weapons": 2,
+    "temporalProgress": [0, 0.12, 0.24, 0.4, 0.52, 0.64, 0.78, 0.9, 0.99],
+    "directions": 8,
+    "scales": ["native", "3.5x temporal inspection", "2.2x directional inspection"],
+    "nodeTestsPassed": 21,
+    "newNodeTests": 4,
+    "viewports": [[1440, 900], [390, 844]],
+    "browser": "156.0.8078.79",
+    "gallery": ["slider", "pause", "play", "next gesture", "reduced effects", "no horizontal overflow"],
+    "realSurvival": ["F97 Call", "C17 Walter", "save restoration", "pause holds the reload tick", "resume advances the actual reload tick", "hero identity preserved"],
+    "scripts": ["scripts/test_reload_art_v148.cjs", "scripts/test_reload_ui_v148.cjs"]
+  },
+  "limits": [
+    "Two new magazine-fed profiles only; legacy marine reloads and all gameplay cadence remain unchanged.",
+    "Projected two-segment rig in the existing torso artwork, not a full anatomical 3D model.",
+    "Prop references support proportions; exact film reload choreography and artistic 1:1 fidelity remain unverified."
+  ]
+}

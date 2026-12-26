@@ -552,3 +552,17 @@ Le [guide des angles, tenues et mouvements](180_V147_ANGLES_ET_MOUVEMENT.md) pr�
 | BL-COH-188 | Couchettes ouvertes | Acrylique, reflets, ombres mondiales et condensation réduite | Rendu et culling contrôlés, plan jouable conservé |
 
 Davantage de caps, les roues et suspensions, les costumes multivues, les gestes de recharge et les essais de mémoire sur téléphones restent proposés pour la suite.
+
+## Suivi v1.48
+
+Le [guide du roulage et du rechargement](181_V148_ROULAGE_ET_RECHARGEMENT.md) décrit les cinq avancées et sépare les preuves de rendu, les mesures du contenu témoin et la certification artistique encore ouverte.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-189 | Caps des transports | Seize projections de coque par véhicule, 32 WebP sans perte et effets raccordés | Empreintes et rendu avant/après contrôlés aux seize caps ; approbation artistique ouverte |
+| BL-COH-190 | Train roulant de l’APC | Pneus en vraie géométrie projetée, moyeux, crampons, amortisseurs et déplacement de caisse séparés | Distance signée, recul, frein, pause et rendu réduit contrôlés ; suspension de présentation uniquement |
+| BL-COH-191 | Civils du Nostromo multivues | 32 bustes et 64 vues de jambes articulées, 96 WebP de 384 × 384 pixels | Générateur et exports traçables ; anatomie, ressemblances et fidélité artistique à homologuer |
+| BL-COH-192 | Mains et chargeurs | Deux rechargements articulés, pistolet du Betty et fusil du Covenant, horloge réelle de Survie | Contacts, huit caps, galerie, pause et reprise contrôlés ; chorégraphie originale à valider |
+| BL-COH-193 | Poids et mémoire hors ligne | Cinq pages et lanceur conservés, ressources partagées nommées par empreinte, mode autonome disponible | Comparaison du contenu témoin v1.47 mesurée ; session de dix minutes sur téléphones physiques encore ouverte |
+
+Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-roulage-et-rechargement) concernent la marche latérale des civils, les rechargements des six rôles, le train du Cheyenne, le démembrement du Guerrier et les mesures sur appareils physiques. Aucun ticket de ce lot ne certifie une fidélité 1:1 absolue ni une qualité AAA achevée.

@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.48
+
+La [passe sur le roulage et le rechargement](181_V148_ROULAGE_ET_RECHARGEMENT.md) couvre les [tickets BL-COH-189 à 193](14_BACKLOG_EXECUTION.md#suivi-v148) : seize caps par transport, train roulant de l’APC séparé, tenues civiles multivues, mains et chargeurs articulés, ressources hors ligne partagées. Les mesures de transfert et de tas JavaScript portent sur un contenu témoin v1.47 identique. Les essais prolongés sur téléphone physique et l’approbation artistique 1:1 restent ouverts.
+
+### Cinq priorités après Roulage et rechargement
+
+1. **Marche latérale des civils.** Ajouter des appuis et des gestes propres au recul et au déplacement latéral, avec une visée indépendante. Comparer les quatre tenues aux huit caps et à la taille du jeu.
+2. **Rechargements des six rôles.** Décliner les gestes de prise, de changement de chargeur et de retour à la visée selon les armes et les paquetages. Vérifier les mains, les réserves, les interruptions et la pause sans changer les cadences de combat.
+3. **Train d’atterrissage du Cheyenne.** Articuler les jambes et les patins, puis relier leur déploiement au posé et au décollage. Vérifier le contact au sol, les ombres et la reprise de partie aux seize caps.
+4. **Démembrement du Guerrier.** Séparer les parties mobiles et les jets d’acide, avec une silhouette et des raccords cohérents pendant la chute. Contrôler les pivots, la dépouille, les impacts et les limites de coût en horde.
+5. **Session mobile physique de dix minutes.** Sur Android et iOS, comparer les transferts, les temps d’image et la chauffe en convoi puis en extraction, avant et après dix minutes. Vérifier aussi les commandes tactiles, la rotation de l’écran, la pause et la reprise ; distinguer mesures du navigateur et mémoire réellement instrumentée.
+
 ## Suivi v1.47
 
 La [passe sur les angles, tenues et mouvements](180_V147_ANGLES_ET_MOUVEMENT.md) couvre les [tickets BL-COH-184 à 188](14_BACKLOG_EXECUTION.md#suivi-v147). Les contrôles de rendu et de chronologie sont distincts de la certification artistique.

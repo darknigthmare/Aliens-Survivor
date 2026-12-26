@@ -4,6 +4,7 @@ import argparse
 import base64
 from collections import Counter
 from itertools import product
+from hashlib import sha256
 import json
 import mimetypes
 from pathlib import Path
@@ -53,8 +54,21 @@ def sprite_paths(source, match):
     return paths
 
 
-def build(output, page="index.html"):
+def build(output, page="index.html", shared_assets=None):
     html = (PROTOTYPE / page).read_text(encoding="utf-8")
+    def resource_url(path):
+        source = (ROOT / path).resolve()
+        if not source.is_relative_to((ROOT / "assets").resolve()):
+            raise ValueError(f"Resource outside assets: {path}")
+        payload = source.read_bytes()
+        if shared_assets is None:
+            return data_url(mimetypes.guess_type(path)[0] or "application/octet-stream", payload)
+        shared_assets.mkdir(exist_ok=True, parents=True)
+        name = sha256(payload).hexdigest() + source.suffix.lower()
+        target = shared_assets / name
+        if not target.exists():
+            target.write_bytes(payload)
+        return f"./{shared_assets.name}/{name}"
     # Keep query strings used by theatre selection when rewriting offline links.
     for source, dest in OFFLINE_PAGES.items():
         html = re.sub(r'(href="\./)' + re.escape(source) + r'(?=[?#"])',
@@ -68,9 +82,11 @@ def build(output, page="index.html"):
     seen = {}
     def embed_picture(match):
         path = match[1]
+        if shared_assets is not None:
+            return f'src="{resource_url(path)}"'
         if path in seen:
             return f'data-offline-copy="{seen[path]}"'
-        source = data_url("image/webp", (ROOT / path).read_bytes())
+        source = resource_url(path)
         if counts[path] == 1:
             return f'src="{source}"'
         index = len(seen)
@@ -103,7 +119,7 @@ for (const img of document.querySelectorAll('img[data-offline-copy]')) {
         def sprite_url(match):
             for path in sprite_paths(source, match):
                 if path not in assets:
-                    assets[path] = data_url(mimetypes.guess_type(path)[0] or "application/octet-stream", (ROOT / path).read_bytes())
+                    assets[path] = resource_url(path)
             return f'globalThis.survivorAssetURL({match["quote"]}{match["path"]}{match["quote"]})'
 
         packed = IMPORT.sub(module_import, SPRITE.sub(sprite_url, source))

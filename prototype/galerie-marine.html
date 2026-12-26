@@ -75,6 +75,7 @@ button:disabled{opacity:.5;cursor:default}
 <label class="select"><span>Orientation du buste <output id="degrees" for="angle"></output></span><input id="angle" type="range" min="-180" max="180" step="5" value="0"></label>
 <label class="check"><input type="checkbox" id="action"> Équipement en action</label>
 <label class="check" id="reload-pose-label" hidden><input type="checkbox" id="reload-pose"> Rechargement</label>
+<label class="select" id="reload-progress-label" hidden><span>Geste de rechargement <output id="reload-percent" for="reload-progress">0 %</output></span><input id="reload-progress" type="range" min="0" max="100" step="0.5" value="0"></label>
 <div class="transport"><button id="play"></button><button id="next">Appui suivant</button></div>
 </aside></div></main>
 <script type="module" src="./galerie-marine.mjs"></script></body></html>

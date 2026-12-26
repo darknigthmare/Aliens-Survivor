@@ -1,3 +1,5 @@
+import {prepareReloadBase} from "./marine-reload-rig.mjs";
+import {drawCivilianPart} from "./civilian-views.mjs";
 // Costume adaptations for operators that previously reused the full Marine
 // suit. Existing named paintings remain the authority for their own outfits.
 export const MARINE_UNIFORMS=Object.freeze({
@@ -221,7 +223,7 @@ export function drawCarriedWeaponDetails(g,pose,crewId){
     line(g,"#24333b",3,410,238,438,238);line(g,"#a0a999",1.2,411,237,437,237);
     box(g,"#3f505b",406,234,7,17);line(g,"#b4b3a0",1.4,414,249,440,251);
     g.beginPath();g.ellipse(440,258,10,7,0,0,Math.PI*2);g.strokeStyle="#3c4a4b";g.lineWidth=2;g.stroke();
-    if(pose.endsWith("reload")){box(g,"#2a373b",424,271,17,28);box(g,"#889586",425,272,4,22)}
+    if(pose.endsWith("reload")){box(g,"#43555b",424,253,16,24);line(g,"#97a79d",1.3,426,254,426,275)}
     if(pose.endsWith("fire"))muzzle(g,489,244,19);
   }else if(pose.startsWith("covenant_rifle")){
     // Bullpup rear magazine, raised optic and perforated barrel shroud.
@@ -235,7 +237,6 @@ export function drawCarriedWeaponDetails(g,pose,crewId){
     oval(g,"#111d22",432,227,7,7);oval(g,"#6d8d85",434,227,3,4);
     line(g,"#253638",3,390,233,437,233);
     if(!pose.endsWith("reload")){box(g,"#243337",363,258,22,18);for(let y=261;y<275;y+=4)line(g,"#829383",1.2,366,y,382,y)}
-    else {box(g,"#1b2c30",359,279,23,29);for(let y=282;y<305;y+=5)line(g,"#81907f",1.3,361,y,379,y)}
     box(g,"#36464a",435,257,10,16);box(g,"#929d87",438,258,2,12);
     if(pose.endsWith("fire"))muzzle(g,496,244,12);
   }else if(pose.startsWith("nostromo_incinerator")){
@@ -296,12 +297,14 @@ function torsoLayer(image,uniform,pose,crewId){
   const c=canvas(512);if(!c)return image;
   const g=c.getContext("2d");g.drawImage(image,0,0,512,512);
   if(uniform)costume(g,uniform,image);
+  prepareReloadBase(g,pose);
   drawCarriedWeaponDetails(g,pose,crewId);
   variants.set(key,c);return c;
 }
 
 export function drawMarinePart(g,image,angle,side,recoil=0,part="torso",pose="unarmed",crewId="marine"){
   const uniform=costumeFor(crewId);
+  if(NOSTROMO_COSTUMES[crewId]&&drawCivilianPart(g,angle,side,recoil,part,pose,crewId,uniform,drawCarriedWeaponDetails))return;
   const art=part==="legs"?(uniform?trouserLayer(image,uniform):image):torsoLayer(image,uniform,pose,crewId);
   // Compose once, then apply the same invulnerability flash, pivot and recoil
   // to the whole layer. Material masks never affect the surrounding scene.

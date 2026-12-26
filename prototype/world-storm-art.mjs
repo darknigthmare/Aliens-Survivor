@@ -62,7 +62,7 @@ export function drawWetGround(ctx,scenery,c,sky){
 
 export function drawVehicleGround(ctx,v,sky){
   const loader=v.kind==="loader",ship=v.kind==="dropship";
-  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(transportIsPresented(v)?transportDirection(v.heading)*Math.PI/4:v.heading);
+  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(transportIsPresented(v)?transportDirection(v.heading)*Math.PI/8:v.heading);
   if(ship&&v.airborne){
     ctx.strokeStyle="#b6dadd";ctx.lineWidth=.22;
     for(const side of [-1,1])for(let i=0;i<3;i++){

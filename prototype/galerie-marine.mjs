@@ -1,4 +1,6 @@
-import {loadMarineSprites, marineLayers, marineTorsoCellSize, marineTorsoImage, marineLegImage, crewRecoil,drawMarinePart} from "./marine.mjs";
+import {loadMarineSprites, marineLayers, marineTorsoCellSize, marineTorsoImage, marineLegImage, crewRecoil,drawMarinePart,drawMarineReload} from "./marine.mjs";
+import {WEAPON_DEFS} from "./core.mjs";
+import {marineReloadFrame} from "./marine-reload-rig.mjs";
 import {prepareOfflineNavigation} from "./offline-navigation.mjs";
 import {bindFullscreen} from "./display-mode.mjs";
 import {sampleGamepad} from "./gamepad.mjs";
@@ -46,16 +48,23 @@ try{
   if(stored!==null)reduced=stored==="1";
 }catch{}
 let playing=!reduced, phase=0, previous=0, elapsed=0;
+const articulatedReload=()=>["weapon_auriga_pistol","weapon_covenant_rifle"].includes($("gear").value)&&$("reload-pose").checked;
+$("reload-pose").addEventListener("input",()=>{$("reload-progress").value=0});
+$("gear").addEventListener("input",()=>{$("reload-progress").value=0});
 function draw(){
   const moving=$("travel").value!=="idle", heading=Number($("angle").value)*Math.PI/180;
   const weaponId=$("gear").value;
   const reloadPose=["weapon_f44aa","weapon_auriga_pistol","weapon_covenant_rifle"].includes(weaponId);
   $("reload-pose-label").hidden=!reloadPose;
   const reloading=reloadPose && $("reload-pose").checked;
+  const articulated=articulatedReload(),progress=Number($("reload-progress").value);
+  $("reload-progress-label").hidden=!articulated;
+  $("reload-percent").textContent=Math.round(progress)+" %";
   $("action").disabled=weaponId==="other" || reloading;
   const active=!$("action").disabled && $("action").checked;
   const p={marineStride:phase*5,marineHeading:heading,marineTravelHeading:moving?Number($("travel").value)*Math.PI/180:heading,
-    marineLastStep:moving?10:-1,marineLastShot:active?10:-1,cooldown:active?300:0,reload:reloading?30:0};
+    marineLastStep:moving?10:-1,marineLastShot:active?10:-1,cooldown:active?300:0,
+    reload:reloading?(articulated?Math.max(1,Math.round(WEAPON_DEFS[weaponId].reload*(1-progress/100))):30):0};
   const run={tick:10,p,weaponId,crewId:$("crew").value,costumeId:costume.value};
   const appearance=marineAppearanceId(run);
   const pose=marineLayers(run);
@@ -80,12 +89,14 @@ function draw(){
       if(!im.complete||!im.naturalWidth)continue;
       drawMarinePart(ctx,im,angle,cell,part==="torso"?crewRecoil(run):0,part,pose[part],appearance);
     }
+    if(show!=="legs"&&articulated)drawMarineReload(ctx,run,pose.torsoAngle,torsoSide,reduced,marineTorsoImage(sprites,pose.torso,appearance));
     ctx.restore();
   }
   $("degrees").textContent=$("angle").value+"°";
-  $("phase").textContent=moving?"Appui "+(Number(pose.legs.slice(5))+1)+" / 8":"Pieds posés";
+  $("phase").textContent=articulated?marineReloadFrame(run,reduced).stage:moving?"Appui "+(Number(pose.legs.slice(5))+1)+" / 8":"Pieds posés";
   $("play").textContent=playing?"Pause":"Animer"; $("play").setAttribute("aria-pressed",String(playing));
-  $("next").disabled=!moving;
+  $("next").textContent=articulated?"Geste suivant":"Appui suivant";
+  $("next").disabled=!moving&&!articulated;
 }
 let previousPad;
 let padAvailable = typeof navigator.getGamepads === "function";
@@ -121,6 +132,11 @@ function navigatePad() {
 addEventListener("blur",()=>{previousPad=null;});
 function animate(now){
   navigatePad();
+  if(playing&&articulatedReload()){
+    const duration=WEAPON_DEFS[$("gear").value].reload/60*1000;
+    $("reload-progress").value=(Number($("reload-progress").value)+Math.min(now-previous,150)*100/duration)%100;
+    draw();
+  }
   if(playing && $("travel").value!=="idle"){
     elapsed+=Math.min(now-previous,150);
     if(elapsed>=135){elapsed%=135;phase=(phase+1)%8;draw()}
@@ -128,7 +144,8 @@ function animate(now){
   previous=now;requestAnimationFrame(animate);
 }
 document.querySelector("aside").addEventListener("input",draw);
+addEventListener("civilianviewsready",draw);
 $("play").onclick=()=>{playing=!playing;elapsed=0;draw()};
-$("next").onclick=()=>{playing=false;phase=(phase+1)%8;draw()};
+$("next").onclick=()=>{playing=false;if(articulatedReload())$("reload-progress").value=(Number($("reload-progress").value)+12.5)%100;else phase=(phase+1)%8;draw()};
 draw();
 ready.then(()=>{draw();requestAnimationFrame(animate)}).catch(()=>{$("phase").textContent="Une image n’a pas pu être chargée."});

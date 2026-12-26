@@ -1,0 +1,888 @@
+{
+  "version": "v1.48",
+  "classification": "original_transport_volume_reconstruction",
+  "status": "integrated_reconstruction",
+  "fidelityReview": "pending_art_approval",
+  "modelAndGenerator": "masters/expedition-vehicles/render_v148.py",
+  "modelAndGeneratorSha256": "7562879e22089a672f5e6bf45df2221f6f9bf434ffd7c37c9a4e3fc3d50171c1",
+  "referenceRegistry": "data/transport-reference-inspections.v146.json",
+  "referenceRegistrySha256": "8fdddccba1b31e651e86d95aa3f7a84b372db852f073869044075ce2fd0c8224",
+  "sourcePaintings": [
+    {
+      "path": "assets/vehicles/expedition/m577.png",
+      "sha256": "d9da83daf70ccd822935dc4926c4475f7ddc88a881b0b60a65ca4ff996ebd164"
+    },
+    {
+      "path": "assets/vehicles/expedition/ud4l.png",
+      "sha256": "4a2eba8397cd3eb046688a8c6e24e3c6682bdc2c7a4a153d8c7a4eaf7dddb1fd"
+    }
+  ],
+  "sourcePhotosRedistributed": false,
+  "sourceImagesChanged": false,
+  "method": "Sixteen genuinely rendered headings per existing detailed volume. APC hull excludes tires and lower frame, which are composed as projected 3D geometry with a travel-driven phase and damped presentation suspension. Lossless VP8L conversion checked by decoded RGBA equality during export.",
+  "camera": {
+    "elevationDegrees": 55,
+    "sizePx": [
+      768,
+      768
+    ],
+    "pivotXY": [
+      0.5,
+      0.5
+    ],
+    "verticalCalibration": "1/sin(55 degrees)",
+    "spanMetres": {
+      "apc": 12.4,
+      "dropship": 33.2
+    }
+  },
+  "imageCount": 32,
+  "headings": 16,
+  "imageBytes": 4855020,
+  "conversionDecodedPixelEquality": true,
+  "runtimeCaches": {
+    "viewLimitPerKind": 4,
+    "viewSizePx": [
+      768,
+      768
+    ],
+    "viewRGBABytesEstimate": 18874368,
+    "wheelLimit": 64,
+    "wheelSizePx": [
+      128,
+      128
+    ],
+    "wheelRGBABytesEstimate": 4194304
+  },
+  "runningGear": {
+    "radiusMetres": 0.91,
+    "axlesX": [
+      -2.95,
+      2.85
+    ],
+    "wheelSidesY": [
+      -1.68,
+      1.68
+    ],
+    "geometrySegments": 20,
+    "treadLugs": 24,
+    "hubBolts": 10,
+    "phaseBins": 32,
+    "phaseSource": "signed travel / wheel radius",
+    "chassisHeaveLimitMetres": 0.055,
+    "contactRoadLimitMetres": 0.026,
+    "stateStorage": "WeakMap, no save fields",
+    "reducedEffects": "static phase and zero road displacement"
+  },
+  "sprites": [
+    {
+      "kind": "apc",
+      "direction": "h00",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "d8303caa8d2cc348eed3269e06cc488b07904e11019e3be6afa5dd0ecdc58955",
+      "sha256": "9c4c40d9c88deda5866e10bfda90233fb244c60fdf2792a8b0f19be6a2a9e9c3",
+      "pixelSha256": "212046c6f708e51a4ffb90ddfd00a4eca1fcf289af596c2d0963f0f5e791d9b0",
+      "alphaBounds": [
+        105,
+        218,
+        667,
+        460
+      ],
+      "bytes": 148260,
+      "path": "assets/vehicles/expedition/v148/apc/h00.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h01",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "75c95656af508d26de36022c7b4f9434c416cbf1d8b389b3b3d47eee070519fc",
+      "sha256": "ac8c6ab1d43a6447d84b4e5474a3ca96de82317ee864ee06c3a91a566faa1535",
+      "pixelSha256": "14221a7684f76dd47b8944f3c87f995e09dc2078c81d52e5fb5503ce3e619384",
+      "alphaBounds": [
+        92,
+        153,
+        681,
+        524
+      ],
+      "bytes": 169474,
+      "path": "assets/vehicles/expedition/v148/apc/h01.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h02",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "c95c7249cb81b1ae798027bbf7f8285af6f08ab1b6f4d9113c6d170aaf301102",
+      "sha256": "e10cd39150e2d0ba838a223e9fed259782965fd143265f5ac83fb2f8ed85fd67",
+      "pixelSha256": "c9429d0da17979737b8b6e04558c2a0eff6336d218d79e8355773cef8611b462",
+      "alphaBounds": [
+        118,
+        106,
+        653,
+        578
+      ],
+      "bytes": 175408,
+      "path": "assets/vehicles/expedition/v148/apc/h02.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h03",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "59f1c3c9bd388568a74c5ef46570f7efbed9820fe5ce409225761cbffe8a0a4b",
+      "sha256": "41f4a4daa9510b71f62a0dc428bace21fd4e98a1367070af98b9537b1a38dede",
+      "pixelSha256": "52c1709169eebdb4e1d69c5ceace37ef75c21c9122f55640c134c5ad3b3c5ef4",
+      "alphaBounds": [
+        179,
+        85,
+        591,
+        602
+      ],
+      "bytes": 175472,
+      "path": "assets/vehicles/expedition/v148/apc/h03.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h04",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "633d48460c1b4c435b15afb70c30cb82ebf9fdbbf25a0d0b6216203be1f64297",
+      "sha256": "5aaeb34953bb1054f7a780e73c4e4bd0fd13ca0cf649fa45cbe8adce1a6172ac",
+      "pixelSha256": "2d4d8a2043e965eb427050df98adfcbf85aa63e84aa3f2ed511bffdf937b1c5d",
+      "alphaBounds": [
+        267,
+        98,
+        501,
+        592
+      ],
+      "bytes": 156076,
+      "path": "assets/vehicles/expedition/v148/apc/h04.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h05",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "e9641bc116fbff0176195389fba81e8abde93ea19287dd81f641c8c5171e77b0",
+      "sha256": "2fd3232eb3101d4540862fe3684dfeba7e1470002cd2e3e8539c0816198064c8",
+      "pixelSha256": "94274c9f038975535de9406f76d843831c4b7c19930e424ae2c05584e4d68493",
+      "alphaBounds": [
+        177,
+        86,
+        589,
+        602
+      ],
+      "bytes": 172760,
+      "path": "assets/vehicles/expedition/v148/apc/h05.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h06",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "9d978817d9046e4936d04b8590482341f967c50f61b7f735b8871b516ec86a25",
+      "sha256": "0f1a8cf7dbaf76a1511707be925690dcf75f269fff1a1f6614fe73738e8efc3e",
+      "pixelSha256": "806275b1ef001faa03e007f964cac04c405f1f24d2e1e596eafdde02c020250b",
+      "alphaBounds": [
+        115,
+        106,
+        650,
+        577
+      ],
+      "bytes": 172352,
+      "path": "assets/vehicles/expedition/v148/apc/h06.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h07",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "2d204482e8b5c721bbac71416b66b7c5103dbc77cea6a09ce69df367c4420139",
+      "sha256": "451e11d3a5b2c0e4c6ec4bbfdb64857f55e8e689018ad4c15f4e8a37b9f0a138",
+      "pixelSha256": "7e53a15de8433d4447cbb806f0ccc09391a9714c02b0944eab6f6a8c6e8c7cd7",
+      "alphaBounds": [
+        88,
+        153,
+        676,
+        524
+      ],
+      "bytes": 168806,
+      "path": "assets/vehicles/expedition/v148/apc/h07.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h08",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "d859051241202a1db11e7141e0d491a7fcc58cedb3d3b052594f2e0ba24f4ad8",
+      "sha256": "67b8bf7a5245057126e5f4584c07bc70c863168c0dc1d8c8830456757f4a29da",
+      "pixelSha256": "9f047e10f7bec3c24e8b516168e57d08c34983a5aa227441fe43ba0aa5470662",
+      "alphaBounds": [
+        101,
+        218,
+        663,
+        460
+      ],
+      "bytes": 144922,
+      "path": "assets/vehicles/expedition/v148/apc/h08.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h09",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "13d9998b800948f9ba4ee484b9ede4fcc2d0a232f99274c38ae0aeb346f9c593",
+      "sha256": "5be5dff84831152d2fa2d472a02dd1485b21dd40f0de29468e438a03a1e17a0c",
+      "pixelSha256": "2aa9f1cfcc593478433f8cfab3b01304d6c06b5272379c27fb63a7b52fb31206",
+      "alphaBounds": [
+        88,
+        160,
+        676,
+        523
+      ],
+      "bytes": 168412,
+      "path": "assets/vehicles/expedition/v148/apc/h09.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h10",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "1b75088b4794409e18760ab4c0a5a7c5f66e62ff89801a55cdc2b637fd0d0024",
+      "sha256": "c82e1e1a722286be5d195618d1aa82ae7ecf3ef6541fd0cb3fde4768c7b2b2b5",
+      "pixelSha256": "aadcd8018d6c79f55915d682f336c7a42483a480ddcb2ecaf6121d16f752c616",
+      "alphaBounds": [
+        115,
+        104,
+        650,
+        575
+      ],
+      "bytes": 173346,
+      "path": "assets/vehicles/expedition/v148/apc/h10.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h11",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "7f7da975f43e23c13b94f48fda61420c9da083f9f5df3ee3b21fd50cf83e2e7e",
+      "sha256": "365e9763ee87a58fedb5c73cbbfb02b086f10e8199786e9e2256182f213a01bf",
+      "pixelSha256": "8a84b8d8d8f235f6cbb49798c99753bf8971482ee4bc512c01b6142a8ab10745",
+      "alphaBounds": [
+        177,
+        82,
+        589,
+        599
+      ],
+      "bytes": 173874,
+      "path": "assets/vehicles/expedition/v148/apc/h11.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h12",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "31447f5d6aa9d11c7c9e96967c48d8683d38afbf618ce4bec905de58f838515b",
+      "sha256": "f099b953f50081b9a91065b0714efc7232cab193ced0e50b3a25c336ab222525",
+      "pixelSha256": "24faf0ddfec30c7290814a68f3d1f15cd11964942f2bdd4edfce2234c6d7f2d9",
+      "alphaBounds": [
+        267,
+        95,
+        501,
+        588
+      ],
+      "bytes": 156218,
+      "path": "assets/vehicles/expedition/v148/apc/h12.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h13",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "1449bb252d2e700b651da42837b765a1644ada8913d2eadefb5ee19a213f6dd2",
+      "sha256": "635ed7df790b8e5c8078b70cd9654c441467bb9af5b38b84040ac2ce4ba12631",
+      "pixelSha256": "608d3cf9f70a4f18b6cd354e58859ecd70cc750ff6434f80f377e4e87af236a0",
+      "alphaBounds": [
+        179,
+        82,
+        591,
+        599
+      ],
+      "bytes": 173556,
+      "path": "assets/vehicles/expedition/v148/apc/h13.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h14",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "1dca2268c6b92b6013247758344e10b26e2742857c5864a6949fa111bf30fd74",
+      "sha256": "4c8392b3ebee70e6a92f7cda3fa2f2c70ada9c91f07fa673e00f204f8da88a49",
+      "pixelSha256": "6d4a8563fc1755c1b53aa8b09d945a493f0f498f6ee86bd0954b694029126dca",
+      "alphaBounds": [
+        118,
+        104,
+        653,
+        575
+      ],
+      "bytes": 174464,
+      "path": "assets/vehicles/expedition/v148/apc/h14.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "apc",
+      "direction": "h15",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "0d512dbc2ec4b23995409994b2f9c8ad18c15473bd8a5fea8dfbdad777d2aff8",
+      "sha256": "d0b97b85e96227c8e65f49456eeaf3e4425932b88db8556e99a0157e21acac26",
+      "pixelSha256": "2c35ba56d5da509c67e58041a2440a473abee38c41653334bcd9d8a60fd686f0",
+      "alphaBounds": [
+        92,
+        159,
+        681,
+        523
+      ],
+      "bytes": 170474,
+      "path": "assets/vehicles/expedition/v148/apc/h15.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h00",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "f5534e3059d60dae6f7f1c5f781252c22f3141a102cebabee17cedded762e2e5",
+      "sha256": "ef3a2865f0a3ab8ce633088f46de1ba8a25843d8bb175c2a2e58a2041b71f83b",
+      "pixelSha256": "ead83f3a50e7f5b1f7cbbfe4172bea3d7af7ff2cbabfc77e022d080f7411d8b9",
+      "alphaBounds": [
+        92,
+        248,
+        677,
+        461
+      ],
+      "bytes": 117668,
+      "path": "assets/vehicles/expedition/v148/dropship/h00.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h01",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "7527aba1d87b1ff648bfabada971b5dce4b1dbe19f193e909166c7920b59c1ad",
+      "sha256": "fed0bfc472ec6eec7693d28b07694ea7b384c9ec42e47673bb8be1ba6e7fbd22",
+      "pixelSha256": "6cacdfa2caf821f948554b3bfdf229f87967b43b94dd28660314624243f6ea7d",
+      "alphaBounds": [
+        101,
+        181,
+        657,
+        512
+      ],
+      "bytes": 135542,
+      "path": "assets/vehicles/expedition/v148/dropship/h01.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h02",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "26135b583e5dbe427ef05a48df75ea3d4a9e39b8a2f8c327ca813d902998def2",
+      "sha256": "a2de02b6acc74706e0aa63ebdf59fed9fd7730768db57a0fb990c0e1f30e7402",
+      "pixelSha256": "22db8a53e4b5bb673d6eebb4fcfac485b7f50233645e9effa53a505a56207f9a",
+      "alphaBounds": [
+        119,
+        134,
+        607,
+        542
+      ],
+      "bytes": 140170,
+      "path": "assets/vehicles/expedition/v148/dropship/h02.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h03",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "1e01e324f59a14e8aaad87ea2ed6e89711476d224bf5d59c8ac4a73b7b7cefb5",
+      "sha256": "34f045280c1c519be7f132fb1880147b72155f3b1e92baec5eceb7929ea08703",
+      "pixelSha256": "586751e0aad553686967ea7880de6184b0787d0d9677d023f73566141f436d5f",
+      "alphaBounds": [
+        177,
+        108,
+        570,
+        592
+      ],
+      "bytes": 144068,
+      "path": "assets/vehicles/expedition/v148/dropship/h03.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h04",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "858a1d8cf5e18c6ad465d9d07500d9d6938730574ffc5d09d3b3b41f31ee8ea9",
+      "sha256": "541626ab26225ef0b6f96aa69d27702d266a9ff50f1b8001be9b58d3d5f62845",
+      "pixelSha256": "dcf9d4497d5ca8696f16b91bc966cd9b0f349a1d162e970b58efe31a7ff373a6",
+      "alphaBounds": [
+        262,
+        111,
+        506,
+        609
+      ],
+      "bytes": 136796,
+      "path": "assets/vehicles/expedition/v148/dropship/h04.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h05",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "f5578efe7753c1d60989375ae334f82a2b6e9d50dc27ffbe8ba1f1ec7e930851",
+      "sha256": "16e11c4f83ba98c76389eca73d98089e742e7d5561888fbab7e992157a62f548",
+      "pixelSha256": "fb138ccf400b2c33f36352ad53f5674a5568636afc0baad455dadafb01fc1ac3",
+      "alphaBounds": [
+        198,
+        107,
+        591,
+        592
+      ],
+      "bytes": 144276,
+      "path": "assets/vehicles/expedition/v148/dropship/h05.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h06",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "8b55dda0082bf038bd2ff4dbe83b1609f22399b77d9a11cc1d388bcc44412987",
+      "sha256": "75a77b933aa1e634f6679e8d19d4d96c5e00604dab5ff5bdfcf5a47285d04ac1",
+      "pixelSha256": "82d388c85de9201b2ff26153acffdedec4359a2a311d57436dae352474d253c3",
+      "alphaBounds": [
+        161,
+        134,
+        649,
+        542
+      ],
+      "bytes": 139060,
+      "path": "assets/vehicles/expedition/v148/dropship/h06.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h07",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "5cfa3029dbf7d6413f3628b3c3fc7b5a866414300dc7d93431165985e5fa5fda",
+      "sha256": "14368a9ab7f0d00b75358a1cfccf1319ca8ba60c2704fa75a25f1f2c15843399",
+      "pixelSha256": "0ac985b5ebbd6c898d97be2cac8e820bdef8b8e93db90651e9e3b64848a15741",
+      "alphaBounds": [
+        111,
+        182,
+        667,
+        512
+      ],
+      "bytes": 138590,
+      "path": "assets/vehicles/expedition/v148/dropship/h07.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h08",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "7248a612442fff0dafdd75e44de8c8cc9e321338cd864a00050488be3b1c80b2",
+      "sha256": "f014584df89ca8b6b856abebff603d8bc55efb3cfa0df8f40e7624feb49737d9",
+      "pixelSha256": "31cb4706be72b0b1ef6fe2e4e5d48e6486df0ad952d257584d8a481fa2ac8a01",
+      "alphaBounds": [
+        91,
+        248,
+        676,
+        461
+      ],
+      "bytes": 118738,
+      "path": "assets/vehicles/expedition/v148/dropship/h08.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h09",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "e2b17b7bcc6e5aad5e8499cda18c8504b0e7207f8b920fb9cbc616faab581457",
+      "sha256": "94347d9ad55b92b0f0a1d1d98b612319a51a4efa7e302d19db32c9b586fd378a",
+      "pixelSha256": "8eab263bb0924dc424ba31e904296c8b7253cdf33f4c6a215c2776322c565db3",
+      "alphaBounds": [
+        111,
+        195,
+        667,
+        523
+      ],
+      "bytes": 135772,
+      "path": "assets/vehicles/expedition/v148/dropship/h09.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h10",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "1d8f6f64021caf75206be76fa57a41571d978b0123e691adcc1ed7ac1568b691",
+      "sha256": "a9dd95dd4643dc0651da27d8516d9127addd7214c56979aa5457cde817ec94fc",
+      "pixelSha256": "d750eb11dcc1288975a5c23b6633f581cfa59bb86a96eb15f0c89f4838679f0a",
+      "alphaBounds": [
+        160,
+        165,
+        649,
+        570
+      ],
+      "bytes": 138202,
+      "path": "assets/vehicles/expedition/v148/dropship/h10.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h11",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "f1ff012f33413fd4a7b349dcbe40a06a74b7c9350621ab44efcbc67b0c5298f6",
+      "sha256": "17c1f8db7af55fb83b777c156417904d4092c3900dd6eaf668ad9a22cae764bd",
+      "pixelSha256": "797391377e8cfc4e33119826fc69347f6113a7d7e30409b387c48bf42ee90da1",
+      "alphaBounds": [
+        198,
+        131,
+        591,
+        585
+      ],
+      "bytes": 139278,
+      "path": "assets/vehicles/expedition/v148/dropship/h11.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h12",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "feea8d2d16ec4c3094279be10e2fcb7f2f095da213062d3d3c26af1a5681d9ba",
+      "sha256": "9a855360a9f711bb3f55fda1750b81446998ca0b093bb04912f320fead811e78",
+      "pixelSha256": "d93d6e8a268208f15a5c3e7afa9800dc59ca46329a868c8d4f8990083cf0daa7",
+      "alphaBounds": [
+        262,
+        119,
+        506,
+        596
+      ],
+      "bytes": 135160,
+      "path": "assets/vehicles/expedition/v148/dropship/h12.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h13",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "4d41d2e6a08b705d0acbf31a08545a71a9f4114e6c73cd50889929c2e4a0c618",
+      "sha256": "bb967648c7c027a1839173272c23d7df570b610588194a23350f25e96da827e9",
+      "pixelSha256": "adf875274a38ce581c133f746e948fdc75457c1f89dbb76c143b185fb670a4d5",
+      "alphaBounds": [
+        177,
+        131,
+        570,
+        585
+      ],
+      "bytes": 140688,
+      "path": "assets/vehicles/expedition/v148/dropship/h13.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h14",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "bc1d33e60818fb2ab6c525bc90976fcd2514544f7f1a8352d8cd48a64e8568fa",
+      "sha256": "4f0b280d1b445f848dee4e6613de5ed9944dcde12e1e89511f445c37724a8a93",
+      "pixelSha256": "4f491df7e216aac741071ae3acc0e6c0d4f2aa88bd6c98f5ff378a575344b233",
+      "alphaBounds": [
+        119,
+        165,
+        607,
+        570
+      ],
+      "bytes": 140880,
+      "path": "assets/vehicles/expedition/v148/dropship/h14.webp",
+      "artisticallyApproved": false
+    },
+    {
+      "kind": "dropship",
+      "direction": "h15",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "01c8635799aecccb7f0d7baf672739a4a6644a8c12bb7c6f9f5b525f71fea211",
+      "sha256": "2bcd1dc1f0268f922fc9838b425dda905215974d55c0e684a6d6a7370eca370c",
+      "pixelSha256": "c1351ac79f4b4586cfa84edf5e0a37f41cd44d4bd6cf9f21328a555f05861867",
+      "alphaBounds": [
+        101,
+        196,
+        657,
+        523
+      ],
+      "bytes": 136258,
+      "path": "assets/vehicles/expedition/v148/dropship/h15.webp",
+      "artisticallyApproved": false
+    }
+  ],
+  "limits": [
+    "Original volumes need artistic primary-reference approval.",
+    "Sixteen discrete hull directions and 32 procedural tire phase bins.",
+    "Suspension is presentation-only and does not change driving physics.",
+    "No independent front wheel steering or deformable tire contact patch.",
+    "RGBA cache bytes are an application reference estimate, not GPU sensor memory."
+  ],
+  "runningGearSource": "prototype/world-apc-running.mjs",
+  "runningGearSourceSha256": "02f1d6ba2dc2bf91fc2bc1aba96fe5e6dc6cbd81ec9ed37b2b8e1b529882c34c"
+}
