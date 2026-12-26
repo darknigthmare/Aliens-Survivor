@@ -28,7 +28,12 @@ function paint(render){
 const images=calls=>calls.filter(([op])=>op==="drawImage").map(([,im])=>im.id);
 function harness(calls){
   const overlay=calls.slice(calls.findLastIndex(([op])=>op==="drawImage")+1);
-  return overlay.slice(0,overlay.findIndex(([op])=>op==="restore"));
+  let depth=0;
+  return overlay.slice(0,overlay.findIndex(([op])=>{
+    if(op==="save")depth++;
+    if(op==="restore"&&--depth<0)return true;
+    return false;
+  }));
 }
 
 test("les six paquetages suivent le même pivot de torse au sol et sur la rampe dans huit directions",()=>{

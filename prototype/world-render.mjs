@@ -266,7 +266,7 @@ function enemy(ctx,e,state,art,i){
     drawFranchiseEnemy(ctx,{...e,type,r:.55},target,state.tick);
     return;
   }
-  if(e.motion && !activeVehicle(state) && e.kind==="warrior"){
+  if(e.motion && e.kind==="warrior"){
     art.warriors??=loadWarriorSprites(true);
     ctx.save();ctx.translate(e.x,e.y);ctx.scale(WARRIOR_METRES_PER_PIXEL,WARRIOR_METRES_PER_PIXEL);
     drawWarrior(ctx,{x:0,y:0,r:11,motion:e.motion},art.warriors);ctx.restore();

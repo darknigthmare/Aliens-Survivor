@@ -71,3 +71,7 @@ Dans les [logements](../../prototype/world-colony-art.mjs), examiner les sources
 
 ## QA visuelle
 Comparer (A) référence approuvée, (B) turnaround, (C) sprites en atlas, (D) capture en jeu à zoom nominal. Relever erreurs de silhouette, couleur, arme, sangle, sens du casque, bras inversés, lignes des pieds, alpha, ombre et échelle. Une image IA générée peut servir de brouillon mais **jamais de preuve** de conformité.
+
+## Corrections visuelles v1.45
+
+La [revue des silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) confronte huit directions des paquetages, du Loader et de la Reine, puis les mêmes scènes à l’échelle de jeu. Le [registre](../../data/prototype-v145.json) conserve la provenance des sources et les limites de la comparaison.

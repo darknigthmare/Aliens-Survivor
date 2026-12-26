@@ -86,12 +86,20 @@ export function drawReel(ctx,id,scale=22){
 
 function foot(ctx,phase){
   const toe=20+phase*24;
-  box(ctx,"#030e1299",toe-26,15,73,30);
-  box(ctx,INK,toe-31,10,73,30);
+  // Les patins dépassent devant la cage. Les cacher sous le pilote faisait
+  // disparaître les jambes et donnait au chargeur une silhouette sur roues.
+  ctx.save();ctx.translate(30,18);
+  box(ctx,"#030e1299",toe-29,13,75,31);
+  box(ctx,INK,toe-32,9,74,31);
+  box(ctx,"#45483f",toe-28,12,68,25);
   box(ctx,"#a46b1d",toe-25,13,64,23);
   box(ctx,bevel(ctx,12,25),toe+16,12,22,25);
   box(ctx,EDGE,toe+33,13,4,23);
   for(const x of [18,25])box(ctx,"#795321",toe+x,13,3,23);
+  for(let x=-22;x<12;x+=8){
+    box(ctx,"#292e28",toe+x,12,3,5);
+    box(ctx,"#292e28",toe+x,33,3,5);
+  }
   box(ctx,"#484636",toe+9,14,5,21);
   link(ctx,INK,19,-48,26,toe,25);
   link(ctx,STEEL,10,-48,26,toe,25);
@@ -102,6 +110,7 @@ function foot(ctx,phase){
   box(ctx,"#5a3d18",shin-7,18,3,14);
   box(ctx,"#5a3d18",shin+4,18,3,14);
   bolt(ctx,toe,25,11);
+  ctx.restore();
 }
 
 function arm(ctx,phase,grip,side){
@@ -177,6 +186,15 @@ function cockpit(ctx,pilot,occupied,handling){
       box(ctx,"#928365",-38,-28,34,56);
       bolt(ctx,-12,0,17);
     }
+    // Deux sangles rejoignent une boucle en taille. Elles restent derrière
+    // le casque et ne remplacent pas le torse du personnage à bord.
+    for(const side of [-1,1]){
+      link(ctx,INK,8,-57,side*27,-23,side*5);
+      link(ctx,"#8d7950",5,-57,side*27,-23,side*5);
+      link(ctx,"#c9b57d",1.5,-57,side*25,-23,side*3);
+    }
+    box(ctx,INK,-29,-7,14,14);box(ctx,STEEL,-27,-5,10,10);
+    box(ctx,"#232d29",-24,-3,4,6);
   }else{
     for(let i=-1;i<=1;i++){
       box(ctx,"#394644",-62,i*16-4,38,9);

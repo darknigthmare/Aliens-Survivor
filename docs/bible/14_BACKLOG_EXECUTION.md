@@ -510,3 +510,17 @@ Le [chapitre 177](177_V144_LA_BOITE_NOIRE.md) rassemble les commandes et les ess
 | BL-COH-173 | Ajustement automatique | Vérifier les changements de qualité, l’arrêt en pause et la comparaison de début et fin de passage. Mesurer sur deux téléphones | En cours, profils simulés |
 
 Les [cinq priorités après La boîte noire](05_ROADMAP.md#cinq-priorités-après-la-boîte-noire) restent proposées.
+
+## Suivi v1.45
+
+La [revue des silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) distingue les corrections du rendu et la conformité aux œuvres sources, qui reste à certifier.
+
+| Ticket | Écart | Correction | État |
+| --- | --- | --- | --- |
+| BL-COH-174 | Les aplats des paquetages masquent le camouflage | Tissus, sangles, boucles et accessoires des six rôles | Rendu testé dans huit directions, référence artistique ouverte |
+| BL-COH-175 | Patins du Loader masqués par le châssis | Appuis, semelles et harnais lisibles | Rendu testé avec huit états dans huit directions |
+| BL-COH-176 | Thorax de la Reine placé au sol | Projection corrigée, ombre et sac de ponte raccordés, chargement provisoire vertical | 32 vues et chambre restaurée contrôlées |
+| BL-COH-177 | Guerrier générique à bord d’un véhicule | Conserver ses vues détaillées à pied, en APC et en vol | Trois scènes de rendu contrôlées |
+| BL-COH-178 | Nostromo habitable rendu comme une usine de Hadley | Panneaux ivoire, sol mat et cadres des sept caissons | Trois salles contrôlées, machines témoin identiques |
+
+Les uniformes nominatifs, les vrais plans des intérieurs, les profils d’armes portées et les animations de mort dans huit directions demandent encore une confrontation à des sources primaires autorisées.

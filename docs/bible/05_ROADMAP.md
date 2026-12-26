@@ -1,5 +1,9 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.45
+
+La [passe sur les silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) traite les [écarts BL-COH-174 à 178](14_BACKLOG_EXECUTION.md#suivi-v145). Les comparaisons portent sur le prototype. La conformité artistique aux vues primaires reste ouverte.
+
 ## Suivi v1.44
 
 [La boîte noire](177_V144_LA_BOITE_NOIRE.md) couvre les [tickets BL-COH-169 à 173](14_BACKLOG_EXECUTION.md#suivi-v144). BL-COH-168 et 173 partagent une vérification encore ouverte sur matériel mobile.

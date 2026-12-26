@@ -19,6 +19,13 @@ export function loadBroodSprites() {
   return bank;
 }
 const ready=image=>image?.complete && image.naturalWidth;
+// The source PNG pivot stays at the thorax (0.5, 0.5). Place its projected
+// floor, rather than that elevated point, on the actor's ground coordinate.
+// Derived from the unchanged orthographic camera in render_queen.py.
+export const QUEEN_PRESENTATION=Object.freeze({
+  width:163,
+  floorPivot:.5+1.73*Math.cos(Math.atan2(5.5,8))/6.35
+});
 const stamp=(ctx,image,x,y,w,h=w)=>{
   if (ready(image)) ctx.drawImage(image,x-w/2,y-h/2,w,h);
 };
@@ -116,7 +123,10 @@ export function drawBroodSite(ctx,s,bank,hangar) {
     light.addColorStop(0,color);light.addColorStop(1,"rgba(0,0,0,0)");
     ctx.fillStyle=light;ctx.fillRect(point.x-radius,point.y-radius,radius*2,radius*2);
   }
-  ctx.save();ctx.translate(NEST.seat.x+62,NEST.seat.y+12);ctx.scale(-1,1);
+  // The sac was authored against the same elevated thorax as the Queen. Keep
+  // that attachment after moving the presentation origin down to the floor.
+  const thoraxHeight=QUEEN_PRESENTATION.width*(QUEEN_PRESENTATION.floorPivot-.5);
+  ctx.save();ctx.translate(NEST.seat.x+62,NEST.seat.y+12-thoraxHeight);ctx.scale(-1,1);
   stamp(ctx,bank.ovipositor,0,0,138,64);ctx.restore();
   const reduced=refreshFieldSettings();
   drawValve(ctx,bank.steam,36*32+7,17*32+25,67,s.tick,
@@ -154,7 +164,10 @@ export function drawBroodEgg(ctx,e,bank) {
 export function drawBroodQueen(ctx,s,bank) {
   const q=s.queen,body=queenBody(s);
   if (!body) return;
-  ctx.save();ctx.translate(body.x,body.y);ctx.rotate(q.heading);
+  ctx.save();ctx.translate(body.x,body.y);
+  ctx.beginPath();ctx.ellipse(0,0,24,9,0,0,2*Math.PI);
+  ctx.fillStyle="#02090ca6";ctx.fill();
+  ctx.rotate(q.heading);
   if (q.action==="tailWindup" || q.action==="chargeWindup") {
     const tail=q.action==="tailWindup";
     ctx.beginPath();
@@ -174,8 +187,15 @@ export function drawBroodQueen(ctx,s,bank) {
   const directions=["","southeast","south","southwest","west","northwest","north","northeast"];
   const direction=directions[(Math.round(q.heading/(Math.PI/4))+8)%8];
   const frame=bank[direction?pose+"_"+direction:pose];
-  if (ready(frame)) {ctx.rotate(-q.heading);stamp(ctx,frame,0,0,163);}
-  else if (ready(bank[pose])) stamp(ctx,bank[pose],0,0,163);
+  ctx.rotate(-q.heading);
+  const image=ready(frame)?frame:bank[pose];
+  if (ready(image)) {
+    // A pending oblique view must never roll the east billboard onto its side.
+    // Its temporary east/west mirror disappears when the real view decodes.
+    if(image!==frame)ctx.scale(Math.cos(q.heading)<0?-1:1,1);
+    const {width,floorPivot}=QUEEN_PRESENTATION;
+    ctx.drawImage(image,-width/2,-width*floorPivot,width,width);
+  }
   else {ctx.fillStyle="#27363c";ctx.strokeStyle="#adbdbe";ctx.beginPath();ctx.ellipse(0,0,44,30,0,0,Math.PI*2);ctx.fill();ctx.stroke();}
   ctx.restore();
 }

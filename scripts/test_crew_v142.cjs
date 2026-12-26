@@ -1,8 +1,10 @@
-// node scripts/test_crew_v142.cjs <sortie> depuis la racine du dépôt.
+// node scripts/test_crew_v142.cjs <sortie> [base-commit] depuis la racine du dépôt.
 // Rendu des calques de l’expédition sur fond transparent, sans instance du jeu.
 const {chromium}=require("playwright");
+const {execFileSync}=require("node:child_process");
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
-const target=process.argv[2];
+const target=process.argv[2],base=process.argv[3];
+if(base)assert.match(base,/^[a-f0-9]{7,40}$/);
 (async()=>{
   fs.mkdirSync(target,{recursive:true});
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||"/usr/bin/chromium"});
@@ -14,6 +16,7 @@ const target=process.argv[2];
       if(u.origin!=="http://localhost:8176")return route.abort();
       if(!file)return route.fulfill({contentType:"text/html",body:"<!doctype html><meta charset=utf-8><canvas></canvas>"});
       if(!/^(prototype\/[a-z\d-]+\.mjs|assets\/[a-z\d_\/-]+\.(png|webp))$/i.test(file))return route.abort();
+      if(base&&file.startsWith("prototype/"))return route.fulfill({contentType:"text/javascript",body:execFileSync("git",["show",base+":"+file])});
       return route.fulfill({path:file,contentType:file.endsWith(".mjs")?"text/javascript":file.endsWith(".png")?"image/png":"image/webp"});
     });
     await page.goto("http://localhost:8176/");

@@ -2,6 +2,7 @@
 // never samples a neighbouring material. Pitches and anchor points are metres.
 import {rect,disk,strut,panel} from "./world-hardware-art.mjs";
 import {drawRoomDeck,drawRoomWall} from "./world-room-art.mjs";
+import {drawHabitatDeck,drawHabitatWall} from "./world-nostromo-art.mjs";
 const cells={water:[0,0],shale:[1,0],manifold:[0,1],walkway:[1,1]};
 const patterns=new WeakMap();
 export const loadSurfaces=()=>{
@@ -198,6 +199,7 @@ export function drawBulkhead(ctx,atlas,box,tone,zoneId){
   const [x,y,w,h]=box;
   rect(ctx,"#060b0fad",x+.12,y+.23,w+.08,h+.07);
   rect(ctx,"#060f197a",x+.21,y+.42,w+.14,h+.09);
+  if(drawHabitatWall(ctx,zoneId,box))return;
   ctx.save();
   const [len,d]=orient(ctx,...box);
   const strip=d<1.6;
@@ -387,6 +389,7 @@ export function drawFitting(ctx,p,src){
 
 const blocks={"block-a":"A","block-b":"B","block-c":"C","block-d":"D","block-e":"E",operations:"E"};
 export function drawDeck(ctx,atlas,z,c){
+  if(drawHabitatDeck(ctx,z,c))return;
   const tint=deckTone(z);
   rect(ctx,z.theme==="medical"?"#08292f5c":"#07172760",c.x,c.y,c.w,c.h);
   drawRoomDeck(ctx,z,c,(x,y,w,h)=>paintSurface(ctx,atlas,"walkway",[x,y,w,h],3.5));

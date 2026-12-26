@@ -46,85 +46,120 @@ export function crewPose(m,s,reduced){
 export const roleColours={marine:"#94d7ff",medic:"#92f2c5",scout:"#d8bcff",
   engineer:"#ffc465",synthetic:"#e7f5ff",pilot:"#5de0ec"};
 const ink="#10191a",pixel=2.912/512;
+// Les couleurs de rôle servent aux insignes de l’interface. Sur le corps,
+// la toile et les pièces de métal reprennent les tons du Marine peint.
+function webbing(g,x1,y1,x2,y2,width=9){
+  strut(g,"#1b211bd9",width+4,x1,y1,x2,y2);
+  strut(g,"#70694e",width,x1,y1,x2,y2);
+  strut(g,"#b1a17a96",1.6,x1-2,y1,x2-2,y2);
+}
+function pouch(g,x,y,w,h,fill="#585743"){
+  // Rabat, soufflet latéral et couture. Le grain reste attaché à la toile.
+  g.save();g.translate(x,y);
+  g.beginPath();g.moveTo(5,0);g.lineTo(w-6,1);g.lineTo(w,8);
+  g.lineTo(w-1,h-7);g.lineTo(w-6,h);g.lineTo(5,h-2);g.lineTo(0,h-8);
+  g.lineTo(1,7);g.closePath();g.fillStyle=fill;g.fill();
+  g.strokeStyle="#22271f";g.lineWidth=3.1;g.stroke();
+  strut(g,"#b7ab7c83",2.1,5,4,w-8,5,w-4,9);
+  strut(g,"#24291eaa",4,w-5,10,w-5,h-7,7,h-5);
+  for(let i=0;i<7;i++){
+    const px=5+(i*19%(w-10)),py=11+(i*13%(h-17));
+    strut(g,i%2?"#a79c6d44":"#22281e48",1.7,px,py,px+2,py+4);
+  }
+  g.setLineDash([2.4,2.1]);
+  strut(g,"#b0a0798c",1.2,5,9,6,h-9,w-9,h-7);g.setLineDash([]);
+  g.beginPath();g.moveTo(4,6);g.lineTo(w-5,7);g.lineTo(w-8,h*.36);
+  g.lineTo(w*.50,h*.42);g.lineTo(6,h*.32);g.closePath();
+  g.fillStyle="#858064";g.fill();
+  strut(g,"#b8aa7b83",1.8,5,7,w-7,8);
+  strut(g,"#303527",2.4,6,h*.32,w*.5,h*.42,w-8,h*.36);
+  const bx=w*.48;
+  rect(g,"#292d25",bx-5,h*.27,10,14);
+  rect(g,"#9d9677",bx-4,h*.28,8,7);rect(g,"#3a3b2e",bx-2,h*.28+2,4,3);
+  g.restore();
+}
+function stencil(g,x,y){
+  // Une marque de lot irrégulière, plutôt qu’un pictogramme lumineux.
+  for(const [dx,w] of [[0,2],[5,4],[12,2],[16,5]])rect(g,"#c1b68b9c",x+dx,y,w,3);
+}
 function kit(g,role){
   const light=roleColours[role];
   g.lineJoin="round";g.lineCap="round";
-  // Les deux sangles et la toile restent sous le contenu du paquetage.
-  panel(g,"#312e23",-54,-48,59,86,12);
-  for(const y of [-42,28]){
-    strut(g,ink,14,-33,y,5,y,16,y*1.25);
-    strut(g,"#877258",8,-33,y,5,y,16,y*1.25);
-    rect(g,"#beb595",-9,y-5,6,9);
+  // Le harnais reste sous les poches et laisse l’armure de base visible.
+  for(const y of [-38,29]){
+    webbing(g,-54,y,14,y+3,8);
+    rect(g,"#32372b",-12,y-3,11,9);rect(g,"#aaa17f",-10,y-2,7,5);
+    rect(g,"#55503a",-8,y-1,4,3);
   }
   if(role==="marine"){
-    // Porte-chargeurs et double chevron de l'épaule gauche.
-    for(const y of [-48,-11]){
-      panel(g,"#515846",-67,y,49,35,7);
-      rect(g,"#222f25",-49,y+2,11,30);
-      rect(g,"#a7a78a",-51,y+12,15,8);
+    for(const y of [-43,-6]){
+      pouch(g,-65,y,42,31,"#555642");
+      webbing(g,-45,y+10,-45,y+26,6);
     }
-    for(const x of [22,34])strut(g,light,6,x,-75,x+7,-64,x,-53);
+    // Ruban cousu sur l’épaulette, sans toucher au canon ni à la main.
+    rect(g,"#30372d",20,-72,23,11);stencil(g,22,-68);
+    rect(g,light,37,-68,2,2);
   }else if(role==="medic"){
-    panel(g,"#325c50",-89,-58,78,99,13);
-    panel(g,"#203b33",-79,-47,59,76,8);
-    for(const y of [-46,21])rect(g,"#d1c9a1",-71,y,42,6);
-    rect(g,light,-57,-34,16,50);rect(g,light,-74,-17,50,16);
-    panel(g,"#a8b8ac",-78,42,63,21,6);
-    for(const x of [-65,-38])rect(g,"#3c4d45",x,42,8,21);
-    strut(g,light,8,32,-71,47,-61);
+    pouch(g,-82,-47,67,82,"#62614b");
+    for(const y of [-36,17])webbing(g,-78,y,-20,y+1,7);
+    // Croix mate et délavée sur un écusson de toile, taille réduite.
+    rect(g,"#413f30",-64,-20,29,30);
+    rect(g,"#c7c1a0",-52,-16,6,22);rect(g,"#c7c1a0",-60,-8,22,6);
+    rect(g,"#55533e",-51,-12,2,3);rect(g,"#55533e",-42,-8,3,2);
+    pouch(g,-76,39,55,18,"#716e58");stencil(g,-70,45);
+    rect(g,light,-22,42,2,2);
   }else if(role==="scout"){
-    // Antenne déportée à gauche, bobine et récepteur sur le harnais.
-    strut(g,ink,10,-44,-43,-62,-77,-124,-96);
-    strut(g,"#9ea6ac",4,-44,-43,-62,-77,-124,-96);
-    strut(g,light,7,-115,-93,-124,-96);
-    panel(g,"#43464c",-74,-62,61,83,9);
-    for(let i=0;i<3;i++)rect(g,"#1e2c32",-63,-49+i*9,38,5);
-    disk(g,ink,-46,7,30);disk(g,"#7e7489",-46,7,23);
-    disk(g,light,-46,7,17);disk(g,"#313040",-46,7,8);
-    rect(g,light,20,-68,22,10);
+    // Radio militaire, antenne souple et écouteur câblé sur le casque.
+    strut(g,"#20251e",7,-43,-39,-58,-73,-121,-95);
+    strut(g,"#8d8a70",2.6,-43,-39,-58,-73,-121,-95);
+    strut(g,"#424638",4,-121,-95,-125,-96);
+    pouch(g,-70,-52,52,68,"#474d3e");
+    for(let i=0;i<5;i++)strut(g,"#242b22",3,-57,-34+i*6,-30,-34+i*6);
+    for(const x of [-55,-35]){
+      disk(g,"#171e19",x,-46,5.6);disk(g,"#777766",x,-47,3);
+    }
+    rect(g,"#938b65",-57,5,25,7);stencil(g,-55,7);
+    strut(g,"#242c24",5,-22,-9,4,-21,29,-17,39,-40);
+    strut(g,"#8e907277",1.8,-22,-9,4,-21,29,-17,39,-40);
+    rect(g,light,-26,-43,3,2);
   }else if(role==="engineer"){
-    panel(g,"#514639",-89,-66,78,120,11);
-    for(const y of [-46,-9,28]){
-      panel(g,y===-9?"#c67831":"#9d692e",-84,y-15,68,31,9);
-      rect(g,light,-76,y-11,49,7);
+    pouch(g,-83,-56,65,101,"#71634b");
+    for(const [x,y,colour] of [[-71,-25,"#4d4b37"],[-45,-23,"#61503b"]]){
+      webbing(g,x,y-18,x,y+34,8);
+      rect(g,"#2a2b23",x-6,y-23,12,15);
+      rect(g,"#8e8d77",x-3,y-20,6,10);
+      pouch(g,x-10,y+5,23,31,colour);
     }
-    for(const x of [-72,-35]){
-      rect(g,"#272a25",x,-61,11,105);rect(g,"#beb796",x-2,-14,15,14);
-    }
-    strut(g,ink,14,-20,42,-42,70,-87,70);
-    strut(g,light,6,-20,42,-42,70,-87,70);
-    for(const x of [26,44])strut(g,light,8,x+13,-73,x,-57);
+    pouch(g,-78,29,55,20,"#61573e");
+    // Clé et poignée d’outil, métal terni retenu dans sa boucle.
+    strut(g,"#1c241e",10,-26,39,-43,64,-82,64);
+    strut(g,"#999681",5,-26,39,-43,64,-82,64);
+    webbing(g,-60,57,-60,70,6);stencil(g,-69,-45);
+    rect(g,light,-22,-48,2,3);
   }else if(role==="synthetic"){
-    // Deux plaques de protection, trousse rigide et fermoir en losange.
-    panel(g,"#617375",-63,-53,51,87,9);
-    for(const y of [-73,19]){
-      panel(g,"#a2b6b5",12,y,52,34,10);
-      rect(g,light,24,y+6,30,9);
+    // Pas d’armure blanche ajoutée au costume. Une trousse de terrain
+    // rigide et deux passants distinguent ce spécialiste original.
+    pouch(g,-66,-44,50,73,"#555b4a");
+    for(const y of [-70,23]){
+      pouch(g,14,y,42,25,"#676852");
+      webbing(g,27,y+4,27,y+22,6);
     }
-    strut(g,light,9,-38,-33,-21,-10,-38,13,-55,-10,-38,-33);
+    rect(g,"#282e24",-58,-28,34,11);stencil(g,-54,-24);
+    rect(g,"#a39d7e",-58,12,28,5);rect(g,light,-26,-26,2,2);
   }else if(role==="pilot"){
-    panel(g,"#1b4754",-60,-53,48,90,10);
-    for(let i=0;i<5;i++)strut(g,"#10272c",5,-51,i*10-33,-25,i*10-33);
-    strut(g,"#96b0ad",4,-50,20,-38,26,-26,20);
-    for(const y of [-67,34]){
-      strut(g,ink,22,-46,y+8,18,y+4,42,y);
-      strut(g,"#327787",14,-46,y+8,18,y+4,42,y);
-      strut(g,light,7,-30,y+7,2,y+5);
+    pouch(g,-65,-46,49,78,"#5e604b");
+    for(const y of [-64,34])webbing(g,-44,y+6,44,y,10);
+    stencil(g,-54,-34);
+    // Oreillettes graphite sur l’arceau du casque et câble annelé.
+    strut(g,"#242923",9,44,-44,26,-15,43,14,66,21);
+    strut(g,"#7d7a60",3,44,-44,26,-15,43,14,66,21);
+    strut(g,"#19221c",8,63,18,70,49,58,61,9,61,-27,34);
+    strut(g,"#696448",3,63,18,70,49,58,61,9,61,-27,34);
+    for(const y of [-47,16]){
+      pouch(g,47,y-8,28,19,"#343e32");
+      rect(g,"#777e61",52,y-5,13,5);
     }
-    // Casque radio, oreillettes et tuyau annelé sur l'épaule droite.
-    strut(g,ink,13,44,-41,30,-15,44,12,65,21);
-    strut(g,"#809599",6,44,-41,30,-15,44,12,65,21);
-    strut(g,ink,12,65,21,73,53,60,66,7,66,-28,36);
-    strut(g,"#c18a48",6,65,21,73,53,60,66,7,66,-28,36);
-    for(const y of [-48,15]){
-      panel(g,"#185069",48,y-9,34,22,7);
-      rect(g,light,56,y-5,17,9);
-    }
-  }
-  // Usure des arêtes. Les rayures restent fixes à la marche.
-  for(const y of [-37,10]){
-    strut(g,"#f7e3a560",2,-49,y,-47,y+7);
-    strut(g,"#100e0c85",2,-29,y+2,-30,y+14);
+    rect(g,light,57,-48,2,2);
   }
 }
 

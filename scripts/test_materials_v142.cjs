@@ -3,8 +3,17 @@
 const {chromium}=require("playwright");
 const {execFileSync}=require("node:child_process");
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
-const target=process.argv[2],base=process.argv.slice(3).find(a=>a!=="--motion");
-const scenes=process.argv.includes("--motion")?[
+const target=process.argv[2],base=process.argv.slice(3).find(a=>!a.startsWith("--"));
+const scenes=process.argv.includes("--fidelity")?[
+  ["hypersommeil","nostromo","nostromo-a",8,25],
+  ["carre","nostromo","nostromo-a",33,23],
+  ["narcissus","nostromo","nostromo-shuttle",17,10],
+  ["machines","nostromo","nostromo-c",35,10],
+  ["escouade","hadley","lv426",1034,469,"squad"],
+  ["warrior-pied","hadley","lv426",1047,450,"warrior-foot"],
+  ["warrior-apc","hadley","lv426",1047,450,"warrior-apc"],
+  ["warrior-vol","hadley","lv426",1047,450,"warrior-dropship"],
+]:process.argv.includes("--motion")?[
   ["logements","hadley","block-a",16,12],
   ["famille","hadley","block-d",86,45],
   ["refectoire","hadley","block-d",24,11],
@@ -63,6 +72,8 @@ const scenes=process.argv.includes("--motion")?[
     await page.goto("http://localhost:8176/");
     for(const scene of scenes){
       const result=await page.evaluate(async([id,worldId,zone,x,y,special,zoom=1])=>{
+        const images=window.loadedImages;
+        images.clear();
         localStorage.setItem("as-volume","0");
         const {beginWorld,interact,blocked,getZone}=await import("/prototype/world-engine.mjs");
         const {hadley}=await import("/prototype/world-hadley.mjs");
@@ -80,6 +91,14 @@ const scenes=process.argv.includes("--motion")?[
           if(s.squad.members.length!==6||s.squad.members.some(m=>blocked(area,m.x,m.y)))throw Error("Invalid squad");
         }else if(special==="lock"){
           Object.assign(s.colony,{phase:"alert",isolated:true,locks:[true,false,false]});
+        }else if(special?.startsWith("warrior-")){
+          const vehicle=special.slice(8);
+          if(vehicle!=="foot"){
+            s.seat=s.vehicles.findIndex(v=>v.kind===vehicle);
+            Object.assign(s.vehicles[s.seat],{x,y,heading:0,airborne:vehicle==="dropship"});
+          }
+          s.enemies=[{id:1,kind:"warrior",x:x+2.7,y:y+2,zone,hp:100,moving:true,
+            motion:{phase:"prowl",stride:12,remaining:0,heading:Math.PI,facing:"west"}}];
         }else if(special&&special!=="aid"){
           s.seat=s.vehicles.findIndex(v=>v.kind===special);
           Object.assign(s.vehicles[s.seat],{x,y,heading:0,airborne:special==="dropship"});
@@ -102,8 +121,6 @@ const scenes=process.argv.includes("--motion")?[
         const art=loadWorldArt(world);
         const paint=()=>drawScene(ctx,canvas.width/zoom,canvas.height/zoom,world,s,art,null);
         await document.fonts.ready;
-        const images=window.loadedImages;
-        images.clear();
         for(let tries=0;tries<4;tries++){
           paint();
           const batch=[...images].filter(im=>im.src&&!im.naturalWidth);
@@ -133,10 +150,12 @@ const scenes=process.argv.includes("--motion")?[
           palette.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);if(pixels[i+3]!==255)opaque=false;
         }
         const sea=id==="littoral"?new Set(new Uint32Array(ctx.getImageData(105,10,200,112).data.buffer)).size:null;
-        return {id,worldId,zone,x,y,zoom,colors:palette.size,opaque,sea};
+        const warriorFrame=special?.startsWith("warrior-")&&[...images].some(im=>im.src.includes("/prowl_b/west_000.png")&&im.naturalWidth>0);
+        return {id,worldId,zone,x,y,zoom,colors:palette.size,opaque,sea,warriorFrame};
       },scene);
       assert.ok(result.opaque&&result.colors>100,JSON.stringify(result));
       if(!base&&result.sea!==null)assert.ok(result.sea>100,"Collision overlay hiding water");
+      if(!base&&scene[0].startsWith("warrior-"))assert.ok(result.warriorFrame,"Detailed warrior lost on boarding");
       await page.screenshot({path:path.join(target,scene[0]+".png")});
       reports.push(result);
     }
