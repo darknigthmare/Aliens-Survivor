@@ -92,7 +92,7 @@ if(base)assert.match(base,/^[a-f0-9]{7,40}$/);
     return {viewsPng,gaitPng:c.toDataURL(),draws,metrics};
    },phase);
    assert.equal(data.draws.length,48);
-   assert.equal(new Set(data.draws.slice(32).map(r=>r.pose)).size,8);
+   for(let row=0;row<2;row++)assert.equal(new Set(data.draws.slice(32+row*8,40+row*8).map(r=>r.pose)).size,8);
    for(const [name,key] of [["civilians","viewsPng"],["gait","gaitPng"]])fs.writeFileSync(path.join(out,name+"-"+phase+".png"),Buffer.from(data[key].split(",")[1],"base64"));
    reports.push({phase,draws:data.draws,metrics:data.metrics});await context.close();
   }

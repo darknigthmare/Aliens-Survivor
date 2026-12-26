@@ -21,6 +21,7 @@ import {crewAllowed,defaultCrew} from "./smartgun-crew.mjs";
 import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,replenishFieldCase} from "./field-case.mjs";
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
+import {recordWarriorImpact} from "./warrior-trauma.mjs";
 import {UTILITY_EVOLUTIONS,isEmpTarget,isAcidShot,acidShieldActive,expireUtilityState,empChain,addUtilityEffect} from "./utility-evolutions.mjs";
 import {GENERAL_PASSIVES,GENERAL_PASSIVE_IDS,generalRank,generalDamageFactor,mentorshipFactor,pickupFactor,awarenessTicks,composureFactor,mobilityFactor,generalIntervalFactor,healingAmount,tacticalCharges,logisticsReloadFactor,logisticsCrateFactor,ricochetChance,initialPassiveState,recoveryPerTick,defensiveTerrainFactor,precisionRangeFactor,precisionPierce,stabilizerSpreadFactor} from "./passives.mjs";
 import {SENSING,sensorDetects,sensingRange,beginSensorTick,finishSensorTick} from "./sensing.mjs";
@@ -926,11 +927,11 @@ export function openSurvivalChest(s,i){
   s.pendingChest={...box,type:"complete",page:0};s.state="upgrade";s.offers=chestChoiceOptions(s);
   event(s,"Coffre : choisissez une récompense de terrain.");return true;
 }
-function kill(s,e,sourceWeapon=null){
+function kill(s,e,sourceWeapon=null,sever=null){
   if(e.dead)return;e.dead=true;s.kills++;
   if (e.type==="warrior") {
     if (s.warriorRemains.length>=WARRIOR_REMAINS.cap) s.warriorRemains.shift();
-    s.warriorRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick});
+    s.warriorRemains.push({id:e.id,x:e.x,y:e.y,heading:e.motion.heading,at:s.tick,...(sever?{sever}:{})});
   }
   if (s.stats) {s.stats.tier+=e.xp;if(e.type==="elite")s.stats.elites++;if(e.type==="egg"){s.stats.eggs++;if(isIncendiarySource(sourceWeapon))s.stats.burnedEggs++;}if(!s.stats.kinds.includes(e.type))s.stats.kinds.push(e.type);}
   if (e.type==="drone" && s.archiveRemains) {
@@ -969,7 +970,7 @@ export function trackerMark(s,e){
   if(!t)return 1;
   return 1+MARK.base+MARK.perRank*((t.rank??1)-1)+(t.evolved?MARK.evolved:0);
 }
-function hurtEnemy(s,e,amount,source=null,sourceWeapon=null){
+function hurtEnemy(s,e,amount,source=null,sourceWeapon=null,hitPoint=null){
   if(e.dead||amount<=0)return;
   if(e.type==="hugger"&&e.motion.phase==="attached")releaseHuggerGrab(s,e,"impact");
   const heroFactor=(1+.01*(s.chestRewards?.damage??0))*generalDamageFactor(s)*heroDamageFactor(s,e,s.p)*(1+permanentBonus(s,"damage"))*damageFactor(s)*trackerMark(s,e)/enemyBirthHpFactor(s,e);
@@ -990,7 +991,8 @@ function hurtEnemy(s,e,amount,source=null,sourceWeapon=null){
       e.guardBrokenUntil=s.tick+90;
     }
   }
-  e.hp-=amount;if(e.hp<=0)kill(s,e,sourceWeapon);
+  const trauma=recordWarriorImpact(s,e,amount,source,sourceWeapon,hitPoint);
+  e.hp-=amount;if(e.hp<=0)kill(s,e,sourceWeapon,trauma?.cut?{part:trauma.part,angle:trauma.angle}:null);
 }
 function clearCounterfire(s){
   delete s.p.counterfire;
@@ -1054,7 +1056,7 @@ function anchorPulse(s,e,kind,radius){
   });
 }
 export function marineAimsAtTarget(id) {
-  return id === "weapon_f44aa" || id === "weapon_m41a" || id === "weapon_m56" || id === "weapon_m240" || id === "weapon_pistol";
+  return id === "weapon_f44aa" || id === "weapon_m41a" || id === "weapon_m56" || id === "weapon_m240" || id === "weapon_pistol" || id === "weapon_nostromo_incinerator" || id === "weapon_cattle_prod";
 }
 
 export const f44Range = affinity => WEAPON_DEFS.weapon_f44aa.range + affinity*16;
@@ -1844,7 +1846,7 @@ export function step(s,input={}){
   for(let bi=0;bi<projectileCount;bi++){const b=s.bullets[bi];if(b.life<=0)continue;const px=b.x,py=b.y;b.x+=b.vx/TICK;b.y+=b.vy/TICK;b.life--;
     if(b.kind==="grenade"){if(!floor(s.grid,b.x,b.y)){b.x=px;b.y=py;b.life=0;}if(s.enemies.some(e=>!e.dead&&dist(b,e)<e.r+3))b.life=0;if(b.life<=0)explode(s,b);continue;}
     if(!floor(s.grid,b.x,b.y)){signalField(s,"metal",px,py,Math.atan2(b.vy,b.vx));if(tryRicochet(s,b,px,py))continue;b.life=0;continue;}
-    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy},b.sourceWeapon);if(b.kind==="fragment"&&e.dead&&s.stats)s.stats.explosive++;if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
+    for(const e of s.enemies)if(!e.dead&&dist(b,e)<e.r+3&&!(b.hitIds||[]).includes(e.id)){signalField(s,e.type==="security_synth"?"metal":"acid",e.x,e.y,Math.atan2(b.vy,b.vx));hurtEnemy(s,e,b.damage,{x:e.x-b.vx,y:e.y-b.vy},b.sourceWeapon,b);if(b.kind==="fragment"&&e.dead&&s.stats)s.stats.explosive++;if(b.pierce>0){b.pierce--;b.hitIds.push(e.id);}else b.life=0;break;}
   }
   s.bullets=s.bullets.filter(b=>b.life>0);
   s.mines=s.mines.filter(m=>{if(s.tick>=m.until)return false;if(s.tick>=m.armAt&&s.enemies.some(e=>!e.dead&&dist(m,e)<35+e.r&&clearLine(s.grid,m,e))){if(floor(s.grid,m.x,m.y))explode(s,m);return false;}return true;});

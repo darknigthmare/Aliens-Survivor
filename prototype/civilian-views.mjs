@@ -4,7 +4,14 @@ export const CIVILIAN_CAMERA=Object.freeze({elevation:65,sine:Math.sin(65*Math.P
 export const CIVILIAN_CACHE_LIMITS=Object.freeze({images:24,tintSurfaces:16,tintSize:256});
 const directions=["east","southeast","south","southwest","west","northwest","north","northeast"];
 export const civilianDirection=angle=>((Math.round((Number.isFinite(angle)?angle:0)/(Math.PI/4))%8)+8)%8;
-export const civilianGait=pose=>/^walk_[0-7]$/.test(pose)?pose:"walk_0";
+export const civilianGait=pose=>/^(walk|strafe_left|strafe_right|backward)_[0-7]$/.test(pose)?pose:"walk_0";
+export function civilianLocomotion(twist,frame){
+  const angle=Math.atan2(Math.sin(twist),Math.cos(twist)),amount=Math.abs(angle),phase=((frame%8)+8)%8;
+  if(amount<=Math.PI/4)return null;
+  const motion=amount>=Math.PI*.75?"backward":angle<0?"strafe_left":"strafe_right";
+  const axis=motion==="backward"?Math.sign(angle)*Math.PI:Math.sign(angle)*Math.PI/2;
+  return {pose:motion+"_"+phase,hipOffset:angle-axis};
+}
 let bank;
 const retained=new Map(),tinted=new Map(),imageKeys=new WeakMap();
 function sources(){
@@ -20,6 +27,14 @@ function sources(){
     legs[pose]={};
     for(const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"]){
       legs[pose][direction]=String(new URL(`../assets/characters/nostromo_civilians/v148/legs/${pose}/${direction}.webp`,import.meta.url));
+    }
+  }
+  for(const motion of ["strafe_left","strafe_right","backward"]){
+    for(const frame of ["0","1","2","3","4","5","6","7"]){
+      const pose=motion+"_"+frame;legs[pose]={};
+      for(const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"]){
+        legs[pose][direction]=String(new URL(`../assets/characters/nostromo_civilians/v149/legs/${motion}_${frame}/${direction}.webp`,import.meta.url));
+      }
     }
   }
   return bank={torso,legs};
@@ -78,8 +93,8 @@ export function civilianFrame(part,pose,costume,angle){
   const views=sources();if(!views.torso[costume])return null;
   const direction=directions[civilianDirection(angle)];
   const im=demand(part==="legs"?views.legs[civilianGait(pose)][direction]:views.torso[costume][direction]);
-  if(part==="legs"&&/^walk_[0-7]$/.test(pose)){
-    const next="walk_"+((Number(pose.slice(5))+1)%8);demand(views.legs[next][direction]);
+  if(part==="legs"&&/^(walk|strafe_left|strafe_right|backward)_[0-7]$/.test(pose)){
+    const split=pose.lastIndexOf("_"),next=pose.slice(0,split+1)+((Number(pose.slice(split+1))+1)%8);demand(views.legs[next][direction]);
   }
   return ready(im)?im:null;
 }

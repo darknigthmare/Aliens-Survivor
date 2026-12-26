@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.49
+
+La [passe sur les appuis et les impacts](182_V149_APPUIS_ET_IMPACTS.md) couvre les [tickets BL-COH-194 à 197](14_BACKLOG_EXECUTION.md#suivi-v149). Elle reprend les quatre priorités de production du lot précédent : déplacements latéraux et recul des civils, rechargements des six rôles, train du Cheyenne et démembrement du Guerrier. Les comparaisons portent sur le rendu et les états du prototype. Les mesures physiques mobiles de BL-COH-193 et l’approbation artistique 1:1 restent ouvertes.
+
+### Cinq priorités après Appuis et impacts
+
+1. **Interactions des civils.** Produire des gestes de porte, de prise d’objet et de protection de la tête depuis les mêmes volumes. Relier les mains à la poignée ou à l’objet et vérifier les transitions avec les pas latéraux, l’arrêt et la visée.
+2. **Transitions des équipiers.** Raccorder le rechargement à la course, à la mise à couvert, au portage et à la reprise de tir. Rejouer chaque interruption avec les réserves réelles et garantir le retour des mains sans modifier la cadence de combat.
+3. **Rampe du Cheyenne.** Articuler la rampe et les accès de soute pendant l’embarquement, le transfert d’une civière et la dépose du fret. Vérifier les obstacles, l’interruption et la reprise avec le train posé ou en mouvement.
+4. **Réactions du Guerrier aux impacts non fatals.** Produire de vraies poses de recul du thorax et des membres depuis le modèle, puis les raccorder à la marche et à la chute. Conserver les hitboxes et les dégâts, et comparer les contacts du corps et des fragments à la taille du jeu.
+5. **Banc prolongé automatisé.** Rejouer pendant dix minutes une horde, un convoi et une extraction dans le navigateur, avec les mêmes graines et entrées avant/après. Relever les temps d’image, les longs intervalles et les références retenues par les caches ; signaler toute croissance sans l’assimiler à une mesure thermique ou GPU sur téléphone physique.
+
 ## Suivi v1.48
 
 La [passe sur le roulage et le rechargement](181_V148_ROULAGE_ET_RECHARGEMENT.md) couvre les [tickets BL-COH-189 à 193](14_BACKLOG_EXECUTION.md#suivi-v148) : seize caps par transport, train roulant de l’APC séparé, tenues civiles multivues, mains et chargeurs articulés, ressources hors ligne partagées. Les mesures de transfert et de tas JavaScript portent sur un contenu témoin v1.47 identique. Les essais prolongés sur téléphone physique et l’approbation artistique 1:1 restent ouverts.

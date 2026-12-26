@@ -1,6 +1,8 @@
 # Index de la bible
 
-**Version v1.48.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.49.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[Appuis et impacts](182_V149_APPUIS_ET_IMPACTS.md) · [Suivi BL-COH-194 à 197](14_BACKLOG_EXECUTION.md#suivi-v149)
 
 [Roulage et rechargement](181_V148_ROULAGE_ET_RECHARGEMENT.md) · [Suivi BL-COH-189 à 193](14_BACKLOG_EXECUTION.md#suivi-v148)
 

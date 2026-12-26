@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {CIVILIAN_CACHE_LIMITS,CIVILIAN_CAMERA,civilianDirection,civilianGait,civilianFrame,clearCivilianViews,civilianViewMetrics,drawCivilianPart} from "./civilian-views.mjs";
+import {CIVILIAN_CACHE_LIMITS,CIVILIAN_CAMERA,civilianDirection,civilianGait,civilianFrame,civilianLocomotion,clearCivilianViews,civilianViewMetrics,drawCivilianPart} from "./civilian-views.mjs";
+import {marineLayers,marineLegImage} from "./marine.mjs";
+import {create,addEnemy,step} from "./core.mjs";
+import {serializeRun,restoreRun} from "./save.mjs";
+import {setNostromoCostume,nostromoCostumePreference} from "./marine-appearance.mjs";
 
 const costume="nostromo_dallas",uniform={cloth:"#b7baa4",trousers:"#899884"};
 function context(){
@@ -38,6 +42,7 @@ test("civilian headings wrap at eight authored views and unsupported poses use n
   for(let i=-24;i<24;i++)assert.equal(civilianDirection(i*Math.PI/4),((i%8)+8)%8);
   for(const angle of [NaN,Infinity,-Infinity,undefined])assert.equal(civilianDirection(angle),0);
   for(let i=0;i<8;i++)assert.equal(civilianGait("walk_"+i),"walk_"+i);
+  for(const motion of ["strafe_left","strafe_right","backward"])for(let i=0;i<8;i++)assert.equal(civilianGait(motion+"_"+i),motion+"_"+i);
   for(const pose of ["idle","unarmed","walk_8","nostromo_incinerator_fire","nostromo_prod_reload"])assert.equal(civilianGait(pose),"walk_0");
   assert.equal(civilianFrame("torso","idle","unknown",0),null);
 });
@@ -59,6 +64,60 @@ test("civilian demand is lazy, shares trousers and bounds retained images",()=>w
   assert.equal(report.retainedDecodedBytesEstimate,24*384*384*4);
   assert.ok(images.some(im=>im.discarded));
 }));
+
+test("lateral and backward cycles load their own geometry, prefetch one step and keep the bank bounded",()=>withImages(({images})=>{
+  const g=context();
+  for(const motion of ["strafe_left","strafe_right","backward"])for(let phase=0;phase<8;phase++)for(let cap=0;cap<8;cap++){
+    const pose=motion+"_"+phase;
+    const im=civilianFrame("legs",pose,costume,cap*Math.PI/4);
+    assert.ok(im.src.includes("/v149/legs/"+pose+"/"));
+    drawCivilianPart(g,cap*Math.PI/4,56,0,"legs",pose,costume,uniform,()=>assert.fail("leg weapon"));
+    const m=civilianViewMetrics();assert.ok(m.retainedImages<=24&&m.tintSurfaces<=16);
+    assert.ok(m.retainedDecodedBytesEstimate<=18350080);
+  }
+  assert.ok(images.some(im=>im.src.includes("backward_0/")&&im.discarded));
+  assert.equal(g.calls.filter(c=>c[0]==="rotate").length,0,"locomotion selects views instead of rotating pixels");
+}));
+
+test("the actual Marine renderer selects lateral/backward footwork for four F79 costumes and all headings",()=>{
+  const preference=nostromoCostumePreference();
+  try{
+  for(const id of ["nostromo_dallas","nostromo_brett","nostromo_parker","nostromo_lambert"])
+    for(let cap=0;cap<8;cap++)for(const [travel,motion] of [[-Math.PI/2,"strafe_left"],[Math.PI/2,"strafe_right"],[Math.PI,"backward"]]){
+      const run=create(1979,"weapon_nostromo_incinerator","mission_survival_f79","marine");
+      setNostromoCostume(id);run.p.marineHeading=Math.atan2(Math.sin(cap*Math.PI/4),Math.cos(cap*Math.PI/4));run.p.marineTravelHeading=Math.atan2(Math.sin(run.p.marineHeading+travel),Math.cos(run.p.marineHeading+travel));
+      run.p.marineLastStep=run.tick;run.p.marineStride=10;run.p.cooldown=100;
+      const before=serializeRun(run),layers=marineLayers(run);
+      assert.equal(layers.legs,motion+"_2");
+      assert.ok(Math.abs(Math.atan2(Math.sin(layers.legAngle-run.p.marineHeading),Math.cos(layers.legAngle-run.p.marineHeading)))<1e-8);
+      assert.equal(layers.torsoAngle,run.p.marineHeading);
+      assert.equal(serializeRun(run),before);
+      assert.deepEqual(marineLayers(restoreRun(before)),layers);
+      const fallback={};assert.equal(marineLegImage({legs:{walk_2:fallback}},layers.legs,id),fallback);
+    }
+  assert.equal(civilianLocomotion(Math.PI/4,2),null);
+  const diagonal=civilianLocomotion(Math.PI*5/8,9);
+  assert.equal(diagonal.pose,"strafe_right_1");assert.ok(Math.abs(diagonal.hipOffset-Math.PI/8)<1e-8);
+  assert.equal(civilianLocomotion(-Math.PI,-1).pose,"backward_7");
+  }finally{setNostromoCostume(preference||"")}
+});
+
+test("real F79 shots hold the target heading through lateral/backward player input",()=>{
+  for(const weapon of ["weapon_nostromo_incinerator","weapon_cattle_prod"])
+    for(const [input,motion] of [[{y:-1},"strafe_left"],[{y:1},"strafe_right"],[{x:-1},"backward"]]){
+      const run=create(1979,weapon,"mission_survival_f79","marine");
+      addEnemy(run,"warrior",run.p.x+30,run.p.y);
+      step(run,input);
+      assert.equal(run.p.marineLastShot,run.tick,"shot state must reach the costume renderer");
+      assert.ok(Math.abs(run.p.marineHeading)<.2);
+      assert.ok(marineLayers(run).legs.startsWith(motion+"_"));
+      const heading=run.p.marineHeading;
+      step(run,input);
+      assert.equal(run.p.marineHeading,heading,"cooldown keeps the independent aim heading");
+      const before=serializeRun(run),resumed=restoreRun(before);
+      assert.deepEqual(marineLayers(resumed),marineLayers(run));
+    }
+});
 
 test("decoded views notify a static gallery and evicted images release the callback",()=>withImages(({images})=>{
   const dispatch=globalThis.dispatchEvent,events=[];

@@ -19,6 +19,7 @@ import {colonyPoints} from "./world-colony.mjs";
 import {worksPoints} from "./world-works.mjs";
 import {convoyPoints as routePoints} from "./world-convoy.mjs";
 import {crewShadow} from "./world-storm-art.mjs";
+import {teamReloadFrame} from "./world-team-reload.mjs";
 
 const TURN=2*Math.PI;
 const INK="#061516", AMBER="#ffd276", RESCUE="#ff8c76";
@@ -56,7 +57,8 @@ function drawMember(ctx,m,s,marine,scale,reduced){
   const b=s.stretcher,porter=b?.carriers.includes(m.id)&&
     (b.phase==="stabilize"||b.phase==="carry"||b.phase==="handoff");
   const age=s.time-m.shotAt;
-  const weaponId=down||porter?"unarmed":m.role==="marine"?"weapon_m41a":
+  const reload=teamReloadFrame(m,s,reduced);
+  const weaponId=down||porter?"unarmed":reload?.active?reload.weaponId:m.role==="marine"?"weapon_m41a":
     m.role==="scout" && age>.35?"weapon_motion_tracker":"weapon_pistol";
   ctx.save();ctx.translate(m.x,m.y);
   ctx.beginPath();ctx.ellipse(.08,.14,.67,.47,m.heading,0,TURN);ctx.fillStyle="#040e1396";ctx.fill();
@@ -71,7 +73,7 @@ function drawMember(ctx,m,s,marine,scale,reduced){
     ctx.lineWidth=3.5/scale;ctx.strokeStyle="#071316ae";ctx.stroke();
     ctx.lineWidth=1.5/scale;ctx.strokeStyle=c;ctx.stroke();
   }
-  const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced,scale);
+  const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced,scale,reload);
   if(porter)drawGrip(ctx,b,m,heading,reduced);
   ctx.restore();
 }

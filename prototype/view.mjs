@@ -1010,7 +1010,7 @@ function render(){
     if(cullEnemies&&!enemyInView(e,ox,oy,W,H))continue;
     // These renderers already include their telegraphs. Keep the original painter's order
     // without querying canvas state or visiting every unrelated warning for each body.
-    if(e.type==="warrior"){drawWarrior(ctx,e,warriorSprites);continue;}
+    if(e.type==="warrior"){drawWarrior(ctx,e,warriorSprites,s.tick,reducedOrdnance);continue;}
     if(e.type.startsWith("fr_")){
       if(e.cloak && isEnemyConcealed(s,e)){
         const alpha=ctx.globalAlpha;

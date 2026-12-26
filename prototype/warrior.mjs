@@ -1,4 +1,5 @@
 import {WARRIOR,WARRIOR_REMAINS} from "./core.mjs";
+import {drawWarriorSevered,drawWarriorImpact} from "./warrior-trauma-art.mjs";
 
 export function loadWarriorRemainsSprites() {
   const sprites={views:{}};
@@ -49,6 +50,7 @@ export function drawWarriorRemains(ctx,bodies,tick,sprites,reduced=false) {
     const age=tick-body.at;
     if (age<0 || age>=WARRIOR_REMAINS.lifetime) continue;
     const pose=warriorRemainsPose(age,reduced),stage=warriorRemainsStage(age,reduced);
+    if(body.sever&&drawWarriorSevered(ctx,body,age,stage,reduced))continue;
     const bank=sprites.views?.[warriorRemainsDirection(body.heading)],frame=bank?.[stage],keyframe=bank?.[pose];
     // Warm only the next pose of this heading, before its short interval.
     const next=reduced?null:bank?.[WARRIOR_DEATH_STAGES[WARRIOR_DEATH_STAGES.indexOf(stage)+1]];
@@ -119,7 +121,7 @@ export function drawClawWarning(ctx,motion,impact) {
   }
 }
 
-export function drawWarrior(ctx, enemy, sprites) {
+export function drawWarrior(ctx, enemy, sprites, tick, reduced=false) {
   const {motion} = enemy;
   ctx.save();
   ctx.translate(enemy.x, enemy.y);
@@ -135,6 +137,7 @@ export function drawWarrior(ctx, enemy, sprites) {
     ctx.fill();
     const size = 72;
     ctx.drawImage(image, -size/2, -size*430/512, size, size);
+    if(Number.isFinite(tick))drawWarriorImpact(ctx,enemy,tick,reduced);
   } else {
     ctx.beginPath();
     ctx.arc(0,0,enemy.r,0,2*Math.PI);

@@ -93,7 +93,8 @@ function draw(){
     ctx.restore();
   }
   $("degrees").textContent=$("angle").value+"°";
-  $("phase").textContent=articulated?marineReloadFrame(run,reduced).stage:moving?"Appui "+(Number(pose.legs.slice(5))+1)+" / 8":"Pieds posés";
+  const footwork=pose.legs.startsWith("strafe_left")?"Pas latéral gauche · ":pose.legs.startsWith("strafe_right")?"Pas latéral droit · ":pose.legs.startsWith("backward")?"Recul · ":"";
+  $("phase").textContent=articulated?marineReloadFrame(run,reduced).stage:moving?footwork+"Appui "+(Number(pose.legs.split("_").at(-1))+1)+" / 8":"Pieds posés";
   $("play").textContent=playing?"Pause":"Animer"; $("play").setAttribute("aria-pressed",String(playing));
   $("next").textContent=articulated?"Geste suivant":"Appui suivant";
   $("next").disabled=!moving&&!articulated;

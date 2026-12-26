@@ -1,4 +1,5 @@
 import {apcRunningState,apcPresentationHeight,drawApcRunning} from "./world-apc-running.mjs";
+import {dropshipGearState,dropshipPresentationHeight,drawDropshipGear} from "./world-dropship-gear.mjs";
 // Original volumes rendered beneath a fixed oblique world camera.
 // Vertical calibration keeps every ground point in the game's metre grid.
 export const TRANSPORT_CAMERA=Object.freeze({elevation:55,sine:Math.sin(55*Math.PI/180),heightScale:1/Math.tan(55*Math.PI/180)});
@@ -16,7 +17,9 @@ export function loadTransportViews(){
   for(const kind of ["apc","dropship"]){
     views[kind]={};
     for(const direction of ["h00","h01","h02","h03","h04","h05","h06","h07","h08","h09","h10","h11","h12","h13","h14","h15"]){
-      const im=new Image();im.dataset.poseSrc=new URL(`../assets/vehicles/expedition/v148/${kind}/${direction}.webp`,import.meta.url);
+      const im=new Image();im.dataset.poseSrc=kind==="apc"?
+        new URL(`../assets/vehicles/expedition/v148/apc/${direction}.webp`,import.meta.url):
+        new URL(`../assets/vehicles/expedition/v149/dropship/${direction}.webp`,import.meta.url);
       views[kind][direction]=im;
     }
   }
@@ -24,7 +27,8 @@ export function loadTransportViews(){
 }
 export function projectTransport(v,x,y,z=0){
   const h=transportDirection(v.heading)*Math.PI/8,c=Math.cos(h),s=Math.sin(h);
-  return {x:x*c+y*s,y:x*s-y*c-(z+(z>0&&v.kind==="apc"?apcPresentationHeight(v):0))*TRANSPORT_CAMERA.heightScale};
+  const lift=z>0?(v.kind==="apc"?apcPresentationHeight(v):v.kind==="dropship"?dropshipPresentationHeight(v):0):0;
+  return {x:x*c+y*s,y:x*s-y*c-(z+lift)*TRANSPORT_CAMERA.heightScale};
 }
 export const transportIsPresented=v=>presented.has(v);
 export function transportViewCacheInfo(art){
@@ -86,18 +90,17 @@ function engineMouths(g,v,t,reduced){
   g.restore();
 }
 export function drawTransportView(g,v,art,operation){
+  const gear=v.kind==="dropship"?dropshipGearState(v,operation):null;
   const im=transportFrame(v,art);if(!im)return false;
   const span=TRANSPORT_SPANS[v.kind],reduced=operation?.reduced;
   const running=v.kind==="apc"?apcRunningState(v,operation):null;
   g.save();g.translate(v.x,v.y);
+  if(gear)drawDropshipGear(g,v,gear);
   if(v.airborne){
-    // Ground footprint, kept below the hull and separate from its height.
-    g.save();g.translate(2,3.8);g.rotate(transportDirection(v.heading)*Math.PI/8);g.fillStyle="#0711166b";
-    g.beginPath();g.ellipse(0,0,11.8,4.55,0,0,Math.PI*2);g.fill();g.restore();
     plume(g,v,reduced?0:operation?.time??0,reduced);
   }
   if(running)drawApcRunning(g,v,running);
-  const lift=running?.heave??0;
+  const lift=running?.heave??gear?.lift??0;
   g.drawImage(im,-span/2,-span/(2*TRANSPORT_CAMERA.sine)-lift*TRANSPORT_CAMERA.heightScale,span,span/TRANSPORT_CAMERA.sine);
   if(v.airborne)engineMouths(g,v,operation?.time??0,reduced);
   if(v.flash>0)flash(g,v,reduced);

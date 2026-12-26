@@ -588,6 +588,9 @@ jobs:
           python3 scripts/validate_transport_views_v147.py
           python3 scripts/validate_transport_motion_v148.py
           python3 scripts/validate_civilian_views_v148.py
+          python3 scripts/validate_civilian_locomotion_v149.py
+          python3 scripts/validate_dropship_gear_v149.py
+          python3 scripts/validate_warrior_trauma_v149.py
 
       - name: Validate v1.28 film creature drafts and missing poses
         run: python3 scripts/validate_film_creatures_v128.py

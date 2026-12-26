@@ -2,6 +2,7 @@ import {loadRainSprites} from "./rain.mjs";
 import {WEAPON_DEFS, marineAimsAtTarget} from "./core.mjs";
 import {drawMarinePart,marineAppearanceId} from "./marine-appearance.mjs";
 import {drawMarineReload} from "./marine-reload-rig.mjs";
+import {civilianLocomotion} from "./civilian-views.mjs";
 export {drawMarineReload} from "./marine-reload-rig.mjs";
 export {drawMarinePart} from "./marine-appearance.mjs";
 
@@ -76,6 +77,10 @@ export function marineLayers(run) {
   const phase = backpedal ? (8 - frame) % 8 : frame;
   const sighted = p.cooldown > 0 && marineAimsAtTarget(run.weaponId);
   const counterSwing = walking && !sighted ? 0.045 * Math.sin(phase * Math.PI / 4) : 0;
+  if(walking&&marineAppearanceId(run).startsWith("nostromo_")){
+    const motion=civilianLocomotion(twist,frame);
+    if(motion)return {legs:motion.pose,torso,legAngle:p.marineHeading+motion.hipOffset,torsoAngle:p.marineHeading};
+  }
   return {legs: walking ? "walk_" + phase : "idle", torso, legAngle, torsoAngle:p.marineHeading + counterSwing};
 }
 
@@ -84,6 +89,7 @@ export function marineTorsoCellSize(pose) {
 }
 
 export function marineLegImage(sprites, pose, crewId) {
+  if(crewId?.startsWith("nostromo_")&&/^(strafe_left|strafe_right|backward)_[0-7]$/.test(pose))return sprites.legs["walk_"+pose.at(-1)];
   return sprites.crew?.[crewId + "_" + pose] ?? sprites.legs[pose];
 }
 

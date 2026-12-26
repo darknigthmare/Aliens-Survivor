@@ -4,6 +4,7 @@ import {marineLayers,marineLegImage,marineTorsoImage} from "./marine.mjs";
 import {disk,panel,rect,strut} from "./world-hardware-art.mjs";
 import {crewMotion} from "./world-crew-motion.mjs";
 import {magazine} from "./world-ammo.mjs";
+import {drawTeamReloadBody,drawTeamReloadFittings} from "./world-team-reload.mjs";
 const poses=new WeakMap(),TURN=Math.PI*2;
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const lerpAngle=(a,b,t)=>a+wrap(b-a)*Math.min(1,t);
@@ -223,7 +224,7 @@ function muzzle(g,rifle){
 }
 
 const ready=im=>im?.complete&&im.naturalWidth;
-function uniform(ctx,marine,layers,role,pose,pitch,sway,move){
+function uniform(ctx,marine,layers,role,pose,pitch,sway,move,reload){
   const step=marineLegImage(marine,layers.legs),base=marineTorsoImage(marine,layers.torso);
   // Pendant le chargement, conserver une couche prête puis passer au bon
   // pas ou à la bonne arme dès le décodage. Aucun pion à la place du corps.
@@ -261,7 +262,9 @@ function uniform(ctx,marine,layers,role,pose,pitch,sway,move){
   ctx.translate(tx,ty);
   ctx.rotate(.32*pose.down);
   if(ready(torso)){
-    if(move?.reload&&torso===base){
+    if(reload?.active&&torso===base){
+      ctx.save();ctx.scale(pixel,pixel);drawTeamReloadBody(ctx,torso,reload);ctx.restore();
+    }else if(move?.reload&&torso===base){
       ctx.save();ctx.scale(pixel,pixel);
       // Détourer uniquement l’avant-bras et le chargeur de l’image au repos.
       ctx.save();ctx.beginPath();
@@ -289,7 +292,7 @@ function uniform(ctx,marine,layers,role,pose,pitch,sway,move){
     strut(ctx,"#524931",.081,.29,-.21,.26,-.1,.29,.024);
     strut(ctx,"#ad9c78",.032,.38,-.22,.48,-.14,.49,-.07);
   }
-  if(role){ctx.scale(pixel,pixel);kit(ctx,role);}
+  if(role){ctx.scale(pixel,pixel);kit(ctx,role);if(reload)drawTeamReloadFittings(ctx,reload,torso===base&&ready(torso));}
   ctx.restore();
 }
 
@@ -300,7 +303,7 @@ export function drawRampMarine(ctx,marine,role,heading,stride){
   uniform(ctx,marine,layers,role,upright,0,0);
 }
 
-export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceScale=0){
+export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceScale=0,reload=null){
   const pose=crewPose(m,s,reduced),stride=m.stride%40;
   const armed=weaponId!=="unarmed"&&m.hp!==0;
   const move=m.role&&!reduced&&armed?crewMotion(m,s.time,pose.walk,magazine(s,m)):null;
@@ -325,7 +328,7 @@ export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceSc
   const phase=stride*TURN/40;
   const breath=reduced||pose.walk||pose.down>.05?0:.016*Math.sin(s.time*2.7+(m.role?.76:0));
   const pitch=move?move.pitch+breath:(fire?-.051:0)+(pose.walk?.033*Math.sin(phase*2):breath);
-  uniform(ctx,marine,layers,m.role,pose,pitch,move?move.sway:pose.walk?.042*Math.sin(phase):0,move);
+  uniform(ctx,marine,layers,m.role,pose,pitch,move?move.sway:pose.walk?.042*Math.sin(phase):0,move,reload);
   ctx.restore();
   return layers.torsoAngle;
 }

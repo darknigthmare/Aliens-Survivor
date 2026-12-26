@@ -1,0 +1,220 @@
+{
+  "version": "v1.49",
+  "classification": "original_squad_reload_adaptation",
+  "prototype_status": "verified_in_game_prototype",
+  "productionReady": false,
+  "artisticOneToOneCertified": false,
+  "baselineCommit": "3518da8f9b6c6c32337d9f12aa5fe5a18916df13",
+  "sourceImageFilesChanged": false,
+  "balanceChanged": false,
+  "saveFormatChanged": false,
+  "source": {
+    "path": "prototype/world-team-reload.mjs",
+    "sha256": "b254d929b7d419c140816807c62f86a72c8a9dfbca2ec8af90ce914a8a443e62"
+  },
+  "integration": [
+    {
+      "path": "prototype/world-team-art.mjs",
+      "sha256": "ec9d05d7676c7b88c9c1ba984bee1b503e73badfa83eca4e824f1a9e79ddcefb"
+    },
+    {
+      "path": "prototype/world-crew-art.mjs",
+      "sha256": "d6ca1f4da2e25065209f79d6f7d516ebe89154809f5a94846083788a52253e7a"
+    }
+  ],
+  "existingOriginalSources": [
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m41a.png",
+      "sha256": "140b7f9b621208fd226e960499d6dd6a22a80e5c444171c32931811213886de1"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/service_pistol.png",
+      "sha256": "b5798076499e266e9d11dd153f7fc656bad9bc6ec8f8d783024e9e76cda3607c"
+    }
+  ],
+  "existingMasters": [
+    "masters/colonial_marine_layer_rig.py",
+    "masters/marine_service_pistol_layers.py"
+  ],
+  "newExternalAssetsEmbedded": false,
+  "profiles": {
+    "marine": {
+      "weapon": "weapon_m41a",
+      "pouch": [
+        212,
+        250
+      ],
+      "times": [
+        0.14,
+        0.32,
+        0.49,
+        0.63,
+        0.84
+      ],
+      "cloth": "#696344"
+    },
+    "medic": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        206,
+        298
+      ],
+      "times": [
+        0.16,
+        0.35,
+        0.52,
+        0.65,
+        0.85
+      ],
+      "cloth": "#74694e"
+    },
+    "scout": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        211,
+        263
+      ],
+      "times": [
+        0.2,
+        0.37,
+        0.53,
+        0.66,
+        0.84
+      ],
+      "cloth": "#5d6448"
+    },
+    "engineer": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        208,
+        287
+      ],
+      "times": [
+        0.12,
+        0.31,
+        0.5,
+        0.67,
+        0.87
+      ],
+      "cloth": "#776248"
+    },
+    "synthetic": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        288,
+        279
+      ],
+      "times": [
+        0.1,
+        0.28,
+        0.45,
+        0.57,
+        0.79
+      ],
+      "cloth": "#73765b"
+    },
+    "pilot": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        215,
+        212
+      ],
+      "times": [
+        0.09,
+        0.27,
+        0.46,
+        0.61,
+        0.83
+      ],
+      "cloth": "#59634e"
+    }
+  },
+  "rig": {
+    "coordinateSpace": "512 px existing top-down torso frame; source shoulder armour and exact weapon pixels retained.",
+    "method": "Fixed 72/72 px projected two-bone arms, explicit bend side; independently drawn palms, fingers and magazines.",
+    "holdingShoulder": [
+      306,
+      216
+    ],
+    "workingShoulder": [
+      303,
+      281
+    ],
+    "stages": [
+      "grip",
+      "extract",
+      "stow empty",
+      "retrieve fresh",
+      "insert",
+      "return to aim"
+    ],
+    "weaponIdentity": "M41A for marine; service pistol for medic, scout, engineer, synthetic, pilot. Scout detector stowed while both hands reload.",
+    "limitedClock": "1 - magazine(s,m).reload / reloadTime(m); existing 120 ms recoil hold preserved.",
+    "classicClock": "Existing crewReload(m,s.time,null) shot-counter presentation; no new persisted counter.",
+    "reserves": "Read actual clip.spares. During fresh-magazine transfer, one spare moves into the hand/weapon; gameplay consumption remains at the existing reload completion. Classic mode displays no invented quantity.",
+    "reducedEffects": "Six fixed stage midpoints per role; true progress and combat timer unchanged.",
+    "interruptions": [
+      "down",
+      "aboard",
+      "stretcher carrier",
+      "stretcher patient",
+      "lost career member",
+      "classic mode toggle"
+    ],
+    "sourceMasks": "Two original torso sources; body and weapon composited once per source. Source images never changed.",
+    "cache": {
+      "entries": 2,
+      "surfacesPerEntry": 2,
+      "width": 512,
+      "height": 512,
+      "retainedPixelBytesEstimate": 4194304,
+      "qualification": "Bound on JS-retained compositing surfaces only; not a measurement of browser decoded-image cache, GPU, RSS or physical mobile memory."
+    }
+  },
+  "validation": {
+    "newNodeTests": 5,
+    "targetedNodeTestsPassed": 26,
+    "pairedStatesPerVersion": 156,
+    "temporalPosesPerRole": 6,
+    "directions": 8,
+    "scales": [
+      "native 56 px reference",
+      "3.5x temporal detail",
+      "2.2x directional detail"
+    ],
+    "browser": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "effectsModes": [
+      "standard",
+      "reduced"
+    ],
+    "actualUI": [
+      "six recruited roles",
+      "real remaining reload timers",
+      "pause stability",
+      "resume advances timers",
+      "save restoration",
+      "classic/limited round trip preserves actual reserves"
+    ],
+    "scripts": [
+      "scripts/test_team_reload_art_v149.cjs",
+      "scripts/test_team_reload_ui_v149.cjs"
+    ],
+    "cadenceEvidence": "Existing world-ammo and world-crew-motion tests at 30 and 60 Hz pass, including exact damage and reserve exhaustion."
+  },
+  "limits": [
+    "Original role-specific choreography, not a reconstruction of a film reload sequence.",
+    "Projected two-bone rig in existing painted body artwork, not a full anatomical 3D model.",
+    "Legacy classic-mode shot-counter gestures retain their existing non-persisted behaviour; limited-ammunition reload timers restore exactly.",
+    "No physical mobile-device, GPU-memory or artistic 1:1 certification."
+  ]
+}

@@ -48,7 +48,7 @@ test("airborne plumes and flashes remain finite, balanced and leave the save unc
     const art={transportViews:{dropship:{[names[i]]:{complete:true,naturalWidth:1024}}}},saved=JSON.stringify(v);
     for(const reduced of [false,true]){const g=context();drawVehicle(g.ctx,v,art,{time:27,reduced});g.balanced();assert.equal(g.calls.filter(c=>c[0]==="drawImage").length,1)}
     assert.equal(JSON.stringify(v),saved);
-    const p=projectTransport(v,0,0,3.45);assert.equal(Math.abs(p.x),0);assert.ok(Math.abs(p.y+3.45/Math.tan(55*Math.PI/180))<1e-10);
+    const p=projectTransport(v,0,0,3.45);assert.equal(Math.abs(p.x),0);assert.ok(Math.abs(p.y+(3.45+1.2)/Math.tan(55*Math.PI/180))<1e-10);
   }
 });
 

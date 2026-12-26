@@ -2,6 +2,8 @@
 
 **[Jouer en ligne](https://aliens-survivor-nine.vercel.app/)**
 
+**Prototype v1.49 — Appuis et impacts.** Les quatre tenues civiles du Nostromo gagnent des cycles propres au pas latéral et au recul. Les six rôles de l’escouade manipulent leurs chargeurs avec des bras articulés. Le train du Cheyenne se replie après la montée et se déploie avant le posé. Le Guerrier peut perdre un bras, une jambe ou sa queue sous un coup fatal balistique ; ses blessures s’inspectent dans la Galerie des créatures. [Commandes, preuves et limites](docs/bible/182_V149_APPUIS_ET_IMPACTS.md)
+
 **Prototype v1.48 — Roulage et rechargement.** L’APC et le Cheyenne passent à seize vues chacun. Les pneus et les suspensions de l’APC sont projetés séparément ; les quatre tenues civiles du Nostromo disposent de vrais volumes multivues. Les bras, les mains et les chargeurs du Betty et du Covenant suivent les étapes de recharge. Le ZIP hors ligne partage ses ressources entre les cinq pages. [Commandes, comparaisons et mesures](docs/bible/181_V148_ROULAGE_ET_RECHARGEMENT.md)
 
 **Prototype v1.47 — Angles, tenues et mouvement.** L’APC et le Cheyenne utilisent huit projections 3D chacun. Quatre tenues civiles du Nostromo accompagnent les nouvelles poses des armes d’Auriga et de Covenant. Les chutes du Guerrier passent à sept états et les couchettes gagnent leurs reflets et ombres. [Commandes, comparaisons et limites](docs/bible/180_V147_ANGLES_ET_MOUVEMENT.md)
@@ -26,7 +28,7 @@
 
 **Campagne · Hadley.** Dans le menu principal, choisissez **Campagne · Hadley** pour jouer les trois premières missions. Escortez un civil jusqu’à l’abri, dégagez le passage sud au Power Loader et défendez la liaison d’Opérations. La campagne utilise sa propre sauvegarde. **Tout équipier encore à terre en fin de sortie est perdu pour cette campagne.** [Guide des trois missions, ordres et entretien](docs/bible/170_V137_CAMPAGNE_SECOURS.md)
 
-**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.48.zip`. Décompressez toute l’archive en conservant le dossier **Ressources**, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne. L’option `--standalone` produit aussi une archive dont chaque page HTML contient ses propres ressources.
+**Jouer hors ligne avec le même profil sur les cinq pages.** Depuis la racine du dépôt, lancez `python3 scripts/package_offline.py dist/Aliens-Survivor-v1.49.zip`. Décompressez toute l’archive en conservant le dossier **Ressources**, puis exécutez `python3 Jouer.py` ou `py Jouer.py` sous Windows. Laissez le lanceur ouvert et utilisez toujours le même navigateur à l’adresse `http://127.0.0.1:8134/`. Le profil local est séparé du profil du site en ligne. L’option `--standalone` produit aussi une archive dont chaque page HTML contient ses propres ressources.
 
 **Solo · Escouade — Exploration libre.** Cette entrée conserve votre expédition de Hadley sans pertes définitives. Utilisez **E** pour recruter ou secourir, **R** pour donner des ordres et **H** à pied près d’un engin pour l’entretenir. [Commandes de base et première livraison en v1.36](docs/bible/169_V136_ESCOUADE_VEHICULES.md)
 

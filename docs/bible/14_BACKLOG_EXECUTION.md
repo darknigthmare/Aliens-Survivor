@@ -566,3 +566,16 @@ Le [guide du roulage et du rechargement](181_V148_ROULAGE_ET_RECHARGEMENT.md) d�
 | BL-COH-193 | Poids et mémoire hors ligne | Cinq pages et lanceur conservés, ressources partagées nommées par empreinte, mode autonome disponible | Comparaison du contenu témoin v1.47 mesurée ; session de dix minutes sur téléphones physiques encore ouverte |
 
 Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-roulage-et-rechargement) concernent la marche latérale des civils, les rechargements des six rôles, le train du Cheyenne, le démembrement du Guerrier et les mesures sur appareils physiques. Aucun ticket de ce lot ne certifie une fidélité 1:1 absolue ni une qualité AAA achevée.
+
+## Suivi v1.49
+
+Le [guide des appuis et des impacts](182_V149_APPUIS_ET_IMPACTS.md) suit les quatre priorités de production reprises de v1.48. La cinquième, les essais prolongés sur téléphones physiques, reste ouverte sous BL-COH-193.
+
+| Ticket | Sujet | Livrable intégré | État |
+| --- | --- | --- | --- |
+| BL-COH-194 | Marche latérale et recul F79 | Trois cycles, huit appuis et huit caps ; 192 nouvelles vues 3D de jambes partagées entre les quatre tenues | Rendu, appuis, visée indépendante et reprise F79 contrôlés ; chorégraphie et anatomie à homologuer |
+| BL-COH-195 | Rechargements des six rôles | Bras à deux segments, prises, chargeurs, réserves et gestes propres au Marine, médecin, éclaireur, ingénieur, synthétique et pilote | Minuteries réelles du mode limité, pause et reprise contrôlées ; cadence conservée, gestes originaux |
+| BL-COH-196 | Train d’atterrissage du Cheyenne | Seize coques sans train peint, quatre jambes et patins projetés, ombres de contact et repli sous la soute | Seize caps, sept phases, effets réduits et UI réelle contrôlés ; reprise canonique, cinématique interprétée |
+| BL-COH-197 | Impacts et démembrement du Guerrier | Cinq séparations, sept poses, huit caps et 400 rendus 3D regroupés dans 48 atlas ; galerie dédiée | Coup fatal balistique admissible, champs `sever` validés et sauvegardés ; dégâts, XP et flaques conservés, anatomie à homologuer |
+
+Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-appuis-et-impacts) portent sur les interactions des civils, les transitions des équipiers, la rampe du Cheyenne, les réactions non fatales du Guerrier et un banc prolongé automatisé. Le contrôle des fichiers, des horloges et des caches ne constitue pas une certification artistique 1:1 ni une validation AAA globale.
