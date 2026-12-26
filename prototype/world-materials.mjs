@@ -1,6 +1,7 @@
 // ORI — four 627 px cells. Keep a 5 px gutter inside each cell so filtering
 // never samples a neighbouring material. Pitches and anchor points are metres.
 import {rect,disk,strut,panel} from "./world-hardware-art.mjs";
+import {drawRoomDeck,drawRoomWall} from "./world-room-art.mjs";
 const cells={water:[0,0],shale:[1,0],manifold:[0,1],walkway:[1,1]};
 const patterns=new WeakMap();
 export const loadSurfaces=()=>{
@@ -193,7 +194,7 @@ export function drawConduit(ctx,atlas,kind,box){
   ctx.restore();
 }
 
-export function drawBulkhead(ctx,atlas,box,tone){
+export function drawBulkhead(ctx,atlas,box,tone,zoneId){
   const [x,y,w,h]=box;
   rect(ctx,"#060b0fad",x+.12,y+.23,w+.08,h+.07);
   rect(ctx,"#060f197a",x+.21,y+.42,w+.14,h+.09);
@@ -211,6 +212,7 @@ export function drawBulkhead(ctx,atlas,box,tone){
     rect(ctx,"#101a1f",0,j,len,.1);
     rect(ctx,j?"#64726d":"#a6b0a7",0,j+.01,len,.04);
   }
+  drawRoomWall(ctx,zoneId,len,d);
   if(len>1.3){
     for(const k of [.05,len-.38]){
       panel(ctx,"#39474c",k,.015,.33,d-.03,.055);
@@ -387,6 +389,7 @@ const blocks={"block-a":"A","block-b":"B","block-c":"C","block-d":"D","block-e":
 export function drawDeck(ctx,atlas,z,c){
   const tint=deckTone(z);
   rect(ctx,z.theme==="medical"?"#08292f5c":"#07172760",c.x,c.y,c.w,c.h);
+  drawRoomDeck(ctx,z,c,(x,y,w,h)=>paintSurface(ctx,atlas,"walkway",[x,y,w,h],3.5));
   if(blocks[z.id]){
     // The first pairs of landmarks are defined by the room entrances.
     const rows=z.landmarks.filter(m=>m.x===z.w*.25);

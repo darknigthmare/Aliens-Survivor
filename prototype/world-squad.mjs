@@ -2,6 +2,7 @@
 // monde d’expédition, délais en secondes de simulation. Aucun tirage aléatoire.
 import {blocked,clearSight,getZone} from "./world-engine.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
+import {recordCrewShot} from "./world-crew-motion.mjs";
 import {VEHICLE_TYPES,vehicleDistance,LOADER_LOAD} from "./world-vehicles.mjs";
 import {freightBlocked} from "./world-freight.mjs";
 import {roles,squadMembers,advanceBonds,bondStatus,helped,specialistAid,supportsSpecialists} from "./world-specialists.mjs";
@@ -563,6 +564,7 @@ function engage(s,zone,m,role,contacts){
   m.aimX=e.x;m.aimY=e.y;m.shotAt=s.time;
   m.cooldown=role.cooldown*(order==="cover"?.78:1)*(veteran(s,m)&&m.role==="marine"?.75:1)*
     (bond.active&&bond.score>=60?.9:1)*(state==="inspired"&&bond.active?.95:1);
+  recordCrewShot(m);
   damageWorldContact(s,nearest,injured(s,m)?Math.round(role.damage*.75):role.damage);
 }
 

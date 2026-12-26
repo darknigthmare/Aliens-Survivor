@@ -54,14 +54,9 @@ function drawMember(ctx,m,s,marine,scale,reduced){
   const b=s.stretcher,porter=b?.carriers.includes(m.id)&&
     (b.phase==="stabilize"||b.phase==="carry"||b.phase==="handoff");
   const age=s.time-m.shotAt;
-  const firing=!down&&!porter&&age>=0&&age<.08;
   const weaponId=down||porter?"unarmed":m.role==="marine"?"weapon_m41a":
     m.role==="scout" && age>.35?"weapon_motion_tracker":"weapon_pistol";
   ctx.save();ctx.translate(m.x,m.y);
-  if(firing && !reduced){
-    ctx.strokeStyle="#b6e4ffb0";ctx.lineWidth=1.1/scale;
-    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(m.aimX-m.x,m.aimY-m.y);ctx.stroke();
-  }
   ctx.beginPath();ctx.ellipse(.08,.14,.67,.47,m.heading,0,TURN);ctx.fillStyle="#040e1396";ctx.fill();
   if(!m.recruited||down||hit){
     const r=1+(reduced?0:.06*Math.sin(s.time*3));
@@ -74,7 +69,7 @@ function drawMember(ctx,m,s,marine,scale,reduced){
     ctx.lineWidth=3.5/scale;ctx.strokeStyle="#071316ae";ctx.stroke();
     ctx.lineWidth=1.5/scale;ctx.strokeStyle=c;ctx.stroke();
   }
-  const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced);
+  const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced,scale);
   if(porter)drawGrip(ctx,b,m,heading,reduced);
   ctx.restore();
 }

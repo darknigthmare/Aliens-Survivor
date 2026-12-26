@@ -1,6 +1,8 @@
 # Index de la bible
 
-**Version v1.42.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.43.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[Gestes et terrain](176_V143_GESTES_ET_TERRAIN.md) · [Contrôles BL-COH-164 à 168](14_BACKLOG_EXECUTION.md#suivi-v143)
 
 [Matières et sprites](175_V142_MATIERES_ET_SPRITES.md) · [Contrôles visuels BL-COH-159 à 163](14_BACKLOG_EXECUTION.md#suivi-v142)
 
@@ -230,3 +232,5 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [174 — v1.41 · Interventions de Hadley, évacuation, itinéraires et logements](174_V141_INTERVENTIONS_DE_HADLEY.md)
 
 - [175 — v1.42 · Matières et sprites de Survie et d’Expéditions](175_V142_MATIERES_ET_SPRITES.md)
+
+- [176 — v1.43 · Gestes d’escouade, intérieurs, traces, secours et fluidité](176_V143_GESTES_ET_TERRAIN.md)

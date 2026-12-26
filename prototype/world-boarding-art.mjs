@@ -33,7 +33,18 @@ export function boardingGate(v,ground){
 function change(s,h,v,enter){
   const end=enter?h.player:s.player;
   const gate=boardingGate(v,end),riders=new Map();
+  // La civière et son patient forment un seul colis. Seul le bout du trajet
+  // à terre est fixe. Le seuil continue de suivre la coque mobile.
+  const b=s.stretcher;
+  const medical=b?.patient&&b.patient===h.patient&&(enter?b.phase==="aboard":h.aboard);
+  let litter;
+  if(medical){
+    const {x,y,heading}=enter?h.litter:b,own=boardingGate(v,{x,y});
+    const adjacent=Math.hypot(own.x-gate.x,own.y-gate.y)<1.9;
+    litter={x,y,heading,patient:b.patient,gate:adjacent?gate:own};
+  }
   for(const [person,at] of h.people){
+    if(b?.patient&&person.id===b.patient)continue;
     if(at.zone!==s.zone||person.zone!==s.zone||at.aboard===person.aboard||person.aboard!==enter)continue;
     const position=enter?at:person;
     const own=boardingGate(v,position);
@@ -42,7 +53,7 @@ function change(s,h,v,enter){
     const entry=v.kind!=="loader"&&Math.cos(own.angle-gate.angle)<.5?own:gate;
     riders.set(person,{x:position.x,y:position.y,gate:entry});
   }
-  return {v,enter,gate,riders,x:end.x,y:end.y,from:h.camera,start:s.time,duration:enter?.58:.48};
+  return {v,enter,gate,riders,litter,x:end.x,y:end.y,from:h.camera,start:s.time,duration:litter?.91:enter?.58:.48};
 }
 export function boardingFrame(s,c,reduced=false){
   let h=observations.get(s);
@@ -59,13 +70,20 @@ export function boardingFrame(s,c,reduced=false){
     h.transition=v&&v.zone===s.zone?change(s,h,v,enter):null;
   }
   h.seat=s.seat;h.time=s.time;h.player.x=s.player.x;h.player.y=s.player.y;
+  h.patient=s.stretcher?.patient;
+  h.aboard=s.stretcher?.phase==="aboard";
+  if(h.patient&&!h.aboard){
+    const {x,y,heading}=s.stretcher;
+    h.litter??={};Object.assign(h.litter,{x,y,heading});
+  }
   for(const m of s.squad?.members??[])remember(h,m);
   for(const p of s.civilians??[])remember(h,p);
   let tr=h.transition;
   if(tr){
     const t=(s.time-tr.start)/tr.duration;
     // Le tir ou le déplacement à pied reprend la priorité immédiatement.
-    if(t>=1||tr.v.airborne||Math.abs(tr.v.speed)>3||s.shotAt>tr.start||!tr.enter&&s.player.moving){
+    if(t>=1||tr.v.airborne||Math.abs(tr.v.speed)>3||s.shotAt>tr.start||!tr.enter&&s.player.moving||
+       tr.litter&&tr.litter.patient!==h.patient){
       h.transition=tr=null;
     }else{
       tr.t=t;tr.open=ease(t*4)*ease((1-t)*5);
@@ -115,6 +133,22 @@ export function rampPose(x,y,normal,t,enter){
     heading:Math.atan2(dy,dx)+(enter?0:Math.PI)};
 }
 
+// Position relative au seuil, axe x vers la rampe et y le long du flanc.
+// La coque masque la portion déjà engagée, sans faire varier l'échelle.
+export function litterOnRamp(tr){
+  const {v,t,enter,litter:b}=tr,{gate}=b;
+  const c=Math.cos(v.heading),d=Math.sin(v.heading);
+  const x=v.x+gate.x*c-gate.y*d,y=v.y+gate.x*d+gate.y*c;
+  const a=v.heading+gate.angle,u=Math.cos(a),w=Math.sin(a);
+  const dx=b.x-x,dy=b.y-y,angle=b.heading-a;
+  const phase=enter?t:1-t;
+  const k=ease((phase-.05)/.79);
+  const pose=rampPose(dx*u+dy*w,dy*u-dx*w,0,k,enter);
+  const turn=Math.atan2(Math.sin(Math.PI-angle),Math.cos(Math.PI-angle));
+  return {x,y,a,along:pose.x-1.42*ease((phase-.58)/.32),across:pose.y,
+    heading:angle+turn*ease(k*1.65)};
+}
+
 function passenger(ctx,marine,p,target,progress,lead=false){
   const {x,y}=p;
   const alpha=1-ease((progress-.64)/.31);
@@ -142,6 +176,12 @@ export function drawBoarding(ctx,tr,marine){
   const x=v.x+gate.x*c-gate.y*d,y=v.y+gate.x*d+gate.y*c;
   ctx.save();ctx.translate(x,y);
   if(tr.open>.01)threshold(ctx,tr,v.heading+gate.angle);
+  if(tr.litter&&tr.litter.gate!==gate&&tr.open>.01){
+    const g=tr.litter.gate,dx=g.x-gate.x,dy=g.y-gate.y;
+    ctx.save();ctx.translate(dx*c-dy*d,dx*d+dy*c);
+    threshold(ctx,tr,v.heading+g.angle);
+    ctx.restore();
+  }
   const interval=.35/Math.max(1,tr.riders.size-1);
   let i=0;
   for(const [person,at] of tr.riders){
@@ -153,7 +193,18 @@ export function drawBoarding(ctx,tr,marine){
     passenger(ctx,marine,{x:at.x-x-rx,y:at.y-y-ry,person,gate:at.gate},tr,enter?time:1-time);
     ctx.restore();
   }
-  const phase=(t-.1)/.83;
-  passenger(ctx,marine,{x:tr.x-x,y:tr.y-y},tr,enter?phase:1-phase,true);
+  if(tr.litter?.gate===gate){
+    // Au même accès, accompagner le rail depuis le pied du brancard.
+    // À la descente, le joueur sort en premier et tire la civière.
+    const phase=enter?t:1-t,pose=litterOnRamp(tr);
+    const along=Math.max(1.64,pose.along+1.67),side=pose.across;
+    const a=pose.a,k=ease(phase/.25);
+    const at={x:mix(tr.x-x,along*Math.cos(a)-side*Math.sin(a),k),
+      y:mix(tr.y-y,along*Math.sin(a)+side*Math.cos(a),k)};
+    passenger(ctx,marine,at,tr,(phase-.58)/.4,true);
+  }else{
+    const phase=(t-.1)/.83;
+    passenger(ctx,marine,{x:tr.x-x,y:tr.y-y},tr,enter?phase:1-phase,true);
+  }
   ctx.restore();
 }

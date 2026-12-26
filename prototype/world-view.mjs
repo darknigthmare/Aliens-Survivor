@@ -55,16 +55,31 @@ prepareOfflineNavigation(()=>{
   return results;
 });
 prepareFieldAudio();
-import {frameHistory,frameReport,fieldDensity,LIGHT_KEY} from "./expedition-performance.mjs";
+import {frameHistory,frameReport,fieldDensity,fieldProfiles,profileLabels,LIGHT_KEY} from "./expedition-performance.mjs";
 const worlds=[hadley,hadleyHorde,...otherWorlds], $=id=>document.getElementById(id);
-const pacing=frameHistory();
+const pacing=frameHistory(),profiles=fieldProfiles();
 let lightCanvas=false;
 try{lightCanvas=localStorage.getItem(LIGHT_KEY)==="1";}catch{}
 function showPacing(){
   $("frame-report").textContent=frameReport(pacing.read());
   $("light-canvas").checked=lightCanvas;
+  const rows=$("frame-rows");
+  rows.replaceChildren();
+  for(const {key,samples} of profiles.compare()){
+    const row=rows.insertRow(),title=document.createElement("th");
+    title.scope="row";title.textContent=profileLabels[key];row.append(title);
+    for(const reading of samples){
+      const cell=row.insertCell();
+      if(!reading){cell.textContent="—";continue;}
+      const rate=document.createElement("strong"),duration=document.createElement("small");
+      rate.textContent=Math.round(reading.fps)+" i/s";
+      duration.textContent=Math.round(reading.ms/1000)+" s";
+      cell.append(rate,Math.ceil(reading.p95)+" ms",duration);
+    }
+  }
+  $("frame-comparison").hidden=!rows.childElementCount;
 }
-$("frame-clear").onclick=()=>{pacing.reset();showPacing();};
+$("frame-clear").onclick=()=>{pacing.reset();profiles.reset();showPacing();};
 $("light-canvas").onchange=e=>{
   lightCanvas=e.target.checked;
   try{localStorage.setItem(LIGHT_KEY,lightCanvas?"1":"0");}
@@ -80,7 +95,7 @@ const campaignMode=firstWorld===hadley&&query.get("campagne")==="1";
 const careerUI=careerConsole(careerAction);
 const baseUI=commandConsole(commitBase);
 let awaitingLaunch=false;
-const screen=$("screen"),ctx=screen.getContext("2d"),keys=new Set(),touches=new Map(),art=loadWorldArt(firstWorld);
+const screen=$("screen"),ctx=screen.getContext("2d",{alpha:false}),keys=new Set(),touches=new Map(),art=loadWorldArt(firstWorld);
 const pauseMenu=$("field-pause");
 const squadPanel=$("squad-panel");
 const standardCommands=$("field-commands").textContent;
@@ -217,7 +232,7 @@ function persist(report=false){
   }
 }
 function load(worldNext,reset=false,reload=false){
-  pacing.reset();
+  pacing.reset();profiles.reset();
   if(campaignMode&&worldNext!==hadley)return false;
   profile=accessProfile();
   const saved=savedWorld(worldNext),gate=worldGate(worldNext,reset?null:saved.run);
@@ -923,7 +938,7 @@ function openPause(){
   if(squadPanel.open)closeSquad();
   closeOffers();
   paused=true;clearInputs();acc=0;
-  pacing.suspend();showPacing();
+  pacing.suspend();profiles.suspend();showPacing();
   $("pause-feedback").textContent="";
   for(const panel of pauseMenu.querySelectorAll("details"))panel.open=false;
   refreshOptions();
@@ -958,7 +973,7 @@ function saveOption(key,value){
   refreshOptions();
 }
 $("volume").oninput=e=>saveOption("as-volume",String(Number(e.target.value)/100));
-$("reduced").onchange=e=>{saveOption("as-reduced-fx",e.target.checked?"1":"0");pacing.reset();showPacing();};
+$("reduced").onchange=e=>{saveOption("as-reduced-fx",e.target.checked?"1":"0");pacing.reset();profiles.reset();showPacing();};
 $("radio-voice").onchange=e=>saveOption("as-radio-voice",e.target.checked?"1":"0");
 bindFullscreen($("fullscreen"));
 let chartView,drag=null,ignoreClick=false,assignment=null;
@@ -1263,7 +1278,7 @@ addEventListener("storage",event=>{
   if(event.key===null||event.key===PROFILE_KEY||event.key===PROFILE_BACKUP_KEY){checkWorldAccess();hud();}
 });
 for(const name of ["focus","pageshow"])addEventListener(name,()=>{checkWorldAccess();hud();});
-document.addEventListener("visibilitychange",()=>{pacing.suspend();clearInputs();if(document.hidden){persist();acc=0;}});
+document.addEventListener("visibilitychange",()=>{pacing.suspend();profiles.suspend();clearInputs();if(document.hidden){persist();acc=0;}});
 function pollFieldPad(){
   fieldPad=readExpeditionPad();
   if(!fieldPad){padInUse=false;return;}
@@ -1364,12 +1379,15 @@ function frame(now){
    if(phase==="transferring" && s.operations.phase==="complete"){
      destinations();note("Plan d’Opérations transmis. Coordonnées enregistrées.");persist();
    }
- }else {acc=0;pacing.suspend();}
+ }else {acc=0;pacing.suspend();profiles.suspend();}
  fieldBed(live,getZone(world,s.zone).exterior,world.id==="renaissance"?"renaissanceAir":getZone(world,s.zone).airWells?"aurigaFlooded":undefined);
  // A suspended world only needs an occasional repaint for resizing and pending textures.
  if(!document.hidden && (live || now-lastPaint>=350)){
-   const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction());lastPaint=now;
-   if(live)pacing.sample(now,screen.width,screen.height);
+   const [context,w,h]=size(screen);camera=drawScene(context,w,h,world,s,art,direction(),lightCanvas);lastPaint=now;
+   if(live){
+     pacing.sample(now,screen.width,screen.height);
+     profiles.sample(now,s,w,h,devicePixelRatio,lightCanvas);
+   }
  }
  if(now-lastHud>150){hud();if($("radar").offsetWidth)chartOn($("radar"),getZone(world,s.zone));lastHud=now;}
  if(now-lastSave>6000&&!document.hidden){persist();lastSave=now;}

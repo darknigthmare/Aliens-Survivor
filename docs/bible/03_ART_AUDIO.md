@@ -2,6 +2,8 @@
 
 ## Direction artistique
 
+La [revue v1.43](176_V143_GESTES_ET_TERRAIN.md) détaille les poses sur les six équipements, le mobilier de cinq plans, les contacts au sol et les raccords du brancard. Les gestes et les effets sont dessinés en jeu, à partir des états de l’expédition. Le [registre](../../data/prototype-v143.json) sépare les contrôles de rendu et les vérifications artistiques restantes.
+
 La [revue v1.42 des matières et des sprites](175_V142_MATIERES_ET_SPRITES.md) décrit les cadres sources, les créations originales et la méthode de comparaison sur les deux moteurs. Les [coordonnées du nouvel atlas](../../data/prototype-v142.json) restent exprimées en pixels. Les volumes, les passages et les points d’interaction d’Expéditions restent en mètres.
 
 - Film SF-horreur : métal peint, condensation, plastique militaire, béton industriel, résine du nid, vapeur, pluie, gyrophares, lumière utilitaire et ombres.

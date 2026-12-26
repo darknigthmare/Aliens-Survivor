@@ -74,7 +74,11 @@ test("les traces s’estompent, sont bornées et se réinitialisent aux changeme
   const v={kind:"apc",x:0,y:0,heading:1.25};
   const prints=vehicleWake(v,0);
   for(let i=1;i<=200;i++){v.x+=.45;vehicleWake(v,i*.01);}
-  assert.equal(prints.length,34);assert.equal(prints.at(-1).x,v.x);
+  assert.equal(prints.length,34);
+  // Le milieu des traces suit désormais le train arrière, à 3,08 m du pivot.
+  const wheel=prints.at(-1);
+  assert.ok(Math.abs((wheel.x+wheel.other.x)/2-v.x+3.08*Math.cos(v.heading))<1e-8);
+  assert.ok(Math.abs((wheel.y+wheel.other.y)/2-v.y+3.08*Math.sin(v.heading))<1e-8);
   assert.equal(vehicleWake(v,4.9).length,0);
   v.x+=.5;assert.equal(vehicleWake(v,5).length,1);
   v.x+=30;assert.equal(vehicleWake(v,5.1).length,0);

@@ -23,6 +23,7 @@ import {worksLoad} from "./world-works.mjs";
 import {drawMedevac} from "./world-medevac-art.mjs";
 import {drawFrontier} from "./world-frontier-art.mjs";
 import {crewShadow,drawRunningLights,drawVehicleGround,drawWetGround,shadowSource} from "./world-storm-art.mjs";
+import {drawTrails} from "./world-imprints.mjs";
 import {drawRecovery,drawRecoveryMap} from "./world-recovery.mjs";
 import {drawIncident,drawIncidentMap} from "./world-incident-art.mjs";
 import {updateSpatialAudio} from "./world-space-audio.mjs";
@@ -286,7 +287,7 @@ function enemy(ctx,e,state,art,i){
   ctx.restore();
 }
 
-export function drawScene(ctx,width,height,world,s,art,destination){
+export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=false){
   if(world.id==="renaissance" && !art.renaissance) loadRenaissanceArt(art);
   if((world.site??world.id)==="hadley"&&!art.tiles.wetScree)loadHadleyArt(art);
   if(world.survey && !art.tiles.lv223_scree)loadSurveyArt(art);
@@ -294,12 +295,15 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(!world.unarmed && !world.survey && !art.marine)loadMarineWorldArt(art);
   const zone=getZone(world,s.zone),c=cameraFor(zone,s,width,height),v=activeVehicle(s);
   const sky=(world.site??world.id)==="hadley"?hadleyWeather(s.time,refreshFieldSettings()):null;
+  if(sky)sky.light=lightCanvas;
   const transition=sky?boardingFrame(s,c,sky.reduced):null;
   const scenery=sky?sceneryFor(zone,c):zone;
   const radioSent=sky&&updateRadio(s);
   if(sky)updateSpatialAudio(s,zone,sky);
   if(zone.theme==="hive")art.hive??=loadHiveModules();
-  ctx.fillStyle="#0c1416";ctx.fillRect(0,0,width,height);
+  if(c.x<0||c.y<0||c.x+c.w>zone.w||c.y+c.h>zone.h){
+    ctx.fillStyle="#0c1416";ctx.fillRect(0,0,width,height);
+  }
   ctx.save();ctx.scale(c.scale,c.scale);ctx.translate(-c.x,-c.y);
   ctx.beginPath();ctx.rect(0,0,zone.w,zone.h);ctx.clip();
   const alien=zone.theme==="derelict"||zone.theme==="hive";
@@ -333,11 +337,12 @@ export function drawScene(ctx,width,height,world,s,art,destination){
       const [x,y,w,h]=rect;
       if(!visible(x+w/2,y+h/2,w+1,h+1,c))continue;
       if(zone.id==="block-a"&&zone.props.some(p=>p.kind==="bunk"&&p.x===x+w/2&&p.y===y+h/2))continue;
-      drawBulkhead(ctx,art.surfaces,rect,deckTone(zone));
+      drawBulkhead(ctx,art.surfaces,rect,deckTone(zone),zone.id);
     }
   }
   if(transition||!cacheable||!cachedGround(ctx,art,zone,drawGround))drawGround(ctx,c,scenery);
   if(sky&&zone.exterior)drawWetGround(ctx,scenery,c,sky);
+  if(zone.exterior&&industrial)drawTrails(ctx,s,zone,c,sky??{rain:0,reduced:refreshFieldSettings(),light:lightCanvas},transition);
   if(coast?.edges.length)drawShore(ctx,coast.edges,c,refreshFieldSettings()?0:s.time);
   if(!deck)for(const rect of scenery.walls){
     if(zone.scenicWalls?.has(rect)||coast?.walls.has(rect))continue;
@@ -479,7 +484,7 @@ export function drawScene(ctx,width,height,world,s,art,destination){
   if(s.recovery)drawRecovery(ctx,world,s,zone,c,refreshFieldSettings());
   if(transition)drawBoarding(ctx,transition,art.marine);
   if(s.civilians)drawCivilians(ctx,world,s,zone,c,refreshFieldSettings(),transition);
-  if(s.stretcher)drawStretcher(ctx,s,c);
+  if(s.stretcher)drawStretcher(ctx,s,c,sky.reduced,transition);
   if(s.squad)drawSquad(ctx,s,zone,c,art.marine,refreshFieldSettings(),transition,light);
   if(!v&&!transition){
     const p=s.player;

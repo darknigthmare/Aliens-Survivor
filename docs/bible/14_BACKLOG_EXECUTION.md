@@ -481,4 +481,18 @@ Les [preuves et limites](175_V142_MATIERES_ET_SPRITES.md) portent sur les ressou
 | BL-COH-162 | Véhicules et charges | Inspecter les 64 vues de l’APC, de la navette, du Loader, de l’escorte, de l’évacuation et des trois charges | Prototype testé |
 | BL-COH-163 | Survie | Contrôler 19 familles d’accessoires, les sols de six secteurs, les tirs, les caisses et le transport. Comparer les captures du Web et du HTML autonome | Prototype testé |
 
-Les [cinq priorités suivantes](05_ROADMAP.md#cinq-priorités-visuelles-proposées) restent proposées.
+Les [cinq priorités visuelles](05_ROADMAP.md#cinq-priorités-visuelles-proposées) sont suivies ci-dessous.
+
+## Suivi v1.43
+
+Le [chapitre 176](176_V143_GESTES_ET_TERRAIN.md) précise les scénarios, les limites et la méthode de mesure.
+
+| Ticket | Lot | Vérification | État |
+| --- | --- | --- | --- |
+| BL-COH-164 | Gestes | Six rôles, huit instants et huit caps. Vérifier le suivi du tir, les mains et la reprise du mouvement | Prototype testé |
+| BL-COH-165 | Intérieurs | Trois blocs de logements, le secteur médical et la fonderie. Contrôler 44 ouvertures, sept axes et les sorties avec le gabarit d’une civière | Prototype testé |
+| BL-COH-166 | Terrain | Vérifier les traces à quatre cadences, les deux pneus, les flaques au zoom et les interruptions | Prototype testé |
+| BL-COH-167 | Secours | Contrôler les sangles, le masque, l’embarquement et la dépose interrompue en APC et navette | Prototype testé |
+| BL-COH-168 | Fluidité | Comparer les deux profils en convoi et en extraction. Refaire une séance longue avec suivi de chauffe sur Android et iOS | En cours, navigateur testé |
+
+Les [cinq priorités proposées pour la suite](05_ROADMAP.md#cinq-priorités-proposées-pour-la-suite) restent ouvertes.

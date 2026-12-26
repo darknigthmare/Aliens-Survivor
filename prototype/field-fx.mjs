@@ -213,7 +213,7 @@ export function drawHadleyRain(ctx, camera, time, sky) {
   if (refreshFieldSettings()) return;
   const {x,y,w,h,scale} = camera, width=w*scale, height=h*scale;
   const rain=sky?.rain??.5,drift=sky?.drift??time*64,angle=(sky?.velocity??64)/207;
-  const wrap=(v,m)=>((v%m)+m)%m, n=Math.min(156,Math.ceil(width*height/3400));
+  const wrap=(v,m)=>((v%m)+m)%m, n=Math.min(sky?.light?78:156,Math.ceil(width*height/(sky?.light?6100:3400)));
   ctx.save(); ctx.translate(x,y);ctx.scale(1/scale,1/scale);
   for(let layer=0;layer<2;layer++){
     ctx.lineWidth=layer?1:.75;

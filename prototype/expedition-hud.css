@@ -107,6 +107,12 @@ details p { padding-bottom: .7rem; }
 #frame-report { display:block; white-space:pre-line; padding:.7rem; margin:.2rem 0 .6rem; color:#bfead5; background:#0b201f; font:.85rem/1.65 var(--mono); border-left:2px solid #79b99e; }
 #performance-panel p { color:#b6cac4; font-size:.84rem; line-height:1.45; }
 #performance-panel .check { margin-bottom:.55rem; }
+#frame-comparison table { table-layout:fixed; width:100%; border-collapse:collapse; font: .78rem/1.45 var(--mono); margin-bottom:.55rem; }
+#frame-comparison caption { color:var(--signal); text-align:left; font-size:.84rem; padding:.45rem 0; }
+#frame-comparison :is(td,th) { text-align:right; padding:.38rem .2rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+#frame-comparison th:first-child { text-align:left; font-family:system-ui,sans-serif; }
+#frame-comparison :is(small,strong) { display:block; font-size:.8rem; color:#b6cac4; }
+#frame-comparison strong { color:#b7f5d6; font-size:.93rem; }
 #frame-clear { margin-bottom:.8rem; }
 .setting, .check { display: flex; align-items: center; color: var(--ice); font-size: .88rem; }
 .check { gap: .4em; margin: .55rem 0; }

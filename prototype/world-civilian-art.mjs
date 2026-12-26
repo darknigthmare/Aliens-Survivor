@@ -129,6 +129,7 @@ export function drawWorker(g,id,p,reduced=false,wave=0,injured=false){
   const [coat,seam,skin,hair,gear]=workwear[id];
   const down=p.state==="down",walking=!down&&!reduced&&p.moving;
   const phase=walking?p.stride*TURN/40:0,step=Math.sin(phase);
+  const breath=down&&!reduced?p.breath??0:0;
   g.save();g.rotate(p.heading);g.scale(.01,.01);
   g.lineCap="round";g.lineJoin="round";
   g.beginPath();g.ellipse(6,7,down?85:55,42,0,0,TURN);g.fillStyle="#030c11a3";g.fill();
@@ -142,15 +143,15 @@ export function drawWorker(g,id,p,reduced=false,wave=0,injured=false){
     strut(g,INK,18,boot,side*18,boot+(down?-8:14),side*20);
     strut(g,"#676051",7,boot+1,side*18-3,boot+(down?-6:10),side*20-3);
   }
-  g.translate(down?11:0,0);g.rotate(down?.12:-.085*step);
+  g.translate(down?11+breath*1.6:0,0);g.rotate(down?.12+breath*.033:-.085*step);
   for(const side of [-1,1]){
     const signal=!down&&!injured&&side===1&&wave>0;
     const guard=injured&&side<0;
-    const shoulder=side*26;
+    const shoulder=side*(26+breath*1.5);
     const ex=down?-3:signal?18:guard?18:-6-side*step*17;
     const ey=side*(down?43:signal?44:38);
     const hx=down?(side>0?24:-26):signal?38+wave*13:guard?28:22-side*step*30;
-    const hy=side*(down?36:signal?39+wave*18:guard?13:40-3*step);
+    const hy=side*(down?36-breath*5:signal?39+wave*18:guard?13:40-3*step);
     strut(g,INK,22,5,shoulder,ex,ey,hx,hy);
     strut(g,seam,16,5,shoulder,ex,ey,hx,hy);
     strut(g,coat,12,6,shoulder,ex,ey-2,hx,hy-2);

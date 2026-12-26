@@ -33,8 +33,20 @@ export function drawMedevac(ctx,s,c,reduced=false){
   for(let i=1;i<5;i++)rect(ctx,"#0a1a1f",.39,.48-.192*i,.23,.035);
   const fraction=s.medevac.elapsed/3;
   if(fraction>0){
-    rect(ctx,"#102324",-1,.84,2,.19);
-    rect(ctx,"#ddffcf",-1,.84,2*fraction,.19);
+    // Deux verrous rétractables au début de la remise. Les trois segments
+    // restent lisibles à distance, y compris si l’immobilisation est rompue.
+    const opening=reduced?1:Math.min(1,fraction*4);
+    for(const side of [-1,1]){
+      const x=side*(.98+.37*opening);
+      panel(ctx,"#4f6260",x-.145,-.63,.29,1.26,.056);
+      rect(ctx,"#b5ffdf",x-.078,-.44,.156,.88);
+    }
+    rect(ctx,"#102324",-1.38,.85,2.76,.39);
+    for(let i=0;i<3;i++){
+      const x=-1.31+i*.9;
+      rect(ctx,"#536962",x,.92,.82,.24);
+      rect(ctx,"#ddffcf",x,.92,.82*Math.min(1,Math.max(0,fraction*3-i)),.24);
+    }
   }
   if(!reduced)ctx.globalAlpha*=.78+.22*Math.sin(s.time*4);
   rect(ctx,tone,-.52,-.8,1.04,.1);

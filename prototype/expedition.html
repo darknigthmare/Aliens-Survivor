@@ -349,8 +349,16 @@
         <summary>Fluidité de l’appareil</summary>
         <output id="frame-report" aria-live="polite"></output>
         <label class="check"><input id="light-canvas" type="checkbox"> Résolution allégée</label>
-        <p>Sur les écrans haute densité, cette option réduit la résolution du terrain. Le plan et les jauges gardent leur précision.</p>
-        <p>Mesures locales sur les 30 dernières secondes actives. Changez de réglage puis rejouez le même trajet pour comparer.</p>
+        <p>Allège la pluie et la brume et limite le terrain à un pixel par point d’écran. Le plan et les jauges gardent leur précision.</p>
+        <div id="frame-comparison" hidden>
+          <table>
+            <caption>Comparatif du secteur</caption>
+            <thead><tr><th scope="col">Activité</th><th scope="col">Standard</th><th scope="col">Allégé</th></tr></thead>
+            <tbody id="frame-rows"></tbody>
+          </table>
+          <p>Chaque case indique la cadence moyenne, le délai sous lequel passent 95 % des images et le temps mesuré.</p>
+        </div>
+        <p>Rejouez le même trajet avec l’autre réglage. Seules les 30 dernières secondes actives par situation sont conservées. Changer de secteur ou de format efface la comparaison.</p>
         <button id="frame-clear">Effacer les mesures</button>
       </details>
       <a class="contract-link" href="./index.html">Contrats de survie</a>

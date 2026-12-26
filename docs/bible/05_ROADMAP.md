@@ -1,5 +1,17 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.43
+
+La [revue des gestes et du terrain](176_V143_GESTES_ET_TERRAIN.md) couvre les [tickets BL-COH-164 à 168](14_BACKLOG_EXECUTION.md#suivi-v143). La comparaison des profils est disponible en jeu. La validation thermique sur téléphones reste ouverte.
+
+### Cinq priorités proposées pour la suite
+
+1. Essayer des chargeurs limités en option avec une relève de tir à deux et un ordre de ravitaillement. Vérifier le retour au mode classique et la reprise de partie.
+2. Créer une évacuation jouable depuis le bloc médical, avec porteurs, franchissement de sas, blocage et choix entre deux sorties.
+3. Ajouter une remorque de dépannage au Loader pour dégager un APC immobilisé, avec attelage, traction, dételage et reprise après interruption.
+4. Proposer une sortie après la dixième mission qui tienne compte des survivants et des liaisons rétablies.
+5. Rejouer convoi et extraction sur Android et iOS, comparer la cadence et la chauffe en début et en fin de séance et adapter les réglages.
+
 ## Suivi v1.42
 
 La [revue visuelle](175_V142_MATIERES_ET_SPRITES.md) couvre les [tickets BL-COH-159 à 163](14_BACKLOG_EXECUTION.md#suivi-v142). Les propositions de campagne de la v1.41 restent ouvertes.

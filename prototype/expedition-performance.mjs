@@ -41,3 +41,47 @@ export function frameReport(row){
     "95 % des intervalles ≤ "+format(row.p95)+" ms",
     "Plus de 50 ms entre deux images  ·  "+row.slow+"/"+row.frames].join("\n");
 }
+
+// Compare les deux réglages dans le même secteur, sans mélanger la marche,
+// les véhicules et l’extraction. Le tri des intervalles reste réservé à la pause.
+export const profileLabels={walk:"À pied",loader:"Loader",apc:"APC",convoy:"Convoi",dropship:"Navette",extract:"Extraction"};
+export function activity(s){
+  if(s.horde?.hold>0)return "extract";
+  const vehicle=s.vehicles[s.seat];
+  if(vehicle?.kind==="apc"&&(s.convoy?.mode==="auto"||s.convoy?.mode==="stopping"||s.relief?.phase==="transit"))return "convoy";
+  return vehicle?.kind??"walk";
+}
+
+export function fieldProfiles(){
+  const tracks=new Map();
+  let active=null,area=null,w=0,h=0,ratio=0;
+  function reset(){
+    active=null;tracks.clear();area=null;
+  }
+  function suspend(){
+    active?.suspend();active=null;
+  }
+  function sample(now,state,width,height,dpr,light){
+    if(area!==state.zone||w!==width||h!==height||ratio!==dpr){
+      reset();area=state.zone;w=width;h=height;ratio=dpr;
+    }
+    const key=activity(state);
+    if(!tracks.has(key))tracks.set(key,[]);
+    const rows=tracks.get(key),slot=Number(light);
+    const next=rows[slot]??=frameHistory();
+    if(active!==next){suspend();active=next;}
+    next.sample(now,w,h);
+  }
+  function compare(){
+    const report=[];
+    for(const [key,pair] of tracks){
+      const samples=[0,1].map(n=>{
+        const row=pair[n]?.read();
+        return row?.ms>=1000&&row.frames>1?row:null;
+      });
+      if(samples.some(Boolean))report.push({key,samples});
+    }
+    return report;
+  }
+  return {sample,reset,suspend,compare};
+}

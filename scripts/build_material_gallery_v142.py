@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Galerie locale v1.42. python3 scripts/build_material_gallery_v142.py <racine> <sortie>"""
+"""Galerie locale v1.42 ou v1.43 (--motion)."""
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -37,6 +37,32 @@ PLATES = [
     ("survival142/atelier.png", "Équipement de survie", "Décors, fournitures, tirs et détails du M577."),
 ]
 
+MOTION_SCENES = {
+    "fonderie": ("Four de la fonderie", "Observez la couronne de métal autour du four et les reflets de la coulée sous les grilles."),
+    "piston": ("Commande du piston", "La conduite relie le pupitre de commande au mécanisme hydraulique."),
+    "galerie": ("Galerie technique", "Les ventilateurs alternent avec les grilles numérotées le long de la passerelle."),
+    "logements": ("Logements du bloc A", "D’un lit à l’autre, les tapis changent de couleur et les photos remplacent le journal."),
+    "famille": ("Chambre du bloc D", "Une lumière chaude éclaire la commode. Repérez la silhouette qui se détache sur le tapis."),
+    "refectoire": ("Réfectoire", "Des tasses et des journaux restent près des tables. Les lampes murales laissent les passages libres."),
+    "chirurgie": ("Bloc opératoire", "Les bandes lumineuses encadrent le lit et la table de chirurgie. Les instruments sont à droite."),
+    "medlab": ("Medlab", "Suivez le circuit qui relie les trois cuves au poste de contrôle."),
+    "morgue": ("Salle E04", "Comparez l’éclairage du lit et les panneaux des cloisons de part et d’autre de la salle."),
+    "couloir": ("Escouade dans le bloc A", "Comparez les appuis des six équipiers et la position des mains selon l’orientation."),
+    "marche": ("Marche sous la pluie", "Les empreintes permettent de suivre la formation sur la piste mouillée."),
+    "chenal": ("Convoi médical", "Repérez les deux traces de pneus et les projections d’eau à l’arrière du blindé."),
+    "appuis": ("Pas du Power Loader", "Les larges empreintes du chargeur alternent de part et d’autre de sa trajectoire."),
+    "secours": ("Stabilisation de Sacha", "Observez la couverture et les premières sangles pendant que le cercle de soins se remplit."),
+    "portage": ("Portage manuel", "Après la stabilisation, la civière pivote derrière le marine. Comparez les poignées et les attaches."),
+    "sas": ("Sas du bloc A", "Le voyant rouge signale la fermeture du sas entre les logements A05 et A06."),
+    "ruche": SCENES["ruche"],
+}
+
+MOTION_PLATES = [
+    ("crew143/gestes.png", "Appuis, tir et recul", "Suivez les gestes des six équipiers. Le changement de chargeur est une animation visuelle."),
+    ("crew143/caps.png", "Huit orientations", "Observez le passage de la main droite à la ceinture sous huit angles, au même instant."),
+    ("rescue143/secours.png", "Évacuation de Sacha", "Seize vues montrent les soins, le portage, le passage par l’APC et l’interruption du transfert."),
+]
+
 SURVIVAL = [
     ("survival142/f79.png", "Nostromo", "Passerelle et pont grillagé."),
     ("survival142/f92.png", "Fiorina 161", "Le four de l’abattoir."),
@@ -48,7 +74,7 @@ SURVIVAL = [
 ]
 
 
-def build(root, out):
+def build(root, out, motion=False):
     def copy(name):
         src, dest = root / name, out / name
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -57,31 +83,41 @@ def build(root, out):
             raise ValueError(f"Copie incomplète de {name}")
         return name
 
-    def reports(dirname):
-        return json.loads((root / dirname / "scenes.json").read_text(encoding="utf-8"))["reports"]
+    catalog = MOTION_SCENES if motion else SCENES
+    old, new = ("1.42", "1.43") if motion else ("1.41", "1.42")
 
-    before = {r["id"]: r for r in reports("avant")}
+    def reports(dirname):
+        data = json.loads((root / dirname / "scenes.json").read_text(encoding="utf-8"))
+        rows = data["reports"]
+        if data.get("errors") or len(rows) != len(catalog) or {r["id"] for r in rows} != set(catalog):
+            raise ValueError(f"Série de vues invalide dans {dirname}")
+        return {r["id"]: r for r in rows}
+
+    before, after = reports("avant"), reports("apres")
     scenes, plates = [], []
-    for r in reports("apres"):
-        key = r["id"]
-        title, note = SCENES[key]
-        if any(before[key][k] != r[k] for k in ("worldId", "zone", "x", "y")):
+    for key, (title, note) in catalog.items():
+        r = after[key]
+        zoom = r.get("zoom", 1)
+        if (any(before[key][k] != r[k] for k in ("worldId", "zone", "x", "y"))
+                or before[key].get("zoom", 1) != zoom):
             raise ValueError(f"Cadrages différents pour {key}")
+        if motion and zoom != 1:
+            note += " Grossissement ×" + str(zoom).replace(".", ",") + "."
         scenes.append(dict(title=title, note=note, site=WORLDS[r["worldId"]],
                            before=copy(f"avant/{key}.png"), src=copy(f"apres/{key}.png")))
-    if len(scenes) != len(SCENES) or set(before) != set(SCENES):
-        raise ValueError("Série de vues incomplète")
     if (root / "avant/ruche.png").read_bytes() != (root / "apres/ruche.png").read_bytes():
         raise ValueError("La vue témoin de la ruche a changé")
-    for name, title, note in SURVIVAL:
+    for name, title, note in ([] if motion else SURVIVAL):
         note += " Partie de Survie préparée et mise en pause."
         scenes.append(dict(title=title, note=note, site="Survie",
                            before=copy(f"survival142-before/{Path(name).name}"), src=copy(name)))
-    for name, title, note in PLATES:
+    for name, title, note in (MOTION_PLATES if motion else PLATES):
         site = "Survie" if name.startswith("survival142/") else "Expéditions"
         plates.append(dict(title=title, note=note, site=site, src=copy(name)))
     data = json.dumps([scenes, plates], ensure_ascii=False)
-    (out / "index.html").write_text(HTML.replace("__DATA__", data), encoding="utf-8")
+    page = HTML.replace("__OLD__", old).replace("__NEW__", new)
+    page = page.replace("__HANDLE__", "83%" if motion else "50%").replace("__DATA__", data)
+    (out / "index.html").write_text(page, encoding="utf-8")
     print(f"{len(scenes)} comparaisons et {len(plates)} planches dans {out}")
 
 
@@ -123,7 +159,7 @@ h1{font-size:clamp(23px,2.4vw,36px);line-height:1.13;margin:6px 0 0;letter-spaci
 #left{left:12px;color:#e8e4d8}
 #right{right:12px;color:var(--a)}
 #rule{position:absolute;left:var(--cut);top:0;bottom:0;background:var(--a);width:2px;box-shadow:0 0 3px #000;transform:translateX(-1px)}
-#rule::before{content:"‹  ›";font:700 23px/36px system-ui;text-align:center;white-space:pre;position:absolute;top:50%;left:50%;width:40px;height:40px;transform:translate(-50%,-50%);border:2px solid var(--a);border-radius:50%;color:var(--a);background:#091519}
+#rule::before{content:"‹  ›";font:700 23px/36px system-ui;text-align:center;white-space:pre;position:absolute;top:__HANDLE__;left:50%;width:40px;height:40px;transform:translate(-50%,-50%);border:2px solid var(--a);border-radius:50%;color:var(--a);background:#091519}
 #split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 #split::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:100%}
 #split{-webkit-appearance:none}
@@ -193,7 +229,7 @@ h1{font-size:20px;margin-top:1px}
 <header>
 <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M2 14V3h11M27 3h11v11M2 26v11h11m14 0h11V26M20 5v30"/><circle cx="20" cy="20" r="10"/><path d="M20 10a10 10 0 0 1 0 20z" fill="currentColor"/>
-</svg><div>Aliens / Survivor<small>Galerie de terrain · v1.42</small></div></div>
+</svg><div>Aliens / Survivor<small>Galerie de terrain · v__NEW__</small></div></div>
 <nav aria-label="Collections">
 <button id="scenes" aria-pressed="true">Comparaisons</button>
 <button id="plates" aria-pressed="false">Planches</button>
@@ -211,8 +247,8 @@ h1{font-size:20px;margin-top:1px}
 <div id="frame">
 <img id="current" alt="">
 <img id="old" class="comparison" alt="">
-<span id="left" class="chip comparison">Avant · 1.41</span>
-<span id="right" class="chip comparison">Après · 1.42</span>
+<span id="left" class="chip comparison">Avant · __OLD__</span>
+<span id="right" class="chip comparison">Après · __NEW__</span>
 <span id="rule" class="comparison"></span>
 <input id="split" class="comparison" type="range" min="0" max="100" value="50" aria-label="Position de la séparation">
 </div>
@@ -229,7 +265,7 @@ h1{font-size:20px;margin-top:1px}
 </article>
 <aside aria-labelledby="heading"><h2 id="heading"></h2><div id="list"></div></aside>
 </div>
-<footer><span>Prototype · 1.42</span><span>Vues de contrôle du jeu</span></footer>
+<footer><span>Prototype · __NEW__</span><span>Vues de contrôle du jeu</span></footer>
 </main>
 <dialog id="detail" aria-labelledby="caption">
 <header><strong id="caption"></strong><button id="close" autofocus>Fermer</button></header>
@@ -322,7 +358,8 @@ adjust();select(0);
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--motion", action="store_true", help="Comparer les animations et décors des versions 1.42 et 1.43")
     parser.add_argument("racine", type=Path)
     parser.add_argument("sortie", type=Path)
     args = parser.parse_args()
-    build(args.racine, args.sortie)
+    build(args.racine, args.sortie, args.motion)
