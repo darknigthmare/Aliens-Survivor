@@ -27,7 +27,7 @@ const sites=[hadley,hadleyHorde,...otherWorlds].filter(w=>{
 }).map(w=>w.id);
 const byCircuit=fn=>[0,1,2,3].map(fn);
 console.log(JSON.stringify({frontierVersion:s.frontierVersion,initialShifts:missionCount(s),
-  missions:MISSIONS.map(m=>m.title),sites,
+  missions:MISSIONS.slice(0,10).map(m=>m.title),sites,
   carrySpeed:[[],["marine","scout"]].map(carriers=>stretcherSpeed({stretcher:{phase:"carry",carriers}})),
   rail:{metres:RAIL.length,speed:RAIL.speed,stops:Object.keys(STOPS)},
   cells:GRID.cells.map(c=>c.name),locks:GRID.locks.length,radio:Object.keys(RADIO_SITES),

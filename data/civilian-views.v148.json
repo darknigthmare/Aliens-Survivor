@@ -1,0 +1,2292 @@
+{
+  "version": "v1.48",
+  "classification": "original_articulated_3d_costume_views",
+  "productionReady": false,
+  "artisticApproval": false,
+  "sourceImageFilesChanged": false,
+  "balanceChanged": false,
+  "saveFormatChanged": false,
+  "generator": {
+    "path": "masters/nostromo-civilians/render_v148.py",
+    "sha256": "dcbb8f53f0591c09c9c77805a766ec5b2d6da42307af5edf083a60b7261e1639",
+    "engine": "Blender 4.3 / Cycles CPU / 20 samples / AgX",
+    "command": "blender -b -t 4 -P masters/nostromo-civilians/render_v148.py -- OUTPUT"
+  },
+  "references": {
+    "registry": "data/civilian-carried-art.v147.json",
+    "sha256": "2a2ec56fa400eb366fddabb8f5095495d3867d1be2aa218352150263dc508853",
+    "scope": "Only the two F79 costume references already inspected in v1.47; photos are not redistributed or sampled."
+  },
+  "camera": {
+    "elevationDegrees": 65,
+    "spanMetres": 2.65,
+    "waistHeight": 0.94,
+    "resolution": [
+      384,
+      384
+    ],
+    "pivotXY": [
+      0.5,
+      0.5
+    ]
+  },
+  "headings": [
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest",
+    "north",
+    "northeast"
+  ],
+  "costumes": [
+    "nostromo_dallas",
+    "nostromo_brett",
+    "nostromo_parker",
+    "nostromo_lambert"
+  ],
+  "gaits": [
+    "walk_0",
+    "walk_1",
+    "walk_2",
+    "walk_3",
+    "walk_4",
+    "walk_5",
+    "walk_6",
+    "walk_7"
+  ],
+  "runtime": {
+    "source": "prototype/civilian-views.mjs",
+    "imageLimit": 24,
+    "tintSurfaceLimit": 16,
+    "tintDimensions": [
+      256,
+      256
+    ],
+    "idleGait": "walk_0",
+    "weaponIsSeparate": true,
+    "torsoAndLegsMayFaceIndependently": true
+  },
+  "masters": {
+    "tracked": "Original volume and material generator, without sampled photographs or sprite retouching.",
+    "pngExports": "Reproducible intermediate outputs kept outside the game package; per-frame source and decoded-pixel hashes recorded below.",
+    "runtimeFormat": "WebP lossless / VP8L",
+    "decodedPixelProof": "Pillow RGBA bytes compared against each PNG immediately after encoding; all identical."
+  },
+  "limits": [
+    "Original generic anatomy; actor likeness and absolute 1:1 fidelity are not certified.",
+    "Eight discrete headings, one shared eight-frame trouser rig, and a shared two-hand aiming pose.",
+    "App counters bound retained Image and tint-canvas references; browser decoding and GPU memory remain browser-managed."
+  ],
+  "sprites": [
+    {
+      "costume": "nostromo_dallas",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/east.webp",
+      "sha256": "74073efbbc7640c76a9e842796daf8745202cbf2201f6055bd1a6a944197a465",
+      "bytes": 18988,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_dallas/east.png",
+      "pngMasterSha256": "cc22d5e2dd964df772e0e48a008ff7a4239e3713dd99719d65ddc440f34b8237",
+      "decodedRgbaSha256": "c16347d3de4ae3684975a0249ec2837c6134cdfa9dc4d19687d3559ab1201e8d",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        174,
+        124,
+        293,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_dallas",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/southeast.webp",
+      "sha256": "ac74425ee5e3ce501353e2b6f30cb659d9c1a89e63e958c9e933df59664be482",
+      "bytes": 20796,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_dallas/southeast.png",
+      "pngMasterSha256": "543b5962792ec65e8070958131465b1389f6e8852b538038983e080f03bb6614",
+      "decodedRgbaSha256": "2915593682f55f04df058529cbdabd047eed2b321ce5c1cc7ca8e7dc03918ab9",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        136,
+        262,
+        254
+      ]
+    },
+    {
+      "costume": "nostromo_dallas",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/south.webp",
+      "sha256": "8415202024a8dd2f9aff500be9dd6b46db635c2c563481e977f6ddb585aefaa3",
+      "bytes": 22572,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_dallas/south.png",
+      "pngMasterSha256": "e2284a4f605c60e98c882449afd1e7272974e473c818f4a41647c5b04c371e52",
+      "decodedRgbaSha256": "207613d50ba4b273120501976aca91088c0f98d00058a32a5b3c77a6f5554b96",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        146,
+        139,
+        238,
+        275
+      ]
+    },
+    {
+      "costume": "nostromo_dallas",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/southwest.webp",
+      "sha256": "638650d3ec0bc9e8346ce188746ec3c4cd3acf5b22de02049a078677a467114d",
+      "bytes": 20476,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_dallas/southwest.png",
+      "pngMasterSha256": "3436ecc099be0d0c68b4411b29dcc639a5770db3b52e7dc96f4d674340445fd4",
+      "decodedRgbaSha256": "71bed008dcdc0ca986dae53152489017741b3eb2e1ab566b75054ae1b05501c8",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        114,
+        136,
+        221,
+        247
+      ]
+    },
+    {
+      "costume": "nostromo_dallas",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/west.webp",
+      "sha256": "0a65a2efd10bdadf8ae871c34cb150833e82770166ddc68f2df82fbb8aaa44ee",
+      "bytes": 19138,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_dallas/west.png",
+      "pngMasterSha256": "a1c15e1e606a05f7401f7792ff4bc2d83d82d292c513dca668c472f4e82c6cd1",
+      "decodedRgbaSha256": "7bb4942aaf199b2246e4eb5dfd0239d177e0f717f85f6c7c47b60c39e0e388b1",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        91,
+        124,
+        210,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_dallas",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/northwest.webp",
+      "sha256": "16de74c61e59f9c9649fb43f71776a9e07deef1de21f70ea468f76b43df57283",
+      "bytes": 19464,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_dallas/northwest.png",
+      "pngMasterSha256": "d7a4a50705103599ddc84890bf1fb8150af9e3e560d6e03f05d6a44bd30bfca6",
+      "decodedRgbaSha256": "d28c9671b9e9e0e44e4f54facb0a3db11cb323928f5163636feaa26d4a30d79c",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        122,
+        112,
+        221,
+        215
+      ]
+    },
+    {
+      "costume": "nostromo_dallas",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/north.webp",
+      "sha256": "2c8c63847e53e4f1e78a427cac029ce56d4d781c799bef9397e78f406f544dbb",
+      "bytes": 19114,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_dallas/north.png",
+      "pngMasterSha256": "f36c7e20f1adfd94ad4ba27297cc24105e1bfeeeeeb2e90fdb0eef83da68e928",
+      "decodedRgbaSha256": "09c2e5425ba2d8977ce133892f632dc2e4c912855a0453ff9b750b72077cff75",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        146,
+        91,
+        238,
+        205
+      ]
+    },
+    {
+      "costume": "nostromo_dallas",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/northeast.webp",
+      "sha256": "f1537bb132b71eba9957d8956c7a3ad16846df6bf4dbf3fec3ea0c21379cbf5f",
+      "bytes": 19742,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_dallas/northeast.png",
+      "pngMasterSha256": "398cd6f87a79d3b8c80e664c84b8de371d6b66b37cb4b05bded132b71af002bc",
+      "decodedRgbaSha256": "658b5c01e51bb0e41ccd4c29f4f0dac4ea43ba02fb65b5c25b00cc62c0293dc0",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        118,
+        270,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_brett",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/east.webp",
+      "sha256": "2cd10dc9ec26e504792e87f2fb403a51f4f20be75294219a44bfa602c913ec23",
+      "bytes": 18710,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_brett/east.png",
+      "pngMasterSha256": "beb80ee4d69719ca6d428b2d075506f03b96d6214ab153b4dff5fb0e49571aae",
+      "decodedRgbaSha256": "13e1be2ba5bc7af48a7d48c16fe0041631cc82ffae1be9789a51f26742505bfb",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        174,
+        124,
+        293,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_brett",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/southeast.webp",
+      "sha256": "ffe12c3f551c38258e737fabb7b32dc7c4c7e8862f4d92d1b419b59be506b7e1",
+      "bytes": 20730,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_brett/southeast.png",
+      "pngMasterSha256": "029fd29e1049c355579d8301b9857099045a1c97be9e0844a9013acbdad85c19",
+      "decodedRgbaSha256": "7ac7ba274f240dd5f9ab42b91f519065f51da10428e8bd326273c336e085dc82",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        133,
+        262,
+        254
+      ]
+    },
+    {
+      "costume": "nostromo_brett",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/south.webp",
+      "sha256": "22e31e472918f4606c62a010f8f34b0f8d0a16ea972238266e0df340d0453324",
+      "bytes": 22386,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_brett/south.png",
+      "pngMasterSha256": "54c801dfa7505aa34c0602e18267b4b3068c18e6e40d23ea7001aac8ad205a03",
+      "decodedRgbaSha256": "f85697cf676638d414e977179b0d27c7f622f0d9613ed1f3406b71aa2d7781e1",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        146,
+        135,
+        238,
+        275
+      ]
+    },
+    {
+      "costume": "nostromo_brett",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/southwest.webp",
+      "sha256": "f76ea7e7204fc35b5aba359903a3357875edf846336a5efde0bfbd4bb4e05f37",
+      "bytes": 20294,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_brett/southwest.png",
+      "pngMasterSha256": "86779e08214721f2241ee673e3e1c96c4f40789b5796ccd65502a2952cfd213a",
+      "decodedRgbaSha256": "9c04f90cc59fa74244f54c84355c4b2ac7e41c11d048d16072303f975cbc11d3",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        114,
+        133,
+        221,
+        247
+      ]
+    },
+    {
+      "costume": "nostromo_brett",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/west.webp",
+      "sha256": "12456e0870ac87ad2c705b80bcb9e6ff34f6d115cba1978fef060829acc753f9",
+      "bytes": 18912,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_brett/west.png",
+      "pngMasterSha256": "9f7e509228d303bdc82c330147c0e12dfc47001de512288ef3fd7475dda2629c",
+      "decodedRgbaSha256": "196ecee16dde40f5f9b8f136566bbf80fb602bbe1627af4378a71ea93063cd96",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        91,
+        124,
+        210,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_brett",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/northwest.webp",
+      "sha256": "5ceaa4a4ba148e1d8652eb1946e76951bdecccd97d9c1186b3b752072050fc3c",
+      "bytes": 20296,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_brett/northwest.png",
+      "pngMasterSha256": "f95f42ba9e7f65fb03c29d725686116abcc1a1abbf1e7fb57515e2748b2a7ac8",
+      "decodedRgbaSha256": "f075f40c635888168da1c41ebf39560cd15aba760ac7bec099f38135fcda41a9",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        122,
+        109,
+        221,
+        215
+      ]
+    },
+    {
+      "costume": "nostromo_brett",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/north.webp",
+      "sha256": "572b015cfba4a46f121ccd5d91507626b35eec3689a4a132c1d3c4c217ac9913",
+      "bytes": 19218,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_brett/north.png",
+      "pngMasterSha256": "125e26597baa28a41e4abbbe060eb1811350a8ed954cefad07b925bf4d65d91a",
+      "decodedRgbaSha256": "2b06826b54af490f7842c5a90edebe8eb2814a3b06b8c6f3631a2ff0aa7b116b",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        146,
+        91,
+        238,
+        205
+      ]
+    },
+    {
+      "costume": "nostromo_brett",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/northeast.webp",
+      "sha256": "f98df326f24770fd18c3a40eb5cb749c570fff2e81597ba8a484b79705a3e034",
+      "bytes": 20318,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_brett/northeast.png",
+      "pngMasterSha256": "d15e2638b0929dc723d792ef8870662d96452c00d8f1281433f680757fc35df9",
+      "decodedRgbaSha256": "b7df2a9601d08a8a2ad2a3921bf40679cde913d0eaf2c1127d7de8737c1d586f",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        110,
+        270,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_parker",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/east.webp",
+      "sha256": "943904ef52992491a6f9a9b1bd519a259f61d4ca73901b0d712b317fe1f6a8a5",
+      "bytes": 19236,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_parker/east.png",
+      "pngMasterSha256": "7bde3d95cfbcb306efaff6d65a519f82a09be14b488985769f9d1aa31e1d38e5",
+      "decodedRgbaSha256": "bd50c8deff0ae321559675e26e2998611cedab58ee81a7ec866327533ed61eb5",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        172,
+        124,
+        293,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_parker",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/southeast.webp",
+      "sha256": "e1948b6548492414b7e377c3a196634501e005e89bb189b21ee45b57640b2a6d",
+      "bytes": 21400,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_parker/southeast.png",
+      "pngMasterSha256": "ea1c5aeae0629eacac777ed26fb8e41a49f152e59bb568e28317c4bbd91f5d1c",
+      "decodedRgbaSha256": "a42f9ab685092fcb650612db2737c84caf95799b96276a862aa49994e81d5296",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        125,
+        262,
+        254
+      ]
+    },
+    {
+      "costume": "nostromo_parker",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/south.webp",
+      "sha256": "c75dcfb10e624d31945eaabde61bbcc63b33df3398b5af04848dc35736fb9e19",
+      "bytes": 23086,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_parker/south.png",
+      "pngMasterSha256": "52a998c30ab98b3d2aa13c73cea83517b103291c67ecd5d5891c50a4287225d3",
+      "decodedRgbaSha256": "eba887b469c6bbc2169003abf52d439f3cf8dc3de39ac6f94d0f23c8e0777f9c",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        146,
+        129,
+        238,
+        275
+      ]
+    },
+    {
+      "costume": "nostromo_parker",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/southwest.webp",
+      "sha256": "633576604bdab78d0cc342f0fe42a6644fc1af1f49d4384f64c63f7102ea2489",
+      "bytes": 20788,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_parker/southwest.png",
+      "pngMasterSha256": "0c1f8b250106a377648e24cba4b6cd25fd3953ebd60660e64085311f1bce6fd7",
+      "decodedRgbaSha256": "b0f12652ce9ca02d084a81c3bf0e7604f9e248abf4dcf887a2aea83c88ce1618",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        114,
+        136,
+        221,
+        247
+      ]
+    },
+    {
+      "costume": "nostromo_parker",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/west.webp",
+      "sha256": "8c493b46eda1050797396947e30b91f5789c24722d74f3fb9a901902572f18fe",
+      "bytes": 19324,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_parker/west.png",
+      "pngMasterSha256": "25b9489470e9644a52ea4ff2e724b18a0ffaf5c219dad207e879dc0e907c95a9",
+      "decodedRgbaSha256": "0419d73b9d197b2645307fb64a874d81f071112141fe98b9db27e279e459b66d",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        91,
+        124,
+        212,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_parker",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/northwest.webp",
+      "sha256": "56e464f96bcf3c1ce8279df9d7ff9bb6d8130b491f93626e0df67130e8853c74",
+      "bytes": 19726,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_parker/northwest.png",
+      "pngMasterSha256": "e72eb278c2971b2472c035559215431c8983d4b9383a22318243d1f9e5d25650",
+      "decodedRgbaSha256": "bf413f1c1709d575d5498d8732a858a363d2bad4abd39b65ae0b93525a68b947",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        122,
+        112,
+        221,
+        215
+      ]
+    },
+    {
+      "costume": "nostromo_parker",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/north.webp",
+      "sha256": "854ff7ce051e5777eb224e828bc7219e11f1f0cc911f8c5b9cbe3a59a011a4c4",
+      "bytes": 18984,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_parker/north.png",
+      "pngMasterSha256": "03c5b40d90eb6c418c8ee0c0b8db0335239b460713284c7c0b5638558b1562b7",
+      "decodedRgbaSha256": "e1860915bc5aefecd8833045674066facb42d96c593b1c48522fc8b093760ee4",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        146,
+        91,
+        238,
+        205
+      ]
+    },
+    {
+      "costume": "nostromo_parker",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/northeast.webp",
+      "sha256": "0704df08c8185dd97d0be8168d4d5534fa5b3f30f908e7596788c6c5d15dc4d9",
+      "bytes": 19906,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_parker/northeast.png",
+      "pngMasterSha256": "602b332dcbaf6e850d2e755664ebe9b22051d771918565ebe5761ab3a4952745",
+      "decodedRgbaSha256": "ed5d4e9353bce877988073e7475b08400e24fc0d389f324164562adbafd832a2",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        118,
+        270,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_lambert",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/east.webp",
+      "sha256": "3ba5cc33de6f0e1132466965f38bb784eebf3bc83149cd41cb245627d2522620",
+      "bytes": 18514,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_lambert/east.png",
+      "pngMasterSha256": "9d5af4772087197444e63a13872ec8659b44e6ac8a88d39faeec30802ea1ccad",
+      "decodedRgbaSha256": "0f25aa81d4f0ef7a9ad1f1194ecca60f781e8dac43ef27a5b0bcfb52379a6646",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        174,
+        124,
+        293,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_lambert",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/southeast.webp",
+      "sha256": "d8a6eebc7b3535793c1828d3ee92745e61812fd3f867de800a9154a892d8dfad",
+      "bytes": 20672,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_lambert/southeast.png",
+      "pngMasterSha256": "b2ade9da978bc18de090f386e4c7ae2155cd745b88b0c9994d9dd89f59aaa7d2",
+      "decodedRgbaSha256": "feb73869df318b6d3680fb8ebad1aa1fbf1fa95e8d33acaac30736b2c26c4088",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        135,
+        262,
+        254
+      ]
+    },
+    {
+      "costume": "nostromo_lambert",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/south.webp",
+      "sha256": "0b5955b745f62b54b1d41593b1d41d4ae0c00ea9dc9c0605b4f99e838f21a107",
+      "bytes": 22274,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_lambert/south.png",
+      "pngMasterSha256": "53fe7ebb239e188eb4ae07dfd468aa80477ea9a388841698fda8fde1186b1d1e",
+      "decodedRgbaSha256": "de9d57d7ff71f576c3b0d4c1009192ba19457aee5d79c015c21cc5ff31164594",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        146,
+        139,
+        238,
+        275
+      ]
+    },
+    {
+      "costume": "nostromo_lambert",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/southwest.webp",
+      "sha256": "c3982e18bdb69bb51ce8e4ec4f68f7149d5f9e88222fda7dfd4dbeb57e89b3ad",
+      "bytes": 20330,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_lambert/southwest.png",
+      "pngMasterSha256": "7beb38ed2804b432ce712368c83fd3cea88b111a3306b4ca51fddbf605d29f9e",
+      "decodedRgbaSha256": "7b1468d96e073cc4be8c414f2c4f91935ca22f83270c170cc4a834e2ed13045c",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        114,
+        135,
+        221,
+        247
+      ]
+    },
+    {
+      "costume": "nostromo_lambert",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/west.webp",
+      "sha256": "fb383462083251db9a9882ea696c4774e7fb3ed8a24b143543eeff0d0543d925",
+      "bytes": 18786,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_lambert/west.png",
+      "pngMasterSha256": "c6fd165b90f944f35d0da7643577efdab348b0e5af6370b958b4739e31bb178d",
+      "decodedRgbaSha256": "07090c77c49eaa1813751bde1f12266d21a20ec0e7e32ffd433d8f37131383e5",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        91,
+        124,
+        210,
+        216
+      ]
+    },
+    {
+      "costume": "nostromo_lambert",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/northwest.webp",
+      "sha256": "33677aca2dc0058d4f750ab77f7366b383ece3b6d3f6d656baaf18bdbf2c522e",
+      "bytes": 19122,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_lambert/northwest.png",
+      "pngMasterSha256": "396b7997b3a0427bd92293a810a91dc179b464441bd3fea58ded17a6c4753889",
+      "decodedRgbaSha256": "500ed24bfa3678c016277b6b7991bcedfe4ddb01e7a391589c86b52a13daa582",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        122,
+        112,
+        221,
+        215
+      ]
+    },
+    {
+      "costume": "nostromo_lambert",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/north.webp",
+      "sha256": "597f5eeca0f96597ab35d4a86ef9fa182706b0c29ccd492d262ea6f8796e2d99",
+      "bytes": 18262,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_lambert/north.png",
+      "pngMasterSha256": "857d4dfa43d53d141aee618c33dc15c645441d036f419e896c1eba4344c12a0d",
+      "decodedRgbaSha256": "86aff57d190970cccd457ddad96f2977b20505f6758a13e53186aaa555d62306",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        146,
+        91,
+        238,
+        205
+      ]
+    },
+    {
+      "costume": "nostromo_lambert",
+      "part": "torso",
+      "pose": "idle",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/northeast.webp",
+      "sha256": "42f8b14957f946c591976098d4a091b94ad053e593b246591e29ade96f52b8fd",
+      "bytes": 19334,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "nostromo_lambert/northeast.png",
+      "pngMasterSha256": "abb30241a176a6869b8ceff5848b4f709231bc2c6fe21c6cd7915207246e476b",
+      "decodedRgbaSha256": "1313002e05456ccd359dcb9de10afbb98898ff559d566e53b7e461e0fc975ca4",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        118,
+        270,
+        216
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_0",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_0/east.webp",
+      "sha256": "fe42a231442d7541aa7a9e0df1ef39aa705f160363d0c26626b140054f786c11",
+      "bytes": 15188,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_0/east.png",
+      "pngMasterSha256": "caf9a24d7380c87e770348046c455dc3443c28082964442e39cfe1c9b0aa9ba2",
+      "decodedRgbaSha256": "ae69c7cbb01e9cc26916d60e6630d00034ea1ea6a3c16cd78e82b50e13a15be2",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        176,
+        155,
+        223,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_0",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_0/southeast.webp",
+      "sha256": "9cfa484b890e919df7ce53f46f9df9465fe5b8a61cdbe4ac7433b56730f8f98f",
+      "bytes": 17126,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_0/southeast.png",
+      "pngMasterSha256": "d5e967bce0c40889b2e4ab2fcb76620168299a5f381c807dbabcbac7b9710567",
+      "decodedRgbaSha256": "360f06d94ce7ceebf7b315f349daa9d0f6a5dc32e8d09af60dff7810c78ad560",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        235,
+        284
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_0",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_0/south.webp",
+      "sha256": "b6ae72fc46281e5158e37757ddaf1e38384f28aa39348cb995fbb8bf81073723",
+      "bytes": 16702,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_0/south.png",
+      "pngMasterSha256": "7bb60c8f9d7ec8b30beff80405936450164bf9e055a2df8948991a03dddaae3c",
+      "decodedRgbaSha256": "dd4accd332a1e41d380e31c981ddedb208167d52cc85e268fac060181e457a61",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        276
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_0",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_0/southwest.webp",
+      "sha256": "29e1427bdbe542d83e0bb339fb3e6b749eb22487a815451fed08f2ca037d5b1e",
+      "bytes": 17014,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_0/southwest.png",
+      "pngMasterSha256": "b8dd4d618b9cd0907b1334b656d8834525ad306912fb68585e766cb8121f1592",
+      "decodedRgbaSha256": "40ee1939ed74d39c8cfda6f39820ef10503068c686089de886a398962c45ea58",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        152,
+        160,
+        221,
+        287
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_0",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_0/west.webp",
+      "sha256": "4191e509be2e5ddfb8605a811b57fa776b1075b29ff588a30cf57ade4e569f47",
+      "bytes": 14676,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_0/west.png",
+      "pngMasterSha256": "e29f059df1e297fed7b8edcabbb2be9faab2f1235f0715be14876641e853d153",
+      "decodedRgbaSha256": "5af755428a33052ef163514d88e5c06d03392941c0fa1bf533e6646da874aaa9",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        161,
+        155,
+        208,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_0",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_0/northwest.webp",
+      "sha256": "3167a3cb5f56a489dd3828ad77a39f93c9e48b491903fb12fa150c64428530aa",
+      "bytes": 15684,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_0/northwest.png",
+      "pngMasterSha256": "86f11baf1aa00de2a0301b531b44c5a6127d764726eb178a0f9147ed96d78878",
+      "decodedRgbaSha256": "dcff8bb92954ecadb6eb3c05c07bfe9fb2dfb760d7b8611a63cb42a4961577dd",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        149,
+        160,
+        221,
+        272
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_0",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_0/north.webp",
+      "sha256": "d2ff5ea201b332f0060afe42aeede9ec7f47c4ae7be754eb2c04347d2cd33f99",
+      "bytes": 15814,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_0/north.png",
+      "pngMasterSha256": "1a5b927e4ebc38d4ff54ca15b38e42786eef502026525783fdfa261dedb75c36",
+      "decodedRgbaSha256": "a3c4c0147de59b6f068e99ef0a9a4c139e7ed3d6afbb09d20b0bba296b15a29d",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        259
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_0",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_0/northeast.webp",
+      "sha256": "fc831e56f5fadf4e331468608f05d35bb219b1fcae7e952c6a74cd075bc42853",
+      "bytes": 15710,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_0/northeast.png",
+      "pngMasterSha256": "3cab7b7daa76aa592a157b15937300c4d9975c7ad2618b37f7ce29fd9a636032",
+      "decodedRgbaSha256": "e151e2fb4227507131cc04319cc7436543fb07a91b87882733ca55aa1cce70a7",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        232,
+        275
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_1",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_1/east.webp",
+      "sha256": "8f861d1b4d21999925d615bb3e32800319acd685bf03702c9f9cc31418467141",
+      "bytes": 16322,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_1/east.png",
+      "pngMasterSha256": "2887c42e63ed11f0da0292aee4798f239b69b9f1132e8d8d266da4ce9994e6aa",
+      "decodedRgbaSha256": "595c393dbb3c229b628caeff7ec297f6c4813b73401b7e945e71b003225e623a",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        161,
+        155,
+        242,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_1",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_1/southeast.webp",
+      "sha256": "e3803c688424674d493e6a0d1d6c3a35dbf8d20d1ab82c26d7145f56368a9cf6",
+      "bytes": 17414,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_1/southeast.png",
+      "pngMasterSha256": "e424c731ea933a4053b557fd88b72cdbe6df733637b215e3b1f5839278ff0395",
+      "decodedRgbaSha256": "db82bb8ea5b225697d34315d001fa8053f6bbcd49187108af40d8df55d9b824f",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        149,
+        160,
+        248,
+        273
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_1",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_1/south.webp",
+      "sha256": "d0ead06e6d5275a040fe68f8ddab0c079438d6169ad4cd508ee948eb97cceca4",
+      "bytes": 17438,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_1/south.png",
+      "pngMasterSha256": "fdd084a2f93c86e25b528e6c2c24bf6424ad178b6fd1d137e7dac28f1b1cadb7",
+      "decodedRgbaSha256": "4734a340cb17da5d36f064350d8adfa6c40fc136d8707f35756db9534130a658",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        228,
+        292
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_1",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_1/southwest.webp",
+      "sha256": "f8b8865689e31d496ae822418de810151d1bf8f114c08c5eb7cc6d5a3e85380e",
+      "bytes": 16848,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_1/southwest.png",
+      "pngMasterSha256": "340a4c7ad9aca206c1d015ea9e4031b41715054eea9aeea261c8363bbbb78ba0",
+      "decodedRgbaSha256": "2df5ec7b271132aa86cb9046e30e4b4e0104a03377dbce97a595bfbd264eef44",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        221,
+        298
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_1",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_1/west.webp",
+      "sha256": "b144a877b4880430c489fa347c8e99e4d030df7fbff05e6f4ff65b3747501aa2",
+      "bytes": 16598,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_1/west.png",
+      "pngMasterSha256": "50cb82e5dd0709ddb6f647596ad36e690b4be7f42eab1d508f68c5a47bcc98f1",
+      "decodedRgbaSha256": "9d824c76956663e08c560a62aa48fcc2a71369b8994a43845b6db655dd144781",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        142,
+        155,
+        223,
+        276
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_1",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_1/northwest.webp",
+      "sha256": "08d32abef4325019a5fab2e714e0c5feb54fe2a5b178a2b91dd94af66b5dc241",
+      "bytes": 17078,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_1/northwest.png",
+      "pngMasterSha256": "9c57d99fb0a69be02e335a3d17b0ff27c0539f016831acc4e4da913455b65b1b",
+      "decodedRgbaSha256": "7c2063c7fbe588036848b50a9db1b8bdbf93f82c558f23160dc6d2a0837b6610",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        136,
+        160,
+        235,
+        261
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_1",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_1/north.webp",
+      "sha256": "576e2e1bdcb519f8129d7bd7be622b499a5f3fbbf15eb26bc49f573d4683566d",
+      "bytes": 15762,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_1/north.png",
+      "pngMasterSha256": "dca54822300e3864ba209a4a967ed788c4e34ad1b3341317e5129c9173d7f252",
+      "decodedRgbaSha256": "e8b2d593a05fca8551ff495292a3689bed06288d55a25f46cf8570dce855f49e",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        228,
+        276
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_1",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_1/northeast.webp",
+      "sha256": "176d5903c4d8d3e24b4fa390c7acc1ed426abd50ec12df6dbf62c41e2ba3ca59",
+      "bytes": 15512,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_1/northeast.png",
+      "pngMasterSha256": "3944682c17459efbcd9daf9771cf72a97c1e2a42d7fb9bbb95259f983728da3a",
+      "decodedRgbaSha256": "0408172eb358b8af9034d5ce0d3209b1833c259a79083d7f10c6db756eb7fb76",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        221,
+        287
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_2",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_2/east.webp",
+      "sha256": "d1cbcbe89de0603f67ec13c84f1ba873e8d1200b977e0ebb8152c18441b09222",
+      "bytes": 17174,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_2/east.png",
+      "pngMasterSha256": "a08adac94ce88172a38f9fd4611c49a9046a8accf7e07f8cf0efb3157c48f6b4",
+      "decodedRgbaSha256": "3a2c62a481bd47ec5df227ea424ca5d6b479722e151efa82128e2c87c9423f51",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        155,
+        155,
+        248,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_2",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_2/southeast.webp",
+      "sha256": "a944d54119ff7c9a2adc342a8bd55348985e7f9fe4da1d7bcdb41fe4792a39be",
+      "bytes": 17748,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_2/southeast.png",
+      "pngMasterSha256": "8c3ff5ca6da9778306267419620b84bee69dc6f9772c131f68b37bb6145717ac",
+      "decodedRgbaSha256": "17413e7a06610e0e2bc7efca39416eb525c2dd2cd6a48cf44c3236c66654c33a",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        144,
+        160,
+        253,
+        277
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_2",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_2/south.webp",
+      "sha256": "370def25b4c84a62caeab074d53413664c086ce13bdcb3a9486c51c39236e5bb",
+      "bytes": 17762,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_2/south.png",
+      "pngMasterSha256": "3a6f84198a42ba872d903547a3c3812901232fdfbcb7405ea45f754515fcff3b",
+      "decodedRgbaSha256": "e9becec5dcea1e6d6af3b34915820c631fd4254b991c6bf653516828df1bc9c0",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        228,
+        299
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_2",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_2/southwest.webp",
+      "sha256": "34b2e612e8aacf5f6ac33f2d06fbf1fbb2e3462575f1ee2c6b0f24d14ee88396",
+      "bytes": 16778,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_2/southwest.png",
+      "pngMasterSha256": "7fb7561910f4e23e4ece4262a796e2a5d08045e80171d6ea0e696a999425eaaf",
+      "decodedRgbaSha256": "ab6c3c1d756eaf724a83ed5a8e88fb2ed0fb7246e54bd2ded8905c2d57f7aa1b",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        160,
+        160,
+        221,
+        303
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_2",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_2/west.webp",
+      "sha256": "ad86b384bc9af618e3fbbf539194d5409fa15447920d7c0c96ba13648b9e8867",
+      "bytes": 17204,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_2/west.png",
+      "pngMasterSha256": "9445fe85644ace5dfefb910dfb8d653a4d3801342c71ad9c828123b1a1dce53e",
+      "decodedRgbaSha256": "1339ba852065362850a0a17c6cb7e02a452503c693f19f16ed36b3bd597c5980",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        135,
+        155,
+        230,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_2",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_2/northwest.webp",
+      "sha256": "9a455c8040f9629c66c28240f2ad42c0d9e466672c935a959df7147b7b1332ba",
+      "bytes": 17624,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_2/northwest.png",
+      "pngMasterSha256": "25c2651701956129ba625bf94978ec1472d34233bf480f14cbddc2e7a1c58fd9",
+      "decodedRgbaSha256": "75636c1fd88210c8d72a83d2d9cc077508fa5645ebffb176289b9fa5f834b180",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        131,
+        160,
+        239,
+        266
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_2",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_2/north.webp",
+      "sha256": "fccae0a54df90c6631f397a51d6f7e210516ee9a00309eeba3f16acc5dc31785",
+      "bytes": 16054,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_2/north.png",
+      "pngMasterSha256": "7c5b1b5e9d6efe74b3d22b52c9e39edb693f8d0d9d0b6e5fa9267aee95a3b4a0",
+      "decodedRgbaSha256": "474d63975f3d144c9d2c1d32b435b60c434554afde0126870aa45f2cc36db801",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        228,
+        282
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_2",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_2/northeast.webp",
+      "sha256": "a624859eac5cc6570fcef04686b88cfbc075e431c611b2e63e9d22bba7a6ee1f",
+      "bytes": 16094,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_2/northeast.png",
+      "pngMasterSha256": "c48fe58ecf8f9e22bb63a999765f5f1e3bd4d63dfe2b177ddd767f67ec7637f8",
+      "decodedRgbaSha256": "3d3e8ba5c97dd1375f80fc785ba7114ecbbad89faf27d0ef8ecfa2cce7fd317f",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        224,
+        291
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_3",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_3/east.webp",
+      "sha256": "cf7b5868dcc0a9638963159f1b562b2cd374618b34b1bd3ee90943f12aceb6e7",
+      "bytes": 16406,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_3/east.png",
+      "pngMasterSha256": "127200a3ed6bfe14b07f48da5fa80d7bdfb3d7c5052839eed9e0ca9efc7f0d02",
+      "decodedRgbaSha256": "ff2a735391a1eed2b658abff88a10c82ab1295d602cdf614304b1c7763ce4860",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        164,
+        155,
+        239,
+        276
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_3",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_3/southeast.webp",
+      "sha256": "b659abf7071df513985540a749dcf160c0caf279d629de17ed6bcbeb1988ccf8",
+      "bytes": 17538,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_3/southeast.png",
+      "pngMasterSha256": "c4ec27f4c5661bd0d006886e08628c87e7aee7876a09af54e4d954eb3c4ccad8",
+      "decodedRgbaSha256": "74b5f7fad643e38a08b4a4181820daf5ed45a25616d67b988bf23737a7b940d1",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        151,
+        160,
+        246,
+        273
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_3",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_3/south.webp",
+      "sha256": "7c28098e9d81c648be52855797eac21ac1f60512fde7e63e93e31010d1177435",
+      "bytes": 17808,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_3/south.png",
+      "pngMasterSha256": "57b86629f1d3cf2f5f9abd656264097b23ac5001390155210bac272ef5337f80",
+      "decodedRgbaSha256": "ef5b3a75a6c0b5628bd0a12ca3b629a5157f28abf3e9df230195532d637bdd50",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        228,
+        291
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_3",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_3/southwest.webp",
+      "sha256": "863bb29e187421026eee1ba5119b993ae9a3861532af437f5e9b18d2d7bbe6de",
+      "bytes": 17040,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_3/southwest.png",
+      "pngMasterSha256": "ca45e337a46201c85dc0e9422c976cfef705b36adc0cfec3c3f24b6d390efb63",
+      "decodedRgbaSha256": "459524b5e30376f2637d26b260b2906f3d1d8a225a92460676d54a283cdee90f",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        221,
+        298
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_3",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_3/west.webp",
+      "sha256": "45f8c64f28da40d7a287050878dfb2551f7c97a379f4e10e99512d7586b84332",
+      "bytes": 15744,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_3/west.png",
+      "pngMasterSha256": "8db20030f9add1f8da9b53e5b03668e076b65a6304155b2c8d9199ab5e397919",
+      "decodedRgbaSha256": "c94cc3051f27d3634caeb7e17dc7975404fe903d8a15f74552cf3633137dd9c6",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        145,
+        155,
+        220,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_3",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_3/northwest.webp",
+      "sha256": "bdd4b0cc456d9156b6ba1d7263ffca8c7b90b1f3200d043c4047feae133d5c32",
+      "bytes": 16978,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_3/northwest.png",
+      "pngMasterSha256": "dc314944d53d283133c164a07b92efb14b7d9571258fb0a81c2a831e91ba79ef",
+      "decodedRgbaSha256": "698304eb1c3730530219d41d50e8335dc4b715c49996ea728233c907f46edf6f",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        138,
+        160,
+        233,
+        262
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_3",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_3/north.webp",
+      "sha256": "d3b22c8c4ce49923b368425f9a22288bd86decd3292ee4caeac4e4cd89cb2ad4",
+      "bytes": 15848,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_3/north.png",
+      "pngMasterSha256": "7f9227f0b91a65370422b7592028fff5f2b28c792916b072bafc5ca22a840991",
+      "decodedRgbaSha256": "e8429556d0972ac2758cfc1312fc404dd08c2a0a1b68be8913db62c1c4e05b58",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        228,
+        272
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_3",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_3/northeast.webp",
+      "sha256": "b4ebf4c54f4879d3eca3b0e89306e833087d0e3ff2861d72810d56428c5b1536",
+      "bytes": 15564,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_3/northeast.png",
+      "pngMasterSha256": "d867103ef7ccdd92ee3c9b122c097cf712ac11df2c240d2965471530a78424a1",
+      "decodedRgbaSha256": "617e83c607573f6526853c097a0409bc4e789d37f78c5d1774d3a9130f2a2b4d",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        221,
+        284
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_4",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_4/east.webp",
+      "sha256": "0a700f086d2f034e6069165731baa0e6cf186831edbd638e972c1ec3b0b97a3d",
+      "bytes": 14974,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_4/east.png",
+      "pngMasterSha256": "259cc0b8ffd1b0908898aff5e0a5a5d5d5f725e09adeea80eb44a2b9ba743b71",
+      "decodedRgbaSha256": "6162fa4943e09b19f60c5f22a399f8e9dfe6e23e2a99944187f1422df2e7b515",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        176,
+        155,
+        223,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_4",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_4/southeast.webp",
+      "sha256": "b7a5bd5b15a7e4eec53ff42db2210d53783bf4efd685911e4f40b9dd3f8100d0",
+      "bytes": 16956,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_4/southeast.png",
+      "pngMasterSha256": "4b264bda3b866602c670bd7c298aab3a476280ea6a0cdcc2996f2abdf34d6d50",
+      "decodedRgbaSha256": "caefc58eaeb771601a253b94e09350ed15535b0fb24c83b4282d392aba5e410d",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        232,
+        287
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_4",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_4/south.webp",
+      "sha256": "619a11a7c290ecb00d5d4ce979b6e6e78d9ed7a02fa6c176ce7af204e09790c2",
+      "bytes": 17530,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_4/south.png",
+      "pngMasterSha256": "43f1571dcbd31db8ca31b0b157ad61f7e7253de47cae0fda4d519c4917eb4daf",
+      "decodedRgbaSha256": "09ba81e23fda16b5123f13c78f5607ef1a96f5038f51a1b145269d6222ad4aa3",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        277
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_4",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_4/southwest.webp",
+      "sha256": "20d9dcbd77b5be3b7754849931947f52a9338b58e02d6574d156b64e9e2652eb",
+      "bytes": 17164,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_4/southwest.png",
+      "pngMasterSha256": "3332f3ede1b890c96bc10c542657f6d8c723111be486d325fb62f0134e5a1ba8",
+      "decodedRgbaSha256": "0c8aabeec9ce2e4a54370b4ea808d2ccd1bb152d1d2f764ee6906aab98313c1d",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        149,
+        160,
+        221,
+        285
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_4",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_4/west.webp",
+      "sha256": "183f46f2bdfc4f3042da65a92ec25564a2847e420d46508673354f1b8142d607",
+      "bytes": 14890,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_4/west.png",
+      "pngMasterSha256": "2454b36c3d23a54196a87854a25b78910da0f31e30bdd365682984026704adff",
+      "decodedRgbaSha256": "3ae876c24520e0eb1efbfd2874dd085c51fd2f8402f761a485ccae3c0979bca3",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        161,
+        155,
+        208,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_4",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_4/northwest.webp",
+      "sha256": "72f17a27cf552653be1910c0480e210bcad227cb44e3be8bef87f3dea9f7d068",
+      "bytes": 16082,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_4/northwest.png",
+      "pngMasterSha256": "6666547795a2a05ee36bb70ec8c998d6cdf7e20cf9fb8e905a2b84362324b98b",
+      "decodedRgbaSha256": "d61fb9abddb4db4556302b26f459ffcede1c893b26e9ea5e168b196ea6e6abd3",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        152,
+        160,
+        221,
+        275
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_4",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_4/north.webp",
+      "sha256": "153feb936414475e84de9183955c72d5f1693af6d21679687296b5b36792dde4",
+      "bytes": 16162,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_4/north.png",
+      "pngMasterSha256": "06df1bec4887930f046b2bfb3da2f28da84382741ea2c08d78d9e7a3538a47db",
+      "decodedRgbaSha256": "694519a325ac46195c5b925dccf96633ab3ff19066e2efdc4c27383f5c65d8de",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        259
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_4",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_4/northeast.webp",
+      "sha256": "0c9fe44f742494693fffd82772d54f6ad43ee1b5bc54272c55e13e0cec965b9a",
+      "bytes": 15732,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_4/northeast.png",
+      "pngMasterSha256": "1e0b3ce1aabc390983d74a60975c2e9238acc17f7176897ff6069739758cad18",
+      "decodedRgbaSha256": "2c4f72c8b77857cb12b07bfdeebb53b97861332f01691d33f54d9e28c8a877c2",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        235,
+        272
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_5",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_5/east.webp",
+      "sha256": "4ae48fc7eecf7dd21928f2dd89f12de9a09737b18ae0243b2c33938dc2e9e51e",
+      "bytes": 16082,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_5/east.png",
+      "pngMasterSha256": "c0b3373c258f0826de00fbd58a0390945aabb45f37fe09c7faa221dd8b383e82",
+      "decodedRgbaSha256": "4d2cc339bea935a88c10b1669261c20d23b8d7e59d10ce6e839d8197c84bd477",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        161,
+        155,
+        242,
+        276
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_5",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_5/southeast.webp",
+      "sha256": "05aedfb774b40f3e382d8c20ea5d732987131040be4009087135abbac28a58e4",
+      "bytes": 17236,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_5/southeast.png",
+      "pngMasterSha256": "f3e8e91e3996e1fa93fc16768ff979969fc895851d7626c1e6bd20f7a0dcc9d3",
+      "decodedRgbaSha256": "8f7cc4e3198eb095172fb6ff789ac9e889857c856faf1c4df1b2d19a80f0c263",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        221,
+        298
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_5",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_5/south.webp",
+      "sha256": "b6aa690d2823e34b7285056c5579c18054417dfdec52daab998532cc1c41a2ba",
+      "bytes": 16776,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_5/south.png",
+      "pngMasterSha256": "7110e9e9925c3f01a6bd89643b679f0cc71ea2e42f4368ebe6d5e68fa074816d",
+      "decodedRgbaSha256": "ccae915144caf61731c85e8050e54adb5a57b32ff9f53d6800a66f3dbbbcd3a7",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        292
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_5",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_5/southwest.webp",
+      "sha256": "25911e3269ac7c36587106e4d1002cd5aea5c93f8dc81c0f4c953febc2504953",
+      "bytes": 17732,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_5/southwest.png",
+      "pngMasterSha256": "5ca16f3e0d5e85f9a3aa65b0e297e0259ba676cdd8787102ec3db1a44c9d64f8",
+      "decodedRgbaSha256": "3d3257d099fb734ccc7744471caaf037c94ece431ae72ea332b1721e5c4b136a",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        136,
+        160,
+        235,
+        272
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_5",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_5/west.webp",
+      "sha256": "a4c848b78545128259a97f70f8ee830d77787a0c0300da99b546ce58aec20210",
+      "bytes": 16554,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_5/west.png",
+      "pngMasterSha256": "815e00232f8f14c6eda82b7b966f84906ae903d124615d433d368843546e5726",
+      "decodedRgbaSha256": "c2791fb8329d2f64198914cce06c6e9333bee6b387701dd8df4923e43efd288c",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        142,
+        155,
+        223,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_5",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_5/northwest.webp",
+      "sha256": "5309a124b47fc93c78712c690e0047bc40b3c4f7460f041472a0fd312a325492",
+      "bytes": 15554,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_5/northwest.png",
+      "pngMasterSha256": "028a6924337155268572e361c0d3b059b1026ae788f0f69c866c635f17ff6497",
+      "decodedRgbaSha256": "77a922779299262b1facfca447b3377c962c930da656002ef1f56eead2e000a5",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        221,
+        287
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_5",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_5/north.webp",
+      "sha256": "34f36bc7fc545bfd9c207b13ef24c365418568e6014413d0ac47058b89148387",
+      "bytes": 15846,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_5/north.png",
+      "pngMasterSha256": "ebab040faa3d46baf636ea58268d1fc215b83646c7fe028fe1dcb3c5a0e6d399",
+      "decodedRgbaSha256": "f22ed63cc7cd7f2a4d41b0cfa148ba29bfcd018ab5aae0143799920ac7e14aa1",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        276
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_5",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_5/northeast.webp",
+      "sha256": "b6bcbb81366e38bd77165e89d0df51d44f263eb8ba6f6cc6458d87a988ddeecb",
+      "bytes": 17024,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_5/northeast.png",
+      "pngMasterSha256": "e2106b0628a9f53cccc1a6a7f78f38299c4a4b7aafba3d25fdcb2d7c4f01a4de",
+      "decodedRgbaSha256": "b4e9806d6b57d105338e9681b9c09b90ffccf69287cd7cef53b3b14ae2c142c6",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        149,
+        160,
+        248,
+        261
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_6",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_6/east.webp",
+      "sha256": "0c858f4ee3373333fbce1966dcb2211956686246e1fb8707c75569b4388ea082",
+      "bytes": 16926,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_6/east.png",
+      "pngMasterSha256": "f46f756508e50ac93aff8114aac810f90ded5fe4e95bc4e1607821b030434874",
+      "decodedRgbaSha256": "d5740912229b6f958fbb08bf554871bf1f428131d74349f8d207136765cdf96a",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        155,
+        155,
+        248,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_6",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_6/southeast.webp",
+      "sha256": "73f15f908ab07a58072e4767381b367f09eb901f68b7600ac0aa7f0f9889880f",
+      "bytes": 17324,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_6/southeast.png",
+      "pngMasterSha256": "453d5430e97ac41820b8d9d4be305e71c65d9415936f426ffc44ab1915823164",
+      "decodedRgbaSha256": "324a5aea5713f31a75c805828b8331d2b5f0df8565b9e8a1f26869165b0eed91",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        224,
+        304
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_6",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_6/south.webp",
+      "sha256": "4a2839d267e3a95101889122919062ed935ad3d7fa352cc7c9e707ca28f3f6ed",
+      "bytes": 18204,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_6/south.png",
+      "pngMasterSha256": "ed16b7cae785a6a1e31794ea03efac35ef8e1f79067d55e278dee902d86cb08f",
+      "decodedRgbaSha256": "cbee6bbc09b82280cae9fcbd4f316a7f97593d1a1474e23c80c8be2b5e6a9573",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        300
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_6",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_6/southwest.webp",
+      "sha256": "7c6411ad2adfca5476123f24377d76c1d21369447fade5bd432106335424944a",
+      "bytes": 17956,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_6/southwest.png",
+      "pngMasterSha256": "5d0873736f16f8829b7cbfcc4db9d890a37b75c045d32465fb79bbbeae23da8d",
+      "decodedRgbaSha256": "fb1391836332e849c50d558757ae2f856832562f605866c4b70d2de9e80fd3e2",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        131,
+        160,
+        239,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_6",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_6/west.webp",
+      "sha256": "8f2e1d66b082f64a175a784eed09998469a1165462d8830894ff9991dd7dbee9",
+      "bytes": 17174,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_6/west.png",
+      "pngMasterSha256": "209c0725cc826c18ad3ddaea77f6cee8efecc3356d432dd244c3d3aa59833437",
+      "decodedRgbaSha256": "c376785ef5426057a94565ddae82cd51e2d5c50d4d2b824c2228f17db2a1c6d6",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        136,
+        155,
+        229,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_6",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_6/northwest.webp",
+      "sha256": "db0af9cc890594d7e372b102ef1df9da8d0ed4e6aeb4e9cd10ca28865ffe6387",
+      "bytes": 16202,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_6/northwest.png",
+      "pngMasterSha256": "8a24218c0a325e59c7c4c16685169e55d7587f00b21af79661de9d29cc790bc8",
+      "decodedRgbaSha256": "84253c7d2dddf6c9c5cf0c575b22a45aebaad59e1ba197674c2e3ff42b624c2a",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        159,
+        160,
+        221,
+        291
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_6",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_6/north.webp",
+      "sha256": "ca0a04cb81704289e32dbea5aae171539f04ce389d1b8576ea28bd1306f21285",
+      "bytes": 16444,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_6/north.png",
+      "pngMasterSha256": "850a2fd750e034d5f9c83cd6cfd06a8d3145978c57fb90872c125f96b5d971da",
+      "decodedRgbaSha256": "fd580f2f04071b04ad4f830167b7e2dd6679763f93ff06000846a24c20b11743",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        282
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_6",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_6/northeast.webp",
+      "sha256": "d5ac7f73039c36c8a7f6b5a4d5a5f6f0bbc36bfe6b0cc2177b08a3a108eeeb87",
+      "bytes": 16960,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_6/northeast.png",
+      "pngMasterSha256": "d734a113736d8bc3a66e47ea19e309bf8f5ae4187f49680d101090d16abb6206",
+      "decodedRgbaSha256": "bfe9b3c2b131496ce48c7a69df7892ed1098a175f7d54e82db79a3d086cd7de1",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        145,
+        160,
+        253,
+        265
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_7",
+      "direction": "east",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_7/east.webp",
+      "sha256": "8b134def63a49d6b1769428137a9cf8381f68912a7e6eaa93e9118d5d7395edd",
+      "bytes": 15692,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_7/east.png",
+      "pngMasterSha256": "585cd0e6224c38dae4c8fe731785a330ab7cc2f8bff18780ba6a329e6ac2b0ac",
+      "decodedRgbaSha256": "e7059bddaf4aa2d9fc1a72df7f2685d65e354021c630ce9c4a37dc94f4d43ac9",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        164,
+        155,
+        239,
+        278
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_7",
+      "direction": "southeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_7/southeast.webp",
+      "sha256": "f80c1e9f25fe282839ae5b33561928625df8013ebedbf7e61a6d39e566d4cc52",
+      "bytes": 17084,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_7/southeast.png",
+      "pngMasterSha256": "91b71803f0db977fff67e07810a6b57792f2c3ef9d88bce626a95f508dda51fa",
+      "decodedRgbaSha256": "815adefbbd9665d6a4482717225fa68406a5989bb5f0c35bc35d20c6e7a7e8d6",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        221,
+        297
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_7",
+      "direction": "south",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_7/south.webp",
+      "sha256": "d69b525eb5b90d4343fd13e3858018d9b4b7e2c5cd3dccdb50f59df5b9b48f0d",
+      "bytes": 17108,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_7/south.png",
+      "pngMasterSha256": "e21b8b7670ef834a9e2da58fa24edc4d97cd4eb4bff13b7ec20d5e3b3dafff21",
+      "decodedRgbaSha256": "f1677a535b67cbffce7e1c845e46efae2092c1fc0430fd584088b20b852a401a",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        291
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_7",
+      "direction": "southwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_7/southwest.webp",
+      "sha256": "d22e5860ed9fc1680a88a929a9a927403df9d358b3ddb0455da8e5c27ebb0a20",
+      "bytes": 17536,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_7/southwest.png",
+      "pngMasterSha256": "800c98ebf8bed6770f7c6dbc35cd3740eb6a4745c86880900e34820ccca6f7de",
+      "decodedRgbaSha256": "0614b628c84b842dacf1122d9ad592368d1579ae26de64976b8e2c5875a4f80c",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        137,
+        160,
+        233,
+        273
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_7",
+      "direction": "west",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_7/west.webp",
+      "sha256": "c67649aa0df538f6325b1452d186f6fe2ac9be54753b4a0aee0812400e5f0c35",
+      "bytes": 16348,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_7/west.png",
+      "pngMasterSha256": "7e7025157d95cf80604c64988310cde6b9102af4c728ae4a0f2f4c8b01f5c7ea",
+      "decodedRgbaSha256": "6b27b49cebc97b339366db448d7b15b28495e50eb0b7f62cfa54002c466b5fb0",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        145,
+        155,
+        220,
+        276
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_7",
+      "direction": "northwest",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_7/northwest.webp",
+      "sha256": "aa705917b42d42925f9aee03cbab703e2b2e632192ddcbfb87ad6d76fa2d5bb6",
+      "bytes": 15636,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_7/northwest.png",
+      "pngMasterSha256": "d49cf85ca14de22d20b9292768ef876f3588d7061133e48ec6aa50c44efb45fa",
+      "decodedRgbaSha256": "b278ae5192e083ecbf41ecef0d075f062cadaa173f7ac9a30c08f7a84ebf1b8e",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        163,
+        160,
+        221,
+        284
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_7",
+      "direction": "north",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_7/north.webp",
+      "sha256": "3ab3ccada6237625dbf7f8b94f3251d6bd0c5ec0979caf8d9184a782c06b3646",
+      "bytes": 15604,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_7/north.png",
+      "pngMasterSha256": "26f50892b1c40db75e299e89cbac548b5b8bab05d617a194c598db32cc653383",
+      "decodedRgbaSha256": "0de7709cc55fce231d223f239da3c96776d1a0a8dec6b6debd1243979a9e0854",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        156,
+        173,
+        227,
+        272
+      ]
+    },
+    {
+      "costume": null,
+      "part": "legs",
+      "pose": "walk_7",
+      "direction": "northeast",
+      "path": "assets/characters/nostromo_civilians/v148/legs/walk_7/northeast.webp",
+      "sha256": "43fc3820cdf6a57666053c5e38de9c0d8270a36543ba3f82c871233749021501",
+      "bytes": 16810,
+      "dimensions": [
+        384,
+        384
+      ],
+      "pngMaster": "legs/walk_7/northeast.png",
+      "pngMasterSha256": "2ef3b09203857a796ae20c5f5d36179e1654b88c8bf3db4e801bcbdebbba6f3b",
+      "decodedRgbaSha256": "edcb02357d647851054ec5458e9271f9a6528b57571c30b8883f45d46be5d3a1",
+      "decodedPixelsIdentical": true,
+      "alphaBounds": [
+        151,
+        160,
+        246,
+        262
+      ]
+    }
+  ]
+}

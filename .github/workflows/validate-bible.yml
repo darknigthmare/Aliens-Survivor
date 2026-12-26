@@ -12,7 +12,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Validate initial bible and AI skills
@@ -492,6 +492,16 @@ jobs:
           test -s dist/prototype/galerie-guerrier.html
           test -s dist/prototype/galerie-marine.html
           test -s dist/prototype/expedition.html
+      - name: Test shared-resource packaging and local launcher
+        run: python3 scripts/test_shared_package_v148.py
+      - name: Build complete offline game with shared resources
+        run: python3 scripts/package_offline.py /tmp/Aliens-Survivor-complet.zip
+      - name: Downloadable complete offline game
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aliens-Survivor-jeu-complet
+          path: /tmp/Aliens-Survivor-complet.zip
+          if-no-files-found: error
       - name: Downloadable offline prototype
         uses: actions/upload-artifact@v4
         with:
@@ -571,7 +581,21 @@ jobs:
           if-no-files-found: error
 
       - name: Validate v1.27 Warrior remains and source provenance
-        run: python3 scripts/validate_warrior_remains_v127.py
+        run: |
+          python3 scripts/validate_warrior_remains_v127.py
+          python3 scripts/validate_warrior_death_v146.py
+          python3 scripts/validate_warrior_transition_v147.py
+          python3 scripts/validate_transport_views_v147.py
+          python3 scripts/validate_transport_motion_v148.py
+          python3 scripts/validate_civilian_views_v148.py
+          python3 scripts/validate_civilian_locomotion_v149.py
+          python3 scripts/validate_dropship_gear_v149.py
+          python3 scripts/validate_warrior_trauma_v149.py
+          python3 scripts/validate_civilian_interactions_v150.py
+          python3 scripts/validate_team_transitions_v150.py
+          python3 scripts/validate_dropship_ramp_v150.py
+          python3 scripts/validate_warrior_reactions_v150.py
+          python3 scripts/validate_soak_v150.py
 
       - name: Validate v1.28 film creature drafts and missing poses
         run: python3 scripts/validate_film_creatures_v128.py

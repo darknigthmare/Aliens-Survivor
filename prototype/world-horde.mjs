@@ -182,7 +182,7 @@ export function stepHorde(world, s, dt, {blocked:terrain, clearSight}) {
       signalField(s,"pulse",p.x,p.y,s.player.heading);
       for (const {target:[contact],factor} of hordeBurst(h,targets)) {
         const e=contact.enemy;
-        damageWorldContact(s,contact,hordeDamage(h)*factor);
+        damageWorldContact(s,contact,hordeDamage(h)*factor,{from:p,weapon:"weapon_m41a"});
         tracers.push({x1: p.x, y1: p.y, x2: e.x, y2: e.y});
       }
     }

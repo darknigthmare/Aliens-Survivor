@@ -51,7 +51,7 @@ button:disabled{opacity:.5;cursor:default}
  .stage{grid-column:1/3;grid-row:2}
  figcaption{position:absolute;top:0;right:0;width:76px;border:0;min-height:0;display:grid;justify-items:end;gap:0;text-align:right}
  figcaption .field-scale{display:none}.field-scale strong{display:none}
- #actual{height:auto}#phase{font-size:10px}
+ #actual{height:auto}#phase{font-size:10px;white-space:normal;overflow-wrap:anywhere;max-width:76px;margin-left:0}
  aside{width:100%;align-self:stretch;align-content:start;border-top:1px solid var(--edge);padding-top:8px;gap:8px}
  aside h2{font-size:19px}h1{font-size:clamp(23px,7vw,32px)}.unit{font-size:9px;letter-spacing:.09em;gap:6px}header nav{gap:8px}header a,header button{font-size:10px}
 }
@@ -68,12 +68,16 @@ button:disabled{opacity:.5;cursor:default}
 <aside aria-labelledby="loadout-heading"><h2 id="loadout-heading">Configuration</h2>
 <fieldset><legend>Vue d’inspection</legend><div class="choices">
 <label><input type="radio" name="part" value="all" checked> Assemblé</label><label><input type="radio" name="part" value="legs"> Jambes</label><label><input type="radio" name="part" value="torso"> Buste</label></div></fieldset>
-<label class="select">Équipement<select id="gear"><option value="weapon_m41a">Fusil M41A</option><option value="weapon_f44aa">F44AA · Rain Carradine</option><option value="weapon_m56">Smartgun M56</option><option value="weapon_m240">Incinérateur M240</option><option value="weapon_motion_tracker">Détecteur M314</option><option value="weapon_pistol">Pistolet de service</option><option value="other">Mains libres</option></select></label>
+<label class="select">Équipement<select id="gear"><option value="weapon_m41a">Fusil M41A</option><option value="weapon_f44aa">F44AA · Rain Carradine</option><option value="weapon_m56">Smartgun M56</option><option value="weapon_m240">Incinérateur M240</option><option value="weapon_motion_tracker">Détecteur M314</option><option value="weapon_pistol">Pistolet de service</option><option value="weapon_nostromo_incinerator">Incinérateur du Nostromo · F79</option><option value="weapon_cattle_prod">Aiguillon électrique · F79</option><option value="weapon_auriga_pistol">Pistolet du Betty · F97</option><option value="weapon_covenant_rifle">Fusil du Covenant · C17</option><option value="other">Mains libres</option></select></label>
 <label id="crew-label" class="select" hidden>Opérateur<select id="crew"></select></label>
+<label id="costume-label" class="select" hidden>Tenue civile F79<select id="costume"><option value="">Suivre l’équipement</option></select><small>Ce choix s’applique au Marine en Survie F79, sans changer son identité.</small></label>
+<label id="civilian-gesture-label" class="select" hidden>Geste civil<select id="civilian-gesture"><option value="">Visée normale</option><option value="door">Commande de sas · ORI</option><option value="pickup">Prise de cartouche · ORI</option><option value="protect">Protection de la tête</option></select><small>Commande portative et cartouche originales. Marcher ou tirer reprend la pose normale.</small></label>
+<label id="civilian-time-label" class="select" hidden><span>Instant du geste <output id="civilian-tick" for="civilian-time">0 t</output></span><input id="civilian-time" type="range" min="0" max="41" step="1" value="0"></label>
 <label class="select">Déplacement<select id="travel"><option value="idle">À l’arrêt</option><option value="0">Est</option><option value="90" selected>Sud</option><option value="180">Ouest</option><option value="-90">Nord</option></select></label>
 <label class="select"><span>Orientation du buste <output id="degrees" for="angle"></output></span><input id="angle" type="range" min="-180" max="180" step="5" value="0"></label>
 <label class="check"><input type="checkbox" id="action"> Équipement en action</label>
-<label class="check" id="reload-pose-label" hidden><input type="checkbox" id="reload-pose"> Rechargement du F44AA</label>
+<label class="check" id="reload-pose-label" hidden><input type="checkbox" id="reload-pose"> Rechargement</label>
+<label class="select" id="reload-progress-label" hidden><span>Geste de rechargement <output id="reload-percent" for="reload-progress">0 %</output></span><input id="reload-progress" type="range" min="0" max="100" step="0.5" value="0"></label>
 <div class="transport"><button id="play"></button><button id="next">Appui suivant</button></div>
 </aside></div></main>
 <script type="module" src="./galerie-marine.mjs"></script></body></html>

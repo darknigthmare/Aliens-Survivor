@@ -1,0 +1,763 @@
+{
+  "version": "v1.47",
+  "entity": "xeno_warrior_1986",
+  "classification": "original_articulated_reconstruction",
+  "status": "integrated_reconstruction",
+  "fidelityReview": "pending_art_approval",
+  "method": "articulated interpolation of existing key-pose parameters in 3D, real mesh roll/pitch and floor placement, eight independent orthographic camera azimuths; no pixel interpolation, no retouched or mirrored frames",
+  "sourceImagesChanged": false,
+  "imageCount": 32,
+  "authoredDirections": [
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest",
+    "north",
+    "northeast"
+  ],
+  "worldSizePx": [
+    90,
+    72
+  ],
+  "pivotXY": [
+    0.5,
+    0.78
+  ],
+  "camera": {
+    "elevationDegrees": 20,
+    "orthoWidth": 4.8,
+    "resolution": [
+      640,
+      512
+    ]
+  },
+  "keyFrameRegistry": "data/warrior-death-art.v146.json",
+  "keyFrameRegistrySha256": "7a92ef790467dde360bb55953b892e3c94beff0d09e86eac15f572c7992fd379",
+  "stages": [
+    {
+      "at": 0,
+      "pose": "fall",
+      "version": "v146"
+    },
+    {
+      "at": 4,
+      "pose": "tipping",
+      "version": "v147"
+    },
+    {
+      "at": 8,
+      "pose": "buckling",
+      "version": "v147"
+    },
+    {
+      "at": 12,
+      "pose": "collapse",
+      "version": "v146"
+    },
+    {
+      "at": 17,
+      "pose": "landing",
+      "version": "v147"
+    },
+    {
+      "at": 22,
+      "pose": "settling",
+      "version": "v147"
+    },
+    {
+      "at": 26,
+      "pose": "grounded",
+      "version": "v146"
+    }
+  ],
+  "timingTicks": {
+    "fall": 12,
+    "collapse": 26,
+    "lifetime": 420,
+    "cap": 24
+  },
+  "sprites": [
+    {
+      "pose": "buckling",
+      "direction": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/buckling/east.png",
+      "sha256": "9fefa309b1db97c2068253a54318ad6750664954b42ca634bb1617beef959f1e",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        67,
+        247,
+        450,
+        370
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "buckling",
+      "direction": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/buckling/north.png",
+      "sha256": "29b01f1725fa601d37e25138b5b3155a924d0b249afd6e3398c10e41ce011525",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        180,
+        201,
+        465,
+        445
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "buckling",
+      "direction": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/buckling/northeast.png",
+      "sha256": "8e7d228a27b7708f7c67186e0e874c5ab22b24a0de518882ef33b52bc7e5a9ef",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        135,
+        232,
+        459,
+        417
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "buckling",
+      "direction": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/buckling/northwest.png",
+      "sha256": "0275fb920fdca8063b4c5114755fd3259a700f9fe88700e6a5e0d7b43a0424d8",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        155,
+        182,
+        496,
+        422
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "buckling",
+      "direction": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/buckling/south.png",
+      "sha256": "4b0481b746307fc7cf477891ee00e4d2a02dff8b83913e5891fbc1bbafc1c461",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        175,
+        208,
+        459,
+        439
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "buckling",
+      "direction": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/buckling/southeast.png",
+      "sha256": "408a192d84fe8650175d9cc2ffb9b40f166029b4e7b9ac96b514772cd88b5a4f",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        145,
+        234,
+        485,
+        403
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "buckling",
+      "direction": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/buckling/southwest.png",
+      "sha256": "0060bd5d38167f85504cb32918dbf11e47ea0e47ef7f94ce99f7cd0b4d3a981a",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        181,
+        183,
+        505,
+        449
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "buckling",
+      "direction": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/buckling/west.png",
+      "sha256": "917bebacca573eda25d946840be120d2ab0c77cc99bb7a151d02f9461a7eee45",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        190,
+        175,
+        573,
+        429
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "landing",
+      "direction": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/landing/east.png",
+      "sha256": "f25244bc817289cc0eb0b926ee37c0146d21500875d7b874f3f77aadd2e02456",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        71,
+        258,
+        462,
+        402
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "landing",
+      "direction": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/landing/north.png",
+      "sha256": "70628b73fbc75b7c3db93df3c950a1c9818139ca3d60e7dd75722f70b5726466",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        170,
+        248,
+        477,
+        481
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "landing",
+      "direction": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/landing/northeast.png",
+      "sha256": "0584074ab804e887c3f918186d4d574a1b722faba6961958d08cae91f4c269eb",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        134,
+        255,
+        467,
+        453
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "landing",
+      "direction": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/landing/northwest.png",
+      "sha256": "4618562ce9325ef17f0993f18293649bf9f885bed5a0ea1f17c62c78ade6c54c",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        134,
+        229,
+        492,
+        459
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "landing",
+      "direction": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/landing/south.png",
+      "sha256": "077aef48cea71a9afafb00261aea579c9194d8ba4200a345d019a9a088785493",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        163,
+        257,
+        470,
+        426
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "landing",
+      "direction": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/landing/southeast.png",
+      "sha256": "3b56e344ffece0f3da06919bdd4181e03e0eac51f7d9ed3ce26550581ab4b4bb",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        148,
+        271,
+        506,
+        410
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "landing",
+      "direction": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/landing/southwest.png",
+      "sha256": "1f1f4ec5185a232a7acea9d52e09dafc9b189c1a695e8003328abeb54b703d9d",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        173,
+        238,
+        506,
+        440
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "landing",
+      "direction": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/landing/west.png",
+      "sha256": "10bd09191b684def9b4e5bb3ad2ab8025fa2eab2b788efce40c708eda7e23029",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        178,
+        227,
+        569,
+        421
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "settling",
+      "direction": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/settling/east.png",
+      "sha256": "ea0fb0d40541cfc039fd674656047b01729d9ae813bba33f67f6cf52094a3a6b",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        73,
+        248,
+        464,
+        405
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "settling",
+      "direction": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/settling/north.png",
+      "sha256": "3b351a567eaeb3e585a986cc6714daf75bee26c280c62dec4e4fc904eb88d7ab",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        168,
+        250,
+        480,
+        480
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "settling",
+      "direction": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/settling/northeast.png",
+      "sha256": "855baaefa935c674aed30643a256b36bf858967ee7f89b107ed7d9f54efd860a",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        133,
+        246,
+        470,
+        451
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "settling",
+      "direction": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/settling/northwest.png",
+      "sha256": "289ffa7d525b017b25b617dbd82db4ed09bda89cc276a803798e1b98a341e55a",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        128,
+        232,
+        490,
+        459
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "settling",
+      "direction": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/settling/south.png",
+      "sha256": "b4ead9f7a4205f6a0ec008db9b483f14279aba0f450232d7e8573feac6d404d7",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        159,
+        261,
+        472,
+        411
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "settling",
+      "direction": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/settling/southeast.png",
+      "sha256": "49532be236a4a79d93774318b0eaa136db08df7e8613a159abae9bdc4c00f441",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        149,
+        260,
+        512,
+        398
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "settling",
+      "direction": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/settling/southwest.png",
+      "sha256": "ed62c3235b22f41396a765aa63ed710e54ca9f35499be2e52ca6a9e8b9519cb6",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        170,
+        246,
+        506,
+        419
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "settling",
+      "direction": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/settling/west.png",
+      "sha256": "526f5da0d081c31acf91c9390afd437cfed5381d294d8a992e951aed09a4ebd7",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        176,
+        234,
+        567,
+        401
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "tipping",
+      "direction": "east",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/tipping/east.png",
+      "sha256": "4a408615715664e2caba7175a0a677c51892ec3a33dc571365e0eed924e000da",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        66,
+        213,
+        440,
+        370
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "tipping",
+      "direction": "north",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/tipping/north.png",
+      "sha256": "9f3e1c285d7cdf0ddf22e13d5e9ba1f5be56db118447a1f0118196f63f8c20c5",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        190,
+        171,
+        454,
+        419
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "tipping",
+      "direction": "northeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/tipping/northeast.png",
+      "sha256": "f9403d64ae98cc793f2590e08ea6437af26f002a378f19b8fe1aead92c3fa3a0",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        135,
+        199,
+        454,
+        392
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "tipping",
+      "direction": "northwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/tipping/northwest.png",
+      "sha256": "81ca53636b7485181e4e986760c44ac965c42eb8500a72b801ea179fe2f12726",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        171,
+        152,
+        496,
+        411
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "tipping",
+      "direction": "south",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/tipping/south.png",
+      "sha256": "c8ab0982c8e1117d6fdc14a75c9bc1684663a896321b43c9da9708cbcac0aa4e",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        186,
+        173,
+        450,
+        436
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "tipping",
+      "direction": "southeast",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/tipping/southeast.png",
+      "sha256": "838cc4337dde96f5e86183d01da6b7a21d305cb363dc4f3401c149f0b7d8cf7f",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        144,
+        200,
+        469,
+        405
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "tipping",
+      "direction": "southwest",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/tipping/southwest.png",
+      "sha256": "84bc8e9860e1ddd5bc8d0b639e866bc19b30fc5804652a636d25a489aeab51d6",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        186,
+        150,
+        505,
+        442
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    },
+    {
+      "pose": "tipping",
+      "direction": "west",
+      "path": "assets/enemies/xeno_warrior/aliens_1986/remains/v147/tipping/west.png",
+      "sha256": "b6c74da9241e8e8e3096291d40e535647f89c9734134501871878e6adaedbfd2",
+      "sizePx": [
+        640,
+        512
+      ],
+      "alphaBounds": [
+        201,
+        144,
+        574,
+        423
+      ],
+      "pivotXY": [
+        0.5,
+        0.78
+      ],
+      "artisticallyApproved": false
+    }
+  ],
+  "model": "masters/warrior_1986_model.py",
+  "modelSha256": "500867eb9dc176dea53f83ee07f9337b7ac9757b47bd538ef14bcf96eed583d6",
+  "generator": "masters/warrior_remains/render_v147.py",
+  "generatorSha256": "e1795bd212453c6b4d6ffd6d4727d442a7499187b44f609c4001d99908ad5c6d",
+  "keyGenerator": "masters/warrior_remains/render_v146.py",
+  "keyGeneratorSha256": "43b443ff9d0b378dd375043f26e654a2219ad10b442701313704c478b748a94f",
+  "referenceRegistry": "data/franchise/references/aliens-1986-warrior-multiview-v110.json",
+  "referenceRegistrySha256": "6a586815991114c0da90b6427bb340363c0618fa5eb88631aa645da2cb52e118"
+}

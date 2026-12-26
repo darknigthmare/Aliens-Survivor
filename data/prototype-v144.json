@@ -1,0 +1,470 @@
+{
+  "version": "v1.44",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "8800d2aee2e9735d5e6b58ab8f9ca654cbaf827d5469eb10daf9ace95958371f",
+  "validation": {
+    "method": "browser_render_fixtures_and_simulation",
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed",
+    "baseline": "3ede2ee441f444aebe5bd95db03cb213bc7d7f6e",
+    "chromium": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "nodeTestsPassed": 1142
+  },
+  "tickets": {
+    "BL-COH-169": {
+      "id": "limited_magazines",
+      "status": "prototype_tested",
+      "source": "prototype/world-ammo.mjs",
+      "tests": [
+        "prototype/world-ammo.test.mjs",
+        "scripts/test_ammo_v144.cjs"
+      ]
+    },
+    "BL-COH-170": {
+      "id": "medlab_transfer",
+      "status": "prototype_tested",
+      "source": "prototype/world-ward.mjs",
+      "tests": [
+        "prototype/world-ward.test.mjs",
+        "scripts/test_ward_v144.cjs"
+      ]
+    },
+    "BL-COH-171": {
+      "id": "apc_recovery",
+      "status": "prototype_tested",
+      "source": "prototype/world-trailer.mjs",
+      "tests": [
+        "prototype/world-trailer.test.mjs",
+        "scripts/test_tow_v144.cjs"
+      ]
+    },
+    "BL-COH-172": {
+      "id": "archive_drone",
+      "status": "prototype_tested",
+      "source": "prototype/world-recorder.mjs",
+      "tests": [
+        "prototype/world-recorder.test.mjs",
+        "scripts/test_recorder_v144.cjs"
+      ]
+    },
+    "BL-COH-173": {
+      "id": "adaptive_density",
+      "status": "physical_measurements_pending",
+      "source": "prototype/expedition-performance.mjs",
+      "tests": [
+        "prototype/expedition-performance.test.mjs",
+        "scripts/bench_mobile_v144.cjs"
+      ]
+    }
+  },
+  "recorder": {
+    "source": "scripts/sim_recorder_v144.mjs",
+    "simulations": 12,
+    "completed": 12,
+    "runs": [
+      {
+        "hz": 30,
+        "crew": 0,
+        "links": 1,
+        "seconds": 43.47,
+        "restores": 13,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 30,
+        "crew": 6,
+        "links": 1,
+        "seconds": 37.7,
+        "restores": 13,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 30,
+        "crew": 0,
+        "links": 2,
+        "seconds": 43.03,
+        "restores": 13,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 30,
+        "crew": 6,
+        "links": 2,
+        "seconds": 37.3,
+        "restores": 13,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 30,
+        "crew": 0,
+        "links": 3,
+        "seconds": 35.73,
+        "restores": 10,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 30,
+        "crew": 6,
+        "links": 3,
+        "seconds": 29.97,
+        "restores": 10,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 60,
+        "crew": 0,
+        "links": 1,
+        "seconds": 43.38,
+        "restores": 13,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 60,
+        "crew": 6,
+        "links": 1,
+        "seconds": 37.7,
+        "restores": 13,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 60,
+        "crew": 0,
+        "links": 2,
+        "seconds": 42.98,
+        "restores": 13,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 60,
+        "crew": 6,
+        "links": 2,
+        "seconds": 37.3,
+        "restores": 13,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 60,
+        "crew": 0,
+        "links": 3,
+        "seconds": 35.67,
+        "restores": 10,
+        "ambushes": 3,
+        "hp": 100
+      },
+      {
+        "hz": 60,
+        "crew": 6,
+        "links": 3,
+        "seconds": 29.97,
+        "restores": 10,
+        "ambushes": 3,
+        "hp": 100
+      }
+    ]
+  },
+  "renderBench": {
+    "method": "shared_host_emulated_mobile_drawScene",
+    "contacts": 100,
+    "windowSeconds": 10,
+    "sensorData": false,
+    "seconds": 30,
+    "physicalDevices": 0,
+    "temperature": null,
+    "results": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.79",
+        "device": "Pixel 7",
+        "screen": {
+          "w": 412,
+          "h": 839,
+          "dpr": 2.625,
+          "images": 106
+        },
+        "rows": [
+          {
+            "scene": "convoy",
+            "profile": "standard",
+            "frames": 1115,
+            "fps": 37.1,
+            "p95Ms": 33.4,
+            "start": {
+              "frames": 329,
+              "fps": 32.8,
+              "p95Ms": 50
+            },
+            "end": {
+              "frames": 419,
+              "fps": 41.2,
+              "p95Ms": 33.4
+            },
+            "seconds": 30,
+            "changes": 0,
+            "lightSeconds": 0
+          },
+          {
+            "scene": "convoy",
+            "profile": "light",
+            "frames": 1746,
+            "fps": 58.2,
+            "p95Ms": 16.8,
+            "start": {
+              "frames": 567,
+              "fps": 56.6,
+              "p95Ms": 16.8
+            },
+            "end": {
+              "frames": 594,
+              "fps": 59.3,
+              "p95Ms": 16.8
+            },
+            "seconds": 30,
+            "changes": 0,
+            "lightSeconds": 30
+          },
+          {
+            "scene": "convoy",
+            "profile": "auto",
+            "frames": 1265,
+            "fps": 42.1,
+            "p95Ms": 33.4,
+            "start": {
+              "frames": 373,
+              "fps": 37.1,
+              "p95Ms": 50
+            },
+            "end": {
+              "frames": 393,
+              "fps": 39,
+              "p95Ms": 50
+            },
+            "seconds": 30,
+            "changes": 0,
+            "lightSeconds": 0
+          },
+          {
+            "scene": "extract",
+            "profile": "standard",
+            "frames": 899,
+            "fps": 29.9,
+            "p95Ms": 50,
+            "start": {
+              "frames": 285,
+              "fps": 28.4,
+              "p95Ms": 50.1
+            },
+            "end": {
+              "frames": 315,
+              "fps": 31.4,
+              "p95Ms": 50
+            },
+            "seconds": 30,
+            "changes": 0,
+            "lightSeconds": 0
+          },
+          {
+            "scene": "extract",
+            "profile": "light",
+            "frames": 1754,
+            "fps": 58.4,
+            "p95Ms": 16.8,
+            "start": {
+              "frames": 565,
+              "fps": 56.4,
+              "p95Ms": 16.8
+            },
+            "end": {
+              "frames": 591,
+              "fps": 59,
+              "p95Ms": 16.8
+            },
+            "seconds": 30,
+            "changes": 0,
+            "lightSeconds": 30
+          },
+          {
+            "scene": "extract",
+            "profile": "auto",
+            "frames": 1498,
+            "fps": 49.9,
+            "p95Ms": 33.4,
+            "start": {
+              "frames": 444,
+              "fps": 44.3,
+              "p95Ms": 50
+            },
+            "end": {
+              "frames": 536,
+              "fps": 52.3,
+              "p95Ms": 16.8
+            },
+            "seconds": 30,
+            "changes": 1,
+            "lightSeconds": 26
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "26.5",
+        "device": "iPhone 13",
+        "screen": {
+          "w": 390,
+          "h": 664,
+          "dpr": 3,
+          "images": 106
+        },
+        "rows": [
+          {
+            "scene": "convoy",
+            "profile": "standard",
+            "frames": 735,
+            "fps": 24.5,
+            "p95Ms": 54,
+            "start": {
+              "frames": 225,
+              "fps": 22.5,
+              "p95Ms": 57
+            },
+            "end": {
+              "frames": 251,
+              "fps": 25.1,
+              "p95Ms": 51
+            },
+            "seconds": 30,
+            "changes": 0,
+            "lightSeconds": 0
+          },
+          {
+            "scene": "convoy",
+            "profile": "light",
+            "frames": 629,
+            "fps": 20.9,
+            "p95Ms": 105,
+            "start": {
+              "frames": 280,
+              "fps": 27.9,
+              "p95Ms": 57
+            },
+            "end": {
+              "frames": 116,
+              "fps": 11.6,
+              "p95Ms": 140
+            },
+            "seconds": 30.1,
+            "changes": 0,
+            "lightSeconds": 30.1
+          },
+          {
+            "scene": "convoy",
+            "profile": "auto",
+            "frames": 422,
+            "fps": 14.1,
+            "p95Ms": 148,
+            "start": {
+              "frames": 97,
+              "fps": 9.7,
+              "p95Ms": 185
+            },
+            "end": {
+              "frames": 175,
+              "fps": 17.5,
+              "p95Ms": 94
+            },
+            "seconds": 30,
+            "changes": 1,
+            "lightSeconds": 25.9
+          },
+          {
+            "scene": "extract",
+            "profile": "standard",
+            "frames": 612,
+            "fps": 20.4,
+            "p95Ms": 74,
+            "start": {
+              "frames": 172,
+              "fps": 17,
+              "p95Ms": 83
+            },
+            "end": {
+              "frames": 230,
+              "fps": 23,
+              "p95Ms": 65
+            },
+            "seconds": 30,
+            "changes": 0,
+            "lightSeconds": 0
+          },
+          {
+            "scene": "extract",
+            "profile": "light",
+            "frames": 1102,
+            "fps": 36.7,
+            "p95Ms": 38,
+            "start": {
+              "frames": 384,
+              "fps": 38.4,
+              "p95Ms": 32
+            },
+            "end": {
+              "frames": 366,
+              "fps": 36.6,
+              "p95Ms": 38
+            },
+            "seconds": 30,
+            "changes": 0,
+            "lightSeconds": 30
+          },
+          {
+            "scene": "extract",
+            "profile": "auto",
+            "frames": 993,
+            "fps": 33.1,
+            "p95Ms": 46,
+            "start": {
+              "frames": 290,
+              "fps": 28.9,
+              "p95Ms": 52
+            },
+            "end": {
+              "frames": 351,
+              "fps": 35.1,
+              "p95Ms": 42
+            },
+            "seconds": 30,
+            "changes": 1,
+            "lightSeconds": 26
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -6,6 +6,8 @@ import {heldCrate,stowedFreight,freightObstacles} from "./world-freight.mjs";
 import {vehicleDistance,winchStep} from "./world-vehicles.mjs";
 import {signalField} from "./field-cues.mjs";
 import {worksLoad} from "./world-works.mjs";
+import {trailerActions,trailerAction,trailerHint} from "./world-trailer.mjs";
+import {drawTrailer} from "./world-trailer-art.mjs";
 
 export const LIV=Object.freeze({zone:"lv426",x:1027,y:451,label:"Secourir Liv",route:"rescue-liv"});
 const DOCK={zone:"lv426",x:1019,y:451,label:"Soigner Liv au quai",route:"rescue-dock"};
@@ -84,6 +86,7 @@ export function recoveryGoal(world,s){
 }
 
 export function nearbyRecovery(world,s){
+  if(s.trailer)return null;
   const v=riding(s);
   if(!ready(s)||v?.kind!=="loader"||!includesLiv(s)||recoveryReady(s)||heldCrate(s)||worksLoad(s))return null;
   const carrying=s.recovery.patient==="carried",at=carrying?DOCK:LIV,d=dist(at,v);
@@ -158,7 +161,8 @@ export function recoveryStatus(world,s){
     actions.push({id,label,hint,enabled:!!enabled&&ready(s)});
   }
   const tug=candidate(world,s);
-  if(r.tow)offer("release","Libérer le treuil",TYPES[r.tow]+" en remorquage",true);
+  if(v?.kind==="loader"&&s.seat>=0&&world.id==="hadley"&&!s.career)trailerActions(world,s,offer);
+  else if(r.tow)offer("release","Libérer le treuil",TYPES[r.tow]+" en remorquage",true);
   else offer("tow","Remorquer",tug?TYPES[tug.kind]+" · Tirer et dépanner":"À l’arrêt dans un transport, près d’un engin vide",tug);
   if(side){
     const key=side.left<=side.right?"left":"right";
@@ -171,13 +175,14 @@ export function recoveryStatus(world,s){
     offer(id,carried?"Soigner Liv":"Secourir Liv",recoveryHint(world,s)||"Power Loader à vide, à 3,3 m de Liv",contact?.id===id);
   }
   const text=side?TYPES[v.kind]+" · Gauche "+Math.ceil(side.left)+" % · Droite "+Math.ceil(side.right)+" %":"Équipage des transports";
-  const hint=r.tow?"Treuil actif · "+TYPES[r.tow]:recoveryHint(world,s)||
+  const hint=s.trailer?trailerHint(s):r.tow?"Treuil actif · "+TYPES[r.tow]:recoveryHint(world,s)||
     "Les postes s’activent lorsque les équipiers montent dans l’APC ou le Cheyenne.";
   return {summary:text,hint,actions,stations,members};
 }
 
 export function recoveryAction(world,s,id,memberId=""){
   if(!ready(s)||typeof id!=="string")return "Intervention indisponible.";
+  if(id.startsWith("trailer-"))return trailerAction(world,s,id);
   const r=s.recovery;
   if(Object.hasOwn(JOBS,id)){
     const m=link(s,memberId);
@@ -284,6 +289,7 @@ function cradle(ctx,carried){
 
 export function drawRecovery(ctx,world,s,zone,c,reduced=false){
   if(!s.recovery||zone.id!==LIV.zone)return;
+  if(s.trailer)drawTrailer(ctx,s,c,reduced);
   const cab=riding(s),v=loader(s);
   if(s.recovery.tow&&cab){
     const target=s.vehicles.find(a=>a.kind===s.recovery.tow);

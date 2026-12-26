@@ -1,5 +1,6 @@
 // ORI — réseau des salles habitées, intégration en coordonnées métriques.
 import {HOUSING,DISPATCH,ISOLATOR,colonyDoorClosed,colonySaved,colonyFire,colonyLeak} from "./world-colony.mjs";
+import {drawWorker} from "./world-civilian-art.mjs";
 import {clearSight} from "./world-engine.mjs";
 import {doorSealed} from "./world-defense.mjs";
 
@@ -110,28 +111,11 @@ function ventDamage(ctx,r,b,time){
   }
   ctx.restore();
 }
-function inhabitant(ctx,p,index,waiting,injured,reduced,time){
-  const tint=index?ICE:AMBER,coat=index?"#368196":"#bf6f38";
-  const swing=p.moving&&!reduced?Math.sin(p.stride*TURN/40):0;
-  const wave=waiting ? .12+.1*Math.sin(time*3+index):0;
+function inhabitant(ctx,p,block,index,waiting,injured,reduced,time){
+  const tint=index?ICE:AMBER;
   ctx.save();ctx.translate(p.x,p.y);
   frame(ctx,0,0,.68,injured?HEAT:waiting?tint:MINT);
-  ctx.rotate(p.heading);ctx.lineCap="round";
-  disc(ctx,.08,.08,.51,"#020a0b7e");
-  for(const k of [-1,1]){
-    const toe=.17+k*swing*.3,hand=.2-k*swing*.31;
-    line(ctx,-.16,k*.17,toe,k*.17,.21,INK);
-    line(ctx,-.1,k*.17,toe-.1,k*.17,.14,"#646057");
-    line(ctx,-.14,k*.26,hand,k*(.36+wave),.2,INK);
-    line(ctx,-.14,k*.26,hand,k*(.36+wave),.135,coat);
-    disc(ctx,hand,k*(.36+wave),.087,"#e3b17d");
-  }
-  line(ctx,-.08,-.18,-.08,.18,.55,INK);
-  line(ctx,-.08,-.18,-.08,.18,.46,coat);
-  line(ctx,-.2,-.26,-.2,.26,.07,"#fff4c2");
-  disc(ctx,.12,0,.235,INK);disc(ctx,.16,0,.188,index?"#ae7a51":"#deb685");
-  disc(ctx,.07,0,.175,index?"#392f2a":"#614335");
-  line(ctx,.07,-.15,.07,.15,.075,tint);
+  drawWorker(ctx,block+index,p,reduced,waiting?.55+.44*Math.sin(time*3+index):0,injured);
   ctx.restore();
 }
 function passage(ctx,p,c,sealed){
@@ -166,7 +150,7 @@ export function drawColony(ctx,world,s,zone,c,reduced=false){
       const injured=b.damage>=75&&!b.treated;
       for(const [index,p] of b.people.entries()){
         if(p.leg===r.path.length||!visible(p,c)||!clearSight(zone,s.player,p))continue;
-        inhabitant(ctx,p,index,!b.released,injured,reduced,t);
+        inhabitant(ctx,p,r.id,index,!b.released,injured,reduced,t);
       }
       if(!b.released&&visible(r.group,c)&&clearSight(zone,s.player,r.group))
         label(ctx,r.group,c,-2.36,injured?"SOINS · "+r.id:"GROUPE "+r.id,injured?HEAT:AMBER);

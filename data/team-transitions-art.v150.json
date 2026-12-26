@@ -1,0 +1,253 @@
+{
+  "version": "v1.50",
+  "classification": "original_squad_handoff_geometry",
+  "prototype_status": "verified_in_game_prototype",
+  "productionReady": false,
+  "artisticallyApproved": false,
+  "baselineCommit": "7c88078ea147a4defcdd72bd78d3748dc945a626",
+  "sourceImageFilesChanged": false,
+  "balanceChanged": false,
+  "saveFormatChanged": false,
+  "newExternalAssetsEmbedded": false,
+  "sources": [
+    {
+      "path": "prototype/world-team-transitions.mjs",
+      "sha256": "279581ac0d73ce0fd3be7625ed6ac7d0277cb14ef2f2e626776f3bddc4a50bb0"
+    },
+    {
+      "path": "prototype/world-team-reload.mjs",
+      "sha256": "f47582e9116d1c7807269f6346b512692b3965e31b2d9511b4fddd64fd0095c1"
+    },
+    {
+      "path": "prototype/world-team-art.mjs",
+      "sha256": "bc2b2e8a0113f510fb9d917649bf35a66b6fcbf9c9476b061f8541abee99fbca"
+    },
+    {
+      "path": "prototype/world-crew-art.mjs",
+      "sha256": "b0711badf372f36cdca8396bb1065a041108e3c3c44b9d8a7d6eb1bf3141c67e"
+    }
+  ],
+  "originalPaintedSources": [
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m41a.png",
+      "sha256": "140b7f9b621208fd226e960499d6dd6a22a80e5c444171c32931811213886de1"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/service_pistol.png",
+      "sha256": "b5798076499e266e9d11dd153f7fc656bad9bc6ec8f8d783024e9e76cda3607c"
+    }
+  ],
+  "profileRoles": [
+    "marine",
+    "medic",
+    "scout",
+    "engineer",
+    "synthetic",
+    "pilot"
+  ],
+  "profiles": {
+    "marine": {
+      "weapon": "weapon_m41a",
+      "pouch": [
+        212,
+        250
+      ],
+      "times": [
+        0.14,
+        0.32,
+        0.49,
+        0.63,
+        0.84
+      ],
+      "cloth": "#696344"
+    },
+    "medic": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        206,
+        298
+      ],
+      "times": [
+        0.16,
+        0.35,
+        0.52,
+        0.65,
+        0.85
+      ],
+      "cloth": "#74694e"
+    },
+    "scout": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        211,
+        263
+      ],
+      "times": [
+        0.2,
+        0.37,
+        0.53,
+        0.66,
+        0.84
+      ],
+      "cloth": "#5d6448"
+    },
+    "engineer": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        208,
+        287
+      ],
+      "times": [
+        0.12,
+        0.31,
+        0.5,
+        0.67,
+        0.87
+      ],
+      "cloth": "#776248"
+    },
+    "synthetic": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        288,
+        279
+      ],
+      "times": [
+        0.1,
+        0.28,
+        0.45,
+        0.57,
+        0.79
+      ],
+      "cloth": "#73765b"
+    },
+    "pilot": {
+      "weapon": "weapon_pistol",
+      "pouch": [
+        215,
+        212
+      ],
+      "times": [
+        0.09,
+        0.27,
+        0.46,
+        0.61,
+        0.83
+      ],
+      "cloth": "#59634e"
+    }
+  },
+  "states": [
+    "run",
+    "cover",
+    "reload",
+    "approach",
+    "carry",
+    "fire",
+    "idle"
+  ],
+  "interfaces": {
+    "frame": "teamTransitionFrame(m,s,reduced,{heading,offset,motion})",
+    "classifier": "teamTransitionState(m,s)",
+    "renderer": "drawFieldMarine(...,traceScale,reload,withTransitions=false); enabled only by drawSquad",
+    "reset": "clearTeamTransitions()"
+  },
+  "rig": {
+    "method": "The same two projected 72/72 px IK arms continue through every supported state. Source body and exact source weapon pixels remain separate. Rigid items are stowed, reached and raised; PNGs are not flipped or morphed.",
+    "coordinateSpace": "512 px torso frame, then the actual rendered torso heading and offset.",
+    "clock": "s.time; known fire and equipment deadlines use m.shotAt. p.reload/cooldown and all gameplay fields remain read-only.",
+    "maxHandoffSeconds": 0.24,
+    "firePickupSeconds": 0.14,
+    "reloadInitialGripSeconds": [
+      0.035,
+      0.24
+    ],
+    "magazineContact": "The extracted magazine follows the working palm, including interruption stow/retrieval through the real role pouch.",
+    "holdingItem": "The holding hand changes attachment only at a shared grip endpoint. A slung weapon remains a separate rigid fitting.",
+    "carry": "Two world-space handle endpoints derived from s.stretcher.x/y/heading, actor position and the actual torso matrix; the former second pair of overlaid grip arms is removed.",
+    "scout": "Original procedural detector fitting is held/stowed independently; the service pistol stays present as a rigid secondary item.",
+    "coverInterpretation": "Existing Couvrir/guard orders select a weapon-ready hand pose. No new wall-cover, crouch, hitbox or damage mechanic.",
+    "shotCue": "Actual m.shotAt cues wait for the holding hand and raised weapon; pending cue expires after 0.3 s, visible cue lasts 0.08 s. Gameplay shots/damage are not delayed. Carry/approach cancels a pending cue.",
+    "reducedEffects": "Stable current-task anchors and six discrete reload stages. No secondary animated handoff or muzzle cue."
+  },
+  "persistence": {
+    "newFields": false,
+    "limitedAmmunition": "Existing clip.reload, left and spares restore exactly; portage keeps the real reload timer frozen and cancellation resumes it.",
+    "carry": "Cold load reconstructs exact current world-space handles.",
+    "microHandoffs": "Transient presentation interpolation and pending shot cues are not serialized. A newly loaded member starts at the current task target rather than resuming an invented saved blend.",
+    "classic": "Existing non-persisted classic shot counter behaviour is retained."
+  },
+  "budgets": {
+    "historyPosesPerMember": 1,
+    "squadMembers": 6,
+    "duration": 0.24,
+    "additionalImageSurfaces": 0,
+    "meaning": "One previous pose plus the current pose per weakly referenced live member; no pose history list or actor ID map.",
+    "staticSourceMasks": {
+      "entries": 2,
+      "surfacesPerEntry": 2,
+      "width": 512,
+      "height": 512,
+      "retainedPixelBytesEstimate": 4194304
+    },
+    "qualification": "Counts and RGBA estimates describe JS-retained rendering surfaces. Browser decoded-image cache, GPU, RSS and physical mobile memory were not measured."
+  },
+  "validation": {
+    "newNodeTests": 7,
+    "targetedNodeTestsPassed": 33,
+    "roles": 6,
+    "directions": 8,
+    "sharedSampleRates": [
+      30,
+      60
+    ],
+    "zeroDeltaBoundaryHands": "Both hand endpoints retain C0 at every prepared state change.",
+    "combatComparison": "45 s of actual limited-ammo combat at 30 and 60 Hz matches exactly with and without presentation calls, including damage and exhausted inventory.",
+    "pairedStatesPerVersion": 276,
+    "plates": [
+      "detail",
+      "native",
+      "reduced",
+      "carry-caps",
+      "return-caps"
+    ],
+    "nativeReferencePixels": 56,
+    "browser": "156.0.8078.79",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "effectsModes": [
+      "standard",
+      "reduced"
+    ],
+    "realUIContexts": 4,
+    "realUICaptures": 20,
+    "actualUI": [
+      "movement",
+      "Couvrir then Suivre orders",
+      "stretcher pickup and cancel",
+      "exact frozen carrier magazines",
+      "save and restore carriers",
+      "reload timer resumes",
+      "actual renewed shots with two spares"
+    ],
+    "scripts": [
+      "scripts/test_team_transitions_art_v150.cjs",
+      "scripts/test_team_transitions_ui_v150.cjs"
+    ],
+    "validator": "scripts/validate_team_transitions_v150.py"
+  },
+  "limits": [
+    "Original choreography for the six ORI roles; no reconstruction of a film shot or artistic 1:1 certification.",
+    "Projected two-bone geometry inside existing painted body artwork, not a full anatomical 3D model.",
+    "Cold loads reconstruct physical task anchors; transient blends and cosmetic shot cues are intentionally not saved.",
+    "No physical-device thermal, GPU-memory or native Safari verification in this lot."
+  ]
+}

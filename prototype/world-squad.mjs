@@ -2,6 +2,8 @@
 // monde d’expédition, délais en secondes de simulation. Aucun tirage aléatoire.
 import {blocked,clearSight,getZone} from "./world-engine.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
+import {recordCrewShot} from "./world-crew-motion.mjs";
+import {validAmmo,stepAmmo,magazine,spendBurst,fireTeams} from "./world-ammo.mjs";
 import {VEHICLE_TYPES,vehicleDistance,LOADER_LOAD} from "./world-vehicles.mjs";
 import {freightBlocked} from "./world-freight.mjs";
 import {roles,squadMembers,advanceBonds,bondStatus,helped,specialistAid,supportsSpecialists} from "./world-specialists.mjs";
@@ -203,7 +205,7 @@ export function restoreSquad(world,s,legacy=false){
   if(!fresh)return s.squad===undefined;
   if(s.squad===undefined && legacy){s.squad=fresh;return true;}
   const q=s.squad, v=s.vehicles[s.seat];
-  if(!q||Object.keys(q).length!==3||typeof q.order!=="string"||typeof q.formation!=="string"||
+  if(!q||Object.keys(q).length!==3+Number(Object.hasOwn(q,"ammo"))||typeof q.order!=="string"||typeof q.formation!=="string"||
     !Object.hasOwn(orders,q.order)||!Object.hasOwn(formations,q.formation)||
     !Array.isArray(q.members))return false;
   if(q.members.length===6&&supportsSpecialists(world))fresh.members=squadMembers(world,6);
@@ -230,6 +232,7 @@ export function restoreSquad(world,s,legacy=false){
     if(m.via!==null&&(!m.via||Object.keys(m.via).length!==2||!inRange(m.via.x,zone.w)||!inRange(m.via.y,zone.h)||
       blocked(zone,m.via.x,m.via.y,RADIUS)||!clearSight(zone,m,m.via)))return false;
   }
+  if(Object.hasOwn(q,"ammo")&&!validAmmo(q))return false;
   sectorMaps.set(q,world);
   return true;
 }
@@ -528,8 +531,10 @@ function follow(world,s,m,index,dt,rally,party){
   }
 }
 
-function engage(s,zone,m,role,contacts){
+function engage(s,zone,m,role,contacts,mate){
   const order=memberOrder(s,m);
+  const clip=magazine(s,m);
+  const cover=mate?.hp&&mate.zone===m.zone&&!mate.aboard&&magazine(s,mate).reload>0;
   const guard=order==="guard"&&m.task.zone===m.zone&&distance(m,m.task)<=2;
   const state=moraleState(s,m);
   const reach=s.morale?.stance==="quiet"?5:
@@ -541,7 +546,7 @@ function engage(s,zone,m,role,contacts){
     const d=distance(m,e);
     if(d>reach)continue;
     // Un contact au corps à corps l’emporte toujours sur un intrus au seuil.
-    const priorityTarget=m.role==="marine"&&distance(e,s.player)<3.5||m.role==="scout"&&e.kind==="hugger";
+    const priorityTarget=cover&&distance(e,mate)<3.5||m.role==="marine"&&distance(e,s.player)<3.5||m.role==="scout"&&e.kind==="hugger";
     const threat=d<1.15?d-2:guard?distance(m.task,e):priorityTarget?d*.5:d;
     if(threat>priority||!clearSight(zone,m,e))continue;
     priority=threat;
@@ -559,11 +564,17 @@ function engage(s,zone,m,role,contacts){
     if(!m.hp){stop(m);delete m.task;return;}
   }
   if(m.cooldown||order==="retreat"||order==="rally"||carrying(s,m))return;
+  // Garder la dernière salve en couverture, sauf danger immédiat.
+  if(clip&&(!clip.left||cover&&clip.left===1&&range>3.5&&distance(e,mate)>3.5&&distance(e,s.player)>3.5))return;
   m.heading=Math.atan2(e.y-m.y,e.x-m.x);
   m.aimX=e.x;m.aimY=e.y;m.shotAt=s.time;
   m.cooldown=role.cooldown*(order==="cover"?.78:1)*(veteran(s,m)&&m.role==="marine"?.75:1)*
     (bond.active&&bond.score>=60?.9:1)*(state==="inspired"&&bond.active?.95:1);
-  damageWorldContact(s,nearest,injured(s,m)?Math.round(role.damage*.75):role.damage);
+  if(clip){
+    if(cover)m.cooldown*=.8;
+    spendBurst(m,clip);
+  }else recordCrewShot(m);
+  damageWorldContact(s,nearest,injured(s,m)?Math.round(role.damage*.75):role.damage,{from:m,weapon:m.role==="marine"?"weapon_m41a":"weapon_pistol"});
 }
 
 function tend(s,zone,medic){
@@ -585,13 +596,17 @@ function tend(s,zone,medic){
 }
 
 export function stepSquad(world,s,dt){
-  if(!ready(s)||!Number.isFinite(dt)||dt<=0||!s.squad.members.some(m=>operating(s,m)))return;
+  if(!ready(s)||!Number.isFinite(dt)||dt<=0)return;
   dt=Math.min(.05,dt);
+  const tactical=s.squad.ammo?.active;
+  if(tactical)stepAmmo(world,s,dt);
+  if(!s.squad.members.some(m=>operating(s,m)))return;
   const zone=getZone(world,s.zone);
   const contacts=[...worldContacts(s)].filter(({enemy:e})=>e.zone===s.zone&&e.hp>0);
   const rally=!!s.morale&&s.seat===-1&&s.zone===world.extraction.zone&&distance(s.player,world.extraction)<=8&&
     (s.horde?s.horde.hold>0:s.career?careerReady(s):s.checked.length===world.objectives.length);
   const party=rescueParty(s,zone,rally);
+  const mates=tactical&&contacts.length?fireTeams(s,zone):null;
   let index=0;
   for(const [i,m] of s.squad.members.entries()){
     if(!operating(s,m))continue;
@@ -602,7 +617,7 @@ export function stepSquad(world,s,dt){
       follow(world,s,m,index,dt,rally,party);
       if(!assigned(m)&&memberOrder(s,m)!=="hold")index++;
     }
-    if(!m.aboard&&m.zone===s.zone)engage(s,zone,m,roles[i],contacts);
+    if(!m.aboard&&m.zone===s.zone)engage(s,zone,m,roles[i],contacts,mates?.get(m));
   }
   tend(s,zone,s.squad.members[1]);
   if(s.squad.members.length===6)specialistAid(s,zone);

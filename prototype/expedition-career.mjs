@@ -1,4 +1,4 @@
-import {MISSIONS,missionCount,canExtend,canContinue,SPECIALTY_XP,SPECIALTIES,careerReport} from "./world-career.mjs";
+import {MISSIONS,missionCount,canExtend,canContinue,canRecoverLog,SPECIALTY_XP,SPECIALTIES,careerReport} from "./world-career.mjs";
 import {frontierEnding,frontierMeter,frontierLog} from "./world-frontier.mjs";
 import {gridSummary} from "./world-grid.mjs";
 import {reliefSummary,transferDuration,convoyCount} from "./world-relief.mjs";
@@ -21,7 +21,7 @@ export function frontierHud(s){
   gauge.hidden=!meter.duration;
   gauge.value=f.phase==="window"?1-meter.fraction:meter.fraction;
   box.classList.toggle("warning",meter.interrupted||f.phase==="window");
-  for(const [id,value] of [["title",meter.title],["count",meter.duration?meter.left.toFixed(1).replace(".",",")+" s":""],["hint",meter.hint]]){
+  for(const [id,value] of [["title",meter.title],["count",meter.duration?meter.left.toFixed(1).replace(".",",")+" "+(meter.unit??"s"):""],["hint",meter.hint]]){
     const node=document.getElementById("frontier-"+id);
     if(node.textContent!==value)node.textContent=value;
   }
@@ -30,6 +30,7 @@ export function frontierHud(s){
 function story(s){
   const f=s.frontier,offer=canContinue(s),ending=frontierEnding(s);
   $("frontier").hidden=!offer;
+  $("recorder").hidden=!canRecoverLog(s);
   $("story").hidden=!offer&&!f;
   if($("story").hidden)return;
   $("story-title").textContent=offer?"Appel du poste Est · 5 nouvelles sorties":ending?.title??"Relève · Canal 06";
@@ -42,6 +43,7 @@ function story(s){
   if(f.convoy||s.driver.phase==="complete")lines.push((f.convoy===2||s.driver.assisted>=55&&s.driver.landed>0)?"Convoi · Équipage":"Convoi · Manuel");
   if(s.grid.phase!=="idle")lines.push(gridSummary(s));
   if(f.links)lines.push(["","Abri alimenté","Tour alimentée","Deux lignes rétablies"][f.links]);
+  if(s.career.stage===10&&f.links!==3&&!["airPatch","navPatch","patching"].includes(f.phase))lines.push("Ligne de secours sur batterie");
   $("story-ledger").append(...lines.map(line=>element("span",line)));
   $("calls").querySelector("ol").replaceChildren(...frontierLog(s).map(text=>element("li",text)));
 }
@@ -76,6 +78,7 @@ export function careerConsole(onAction){
     $("base").disabled=!!callback;
     $("extend").disabled=!!callback;
     $("frontier").disabled=!!callback;
+    $("recorder").disabled=!!callback;
     if(callback)$("cancel").focus();
   }
   function close(){
@@ -88,6 +91,7 @@ export function careerConsole(onAction){
   $("confirm").onclick=()=>pending?.();
   $("launch").onclick=()=>onAction("launch");
   $("advance").onclick=()=>onAction("advance");
+  $("recorder").onclick=()=>showChoice("Récupérer le registre du quai avec les survivants ? La sortie 11 remplacera ce bilan dans la sauvegarde.",()=>onAction("recorder"));
   $("frontier").onclick=()=>showChoice("Poursuivre la campagne avec cette équipe ? La sortie 6 remplacera le bilan du convoi dans la sauvegarde.",()=>onAction("frontier"));
   $("extend").onclick=()=>showChoice("Poursuivre avec cette équipe et sa base ? La sortie 4 remplacera ce bilan dans la sauvegarde.",()=>onAction("extend"));
   function paint(world,s,intro=false,notice=""){
@@ -108,7 +112,7 @@ export function careerConsole(onAction){
     $("brief").textContent=report?
       plur(report.log.home,"équipier")+" à bord · "+plur(report.log.lost,"perte")+
         ((s.relief||s.frontier)&&!report.log.rescued?". ":" · "+plur(report.log.rescued,"civil")+" à l’abri sur cette sortie. ")+
-        (report.finished?(s.frontier?"Les dix sorties sont terminées. Le journal radio reste accessible ici.":s.relief?"Le poste médical a pris le relais. Les cinq sorties sont terminées.":"La transmission est passée. Le dossier reste consultable depuis le journal."):
+        (report.finished?(c.stage===10?"Les onze sorties sont terminées. Le registre est à bord.":s.frontier?"Dix sorties terminées. Une dernière mission facultative permet de récupérer la boîte noire.":s.relief?"Le poste médical a pris le relais. Les cinq sorties sont terminées.":"La transmission est passée. Le dossier reste consultable depuis le journal."):
           MISSIONS[records.stage].brief):mission.brief;
     $("risk").hidden=!!report;
     $("track").replaceChildren(...MISSIONS.slice(0,missionCount(s)).map((m,i)=>{
@@ -150,7 +154,7 @@ export function careerConsole(onAction){
     $("history").querySelector("ol").start=records.sorties-records.history.length+1;
     showChoice(notice);
     if(!panel.open){$("history").open=$("calls").open=false;panel.showModal();panel.querySelector(".career-sheet").scrollTop=0;}
-    (intro?$("launch"):canContinue(s)?$("frontier"):canExtend(s)?$("extend"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
+    (intro?$("launch"):canRecoverLog(s)?$("recorder"):canContinue(s)?$("frontier"):canExtend(s)?$("extend"):!$("advance").hidden?$("advance"):$("close")).focus({preventScroll:true});
   }
   function steer(edges){
     if(edges.has("door")||edges.has("pause"))return close();

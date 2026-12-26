@@ -1,7 +1,10 @@
 // Éclairage de pluie et traces ORI. Les repères des engins sont en mètres,
 // +x vers l’avant. Aucun état de mouvement supplémentaire dans la partie.
 const TAU=Math.PI*2;
-const wakes=new WeakMap();
+import {paintPools} from "./world-imprints.mjs";
+import {TRANSPORT_DETAILS} from "./world-transport-art.mjs";
+import {projectTransport,transportDirection,transportIsPresented} from "./world-transport-views.mjs";
+export {contactTrail as vehicleWake} from "./world-imprints.mjs";
 const lit=(p,c,d)=>p.x>c.x-d&&p.x<c.x+c.w+d&&p.y>c.y-d&&p.y<c.y+c.h+d;
 function line(ctx,x,y,u,v){
   ctx.moveTo(x,y);ctx.lineTo(u,v);
@@ -54,74 +57,18 @@ export function drawWetGround(ctx,scenery,c,sky){
     const lamp=item.kind==="workLight";
     sheen(ctx,item.x,item.y,lamp?2.45:1.75,lamp?"#ffdb98":"#96ffdb",.09+.19*sky.rain,sky.t);
   }
-  if(c.scale<7)return;
-  // Flaques discontinues, petites rides sous les rafales. Les cellules sont
-  // fixes et identiques après reprise, avec un coût lié à la surface visible.
-  const cell=Math.max(11,Math.floor(Math.sqrt(c.w*c.h/36)));
-  ctx.save();
-  const drizzle=sky.rain,phase=sky.t*.68;
-  for(let i=Math.floor((c.x-3)/cell);i<=(c.x+c.w+3)/cell;i++)
-    for(let j=Math.floor((c.y-2)/cell);j<=(c.y+c.h+2)/cell;j++){
-      const key=Math.imul(i,1279)^Math.imul(j,277);
-      if((key&3)===0)continue;
-      const x=(i+.52+Math.sin(key*11)*.45)*cell,y=(j+.52+Math.cos(key*3)*.43)*cell;
-      const size=.68+.64*Math.abs(Math.sin(key*7));
-      ctx.fillStyle="#accde1";ctx.globalAlpha=.025+.065*drizzle;
-      ctx.beginPath();ctx.ellipse(x,y,1.72*size,.44*size,.1,0,TAU);
-      ctx.ellipse(x+size,y+.25,1.2*size,.32*size,.04,0,TAU);ctx.fill();
-      const t=(phase+Math.abs(Math.sin(key)))%1;
-      ctx.strokeStyle="#c8e3f0";ctx.lineWidth=.062;ctx.globalAlpha=drizzle*.3*(1-t);
-      ctx.beginPath();ctx.ellipse(x,y,t*.67+.03,t*.32+.01,0,0,TAU);ctx.stroke();
-    }
-  ctx.restore();
-}
-
-export function vehicleWake(v,time,reduced){
-  if(reduced||v.airborne||v.kind==="dropship"){
-    wakes.delete(v);return;
-  }
-  let history=wakes.get(v);
-  if(!history){
-    history={x:v.x,y:v.y,time,prints:[]};
-    wakes.set(v,history);
-  }
-  const distance=Math.hypot(v.x-history.x,v.y-history.y);
-  if(distance>5||time<history.time||time-history.time>3){
-    history.x=v.x;history.y=v.y;history.prints.length=0;
-  }else if(distance>=(v.kind==="loader"?.55:.41)){
-    history.prints.push({x:v.x,y:v.y,a:v.heading,time,foot:v.stride<Math.PI?-1:1});
-    history.x=v.x;history.y=v.y;
-  }
-  history.time=time;
-  const list=history.prints;
-  while(list.length>34||list.length&&time-list[0].time>2.8)list.shift();
-  return list;
+  paintPools(ctx,c,sky);
 }
 
 export function drawVehicleGround(ctx,v,sky){
   const loader=v.kind==="loader",ship=v.kind==="dropship";
-  const prints=vehicleWake(v,sky.t,sky.reduced);
-  if(prints?.length){
-    ctx.save();ctx.fillStyle="#060f18";
-    for(const p of prints){
-      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
-      ctx.globalAlpha=(1-(sky.t-p.time)/2.8)*.35;
-      if(loader){
-        ctx.fillRect(-.23,p.foot*.51-.15,.46,.3);
-      }else{
-        ctx.fillRect(-.33,-1.62,.65,.38);ctx.fillRect(-.33,1.24,.65,.38);
-      }
-      ctx.restore();
-    }
-    ctx.restore();
-  }
-  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(v.heading);
+  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(transportIsPresented(v)?transportDirection(v.heading)*Math.PI/8:v.heading);
   if(ship&&v.airborne){
     ctx.strokeStyle="#b6dadd";ctx.lineWidth=.22;
     for(const side of [-1,1])for(let i=0;i<3;i++){
       const u=(sky.t*.86+i/3)%1;
       ctx.globalAlpha=.32*(1-u);
-      ctx.beginPath();ctx.ellipse(-1.8-1.6*u,side*3.35,1.4+3.9*u,.7+1.6*u,.22*side,0,TAU);
+      ctx.beginPath();ctx.ellipse(TRANSPORT_DETAILS.exhaustX-1.6*u,side*TRANSPORT_DETAILS.exhaustSide,1.4+3.9*u,.7+1.6*u,.22*side,0,TAU);
       ctx.stroke();
     }
   }else{
@@ -131,7 +78,7 @@ export function drawVehicleGround(ctx,v,sky){
     if(!loader&&!ship&&Math.abs(v.speed)>2&&!sky.reduced){
       const direction=Math.sign(v.speed);
       ctx.beginPath();ctx.strokeStyle="#bad3d8";ctx.lineWidth=.085;ctx.globalAlpha=.22+.16*sky.rain;
-      for(const side of [-1,1])for(let i=0;i<15;i++){
+      for(const side of [-1,1])for(let i=0;i<(sky.light?6:15);i++){
         const u=(sky.t*2.7+i*.618)%1;
         const dx=-direction*(2.91+u*(1.9+Math.abs(v.speed)*.084));
         const dy=side*(1.39+u*(.68+.46*Math.cos(i*42)));
@@ -146,9 +93,11 @@ export function drawVehicleGround(ctx,v,sky){
 export function drawRunningLights(ctx,v,active,sky){
   const loader=v.kind==="loader",ship=v.kind==="dropship";
   const cos=Math.cos(v.heading),sin=Math.sin(v.heading);
-  const x=loader?-.89:ship?-4.1:-4.24,y=loader?.64:ship?4.8:1.08;
+  const projected=transportIsPresented(v);
+  const x=loader?-.89:ship?projected?4.4:-4.1:projected?-4.4:-4.24,y=loader?.64:ship?projected?5.05:4.8:projected?1.27:1.08;
   for(const side of [-1,1]){
-    const dx=v.x+cos*x-sin*y*side,dy=v.y+sin*x+cos*y*side;
+    const p=projected?projectTransport(v,x,y*side,ship?2.74:1.52):{x:cos*x-sin*y*side,y:sin*x+cos*y*side};
+    const dx=v.x+p.x,dy=v.y+p.y;
     const tint=ship?side>0?"#95ebc6":"#ff8b67":loader?"#ffc873":"#ff845f";
     const intensity=active?.9:.47,radius=loader?.108:ship?.211:.158;
     if(active&&!v.airborne)sheen(ctx,dx,dy,loader?.61:1.1,tint,.11+.22*sky.rain,sky.t);
@@ -160,7 +109,8 @@ export function drawRunningLights(ctx,v,active,sky){
       ctx.globalAlpha=1;
       lamp(ctx,dx,dy,"#fff4d4",radius*.52);
       if(!loader&&!ship){
-        const hx=v.x+4.19*cos-.91*side*sin,hy=v.y+4.19*sin+.91*side*cos;
+        const head=projected?projectTransport(v,4.49,1.12*side,.97):{x:4.19*cos-.91*side*sin,y:4.19*sin+.91*side*cos};
+        const hx=v.x+head.x,hy=v.y+head.y;
         lamp(ctx,hx,hy,"#eefbdf",.17);
       }
     }

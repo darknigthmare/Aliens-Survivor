@@ -53,7 +53,7 @@ function groundReel(ctx,c,scale,time,reduced){
 export function drawHold(ctx,s,v,camera,reduced=false){
   if(!s.freight||v.zone!==s.zone||v.kind==="loader")return;
   const load=stowedFreight(s,v),pilot=s.vehicles[s.seat];
-  const near=pilot?.kind==="loader"&&!v.airborne&&vehicleDistance(v,pilot.x,pilot.y)<6;
+  const near=!s.trailer&&pilot?.kind==="loader"&&!v.airborne&&vehicleDistance(v,pilot.x,pilot.y)<6;
   if(!load&&!near)return;
   const {scale}=camera,side=VEHICLE_TYPES[v.kind].length*.21;
   const pulse=reduced||!near?0:Math.sin(s.time*4);
@@ -136,7 +136,7 @@ export function drawFreight(ctx,world,s,camera,image,reduced=false){
   const {x,y,w,h,scale}=camera;
   const near=(p,r)=>p.x>x-r&&p.x<x+w+r&&p.y>y-r&&p.y<y+h+r;
   const v=s.vehicles[s.seat],held=heldCrate(s);
-  const pilot=v?.kind==="loader";
+  const pilot=v?.kind==="loader"&&!s.trailer;
   const station=s.stretcher&&(s.stretcher.phase!=="idle"||!s.stretcher.done&&(!s.career||s.career.stage===5));
   if(near(at,6))dock(ctx,at,scale,s.freight.supplies,pilot&&!!held&&!isBlocker(held),station);
   if(near(PASSAGE,3))serviceLane(ctx,s,scale,reduced);

@@ -1,0 +1,161 @@
+{
+  "version": "v1.50",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "previousRegistrySha256": "af874cc18ac09633873a8c6b51f472e298a8395cf74b9091960041453c45c993",
+  "validation": {
+    "method": "paired_browser_render_fixtures_extracted_zip_and_two_serial_ten_minute_renderer_replays",
+    "baseline": "7c88078ea147a4defcdd72bd78d3748dc945a626",
+    "chromium": "156.0.8078.79",
+    "webkit": "26.5",
+    "nodeTestsPassed": 1237,
+    "nodeTestFiles": 161,
+    "pythonValidatorsPassed": 70,
+    "packagingUnitTestsPassed": 4,
+    "offlineChecksPassed": 33,
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "tickets": [
+    {
+      "id": "BL-COH-198",
+      "source": "prototype/civilian-interactions.mjs",
+      "registry": "data/civilian-interactions.v150.json",
+      "costumes": 4,
+      "actions": [
+        "door",
+        "pickup",
+        "protect"
+      ],
+      "phases": 7,
+      "directions": 8,
+      "volumeRenders": 672,
+      "newWebp": 96,
+      "bytes": 5556344,
+      "imageCacheLimit": 12,
+      "imageCacheByteLimit": 16777216,
+      "interactionProps": "original_portable_controller_and_archive_cartridge",
+      "physicalObjectReach": false,
+      "combatBalanceChanged": false,
+      "transientSaved": false
+    },
+    {
+      "id": "BL-COH-199",
+      "source": "prototype/world-team-transitions.mjs",
+      "registry": "data/team-transitions-art.v150.json",
+      "roles": 6,
+      "method": "two_existing_projected_arms_rigid_weapon_and_stretcher_handle_targets",
+      "states": [
+        "run",
+        "cover",
+        "reload",
+        "carry",
+        "return_to_fire"
+      ],
+      "combatCadenceChanged": false,
+      "magazinesChanged": false,
+      "newSurfaceCaches": 0,
+      "previousPosePerMember": 1,
+      "transientSaved": false
+    },
+    {
+      "id": "BL-COH-200",
+      "source": "prototype/world-dropship-ramp.mjs",
+      "registry": "data/dropship-ramp-art.v150.json",
+      "directions": 16,
+      "newWebp": 16,
+      "bytes": 2186392,
+      "mechanism": "original_interpretation_boolean_cargo_opening_projected_doors_and_telescopic_ramp",
+      "payloadLayer": "above_ramp_below_opaque_hull",
+      "logicalTransfer": "immediate_after_validation",
+      "saveField": "vehicles[].rampOpen",
+      "oldSaveDefault": false,
+      "intermediatePoseSaved": false,
+      "meshCacheLimit": 48,
+      "additionalMechanismImages": 0
+    },
+    {
+      "id": "BL-COH-201",
+      "source": "prototype/warrior-reactions.mjs",
+      "registry": "data/warrior-reactions-art.v150.json",
+      "parts": [
+        "leftArm",
+        "rightArm",
+        "leftLeg",
+        "rightLeg",
+        "tail"
+      ],
+      "phases": 3,
+      "poses": 9,
+      "directions": 8,
+      "reactionRenders": 1080,
+      "neutralRenders": 72,
+      "volumeRenders": 1152,
+      "newWebp": 368,
+      "bytes": 19389400,
+      "imageCacheLimit": 128,
+      "imageCacheByteLimit": 33554432,
+      "simulationTargets": [
+        "survival",
+        "expedition"
+      ],
+      "attackClockChanged": false,
+      "anatomicalHitboxes": false,
+      "nonfatalImpactPersistence": false
+    },
+    {
+      "id": "BL-COH-202",
+      "source": "scripts/bench_soak_v150.cjs",
+      "registry": "data/prolonged-render-profile.v150.json",
+      "beforeMeasuredSeconds": 600.125804,
+      "afterMeasuredSeconds": 600.09255,
+      "pairedScenarios": 6,
+      "scope": "actual_canvas_renderer_fixed_60hz_kinematic_trace",
+      "fullGameplaySimulation": false,
+      "baselineSource": "git_show_7c88078ea147a4defcdd72bd78d3748dc945a626",
+      "modifiedSourceIdentity": "after.moduleSha256",
+      "retainedCacheBudgetsPassed": true,
+      "errors": 0,
+      "httpErrors": 0,
+      "headlessSoftwareCanvas": true,
+      "manualWorkflowExecuted": false,
+      "physicalDevices": 0,
+      "gpuMemory": null,
+      "temperature": null,
+      "performanceConclusion": "Observed added render cost, especially horde/extraction; shared computer and serial order prevent causal attribution or a physical-device performance claim."
+    }
+  ],
+  "newWebp": 480,
+  "newWebpBytes": 27132136,
+  "localPackage": {
+    "name": "Aliens-Survivor-v1.50.zip",
+    "bytes": 122622888,
+    "sha256": "dfc10eb6121468cffc53920f5be5a6bdd684bf44fdfb722bcf6bcfd12f3aa971",
+    "entries": 1494,
+    "resources": 1487,
+    "scope": "Tested local archive; CI ZIP timestamps may change its hash",
+    "requiresExtractedResourceFolder": true,
+    "requiresPython3Launcher": true
+  },
+  "gallery": {
+    "script": "scripts/build_fidelity_gallery_v150.py",
+    "comparisons": 8,
+    "networkRequired": false
+  },
+  "benchmarkReport": {
+    "script": "scripts/build_soak_report_v150.py",
+    "pairedScenarios": 6,
+    "csvRows": 36,
+    "networkRequired": false
+  },
+  "remainingVisualWork": [
+    "civilian_physical_object_contact",
+    "two_person_stretcher_pickup_and_place",
+    "cancellable_cheyenne_transfers_before_logical_commit",
+    "warrior_reactions_near_obstacles",
+    "full_simulation_ten_minute_replay_and_render_cost_optimization"
+  ],
+  "retainedMemoryScope": "Application-owned reference and pixel estimates; not physical RAM or GPU memory."
+}

@@ -1,0 +1,214 @@
+{
+  "method": "original_geometry_fixed_camera_independent_headings",
+  "elevationDegrees": 55,
+  "views": [
+    {
+      "kind": "apc",
+      "direction": "east",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "apc",
+      "direction": "southeast",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "apc",
+      "direction": "south",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "apc",
+      "direction": "southwest",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "apc",
+      "direction": "west",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "apc",
+      "direction": "northwest",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "apc",
+      "direction": "north",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "apc",
+      "direction": "northeast",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 12.4,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "dropship",
+      "direction": "east",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "dropship",
+      "direction": "southeast",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "dropship",
+      "direction": "south",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "dropship",
+      "direction": "southwest",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "dropship",
+      "direction": "west",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "dropship",
+      "direction": "northwest",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "dropship",
+      "direction": "north",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "dropship",
+      "direction": "northeast",
+      "sizePx": [
+        1024,
+        1024
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

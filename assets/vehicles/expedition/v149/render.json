@@ -1,0 +1,374 @@
+{
+  "method": "original_cheyenne_volume_sixteen_headings_no_baked_landing_gear",
+  "elevationDegrees": 55,
+  "views": [
+    {
+      "kind": "dropship",
+      "direction": "h00",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "9c1dcf65b436102e9869cdb8f0dfa08f659c5fa2930cd129fbde5caa67f58f95",
+      "sha256": "25844bbca8d8a24c1106dfca8e0a5e35c8de4d33381eaa434e89b8de6410f734",
+      "pixelSha256": "7a7cb9a4c0e62028d03314951720c1987bb4159fd3e625aabb90ffc858f69c79",
+      "alphaBounds": [
+        92,
+        248,
+        677,
+        461
+      ],
+      "bytes": 117368
+    },
+    {
+      "kind": "dropship",
+      "direction": "h01",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "fdc56c073a0c1e58dc1c89770c8b38a0dba9286d1aa469369885c1678b861597",
+      "sha256": "0ac41653558e0f9160ccc70cc1416275a6fd34cc0e85cb1625a323c69fff42dc",
+      "pixelSha256": "f1f42cf6113356a064d6e84986a68038cd8fb5e23fd65191141195cc74089d5a",
+      "alphaBounds": [
+        101,
+        181,
+        657,
+        512
+      ],
+      "bytes": 134078
+    },
+    {
+      "kind": "dropship",
+      "direction": "h02",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "97690d08467205bf877282c9eca890c0855ee3d39928bd0cbcaa5211da208b4b",
+      "sha256": "6fc184d4870b94a51cb201aa6711aa58c5a84009fb59aec32245583dcfd69bce",
+      "pixelSha256": "274d2b6ef9807487d6df69fe50a2c16f9d804cc2b850fbba480bb2979c4949f4",
+      "alphaBounds": [
+        119,
+        134,
+        607,
+        542
+      ],
+      "bytes": 140122
+    },
+    {
+      "kind": "dropship",
+      "direction": "h03",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "1b63b32ef1980e60fdd8889a9ad93305c2c8fc6684ef8521a7733504d16f2223",
+      "sha256": "a7a42f82f4c9691eef2a3f489335f3b119424aa7b768232d139bfb25a1a02e25",
+      "pixelSha256": "f29d0e6aae8eb6a52e056a8c1686a68b60e71d264a0f2e6dd037bea7e59faab2",
+      "alphaBounds": [
+        177,
+        108,
+        570,
+        592
+      ],
+      "bytes": 143912
+    },
+    {
+      "kind": "dropship",
+      "direction": "h04",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "18d5f127bce25d3bd1b17aeabff7a2a1aecc4d3a873522d360c179a189e516b1",
+      "sha256": "b15d2c798184e68b01365d525c3eb003aea334ff4cc6aba457154a0cd5334aaa",
+      "pixelSha256": "094be8da71ea10cf9a43dc989aa0d5665b86cc4c79d4f40933f35366a61a4742",
+      "alphaBounds": [
+        262,
+        111,
+        506,
+        609
+      ],
+      "bytes": 136768
+    },
+    {
+      "kind": "dropship",
+      "direction": "h05",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "f7d940703d4311ab138fbb2e4129e6197822483b5406f5d37207cec891b1b219",
+      "sha256": "693c206bcbe6726292e499b51a005bc8e52803ce88cb19117471cd026582c4bf",
+      "pixelSha256": "355b28860d9e4d65aa50a70306b4bc726c4e32dec8637c121891f2a50038a26d",
+      "alphaBounds": [
+        198,
+        107,
+        591,
+        592
+      ],
+      "bytes": 144290
+    },
+    {
+      "kind": "dropship",
+      "direction": "h06",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "4df1701a4f7e9d81c934a809bcc334747bebcdbd162b8e3b29b6ace4148cd073",
+      "sha256": "75d5713f9122555a6ca69f0f1eacc95d735012ee8a4ecfa1b2086e7c1de16be5",
+      "pixelSha256": "1cd29d678ff5570b07b31c9375f1d2b5c89b08ea82d300dec7346da74071b02e",
+      "alphaBounds": [
+        161,
+        134,
+        649,
+        542
+      ],
+      "bytes": 139032
+    },
+    {
+      "kind": "dropship",
+      "direction": "h07",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "e9ff968a28970a956aa0d7dc2f986cd1451f5e439066aeff289833fd6c42ee54",
+      "sha256": "7d2eeaf3927cef775bb9791083702f73e5077b235827fcb3e92fe3cdafc8b513",
+      "pixelSha256": "f8a528239d753e2c24157e3cbce7f83dd0d0764e419913397b2163f9bca7637b",
+      "alphaBounds": [
+        111,
+        182,
+        667,
+        512
+      ],
+      "bytes": 138304
+    },
+    {
+      "kind": "dropship",
+      "direction": "h08",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "9c9f3f23ceb7661a904805544f3ace7323241ac786caebe6525afd0fdee8fb8d",
+      "sha256": "1e3f7d548c304411eb33efd601d60738fc185bc7d66ccf1554109feaca05a2e5",
+      "pixelSha256": "ccbdc593c4a1136ca49329c1cc67ed1aed9e2b201139e0c1d5d72344aa903473",
+      "alphaBounds": [
+        91,
+        248,
+        676,
+        461
+      ],
+      "bytes": 118370
+    },
+    {
+      "kind": "dropship",
+      "direction": "h09",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "a02a9e579205c35b073042f6918cbdb8d82cc121333b6a4160ca07fe7eb12450",
+      "sha256": "48f93ce12af4c01e4bbb2b87681903a913aaec1bf5f138e875c947bcf88aa6cf",
+      "pixelSha256": "77c815f1c717aff17a948c744f71b45b3de306fccca569ae6f944296d6c7d1a9",
+      "alphaBounds": [
+        111,
+        195,
+        667,
+        523
+      ],
+      "bytes": 135266
+    },
+    {
+      "kind": "dropship",
+      "direction": "h10",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "1cca9c256fa83afac527be792deb3d16b2c8ccc37ff23ae0873553b178aa630a",
+      "sha256": "e8d629a1c4ecd123b3aee5dd73441073e84443270ca44618b49833249d5e24f3",
+      "pixelSha256": "9d39ae1b88d13538365f728a41561ec6f6616eb34bb0bce1bf8068be27a5a295",
+      "alphaBounds": [
+        160,
+        165,
+        649,
+        570
+      ],
+      "bytes": 137874
+    },
+    {
+      "kind": "dropship",
+      "direction": "h11",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "5488ed147b93b0bf2d13ffc2f9ecfa3fea0325c11f11c549515edff32f86d04f",
+      "sha256": "fd06e312948677a06109c083887d507f7bbd56fb916691babeb934dd8393625f",
+      "pixelSha256": "26215b1203f4c22a839b735dfe7b982c3f4d3d09f0278c9910ef5a311517fce3",
+      "alphaBounds": [
+        198,
+        131,
+        591,
+        585
+      ],
+      "bytes": 139312
+    },
+    {
+      "kind": "dropship",
+      "direction": "h12",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "8548953fc978a52b48c771edd3a30d0735239eb7e5e9445a5ecb7afe4d909351",
+      "sha256": "bfcb7b1f5b2b57db2e562d1d43f80cc97ae829cb68e435b03d984194426edb06",
+      "pixelSha256": "11ea7f02786d9299688e63e947610d92ca05f1e9f8b9181f33b385a982469457",
+      "alphaBounds": [
+        262,
+        119,
+        506,
+        596
+      ],
+      "bytes": 134974
+    },
+    {
+      "kind": "dropship",
+      "direction": "h13",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "728988f1cddd02ad4920baaba77407654ea0ebdd4693d4b97cd3244c21f98511",
+      "sha256": "9a5c072042dd8f434e165d4a3a605eea0357ffdc766a8a80070b6469119e8767",
+      "pixelSha256": "24bc007eaf74206816936fc06fe012a3802f52b0d6081c99ff32d820ee4e3448",
+      "alphaBounds": [
+        177,
+        131,
+        570,
+        585
+      ],
+      "bytes": 140372
+    },
+    {
+      "kind": "dropship",
+      "direction": "h14",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "b002a41d4c990f32697d65aee3a759278a88d024c65410955ea09f4e8c645ed5",
+      "sha256": "2f8c705161108174761e16ea519e01d5c2a18caa8e21e67504160f00dc5791bb",
+      "pixelSha256": "0adf22c52dc376771cec292cee2b5a69992f10627615adbf1349abe6aed2d37c",
+      "alphaBounds": [
+        119,
+        165,
+        607,
+        570
+      ],
+      "bytes": 140414
+    },
+    {
+      "kind": "dropship",
+      "direction": "h15",
+      "sizePx": [
+        768,
+        768
+      ],
+      "spanMetres": 33.2,
+      "pivotXY": [
+        0.5,
+        0.5
+      ],
+      "pngSha256": "e2979c6eb5ddfe8ddddbe0ae63ee49730f0ab2126695d38cc4bb194e6b3d4486",
+      "sha256": "40573bfc7e0dceef1b2c3cd103924cc84be7a0d17cb92e101f2bb32e6b7b80e2",
+      "pixelSha256": "422ebc0c65af104c63446c8f582cea0f455f23e537bb5585fc937c032730960e",
+      "alphaBounds": [
+        101,
+        196,
+        657,
+        523
+      ],
+      "bytes": 135706
+    }
+  ]
+}

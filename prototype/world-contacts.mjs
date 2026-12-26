@@ -1,5 +1,6 @@
 import {dropEliteChest, evolved} from "./world-rewards.mjs";
 import {signalField} from "./field-cues.mjs";
+import {recordWarriorImpact} from "./warrior-trauma.mjs";
 
 // Expedition contacts keep their authored/static array and their seeded horde
 // array. Derived keys are namespaced; equal numeric IDs never merge two actors.
@@ -14,9 +15,10 @@ export function* worldContacts(s){
 // Both automatic rifle fire and expedition projectiles use this transition.
 // Static bodies retain their array slot for old saves; dead horde actors are
 // removed immediately, including while the Marine is seated in a vehicle.
-export function damageWorldContact(s,contact,damage){
+export function damageWorldContact(s,contact,damage,impact=null){
   const {enemy,source}=contact;
   if(enemy.hp<=0||!Number.isFinite(damage)||damage<=0)return false;
+  if(impact)recordWarriorImpact({tick:Math.floor(s.time*60)},enemy,damage,impact.from,impact.weapon);
   enemy.hp=Math.max(0,enemy.hp-damage);
   if(enemy.hp>0)return false;
   s.kills++;

@@ -60,7 +60,9 @@ export function renderRecovery(world,s,pad,message,onAction,onRoute){
   guide.hidden=!patient;
   guide.textContent=patient?"Guider · "+patient.label:"";
   guide.onclick=patient?()=>onRoute(patient.route):null;
-  $("recovery-controls").textContent="Treuil · Immobilisez l’APC ou le Cheyenne à moins de 18 m d’un engin sans charge."+
+  $("recovery-controls").textContent=(world.id==="hadley"&&!s.career?
+    "Remorque · Montez dans le Power Loader et arrêtez-le à 1,6 à 6 m de la coque de l’APC vide. Attelez, tirez sur 6 m puis freinez pour dépanner. ":"")+
+    "Treuil · Immobilisez l’APC ou le Cheyenne à moins de 18 m d’un engin sans charge."+
     (patient?" À bord du Power Loader, freinez près de Liv puis au quai et interagissez à chaque arrêt.":"");
   const controls=[...$("recovery-panel").querySelectorAll("[data-station]:enabled,[data-recovery]:enabled")];
   const focus=controls.find(b=>previous?.station&&b.dataset.station===previous.station||

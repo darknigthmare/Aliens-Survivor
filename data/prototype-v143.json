@@ -1,0 +1,122 @@
+{
+  "version": "v1.43",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "balance_status": "not_measured_with_players",
+  "previousRegistrySha256": "0fca64f04d8c1bd050bdc908804065c6d331b1215d820fe379d69d465ed92062",
+  "validation": {
+    "method": "browser_render_fixtures_and_simulation",
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed",
+    "baseline": "6e1c9a95dcdebbc41cfff2f0281ce2f354a7997d",
+    "browser": "156.0.8078.79",
+    "pairedScenes": 17,
+    "unchangedControl": "ruche",
+    "controlPngSha256": "921ea73e623163d31dd9eabe6da3b5029f1d4815bdb6031c87206a0869d0b5a6"
+  },
+  "crew": {
+    "id": "BL-COH-164",
+    "source": "prototype/world-crew-motion.mjs",
+    "roles": [
+      "marine",
+      "medic",
+      "scout",
+      "engineer",
+      "synthetic",
+      "pilot"
+    ],
+    "poseSamplesPerRole": 8,
+    "headingsPerRole": 8,
+    "minimumMarginPx": 62,
+    "cosmeticReload": true
+  },
+  "interiors": {
+    "id": "BL-COH-165",
+    "source": "prototype/world-room-art.mjs",
+    "zones": [
+      "block-a",
+      "block-b",
+      "block-d",
+      "operations",
+      "fury-foundry"
+    ],
+    "openingsChecked": 44,
+    "foundrySegmentsChecked": 7,
+    "stretcherClearanceOnly": true
+  },
+  "tracks": {
+    "id": "BL-COH-166",
+    "source": "prototype/world-imprints.mjs",
+    "maxMarks": {
+      "boot": 11,
+      "loader": 16,
+      "apcAxlePairs": 34
+    },
+    "stepChecksHz": [
+      15,
+      30,
+      60,
+      120
+    ],
+    "saved": false
+  },
+  "rescue": {
+    "id": "BL-COH-167",
+    "source": "prototype/world-stretcher-art.mjs",
+    "carriers": [
+      "apc",
+      "dropship"
+    ],
+    "closeups": 16,
+    "gateHeadings": 8,
+    "gateSides": 2
+  },
+  "render": {
+    "id": "BL-COH-168",
+    "source": "prototype/expedition-performance.mjs",
+    "status": "physical_devices_pending",
+    "windowSeconds": 30,
+    "thermalMeasurement": null,
+    "benchmark": "STRESS=1 node scripts/bench_render_v142.cjs --profiles",
+    "method": "Chromium sans écran, Canvas 2D logiciel et relecture d’un pixel par image. Ordre ABBA, 8 images de chauffe puis 24 mesures par passage. Groupe à pied, APC et escorte avec caisson médical, Power Loader en charge, côte, bloc A et horde sur la piste à 79 s, tous les visuels préchargés. Les contacts de la horde sont comptés au dessin.",
+    "comparison": "base = standard, current = terrain allégé à densité 1. Effets actifs des deux côtés. Extraction à 920 s avec 100 contacts.",
+    "limits": "Temps de dessin seul sur machine partagée. Caméra et contacts animés par des trajectoires imposées, sans simulation, interface, mixage, mesure de mémoire, cadence d’affichage ou garantie sur appareil mobile. Au-delà de 110 contacts les charges sont synthétiques.",
+    "samplesPerProfile": 48,
+    "unit": "ms",
+    "samples": [
+      {"viewport": [390, 844], "dpr": 2, "scene": "equipe", "contacts": 0, "standard": [19.9, 28], "light": [6.7, 10.3]},
+      {"viewport": [390, 844], "dpr": 2, "scene": "apc", "contacts": 0, "standard": [20.3, 33.6], "light": [6.9, 11.5]},
+      {"viewport": [390, 844], "dpr": 2, "scene": "loader", "contacts": 0, "standard": [19, 20.6], "light": [6.7, 10.5]},
+      {"viewport": [390, 844], "dpr": 2, "scene": "littoral", "contacts": 0, "standard": [6.8, 8.9], "light": [2.5, 3.3]},
+      {"viewport": [390, 844], "dpr": 2, "scene": "bloc-a", "contacts": 0, "standard": [12.2, 17.2], "light": [3.7, 4.5]},
+      {"viewport": [390, 844], "dpr": 2, "scene": "horde", "contacts": 100, "standard": [28.3, 35.7], "light": [9.4, 13.2]},
+      {"viewport": [390, 844], "dpr": 2, "scene": "extraction", "contacts": 100, "standard": [25.9, 31.8], "light": [9.2, 14.2]},
+      {"viewport": [390, 844], "dpr": 2, "scene": "horde", "contacts": 500, "standard": [48.9, 64.1], "light": [20.7, 28.3]},
+      {"viewport": [390, 844], "dpr": 2, "scene": "horde", "contacts": 1500, "standard": [102.1, 122.8], "light": [41.5, 58.6]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "equipe", "contacts": 0, "standard": [23.2, 30.1], "light": [6.6, 8.8]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "apc", "contacts": 0, "standard": [20, 25.2], "light": [7, 9]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "loader", "contacts": 0, "standard": [22.2, 41.8], "light": [6.3, 7.2]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "littoral", "contacts": 0, "standard": [8.2, 16.3], "light": [2.9, 4.6]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "bloc-a", "contacts": 0, "standard": [13.7, 18.4], "light": [3.6, 4.5]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "horde", "contacts": 100, "standard": [30.7, 43.1], "light": [9.6, 12.8]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "extraction", "contacts": 100, "standard": [27.8, 38.9], "light": [10.9, 14.3]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "horde", "contacts": 500, "standard": [52.3, 71.3], "light": [20.1, 24]},
+      {"viewport": [844, 390], "dpr": 2, "scene": "horde", "contacts": 1500, "standard": [115.4, 161], "light": [43.8, 57]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "equipe", "contacts": 0, "standard": [20.4, 23.7], "light": [17, 25.9]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "apc", "contacts": 0, "standard": [20.1, 24.7], "light": [20.1, 23.3]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "loader", "contacts": 0, "standard": [20.9, 48.1], "light": [15.9, 25.3]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "littoral", "contacts": 0, "standard": [7, 8.4], "light": [10.1, 10.9]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "bloc-a", "contacts": 0, "standard": [6.9, 26.2], "light": [6.3, 8.4]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "horde", "contacts": 100, "standard": [23.5, 28.6], "light": [18.8, 26.6]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "extraction", "contacts": 100, "standard": [23, 30.7], "light": [20.1, 27]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "horde", "contacts": 500, "standard": [32.3, 51.7], "light": [38.7, 46.1]},
+      {"viewport": [1440, 900], "dpr": 1, "scene": "horde", "contacts": 1500, "standard": [64.2, 112.4], "light": [69.4, 80.4]}
+    ],
+    "sampleOrder": [
+      "p50",
+      "p95"
+    ]
+  }
+}

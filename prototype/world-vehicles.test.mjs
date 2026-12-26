@@ -70,7 +70,8 @@ test("airborne map bounds respect the whole craft and both platforms can fire af
 
 test("vehicle art uses two distinct textures, metre-sized world rectangles and rotation",()=>{
   const draw=[],angles=[];
-  const ctx={save(){},restore(){},translate(){},rotate(a){angles.push(a);},drawImage(...args){draw.push(args);}};
+  const ctx=new Proxy({save(){},restore(){},translate(){},rotate(a){angles.push(a);},drawImage(...args){draw.push(args);}},
+    {get(target,key){return target[key]??(()=>{});}});
   const art={apc:{complete:true,naturalWidth:768},dropship:{complete:true,naturalWidth:1024}};
   for(const kind of ["apc","dropship"]){
     const v=make(kind);v.heading=1.1;

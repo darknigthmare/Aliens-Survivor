@@ -9,6 +9,7 @@ import {inheritRecovery,recoveryReady,recoveryGoal} from "./world-recovery.mjs";
 import {incidentReady,incidentGoal} from "./world-incident.mjs";
 import {RELIEF_SHIFTS,beginRelief,convoyGoal} from "./world-relief.mjs";
 import {FRONTIER_SHIFTS,frontierReady,frontierGoal,inheritFrontier} from "./world-frontier.mjs";
+import {RECORDER_SHIFT} from "./world-recorder.mjs";
 import {stretcherReady,stretcherGoal} from "./world-stretcher.mjs";
 import {driverReady,driverGoal} from "./world-driver.mjs";
 import {gridReady,gridReserves,gridGoal,inheritGrid} from "./world-grid.mjs";
@@ -25,10 +26,12 @@ export const SHIFTS=Object.freeze([
 // The original three missions remain a complete tour. Continuing from the
 // third debrief is an explicit choice, including for previously finished saves.
 const reliefCount=SHIFTS.length+RELIEF_SHIFTS.length;
-export const MISSIONS=Object.freeze([...SHIFTS,...RELIEF_SHIFTS,...FRONTIER_SHIFTS]);
+const frontierCount=reliefCount+FRONTIER_SHIFTS.length;
+export const MISSIONS=Object.freeze([...SHIFTS,...RELIEF_SHIFTS,...FRONTIER_SHIFTS,RECORDER_SHIFT]);
 export const canExtend=s=>s.career?.stage===SHIFTS.length-1&&s.result==="complete";
 export const canContinue=s=>s.career?.stage===reliefCount-1&&s.result==="complete"&&!!s.relief;
-export const missionCount=s=>s.frontier?MISSIONS.length:s.relief?reliefCount:SHIFTS.length;
+export const canRecoverLog=s=>s.career?.stage===frontierCount-1&&s.result==="complete"&&frontierReady(s);
+export const missionCount=s=>s.frontier?(s.career?.stage>=frontierCount?MISSIONS.length:frontierCount):s.relief?reliefCount:SHIFTS.length;
 export const SPECIALTIES=Object.freeze({
   engineer:"Répare 16 points",synthetic:"Relève à 40 PV",pilot:"Économise 30 % de carburant",
   marine:"Cadence accrue",medic:"Soins de 12 PV",scout:"Portée de 28 m",survivor:"Dégâts reçus réduits de 25 %"
@@ -60,7 +63,7 @@ export function careerReady(s){
     case 5:return stretcherReady(s);
     case 6:return driverReady(s);
     case 7:return gridReady(s);
-    case 8:case 9:return frontierReady(s);
+    case 8:case 9:case 10:return frontierReady(s);
     default:return false;
   }
 }
@@ -173,7 +176,8 @@ export function careerReport(world,s){
 export function advanceCareer(world,s,extend=false){
   const report=careerReport(world,s);
   if(!report)return null;
-  if(extend==="frontier"?!canContinue(s):extend===true?!canExtend(s):extend!==false||report.finished)return null;
+  if(extend===false){if(report.finished)return null;}
+  else if(extend==="recorder"?!canRecoverLog(s):extend==="frontier"?!canContinue(s):extend!==true||!canExtend(s))return null;
   if(extend)report.income=baseIncome(s,report.log);
   const next=beginWorld(world);
   next.career=report.next;

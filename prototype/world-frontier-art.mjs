@@ -1,6 +1,8 @@
 // Original field installations. The encounter radius is in world metres.
 // Typography and thin illuminated lines retain a minimum size on small screens.
 import {RADIO_SITES,frontierMeter,frontierPoints,relayRange,holdRange} from "./world-frontier.mjs";
+import {recorderPoint,tracks,escortRadius} from "./world-recorder.mjs";
+import {disk,panel,strut,fan,rect} from "./world-hardware-art.mjs";
 
 const TAU=Math.PI*2;
 const amber="#ffcc7c",mint="#a1edd2",ice="#91ddff";
@@ -100,6 +102,7 @@ function platform(ctx,p,scale,selected,meter,t){
 export function drawFrontier(ctx,s,c,reduced=false){
   if(!s.frontier||s.career?.stage<8||s.zone!=="lv426")return;
   const f=s.frontier,t=reduced?0:s.time,meter=frontierMeter(s);
+  if(s.career.stage===10)return drawFlight(ctx,f,c,t,meter);
   const {shelter,tower,relay,beacon}=RADIO_SITES;
   const sites=s.career.stage===8?[relay,tower,shelter]:[beacon];
   if(!sites.some(p=>p.x>=c.x-10&&p.x<=c.x+c.w+10&&p.y>=c.y-10&&p.y<=c.y+c.h+10))return;
@@ -116,4 +119,66 @@ export function drawFrontier(ctx,s,c,reduced=false){
     platform(ctx,p,c.scale,active,visible.length===1?meter:null,t);
   }
   ctx.restore();
+}
+
+// Drone de relevé ORI. Deux turbines carénées, balises latérales et
+// berceau central vide à l’aller, verrouillé sur le boîtier au retour.
+function surveyor(g,t,loaded){
+  for(const side of [-1,1]){
+    strut(g,"#0a1116",.39,-.56,0,-.28,side*.8,.58,0);
+    strut(g,"#82969a",.19,-.56,0,-.28,side*.8,.58,0);
+    fan(g,-.16,side*.95,.57,side*t*17);
+    disk(g,side>0?amber:mint,-.16,side*1.41,.085);
+  }
+  panel(g,"#95b8bf",-.95,-.47,1.98,.94,.18);
+  panel(g,"#19313b",-.79,-.4,1.18,.8,.09);
+  if(loaded){
+    panel(g,"#e38535",-.72,-.34,1.04,.68,.06);
+    for(const x of [-.57,.09])rect(g,"#30393a",x,-.34,.1,.68);
+    rect(g,"#ecedcf",-.37,-.13,.34,.26);
+  }else for(let i=0;i<4;i++)rect(g,"#59747b",-.63+i*.24,-.26,.09,.52);
+  disk(g,"#10252e",.69,0,.26);disk(g,"#a2f7ff",.71,0,.14);
+  disk(g,"#fff",.77,-.04,.05);
+}
+function drawFlight(g,f,c,t,meter){
+  const p=recorderPoint(f);
+  if(!p||p.x<c.x-10||p.x>c.x+c.w+10||p.y<c.y-10||p.y>c.y+c.h+10)return;
+  const id={airPatch:"shelter",navPatch:"tower",launch:"relay",pickup:"beacon"}[p.id];
+  if(id)platform(g,RADIO_SITES[id],c.scale,true,meter,t);
+  if(p.id!=="drone"&&p.id!=="pickup"&&p.id!=="launch")return;
+  g.save();
+  const leg=tracks[f.phase];
+  if(leg){
+    const tone=meter?.interrupted?amber:ice;
+    const goal=leg.end;
+    // Marquage au sol, sous les silhouettes, jusqu’au prochain arrêt.
+    disk(g,"#07151ccc",goal.x,goal.y,.97);
+    g.beginPath();g.arc(goal.x,goal.y,.83,0,TAU);
+    g.strokeStyle=tone;g.lineWidth=.12;g.stroke();
+    for(let i=-1;i<=1;i++)rect(g,tone,goal.x-.39,goal.y+i*.29-.07,.78,.14);
+    g.save();g.setLineDash([.56,.68]);g.lineDashOffset=-t*1.9;
+    const route=[p,...(f.elapsed<leg.first?[leg.bend]:[]),leg.end].map(a=>[a.x,a.y]);
+    path(g,route,tone,.12);g.restore();
+    g.beginPath();g.arc(p.x,p.y,escortRadius,0,TAU);
+    g.fillStyle=tone+"12";g.fill();g.strokeStyle=tone;g.lineWidth=Math.max(.08,1.4/c.scale);g.stroke();
+  }
+  g.translate(p.x,p.y);g.fillStyle="#00090b80";
+  g.beginPath();g.ellipse(.27,.29,1.34,.91,0,0,TAU);g.fill();
+  const height=1.85+.11*Math.sin(t*4);
+  strut(g,"#a4efffad",.06,0,0,0,-height);
+  disk(g,ice,0,0,.1);
+  g.restore();
+}
+
+// L’appareil passe au-dessus du groupe et de ses insignes, mais ne masque
+// jamais le joueur. Le boîtier orange reste lisible sur une formation serrée.
+export function drawRecorder(g,s,c,reduced=false){
+  if(s.career?.stage!==10||s.zone!=="lv426")return;
+  const f=s.frontier,p=recorderPoint(f);
+  if(!p||!["drone","pickup","launch"].includes(p.id)||
+     p.x<c.x-3||p.x>c.x+c.w+3||p.y<c.y-3||p.y>c.y+c.h+4)return;
+  const t=reduced?0:s.time;
+  g.save();g.translate(p.x,p.y-1.85-.11*Math.sin(t*4));
+  g.rotate(p.heading??(p.id==="pickup"?Math.PI:.6));
+  surveyor(g,t,f.phase==="inbound");g.restore();
 }

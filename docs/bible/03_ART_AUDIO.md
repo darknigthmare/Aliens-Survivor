@@ -1,6 +1,11 @@
 # 03 — Bible visuelle, animations, VFX, SFX et conformité 1:1
 
 ## Direction artistique
+
+La [revue v1.43](176_V143_GESTES_ET_TERRAIN.md) détaille les poses sur les six équipements, le mobilier de cinq plans, les contacts au sol et les raccords du brancard. Les gestes et les effets sont dessinés en jeu, à partir des états de l’expédition. Le [registre](../../data/prototype-v143.json) sépare les contrôles de rendu et les vérifications artistiques restantes.
+
+La [revue v1.42 des matières et des sprites](175_V142_MATIERES_ET_SPRITES.md) décrit les cadres sources, les créations originales et la méthode de comparaison sur les deux moteurs. Les [coordonnées du nouvel atlas](../../data/prototype-v142.json) restent exprimées en pixels. Les volumes, les passages et les points d’interaction d’Expéditions restent en mètres.
+
 - Film SF-horreur : métal peint, condensation, plastique militaire, béton industriel, résine du nid, vapeur, pluie, gyrophares, lumière utilitaire et ombres.
 - Personnages **peints en 2D HD**, non des figurines génériques vues de haut ni des sprites pixel art Vampire Survivors, avec équipement et caractères distincts.
 - Lire les références de production agréées **par œuvre**, ne jamais mélanger casque, arme, couleur ou architecture de productions différentes sous une même entrée.
@@ -66,3 +71,7 @@ Dans les [logements](../../prototype/world-colony-art.mjs), examiner les sources
 
 ## QA visuelle
 Comparer (A) référence approuvée, (B) turnaround, (C) sprites en atlas, (D) capture en jeu à zoom nominal. Relever erreurs de silhouette, couleur, arme, sangle, sens du casque, bras inversés, lignes des pieds, alpha, ombre et échelle. Une image IA générée peut servir de brouillon mais **jamais de preuve** de conformité.
+
+## Corrections visuelles v1.45
+
+La [revue des silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) confronte huit directions des paquetages, du Loader et de la Reine, puis les mêmes scènes à l’échelle de jeu. Le [registre](../../data/prototype-v145.json) conserve la provenance des sources et les limites de la comparaison.

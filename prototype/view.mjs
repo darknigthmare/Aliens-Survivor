@@ -43,7 +43,8 @@ import {SECTOR_MODULES} from "./survival-sector.mjs";
 import {drawSamples} from "./survival-samples.mjs";
 import {survivalReport,retrySettings} from "./survival-report.mjs";
 import {planOfSector} from "./film-sectors.mjs";
-import {filmSectorDef,drawFilmTile,drawFilmSector,drawFilmFixtures} from "./film-sector-art.mjs";
+import {drawConvoyApc,drawCommonCrate,drawAlertGrille,drawTracer,drawHostileShot} from "./survival-art.mjs";
+import {filmSectorArt,filmSectorDef,drawFilmTile,drawFilmSector,drawFilmFixtures} from "./film-sector-art.mjs";
 import {CHAMBER_MODULES} from "./queen-chamber.mjs";
 import {BETTY_MISSION,BETTY,bettyObjective,bettyInstruction,bettyReady} from "./betty.mjs";
 import {drawEgg, loadEggSprites, drawFacehugger, loadFacehuggerSprites,drawHuggerGrab} from "./ovomorph.mjs";
@@ -68,7 +69,7 @@ import {loadOutpostFixtures, drawOutpostFixtures, drawFloorZones} from "./outpos
 import {loadHangarSprites, drawDeckTile, drawBulkhead, drawRelay, drawArchive, drawEvolutionChest} from "./hangar-art.mjs";
 
 prepareFieldAudio();
-initM577Viewer();
+const convoyArt=initM577Viewer();
 const refreshButton=document.getElementById("refresh-offers");
 refreshButton.onclick=()=>refreshRequisitions(s);
 const chestNext=document.getElementById("chest-next"),chestCancel=document.getElementById("chest-cancel");
@@ -783,28 +784,10 @@ function drawBettyRoute(run) {
   });
   ctx.restore();
 }
-// v1.24 convoi APC : véhicule blindé garé sur le pad d'extraction (dessin procédural prototype, pas un relevé du M577).
-function drawConvoyApc(at,ready) {
-  ctx.save();ctx.translate(at.x+46,at.y);
-  ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(-44,-26,96,58);
-  const body=ctx.createLinearGradient(0,-28,0,28);body.addColorStop(0,"#5b6650");body.addColorStop(1,"#323a2d");
-  ctx.fillStyle="#1d211b";ctx.fillRect(-46,-30,92,10);ctx.fillRect(-46,20,92,10);
-  for(let x=-42;x<44;x+=10){ctx.fillStyle="#2f342c";ctx.fillRect(x,-29,6,8);ctx.fillRect(x,21,6,8);}
-  ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(-40,-22);ctx.lineTo(34,-22);ctx.lineTo(46,-10);ctx.lineTo(46,10);ctx.lineTo(34,22);ctx.lineTo(-40,22);ctx.closePath();ctx.fill();
-  ctx.strokeStyle="#151913";ctx.lineWidth=2;ctx.stroke();
-  ctx.fillStyle="#3f4a39";ctx.fillRect(-8,-12,22,24);ctx.fillStyle="#22281f";ctx.fillRect(14,-3,24,6);
-  ctx.fillStyle=ready?"#7de0a4":"#d0a54a";ctx.fillRect(-40,-6,5,12);
-  ctx.fillStyle="#d9e3d4";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText(ready?"EMBARQUEZ":"APC",-14,34+10);
-  ctx.restore();
-}
-function drawVentAlert(alert) {
-  const left=Math.max(0,alert.at-s.tick),k=1-left/(AMBUSH.warning+awarenessTicks(s)),pulse=.5+.5*Math.sin(s.tick*.6);
+function drawVentAlert(alert,reduced) {
+  const left=Math.max(0,alert.at-s.tick),k=1-left/(AMBUSH.warning+awarenessTicks(s)),pulse=reduced ? .7 : .5+.5*Math.sin(s.tick*.6);
   ctx.save();
-  // Conduit grille: frame and slats, shaking harder as the drop nears.
-  const shake=k*2.5*Math.sin(s.tick*1.7),gx=alert.x-14+shake,gy=alert.y-10;
-  ctx.fillStyle="#1b2120";ctx.fillRect(gx,gy,28,20);
-  ctx.strokeStyle="#7d8984";ctx.lineWidth=2;ctx.strokeRect(gx,gy,28,20);
-  ctx.lineWidth=1.5;for (let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(gx+3,gy+i*4);ctx.lineTo(gx+25,gy+i*4);ctx.stroke();}
+  drawAlertGrille(ctx,outpostFixtures.vent_grille,alert.x,alert.y,k,s.tick,reduced);
   ctx.strokeStyle="rgba(255,176,64,"+(.45+.45*pulse)+")";ctx.lineWidth=3;
   ctx.beginPath();ctx.arc(alert.x,alert.y,46-26*k,0,Math.PI*2);ctx.stroke();
   // Countdown arc.
@@ -814,23 +797,6 @@ function drawVentAlert(alert) {
   ctx.fillStyle="#ffb040";ctx.beginPath();ctx.moveTo(alert.x,ty-11);ctx.lineTo(alert.x+12,ty+9);ctx.lineTo(alert.x-12,ty+9);ctx.closePath();ctx.fill();
   ctx.fillStyle="#1a1206";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("!",alert.x,ty+2);
   ctx.fillStyle="#ffcf7a";ctx.textBaseline="alphabetic";ctx.fillText("CONDUIT ×"+alert.count,alert.x,ty+24);
-  ctx.restore();
-}
-function drawCommonCrate(crate) {
-  ctx.save();
-  const heal=crate.kind==="heal",x=crate.x,y=crate.y,bob=Math.sin(s.tick*.08)*1.5;
-  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(x+2,y+11,12,4,0,0,Math.PI*2);ctx.fill();
-  const g=ctx.createLinearGradient(x-11,y-11,x+11,y+11);
-  g.addColorStop(0,heal?"#e9efe9":"#5d7a94");g.addColorStop(1,heal?"#aab8ad":"#2e4357");
-  ctx.fillStyle=g;ctx.fillRect(x-11,y-11+bob,22,20);
-  ctx.strokeStyle="#151b1a";ctx.lineWidth=1.5;ctx.strokeRect(x-11,y-11+bob,22,20);
-  ctx.fillStyle="#2a302f";ctx.fillRect(x-5,y-14+bob,10,3);
-  if (heal) { ctx.fillStyle="#c23a32";ctx.fillRect(x-2.5,y-7+bob,5,13);ctx.fillRect(x-6.5,y-3+bob,13,5); }
-  else {
-    // Magnet icon.
-    ctx.strokeStyle="#ffd35a";ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(x,y-1+bob,5.5,Math.PI,0,false);ctx.stroke();
-    ctx.fillStyle="#e8f2ea";ctx.fillRect(x-7.3,y+bob,3.6,4);ctx.fillRect(x+3.7,y+bob,3.6,4);
-  }
   ctx.restore();
 }
 function renderAbilityButton(run) {
@@ -930,14 +896,15 @@ function render(){
     canvas.width=viewWidth;canvas.height=viewHeight;
   }
   const p=s.p,W=canvas.width,H=canvas.height,ox=Math.max(0,Math.min(COLS*TILE-W,p.x-W/2)),oy=Math.max(0,Math.min(ROWS*TILE-H,p.y-H/2));
-  // v1.26 (BL-COH-35) : une Survie de film a son propre décor procédural (prototype).
+  const reducedOrdnance=refreshFieldSettings();
   const filmDef=s.sector&&planOfSector(s.missionId,s.sector).id!=="hadley"?filmSectorDef(s.missionId,s.sector):null;
+  const filmArt=filmDef&&filmSectorArt(filmDef,hangarSprites);
   ctx.fillStyle="#0b1013";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-ox,-oy);
   const paintTiles=(target,bounds)=>{
     for(let y=bounds.y0;y<bounds.y1;y++)for(let x=bounds.x0;x<bounds.x1;x++){
       if(station)drawStationTile(target,s.grid,COLS,x,y,stationSprites);
       else if(brood)drawBroodTile(target,s.grid,COLS,x,y,broodSprites);
-      else if(filmDef)drawFilmTile(target,s.grid,COLS,x,y,filmDef);
+      else if(filmDef)drawFilmTile(target,s.grid,COLS,x,y,filmDef,filmArt);
       else drawDeckTile(target,s.grid[y*COLS+x],x,y,hangarSprites);
     }
     if(!station && !brood && !s.betty){
@@ -952,7 +919,7 @@ function render(){
   // Terrain only: actors, props, signals, attacks and environmental animations stay live below.
   const terrainAssets=station?['deck_plate','service_grate','rubber','warning','wall_light','wall_vent','wall_power'].map(k=>stationSprites[k]):
     brood?[broodSprites.grating,broodSprites.deck,broodSprites.resin,broodSprites.nest,broodSprites.modules?.resin_floor]:
-    filmDef?[]:[hangarSprites.deck_plate,hangarSprites.deck_grate,hangarSprites.modular?.deck_plate,hangarSprites.modular?.deck_grate];
+    filmDef?[...filmArt.terrain]:[hangarSprites.deck_plate,hangarSprites.deck_grate,hangarSprites.modular?.deck_plate,hangarSprites.modular?.deck_grate];
   if(!station && !brood && !s.betty)terrainAssets.push(...Object.values(outpostFixtures),...['tunnel','scaffold','rail','hatch'].map(k=>serviceStructures[k]),
     hangarSprites.bulkhead_closed,hangarSprites.bulkhead_open,hangarSprites.modular?.door_frame,hangarSprites.modular?.door_leaf);
   ctx.save();
@@ -965,7 +932,7 @@ function render(){
   else if (s.betty) drawBettyRoute(s);
   else if(filmDef){
     // Animated consoles, plumes, furnaces and wheat retain their original ordering and cadence.
-    drawFilmSector(ctx,filmDef,s.sector,s.tick);drawSector({modules:[],barricades:s.sector.barricades},ctx);
+    drawFilmSector(ctx,filmDef,s.sector,s.tick,true,reducedOrdnance,filmArt);drawSector({modules:[],barricades:s.sector.barricades},ctx);
   }
   if (s.chamber) drawChamber(s.chamber);
   ctx.font="13px monospace";
@@ -988,11 +955,11 @@ function render(){
     const label=device ? "actif" : String(charges);
     if (lureCount.textContent!==label) lureCount.textContent=label;
     lureButton.disabled=Boolean(device) || !charges || s.state!=="run" || s.paused;
-    if (device) drawNoisemaker(ctx,device,s.tick,lureSprite,refreshFieldSettings());
+    if (device) drawNoisemaker(ctx,device,s.tick,lureSprite,reducedOrdnance);
   }
   if (!station) drawShoulderLamp(ctx,s);
   if (!station) circle(s.exit.x,s.exit.y,32,canExtract(s)?"#296d52":"#474f4c","#9ac1ae");
-  if (s.missionId===SURVIVAL_APC_MISSION) drawConvoyApc(s.exit,canExtract(s));
+  if (s.missionId===SURVIVAL_APC_MISSION) drawConvoyApc(ctx,s.exit,canExtract(s),convoyArt);
   if ((!drill || patrol) && !s.betty) drawRelay(ctx,s.terminal,hangarSprites);
   if (patrol) {
     ctx.fillStyle = "#e1d4a0";
@@ -1005,43 +972,45 @@ function render(){
   const hold=extractionStatus(s);
   if(hold.active){ctx.save();ctx.strokeStyle="#e4c487";ctx.lineWidth=4;ctx.beginPath();ctx.arc(s.exit.x,s.exit.y,44,-Math.PI/2,-Math.PI/2+Math.PI*2*hold.progress);ctx.stroke();ctx.restore();}
   for(const def of sceneOf(s).doors){const pressure=doorPressureStatus(s,def);if(!pressure.active)continue;ctx.save();ctx.strokeStyle=pressure.warning?"#ffb07a":"#d5bb78";ctx.lineWidth=3;ctx.strokeRect(def.x*TILE-3,def.y*TILE-3,def.w*TILE+6,def.h*TILE+6);ctx.font="bold 11px monospace";ctx.fillStyle=ctx.strokeStyle;ctx.fillText("RUPTURE "+pressure.secondsRemaining+"s",def.x*TILE-16,def.y*TILE-12);ctx.restore();}
-  for (const crate of s.crates) drawCommonCrate(crate);
-  for (const alert of s.ventAlerts) drawVentAlert(alert);
+  for (const crate of s.crates) drawCommonCrate(ctx,crate,s.tick,reducedOrdnance);
+  for (const alert of s.ventAlerts) drawVentAlert(alert,reducedOrdnance);
   if (!drill) for (const cache of s.cacheTerminals) drawArchive(ctx,cache,hangarSprites);
   for (const sentry of s.sentries) drawSentry(ctx, sentry, sentrySprites, s.tick);
   for (const pool of s.acid) drawAcid(ctx,pool,s.tick,acidSprites);
-  if (s.archiveRemains) drawArchiveRemains(ctx,s.archiveRemains,s.tick,outpostContacts,refreshFieldSettings());
-  drawWarriorRemains(ctx,s.warriorRemains,s.tick,warriorRemainsSprites,refreshFieldSettings());
+  if (s.archiveRemains) drawArchiveRemains(ctx,s.archiveRemains,s.tick,outpostContacts,reducedOrdnance);
+  drawWarriorRemains(ctx,s.warriorRemains,s.tick,warriorRemainsSprites,reducedOrdnance);
   if(s.sector)drawSamples(ctx,s.drops,ox,oy,W,H);
   else for(const d of s.drops)circle(d.x,d.y,4,"#8ddcb4");
   for(const mine of s.mines) drawOutpostMine(ctx,mine,s.tick,outpostContacts);
   for(const m of s.strikes)circle(m.x,m.y,m.blast,"#d9893222","#e6a765");
-  const reducedOrdnance=refreshFieldSettings();
   for (const z of s.zones) {
     if(drawEvolutionZone(ctx,z,s.tick,ordnance.flare,reducedOrdnance))continue;
     if (z.kind==="resin") circle(z.x,z.y,z.r,"#837a9e66","#b3a5d4");
     else drawFlare(ctx,z,s.tick,ordnance.flare,reducedOrdnance);
   }
+  // Keep the entire tracer and the full height of a grenade arc at screen edges.
+  const cullEnemies=entryParams.get("culling")!=="off";
   for (const b of s.bullets) {
+    if(cullEnemies&&(b.x<ox-32||b.x>ox+W+32||b.y<oy-32||b.y>oy+H+32))continue;
     if(drawEvolutionProjectile(ctx,b,reducedOrdnance))continue;
     if (b.kind==="grenade") drawThrownGrenade(ctx,b,ordnance.grenade,reducedOrdnance);
-    else circle(b.x,b.y,2.6,"#ffe09a");
+    else drawTracer(ctx,b,reducedOrdnance);
   }
   for (const b of s.enemyShots) {
+    if(cullEnemies&&(b.x<ox-32||b.x>ox+W+32||b.y<oy-32||b.y>oy+H+32))continue;
     if (!b.kind) drawSpitterShot(ctx,b,spitterSprites);
-    else circle(b.x,b.y,b.kind==="spore"?5:4,b.kind==="kinetic"?"#dfac7e":b.kind==="gland_acid"?"#d9ff5b":b.kind==="spore"?"#a8b77d":"#c9a183","#deed9e");
+    else drawHostileShot(ctx,b,reducedOrdnance);
   }
   for(const e of s.effects){
     if(drawUtilityEffect(ctx,e,s.tick,reducedOrdnance))continue;
     if(e.kind==="grenade_burst"){drawGrenadeImpact(ctx,e,s.tick,reducedOrdnance);continue;}
     ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":e.kind==="prod"?"#9fd2ff77":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
-  const cullEnemies=entryParams.get("culling")!=="off";
   for(const e of s.enemies){
     if(e.type==="queen" || e.type==="working_joe" || (e.type==="hugger"&&e.motion.phase==="attached"))continue;
     if(cullEnemies&&!enemyInView(e,ox,oy,W,H))continue;
     // These renderers already include their telegraphs. Keep the original painter's order
     // without querying canvas state or visiting every unrelated warning for each body.
-    if(e.type==="warrior"){drawWarrior(ctx,e,warriorSprites);continue;}
+    if(e.type==="warrior"){drawWarrior(ctx,e,warriorSprites,s.tick,reducedOrdnance);continue;}
     if(e.type.startsWith("fr_")){
       if(e.cloak && isEnemyConcealed(s,e)){
         const alpha=ctx.globalAlpha;
@@ -1090,7 +1059,7 @@ function render(){
     ctx.globalAlpha=beforeAlpha;}
   if (brood) drawBroodQueen(ctx,s,broodSprites);
   if (station) drawStationPeopleAndProps(ctx,s,stationSprites);
-  else drawMarine(ctx,s,marineSprites);
+  else drawMarine(ctx,s,marineSprites,reducedOrdnance);
   drawAcidShield(ctx,s,reducedOrdnance);
   drawHuggerGrab(ctx,s,facehuggerSprites);
   if (s.weaponId==="weapon_f44aa") drawF44Reticle(ctx,f44Contact(s));

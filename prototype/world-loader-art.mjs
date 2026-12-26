@@ -86,25 +86,45 @@ export function drawReel(ctx,id,scale=22){
 
 function foot(ctx,phase){
   const toe=20+phase*24;
-  box(ctx,"#030e1299",toe-26,15,73,30);
-  box(ctx,INK,toe-31,10,73,30);
+  // Les patins dépassent devant la cage. Les cacher sous le pilote faisait
+  // disparaître les jambes et donnait au chargeur une silhouette sur roues.
+  ctx.save();ctx.translate(30,18);
+  box(ctx,"#030e1299",toe-29,13,75,31);
+  box(ctx,INK,toe-32,9,74,31);
+  box(ctx,"#45483f",toe-28,12,68,25);
   box(ctx,"#a46b1d",toe-25,13,64,23);
   box(ctx,bevel(ctx,12,25),toe+16,12,22,25);
   box(ctx,EDGE,toe+33,13,4,23);
   for(const x of [18,25])box(ctx,"#795321",toe+x,13,3,23);
+  for(let x=-22;x<12;x+=8){
+    box(ctx,"#292e28",toe+x,12,3,5);
+    box(ctx,"#292e28",toe+x,33,3,5);
+  }
   box(ctx,"#484636",toe+9,14,5,21);
   link(ctx,INK,19,-48,26,toe,25);
   link(ctx,STEEL,10,-48,26,toe,25);
+  link(ctx,"#dbe1cf",3,-42,23,toe,22);
+  const shin=(toe-45)*.5;
+  box(ctx,INK,shin-12,16,24,19);
+  box(ctx,bevel(ctx,17,15),shin-10,17,20,15);
+  box(ctx,"#5a3d18",shin-7,18,3,14);
+  box(ctx,"#5a3d18",shin+4,18,3,14);
   bolt(ctx,toe,25,11);
+  ctx.restore();
 }
 
-function arm(ctx,phase,grip){
+function arm(ctx,phase,grip,side){
   const elbow=-10-phase*8, wrist=50+grip*8, jaw=80-grip*5;
   // Flexible et double vérin, visibles dans le vide sous le bras.
-  ctx.beginPath();ctx.moveTo(-89,44);ctx.bezierCurveTo(-98,113,-32,41,wrist,64);
-  ctx.lineWidth=7;ctx.strokeStyle=INK;ctx.stroke();
+  for(const [color,width] of [[INK,8],[side===1?"#c46839":"#798780",3]]){
+    ctx.beginPath();ctx.moveTo(-89,44);ctx.bezierCurveTo(-98,113,-32,41,wrist,64);
+    ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
+  }
   link(ctx,INK,14,elbow,70,wrist,47);
   link(ctx,bevel(ctx,44,12,true),9,elbow,70,wrist,47);
+  link(ctx,"#f7f3e7",3,elbow,67,wrist,44);
+  link(ctx,INK,16,-61,50,-23,34);
+  link(ctx,"#d6d5bd",10,-61,50,-23,34);
   link(ctx,INK,34,-66,57,elbow,76);
   link(ctx,"#ad6d1b",25,-66,57,elbow,76);
   link(ctx,bevel(ctx,51,25),19,-66,53,elbow,72);
@@ -119,6 +139,10 @@ function arm(ctx,phase,grip){
   link(ctx,"#8a671f",3,6,71,13,70);link(ctx,EDGE,2,14,74,23,72);
   for(let i=0;i<3;i++)link(ctx,"#664924",3,23+i*5,65-i*.8,24+i*5,73-i*.8);
   bolt(ctx,-66,57,15);bolt(ctx,elbow,76,15);
+  // Le flexible suit la course réelle du vérin sans dépasser le capotage.
+  ctx.beginPath();ctx.moveTo(-84,58);ctx.bezierCurveTo(-60,99,elbow-30,68,elbow,83);
+  ctx.lineWidth=5;ctx.strokeStyle=INK;ctx.stroke();
+  ctx.lineWidth=2;ctx.strokeStyle="#979f88";ctx.stroke();
   // Le tablier se télescope jusqu’au bord de la caisse. Les doigts restent à
   // l’intérieur de la largeur de l’engin, y compris quand il est à vide.
   const end=113+grip*81;
@@ -131,11 +155,14 @@ function arm(ctx,phase,grip){
   if(grip>.5){
     box(ctx,INK,111,jaw-13,8,21);box(ctx,STEEL,112,jaw-11,4,17);
     box(ctx,"#2e3734",end-26,jaw-11,12,21);box(ctx,"#7f9091",end-23,jaw-8,6,15);
+    link(ctx,INK,5,121,jaw-6,end-25,jaw-6);
+    link(ctx,"#e8dbc4",2,121,jaw-7,end-25,jaw-7);
   }
   box(ctx,INK,end-10,jaw-30,17,40);
   box(ctx,bevel(ctx,jaw-27,33),end-7,jaw-27,11,33);box(ctx,EDGE,end-6,jaw-26,3,31);
   scuffs(ctx,end-6,jaw-24,9,23);
   box(ctx,INK,end-13,jaw-29,5,15);
+  for(const x of [end-13,end-7])box(ctx,"#778175",x,jaw-30,3,6);
   bolt(ctx,wrist,66,14);
 }
 
@@ -159,6 +186,15 @@ function cockpit(ctx,pilot,occupied,handling){
       box(ctx,"#928365",-38,-28,34,56);
       bolt(ctx,-12,0,17);
     }
+    // Deux sangles rejoignent une boucle en taille. Elles restent derrière
+    // le casque et ne remplacent pas le torse du personnage à bord.
+    for(const side of [-1,1]){
+      link(ctx,INK,8,-57,side*27,-23,side*5);
+      link(ctx,"#8d7950",5,-57,side*27,-23,side*5);
+      link(ctx,"#c9b57d",1.5,-57,side*25,-23,side*3);
+    }
+    box(ctx,INK,-29,-7,14,14);box(ctx,STEEL,-27,-5,10,10);
+    box(ctx,"#232d29",-24,-3,4,6);
   }else{
     for(let i=-1;i<=1;i++){
       box(ctx,"#394644",-62,i*16-4,38,9);
@@ -177,10 +213,17 @@ function cockpit(ctx,pilot,occupied,handling){
     box(ctx,"#734f20",-53,45,9,6);box(ctx,"#7f6339",-15,42,6,4);
     box(ctx,"#4f3d23",-27,47,10,3);box(ctx,"#fff3b7",-63,44,12,2);
     scuffs(ctx,-68,43,61,8);
+    // Poignées des deux commandes au bord du torse non armé.
+    link(ctx,INK,10,19,23,10,13);
+    link(ctx,"#74878a",5,19,23,10,13);
+    link(ctx,handling?"#fff0aa":"#bf6d33",5,7,17,13,10);
     box(ctx,INK,15,16,17,17);box(ctx,occupied?"#e0fffd":STEEL,19,19,10,10);
     ctx.restore();
   }
   link(ctx,INK,12,27,-19,27,19);link(ctx,STEEL,6,27,-19,27,19);
+  box(ctx,INK,15,-9,12,19);
+  box(ctx,occupied?"#8bdbc5":"#334d4a",17,-7,7,8);
+  box(ctx,handling?"#fcad44":"#7d6a41",17,4,7,3);
 }
 
 export function drawLoader(ctx,v,offset,{occupied=false,held=false,clamp=false,pilot,freightCase,reduced=false}={}){
@@ -209,7 +252,7 @@ export function drawLoader(ctx,v,offset,{occupied=false,held=false,clamp=false,p
   }
   ctx.translate(0,gait*2);
   for(const side of [-1,1]){
-    ctx.save();ctx.scale(1,side);arm(ctx,side*gait,grip);ctx.restore();
+    ctx.save();ctx.scale(1,side);arm(ctx,side*gait,grip,side);ctx.restore();
   }
   cockpit(ctx,pilot,occupied,action>0);
   ctx.restore();

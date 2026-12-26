@@ -1,7 +1,8 @@
-import {drawFieldMarine} from "./world-crew-art.mjs";
+import {drawFieldMarine,roleColours as colours} from "./world-crew-art.mjs";
 import {moraleState} from "./world-morale.mjs";
 import {actor,clearSight} from "./world-engine.mjs";
 import {memberLost} from "./world-squad.mjs";
+import {magazine,reloadTime} from "./world-ammo.mjs";
 import {civilianPoints} from "./world-civilians.mjs";
 import {rescuePin} from "./world-civilian-art.mjs";
 import {ventPin} from "./world-atmosphere-art.mjs";
@@ -13,15 +14,15 @@ import {gridPoints} from "./world-grid.mjs";
 import {driverPoints} from "./world-driver.mjs";
 import {frontierPoints} from "./world-frontier.mjs";
 import {stretcherPoints} from "./world-stretcher.mjs";
+import {wardAvailable,wardMarker,wardPost,wardActive} from "./world-ward.mjs";
 import {colonyPoints} from "./world-colony.mjs";
 import {worksPoints} from "./world-works.mjs";
 import {convoyPoints as routePoints} from "./world-convoy.mjs";
 import {crewShadow} from "./world-storm-art.mjs";
+import {teamReloadFrame} from "./world-team-reload.mjs";
 
 const TURN=2*Math.PI;
 const INK="#061516", AMBER="#ffd276", RESCUE="#ff8c76";
-const colours={marine:"#94d7ff",medic:"#92f2c5",scout:"#d8bcff",
-  engineer:"#ffc465",synthetic:"#e7f5ff",pilot:"#5de0ec"};
 
 function badge(ctx,role,down){
   const c=down?RESCUE:colours[role];
@@ -51,48 +52,15 @@ function badge(ctx,role,down){
   }
 }
 
-// Équipement original sur le torse existant, orienté avec les épaules. Le sac
-// de chantier dépasse dans le dos, la combinaison du pilote aux deux épaules.
-function specialistGear(ctx,m,heading){
-  if(m.role!=="engineer"&&m.role!=="synthetic"&&m.role!=="pilot")return;
-  ctx.rotate(heading);
-  for(const side of [-1,1]){
-    ctx.save();ctx.scale(1,side);
-    if(m.role==="engineer"){
-      ctx.fillStyle=INK;ctx.fillRect(-.57,0,.4,.5);
-      ctx.fillStyle="#956134";ctx.fillRect(-.51,.03,.29,.4);
-      ctx.fillStyle=colours.engineer;ctx.fillRect(-.51,.04,.16,.37);
-      ctx.fillStyle="#392e20";ctx.fillRect(-.51,.2,.29,.08);
-      ctx.fillStyle="#edbb68";ctx.fillRect(-.17,.37,.31,.11);
-    }else if(m.role==="synthetic"){
-      ctx.fillStyle="#183844";ctx.fillRect(-.31,.2,.48,.29);
-      ctx.fillStyle=colours.synthetic;ctx.fillRect(-.24,.24,.31,.15);
-      ctx.fillStyle="#8fb9c9";ctx.fillRect(-.31,0,.13,.22);
-      ctx.fillStyle=colours.synthetic;ctx.fillRect(.08,.27,.12,.17);
-    }else{
-      ctx.beginPath();ctx.moveTo(-.39,.24);ctx.lineTo(-.24,.56);
-      ctx.lineTo(.22,.45);ctx.lineTo(.15,.26);ctx.closePath();
-      ctx.fillStyle="#185069";ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=.065;ctx.stroke();
-      ctx.fillStyle=colours.pilot;ctx.fillRect(-.18,.33,.23,.09);
-      ctx.fillStyle="#efb25c";ctx.fillRect(.24,0,.09,.16);
-    }
-    ctx.restore();
-  }
-}
-
 function drawMember(ctx,m,s,marine,scale,reduced){
   const down=m.hp===0, hit=!reduced && m.hurt>0, c=down||hit?RESCUE:colours[m.role];
   const b=s.stretcher,porter=b?.carriers.includes(m.id)&&
     (b.phase==="stabilize"||b.phase==="carry"||b.phase==="handoff");
   const age=s.time-m.shotAt;
-  const firing=!down&&!porter&&age>=0&&age<.08;
-  const weaponId=down||porter?"unarmed":m.role==="marine"?"weapon_m41a":
+  const reload=teamReloadFrame(m,s,reduced);
+  const weaponId=down||porter?"unarmed":reload?.active?reload.weaponId:m.role==="marine"?"weapon_m41a":
     m.role==="scout" && age>.35?"weapon_motion_tracker":"weapon_pistol";
   ctx.save();ctx.translate(m.x,m.y);
-  if(firing && !reduced){
-    ctx.strokeStyle="#b6e4ffb0";ctx.lineWidth=1.1/scale;
-    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(m.aimX-m.x,m.aimY-m.y);ctx.stroke();
-  }
   ctx.beginPath();ctx.ellipse(.08,.14,.67,.47,m.heading,0,TURN);ctx.fillStyle="#040e1396";ctx.fill();
   if(!m.recruited||down||hit){
     const r=1+(reduced?0:.06*Math.sin(s.time*3));
@@ -105,30 +73,8 @@ function drawMember(ctx,m,s,marine,scale,reduced){
     ctx.lineWidth=3.5/scale;ctx.strokeStyle="#071316ae";ctx.stroke();
     ctx.lineWidth=1.5/scale;ctx.strokeStyle=c;ctx.stroke();
   }
-  const heading=drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced);
-  if(porter)drawGrip(ctx,b,m,heading,reduced);
-  if(!down)specialistGear(ctx,m,heading);
+  drawFieldMarine(ctx,m,s,marine,weaponId,0,reduced,scale,reload,true);
   ctx.restore();
-}
-
-// Épaules liées au torse et mains liées aux deux poignées du brancard.
-// En marche arrière, les pieds inversent leur cycle, le porteur regarde le lit.
-function drawGrip(ctx,b,m,heading,reduced){
-  const u=Math.cos(b.heading),v=Math.sin(b.heading);
-  const end=(m.x-b.x)*u+(m.y-b.y)*v>0?1:-1;
-  const dx=b.x-m.x+1.16*end*u,dy=b.y-m.y+1.16*end*v;
-  const c=Math.cos(heading),d=Math.sin(heading);
-  const swing=m.moving&&!reduced?.038*Math.sin(m.stride*TURN/40):0;
-  ctx.lineCap="round";
-  for(const side of [-1,1]){
-    const tx=dx+side*end*v*.34,ty=dy-side*end*u*.34;
-    const x=-side*.32*d,y=side*.32*c;
-    ctx.beginPath();ctx.moveTo(x,y);
-    ctx.lineTo((x+tx)*.5-d*(side*.13+swing),(y+ty)*.5+c*(side*.13+swing));
-    ctx.lineTo(tx,ty);ctx.strokeStyle="#121a16";ctx.lineWidth=.21;ctx.stroke();
-    ctx.strokeStyle="#79795c";ctx.lineWidth=.13;ctx.stroke();
-    ctx.fillStyle="#c8b083";ctx.beginPath();ctx.arc(tx,ty,.085,0,TURN);ctx.fill();
-  }
 }
 
 const SIDES=[[0,-1],[0,1],[-1,0],[1,0],[-.71,.71],[.71,.71],[-.71,-.71],[.71,-.71]];
@@ -162,6 +108,19 @@ function memberBadge(ctx,m,scale,team,observer,placed,s){
     ctx.fillStyle=INK;ctx.fillRect(-10,top,20,4);
     ctx.fillStyle=m.hp<=m.maxHp*.35?RESCUE:colours[m.role];
     ctx.fillRect(-9,top+1,18*m.hp/m.maxHp,2);
+  }
+  const clip=m.recruited&&!down&&magazine(s,m);
+  if(clip&&!s.stretcher?.carriers.includes(m.id)){
+    const top=(y>m.y?7:-11)+(m.hp<m.maxHp?(y>m.y?4:-4):0);
+    ctx.fillStyle=INK;ctx.fillRect(-10,top,20,5);
+    if(clip.reload){
+      ctx.fillStyle=AMBER;ctx.fillRect(-9,top+1,18*(1-clip.reload/reloadTime(m)),3);
+    }else if(!clip.left){
+      ctx.fillStyle=RESCUE;ctx.fillRect(-8,top+2,16,1);
+    }else{
+      ctx.fillStyle=clip.spares?colours[m.role]:AMBER;
+      for(let i=0;i<clip.left;i++)ctx.fillRect(-8.5+3*i,top+1,2,3);
+    }
   }
   ctx.restore();
 }
@@ -260,6 +219,8 @@ export function expeditionPins(world,s,z,w,h,projection){
   if(s.grid)for(const p of gridPoints(s))add(p.route,p);
   if(s.driver)for(const p of driverPoints(s))add(p.route,p);
   if(s.stretcher)for(const p of stretcherPoints(s))add(p.route,p);
+  if(wardAvailable(s)&&!wardActive(s))add("stretcher-ward",wardMarker(s));
+  if(wardActive(s)&&wardPost(s))add("stretcher-post",wardPost(s));
   for(const m of s.squad?.members??[])if(!m.aboard&&!memberLost(s,m)&&s.stretcher?.patient!==m.id)add(m.role,m);
   if(s.freight){
     add("dock",world.freight.dock);

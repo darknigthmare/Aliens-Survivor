@@ -1,0 +1,103 @@
+{
+  "version": "v1.48",
+  "scope": "identical v1.47 visuals and one cold 390x844 DPR2 context per row; shared computer; no physical phone; timing is not a stable benchmark",
+  "results": [
+    {
+      "scene": "menu",
+      "format": "standalone",
+      "coldMs": 2738,
+      "transferredBytes": 22947016,
+      "requests": 1,
+      "jsHeapBytes": 20117640,
+      "embedderHeapBytes": 1355368,
+      "rssKiB": 659248,
+      "bytes": 22947016,
+      "images": 26,
+      "canvasPixels": 1316640,
+      "errors": []
+    },
+    {
+      "scene": "menu",
+      "format": "shared",
+      "coldMs": 1814,
+      "transferredBytes": 4853593,
+      "requests": 20,
+      "jsHeapBytes": 3218336,
+      "embedderHeapBytes": 1348328,
+      "rssKiB": 629988,
+      "bytes": 4853593,
+      "images": 26,
+      "canvasPixels": 1316640,
+      "errors": []
+    },
+    {
+      "scene": "survival",
+      "format": "standalone",
+      "coldMs": 3646,
+      "transferredBytes": 91532418,
+      "requests": 1,
+      "jsHeapBytes": 50609384,
+      "embedderHeapBytes": 3259056,
+      "rssKiB": 767212,
+      "bytes": 91532418,
+      "images": 1,
+      "canvasPixels": 468616,
+      "errors": []
+    },
+    {
+      "scene": "survival",
+      "format": "shared",
+      "coldMs": 2284,
+      "transferredBytes": 24781097,
+      "requests": 210,
+      "jsHeapBytes": 3519188,
+      "embedderHeapBytes": 3308120,
+      "rssKiB": 632488,
+      "bytes": 24781097,
+      "images": 1,
+      "canvasPixels": 468616,
+      "errors": []
+    },
+    {
+      "scene": "expedition",
+      "format": "standalone",
+      "coldMs": 3142,
+      "transferredBytes": 74078993,
+      "requests": 1,
+      "jsHeapBytes": 46792532,
+      "embedderHeapBytes": 3233616,
+      "rssKiB": 763524,
+      "bytes": 74078993,
+      "images": 1,
+      "canvasPixels": 1386892,
+      "errors": []
+    },
+    {
+      "scene": "expedition",
+      "format": "shared",
+      "coldMs": 2275,
+      "transferredBytes": 17399577,
+      "requests": 108,
+      "jsHeapBytes": 5719588,
+      "embedderHeapBytes": 3300944,
+      "rssKiB": 656284,
+      "bytes": 17399577,
+      "images": 1,
+      "canvasPixels": 1386892,
+      "errors": []
+    }
+  ],
+  "baselineCommit": "8850a432ce5f307827230eb90e6f1af71f85ea47",
+  "zipBytes": {
+    "standaloneControl": 143721593,
+    "sharedControl": 91470429
+  },
+  "limitations": [
+    "Identical v1.47 sources and visual assets, before new v1.48 renders",
+    "One cold sample per scene/format on a shared Linux computer",
+    "Emulated mobile viewport is not a physical phone",
+    "JS heap excludes decoded images, GPU memory and most native allocations",
+    "RSS sums process resident sets, includes shared pages and is not unique memory",
+    "Cache metrics elsewhere estimate retained application entries, not browser physical release"
+  ]
+}

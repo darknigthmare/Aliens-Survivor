@@ -16,7 +16,8 @@ INSTRUCTIONS = """ALIENS SURVIVOR — PROTOTYPE
    Si nécessaire, copiez cette adresse dans un navigateur récent.
 4. Laissez le lanceur ouvert pendant la partie. Sauvegardez avant de le fermer avec Ctrl+C.
 
-Aucun accès Internet n’est nécessaire pendant le jeu. Les cinq pages partagent
+Aucun accès Internet n’est nécessaire pendant le jeu. Conservez le dossier
+Ressources à côté des pages s’il est présent. Les cinq pages partagent
 le profil local si vous conservez le même navigateur, le même profil et la même
 adresse. Le mode privé peut effacer les parties quand vous le fermez.
 Les parties du site en ligne restent séparées.
@@ -28,7 +29,7 @@ Après 15 minutes, appelez le dropship et défendez le cercle pendant 30 seconde
 """
 
 
-def package(output):
+def package(output, standalone=False):
     if set(OFFLINE_PAGES.values()) != PAGES:
         raise ValueError("Les pages du jeu et celles du lanceur diffèrent.")
     output.parent.mkdir(exist_ok=True, parents=True)
@@ -37,8 +38,11 @@ def package(output):
         archive = folder / "game.zip"
         with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=5) as bundle:
             for entry, name in OFFLINE_PAGES.items():
-                build(folder / name, entry)
+                build(folder / name, entry, None if standalone else folder / "Ressources")
                 bundle.write(folder / name, name)
+            if not standalone:
+                for resource in sorted((folder / "Ressources").iterdir()):
+                    bundle.write(resource, resource.relative_to(folder))
             bundle.write(Path(__file__).with_name("launch_offline.py"), "Jouer.py")
             bundle.writestr("LIRE-MOI.txt", INSTRUCTIONS)
         with ZipFile(archive) as check:
@@ -51,7 +55,8 @@ def package(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--standalone", action="store_true", help="Embarquer les ressources dans chaque HTML, sans dossier partagé")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".zip":
         parser.error("Le fichier de destination doit être un ZIP.")
-    package(args.output)
+    package(args.output, standalone=args.standalone)

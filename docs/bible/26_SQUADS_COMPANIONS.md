@@ -1,5 +1,7 @@
 # 26 — Escouades, compagnons et civils
 
+Les [chargeurs limités et le transfert de Noa](177_V144_LA_BOITE_NOIRE.md) sont jouables dans le prototype v1.44.
+
 ## Périmètre du prototype v1.41
 
 Un joueur peut diriger jusqu’à six équipiers à Hadley’s Hope en Exploration libre, en Expédition de survie et en campagne. Sur Fiorina 161 et Planète 4, il dispose des trois premières recrues. Le recrutement reste facultatif. Les recrues, les civils et leurs missions sont des créations originales **ORI**. Les [escouades humaines adverses](159_V126_SECTEURS_ESCOUADES_DOSSIERS.md) gardent leur fonctionnement propre.

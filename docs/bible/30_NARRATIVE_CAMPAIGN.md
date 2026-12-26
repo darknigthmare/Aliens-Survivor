@@ -1,5 +1,7 @@
 # 30 — Campagne, narration et événements
 
+La [onzième sortie de Hadley](177_V144_LA_BOITE_NOIRE.md#sortie-11--la-boîte-noire) prolonge la campagne sur décision du joueur au bilan de la dixième sortie.
+
 ## Le dossier de Hadley
 
 La campagne de Hadley est un scénario original **ORI** dans le cadre F86. Le [guide des missions](170_V137_CAMPAGNE_SECOURS.md) décrit les trois premières sorties, le risque de perte définitive et la reprise après une défaite. Le [guide de commandement](171_V138_BASE_ET_DEFENSE.md) décrit les décisions à la plateforme.

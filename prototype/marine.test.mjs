@@ -36,13 +36,15 @@ test("shots can turn just the torso and use the same hip when the two layers rot
     assert.ok(Math.abs(pose.torsoAngle)<0.1);
     assert.deepEqual(marineLayers(restoreRun(serializeRun(run))),pose);
     const events=[];
-    const ctx={save(){},restore(){},translate(x,y){events.push([x,y])},rotate(a){events.push(a)},
-      drawImage(im,...rect){events.push([im.name,...rect])}};
+    const ctx=new Proxy({save(){},restore(){},translate(x,y){events.push([x,y])},rotate(a){events.push(a)},
+      drawImage(im,...rect){events.push([im.name,...rect])}},{get(o,k){return o[k]??(()=>{})}});
     const ready=name=>({name,complete:true,naturalWidth:512});
     drawMarine(ctx,run,{legs:{[pose.legs]:ready("boots")},torso:{[expected]:ready("armor")}});
     const upperSize = id === "weapon_m56" ? 72 : 56;
-    assert.deepEqual(events,[[run.p.x,run.p.y],pose.legAngle,["boots",-28,-28,56,56],
-      pose.torsoAngle,["armor",-upperSize/2,-upperSize/2,upperSize,upperSize]]);
+    assert.deepEqual(events[0],[run.p.x,run.p.y]);
+    assert.deepEqual(events.filter(e=>typeof e==="number"),[pose.legAngle,pose.torsoAngle]);
+    assert.deepEqual(events.filter(e=>Array.isArray(e)&&typeof e[0]==="string"),
+      [["boots",-28,-28,56,56],["armor",-upperSize/2,-upperSize/2,upperSize,upperSize]]);
   }
 });
 

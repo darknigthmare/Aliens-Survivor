@@ -122,8 +122,11 @@ const deckA=inside('nostromo-a','Pont A · Habitation et passerelle','ship',76,5
   [58,8,9,7],[58,31,9,9],[29,6,10,10],[32,31,3,13],[34,39,19,7],
   [46,29,4,11],[46,24,4,5],[17,10,10,6],[19,14,3,11],
 ],[
-  ...[[5,21],[8,21],[11,21],[5,29],[8,29],[11,29],[8,25]].map(([x,y])=>prop('cryopod',x,y,1.3,2.6)),
-  prop('table',33,24,7,2.5),prop('console',34,9,4,1.5),
+  ...Array.from({length:7},(_,i)=>{
+    const heading=-Math.PI/2+i*2*Math.PI/7,c=Math.cos(heading),s=Math.sin(heading);
+    return {...prop('cryopod',7.5+c*2.7,25.5+s*2.7,2.8*Math.abs(c)+1.3*Math.abs(s),2.8*Math.abs(s)+1.3*Math.abs(c)),model:'nostromo-berth',heading};
+  }),
+  {...prop('table',33,24,7,2.5),model:'nostromo-mess'},prop('console',34,9,4,1.5),
   prop('bed',40,42,3,1.6),prop('table',47,42,2.5,1.3),
   ...[[58,18],[62,16],[66,18],[59,24],[65,24],[60,29],[64,29]]
     .map(([x,y])=>prop('console',x,y,1.8,1.1)),

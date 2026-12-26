@@ -85,7 +85,10 @@
 }
 
 /* A fifth debrief stays complete until the player accepts the call. */
-#career-frontier:disabled{display:none}
+#career-frontier:disabled,#career-recorder:disabled{display:none}
+#career-track:has(li:nth-child(11)) li:last-child{grid-column:1/-1}
+#career-track li:nth-child(11)::before{content:"11"}
+#career-track li.past:nth-child(11)::before{content:"11  ✓"}
 #career-track li:nth-child(10)::before{content:"10"}
 #career-track li.past:nth-child(10)::before{content:"10  ✓"}
 #career-track:has(li:nth-child(10)) li:nth-child(-n+5){font-size:0;padding:.28rem .7rem}

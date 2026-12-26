@@ -1,6 +1,26 @@
 # Index de la bible
 
-**Version v1.41.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.50.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[Gestes et accès](183_V150_GESTES_ET_ACCES.md) · [Suivi BL-COH-198 à 202](14_BACKLOG_EXECUTION.md#suivi-v150)
+
+Le [banc v1.50](../../data/prolonged-render-profile.v150.json) a terminé ses deux passages de 600 secondes : six paires et aucune erreur. Le chapitre présente le surcoût observé et les limites du Canvas logiciel sur ordinateur partagé ; les mesures physiques mobiles restent ouvertes.
+
+[Appuis et impacts](182_V149_APPUIS_ET_IMPACTS.md) · [Suivi BL-COH-194 à 197](14_BACKLOG_EXECUTION.md#suivi-v149)
+
+[Roulage et rechargement](181_V148_ROULAGE_ET_RECHARGEMENT.md) · [Suivi BL-COH-189 à 193](14_BACKLOG_EXECUTION.md#suivi-v148)
+
+[Angles, tenues et mouvement](180_V147_ANGLES_ET_MOUVEMENT.md) · [Suivi BL-COH-184 à 188](14_BACKLOG_EXECUTION.md#suivi-v147)
+
+[Cinq priorités visuelles](179_V146_CINQ_PRIORITES_VISUELLES.md) · [Suivi BL-COH-179 à 183](14_BACKLOG_EXECUTION.md#suivi-v146)
+
+[Silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) · [Suivi BL-COH-174 à 178](14_BACKLOG_EXECUTION.md#suivi-v145)
+
+[La boîte noire](177_V144_LA_BOITE_NOIRE.md) · [Suivi BL-COH-169 à 173](14_BACKLOG_EXECUTION.md#suivi-v144)
+
+[Gestes et terrain](176_V143_GESTES_ET_TERRAIN.md) · [Contrôles BL-COH-164 à 168](14_BACKLOG_EXECUTION.md#suivi-v143)
+
+[Matières et sprites](175_V142_MATIERES_ET_SPRITES.md) · [Contrôles visuels BL-COH-159 à 163](14_BACKLOG_EXECUTION.md#suivi-v142)
 
 [Interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) · [Dernière fréquence](173_V140_DERNIERE_FREQUENCE.md) · [Dossier de campagne](30_NARRATIVE_CAMPAIGN.md) · [Transport médical](26_SQUADS_COMPANIONS.md) · [Convois et chantier](27_VEHICLES_DEPLOYABLES.md) · [Logements](23_AI_DIRECTOR_MISSIONS.md) · [Suivi BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026)
 
@@ -226,3 +246,9 @@ Recherche documentaire sur les films, jeux, comics et objets. Ils servent à la 
 - [173 — v1.40 · Dernière fréquence, les sorties 6 à 10 de Hadley](173_V140_DERNIERE_FREQUENCE.md)
 
 - [174 — v1.41 · Interventions de Hadley, évacuation, itinéraires et logements](174_V141_INTERVENTIONS_DE_HADLEY.md)
+
+- [175 — v1.42 · Matières et sprites de Survie et d’Expéditions](175_V142_MATIERES_ET_SPRITES.md)
+
+- [176 — v1.43 · Gestes d’escouade, intérieurs, traces, secours et fluidité](176_V143_GESTES_ET_TERRAIN.md)
+
+- [177 — v1.44 · La boîte noire, chargeurs, évacuation intérieure, dépannage et rendu adaptatif](177_V144_LA_BOITE_NOIRE.md)

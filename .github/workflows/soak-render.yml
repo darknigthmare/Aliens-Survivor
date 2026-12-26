@@ -1,0 +1,46 @@
+name: Ten-minute renderer replay before and after
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Baseline commit SHA for the identical replay
+        required: true
+        default: 7c88078ea147a4defcdd72bd78d3748dc945a626
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      NODE_PATH: /tmp/as-soak/node_modules
+      BENCH_BASELINE: ${{ inputs.baseline }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser runner
+        run: |
+          npm install --prefix /tmp/as-soak --no-save playwright@1.62.1
+          node /tmp/as-soak/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Replay baseline for ten minutes
+        run: node scripts/bench_soak_v150.cjs /tmp/soak-before --baseline "$BENCH_BASELINE"
+      - name: Replay current code for ten minutes
+        run: node scripts/bench_soak_v150.cjs /tmp/soak-after
+      - name: Compare identical replay definitions
+        run: python3 scripts/compare_soak_v150.py /tmp/soak-before/soak.json /tmp/soak-after/soak.json /tmp/soak-comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ten-minute-renderer-replay
+          path: |
+            /tmp/soak-before/
+            /tmp/soak-after/
+            /tmp/soak-comparison.json
+          if-no-files-found: warn

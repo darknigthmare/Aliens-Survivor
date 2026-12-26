@@ -1,0 +1,2215 @@
+{
+  "version": "v1.48",
+  "browser": "156.0.8078.79",
+  "origin": "http://127.0.0.1:37265",
+  "scope": "Current source gallery and expedition graphs, not packaged baseline; real browser images and real drawing APIs.",
+  "memoryQualification": "API counts and width*height*4 estimates cover JS-retained source images/canvas surfaces only. Browser decoded-image cache, GPU, process RSS and physical mobile memory were not measured. Clearing src or dropping map entries does not prove immediate memory release.",
+  "civilian": {
+    "apiUsed": [
+      "civilianFrame",
+      "drawCivilianPart",
+      "drawMarinePart",
+      "civilianViewMetrics",
+      "clearCivilianViews",
+      "CIVILIAN_CACHE_LIMITS"
+    ],
+    "sourceViews": 96,
+    "samples": [
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_dallas",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/east.webp",
+        "hash": 1366215201,
+        "opaque": 1980,
+        "metrics": {
+          "retainedImages": 1,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 589824,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_dallas",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/southeast.webp",
+        "hash": 2821966014,
+        "opaque": 2057,
+        "metrics": {
+          "retainedImages": 2,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 1179648,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_dallas",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/south.webp",
+        "hash": 1894295030,
+        "opaque": 2189,
+        "metrics": {
+          "retainedImages": 3,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 1769472,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_dallas",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/southwest.webp",
+        "hash": 3940543079,
+        "opaque": 2062,
+        "metrics": {
+          "retainedImages": 4,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 2359296,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_dallas",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/west.webp",
+        "hash": 2966170901,
+        "opaque": 1979,
+        "metrics": {
+          "retainedImages": 5,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 2949120,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_dallas",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/northwest.webp",
+        "hash": 118064828,
+        "opaque": 1993,
+        "metrics": {
+          "retainedImages": 6,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 3538944,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_dallas",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/north.webp",
+        "hash": 3427179137,
+        "opaque": 1964,
+        "metrics": {
+          "retainedImages": 7,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 4128768,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_dallas",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/northeast.webp",
+        "hash": 3194654276,
+        "opaque": 2024,
+        "metrics": {
+          "retainedImages": 8,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 4718592,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_brett",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_brett/east.webp",
+        "hash": 664346865,
+        "opaque": 2021,
+        "metrics": {
+          "retainedImages": 9,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 5308416,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_brett",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_brett/southeast.webp",
+        "hash": 1960421752,
+        "opaque": 2100,
+        "metrics": {
+          "retainedImages": 10,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 5898240,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_brett",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_brett/south.webp",
+        "hash": 2177868357,
+        "opaque": 2236,
+        "metrics": {
+          "retainedImages": 11,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 6488064,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_brett",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_brett/southwest.webp",
+        "hash": 3070783865,
+        "opaque": 2104,
+        "metrics": {
+          "retainedImages": 12,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 7077888,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_brett",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_brett/west.webp",
+        "hash": 163817814,
+        "opaque": 2027,
+        "metrics": {
+          "retainedImages": 13,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 7667712,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_brett",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_brett/northwest.webp",
+        "hash": 990770240,
+        "opaque": 2121,
+        "metrics": {
+          "retainedImages": 14,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 8257536,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_brett",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_brett/north.webp",
+        "hash": 2197902616,
+        "opaque": 2022,
+        "metrics": {
+          "retainedImages": 15,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 8847360,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_brett",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_brett/northeast.webp",
+        "hash": 3380069403,
+        "opaque": 2116,
+        "metrics": {
+          "retainedImages": 16,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 9437184,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_parker",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_parker/east.webp",
+        "hash": 1539016554,
+        "opaque": 2010,
+        "metrics": {
+          "retainedImages": 17,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 10027008,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_parker",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_parker/southeast.webp",
+        "hash": 2316325603,
+        "opaque": 2091,
+        "metrics": {
+          "retainedImages": 18,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 10616832,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_parker",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_parker/south.webp",
+        "hash": 1756556438,
+        "opaque": 2226,
+        "metrics": {
+          "retainedImages": 19,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 11206656,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_parker",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_parker/southwest.webp",
+        "hash": 3254120243,
+        "opaque": 2100,
+        "metrics": {
+          "retainedImages": 20,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 11796480,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_parker",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_parker/west.webp",
+        "hash": 2422581048,
+        "opaque": 1986,
+        "metrics": {
+          "retainedImages": 21,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 12386304,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_parker",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_parker/northwest.webp",
+        "hash": 4085783704,
+        "opaque": 2010,
+        "metrics": {
+          "retainedImages": 22,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 12976128,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_parker",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_parker/north.webp",
+        "hash": 4057069958,
+        "opaque": 1966,
+        "metrics": {
+          "retainedImages": 23,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 13565952,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_parker",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_parker/northeast.webp",
+        "hash": 2936464961,
+        "opaque": 2029,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_lambert",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_lambert/east.webp",
+        "hash": 1051608423,
+        "opaque": 1988,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_lambert",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_lambert/southeast.webp",
+        "hash": 1254649948,
+        "opaque": 2096,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_lambert",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_lambert/south.webp",
+        "hash": 2117895772,
+        "opaque": 2217,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_lambert",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_lambert/southwest.webp",
+        "hash": 2615078297,
+        "opaque": 2101,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_lambert",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_lambert/west.webp",
+        "hash": 441950830,
+        "opaque": 1987,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_lambert",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_lambert/northwest.webp",
+        "hash": 3404536530,
+        "opaque": 1993,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_lambert",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_lambert/north.webp",
+        "hash": 2772315079,
+        "opaque": 1964,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "torso",
+        "pose": "nostromo_incinerator",
+        "costume": "nostromo_lambert",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_lambert/northeast.webp",
+        "hash": 2908352453,
+        "opaque": 2022,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 0,
+          "retainedDecodedBytesEstimate": 14155776,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_0",
+        "costume": "nostromo_dallas",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_0/east.webp",
+        "hash": 3153417962,
+        "opaque": 1374,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 1,
+          "retainedDecodedBytesEstimate": 14417920,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_0",
+        "costume": "nostromo_brett",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_0/southeast.webp",
+        "hash": 1292288259,
+        "opaque": 1765,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 2,
+          "retainedDecodedBytesEstimate": 14680064,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_0",
+        "costume": "nostromo_parker",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_0/south.webp",
+        "hash": 195027460,
+        "opaque": 1760,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 3,
+          "retainedDecodedBytesEstimate": 14942208,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_0",
+        "costume": "nostromo_lambert",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_0/southwest.webp",
+        "hash": 813605503,
+        "opaque": 1736,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 4,
+          "retainedDecodedBytesEstimate": 15204352,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_0",
+        "costume": "nostromo_dallas",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_0/west.webp",
+        "hash": 2470069398,
+        "opaque": 1312,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 5,
+          "retainedDecodedBytesEstimate": 15466496,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_0",
+        "costume": "nostromo_brett",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_0/northwest.webp",
+        "hash": 2467384702,
+        "opaque": 1557,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 6,
+          "retainedDecodedBytesEstimate": 15728640,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_0",
+        "costume": "nostromo_parker",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_0/north.webp",
+        "hash": 479424594,
+        "opaque": 1501,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 7,
+          "retainedDecodedBytesEstimate": 15990784,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_0",
+        "costume": "nostromo_lambert",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_0/northeast.webp",
+        "hash": 2233349470,
+        "opaque": 1509,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 8,
+          "retainedDecodedBytesEstimate": 16252928,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_1",
+        "costume": "nostromo_brett",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_1/east.webp",
+        "hash": 615356032,
+        "opaque": 1658,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 9,
+          "retainedDecodedBytesEstimate": 15925248,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_1",
+        "costume": "nostromo_parker",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_1/southeast.webp",
+        "hash": 317394545,
+        "opaque": 1824,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 10,
+          "retainedDecodedBytesEstimate": 15597568,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_1",
+        "costume": "nostromo_lambert",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_1/south.webp",
+        "hash": 4216729941,
+        "opaque": 1754,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 11,
+          "retainedDecodedBytesEstimate": 15269888,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_1",
+        "costume": "nostromo_dallas",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_1/southwest.webp",
+        "hash": 3627541555,
+        "opaque": 1557,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 12,
+          "retainedDecodedBytesEstimate": 14942208,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_1",
+        "costume": "nostromo_brett",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_1/west.webp",
+        "hash": 1104498235,
+        "opaque": 1515,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 13,
+          "retainedDecodedBytesEstimate": 14614528,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_1",
+        "costume": "nostromo_parker",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_1/northwest.webp",
+        "hash": 3240022848,
+        "opaque": 1701,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 14,
+          "retainedDecodedBytesEstimate": 14286848,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_1",
+        "costume": "nostromo_lambert",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_1/north.webp",
+        "hash": 4059867097,
+        "opaque": 1496,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 15,
+          "retainedDecodedBytesEstimate": 13959168,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_1",
+        "costume": "nostromo_dallas",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_1/northeast.webp",
+        "hash": 3020684595,
+        "opaque": 1365,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 13631488,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_2",
+        "costume": "nostromo_parker",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_2/east.webp",
+        "hash": 1980748867,
+        "opaque": 1744,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15400960,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_2",
+        "costume": "nostromo_lambert",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_2/southeast.webp",
+        "hash": 2671323082,
+        "opaque": 1865,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14811136,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_2",
+        "costume": "nostromo_dallas",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_2/south.webp",
+        "hash": 657881516,
+        "opaque": 1752,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14221312,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_2",
+        "costume": "nostromo_brett",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_2/southwest.webp",
+        "hash": 2744541823,
+        "opaque": 1522,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 18350080,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_2",
+        "costume": "nostromo_parker",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_2/west.webp",
+        "hash": 3915370597,
+        "opaque": 1666,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 17760256,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_2",
+        "costume": "nostromo_lambert",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_2/northwest.webp",
+        "hash": 129265756,
+        "opaque": 1741,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 17170432,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_2",
+        "costume": "nostromo_dallas",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_2/north.webp",
+        "hash": 4153917043,
+        "opaque": 1505,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 16580608,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_2",
+        "costume": "nostromo_brett",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_2/northeast.webp",
+        "hash": 4266925588,
+        "opaque": 1372,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15990784,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_3",
+        "costume": "nostromo_lambert",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_3/east.webp",
+        "hash": 1097679965,
+        "opaque": 1610,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15400960,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_3",
+        "costume": "nostromo_dallas",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_3/southeast.webp",
+        "hash": 3387267512,
+        "opaque": 1813,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14811136,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_3",
+        "costume": "nostromo_brett",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_3/south.webp",
+        "hash": 1632685961,
+        "opaque": 1747,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14221312,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_3",
+        "costume": "nostromo_parker",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_3/southwest.webp",
+        "hash": 3621950765,
+        "opaque": 1579,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 13631488,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_3",
+        "costume": "nostromo_lambert",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_3/west.webp",
+        "hash": 604650063,
+        "opaque": 1469,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 17170432,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_3",
+        "costume": "nostromo_dallas",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_3/northwest.webp",
+        "hash": 1795696704,
+        "opaque": 1680,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 16580608,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_3",
+        "costume": "nostromo_brett",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_3/north.webp",
+        "hash": 3929579791,
+        "opaque": 1496,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15990784,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_3",
+        "costume": "nostromo_parker",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_3/northeast.webp",
+        "hash": 2007985069,
+        "opaque": 1362,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15400960,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_4",
+        "costume": "nostromo_dallas",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_4/east.webp",
+        "hash": 3790877804,
+        "opaque": 1316,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14811136,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_4",
+        "costume": "nostromo_brett",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_4/southeast.webp",
+        "hash": 3075041974,
+        "opaque": 1749,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15400960,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_4",
+        "costume": "nostromo_parker",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_4/south.webp",
+        "hash": 345658982,
+        "opaque": 1763,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14811136,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_4",
+        "costume": "nostromo_lambert",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_4/southwest.webp",
+        "hash": 412027220,
+        "opaque": 1751,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14221312,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_4",
+        "costume": "nostromo_dallas",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_4/west.webp",
+        "hash": 3133242639,
+        "opaque": 1374,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 13631488,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_4",
+        "costume": "nostromo_brett",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_4/northwest.webp",
+        "hash": 1922096748,
+        "opaque": 1514,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 18350080,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_4",
+        "costume": "nostromo_parker",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_4/north.webp",
+        "hash": 197734612,
+        "opaque": 1501,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 17760256,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_4",
+        "costume": "nostromo_lambert",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_4/northeast.webp",
+        "hash": 3554306591,
+        "opaque": 1550,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 17170432,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_5",
+        "costume": "nostromo_brett",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_5/east.webp",
+        "hash": 3393214431,
+        "opaque": 1528,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 16580608,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_5",
+        "costume": "nostromo_parker",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_5/southeast.webp",
+        "hash": 3049187412,
+        "opaque": 1580,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15990784,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_5",
+        "costume": "nostromo_lambert",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_5/south.webp",
+        "hash": 1603871693,
+        "opaque": 1751,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15400960,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_5",
+        "costume": "nostromo_dallas",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_5/southwest.webp",
+        "hash": 1394261902,
+        "opaque": 1823,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14811136,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_5",
+        "costume": "nostromo_brett",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_5/west.webp",
+        "hash": 204124614,
+        "opaque": 1659,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14221312,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_5",
+        "costume": "nostromo_parker",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_5/northwest.webp",
+        "hash": 2788440120,
+        "opaque": 1374,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 13631488,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_5",
+        "costume": "nostromo_lambert",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_5/north.webp",
+        "hash": 3332303025,
+        "opaque": 1489,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 16580608,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_5",
+        "costume": "nostromo_dallas",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_5/northeast.webp",
+        "hash": 487891128,
+        "opaque": 1697,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 17760256,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_6",
+        "costume": "nostromo_parker",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_6/east.webp",
+        "hash": 2722969260,
+        "opaque": 1692,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 17170432,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_6",
+        "costume": "nostromo_lambert",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_6/southeast.webp",
+        "hash": 3289166711,
+        "opaque": 1544,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 16580608,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_6",
+        "costume": "nostromo_dallas",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_6/south.webp",
+        "hash": 2096713343,
+        "opaque": 1755,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15990784,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_6",
+        "costume": "nostromo_brett",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_6/southwest.webp",
+        "hash": 997994332,
+        "opaque": 1854,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15400960,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_6",
+        "costume": "nostromo_parker",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_6/west.webp",
+        "hash": 3177877122,
+        "opaque": 1739,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14811136,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_6",
+        "costume": "nostromo_lambert",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_6/northwest.webp",
+        "hash": 3578453663,
+        "opaque": 1381,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14221312,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_6",
+        "costume": "nostromo_dallas",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_6/north.webp",
+        "hash": 439664095,
+        "opaque": 1504,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 13631488,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_6",
+        "costume": "nostromo_brett",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_6/northeast.webp",
+        "hash": 660020513,
+        "opaque": 1729,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 17170432,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_7",
+        "costume": "nostromo_lambert",
+        "direction": 0,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_7/east.webp",
+        "hash": 2283319192,
+        "opaque": 1475,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 16580608,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_7",
+        "costume": "nostromo_dallas",
+        "direction": 1,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_7/southeast.webp",
+        "hash": 3299213836,
+        "opaque": 1593,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15990784,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_7",
+        "costume": "nostromo_brett",
+        "direction": 2,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_7/south.webp",
+        "hash": 3126351112,
+        "opaque": 1746,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 16580608,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_7",
+        "costume": "nostromo_parker",
+        "direction": 3,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_7/southwest.webp",
+        "hash": 3886718224,
+        "opaque": 1805,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15990784,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_7",
+        "costume": "nostromo_lambert",
+        "direction": 4,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_7/west.webp",
+        "hash": 2291214208,
+        "opaque": 1604,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 15400960,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_7",
+        "costume": "nostromo_dallas",
+        "direction": 5,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_7/northwest.webp",
+        "hash": 1958812200,
+        "opaque": 1368,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14811136,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_7",
+        "costume": "nostromo_brett",
+        "direction": 6,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_7/north.webp",
+        "hash": 2123359177,
+        "opaque": 1491,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 14221312,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      },
+      {
+        "part": "legs",
+        "pose": "walk_7",
+        "costume": "nostromo_parker",
+        "direction": 7,
+        "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/legs/walk_7/northeast.webp",
+        "hash": 3919018748,
+        "opaque": 1671,
+        "metrics": {
+          "retainedImages": 24,
+          "tintSurfaces": 16,
+          "retainedDecodedBytesEstimate": 13631488,
+          "imageLimit": 24,
+          "tintLimit": 16
+        }
+      }
+    ],
+    "peakImages": 24,
+    "peakTints": 16,
+    "peakRetainedPixelBytesEstimate": 18350080,
+    "clearedBefore": {
+      "retainedImages": 0,
+      "tintSurfaces": 0,
+      "retainedDecodedBytesEstimate": 0,
+      "imageLimit": 24,
+      "tintLimit": 16
+    },
+    "afterSweep": {
+      "retainedImages": 24,
+      "tintSurfaces": 15,
+      "retainedDecodedBytesEstimate": 18087936,
+      "imageLimit": 24,
+      "tintLimit": 16
+    },
+    "afterClear": {
+      "retainedImages": 0,
+      "tintSurfaces": 0,
+      "retainedDecodedBytesEstimate": 0,
+      "imageLimit": 24,
+      "tintLimit": 16
+    },
+    "revisitAfterEviction": {
+      "part": "torso",
+      "pose": "nostromo_incinerator",
+      "costume": "nostromo_dallas",
+      "direction": 0,
+      "src": "http://127.0.0.1:37265/assets/characters/nostromo_civilians/v148/nostromo_dallas/east.webp",
+      "hash": 1366215201,
+      "opaque": 1980,
+      "metrics": {
+        "retainedImages": 24,
+        "tintSurfaces": 15,
+        "retainedDecodedBytesEstimate": 18087936,
+        "imageLimit": 24,
+        "tintLimit": 16
+      }
+    }
+  },
+  "transport": {
+    "apiUsed": [
+      "loadVehicleArt",
+      "makeVehicle",
+      "transportFrame",
+      "drawTransportView",
+      "drawVehicle",
+      "transportViewCacheInfo",
+      "transportIsPresented",
+      "apcWheelCacheInfo",
+      "clearApcWheelCache"
+    ],
+    "headingsPerKind": 16,
+    "samples": [
+      {
+        "kind": "apc",
+        "heading": 0,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h00.webp",
+        "hash": 3532011444,
+        "opaque": 18412,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 3,
+          "dropship": 0,
+          "estimatedBytes": 7077888,
+          "retainedSrcAttributes": {
+            "apc": 3,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 1,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h01.webp",
+        "hash": 2628412163,
+        "opaque": 18276,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 2,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h02.webp",
+        "hash": 2186645272,
+        "opaque": 17733,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 3,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h03.webp",
+        "hash": 1709442844,
+        "opaque": 16798,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 4,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h04.webp",
+        "hash": 374770494,
+        "opaque": 16018,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 5,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h05.webp",
+        "hash": 466295448,
+        "opaque": 16799,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 6,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h06.webp",
+        "hash": 2787700162,
+        "opaque": 17735,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 7,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h07.webp",
+        "hash": 4133499373,
+        "opaque": 18287,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 8,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h08.webp",
+        "hash": 1112810264,
+        "opaque": 18411,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 9,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h09.webp",
+        "hash": 272649539,
+        "opaque": 18498,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 10,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h10.webp",
+        "hash": 3656465462,
+        "opaque": 18063,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 11,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h11.webp",
+        "hash": 3652877427,
+        "opaque": 17089,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 12,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h12.webp",
+        "hash": 2446407376,
+        "opaque": 16455,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 13,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h13.webp",
+        "hash": 3513908625,
+        "opaque": 17094,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 14,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h14.webp",
+        "hash": 1396760226,
+        "opaque": 18076,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "apc",
+        "heading": 15,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/apc/h15.webp",
+        "hash": 824553327,
+        "opaque": 18490,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 0,
+          "estimatedBytes": 9437184,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 0
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 0,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h00.webp",
+        "hash": 3602013013,
+        "opaque": 11778,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 3,
+          "estimatedBytes": 16515072,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 3
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 1,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h01.webp",
+        "hash": 409293034,
+        "opaque": 11678,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 2,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h02.webp",
+        "hash": 3990360396,
+        "opaque": 11367,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 3,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h03.webp",
+        "hash": 108369156,
+        "opaque": 10900,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 4,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h04.webp",
+        "hash": 3591085348,
+        "opaque": 10695,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 5,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h05.webp",
+        "hash": 2943104041,
+        "opaque": 10895,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 6,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h06.webp",
+        "hash": 1771526484,
+        "opaque": 11370,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 7,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h07.webp",
+        "hash": 472273710,
+        "opaque": 11683,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 8,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h08.webp",
+        "hash": 274380102,
+        "opaque": 11788,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 9,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h09.webp",
+        "hash": 580440877,
+        "opaque": 11667,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 10,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h10.webp",
+        "hash": 2314004928,
+        "opaque": 11378,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 11,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h11.webp",
+        "hash": 2085620842,
+        "opaque": 10911,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 12,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h12.webp",
+        "hash": 3615074884,
+        "opaque": 10696,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 13,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h13.webp",
+        "hash": 1228109860,
+        "opaque": 10918,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 14,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h14.webp",
+        "hash": 3270188921,
+        "opaque": 11365,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 15,
+        "src": "http://127.0.0.1:37265/assets/vehicles/expedition/v148/dropship/h15.webp",
+        "hash": 1867240443,
+        "opaque": 11675,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      }
+    ],
+    "peakApc": 4,
+    "peakDropship": 4,
+    "peakRetainedPixelBytesEstimate": 18874368,
+    "revisits": [
+      {
+        "kind": "apc",
+        "heading": 6,
+        "hash": 2787700162,
+        "opaque": 17735,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      },
+      {
+        "kind": "dropship",
+        "heading": 6,
+        "hash": 1771526484,
+        "opaque": 11370,
+        "metrics": {
+          "limitPerKind": 4,
+          "apc": 4,
+          "dropship": 4,
+          "estimatedBytes": 18874368,
+          "retainedSrcAttributes": {
+            "apc": 4,
+            "dropship": 4
+          }
+        }
+      }
+    ],
+    "afterSweep": {
+      "limitPerKind": 4,
+      "apc": 4,
+      "dropship": 4,
+      "estimatedBytes": 18874368,
+      "retainedSrcAttributes": {
+        "apc": 4,
+        "dropship": 4
+      }
+    },
+    "wheelTravelSteps": 128,
+    "peakWheels": 64,
+    "wheelSnapshot": {
+      "entries": 64,
+      "limit": 64,
+      "pixels": 128,
+      "estimatedBytes": 4194304
+    }
+  },
+  "errors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "requests": 498
+}

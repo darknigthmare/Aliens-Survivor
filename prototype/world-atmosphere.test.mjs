@@ -108,15 +108,23 @@ test("les six insignes, les défenses et le conduit partagent la projection sans
 
 test("les renforts vivants sont dessinés une seule fois dans le secteur et la caméra actifs",()=>{
   const s=beginWorld(hadley);mobilize(hadley,s);
-  const frame={complete:true,naturalWidth:16},creature={...frame};
+  const frame={complete:true,naturalWidth:16},creature={...frame},pistol={...frame};
   const art={tiles:{wetScree:{}},props:{},patterns:new Map(),vehicles:{},
     creatures:{prowl_a:creature},marine:{legs:{idle:frame},torso:{unarmed:frame,m41a:frame,
-      service_pistol:frame,tracker_read:frame}}};
+      service_pistol:pistol,tracker_read:frame}}};
   const contact={zone:s.zone,x:s.player.x+5,y:s.player.y,kind:"warrior",hp:45,heading:0,moving:false};
   s.pack.enemies=[contact,{...contact,hp:0},{...contact,zone:"operations"},{...contact,x:1800}];
-  const calls=paint(ctx=>drawScene(ctx,660,380,hadley,s,art,null));
+  const render=()=>paint(ctx=>drawScene(ctx,660,380,hadley,s,art,null));
+  const calls=render();
   assert.equal(calls.filter(([op,img])=>op==="drawImage"&&img===creature).length,1);
-  for(const x of [-.57,-.31,-.18])assert.ok(calls.some(([op,a])=>op==="fillRect"&&a===x));
+  // Le médecin porte aussi un pistolet. Chaque renfort visible ajoute
+  // exactement un torse équipé, indépendamment du dessin du paquetage.
+  const count=commands=>commands.filter(([op,img])=>op==="drawImage"&&img===pistol).length;
+  assert.equal(count(calls),4);
+  const [engineer,synthetic,pilot]=s.squad.members.slice(3);
+  engineer.zone="operations";assert.equal(count(render()),3);
+  synthetic.x=1800;assert.equal(count(render()),2);
+  pilot.aboard=true;assert.equal(count(render()),1);
 });
 
 test("les deux indicatifs ont des enveloppes finies, distinctes et reproductibles",()=>{

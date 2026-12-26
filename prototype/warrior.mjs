@@ -1,13 +1,36 @@
 import {WARRIOR,WARRIOR_REMAINS} from "./core.mjs";
+import {drawWarriorSevered,drawWarriorImpact} from "./warrior-trauma-art.mjs";
+import {drawWarriorReaction,warmWarriorReaction} from "./warrior-reactions.mjs";
 
 export function loadWarriorRemainsSprites() {
-  const sprites={};
+  const sprites={views:{}};
   for (const pose of ["fall","collapse","grounded"]) {
     const image=new Image();
     image.src=new URL(`../assets/enemies/xeno_warrior/aliens_1986/remains/${pose}.png`,import.meta.url);
     sprites[pose]=image;
   }
+  // Only death directions actually drawn fetch their frames. Legacy east
+  // images remain available during decoding and on failed requests.
+  for(const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"]){
+    sprites.views[direction]={};
+    for(const pose of ["fall","collapse","grounded"]){
+      const image=new Image();
+      image.dataset.poseSrc=new URL(`../assets/enemies/xeno_warrior/aliens_1986/remains/v146/${pose}/${direction}.png`,import.meta.url);
+      sprites.views[direction][pose]=image;
+    }
+    for(const transition of ["tipping","buckling","landing","settling"]){
+      const image=new Image();
+      image.dataset.poseSrc=new URL(`../assets/enemies/xeno_warrior/aliens_1986/remains/v147/${transition}/${direction}.png`,import.meta.url);
+      sprites.views[direction][transition]=image;
+    }
+  }
   return sprites;
+}
+
+export function warriorRemainsDirection(heading){
+  const angle=Number.isFinite(heading)?heading%(2*Math.PI):0;
+  const index=((Math.round(angle/(Math.PI/4))%8)+8)%8;
+  return ["east","southeast","south","southwest","west","northwest","north","northeast"][index];
 }
 
 export function warriorRemainsPose(age,reduced=false) {
@@ -15,17 +38,34 @@ export function warriorRemainsPose(age,reduced=false) {
   return age<WARRIOR_REMAINS.fall ? "fall" : age<WARRIOR_REMAINS.collapse ? "collapse" : "grounded";
 }
 
+export const WARRIOR_DEATH_STAGES=Object.freeze(["fall","tipping","buckling","collapse","landing","settling","grounded"]);
+export function warriorRemainsStage(age,reduced=false){
+  if(reduced)return "grounded";
+  if(age<WARRIOR_REMAINS.fall)return WARRIOR_DEATH_STAGES[Math.min(2,Math.floor(Math.max(0,age)*3/WARRIOR_REMAINS.fall))];
+  if(age<WARRIOR_REMAINS.collapse)return WARRIOR_DEATH_STAGES[3+Math.min(2,Math.floor((age-WARRIOR_REMAINS.fall)*3/(WARRIOR_REMAINS.collapse-WARRIOR_REMAINS.fall)))];
+  return "grounded";
+}
+
 export function drawWarriorRemains(ctx,bodies,tick,sprites,reduced=false) {
   for (const body of bodies) {
     const age=tick-body.at;
     if (age<0 || age>=WARRIOR_REMAINS.lifetime) continue;
-    const image=sprites[warriorRemainsPose(age,reduced)];
-    if (!image.complete || !image.naturalWidth) continue;
+    const pose=warriorRemainsPose(age,reduced),stage=warriorRemainsStage(age,reduced);
+    if(body.sever&&drawWarriorSevered(ctx,body,age,stage,reduced))continue;
+    const bank=sprites.views?.[warriorRemainsDirection(body.heading)],frame=bank?.[stage],keyframe=bank?.[pose];
+    // Warm only the next pose of this heading, before its short interval.
+    const next=reduced?null:bank?.[WARRIOR_DEATH_STAGES[WARRIOR_DEATH_STAGES.indexOf(stage)+1]];
+    for(const image of [frame,keyframe,next])
+      if(image?.dataset?.poseSrc&&!image.getAttribute("src"))image.src=image.dataset.poseSrc;
+    const ready=image=>!!(image?.complete&&image.naturalWidth);
+    const directional=ready(frame)||ready(keyframe);
+    const image=ready(frame)?frame:ready(keyframe)?keyframe:sprites[pose];
+    if (!image?.complete || !image.naturalWidth) continue;
     ctx.save();ctx.translate(body.x,body.y);
-    // One authored oblique view, mirrored east/west only; eight death directions remain open.
-    ctx.scale(Math.cos(body.heading)>=0?1:-1,1);
+    // Real 3D azimuths never mirror. Preserve the old view only as a fallback.
+    if(!directional)ctx.scale(Math.cos(Number.isFinite(body.heading)?body.heading:0)>=0?1:-1,1);
     ctx.globalAlpha*=Math.min(1,(WARRIOR_REMAINS.lifetime-age)/60);
-    ctx.drawImage(image,-45,-72*.85,90,72);
+    ctx.drawImage(image,-45,-72*(directional ? .78 : .85),90,72);
     ctx.restore();
   }
 }
@@ -46,6 +86,7 @@ export function loadWarriorSprites(onDemand=false) {
 }
 
 const footfalls = ["prowl_a","prowl_b","prowl_c","prowl_b"];
+const reactionWarmParts=["leftArm","rightArm","tail"];
 
 export function warriorPose(motion) {
   if (motion.phase === "windup") {
@@ -82,7 +123,7 @@ export function drawClawWarning(ctx,motion,impact) {
   }
 }
 
-export function drawWarrior(ctx, enemy, sprites) {
+export function drawWarrior(ctx, enemy, sprites, tick, reduced=false) {
   const {motion} = enemy;
   ctx.save();
   ctx.translate(enemy.x, enemy.y);
@@ -97,7 +138,9 @@ export function drawWarrior(ctx, enemy, sprites) {
     ctx.fillStyle = "#0c191b99";
     ctx.fill();
     const size = 72;
-    ctx.drawImage(image, -size/2, -size*430/512, size, size);
+    if(Number.isFinite(tick)&&!reduced)for(const part of reactionWarmParts)warmWarriorReaction(part,pose,motion.heading);
+    if(!Number.isFinite(tick)||!drawWarriorReaction(ctx,enemy,pose,tick,reduced))ctx.drawImage(image, -size/2, -size*430/512, size, size);
+    if(Number.isFinite(tick))drawWarriorImpact(ctx,enemy,tick,reduced);
   } else {
     ctx.beginPath();
     ctx.arc(0,0,enemy.r,0,2*Math.PI);

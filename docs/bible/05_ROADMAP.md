@@ -1,5 +1,89 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.50
+
+La [passe sur les gestes et les accès](183_V150_GESTES_ET_ACCES.md) couvre les [tickets BL-COH-198 à 202](14_BACKLOG_EXECUTION.md#suivi-v150) : gestes civils, transitions des équipiers, rampe du Cheyenne, réactions non fatales du Guerrier et banc prolongé reproductible. Les quatre premiers lots sont intégrés au prototype. Le banc a mesuré 600,125804 secondes avant puis 600,09255 après, sans erreur, sur six paires identiques. Les p95 du travail de rendu augmentent dans les six paires ; ce surcoût observé sur un ordinateur partagé ne permet pas d’attribuer l’écart au seul code. Les essais physiques mobiles de BL-COH-193 et l’approbation artistique 1:1 restent ouverts.
+
+### Cinq priorités après Gestes et accès
+
+1. **Contacts des civils avec les objets.** Ajouter une courte approche vers une poignée, une borne ou un coffre, puis ancrer la main sur ce point pendant le geste. Conserver la commande portative lorsque l’objet reste hors de portée ; vérifier marche, tir, interruption et reprise.
+2. **Prise et pose du brancard à deux.** Raccorder les mains aux poignées pendant l’accroupissement, la levée, la pose et le changement de porteur. Conserver un seul patient et vérifier une interruption à chaque étape, avec une commande manuelle de repli.
+3. **Transferts du Cheyenne avant engagement final.** Ajouter une étape d’approche et de chargement annulable avant de changer définitivement le siège ou la propriété du colis. Sauvegarder cette étape sans duplication, puis vérifier l’annulation par obstacle, fermeture, mouvement et décollage.
+4. **Réactions du Guerrier près des obstacles.** Limiter le recul visuel du thorax et des membres contre une cloison, puis raccorder le retour à l’appui et à la phase d’attaque existante. Vérifier les pieds et la silhouette sans changer les volumes de collision ni les dégâts.
+5. **Rejeu prolongé de la simulation complète.** Ajouter un pilote déterministe qui utilise les vrais déplacements, tirs, ordres et interactions pendant dix minutes. Comparer les résultats et le rendu sur les mêmes graines, en conservant les morts et les échecs réels ; distinguer ce parcours du banc de rendu à positions imposées.
+
+## Suivi v1.49
+
+La [passe sur les appuis et les impacts](182_V149_APPUIS_ET_IMPACTS.md) couvre les [tickets BL-COH-194 à 197](14_BACKLOG_EXECUTION.md#suivi-v149). Elle reprend les quatre priorités de production du lot précédent : déplacements latéraux et recul des civils, rechargements des six rôles, train du Cheyenne et démembrement du Guerrier. Les comparaisons portent sur le rendu et les états du prototype. Les mesures physiques mobiles de BL-COH-193 et l’approbation artistique 1:1 restent ouvertes.
+
+### Cinq priorités après Appuis et impacts
+
+1. **Interactions des civils.** Produire des gestes de porte, de prise d’objet et de protection de la tête depuis les mêmes volumes. Relier les mains à la poignée ou à l’objet et vérifier les transitions avec les pas latéraux, l’arrêt et la visée.
+2. **Transitions des équipiers.** Raccorder le rechargement à la course, à la mise à couvert, au portage et à la reprise de tir. Rejouer chaque interruption avec les réserves réelles et garantir le retour des mains sans modifier la cadence de combat.
+3. **Rampe du Cheyenne.** Articuler la rampe et les accès de soute pendant l’embarquement, le transfert d’une civière et la dépose du fret. Vérifier les obstacles, l’interruption et la reprise avec le train posé ou en mouvement.
+4. **Réactions du Guerrier aux impacts non fatals.** Produire de vraies poses de recul du thorax et des membres depuis le modèle, puis les raccorder à la marche et à la chute. Conserver les hitboxes et les dégâts, et comparer les contacts du corps et des fragments à la taille du jeu.
+5. **Banc prolongé automatisé.** Rejouer pendant dix minutes une horde, un convoi et une extraction dans le navigateur, avec les mêmes graines et entrées avant/après. Relever les temps d’image, les longs intervalles et les références retenues par les caches ; signaler toute croissance sans l’assimiler à une mesure thermique ou GPU sur téléphone physique.
+
+## Suivi v1.48
+
+La [passe sur le roulage et le rechargement](181_V148_ROULAGE_ET_RECHARGEMENT.md) couvre les [tickets BL-COH-189 à 193](14_BACKLOG_EXECUTION.md#suivi-v148) : seize caps par transport, train roulant de l’APC séparé, tenues civiles multivues, mains et chargeurs articulés, ressources hors ligne partagées. Les mesures de transfert et de tas JavaScript portent sur un contenu témoin v1.47 identique. Les essais prolongés sur téléphone physique et l’approbation artistique 1:1 restent ouverts.
+
+### Cinq priorités après Roulage et rechargement
+
+1. **Marche latérale des civils.** Ajouter des appuis et des gestes propres au recul et au déplacement latéral, avec une visée indépendante. Comparer les quatre tenues aux huit caps et à la taille du jeu.
+2. **Rechargements des six rôles.** Décliner les gestes de prise, de changement de chargeur et de retour à la visée selon les armes et les paquetages. Vérifier les mains, les réserves, les interruptions et la pause sans changer les cadences de combat.
+3. **Train d’atterrissage du Cheyenne.** Articuler les jambes et les patins, puis relier leur déploiement au posé et au décollage. Vérifier le contact au sol, les ombres et la reprise de partie aux seize caps.
+4. **Démembrement du Guerrier.** Séparer les parties mobiles et les jets d’acide, avec une silhouette et des raccords cohérents pendant la chute. Contrôler les pivots, la dépouille, les impacts et les limites de coût en horde.
+5. **Session mobile physique de dix minutes.** Sur Android et iOS, comparer les transferts, les temps d’image et la chauffe en convoi puis en extraction, avant et après dix minutes. Vérifier aussi les commandes tactiles, la rotation de l’écran, la pause et la reprise ; distinguer mesures du navigateur et mémoire réellement instrumentée.
+
+## Suivi v1.47
+
+La [passe sur les angles, tenues et mouvements](180_V147_ANGLES_ET_MOUVEMENT.md) couvre les [tickets BL-COH-184 à 188](14_BACKLOG_EXECUTION.md#suivi-v147). Les contrôles de rendu et de chronologie sont distincts de la certification artistique.
+
+## Suivi v1.46
+
+La [passe sur les cinq priorités visuelles](179_V146_CINQ_PRIORITES_VISUELLES.md) couvre les [tickets BL-COH-179 à 183](14_BACKLOG_EXECUTION.md#suivi-v146). La conformité artistique reste distincte des contrôles de rendu.
+
+## Suivi v1.45
+
+La [passe sur les silhouettes et matières](178_V145_SILHOUETTES_ET_MATIERES.md) traite les [écarts BL-COH-174 à 178](14_BACKLOG_EXECUTION.md#suivi-v145). Les comparaisons portent sur le prototype. La conformité artistique aux vues primaires reste ouverte.
+
+## Suivi v1.44
+
+[La boîte noire](177_V144_LA_BOITE_NOIRE.md) couvre les [tickets BL-COH-169 à 173](14_BACKLOG_EXECUTION.md#suivi-v144). BL-COH-168 et 173 partagent une vérification encore ouverte sur matériel mobile.
+
+### Cinq priorités après La boîte noire
+
+1. Permettre le partage d’un chargeur entre équipiers en vue et ajouter une consigne d’économie de munitions.
+2. Créer une évacuation en deux temps avec transfert du brancard de Noa dans l’APC ou la navette après le dernier sas.
+3. Donner au pilote un ordre de dépannage autonome du Loader avec approche, vérification des obstacles et reprise manuelle.
+4. Exploiter le registre récupéré dans une douzième sortie dont l’objectif dépend des pertes de la campagne.
+5. Mesurer la cadence et la température en début et en fin d’une session prolongée sur téléphones Android et iOS, puis ajuster les seuils automatiques.
+
+## Suivi v1.43
+
+La [revue des gestes et du terrain](176_V143_GESTES_ET_TERRAIN.md) couvre les [tickets BL-COH-164 à 168](14_BACKLOG_EXECUTION.md#suivi-v143). La comparaison des profils est disponible en jeu. La validation thermique sur téléphones reste ouverte.
+
+### Cinq priorités proposées pour la suite
+
+1. Essayer des chargeurs limités en option avec une relève de tir à deux et un ordre de ravitaillement. Vérifier le retour au mode classique et la reprise de partie.
+2. Créer une évacuation jouable depuis le bloc médical, avec porteurs, franchissement de sas, blocage et choix entre deux sorties.
+3. Ajouter une remorque de dépannage au Loader pour dégager un APC immobilisé, avec attelage, traction, dételage et reprise après interruption.
+4. Proposer une sortie après la dixième mission qui tienne compte des survivants et des liaisons rétablies.
+5. Rejouer convoi et extraction sur Android et iOS, comparer la cadence et la chauffe en début et en fin de séance et adapter les réglages.
+
+## Suivi v1.42
+
+La [revue visuelle](175_V142_MATIERES_ET_SPRITES.md) couvre les [tickets BL-COH-159 à 163](14_BACKLOG_EXECUTION.md#suivi-v142). Les propositions de campagne de la v1.41 restent ouvertes.
+
+### Cinq priorités visuelles proposées
+
+1. Dessiner des cycles de marche, de recul et de recharge propres aux six rôles. Vérifier les mains aux huit caps et les raccords de pas.
+2. Donner des ensembles de mobilier distincts aux ailes médicales, aux logements et à la fonderie. Contrôler chaque passage avec un équipier et une civière.
+3. Relier les empreintes, les éclaboussures et les traces de pneus à la matière du sol, à la vitesse et à la pluie. Limiter leur durée et leur coût.
+4. Animer les étapes de prise en charge du blessé, de la pose des sangles au transfert à bord. Tester une interruption à chaque étape.
+5. Mesurer les temps d’image et la chauffe en mission sur Android et iOS. Comparer les profils standard et allégé pendant un convoi et une extraction.
+
 ## Suivi v1.41 — 12 décembre 2026
 
 Les [interventions de Hadley](174_V141_INTERVENTIONS_DE_HADLEY.md) ajoutent le transport médical, le trajet libre de l’APC, trois travaux et une évacuation de six habitants. La cadence est consultable en jeu. Les [tickets BL-COH-149 à 158](14_BACKLOG_EXECUTION.md#suivi-v141--12-décembre-2026) distinguent la couverture du prototype et les essais sur appareils physiques.
