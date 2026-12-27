@@ -66,7 +66,9 @@ export function flyConvoy(world,s,hz){
   // Passer au sud de l’APC puis rejoindre le bord avant de la navette.
   walk(ship.x+k.length/2+3,451);
   walk(ship.x+k.length/2+1,ship.y+4);
-  assert.equal(boardOrLeave(world,s),k.label);
+  assert.match(boardOrLeave(world,s),/Cheyenne/);
+  for(let i=0;i<18*hz&&s.dropshipTransfer;i++)tick();
+  assert.equal(s.vehicles[s.seat],ship);
   const team=s.squad.members.filter(m=>m.recruited&&m.hp>0);
   for(let i=0;i<5*hz&&team.some(m=>!m.aboard);i++)tick();
   const aboard=team.filter(m=>m.aboard).length;
@@ -76,7 +78,8 @@ export function flyConvoy(world,s,hz){
   const pickup=leg(TRANSFER,TRANSFER.x+5,TRANSFER.y-3,"transit");
   const triage=leg(TRIAGE,TRIAGE.x,TRIAGE.y-3,"delivered");
   assert.equal(s.relief.stability,100);
-  assert.equal(boardOrLeave(world,s),"À pied.");
+  assert.match(boardOrLeave(world,s),/Débarquement|À pied/);
+  for(let i=0;i<18*hz&&s.dropshipTransfer;i++)tick();
   assert.equal(s.seat,-1);
   return {pickup,triage,peakSpeed:rounded(peakSpeed),aboard,seconds:rounded(s.time-start),
     fuel:rounded(ship.maintenance.fuel)};

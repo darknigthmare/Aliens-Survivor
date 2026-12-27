@@ -1,0 +1,269 @@
+{
+  "version": "v1.52",
+  "browser": "156.0.8078.79",
+  "artifact": "/workspace/scratch/Atelier-visuel-v1.52.html",
+  "artifactSha256": "7c2cab89373cccada30450e9051b09f67c1589099b662a8d6918b29ae3f7e513",
+  "imageSizes": [
+    {
+      "width": 1200,
+      "height": 640,
+      "complete": true
+    },
+    {
+      "width": 1200,
+      "height": 640,
+      "complete": true
+    },
+    {
+      "width": 1200,
+      "height": 640,
+      "complete": true
+    },
+    {
+      "width": 1200,
+      "height": 640,
+      "complete": true
+    },
+    {
+      "width": 1672,
+      "height": 1193,
+      "complete": true
+    },
+    {
+      "width": 1672,
+      "height": 1193,
+      "complete": true
+    },
+    {
+      "width": 2680,
+      "height": 1793,
+      "complete": true
+    },
+    {
+      "width": 2680,
+      "height": 1793,
+      "complete": true
+    },
+    {
+      "width": 6720,
+      "height": 2610,
+      "complete": true
+    },
+    {
+      "width": 6720,
+      "height": 2610,
+      "complete": true
+    },
+    {
+      "width": 6720,
+      "height": 2610,
+      "complete": true
+    },
+    {
+      "width": 6720,
+      "height": 2610,
+      "complete": true
+    },
+    {
+      "width": 1948,
+      "height": 3529,
+      "complete": true
+    },
+    {
+      "width": 1948,
+      "height": 3529,
+      "complete": true
+    },
+    {
+      "width": 1948,
+      "height": 3529,
+      "complete": true
+    },
+    {
+      "width": 1948,
+      "height": 3529,
+      "complete": true
+    }
+  ],
+  "embeddedImages": 16,
+  "pairs": 8,
+  "reports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scenes": [
+        {
+          "index": 0,
+          "title": "Toucher les commandes visibles avec Dallas",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 1,
+          "title": "Conserver les contacts sous la tenue de Lambert",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 2,
+          "title": "Prendre, lever et poser à la taille du jeu",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 3,
+          "title": "Examiner les poignées pendant la levée et la pose",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 4,
+          "title": "Attendre le seuil avant de changer de propriétaire",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 5,
+          "title": "Suivre la personne, la civière et le colis sur la rampe",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 6,
+          "title": "Limiter la réaction de marche près d’une cloison",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 7,
+          "title": "Conserver la phase d’attaque en limitant le recul visuel",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scenes": [
+        {
+          "index": 0,
+          "title": "Toucher les commandes visibles avec Dallas",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 1,
+          "title": "Conserver les contacts sous la tenue de Lambert",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 2,
+          "title": "Prendre, lever et poser à la taille du jeu",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 3,
+          "title": "Examiner les poignées pendant la levée et la pose",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 4,
+          "title": "Attendre le seuil avant de changer de propriétaire",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 5,
+          "title": "Suivre la personne, la civière et le colis sur la rampe",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 6,
+          "title": "Limiter la réaction de marche près d’une cloison",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        },
+        {
+          "index": 7,
+          "title": "Conserver la phase d’attaque en limitant le recul visuel",
+          "oneSceneVisible": true,
+          "selectionAria": true,
+          "keyboardEndpoints": true,
+          "split50": true,
+          "nativePixels": true,
+          "responsive": true
+        }
+      ]
+    }
+  ],
+  "sourcePngsUnchanged": true,
+  "errors": [],
+  "httpErrors": [],
+  "externalRequests": [],
+  "scope": "Local Chromium via one intercepted HTML route; keyboard, tabs, split and native-size controls. No prototype mutation or source-image writes. No performance measurement."
+}

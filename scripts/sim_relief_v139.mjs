@@ -77,6 +77,7 @@ export function reliefTour(hz,alternate,observe){
   function board(kind){
     const v=s.vehicles.find(v=>v.kind===kind);
     walk(v.x,v.y);boardOrLeave(world,s);
+    for(let i=0;i<18*hz&&s.dropshipTransfer;i++)tick();
     assert.equal(s.vehicles[s.seat],v);
   }
   function drive(x,forward){

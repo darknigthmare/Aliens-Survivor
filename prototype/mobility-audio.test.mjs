@@ -49,7 +49,9 @@ test("Cues match loading, actual steps and braking, never replay after loading a
   const shuttle=beginWorld(hadley);
   const {x,y}=shuttle.vehicles[1];
   Object.assign(shuttle.player,{x,y});
-  boardOrLeave(hadley,shuttle);observeField(shuttle);
+  boardOrLeave(hadley,shuttle);
+  for(let i=0;i<1200&&shuttle.dropshipTransfer;i++)stepWorld(hadley,shuttle,{},1/60);
+  observeField(shuttle);
   flight(hadley,shuttle);flight(hadley,shuttle);
   assert.deepEqual(consumeField(shuttle).map(c=>c.id),["jetLift","jetSettle"]);
 });

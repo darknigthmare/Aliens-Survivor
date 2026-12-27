@@ -1,0 +1,116 @@
+{
+  "version": "v1.52",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "previousRegistrySha256": "b4b35228550b4a3ea933c0890f62c1d5555290a0874181a6412071e7d379e7c6",
+  "parentCommit": "9bcba397415d75e2ccde1c323c6afd2af1393356",
+  "validation": {
+    "method": "paired_source_renders_public_api_replays_extracted_zip_and_offline_pages",
+    "chromium": "156.0.8078.79",
+    "webkit": "26.5",
+    "nodeTestsPassed": 1271,
+    "nodeTestFiles": 166,
+    "pythonValidatorsPassed": 77,
+    "packagingUnitTestsPassed": 4,
+    "reportGeneratorTestsPassed": 3,
+    "offlineChecksPassed": 33,
+    "galleryPairs": 8,
+    "galleryImages": 16,
+    "civilianContactRenders": 128,
+    "stretcherArtSamplesPerVersion": 248,
+    "dropshipArtSamplesPerVersion": 432,
+    "warriorArtSamplesPerVersion": 2160,
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed",
+    "packagedBrowserGroupsPassed": 32
+  },
+  "tickets": [
+    "BL-COH-211",
+    "BL-COH-212",
+    "BL-COH-213",
+    "BL-COH-214",
+    "BL-COH-215"
+  ],
+  "registries": [
+    "data/civilian-contacts.v152.json",
+    "data/stretcher-handling.v152.json",
+    "data/dropship-transfer.v152.json",
+    "data/warrior-clearance.v152.json",
+    "data/full-simulation-profile.v152.json"
+  ],
+  "newWebp": 64,
+  "newWebpBytes": 2782362,
+  "localPackage": {
+    "name": "Aliens-Survivor-v1.52.zip",
+    "bytes": 125729576,
+    "sha256": "7f452ca4e57c95aa1aff2edea216fb31e7c18e81d152cd35e34bb12ac51a6be9",
+    "entries": 1558,
+    "resources": 1551,
+    "scope": "Tested local archive; CI ZIP timestamps can change its hash",
+    "requiresExtractedResourceFolder": true,
+    "requiresPython3Launcher": true
+  },
+  "gallery": {
+    "script": "scripts/build_fidelity_gallery_v152.py",
+    "template": "scripts/build_fidelity_gallery_v150.py",
+    "comparisons": 8,
+    "networkRequired": false
+  },
+  "fullSimulationBenchmark": {
+    "status": "complete_real_600_plus_600_wall_seconds",
+    "registry": "data/full-simulation-profile.v152.json",
+    "registrySha256": "5db41a2f179abecdd1af75b35dfd031cd69c00db608e6180e4ba0ee1b4fca26f",
+    "baseline": "9bcba397415d75e2ccde1c323c6afd2af1393356",
+    "beforeWallSeconds": 600.0094,
+    "afterWallSeconds": 600.0093,
+    "activeSecondsEach": 600,
+    "appliedInputsEach": 36000,
+    "sameFinalSimulationState": true,
+    "browserFinalStateSha256": "7d4f71d1856d6c079cc7fa1da39c9fc5249e8c17d60013f1baf690aa1f792884",
+    "softwareCanvas": true,
+    "causalPerformanceClaim": false,
+    "physicalDevices": 0
+  },
+  "visualMemory": {
+    "path": ".fidelity/subjects/",
+    "subjects": 4,
+    "sourceVersion": "v1.50",
+    "newVariantsArtisticallyApproved": false
+  },
+  "retainedMemoryScope": "Application-owned references and pixel estimates; not physical RAM or GPU memory.",
+  "knownTransferLimits": [
+    "Exiting pilot retains vehicle passenger protection until commit.",
+    "Cancelling exit or freight preserves original ownership without a simulated physical return path."
+  ],
+  "remainingVisualWork": [
+    "variable_command_heights",
+    "stretcher_foot_contacts_during_manoeuvres",
+    "boarding_queue",
+    "closely_spaced_impact_transitions",
+    "campaign_rescue_loss_replays_and_save_migrations"
+  ],
+  "releaseQaEvidence": [
+    {
+      "path": "data/evidence/v152/release-chromium.json",
+      "sha256": "f415dc0fab3642ffea8cda5d4587b8e5aace82cef486f14bbda266d6a476e76a"
+    },
+    {
+      "path": "data/evidence/v152/release-webkit.json",
+      "sha256": "519c69f445b0cada3194a2ead4553db6d5df9d939da763c77d5ad7dca099cea6"
+    },
+    {
+      "path": "data/evidence/v152/gallery-ui.json",
+      "sha256": "965235878a7c3f565df9f1cd491b8aa2a5af9dfb108fff3278f8545a154b065b"
+    },
+    {
+      "path": "data/evidence/v152/offline-ui.json",
+      "sha256": "a8564c2bcd848ced583869cfbeeb10d93dad1984cbbf1f42f9a0907feb8dcfa2"
+    },
+    {
+      "path": "data/evidence/v152/release-planet4.json",
+      "sha256": "a4e1ad0b3fa21b7c46bd96b66ca779cae29f52d9b618378dda74ca427148d773"
+    }
+  ]
+}

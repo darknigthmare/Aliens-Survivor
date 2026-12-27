@@ -163,7 +163,7 @@ function ride(m,v){
 
 function canBoard(world,s,m,v){
   const reach=v?.kind==="apc"?8:v?.kind==="dropship"?16:0;
-  return !!reach && !assigned(m) && memberOrder(s,m)!=="hold" && m.zone===v.zone && !v.airborne &&
+  return !s.dropshipTransfer && !!reach && !assigned(m) && memberOrder(s,m)!=="hold" && m.zone===v.zone && !v.airborne &&
     Math.abs(v.speed)<=.65 && distance(m,v)<=reach && clearSight(getZone(world,v.zone),m,v);
 }
 
@@ -610,10 +610,12 @@ export function stepSquad(world,s,dt){
   let index=0;
   for(const [i,m] of s.squad.members.entries()){
     if(!operating(s,m))continue;
+    const transferring=s.dropshipTransfer?.riders.some(r=>r.group==="squad"&&r.id===m.id);
+    if(transferring)m.moving=false;
     for(const k of ["hurt","cooldown","aid","repath"])m[k]=Math.max(0,m[k]-dt);
     if(m.aid&&s.morale?.stance==="support"&&(m.role==="medic"||m.role==="synthetic"))
       m.aid=Math.max(0,m.aid-.25*dt);
-    if(!carrying(s,m)){
+    if(!carrying(s,m)&&!transferring){
       follow(world,s,m,index,dt,rally,party);
       if(!assigned(m)&&memberOrder(s,m)!=="hold")index++;
     }

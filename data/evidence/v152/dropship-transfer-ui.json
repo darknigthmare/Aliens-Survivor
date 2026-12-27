@@ -1,0 +1,83 @@
+{
+  "browser": "156.0.8078.79",
+  "reports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "kind": "boarding",
+      "seededValidStart": true,
+      "pendingElapsed": 1.5833333333333326,
+      "pauseExact": true,
+      "pendingRestored": true,
+      "cancelBeforeOwnership": true,
+      "uniqueCommit": true,
+      "realControls": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "kind": "medical",
+      "seededValidStart": true,
+      "pendingElapsed": 1.483333333333333,
+      "pauseExact": true,
+      "pendingRestored": true,
+      "cancelBeforeOwnership": true,
+      "uniqueCommit": true,
+      "realControls": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "kind": "freight",
+      "seededValidStart": true,
+      "pendingElapsed": 1.1666666666666674,
+      "pauseExact": true,
+      "pendingRestored": true,
+      "cancelBeforeOwnership": true,
+      "uniqueCommit": true,
+      "realControls": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "kind": "boarding",
+      "seededValidStart": true,
+      "pendingElapsed": 1.3666666666666667,
+      "pauseExact": true,
+      "pendingRestored": true,
+      "cancelBeforeOwnership": true,
+      "uniqueCommit": true,
+      "realControls": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "kind": "medical",
+      "seededValidStart": true,
+      "pendingElapsed": 1.3000000000000003,
+      "pauseExact": true,
+      "pendingRestored": true,
+      "cancelBeforeOwnership": true,
+      "uniqueCommit": true,
+      "realControls": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "kind": "freight",
+      "seededValidStart": true,
+      "pendingElapsed": 1.1666666666666674,
+      "pauseExact": true,
+      "pendingRestored": true,
+      "cancelBeforeOwnership": true,
+      "uniqueCommit": true,
+      "realControls": true,
+      "errors": []
+    }
+  ]
+}

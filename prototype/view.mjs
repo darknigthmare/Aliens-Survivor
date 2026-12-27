@@ -1005,12 +1005,13 @@ function render(){
     if(drawUtilityEffect(ctx,e,s.tick,reducedOrdnance))continue;
     if(e.kind==="grenade_burst"){drawGrenadeImpact(ctx,e,s.tick,reducedOrdnance);continue;}
     ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.arc(e.x,e.y,e.range,e.angle-e.half,e.angle+e.half);ctx.closePath();ctx.fillStyle=e.kind==="emp"?"#76b9ea55":e.kind==="neutralize"?"#93ddc655":e.kind==="ash_dust"?"#c5a58788":e.kind==="water_sweep"?"#79b9de66":e.kind==="prod"?"#9fd2ff77":"#f0a44a55";ctx.fill();ctx.strokeStyle=e.kind==="emp"?"#a3d9ff":e.kind==="neutralize"?"#a3e0ce":"#ffc77e";ctx.stroke();}
+  const reactionEnvironment={grid:s.grid,cols:COLS,tile:TILE};
   for(const e of s.enemies){
     if(e.type==="queen" || e.type==="working_joe" || (e.type==="hugger"&&e.motion.phase==="attached"))continue;
     if(cullEnemies&&!enemyInView(e,ox,oy,W,H))continue;
     // These renderers already include their telegraphs. Keep the original painter's order
     // without querying canvas state or visiting every unrelated warning for each body.
-    if(e.type==="warrior"){drawWarrior(ctx,e,warriorSprites,s.tick,reducedOrdnance);continue;}
+    if(e.type==="warrior"){drawWarrior(ctx,e,warriorSprites,s.tick,reducedOrdnance,reactionEnvironment);continue;}
     if(e.type.startsWith("fr_")){
       if(e.cloak && isEnemyConcealed(s,e)){
         const alpha=ctx.globalAlpha;

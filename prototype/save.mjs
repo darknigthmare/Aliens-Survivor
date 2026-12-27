@@ -1,3 +1,4 @@
+import {civilianContactTarget,validCivilianContact} from "./civilian-contacts.mjs";
 import {validAimLock,smartgunTargetCount} from "./tactical-targeting.mjs";
 import {validWarriorSever} from "./warrior-trauma.mjs";
 import {newAlertState,validAlertState,supportsDynamicAlert,initialAlert,validEnemyBirthAlert} from "./dynamic-alert.mjs";
@@ -11,7 +12,8 @@ import {EVOLUTION_LIMITS} from "./weapon-evolutions.mjs";
 import {ENDLESS,isEndless} from "./endless.mjs";
 import {EXTRACTION_HOLD,usesExtractionHold,validExtractionHold,insideExtractionPad} from "./extraction-hold.mjs";
 import {usesDoorPressure,newDoorPressure,validDoorPressure} from "./door-pressure.mjs";
-import {sceneOf,canExtract,clearLine,automaticChestContact} from "./core.mjs";
+import {sceneOf,canExtract,clearLine,automaticChestContact,pathClear} from "./core.mjs";
+const pathClearForContact=(s,a,b)=>pathClear(s.grid,a,b,s.p.r);
 // Versioned local save. Never stores API credentials or external assets.
 import {WARRIOR_REMAINS,ARCHIVE_REMAINS,COLS,ROWS,weaponDefinition,SPITTER_STRIDE,initialSpitterMotion,WARRIOR,WARRIOR_DIRECTIONS,warriorDirection,initialWarriorMotion,CONTAINMENT,HUGGER_MOTION,initialHuggerMotion,create,restoreGrid,fits,floor,DOOR_DEFS,WEAPON_DEFS,ENEMY_CAP,SLOT_CAP,PASSIVE_IDS,passiveSlots,passiveRank,ELITE_TIMES,TICK,TILE,MISSION_DEFS,CACHE_DEFS,FREIGHT_STACKS,RAIL_TRACKS,rebuildNav} from "./core.mjs";
 import {QUEEN_MISSION,QUEEN_OPERATION,isQueenSite,OPERATION,queenDefenseTicks,queenEscapeTicks,NEST} from "./queen-site.mjs";
@@ -180,6 +182,7 @@ export function restoreRun(raw){
     if(!Object.hasOwn(d,"fatalHit"))d.fatalHit=null;
     require(validFatalHit(d),"origine du dernier coup");
   }
+  if(!Object.hasOwn(d,"civilianContact"))d.civilianContact=null;
   const base=create(1,d.weaponId,d.missionId,d.crewId,{meta:d.meta,rules:d.rules,difficulty:d.difficulty,sectorRevision:d.sector?.revision??1}),expected=Object.keys(plain(base));
   require(expected.every(k=>Object.hasOwn(d,k))&&Object.keys(d).length===expected.length,"champs");
   require(validHeroState(d.hero,d.tick),"capacité du héros");
@@ -312,6 +315,7 @@ export function restoreRun(raw){
     if(moved)rebuildNav(s);
   }
   require(fits(s.grid,p.x,p.y,p.r),"position joueur");
+  require(validCivilianContact(s,s.civilianContact?civilianContactTarget(s,s.civilianContact.kind,s.civilianContact.targetId,sceneOf(s).doors,TILE):null,(a,b)=>pathClearForContact(s,a,b)),"contact civil");
   if(d.sasDefense?.ticks>0)require(defendingSas(s,sceneOf(base).doors,(a,b)=>clearLine(s.grid,a,b))?.id===d.sasDefense.doorId,"conditions de défense de sas");
   if(usesExtractionHold(s.missionId)&&s.extractionHold>=0)require(
     ["run","upgrade","won"].includes(s.state)&&canExtract(s)&&insideExtractionPad(s)&&

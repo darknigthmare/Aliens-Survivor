@@ -13,6 +13,6 @@ Les sources A à H sont les huit caps historiques. M et N désignent les maître
 
 Ces fiches ne constituent ni une validation artistique de l’utilisateur, ni une certification de ressemblance à un acteur, ni une conformité globale à un film. Elles conservent les repères effectivement présents dans les modèles originaux du jeu, y compris leurs limites de silhouette, de grain et de résolution.
 
-Les variantes SSS v151 sont des résultats à comparer à cet état. Elles ne remplacent pas ces références. Une éventuelle validation ultérieure doit produire une nouvelle révision et préciser les seuls traits retenus.
+Les variantes SSS v151 et les contacts d’objets v152 sont des résultats à comparer à cet état. Elles ne remplacent pas ces références. Les contacts réutilisent les costumes et matériaux v151 ; les bras rejoignent de nouvelles ancres projetées, documentées dans `data/civilian-contacts.v152.json`. Une éventuelle validation ultérieure doit produire une nouvelle révision et préciser les seuls traits retenus.
 
 Le contrôle des empreintes garantit la présence et l’intégrité des sources citées. Il ne valide pas automatiquement les observations visuelles. Les outils centraux examinés restent hors du dépôt.

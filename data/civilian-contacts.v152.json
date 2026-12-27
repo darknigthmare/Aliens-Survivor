@@ -1,0 +1,4996 @@
+{
+  "version": "v1.52",
+  "classification": "original_contact_poses_from_frozen_costumes",
+  "productionReady": false,
+  "artisticApproval": false,
+  "sources": [
+    {
+      "path": "masters/nostromo-civilians/render_v152.py",
+      "sha256": "16ac44b0621b3a6217eb34fe70f3787f5def651f1fe75d55143c77b91908c40d"
+    },
+    {
+      "path": "masters/nostromo-civilians/render_v151.py",
+      "sha256": "3e7d9bc365373dcd39f143719d47ae23f873e695fbd10dd19299f43414c9ee65"
+    },
+    {
+      "path": "masters/nostromo-civilians/render_v150.py",
+      "sha256": "f067889cc815f97a3abe77abd3a0b4f0318da73402c0bec9ada06a961813ad52"
+    },
+    {
+      "path": "masters/nostromo-civilians/render_v149.py",
+      "sha256": "e365a88aeca3455f22d8df57bdfcaeb79871e355c88bbe5ef705dc60b66e64be"
+    },
+    {
+      "path": "masters/nostromo-civilians/render_v148.py",
+      "sha256": "dcbb8f53f0591c09c9c77805a766ec5b2d6da42307af5edf083a60b7261e1639"
+    },
+    {
+      "path": "scripts/export_civilian_contacts_v152.py",
+      "sha256": "0c20806c22ecd1549236bf6b1b6105cfc8439a395a344b0971a48560a52b966f"
+    }
+  ],
+  "camera": {
+    "elevationDegrees": 65,
+    "spanMetres": 2.65,
+    "waistHeight": 0.94,
+    "resolution": [
+      384,
+      384
+    ],
+    "pivotXY": [
+      0.5,
+      0.5
+    ]
+  },
+  "skinSSS": {
+    "method": "RANDOM_WALK_SKIN",
+    "weight": 0.25,
+    "scaleMetres": 0.003,
+    "radius": [
+      1.0,
+      0.45,
+      0.25
+    ],
+    "ior": 1.4,
+    "anisotropy": 0.0
+  },
+  "costumes": [
+    "nostromo_dallas",
+    "nostromo_brett",
+    "nostromo_parker",
+    "nostromo_lambert"
+  ],
+  "actions": [
+    "door",
+    "pickup"
+  ],
+  "headings": [
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest",
+    "north",
+    "northeast"
+  ],
+  "frames": 7,
+  "newRenders": 128,
+  "atlases": 64,
+  "bytes": 2782362,
+  "contactFrames": [
+    2,
+    3,
+    4
+  ],
+  "timingTicks": [
+    0,
+    5,
+    11,
+    18,
+    26,
+    34,
+    41
+  ],
+  "frameMapping": [
+    0,
+    1,
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "anchorsAtNative56px": {
+    "door": {
+      "east": [
+        12.173810005187988,
+        -1.62718453476268
+      ],
+      "southeast": [
+        8.010477066040039,
+        6.733418426063574
+      ],
+      "south": [
+        -0.845283031463623,
+        9.701340938151983
+      ],
+      "southwest": [
+        -9.205888271331787,
+        5.538008516887327
+      ],
+      "west": [
+        -12.173808336257935,
+        -3.317752142329531
+      ],
+      "northwest": [
+        -8.010477066040039,
+        -11.678355103155786
+      ],
+      "north": [
+        0.845283031463623,
+        -14.646277615244193
+      ],
+      "northeast": [
+        9.20588493347168,
+        -10.482948876900677
+      ]
+    },
+    "pickup": {
+      "east": [
+        8.940748691558838,
+        5.9039527685726485
+      ],
+      "southeast": [
+        5.201367378234863,
+        11.761810096168134
+      ],
+      "south": [
+        -1.5849061012268066,
+        13.259797757370656
+      ],
+      "southwest": [
+        -7.442762136459351,
+        9.520415595732384
+      ],
+      "west": [
+        -8.940748691558838,
+        2.7341417269408006
+      ],
+      "northwest": [
+        -5.20136570930481,
+        -3.123713759194114
+      ],
+      "north": [
+        1.5849061012268066,
+        -4.621701420396638
+      ],
+      "northeast": [
+        7.442760467529297,
+        -0.882321100218936
+      ]
+    }
+  },
+  "proofs": [
+    {
+      "costume": "nostromo_dallas",
+      "action": "door",
+      "frame": 1,
+      "progress": 0.7,
+      "waistDrop": 0,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.2151516079902649,
+            -0.2499486207962036,
+            1.1570008993148804
+          ],
+          "wrist": [
+            0.43199998140335083,
+            -0.06400000303983688,
+            1.2070000171661377
+          ],
+          "hand": [
+            0.47699999809265137,
+            -0.06400000303983688,
+            1.2070000171661377
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.16042524576187134,
+            0.3068179488182068,
+            1.1416072845458984
+          ],
+          "wrist": [
+            0.36900001764297485,
+            0.10600000619888306,
+            1.1579999923706055
+          ],
+          "hand": [
+            0.414000004529953,
+            0.10600000619888306,
+            1.1579999923706055
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_dallas",
+      "action": "door",
+      "frame": 3,
+      "progress": 1.0,
+      "waistDrop": 0,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.2457289844751358,
+            -0.21926827728748322,
+            1.1776853799819946
+          ],
+          "wrist": [
+            0.4649999737739563,
+            -0.03999999910593033,
+            1.2400000095367432
+          ],
+          "hand": [
+            0.5099999904632568,
+            -0.03999999910593033,
+            1.2400000095367432
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1664939522743225,
+            0.29957395792007446,
+            1.1417958736419678
+          ],
+          "wrist": [
+            0.375,
+            0.10000000149011612,
+            1.1699999570846558
+          ],
+          "hand": [
+            0.41999998688697815,
+            0.10000000149011612,
+            1.1699999570846558
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_dallas",
+      "action": "pickup",
+      "frame": 1,
+      "progress": 0.7,
+      "waistDrop": 0.126,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1879706084728241,
+            -0.28434643149375916,
+            1.1477934122085571
+          ],
+          "wrist": [
+            0.3830000162124634,
+            -0.0885000079870224,
+            1.059999942779541
+          ],
+          "hand": [
+            0.42800000309944153,
+            -0.0885000079870224,
+            1.059999942779541
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1879706084728241,
+            0.28434643149375916,
+            1.1477934122085571
+          ],
+          "wrist": [
+            0.3830000162124634,
+            0.0885000079870224,
+            1.059999942779541
+          ],
+          "hand": [
+            0.42800000309944153,
+            0.0885000079870224,
+            1.059999942779541
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_dallas",
+      "action": "pickup",
+      "frame": 3,
+      "progress": 1.0,
+      "waistDrop": 0.18,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.20377689599990845,
+            -0.25651222467422485,
+            1.1507768630981445
+          ],
+          "wrist": [
+            0.39499998092651367,
+            -0.07500000298023224,
+            1.0299999713897705
+          ],
+          "hand": [
+            0.4399999976158142,
+            -0.07500000298023224,
+            1.0299999713897705
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.20377689599990845,
+            0.25651222467422485,
+            1.1507768630981445
+          ],
+          "wrist": [
+            0.39499998092651367,
+            0.07500000298023224,
+            1.0299999713897705
+          ],
+          "hand": [
+            0.4399999976158142,
+            0.07500000298023224,
+            1.0299999713897705
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_brett",
+      "action": "door",
+      "frame": 1,
+      "progress": 0.7,
+      "waistDrop": 0,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.2151516079902649,
+            -0.2499486207962036,
+            1.1570008993148804
+          ],
+          "wrist": [
+            0.43199998140335083,
+            -0.06400000303983688,
+            1.2070000171661377
+          ],
+          "hand": [
+            0.47699999809265137,
+            -0.06400000303983688,
+            1.2070000171661377
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.16042524576187134,
+            0.3068179488182068,
+            1.1416072845458984
+          ],
+          "wrist": [
+            0.36900001764297485,
+            0.10600000619888306,
+            1.1579999923706055
+          ],
+          "hand": [
+            0.414000004529953,
+            0.10600000619888306,
+            1.1579999923706055
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_brett",
+      "action": "door",
+      "frame": 3,
+      "progress": 1.0,
+      "waistDrop": 0,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.2457289844751358,
+            -0.21926827728748322,
+            1.1776853799819946
+          ],
+          "wrist": [
+            0.4649999737739563,
+            -0.03999999910593033,
+            1.2400000095367432
+          ],
+          "hand": [
+            0.5099999904632568,
+            -0.03999999910593033,
+            1.2400000095367432
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1664939522743225,
+            0.29957395792007446,
+            1.1417958736419678
+          ],
+          "wrist": [
+            0.375,
+            0.10000000149011612,
+            1.1699999570846558
+          ],
+          "hand": [
+            0.41999998688697815,
+            0.10000000149011612,
+            1.1699999570846558
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_brett",
+      "action": "pickup",
+      "frame": 1,
+      "progress": 0.7,
+      "waistDrop": 0.126,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1879706084728241,
+            -0.28434643149375916,
+            1.1477934122085571
+          ],
+          "wrist": [
+            0.3830000162124634,
+            -0.0885000079870224,
+            1.059999942779541
+          ],
+          "hand": [
+            0.42800000309944153,
+            -0.0885000079870224,
+            1.059999942779541
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1879706084728241,
+            0.28434643149375916,
+            1.1477934122085571
+          ],
+          "wrist": [
+            0.3830000162124634,
+            0.0885000079870224,
+            1.059999942779541
+          ],
+          "hand": [
+            0.42800000309944153,
+            0.0885000079870224,
+            1.059999942779541
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_brett",
+      "action": "pickup",
+      "frame": 3,
+      "progress": 1.0,
+      "waistDrop": 0.18,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.20377689599990845,
+            -0.25651222467422485,
+            1.1507768630981445
+          ],
+          "wrist": [
+            0.39499998092651367,
+            -0.07500000298023224,
+            1.0299999713897705
+          ],
+          "hand": [
+            0.4399999976158142,
+            -0.07500000298023224,
+            1.0299999713897705
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.20377689599990845,
+            0.25651222467422485,
+            1.1507768630981445
+          ],
+          "wrist": [
+            0.39499998092651367,
+            0.07500000298023224,
+            1.0299999713897705
+          ],
+          "hand": [
+            0.4399999976158142,
+            0.07500000298023224,
+            1.0299999713897705
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_parker",
+      "action": "door",
+      "frame": 1,
+      "progress": 0.7,
+      "waistDrop": 0,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.2151516079902649,
+            -0.2499486207962036,
+            1.1570008993148804
+          ],
+          "wrist": [
+            0.43199998140335083,
+            -0.06400000303983688,
+            1.2070000171661377
+          ],
+          "hand": [
+            0.47699999809265137,
+            -0.06400000303983688,
+            1.2070000171661377
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.16042524576187134,
+            0.3068179488182068,
+            1.1416072845458984
+          ],
+          "wrist": [
+            0.36900001764297485,
+            0.10600000619888306,
+            1.1579999923706055
+          ],
+          "hand": [
+            0.414000004529953,
+            0.10600000619888306,
+            1.1579999923706055
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_parker",
+      "action": "door",
+      "frame": 3,
+      "progress": 1.0,
+      "waistDrop": 0,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.2457289844751358,
+            -0.21926827728748322,
+            1.1776853799819946
+          ],
+          "wrist": [
+            0.4649999737739563,
+            -0.03999999910593033,
+            1.2400000095367432
+          ],
+          "hand": [
+            0.5099999904632568,
+            -0.03999999910593033,
+            1.2400000095367432
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1664939522743225,
+            0.29957395792007446,
+            1.1417958736419678
+          ],
+          "wrist": [
+            0.375,
+            0.10000000149011612,
+            1.1699999570846558
+          ],
+          "hand": [
+            0.41999998688697815,
+            0.10000000149011612,
+            1.1699999570846558
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_parker",
+      "action": "pickup",
+      "frame": 1,
+      "progress": 0.7,
+      "waistDrop": 0.126,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1879706084728241,
+            -0.28434643149375916,
+            1.1477934122085571
+          ],
+          "wrist": [
+            0.3830000162124634,
+            -0.0885000079870224,
+            1.059999942779541
+          ],
+          "hand": [
+            0.42800000309944153,
+            -0.0885000079870224,
+            1.059999942779541
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1879706084728241,
+            0.28434643149375916,
+            1.1477934122085571
+          ],
+          "wrist": [
+            0.3830000162124634,
+            0.0885000079870224,
+            1.059999942779541
+          ],
+          "hand": [
+            0.42800000309944153,
+            0.0885000079870224,
+            1.059999942779541
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_parker",
+      "action": "pickup",
+      "frame": 3,
+      "progress": 1.0,
+      "waistDrop": 0.18,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.20377689599990845,
+            -0.25651222467422485,
+            1.1507768630981445
+          ],
+          "wrist": [
+            0.39499998092651367,
+            -0.07500000298023224,
+            1.0299999713897705
+          ],
+          "hand": [
+            0.4399999976158142,
+            -0.07500000298023224,
+            1.0299999713897705
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.20377689599990845,
+            0.25651222467422485,
+            1.1507768630981445
+          ],
+          "wrist": [
+            0.39499998092651367,
+            0.07500000298023224,
+            1.0299999713897705
+          ],
+          "hand": [
+            0.4399999976158142,
+            0.07500000298023224,
+            1.0299999713897705
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_lambert",
+      "action": "door",
+      "frame": 1,
+      "progress": 0.7,
+      "waistDrop": 0,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.2151516079902649,
+            -0.2499486207962036,
+            1.1570008993148804
+          ],
+          "wrist": [
+            0.43199998140335083,
+            -0.06400000303983688,
+            1.2070000171661377
+          ],
+          "hand": [
+            0.47699999809265137,
+            -0.06400000303983688,
+            1.2070000171661377
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.16042524576187134,
+            0.3068179488182068,
+            1.1416072845458984
+          ],
+          "wrist": [
+            0.36900001764297485,
+            0.10600000619888306,
+            1.1579999923706055
+          ],
+          "hand": [
+            0.414000004529953,
+            0.10600000619888306,
+            1.1579999923706055
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_lambert",
+      "action": "door",
+      "frame": 3,
+      "progress": 1.0,
+      "waistDrop": 0,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.2457289844751358,
+            -0.21926827728748322,
+            1.1776853799819946
+          ],
+          "wrist": [
+            0.4649999737739563,
+            -0.03999999910593033,
+            1.2400000095367432
+          ],
+          "hand": [
+            0.5099999904632568,
+            -0.03999999910593033,
+            1.2400000095367432
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1664939522743225,
+            0.29957395792007446,
+            1.1417958736419678
+          ],
+          "wrist": [
+            0.375,
+            0.10000000149011612,
+            1.1699999570846558
+          ],
+          "hand": [
+            0.41999998688697815,
+            0.10000000149011612,
+            1.1699999570846558
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_lambert",
+      "action": "pickup",
+      "frame": 1,
+      "progress": 0.7,
+      "waistDrop": 0.126,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1879706084728241,
+            -0.28434643149375916,
+            1.1477934122085571
+          ],
+          "wrist": [
+            0.3830000162124634,
+            -0.0885000079870224,
+            1.059999942779541
+          ],
+          "hand": [
+            0.42800000309944153,
+            -0.0885000079870224,
+            1.059999942779541
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.1879706084728241,
+            0.28434643149375916,
+            1.1477934122085571
+          ],
+          "wrist": [
+            0.3830000162124634,
+            0.0885000079870224,
+            1.059999942779541
+          ],
+          "hand": [
+            0.42800000309944153,
+            0.0885000079870224,
+            1.059999942779541
+          ]
+        }
+      ],
+      "portableProps": false
+    },
+    {
+      "costume": "nostromo_lambert",
+      "action": "pickup",
+      "frame": 3,
+      "progress": 1.0,
+      "waistDrop": 0.18,
+      "arms": [
+        {
+          "side": -1,
+          "shoulder": [
+            0.05000000074505806,
+            -0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.20377689599990845,
+            -0.25651222467422485,
+            1.1507768630981445
+          ],
+          "wrist": [
+            0.39499998092651367,
+            -0.07500000298023224,
+            1.0299999713897705
+          ],
+          "hand": [
+            0.4399999976158142,
+            -0.07500000298023224,
+            1.0299999713897705
+          ]
+        },
+        {
+          "side": 1,
+          "shoulder": [
+            0.05000000074505806,
+            0.2150000035762787,
+            1.4049999713897705
+          ],
+          "elbow": [
+            0.20377689599990845,
+            0.25651222467422485,
+            1.1507768630981445
+          ],
+          "wrist": [
+            0.39499998092651367,
+            0.07500000298023224,
+            1.0299999713897705
+          ],
+          "hand": [
+            0.4399999976158142,
+            0.07500000298023224,
+            1.0299999713897705
+          ]
+        }
+      ],
+      "portableProps": false
+    }
+  ],
+  "runtime": {
+    "source": "prototype/civilian-contacts.mjs",
+    "render": "prototype/civilian-interactions.mjs",
+    "maxApproachPixels": 60,
+    "maxApproachTicks": 30,
+    "commitAge": 18,
+    "contactTicks": 42,
+    "imageLimitShared": 12,
+    "byteLimitShared": 16777216
+  },
+  "geometryChanges": "Portable props omitted from new contact renders only. Arms, trousers, torso, costume materials, camera and Cycles skin SSS reuse frozen sources. Frames 2/3/4 share a held contact pose.",
+  "limits": [
+    "Original game interpretation; no actor likeness or film fidelity certified.",
+    "Two-dimensional fingertip anchor uses rendered projection; no live 3D inverse kinematics.",
+    "Only the route to a reachable stand point is automated; no pathfinding or collision bypass.",
+    "Unreachable interactions retain their original immediate portable control.",
+    "Cache counters bound retained Image references, not browser or GPU memory."
+  ],
+  "sprites": [
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/door/east.webp",
+      "sha256": "d4f90f2a5f3d7d2919282e8b7a3f5eb2ba0ee11ee2d30a8f06f1f555a3ed72e8",
+      "bytes": 41536,
+      "dimensions": [
+        107,
+        479
+      ],
+      "decodedRgbaSha256": "9ca543a910b203a99e3e551b54ea88c170945df0ffa2a21ce50cd189a0c3e277",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "834c9bb05ab9615d72ca2e3dde8a47568fab4f75cbdc4b3d042b03a7a4a61732",
+          "alphaSha256": "19b6884d6d96744d81d752194d94815873a4418bf66c2f1632e11846c95b3f45",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "a2a1f6f786b11f30fa887ad1418aa1b6a7c9e688311be17eff41f7e15b2ec719",
+          "alphaSha256": "bf4ffbecc35a11be1efb51ee19efa2cbc7b243667de572f052a599fb574e2706",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "1dc3262e23d8560a22905c3c7e44f5811a2cc0736ff10b189b78f67509209828",
+          "alphaSha256": "a0aa18ee84da40e83d44d824a5fad49778d1422aca34850a4a5a1eb6a4f7bd92",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "1dc3262e23d8560a22905c3c7e44f5811a2cc0736ff10b189b78f67509209828",
+          "alphaSha256": "a0aa18ee84da40e83d44d824a5fad49778d1422aca34850a4a5a1eb6a4f7bd92",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "1dc3262e23d8560a22905c3c7e44f5811a2cc0736ff10b189b78f67509209828",
+          "alphaSha256": "a0aa18ee84da40e83d44d824a5fad49778d1422aca34850a4a5a1eb6a4f7bd92",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "a2a1f6f786b11f30fa887ad1418aa1b6a7c9e688311be17eff41f7e15b2ec719",
+          "alphaSha256": "bf4ffbecc35a11be1efb51ee19efa2cbc7b243667de572f052a599fb574e2706",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "834c9bb05ab9615d72ca2e3dde8a47568fab4f75cbdc4b3d042b03a7a4a61732",
+          "alphaSha256": "19b6884d6d96744d81d752194d94815873a4418bf66c2f1632e11846c95b3f45",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/door/southeast.webp",
+      "sha256": "a27ec3c900b50580bc0fc8577f546969a27e07ab7d0e886bba3cb2ef58f53588",
+      "bytes": 42428,
+      "dimensions": [
+        97,
+        451
+      ],
+      "decodedRgbaSha256": "3f4239b2d2063781dbefb790005074276fda8263754a77afeae3b1f614d81018",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "c402848b981ed7bc5d1514aaa19193051fc2ad9ff88943e539791467a8c7c47d",
+          "alphaSha256": "a9a5391b48abae6d0874bc74c17fcaba977408c7d83e97c73725ab33746b4c90",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "0a57baef71c912e8b8c93d72274e67a3b891809f0f89fdb8712c998f8fa6951f",
+          "alphaSha256": "02051dad2f646e513752a2136b8690fdf1973e34e5785a44301f04c554a14606",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "e57e3f0e0fe293289940c11dbd90a3422a262d69e778351175e1ddda13e6bfe0",
+          "alphaSha256": "29571429e41b924518fa96645632c95665d05fc99201301fb4b9d9e80adf6229",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "e57e3f0e0fe293289940c11dbd90a3422a262d69e778351175e1ddda13e6bfe0",
+          "alphaSha256": "29571429e41b924518fa96645632c95665d05fc99201301fb4b9d9e80adf6229",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "e57e3f0e0fe293289940c11dbd90a3422a262d69e778351175e1ddda13e6bfe0",
+          "alphaSha256": "29571429e41b924518fa96645632c95665d05fc99201301fb4b9d9e80adf6229",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "0a57baef71c912e8b8c93d72274e67a3b891809f0f89fdb8712c998f8fa6951f",
+          "alphaSha256": "02051dad2f646e513752a2136b8690fdf1973e34e5785a44301f04c554a14606",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "c402848b981ed7bc5d1514aaa19193051fc2ad9ff88943e539791467a8c7c47d",
+          "alphaSha256": "a9a5391b48abae6d0874bc74c17fcaba977408c7d83e97c73725ab33746b4c90",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/door/south.webp",
+      "sha256": "748adbcde907b33999e7193f5fe20a111c34998ea6a31f616046b2d0e2a245be",
+      "bytes": 44086,
+      "dimensions": [
+        118,
+        415
+      ],
+      "decodedRgbaSha256": "69d777c04703429113a4985e6c58c52085ffdc5739092e1fe8b5c5ae797b00bd",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "bd3ba1793536f42cd5ca4bf2125e32503833fe7d26de9668a8be38ef8bf1e4c7",
+          "alphaSha256": "5459271929bef32df29515df45c79305ac0430d07dff19e32a4a808b005ff16b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "02713a68576a55a38d4bf2e457e5b281f8233ba53b80273f9bd214bb8bf9a012",
+          "alphaSha256": "e9118d85193108d72116a837c262345e4a40940c7253fb734d8ae19dbd51050a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "d1f233b2fd9815d4ff820c001138df6c8dea8f5ad4bd7b914480cd63afcdaf0e",
+          "alphaSha256": "f0808351a525c1cc2d006733a22ce15d9ba57a227b2084081782fd7f28d19001",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "d1f233b2fd9815d4ff820c001138df6c8dea8f5ad4bd7b914480cd63afcdaf0e",
+          "alphaSha256": "f0808351a525c1cc2d006733a22ce15d9ba57a227b2084081782fd7f28d19001",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "d1f233b2fd9815d4ff820c001138df6c8dea8f5ad4bd7b914480cd63afcdaf0e",
+          "alphaSha256": "f0808351a525c1cc2d006733a22ce15d9ba57a227b2084081782fd7f28d19001",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "02713a68576a55a38d4bf2e457e5b281f8233ba53b80273f9bd214bb8bf9a012",
+          "alphaSha256": "e9118d85193108d72116a837c262345e4a40940c7253fb734d8ae19dbd51050a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "bd3ba1793536f42cd5ca4bf2125e32503833fe7d26de9668a8be38ef8bf1e4c7",
+          "alphaSha256": "5459271929bef32df29515df45c79305ac0430d07dff19e32a4a808b005ff16b",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/door/southwest.webp",
+      "sha256": "91f1e37b111f99f393fd33e92c73fd0559b8071aaa048d02bfeff4c6079c2a95",
+      "bytes": 43134,
+      "dimensions": [
+        100,
+        459
+      ],
+      "decodedRgbaSha256": "eec657cd1d0e63e1f2a5a645ff12c8c199844fc16e9e2e34ea12c751f464414f",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "bb94172cfaf9e6c5b9a534304e6aded6db4805d2f800eda7ea5ca48c00256738",
+          "alphaSha256": "075c6b1b89dc3b5684580fbd4bf664c6135e3b91d1b94953d50709e950d79130",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "11ac15e6cf326c444dc4c0cebbecb8a934cfe77e6291d33137cd6e452ddcad44",
+          "alphaSha256": "7b4b4cf53a4d499a11354e2f4ecd2af627327632a9314468f1684649e3627167",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "ac9a0ec3f9ddbeaf1985cab386f748cfe438ba0b3b0524245ba4ca10f5086046",
+          "alphaSha256": "fef7e2fadc4e5e5052e35cdba0b7951b21d1ee0b0a4fd06a8a3211cd2cc33784",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "ac9a0ec3f9ddbeaf1985cab386f748cfe438ba0b3b0524245ba4ca10f5086046",
+          "alphaSha256": "fef7e2fadc4e5e5052e35cdba0b7951b21d1ee0b0a4fd06a8a3211cd2cc33784",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "ac9a0ec3f9ddbeaf1985cab386f748cfe438ba0b3b0524245ba4ca10f5086046",
+          "alphaSha256": "fef7e2fadc4e5e5052e35cdba0b7951b21d1ee0b0a4fd06a8a3211cd2cc33784",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "11ac15e6cf326c444dc4c0cebbecb8a934cfe77e6291d33137cd6e452ddcad44",
+          "alphaSha256": "7b4b4cf53a4d499a11354e2f4ecd2af627327632a9314468f1684649e3627167",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "bb94172cfaf9e6c5b9a534304e6aded6db4805d2f800eda7ea5ca48c00256738",
+          "alphaSha256": "075c6b1b89dc3b5684580fbd4bf664c6135e3b91d1b94953d50709e950d79130",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/door/west.webp",
+      "sha256": "77ac7069ccde1cf59e0801a65b4369ff7e6165fb3d02ffb2ae8b8adacc971e73",
+      "bytes": 41418,
+      "dimensions": [
+        107,
+        478
+      ],
+      "decodedRgbaSha256": "86d0f305984265abd9ff35bc087942bdb857030ee5d2f589cc20b30204a9d65c",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "34e80010f1096b9576cec07dcd007608b1d3fc2657dd5df16c05dfb00abbae08",
+          "alphaSha256": "2910c61f0785c7e7d54305bba25915f2fd3a0c9429024e42eb3afebde6a8baaf",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "c99be927b7d1cd49d1b643f2758cb591cc8fcfab422b8ebf9f763a933765a483",
+          "alphaSha256": "76791c1cb85abdadba5d24539c868242e1b18baa239b08af9c38eb65c22d757e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "54bcbe4b2137f801c9f621b2a0cbf385fdcff58410e607ba68343f73a83a1d95",
+          "alphaSha256": "ca36f6041faf1899c14bbe48a2c481c99a29f3e5c6207ba4308e3454dad25d88",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "54bcbe4b2137f801c9f621b2a0cbf385fdcff58410e607ba68343f73a83a1d95",
+          "alphaSha256": "ca36f6041faf1899c14bbe48a2c481c99a29f3e5c6207ba4308e3454dad25d88",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "54bcbe4b2137f801c9f621b2a0cbf385fdcff58410e607ba68343f73a83a1d95",
+          "alphaSha256": "ca36f6041faf1899c14bbe48a2c481c99a29f3e5c6207ba4308e3454dad25d88",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "c99be927b7d1cd49d1b643f2758cb591cc8fcfab422b8ebf9f763a933765a483",
+          "alphaSha256": "76791c1cb85abdadba5d24539c868242e1b18baa239b08af9c38eb65c22d757e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "34e80010f1096b9576cec07dcd007608b1d3fc2657dd5df16c05dfb00abbae08",
+          "alphaSha256": "2910c61f0785c7e7d54305bba25915f2fd3a0c9429024e42eb3afebde6a8baaf",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/door/northwest.webp",
+      "sha256": "aee25e96dd1f458b4d3d20c020682424cab56370baad3195e9a5879a9ac0c041",
+      "bytes": 44064,
+      "dimensions": [
+        96,
+        475
+      ],
+      "decodedRgbaSha256": "da1d51da8746f65004830154d98d0afa7cffcc89115a33ef6e8b82bb4f9cc062",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "83d9306dc8779b28b3a18e775391ad2beb0c0000f5dc58d6319237ade9f33e05",
+          "alphaSha256": "2969143338c468787a5028d4c708b04409e6eedcb00bd4f34e917d974b4ce327",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "511ead016a1c88b19d7582560d6154127ba534f14f94bd706a24412495e25b82",
+          "alphaSha256": "16c19b8b52e752d2f8ea76d3ea0ed4ce0c059273d64d85c98c28cdd940459fd4",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "72679234a220f9b1d09ace14b1ee93b61ad59930f700f285004d884ebf27f6f1",
+          "alphaSha256": "28dd4c18367d4deca580594a47ff0e995a1d87c0b644dfbed996f44eff87f5ce",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "72679234a220f9b1d09ace14b1ee93b61ad59930f700f285004d884ebf27f6f1",
+          "alphaSha256": "28dd4c18367d4deca580594a47ff0e995a1d87c0b644dfbed996f44eff87f5ce",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "72679234a220f9b1d09ace14b1ee93b61ad59930f700f285004d884ebf27f6f1",
+          "alphaSha256": "28dd4c18367d4deca580594a47ff0e995a1d87c0b644dfbed996f44eff87f5ce",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "511ead016a1c88b19d7582560d6154127ba534f14f94bd706a24412495e25b82",
+          "alphaSha256": "16c19b8b52e752d2f8ea76d3ea0ed4ce0c059273d64d85c98c28cdd940459fd4",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "83d9306dc8779b28b3a18e775391ad2beb0c0000f5dc58d6319237ade9f33e05",
+          "alphaSha256": "2969143338c468787a5028d4c708b04409e6eedcb00bd4f34e917d974b4ce327",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/door/north.webp",
+      "sha256": "975b41ee9db50e2ca5496bb1a4d5883e2ce07accd8fa68f4f138814c87da584b",
+      "bytes": 44106,
+      "dimensions": [
+        118,
+        472
+      ],
+      "decodedRgbaSha256": "966a805f995ff98d33a66765b16474a95053908483fc1151dce5500735c470a4",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "f6df9fbc3d3db6293544dad4c1fb531f09038781546b78b6700bfcc46a4385c0",
+          "alphaSha256": "05d19cb63c8d8e779608b826d6c2f205acafaf244e266c153e97b8e262cecce8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "ab66fba8ee96915c6d9b3d94386e22de25deb17b84aef1ecec00ab3533e7a621",
+          "alphaSha256": "3ce730c693819cb6d50cc1e7ae6a09ec03ae9cdfcc33cc859cd89d7907eb1f9c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "969d973519cfd9699c09c882744145c6eda7a6b53431e8dccf5b666b7539f32a",
+          "alphaSha256": "691e9ff5f0a32daa21f3e419731ae082d8f5ffa569d247c1f2416385bb0402f5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "969d973519cfd9699c09c882744145c6eda7a6b53431e8dccf5b666b7539f32a",
+          "alphaSha256": "691e9ff5f0a32daa21f3e419731ae082d8f5ffa569d247c1f2416385bb0402f5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "969d973519cfd9699c09c882744145c6eda7a6b53431e8dccf5b666b7539f32a",
+          "alphaSha256": "691e9ff5f0a32daa21f3e419731ae082d8f5ffa569d247c1f2416385bb0402f5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "ab66fba8ee96915c6d9b3d94386e22de25deb17b84aef1ecec00ab3533e7a621",
+          "alphaSha256": "3ce730c693819cb6d50cc1e7ae6a09ec03ae9cdfcc33cc859cd89d7907eb1f9c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "f6df9fbc3d3db6293544dad4c1fb531f09038781546b78b6700bfcc46a4385c0",
+          "alphaSha256": "05d19cb63c8d8e779608b826d6c2f205acafaf244e266c153e97b8e262cecce8",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/door/northeast.webp",
+      "sha256": "ccf85797675a360445fe3e84c13e02a071ebbb215a89d4bc6563f3e375796b4e",
+      "bytes": 41544,
+      "dimensions": [
+        100,
+        481
+      ],
+      "decodedRgbaSha256": "9cde2b99958d3680c34e9fc82f19691db117666f9a7efecd48046099d26c78c0",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "f6ffdc382b8ea3fe3cbaf9b8ca38432d296f08cd1989a5566595c049012b9bdd",
+          "alphaSha256": "a300cddd110bb7b15539d8c859675ebf195e146d17802d99bc4378e85b0de9bd",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "3fd9fe85811f9f6dddb3ccbdf5853b6f33a1341533936de017e1fb6daf233bf9",
+          "alphaSha256": "1420915f87e165d41b0053f28f8ed76ffc2edb839a777a6692f81c521afdf42c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "92a46447f7f73d7e0e19460860a323a9b7a65be1c9ade623a0dd81064d64ed0a",
+          "alphaSha256": "2fa7feaf6b6c2314411022d66fbe28f2c3de7ea716134888d61bec21d466a58f",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "92a46447f7f73d7e0e19460860a323a9b7a65be1c9ade623a0dd81064d64ed0a",
+          "alphaSha256": "2fa7feaf6b6c2314411022d66fbe28f2c3de7ea716134888d61bec21d466a58f",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "92a46447f7f73d7e0e19460860a323a9b7a65be1c9ade623a0dd81064d64ed0a",
+          "alphaSha256": "2fa7feaf6b6c2314411022d66fbe28f2c3de7ea716134888d61bec21d466a58f",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "3fd9fe85811f9f6dddb3ccbdf5853b6f33a1341533936de017e1fb6daf233bf9",
+          "alphaSha256": "1420915f87e165d41b0053f28f8ed76ffc2edb839a777a6692f81c521afdf42c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "f6ffdc382b8ea3fe3cbaf9b8ca38432d296f08cd1989a5566595c049012b9bdd",
+          "alphaSha256": "a300cddd110bb7b15539d8c859675ebf195e146d17802d99bc4378e85b0de9bd",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/pickup/east.webp",
+      "sha256": "db2f4f2f4e60de8bac392e8e78872c4644723a8d3c3ef851fd8d54e4189c79d4",
+      "bytes": 43046,
+      "dimensions": [
+        113,
+        452
+      ],
+      "decodedRgbaSha256": "8b6ea8b465d9b246765cafd7745559dfcfc3c59bcbfd066bb9c8018ea3990af7",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "ff0dc9c45b21ce86db7e36ed6a77b1b913ba50d13a03eb09ff218e6f82a1a910",
+          "alphaSha256": "19b6884d6d96744d81d752194d94815873a4418bf66c2f1632e11846c95b3f45",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "109ba9a8f5599779418d206424104987b948533fee83f71b710e3d49d47b9856",
+          "alphaSha256": "8b77f8bcaa960513f6afa641fd1a2510cb9bffbcb20900a55d06de6ff01b992a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "fadc98730a0325a288fd79c8ba84cb7b4eb544333dd8c583193d360db9297c48",
+          "alphaSha256": "23d83d6d017f73b98fa63b1c7a0777c5aadfc6709a502d71014b75d2c7b6ee86",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "fadc98730a0325a288fd79c8ba84cb7b4eb544333dd8c583193d360db9297c48",
+          "alphaSha256": "23d83d6d017f73b98fa63b1c7a0777c5aadfc6709a502d71014b75d2c7b6ee86",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "fadc98730a0325a288fd79c8ba84cb7b4eb544333dd8c583193d360db9297c48",
+          "alphaSha256": "23d83d6d017f73b98fa63b1c7a0777c5aadfc6709a502d71014b75d2c7b6ee86",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "109ba9a8f5599779418d206424104987b948533fee83f71b710e3d49d47b9856",
+          "alphaSha256": "8b77f8bcaa960513f6afa641fd1a2510cb9bffbcb20900a55d06de6ff01b992a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "ff0dc9c45b21ce86db7e36ed6a77b1b913ba50d13a03eb09ff218e6f82a1a910",
+          "alphaSha256": "19b6884d6d96744d81d752194d94815873a4418bf66c2f1632e11846c95b3f45",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/pickup/southeast.webp",
+      "sha256": "9e57f069a41c19989680ce3a6b9a53178815a42b54de8e288d4b7493b150ef5c",
+      "bytes": 40462,
+      "dimensions": [
+        109,
+        394
+      ],
+      "decodedRgbaSha256": "c94f9b1d89d6ee532f486159fbcde95eb773639f0081ae7ea3572d0853e697c2",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "c2319cdcfd597a0ad2a230e4875b3fb9ee28b17b775b1c4746702344e2759ea4",
+          "alphaSha256": "a9a5391b48abae6d0874bc74c17fcaba977408c7d83e97c73725ab33746b4c90",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "36fefa1776232a550294c0b180eaba1c025b8edb52158201bbc0a35cd3c20677",
+          "alphaSha256": "7fa0cb282dae6d18fa0fb06248904dc5377e81fd4d849d90efc4e2f92af569ca",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "dae73f64f1576c558c9d1c605d5ab720833362fad1a337f60b076a96b71365c2",
+          "alphaSha256": "f5a9ac0f5f4e1b181503ffb7a09a9dedc1169d11dfdf6f0bb749c38e33894ff1",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "dae73f64f1576c558c9d1c605d5ab720833362fad1a337f60b076a96b71365c2",
+          "alphaSha256": "f5a9ac0f5f4e1b181503ffb7a09a9dedc1169d11dfdf6f0bb749c38e33894ff1",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "dae73f64f1576c558c9d1c605d5ab720833362fad1a337f60b076a96b71365c2",
+          "alphaSha256": "f5a9ac0f5f4e1b181503ffb7a09a9dedc1169d11dfdf6f0bb749c38e33894ff1",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "36fefa1776232a550294c0b180eaba1c025b8edb52158201bbc0a35cd3c20677",
+          "alphaSha256": "7fa0cb282dae6d18fa0fb06248904dc5377e81fd4d849d90efc4e2f92af569ca",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "c2319cdcfd597a0ad2a230e4875b3fb9ee28b17b775b1c4746702344e2759ea4",
+          "alphaSha256": "a9a5391b48abae6d0874bc74c17fcaba977408c7d83e97c73725ab33746b4c90",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/pickup/south.webp",
+      "sha256": "d4c8f810a8ebfb2f97a86f524d7f56d1b9bfa2f8c1bb6aed9784dbc4f6fb949f",
+      "bytes": 38344,
+      "dimensions": [
+        118,
+        335
+      ],
+      "decodedRgbaSha256": "f2d5031e9ed6baac5aa564a5e3e784fa0fcd17935f8a33f7769f39a9f3a0edee",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "6f492e7b4435390ace0f9c8132faf3c18c5163516e20b551ffdd550d2d0957ff",
+          "alphaSha256": "5459271929bef32df29515df45c79305ac0430d07dff19e32a4a808b005ff16b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "2a6a9f1da1afa96cd0aafd1558eada71ccb2a805e097ba3addc68a22e3a4e95a",
+          "alphaSha256": "d3b7a9d31ec820fbf67fe5e46fbce3dc074cf30603284eb23ade397506c71397",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "cd11da5abeee1f68a2947579d7c7e4afc7a169a8236d1b25d211dfadf1171615",
+          "alphaSha256": "57eb73d0e15af39945c03621e8754989bbb758c0bceacd00c87e54dec879ade8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "cd11da5abeee1f68a2947579d7c7e4afc7a169a8236d1b25d211dfadf1171615",
+          "alphaSha256": "57eb73d0e15af39945c03621e8754989bbb758c0bceacd00c87e54dec879ade8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "cd11da5abeee1f68a2947579d7c7e4afc7a169a8236d1b25d211dfadf1171615",
+          "alphaSha256": "57eb73d0e15af39945c03621e8754989bbb758c0bceacd00c87e54dec879ade8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "2a6a9f1da1afa96cd0aafd1558eada71ccb2a805e097ba3addc68a22e3a4e95a",
+          "alphaSha256": "d3b7a9d31ec820fbf67fe5e46fbce3dc074cf30603284eb23ade397506c71397",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "6f492e7b4435390ace0f9c8132faf3c18c5163516e20b551ffdd550d2d0957ff",
+          "alphaSha256": "5459271929bef32df29515df45c79305ac0430d07dff19e32a4a808b005ff16b",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/pickup/southwest.webp",
+      "sha256": "6aba931936373a30876852056369b47bb2b158fa5f9197966c26d8177bd0cf18",
+      "bytes": 40716,
+      "dimensions": [
+        106,
+        403
+      ],
+      "decodedRgbaSha256": "dedd1a4d21c2a363f139bb56ed03363d0a25142489d152c9beefe16604d143e8",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "d62c946a300586aea94f6c28aa9a39d60da68ff151938180354358a8ba5d6ee9",
+          "alphaSha256": "075c6b1b89dc3b5684580fbd4bf664c6135e3b91d1b94953d50709e950d79130",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "0579665d751b518caf3fdfad0e469069031ca29fe2bccaf2c4d4c23d1c3318db",
+          "alphaSha256": "d4b1906950826fff97406a003f86ab47bec62c1ad473f63f979dc008283fe281",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "7092458dd7a57f5effa93fd83b21cdf162502a8b929fcdd0e9ce839c8ef97ae5",
+          "alphaSha256": "61ddc6b1b1cefd6ff29bc334378a0e7291fb0ce6ec718a5784d842b94c0ee7df",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "7092458dd7a57f5effa93fd83b21cdf162502a8b929fcdd0e9ce839c8ef97ae5",
+          "alphaSha256": "61ddc6b1b1cefd6ff29bc334378a0e7291fb0ce6ec718a5784d842b94c0ee7df",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "7092458dd7a57f5effa93fd83b21cdf162502a8b929fcdd0e9ce839c8ef97ae5",
+          "alphaSha256": "61ddc6b1b1cefd6ff29bc334378a0e7291fb0ce6ec718a5784d842b94c0ee7df",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "0579665d751b518caf3fdfad0e469069031ca29fe2bccaf2c4d4c23d1c3318db",
+          "alphaSha256": "d4b1906950826fff97406a003f86ab47bec62c1ad473f63f979dc008283fe281",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "d62c946a300586aea94f6c28aa9a39d60da68ff151938180354358a8ba5d6ee9",
+          "alphaSha256": "075c6b1b89dc3b5684580fbd4bf664c6135e3b91d1b94953d50709e950d79130",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/pickup/west.webp",
+      "sha256": "87a8d8152fc561351eb3a130650bf2260b7850a583eca2577d27c3910b93c737",
+      "bytes": 42992,
+      "dimensions": [
+        113,
+        451
+      ],
+      "decodedRgbaSha256": "d884f733919806878174c07f3adcab80a3c893e9291edf420278e4a639088b9e",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "38d7bd5665ba8032a715d01dc17072f162ce1b99d7a0512ad8c8df6de8ff3b73",
+          "alphaSha256": "2910c61f0785c7e7d54305bba25915f2fd3a0c9429024e42eb3afebde6a8baaf",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "a8b386579c59ec58c0b85b00c93647d68623af7b7adda0cbc6c7216408d864bd",
+          "alphaSha256": "f20de57d564c8c7a6c3c318e8ab1696257150dbf7378e1cd3edb8c6553669468",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "c4260c357e7f7000fb38a25d2c4e4a58cc93d8ca9aada4d33a011e22b684414e",
+          "alphaSha256": "5401bbb57e1768d7ecd65a5686e0c90bedab263c4a95e3de59e1de80a6ac020e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "c4260c357e7f7000fb38a25d2c4e4a58cc93d8ca9aada4d33a011e22b684414e",
+          "alphaSha256": "5401bbb57e1768d7ecd65a5686e0c90bedab263c4a95e3de59e1de80a6ac020e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "c4260c357e7f7000fb38a25d2c4e4a58cc93d8ca9aada4d33a011e22b684414e",
+          "alphaSha256": "5401bbb57e1768d7ecd65a5686e0c90bedab263c4a95e3de59e1de80a6ac020e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "a8b386579c59ec58c0b85b00c93647d68623af7b7adda0cbc6c7216408d864bd",
+          "alphaSha256": "f20de57d564c8c7a6c3c318e8ab1696257150dbf7378e1cd3edb8c6553669468",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "38d7bd5665ba8032a715d01dc17072f162ce1b99d7a0512ad8c8df6de8ff3b73",
+          "alphaSha256": "2910c61f0785c7e7d54305bba25915f2fd3a0c9429024e42eb3afebde6a8baaf",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/pickup/northwest.webp",
+      "sha256": "67b08672633a803cd24c5a39b8d88e9a2923b6dbd25f0073e4f152c2a74a494b",
+      "bytes": 46246,
+      "dimensions": [
+        109,
+        505
+      ],
+      "decodedRgbaSha256": "c8f2e4f2fc2d148af95f987267b0dbab4b686b27fe51aafd5570402473b48e85",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "83fece1a14ee2eb9fced4159a770ce5f0fcf4f932ec43c038fa9180d1f75ddc6",
+          "alphaSha256": "2969143338c468787a5028d4c708b04409e6eedcb00bd4f34e917d974b4ce327",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "cf8977dec7cd2694d23fe2e78c5c1c656b3007b4503beae5fe2437783e3f77fd",
+          "alphaSha256": "ea150b9cdd1afe00793afea8e392a5d2981c3c65fd7b01491750ea337f55f64a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "2c526a663caf0ee14e8c995856c735289c9dbdd8e59345be66481d47dab05cfa",
+          "alphaSha256": "2bf52ccdf9ac1ca6b69b6a84da65dce21be5126be5cc566c9838640a04a3ce0b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "2c526a663caf0ee14e8c995856c735289c9dbdd8e59345be66481d47dab05cfa",
+          "alphaSha256": "2bf52ccdf9ac1ca6b69b6a84da65dce21be5126be5cc566c9838640a04a3ce0b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "2c526a663caf0ee14e8c995856c735289c9dbdd8e59345be66481d47dab05cfa",
+          "alphaSha256": "2bf52ccdf9ac1ca6b69b6a84da65dce21be5126be5cc566c9838640a04a3ce0b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "cf8977dec7cd2694d23fe2e78c5c1c656b3007b4503beae5fe2437783e3f77fd",
+          "alphaSha256": "ea150b9cdd1afe00793afea8e392a5d2981c3c65fd7b01491750ea337f55f64a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "83fece1a14ee2eb9fced4159a770ce5f0fcf4f932ec43c038fa9180d1f75ddc6",
+          "alphaSha256": "2969143338c468787a5028d4c708b04409e6eedcb00bd4f34e917d974b4ce327",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/pickup/north.webp",
+      "sha256": "df17a48140b7d6222ad73c200b8c56cda02ebee46532751552ecbe1d8be6dad7",
+      "bytes": 48508,
+      "dimensions": [
+        118,
+        504
+      ],
+      "decodedRgbaSha256": "6a1eddea977d2adf5d02bd59f80110d247b327c36e1f81e79ba691aac4df11b8",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "7196ecaa526a18d172215a01c33416993ad8f2f0ea5e774104e7cb031f0bbb55",
+          "alphaSha256": "05d19cb63c8d8e779608b826d6c2f205acafaf244e266c153e97b8e262cecce8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "a0f697b81503f93a3386cc12733c275b709d2a5dbf704c12c5d4742c405e312f",
+          "alphaSha256": "ed6b7324979fdeaa073214c04c8778f0cffd2945e43bfa2cdcfa08dcfb7f78dc",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "c1afb3c08c7ca55cfcdb9c5496065bcdae0a8e5db3ead6a55a58a8a3fdac3d5c",
+          "alphaSha256": "de5bbe69cf6c431174b5ad4fc88138a5d67e9a035546f2581c90ef92c02fdbd1",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "c1afb3c08c7ca55cfcdb9c5496065bcdae0a8e5db3ead6a55a58a8a3fdac3d5c",
+          "alphaSha256": "de5bbe69cf6c431174b5ad4fc88138a5d67e9a035546f2581c90ef92c02fdbd1",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "c1afb3c08c7ca55cfcdb9c5496065bcdae0a8e5db3ead6a55a58a8a3fdac3d5c",
+          "alphaSha256": "de5bbe69cf6c431174b5ad4fc88138a5d67e9a035546f2581c90ef92c02fdbd1",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "a0f697b81503f93a3386cc12733c275b709d2a5dbf704c12c5d4742c405e312f",
+          "alphaSha256": "ed6b7324979fdeaa073214c04c8778f0cffd2945e43bfa2cdcfa08dcfb7f78dc",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "7196ecaa526a18d172215a01c33416993ad8f2f0ea5e774104e7cb031f0bbb55",
+          "alphaSha256": "05d19cb63c8d8e779608b826d6c2f205acafaf244e266c153e97b8e262cecce8",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_dallas/pickup/northeast.webp",
+      "sha256": "72d132dbe9c0ffc013e6b3108a45a8d15fb7c292abddf65072579d2a26708942",
+      "bytes": 48306,
+      "dimensions": [
+        106,
+        513
+      ],
+      "decodedRgbaSha256": "65efed93afc34cf1804303024f9e090db937d1ea2dba5dfb8579b69be3da29e2",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "e04cbdd9bc411472a22678f3c1364ed8ea2cf33a9b8ade70c6359d3f765ba363",
+          "alphaSha256": "a300cddd110bb7b15539d8c859675ebf195e146d17802d99bc4378e85b0de9bd",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "83fe98aeed855640404002901028fa2616142914a4717926c566232331b880d1",
+          "alphaSha256": "93aed0849cd22d3fa7a85afa3e8dded02b22ac9b9fcea3c593571effe844ad3c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "6c2bb825d10ed0ea05948318cb841a90143140a17a1ccb8fbe51d72e8ab7ca2f",
+          "alphaSha256": "6e63d3ea96e5fbb555c4277cc76d1fcbe93d9d78afc47bcbdabdf769dbd51c7e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "6c2bb825d10ed0ea05948318cb841a90143140a17a1ccb8fbe51d72e8ab7ca2f",
+          "alphaSha256": "6e63d3ea96e5fbb555c4277cc76d1fcbe93d9d78afc47bcbdabdf769dbd51c7e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "6c2bb825d10ed0ea05948318cb841a90143140a17a1ccb8fbe51d72e8ab7ca2f",
+          "alphaSha256": "6e63d3ea96e5fbb555c4277cc76d1fcbe93d9d78afc47bcbdabdf769dbd51c7e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "83fe98aeed855640404002901028fa2616142914a4717926c566232331b880d1",
+          "alphaSha256": "93aed0849cd22d3fa7a85afa3e8dded02b22ac9b9fcea3c593571effe844ad3c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "e04cbdd9bc411472a22678f3c1364ed8ea2cf33a9b8ade70c6359d3f765ba363",
+          "alphaSha256": "a300cddd110bb7b15539d8c859675ebf195e146d17802d99bc4378e85b0de9bd",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/door/east.webp",
+      "sha256": "8b71e8a84c479161fb2d325f65e96d21f90bde8804166729fa0ec3af2f298d1f",
+      "bytes": 41342,
+      "dimensions": [
+        107,
+        479
+      ],
+      "decodedRgbaSha256": "70d07e5514b3b6b098c07b45626f53b0d16b521c880b77fc46184fd59f110112",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "b08035882184799f96c60ce7d7af2ee3e9e1f9400706327abf02ba6008cf2bfd",
+          "alphaSha256": "707658d46a306e91b20dc3642b20bee5db3932cb64b5cfc4922bf22e0043af71",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "31a16e035f8b2b160ee7577e360b65ae0a862cc777c3bcc0f0a889b43367a9bb",
+          "alphaSha256": "d5aa7903c24340a1af1716012e5b6eaf2eef2096dbd6d04322bd0d2c15632383",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "39b21c03c30909f58bfd3e672042aaca0680ab83611a1f1a668dbde9adb654e3",
+          "alphaSha256": "8e78016b49071cd734bc2aa97a0dfa9eb11c188409b567db98b6c262db660f88",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "39b21c03c30909f58bfd3e672042aaca0680ab83611a1f1a668dbde9adb654e3",
+          "alphaSha256": "8e78016b49071cd734bc2aa97a0dfa9eb11c188409b567db98b6c262db660f88",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "39b21c03c30909f58bfd3e672042aaca0680ab83611a1f1a668dbde9adb654e3",
+          "alphaSha256": "8e78016b49071cd734bc2aa97a0dfa9eb11c188409b567db98b6c262db660f88",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "31a16e035f8b2b160ee7577e360b65ae0a862cc777c3bcc0f0a889b43367a9bb",
+          "alphaSha256": "d5aa7903c24340a1af1716012e5b6eaf2eef2096dbd6d04322bd0d2c15632383",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "b08035882184799f96c60ce7d7af2ee3e9e1f9400706327abf02ba6008cf2bfd",
+          "alphaSha256": "707658d46a306e91b20dc3642b20bee5db3932cb64b5cfc4922bf22e0043af71",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/door/southeast.webp",
+      "sha256": "8eccaf8a6c9c8b4ab0f0e116cce4724faf85a47d9d0c58a32f3b101be5c9fceb",
+      "bytes": 41966,
+      "dimensions": [
+        97,
+        460
+      ],
+      "decodedRgbaSha256": "05e51e543bc7a217edb1ef6fb0805ce4494290bb3655cabaae6e26abc4064c8a",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "0490d1386fdffa8573a0bd9e979c0f15ab38d6e2844de5f8958ee06c0cfa2bfc",
+          "alphaSha256": "41abf3067cf29b7e3eccd13b3cee2206d9a275d8bdce88fca169250d14307f55",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "90344b60ebb194d69dec1ec35bca88e6456056627030226ec97668edc98f1249",
+          "alphaSha256": "f444d5264d70b6d1fece709722d4a43e35dff975ceba27315d9a353d31071ae2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "2d4471dcbd55f7f0885a6c8a5fac7611ac5efd58bd12b94616621be1a91d075d",
+          "alphaSha256": "af2df7e8480314de30042766b59f6f4b3957e8733ebe886e9ec9905e2c8dc49e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "2d4471dcbd55f7f0885a6c8a5fac7611ac5efd58bd12b94616621be1a91d075d",
+          "alphaSha256": "af2df7e8480314de30042766b59f6f4b3957e8733ebe886e9ec9905e2c8dc49e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "2d4471dcbd55f7f0885a6c8a5fac7611ac5efd58bd12b94616621be1a91d075d",
+          "alphaSha256": "af2df7e8480314de30042766b59f6f4b3957e8733ebe886e9ec9905e2c8dc49e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "90344b60ebb194d69dec1ec35bca88e6456056627030226ec97668edc98f1249",
+          "alphaSha256": "f444d5264d70b6d1fece709722d4a43e35dff975ceba27315d9a353d31071ae2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "0490d1386fdffa8573a0bd9e979c0f15ab38d6e2844de5f8958ee06c0cfa2bfc",
+          "alphaSha256": "41abf3067cf29b7e3eccd13b3cee2206d9a275d8bdce88fca169250d14307f55",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/door/south.webp",
+      "sha256": "5bc8352bdd782a517de9c042a4129f49607d0757a5df91cc0f4cecd782749d81",
+      "bytes": 42726,
+      "dimensions": [
+        118,
+        426
+      ],
+      "decodedRgbaSha256": "ea258f9f8711a88a0775ec0df73cac7aee9e4ed2783ef31f5d015b882ca77f59",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "8956da6af1b6741cc2c2199aaecdb9e7ca9b70c7490901e826e4636464c91890",
+          "alphaSha256": "c6943006336fbbdeeeadcda768e38dd773b2270bf477639f909395358793f193",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "598a972910b261cd896fd1cb6b73feb6cb8aeb0075160e5f4f9406aab1209bfc",
+          "alphaSha256": "825042e83dd40c9c550b53800b26e32594c8f86a4ab958471268c01b7dcdad2d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "3e56e3a5cbd1a2d2b24acc126c7ef45a1755f7a705714c7e0dcd5f67ef3c3aff",
+          "alphaSha256": "65c84036c06c0ebfd29bea9fc5c6f5663cc1fb1a882cd7f0787dd650881aa8c5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "3e56e3a5cbd1a2d2b24acc126c7ef45a1755f7a705714c7e0dcd5f67ef3c3aff",
+          "alphaSha256": "65c84036c06c0ebfd29bea9fc5c6f5663cc1fb1a882cd7f0787dd650881aa8c5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "3e56e3a5cbd1a2d2b24acc126c7ef45a1755f7a705714c7e0dcd5f67ef3c3aff",
+          "alphaSha256": "65c84036c06c0ebfd29bea9fc5c6f5663cc1fb1a882cd7f0787dd650881aa8c5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "598a972910b261cd896fd1cb6b73feb6cb8aeb0075160e5f4f9406aab1209bfc",
+          "alphaSha256": "825042e83dd40c9c550b53800b26e32594c8f86a4ab958471268c01b7dcdad2d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "8956da6af1b6741cc2c2199aaecdb9e7ca9b70c7490901e826e4636464c91890",
+          "alphaSha256": "c6943006336fbbdeeeadcda768e38dd773b2270bf477639f909395358793f193",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/door/southwest.webp",
+      "sha256": "dd3391135094c67bd60535044e32d940b6c34f9ed0b1a0fec90afa64904885c7",
+      "bytes": 42132,
+      "dimensions": [
+        100,
+        469
+      ],
+      "decodedRgbaSha256": "3c46e3b5cf3439b15641f7137436ff76a73a2269c0d52aa4da0757c1ee99c858",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "6a4b11c020e5072a6845571fb2650cb610736e91e73e34794790826c3f1938b5",
+          "alphaSha256": "8595fa5c3339e9dfb64b5b0b3a67e07651ea198a0799310732c07d891ba00fc0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "fc9da4303eb6377385fe8b1cf82be9fef0b9ce8d1d043d97abf470335881c40b",
+          "alphaSha256": "e073dd3dd33cc53ecffeaf5e1e308d78589634983c02da1f74c55a9365d1d77d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "d5ee25faba722c1dbd851ab15c93aca3dbf2cff616205fe435cf693a7a20adad",
+          "alphaSha256": "2053489d43ce532a854d66dee3257466c50ca0dcb86271d2ce0a9d1ff1573628",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "d5ee25faba722c1dbd851ab15c93aca3dbf2cff616205fe435cf693a7a20adad",
+          "alphaSha256": "2053489d43ce532a854d66dee3257466c50ca0dcb86271d2ce0a9d1ff1573628",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "d5ee25faba722c1dbd851ab15c93aca3dbf2cff616205fe435cf693a7a20adad",
+          "alphaSha256": "2053489d43ce532a854d66dee3257466c50ca0dcb86271d2ce0a9d1ff1573628",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "fc9da4303eb6377385fe8b1cf82be9fef0b9ce8d1d043d97abf470335881c40b",
+          "alphaSha256": "e073dd3dd33cc53ecffeaf5e1e308d78589634983c02da1f74c55a9365d1d77d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "6a4b11c020e5072a6845571fb2650cb610736e91e73e34794790826c3f1938b5",
+          "alphaSha256": "8595fa5c3339e9dfb64b5b0b3a67e07651ea198a0799310732c07d891ba00fc0",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/door/west.webp",
+      "sha256": "daf0e282463a258cda374d5ae2aa4f4d0dbbd020e88ab827aec8b15069024727",
+      "bytes": 41308,
+      "dimensions": [
+        107,
+        478
+      ],
+      "decodedRgbaSha256": "93fe1b7a3db4c66066fd0746c763f65381795504e20cf051ec1f2f2ec2b5b4fc",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "0131b2bf22a7dc6f872d053e41bf87315966435ddf0c23a1da00352747b5e38f",
+          "alphaSha256": "d3714c3084f4272d578308e980f59f092b69059881e754a3678f520ab54b163a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "bc9f983ac5a3efaf324fef0f225e6947cf42fbbfd0cf2bfd4c77e3533b76454e",
+          "alphaSha256": "9bdaa9e802d2f03e3bba2f8804254bbb11eab5e1678ffb8c28134ec4ca64ef08",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "ecde6bd653d2d4b8511af0a1b9c8aa2d00c67f3a2801457950c60f649e3d512a",
+          "alphaSha256": "68669f794ab8146f9f1675579e43c6b393be32536a5850793fd6feda639a8132",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "ecde6bd653d2d4b8511af0a1b9c8aa2d00c67f3a2801457950c60f649e3d512a",
+          "alphaSha256": "68669f794ab8146f9f1675579e43c6b393be32536a5850793fd6feda639a8132",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "ecde6bd653d2d4b8511af0a1b9c8aa2d00c67f3a2801457950c60f649e3d512a",
+          "alphaSha256": "68669f794ab8146f9f1675579e43c6b393be32536a5850793fd6feda639a8132",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "bc9f983ac5a3efaf324fef0f225e6947cf42fbbfd0cf2bfd4c77e3533b76454e",
+          "alphaSha256": "9bdaa9e802d2f03e3bba2f8804254bbb11eab5e1678ffb8c28134ec4ca64ef08",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "0131b2bf22a7dc6f872d053e41bf87315966435ddf0c23a1da00352747b5e38f",
+          "alphaSha256": "d3714c3084f4272d578308e980f59f092b69059881e754a3678f520ab54b163a",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/door/northwest.webp",
+      "sha256": "5b581a608de64555182109d21d9f3cf3cdb8faca47841733456f844611aca200",
+      "bytes": 45336,
+      "dimensions": [
+        96,
+        508
+      ],
+      "decodedRgbaSha256": "6e8a054f01a4937bccb2524aa2f5d24377fd294c09be0f7fe4e88e81a1f7688f",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "20dd58d5b18caa2ad02586c2d8c8fde83949a707f068a05e78833b824cfb7bb8",
+          "alphaSha256": "b67f474e96738e64e7b3d0ffae8679df3f6d74a617c79eefb997706325723700",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "9a98328807fca23fc532f12760c210b323aec9b75b366fe586e274176da76574",
+          "alphaSha256": "3813ec7eef9eafe7d5d6ada18b6c377483333da075440e2bb81ae7bed8e1f772",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "0aa4e1958202a97f4a6b7aac686fb9bb718dbb5002c5e0bfaea037f661e77c26",
+          "alphaSha256": "aa05f6fce4f4e6cca0b02c50d1fbc176d6f77c093aacfac89f08724d75758d13",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "0aa4e1958202a97f4a6b7aac686fb9bb718dbb5002c5e0bfaea037f661e77c26",
+          "alphaSha256": "aa05f6fce4f4e6cca0b02c50d1fbc176d6f77c093aacfac89f08724d75758d13",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "0aa4e1958202a97f4a6b7aac686fb9bb718dbb5002c5e0bfaea037f661e77c26",
+          "alphaSha256": "aa05f6fce4f4e6cca0b02c50d1fbc176d6f77c093aacfac89f08724d75758d13",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "9a98328807fca23fc532f12760c210b323aec9b75b366fe586e274176da76574",
+          "alphaSha256": "3813ec7eef9eafe7d5d6ada18b6c377483333da075440e2bb81ae7bed8e1f772",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "20dd58d5b18caa2ad02586c2d8c8fde83949a707f068a05e78833b824cfb7bb8",
+          "alphaSha256": "b67f474e96738e64e7b3d0ffae8679df3f6d74a617c79eefb997706325723700",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/door/north.webp",
+      "sha256": "b11d4c3c2c608d6149b2d0b5032160180e5073de6b04be239bc6d1620da27bc2",
+      "bytes": 44292,
+      "dimensions": [
+        118,
+        489
+      ],
+      "decodedRgbaSha256": "e378678fc9c1db0410a664812b391141b779fb2466632d8729562ff75064b7f3",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "48a1f4948b83a75deb818c455d7521279a185208bc6f19098acc94423b424d7c",
+          "alphaSha256": "b9cf93bd2de593a42da9084a6577a32a1ea718a9334a32eebc5618cbdbb8f702",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "293cfbba2f6ddc6a67b414049b27dba132033fb9ab260f3c71b8159dc6bab50b",
+          "alphaSha256": "969ac402ff0eb3d6e8426b10539095f259c489e882cb9e50d29c4239496ce7be",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "a6612db8993079f9d445cdd9d10b3cc292f3a86882ce00a128d89a8073febf50",
+          "alphaSha256": "40b72c057ccd5b3fca7a14627bb9132c7da78dde200f7ded67d0e45592e7309d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "a6612db8993079f9d445cdd9d10b3cc292f3a86882ce00a128d89a8073febf50",
+          "alphaSha256": "40b72c057ccd5b3fca7a14627bb9132c7da78dde200f7ded67d0e45592e7309d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "a6612db8993079f9d445cdd9d10b3cc292f3a86882ce00a128d89a8073febf50",
+          "alphaSha256": "40b72c057ccd5b3fca7a14627bb9132c7da78dde200f7ded67d0e45592e7309d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "293cfbba2f6ddc6a67b414049b27dba132033fb9ab260f3c71b8159dc6bab50b",
+          "alphaSha256": "969ac402ff0eb3d6e8426b10539095f259c489e882cb9e50d29c4239496ce7be",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "48a1f4948b83a75deb818c455d7521279a185208bc6f19098acc94423b424d7c",
+          "alphaSha256": "b9cf93bd2de593a42da9084a6577a32a1ea718a9334a32eebc5618cbdbb8f702",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/door/northeast.webp",
+      "sha256": "9fe1ebe0f3a67cc4f4632e14e2e915e663b3aeb12fde7e1950ce35f1c6059894",
+      "bytes": 44756,
+      "dimensions": [
+        100,
+        516
+      ],
+      "decodedRgbaSha256": "218637571580179bcedac829fa3dbedfde55031bb9cc3c74311c0f5c2e4aee65",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "3f7c9acf5b01e88f7b1e623e9829485fad0ba1fb93d1b0ea957fb2ba43522f07",
+          "alphaSha256": "0c00114919e664b88d136913091572f0675f8f5acbff3013bd45bec159549b50",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "70369214d576d8b31d610a40500ffb9be01d753dd1991eb045a6aa1627d22ab7",
+          "alphaSha256": "98d787ec3ebf6b0ebe818d5a6ceba86aa28c7354eb1ab9316036d713facdc299",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "4dfeaeac8ad6b221c2d7ca8e4d630687e32f48aad586801522e9b284998fde6a",
+          "alphaSha256": "c65d3657d5ec2463b10dfb88461d61aa08fdcb7d4496824832d47ddc639961a0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "4dfeaeac8ad6b221c2d7ca8e4d630687e32f48aad586801522e9b284998fde6a",
+          "alphaSha256": "c65d3657d5ec2463b10dfb88461d61aa08fdcb7d4496824832d47ddc639961a0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "4dfeaeac8ad6b221c2d7ca8e4d630687e32f48aad586801522e9b284998fde6a",
+          "alphaSha256": "c65d3657d5ec2463b10dfb88461d61aa08fdcb7d4496824832d47ddc639961a0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "70369214d576d8b31d610a40500ffb9be01d753dd1991eb045a6aa1627d22ab7",
+          "alphaSha256": "98d787ec3ebf6b0ebe818d5a6ceba86aa28c7354eb1ab9316036d713facdc299",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "3f7c9acf5b01e88f7b1e623e9829485fad0ba1fb93d1b0ea957fb2ba43522f07",
+          "alphaSha256": "0c00114919e664b88d136913091572f0675f8f5acbff3013bd45bec159549b50",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/pickup/east.webp",
+      "sha256": "b54181336f4cb2d7cd85487913c1ee3246ce29ec5942df99a24e044ef95abdff",
+      "bytes": 44234,
+      "dimensions": [
+        123,
+        452
+      ],
+      "decodedRgbaSha256": "bc4d02214d5669653e6e89ec6fd96ee3e33fc9be18d95a41751855b79c61fc3b",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "6808668712fe2725b0a890b35e7b54efa3b1cfe516118711599fe34a51351790",
+          "alphaSha256": "707658d46a306e91b20dc3642b20bee5db3932cb64b5cfc4922bf22e0043af71",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "a0c8c3702f92dfc187249269b9b0071b5da4a2bcfc5894e0255f51970ee2c60f",
+          "alphaSha256": "471b925fbe797da6d0f1ea78ad75d9a1f776e7764742f015c0fc01b71a0c3343",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "e2e505c5d05b092981133dfd1a292055222180b207ae0b03ca5054b5dd490a91",
+          "alphaSha256": "58a403e056ba0c64799a173773d0da0cea406b397d2691dae50691cafaefffb6",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "e2e505c5d05b092981133dfd1a292055222180b207ae0b03ca5054b5dd490a91",
+          "alphaSha256": "58a403e056ba0c64799a173773d0da0cea406b397d2691dae50691cafaefffb6",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "e2e505c5d05b092981133dfd1a292055222180b207ae0b03ca5054b5dd490a91",
+          "alphaSha256": "58a403e056ba0c64799a173773d0da0cea406b397d2691dae50691cafaefffb6",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "a0c8c3702f92dfc187249269b9b0071b5da4a2bcfc5894e0255f51970ee2c60f",
+          "alphaSha256": "471b925fbe797da6d0f1ea78ad75d9a1f776e7764742f015c0fc01b71a0c3343",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "6808668712fe2725b0a890b35e7b54efa3b1cfe516118711599fe34a51351790",
+          "alphaSha256": "707658d46a306e91b20dc3642b20bee5db3932cb64b5cfc4922bf22e0043af71",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/pickup/southeast.webp",
+      "sha256": "5adb94d22082f580956c64928a405eeb4243231bc61057153840ec8607246e36",
+      "bytes": 40270,
+      "dimensions": [
+        119,
+        397
+      ],
+      "decodedRgbaSha256": "468f50c62bcbeb404e58b460c5a2141a00eef444074454f900ef8609f17cd7ee",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "e7df3ca9a12cd72d8f9d85f862ce26f335171ba6156ac896e90767a9ff8eb56f",
+          "alphaSha256": "41abf3067cf29b7e3eccd13b3cee2206d9a275d8bdce88fca169250d14307f55",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "24e9b284b8a2a256a1a6e1e4a1954cb212224dd851f1cdf73423a08f92d6b78e",
+          "alphaSha256": "720a6ab52beb25a656eb9d448f0922f7ecf4adff86fa60f1a04ce74a2fe9bb0c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "201bc7f9d0064102b5ca13787951b66b87d20eb8a2444ff7c0093ebf0273e9dc",
+          "alphaSha256": "33e06ac986d5a57090b59be71a392e100c36279674edf8e04788bd7234c9a173",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "201bc7f9d0064102b5ca13787951b66b87d20eb8a2444ff7c0093ebf0273e9dc",
+          "alphaSha256": "33e06ac986d5a57090b59be71a392e100c36279674edf8e04788bd7234c9a173",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "201bc7f9d0064102b5ca13787951b66b87d20eb8a2444ff7c0093ebf0273e9dc",
+          "alphaSha256": "33e06ac986d5a57090b59be71a392e100c36279674edf8e04788bd7234c9a173",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "24e9b284b8a2a256a1a6e1e4a1954cb212224dd851f1cdf73423a08f92d6b78e",
+          "alphaSha256": "720a6ab52beb25a656eb9d448f0922f7ecf4adff86fa60f1a04ce74a2fe9bb0c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "e7df3ca9a12cd72d8f9d85f862ce26f335171ba6156ac896e90767a9ff8eb56f",
+          "alphaSha256": "41abf3067cf29b7e3eccd13b3cee2206d9a275d8bdce88fca169250d14307f55",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/pickup/south.webp",
+      "sha256": "52793427bb1f17810ee2dcff1947e630f44fc4de95b16baeab644cf12ce6defd",
+      "bytes": 36588,
+      "dimensions": [
+        118,
+        339
+      ],
+      "decodedRgbaSha256": "2fe5863acfff51e4100742d7711d5ae61739f43e6d994331a27ed6d86a9bb2e0",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "111ec635ba050e4c2c19c7ac455c61b37ffb91ecdfd608dcec583099b42b0c44",
+          "alphaSha256": "c6943006336fbbdeeeadcda768e38dd773b2270bf477639f909395358793f193",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "ee0c536e78dff5e48d2374017467951e33d0afa0bee1d5b314ae59c789ca7810",
+          "alphaSha256": "05cf1266899a2e0d148252204b4f19894d74cd2605d1da3307d528109199e6a3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "06b30c0122215629c22094b70c97be5fc599eb8f18aea95e5cea5f95f3f5b447",
+          "alphaSha256": "3cf50cbac51c32db3b0abd6dc070382b06c112feb466c7d23af73e4c91aa42a0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "06b30c0122215629c22094b70c97be5fc599eb8f18aea95e5cea5f95f3f5b447",
+          "alphaSha256": "3cf50cbac51c32db3b0abd6dc070382b06c112feb466c7d23af73e4c91aa42a0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "06b30c0122215629c22094b70c97be5fc599eb8f18aea95e5cea5f95f3f5b447",
+          "alphaSha256": "3cf50cbac51c32db3b0abd6dc070382b06c112feb466c7d23af73e4c91aa42a0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "ee0c536e78dff5e48d2374017467951e33d0afa0bee1d5b314ae59c789ca7810",
+          "alphaSha256": "05cf1266899a2e0d148252204b4f19894d74cd2605d1da3307d528109199e6a3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "111ec635ba050e4c2c19c7ac455c61b37ffb91ecdfd608dcec583099b42b0c44",
+          "alphaSha256": "c6943006336fbbdeeeadcda768e38dd773b2270bf477639f909395358793f193",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/pickup/southwest.webp",
+      "sha256": "7cc8ae54c29ebd48fa6b261066503a848b3273aa990c86b6be46ae761f294e13",
+      "bytes": 41020,
+      "dimensions": [
+        116,
+        406
+      ],
+      "decodedRgbaSha256": "1efcc7d6066832c67dba6c63c0e2c07a0635b6db7ffaedd6b35adfb6caec252b",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "516906e326eff4996d45cc95b0db5de64b53b6ea4770fbd1dc778c653dbc2971",
+          "alphaSha256": "8595fa5c3339e9dfb64b5b0b3a67e07651ea198a0799310732c07d891ba00fc0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "d4f0dd87be89c7f112f0ca5905973f1d65e3b53498dbf9a19ad3473e2b6c4a50",
+          "alphaSha256": "5513cf3cafdb9598d61457e410b960f1b3de09cd2e6bb3cb5d458887b2a27987",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "2fa36d35d0b739c34f96809944486d9e532f59bb6de128bbae4498073f9efdea",
+          "alphaSha256": "41223e637d1b42c5433d7f045f38c2a7fbd2eba8a58248c0f8047591207d8a34",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "2fa36d35d0b739c34f96809944486d9e532f59bb6de128bbae4498073f9efdea",
+          "alphaSha256": "41223e637d1b42c5433d7f045f38c2a7fbd2eba8a58248c0f8047591207d8a34",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "2fa36d35d0b739c34f96809944486d9e532f59bb6de128bbae4498073f9efdea",
+          "alphaSha256": "41223e637d1b42c5433d7f045f38c2a7fbd2eba8a58248c0f8047591207d8a34",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "d4f0dd87be89c7f112f0ca5905973f1d65e3b53498dbf9a19ad3473e2b6c4a50",
+          "alphaSha256": "5513cf3cafdb9598d61457e410b960f1b3de09cd2e6bb3cb5d458887b2a27987",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "516906e326eff4996d45cc95b0db5de64b53b6ea4770fbd1dc778c653dbc2971",
+          "alphaSha256": "8595fa5c3339e9dfb64b5b0b3a67e07651ea198a0799310732c07d891ba00fc0",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/pickup/west.webp",
+      "sha256": "ec6f50e21816217c5dd44f9acdeaac9c1717d7df4b591de8595521613c9b91ec",
+      "bytes": 44226,
+      "dimensions": [
+        123,
+        451
+      ],
+      "decodedRgbaSha256": "6d98a789a7d910075795d98aa69d11f38281a2c3edd491e0b4a5cd9fc278f173",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "f9533364b16dee934e1b75fececa6f7d8b91c4a558679baad6cf4c51b6128af7",
+          "alphaSha256": "d3714c3084f4272d578308e980f59f092b69059881e754a3678f520ab54b163a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "35dd4dd0e65086644fe2fb7642c8c2ba505e9460f6310e103f994693be94d218",
+          "alphaSha256": "d53b41a1d16e5430702f079a2e7756e9f471f10225fdf8488962679dbfe37924",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "9794a33875ef9daf73641a8e3214ede0d718b2c29e207e334b70c5e1238d5f9c",
+          "alphaSha256": "73b05586a3cd4c0d159bc764016a5428560dcc7f05709901d1d86ce69a29634a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "9794a33875ef9daf73641a8e3214ede0d718b2c29e207e334b70c5e1238d5f9c",
+          "alphaSha256": "73b05586a3cd4c0d159bc764016a5428560dcc7f05709901d1d86ce69a29634a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "9794a33875ef9daf73641a8e3214ede0d718b2c29e207e334b70c5e1238d5f9c",
+          "alphaSha256": "73b05586a3cd4c0d159bc764016a5428560dcc7f05709901d1d86ce69a29634a",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "35dd4dd0e65086644fe2fb7642c8c2ba505e9460f6310e103f994693be94d218",
+          "alphaSha256": "d53b41a1d16e5430702f079a2e7756e9f471f10225fdf8488962679dbfe37924",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "f9533364b16dee934e1b75fececa6f7d8b91c4a558679baad6cf4c51b6128af7",
+          "alphaSha256": "d3714c3084f4272d578308e980f59f092b69059881e754a3678f520ab54b163a",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/pickup/northwest.webp",
+      "sha256": "4891fc89b0dcfafda7729e2b4bb3fbc1541ab5e1684350d8745ab8c9730e9220",
+      "bytes": 50430,
+      "dimensions": [
+        119,
+        528
+      ],
+      "decodedRgbaSha256": "80dc8e1928ab3714e6e0e18b10affe8f65d4f81a5339ca7bf341bf2f4ba0c1e9",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "cfbbc482a8242142b945a2b94f078de21b7b1af71b854cad021ba160a099f5c6",
+          "alphaSha256": "b67f474e96738e64e7b3d0ffae8679df3f6d74a617c79eefb997706325723700",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "924e01383862f61ac990c7cea7c8d19813a2b9407f2723f6c41fa4bb5fcec729",
+          "alphaSha256": "c98ae7b07e6ba8bff45c627f9ad33d221db2274139b12f1fe29a187615063918",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "02c7647658b82e32dc47bf0732ee78c03177cf3f48a726a0417f30406828d70f",
+          "alphaSha256": "36661b421dae560f35890874c849db06986dff0e3bb8b901b59a113ae5400284",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "02c7647658b82e32dc47bf0732ee78c03177cf3f48a726a0417f30406828d70f",
+          "alphaSha256": "36661b421dae560f35890874c849db06986dff0e3bb8b901b59a113ae5400284",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "02c7647658b82e32dc47bf0732ee78c03177cf3f48a726a0417f30406828d70f",
+          "alphaSha256": "36661b421dae560f35890874c849db06986dff0e3bb8b901b59a113ae5400284",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "924e01383862f61ac990c7cea7c8d19813a2b9407f2723f6c41fa4bb5fcec729",
+          "alphaSha256": "c98ae7b07e6ba8bff45c627f9ad33d221db2274139b12f1fe29a187615063918",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "cfbbc482a8242142b945a2b94f078de21b7b1af71b854cad021ba160a099f5c6",
+          "alphaSha256": "b67f474e96738e64e7b3d0ffae8679df3f6d74a617c79eefb997706325723700",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/pickup/north.webp",
+      "sha256": "830c21d9fa5a99234ffb01832324d9b505d005f80df2d8b71df9ea952a76dd10",
+      "bytes": 49408,
+      "dimensions": [
+        118,
+        523
+      ],
+      "decodedRgbaSha256": "821302b8d7bc57fa8c9b8b3ce19f0400cd89f93a45034be3e9705fec72e5bde0",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "f74ebc760213ead1ce71268f1ebc3452974aff93c314ab492adf22f9f29792b0",
+          "alphaSha256": "b9cf93bd2de593a42da9084a6577a32a1ea718a9334a32eebc5618cbdbb8f702",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "e6bd21f8b5b11e445fc61f6a1d28c9943c79eee6c17144339ef614f3144ae692",
+          "alphaSha256": "bfbe44d72d9a27fa2010acc58a5c1dc659714958461db272768e9694ef5f4a80",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "9cfbb5f9acf86f5e47463fb6f2567cac4bce201934e0adae6c02dfbc2f24f59f",
+          "alphaSha256": "95a2c3ac5d07496cbbf861b9ec829aa20acdf47132a011b2fc1956b5b01892d3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "9cfbb5f9acf86f5e47463fb6f2567cac4bce201934e0adae6c02dfbc2f24f59f",
+          "alphaSha256": "95a2c3ac5d07496cbbf861b9ec829aa20acdf47132a011b2fc1956b5b01892d3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "9cfbb5f9acf86f5e47463fb6f2567cac4bce201934e0adae6c02dfbc2f24f59f",
+          "alphaSha256": "95a2c3ac5d07496cbbf861b9ec829aa20acdf47132a011b2fc1956b5b01892d3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "e6bd21f8b5b11e445fc61f6a1d28c9943c79eee6c17144339ef614f3144ae692",
+          "alphaSha256": "bfbe44d72d9a27fa2010acc58a5c1dc659714958461db272768e9694ef5f4a80",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "f74ebc760213ead1ce71268f1ebc3452974aff93c314ab492adf22f9f29792b0",
+          "alphaSha256": "b9cf93bd2de593a42da9084a6577a32a1ea718a9334a32eebc5618cbdbb8f702",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_brett/pickup/northeast.webp",
+      "sha256": "4cbe3cd3981a9245d5cbe97e637ebdd3bdd6d03b4fe6d1b721fb76eb0d8700b4",
+      "bytes": 50392,
+      "dimensions": [
+        117,
+        534
+      ],
+      "decodedRgbaSha256": "e301f3f40887ab5b45e3b8554b4702335061ffa53576a2b6bc9f3298047e0695",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "3fc69651122b712ace32d936d17685128e9883d77d51ff749b284424c2150897",
+          "alphaSha256": "0c00114919e664b88d136913091572f0675f8f5acbff3013bd45bec159549b50",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "b7e6bf8358257edaf29e64b4d32f750a7e1d1fdba5481bb4dfba627c79c19a0c",
+          "alphaSha256": "6f57c2cb79d0ad451330877f9a5041419d6154c19a9457f60aaa717b53cddc83",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "b3bf3673dfa28cd054e47a8177da3f8e42d007ed9a496c5a069a1c7b2b9b7e81",
+          "alphaSha256": "9847150618d1eadfa0ed39278c1165e1f13f60940c9b985afde4c047d40ae490",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "b3bf3673dfa28cd054e47a8177da3f8e42d007ed9a496c5a069a1c7b2b9b7e81",
+          "alphaSha256": "9847150618d1eadfa0ed39278c1165e1f13f60940c9b985afde4c047d40ae490",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "b3bf3673dfa28cd054e47a8177da3f8e42d007ed9a496c5a069a1c7b2b9b7e81",
+          "alphaSha256": "9847150618d1eadfa0ed39278c1165e1f13f60940c9b985afde4c047d40ae490",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "b7e6bf8358257edaf29e64b4d32f750a7e1d1fdba5481bb4dfba627c79c19a0c",
+          "alphaSha256": "6f57c2cb79d0ad451330877f9a5041419d6154c19a9457f60aaa717b53cddc83",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "3fc69651122b712ace32d936d17685128e9883d77d51ff749b284424c2150897",
+          "alphaSha256": "0c00114919e664b88d136913091572f0675f8f5acbff3013bd45bec159549b50",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/door/east.webp",
+      "sha256": "0bb2f14d2916c147b040034d119679b5d5d830b2eed21fda3a83f4bbaec8503a",
+      "bytes": 43074,
+      "dimensions": [
+        107,
+        479
+      ],
+      "decodedRgbaSha256": "6f18e8a5fa5e87cdb3f56860f6a9d66f42b16f3b57df2d9feecca7b75080c36b",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "d7c800f08c3fdc3246debf899470034fbb07724d16efa53bbf1c8b8a4594bc23",
+          "alphaSha256": "c945e3bdb6b6d993c493529875623151ca9d217b0a57148ab64e986ed8ab3d7b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "e63885569dd0ff9487e05b993dda86718f7fc522483747fc08fa49e2d640e07b",
+          "alphaSha256": "c6f26633030f2598623d6d9e45243a062e46dda3deec282162d117db4bf8a723",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "08d2396528013ac54eecd269a400df4cc30da37ff6a09930c6c686e94a9b3033",
+          "alphaSha256": "cc2c855c0ab4bd9afee30ad75fc14a120a104fd487288ef130626843aa6fffa5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "08d2396528013ac54eecd269a400df4cc30da37ff6a09930c6c686e94a9b3033",
+          "alphaSha256": "cc2c855c0ab4bd9afee30ad75fc14a120a104fd487288ef130626843aa6fffa5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "08d2396528013ac54eecd269a400df4cc30da37ff6a09930c6c686e94a9b3033",
+          "alphaSha256": "cc2c855c0ab4bd9afee30ad75fc14a120a104fd487288ef130626843aa6fffa5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "e63885569dd0ff9487e05b993dda86718f7fc522483747fc08fa49e2d640e07b",
+          "alphaSha256": "c6f26633030f2598623d6d9e45243a062e46dda3deec282162d117db4bf8a723",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "d7c800f08c3fdc3246debf899470034fbb07724d16efa53bbf1c8b8a4594bc23",
+          "alphaSha256": "c945e3bdb6b6d993c493529875623151ca9d217b0a57148ab64e986ed8ab3d7b",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/door/southeast.webp",
+      "sha256": "a487a44e26438dec69e25941b6bc88dfa7ef4d628e462f4b3d780c64a8b97b53",
+      "bytes": 44754,
+      "dimensions": [
+        97,
+        485
+      ],
+      "decodedRgbaSha256": "0e1bfa2d9541f3ec856affebc234a85b178a08e402fe6c7992dc811c4530cd05",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "5a5145852d969b94480e1aef702d0c658d8fe5d80653b990d632900ccb4bd33e",
+          "alphaSha256": "92bd327dc71a8dc6762f6f6a6b4c02843d47d90d27256d3375df1e26a232b981",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "6afe11964aa441297b9b72715fbf881eee539ef6d79a5f77f11a65bdf0e694a7",
+          "alphaSha256": "0ae49b637f6db63020f9b0f6e102a28f31fa22c093c8e22ddfc366a54365dd91",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "b5f948216b1d7835ebef037ae57b332db7bc87e735e38a29a3031e58aa2c69e9",
+          "alphaSha256": "2675147c79592c6dcf2843b6c1ec226c0478ac15dfef7b34df958f72ab55e1f2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "b5f948216b1d7835ebef037ae57b332db7bc87e735e38a29a3031e58aa2c69e9",
+          "alphaSha256": "2675147c79592c6dcf2843b6c1ec226c0478ac15dfef7b34df958f72ab55e1f2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "b5f948216b1d7835ebef037ae57b332db7bc87e735e38a29a3031e58aa2c69e9",
+          "alphaSha256": "2675147c79592c6dcf2843b6c1ec226c0478ac15dfef7b34df958f72ab55e1f2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "6afe11964aa441297b9b72715fbf881eee539ef6d79a5f77f11a65bdf0e694a7",
+          "alphaSha256": "0ae49b637f6db63020f9b0f6e102a28f31fa22c093c8e22ddfc366a54365dd91",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "5a5145852d969b94480e1aef702d0c658d8fe5d80653b990d632900ccb4bd33e",
+          "alphaSha256": "92bd327dc71a8dc6762f6f6a6b4c02843d47d90d27256d3375df1e26a232b981",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/door/south.webp",
+      "sha256": "757a25f367669a1a3cda04d7da26e1cd804d8410942f284f7c814851c0b84786",
+      "bytes": 45510,
+      "dimensions": [
+        118,
+        446
+      ],
+      "decodedRgbaSha256": "3eada2f99c8c87170bad2db22562ad567381082879bd9d74623b404b8fb0340f",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "1f5215c17ea8b489f939f4771be7fedb888f0be85a6ac85e52f3a5ebec02cf6f",
+          "alphaSha256": "bd7762e1ad2bca6d4079cde3123620c3ecf3b3a0249f609a87e47bd98f66c503",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "8556f520ac021f97866b3d8c9919dfa8e2528a2b7be8c89b332e39bf6a1beff6",
+          "alphaSha256": "ef8da3f9a984bc868c85d56a1b7f7924c43d64e1043e926d163574f68e8a537b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "f7dec8156150beedb4ad29641fdfbb35e9a0ef59c14c0b2446782101511a5cd0",
+          "alphaSha256": "c65b007430d4dc4735e57619deba535fbc088e7a48d7c584e6b447f990d96159",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "f7dec8156150beedb4ad29641fdfbb35e9a0ef59c14c0b2446782101511a5cd0",
+          "alphaSha256": "c65b007430d4dc4735e57619deba535fbc088e7a48d7c584e6b447f990d96159",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "f7dec8156150beedb4ad29641fdfbb35e9a0ef59c14c0b2446782101511a5cd0",
+          "alphaSha256": "c65b007430d4dc4735e57619deba535fbc088e7a48d7c584e6b447f990d96159",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "8556f520ac021f97866b3d8c9919dfa8e2528a2b7be8c89b332e39bf6a1beff6",
+          "alphaSha256": "ef8da3f9a984bc868c85d56a1b7f7924c43d64e1043e926d163574f68e8a537b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "1f5215c17ea8b489f939f4771be7fedb888f0be85a6ac85e52f3a5ebec02cf6f",
+          "alphaSha256": "bd7762e1ad2bca6d4079cde3123620c3ecf3b3a0249f609a87e47bd98f66c503",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/door/southwest.webp",
+      "sha256": "a353315a78a0752e9e2501eb0a26f0ae2a7410c1d8207d301377255c23651aa1",
+      "bytes": 43392,
+      "dimensions": [
+        100,
+        460
+      ],
+      "decodedRgbaSha256": "0b0fb8e33cfef5437e1dc4869bd963b80dd6f1aeede3de5206c5e49232c80c33",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "18d1c154ad5b933ad919cef4d6be9d97ac6a034e62c807bdd1707da33ef03bd8",
+          "alphaSha256": "94913c0673aa26bc5d43bc35af8d8fe21f2f2efcbe9e17997d05c4843f51c08e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "0c1572d2e7e3308850dafbb4f403ea902dad6aeb1d08ae6601d29e0ad2e93276",
+          "alphaSha256": "21b11eddf2f66bee8941a0772a1cb9ee468a587a8a4e8d2eb969ca1a3e4418a5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "0cda9dbee6e9755a5e9579046088001a0a90cd1f56480260f97980af271bf66b",
+          "alphaSha256": "2db2143a483acaa88443afcc695ded44f2b5283327280fd6021382862c7ee9d7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "0cda9dbee6e9755a5e9579046088001a0a90cd1f56480260f97980af271bf66b",
+          "alphaSha256": "2db2143a483acaa88443afcc695ded44f2b5283327280fd6021382862c7ee9d7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "0cda9dbee6e9755a5e9579046088001a0a90cd1f56480260f97980af271bf66b",
+          "alphaSha256": "2db2143a483acaa88443afcc695ded44f2b5283327280fd6021382862c7ee9d7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "0c1572d2e7e3308850dafbb4f403ea902dad6aeb1d08ae6601d29e0ad2e93276",
+          "alphaSha256": "21b11eddf2f66bee8941a0772a1cb9ee468a587a8a4e8d2eb969ca1a3e4418a5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "18d1c154ad5b933ad919cef4d6be9d97ac6a034e62c807bdd1707da33ef03bd8",
+          "alphaSha256": "94913c0673aa26bc5d43bc35af8d8fe21f2f2efcbe9e17997d05c4843f51c08e",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/door/west.webp",
+      "sha256": "52f7245c47777375b56a528ca4f40a183242acf81841badb0cc8b6ca407d67a4",
+      "bytes": 41842,
+      "dimensions": [
+        107,
+        478
+      ],
+      "decodedRgbaSha256": "30f9d7564df79de64150d753b443f2025166b0c60e4a21939a756ffe2ca564d7",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "280b5682dd6006b693af787f02c4f60397611109bd5bae17b573933d53d0a3c8",
+          "alphaSha256": "b723165455ee7cb636eda655d860567be9bba360745597c38e57e7e8f170021d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "dea2fc993890e426bc3d744bef63f1d09f98ad43b5405084d240ee5913d0701b",
+          "alphaSha256": "f5758c3901c91b8fbce1327c9f1958e95606d5cbd30e8abe47b5feb387c7e2c3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "86fcf13cd037f4d30dd72952274865c6fe37d37f85dd7fa1203559f69877e452",
+          "alphaSha256": "ca29dd5391c643cd20bb3e5c4f2860966459d4b44fdd4268fffa2e2e392efd69",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "86fcf13cd037f4d30dd72952274865c6fe37d37f85dd7fa1203559f69877e452",
+          "alphaSha256": "ca29dd5391c643cd20bb3e5c4f2860966459d4b44fdd4268fffa2e2e392efd69",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "86fcf13cd037f4d30dd72952274865c6fe37d37f85dd7fa1203559f69877e452",
+          "alphaSha256": "ca29dd5391c643cd20bb3e5c4f2860966459d4b44fdd4268fffa2e2e392efd69",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "dea2fc993890e426bc3d744bef63f1d09f98ad43b5405084d240ee5913d0701b",
+          "alphaSha256": "f5758c3901c91b8fbce1327c9f1958e95606d5cbd30e8abe47b5feb387c7e2c3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "280b5682dd6006b693af787f02c4f60397611109bd5bae17b573933d53d0a3c8",
+          "alphaSha256": "b723165455ee7cb636eda655d860567be9bba360745597c38e57e7e8f170021d",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/door/northwest.webp",
+      "sha256": "c9c2b2bcfe4b850f906ddf6d5b21f5386d443ca912fd1d3314b380957774a3d3",
+      "bytes": 44282,
+      "dimensions": [
+        96,
+        477
+      ],
+      "decodedRgbaSha256": "bf4929edc7595fc5f949128d473e2c6af7799caa7b379b76b0037f08dab95fd0",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "2721a47ee2178f1841c9f4f69982b00081ef2c2f67e41427b9271cb9846c69b6",
+          "alphaSha256": "86e80ed92364d6334a89a73bfe3c59ababd55491fa405562c743e79f1a0e2ff2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "e6c6cd2c6f96c0d89a278200af0d06623780dd372a3c009bbd6eee9c4f9a9d3a",
+          "alphaSha256": "4682daf7fbcefffc6e9beb3aa052a345a17d9d8a4d48c4f213e444701b59dd13",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "e19003a143a7ff153679be14fca2ecbd01c13ed298703bbc080df2ddf2a7fdf7",
+          "alphaSha256": "b73581b9e3cf33fe4490a36e70b409d9c0558bc691a4e18f29ad11fd3f706ac8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "e19003a143a7ff153679be14fca2ecbd01c13ed298703bbc080df2ddf2a7fdf7",
+          "alphaSha256": "b73581b9e3cf33fe4490a36e70b409d9c0558bc691a4e18f29ad11fd3f706ac8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "e19003a143a7ff153679be14fca2ecbd01c13ed298703bbc080df2ddf2a7fdf7",
+          "alphaSha256": "b73581b9e3cf33fe4490a36e70b409d9c0558bc691a4e18f29ad11fd3f706ac8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "e6c6cd2c6f96c0d89a278200af0d06623780dd372a3c009bbd6eee9c4f9a9d3a",
+          "alphaSha256": "4682daf7fbcefffc6e9beb3aa052a345a17d9d8a4d48c4f213e444701b59dd13",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "2721a47ee2178f1841c9f4f69982b00081ef2c2f67e41427b9271cb9846c69b6",
+          "alphaSha256": "86e80ed92364d6334a89a73bfe3c59ababd55491fa405562c743e79f1a0e2ff2",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/door/north.webp",
+      "sha256": "e2621876859ce5ba3a556d78775da4733f71c7f9cd19d828cd72cd7d60038e6e",
+      "bytes": 43428,
+      "dimensions": [
+        118,
+        472
+      ],
+      "decodedRgbaSha256": "7a393af1bd42cab6f8d530f3ed9f8c445a8c5eb31d197cf8e518edd37f84a804",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "be169f60af2b643266f1af29d4f2bf291cc392dc55cb4a514ec1ff5ebc27a13b",
+          "alphaSha256": "28cddb02fb13825e5b54a203e38b627866a8d6ba7e0fed79b2c9324752125f09",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "0942fdf7ebf32216f28d2e3f4a26722bd1cac23a72acb775b3494bae193cde72",
+          "alphaSha256": "7c1aef6e95e2bc5b7f275a93ba60ee6a61e5d53d9c2035fa2561b29a8843050d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "8782c7b52a3d290326d6795a515e55bcc81857a94cbe0c9797c2b6dbb3a1a96c",
+          "alphaSha256": "64e26be8a9b2abf3791134255baf565cb74d18ac1af224acc081fe3cc4295126",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "8782c7b52a3d290326d6795a515e55bcc81857a94cbe0c9797c2b6dbb3a1a96c",
+          "alphaSha256": "64e26be8a9b2abf3791134255baf565cb74d18ac1af224acc081fe3cc4295126",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "8782c7b52a3d290326d6795a515e55bcc81857a94cbe0c9797c2b6dbb3a1a96c",
+          "alphaSha256": "64e26be8a9b2abf3791134255baf565cb74d18ac1af224acc081fe3cc4295126",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "0942fdf7ebf32216f28d2e3f4a26722bd1cac23a72acb775b3494bae193cde72",
+          "alphaSha256": "7c1aef6e95e2bc5b7f275a93ba60ee6a61e5d53d9c2035fa2561b29a8843050d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "be169f60af2b643266f1af29d4f2bf291cc392dc55cb4a514ec1ff5ebc27a13b",
+          "alphaSha256": "28cddb02fb13825e5b54a203e38b627866a8d6ba7e0fed79b2c9324752125f09",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/door/northeast.webp",
+      "sha256": "b9c7b9954727f60b99e7a5e098d2dc69f0970acfb15357fbc5d860493dd63c40",
+      "bytes": 42760,
+      "dimensions": [
+        100,
+        484
+      ],
+      "decodedRgbaSha256": "915b9b6d1bcae6eefb23384fc66b3e95b731310c1e046ca42d50e8723c8857e9",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "e3f0da34dd8b06a4c83562c6483425a7ec250b19f6f10190317b0b5a480803c8",
+          "alphaSha256": "04390857241942b336e967e27911bc97791aec30c75ba48d4ea54abc3f2585b9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "dd07186b02dda98ec766d71fd5ee1a7646811996bc2609b7be56ba931bdcb673",
+          "alphaSha256": "5b7f164803fd1f829f1c6edbc77685fd51442bd605a35e6b63bda23df95de877",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "367ff553892e3f596db55460259550635262729f1f4d2ccb198daae2323823ed",
+          "alphaSha256": "317f762f91eb8ff48ea494b7b1f60695051871f880c6f3a38e727be39fc33b09",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "367ff553892e3f596db55460259550635262729f1f4d2ccb198daae2323823ed",
+          "alphaSha256": "317f762f91eb8ff48ea494b7b1f60695051871f880c6f3a38e727be39fc33b09",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "367ff553892e3f596db55460259550635262729f1f4d2ccb198daae2323823ed",
+          "alphaSha256": "317f762f91eb8ff48ea494b7b1f60695051871f880c6f3a38e727be39fc33b09",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "dd07186b02dda98ec766d71fd5ee1a7646811996bc2609b7be56ba931bdcb673",
+          "alphaSha256": "5b7f164803fd1f829f1c6edbc77685fd51442bd605a35e6b63bda23df95de877",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "e3f0da34dd8b06a4c83562c6483425a7ec250b19f6f10190317b0b5a480803c8",
+          "alphaSha256": "04390857241942b336e967e27911bc97791aec30c75ba48d4ea54abc3f2585b9",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/pickup/east.webp",
+      "sha256": "06cd9e43c8c76af4c50869c8bb51a3467b7fb7c5531d42cd9c1ff1307030ebb7",
+      "bytes": 43574,
+      "dimensions": [
+        113,
+        452
+      ],
+      "decodedRgbaSha256": "20edd772999b6c40715291d31fb313c8e8a013a64b459e6232096c45b796b43c",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "f57f126a6110e4282f3e29a62ddc5477446a41acfe4f89b50e1b707211952d6e",
+          "alphaSha256": "c945e3bdb6b6d993c493529875623151ca9d217b0a57148ab64e986ed8ab3d7b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "e558ca6e09d3992dc6816b189ebdd6e6a5d484a29b9da5254b1b68fce6ad2700",
+          "alphaSha256": "1ad7a1a025a3ac0b6a0abf2b78b256445c96326a483d49c4e82a8f20cd0cfae7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "aacb10844c3f27aa0073cd77a7d9f5e7faffb3afe6c85b54f645a1a6cfb2b356",
+          "alphaSha256": "58450c43c65196106d8f8df56158f1dcd78c9fb9949a1f687a69f6ef978d5678",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "aacb10844c3f27aa0073cd77a7d9f5e7faffb3afe6c85b54f645a1a6cfb2b356",
+          "alphaSha256": "58450c43c65196106d8f8df56158f1dcd78c9fb9949a1f687a69f6ef978d5678",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "aacb10844c3f27aa0073cd77a7d9f5e7faffb3afe6c85b54f645a1a6cfb2b356",
+          "alphaSha256": "58450c43c65196106d8f8df56158f1dcd78c9fb9949a1f687a69f6ef978d5678",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "e558ca6e09d3992dc6816b189ebdd6e6a5d484a29b9da5254b1b68fce6ad2700",
+          "alphaSha256": "1ad7a1a025a3ac0b6a0abf2b78b256445c96326a483d49c4e82a8f20cd0cfae7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "f57f126a6110e4282f3e29a62ddc5477446a41acfe4f89b50e1b707211952d6e",
+          "alphaSha256": "c945e3bdb6b6d993c493529875623151ca9d217b0a57148ab64e986ed8ab3d7b",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/pickup/southeast.webp",
+      "sha256": "1b0f26fb51432c656286cca11d477df1f2532a3603e04e2202fb529c58db3df4",
+      "bytes": 41554,
+      "dimensions": [
+        111,
+        406
+      ],
+      "decodedRgbaSha256": "32b0fb7a894d3f935329d39b78c030bc8be10e7e67b4aecb9bcd587dc57fa6ad",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "13ab967bf88441248fd01ed5525bc1faa1652e43344392c82e805708472f021f",
+          "alphaSha256": "92bd327dc71a8dc6762f6f6a6b4c02843d47d90d27256d3375df1e26a232b981",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "0c0987a1d09d4d56fead617bc514c23c033373afa8056e159f42c3cf398374cc",
+          "alphaSha256": "057b592b1a5296c9d94efdc83d96844cf44eeb583bf88c2544b3d30d246b3ee7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "91a95c51df0ee58424730b88fba91bb6530a40f6c035365ad00c7a4e9c2ab9c8",
+          "alphaSha256": "0e13bb2ca25c4bf55fc311be9b1f7f47e7d300af4ce3a910b0cc6d88067aab93",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "91a95c51df0ee58424730b88fba91bb6530a40f6c035365ad00c7a4e9c2ab9c8",
+          "alphaSha256": "0e13bb2ca25c4bf55fc311be9b1f7f47e7d300af4ce3a910b0cc6d88067aab93",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "91a95c51df0ee58424730b88fba91bb6530a40f6c035365ad00c7a4e9c2ab9c8",
+          "alphaSha256": "0e13bb2ca25c4bf55fc311be9b1f7f47e7d300af4ce3a910b0cc6d88067aab93",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "0c0987a1d09d4d56fead617bc514c23c033373afa8056e159f42c3cf398374cc",
+          "alphaSha256": "057b592b1a5296c9d94efdc83d96844cf44eeb583bf88c2544b3d30d246b3ee7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "13ab967bf88441248fd01ed5525bc1faa1652e43344392c82e805708472f021f",
+          "alphaSha256": "92bd327dc71a8dc6762f6f6a6b4c02843d47d90d27256d3375df1e26a232b981",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/pickup/south.webp",
+      "sha256": "edf538198617cb284a1dc1f5aabfaa00340f2637108781e393f674b010ced210",
+      "bytes": 38532,
+      "dimensions": [
+        118,
+        345
+      ],
+      "decodedRgbaSha256": "21fbcf2e6831f75eeeb33af43d96066c67dc1dc09d1a71a54ad361208b7ebdf4",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "807b61509eda89846b03cb0d2c3d499a54505b2d1ad1440e10cfe1d3fa4cc3c3",
+          "alphaSha256": "bd7762e1ad2bca6d4079cde3123620c3ecf3b3a0249f609a87e47bd98f66c503",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "7bb66d6a375453784751ab5f198f74b8abf2b103fd444410264532199d91d7a7",
+          "alphaSha256": "38072d5d5d58051b4fdfbdd74290829d4a0082327e4009ffbad35d9c9b1f987e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "46223616040515955870cf41218a8515a971cf0ccb99dea08b22c95693475d7d",
+          "alphaSha256": "4dd94306781de5c92f72ce5b477f194b7661a006d84b3bf0859f6c70693b3a0e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "46223616040515955870cf41218a8515a971cf0ccb99dea08b22c95693475d7d",
+          "alphaSha256": "4dd94306781de5c92f72ce5b477f194b7661a006d84b3bf0859f6c70693b3a0e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "46223616040515955870cf41218a8515a971cf0ccb99dea08b22c95693475d7d",
+          "alphaSha256": "4dd94306781de5c92f72ce5b477f194b7661a006d84b3bf0859f6c70693b3a0e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "7bb66d6a375453784751ab5f198f74b8abf2b103fd444410264532199d91d7a7",
+          "alphaSha256": "38072d5d5d58051b4fdfbdd74290829d4a0082327e4009ffbad35d9c9b1f987e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "807b61509eda89846b03cb0d2c3d499a54505b2d1ad1440e10cfe1d3fa4cc3c3",
+          "alphaSha256": "bd7762e1ad2bca6d4079cde3123620c3ecf3b3a0249f609a87e47bd98f66c503",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/pickup/southwest.webp",
+      "sha256": "eb30b384fa1f93a77321b342c33f93d20420a61f537e6c220479f8de465bf341",
+      "bytes": 41146,
+      "dimensions": [
+        107,
+        403
+      ],
+      "decodedRgbaSha256": "d74c0725bb24931bd966b07e9c12ab9dabe8094ba47ecb15b0c0f45abb31080b",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "de6399b51777df0b6ee2c44b657e4cb51fa9c57cd0a4cad82bb966c378fdee08",
+          "alphaSha256": "94913c0673aa26bc5d43bc35af8d8fe21f2f2efcbe9e17997d05c4843f51c08e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "620eaee8f2ba5dc972915299d87ea6aef6a68122884c1c463cc1b30967d1ec27",
+          "alphaSha256": "d4b1906950826fff97406a003f86ab47bec62c1ad473f63f979dc008283fe281",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "895d1f5d7083ca76d15202e1762fe068ca08e058a17f6015824c33a075e4709d",
+          "alphaSha256": "e0eac63bfaf2d7c0ef31d0de440fb9fcacf46adabf3bd6af6e47edb5b0a165ab",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "895d1f5d7083ca76d15202e1762fe068ca08e058a17f6015824c33a075e4709d",
+          "alphaSha256": "e0eac63bfaf2d7c0ef31d0de440fb9fcacf46adabf3bd6af6e47edb5b0a165ab",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "895d1f5d7083ca76d15202e1762fe068ca08e058a17f6015824c33a075e4709d",
+          "alphaSha256": "e0eac63bfaf2d7c0ef31d0de440fb9fcacf46adabf3bd6af6e47edb5b0a165ab",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "620eaee8f2ba5dc972915299d87ea6aef6a68122884c1c463cc1b30967d1ec27",
+          "alphaSha256": "d4b1906950826fff97406a003f86ab47bec62c1ad473f63f979dc008283fe281",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "de6399b51777df0b6ee2c44b657e4cb51fa9c57cd0a4cad82bb966c378fdee08",
+          "alphaSha256": "94913c0673aa26bc5d43bc35af8d8fe21f2f2efcbe9e17997d05c4843f51c08e",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/pickup/west.webp",
+      "sha256": "2ac95817f02c2d10fdf37c7d05654af5a876858c121dbf45eac6516cf376ed65",
+      "bytes": 43164,
+      "dimensions": [
+        113,
+        451
+      ],
+      "decodedRgbaSha256": "ae75578e72e4349639c9a3c84719a0fa3d875c09e2a44b246d6111e4b2a63e57",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "2a677338e59104bd1ccbd7982475d540c443f6cf256cfdab988db0b3cd771616",
+          "alphaSha256": "b723165455ee7cb636eda655d860567be9bba360745597c38e57e7e8f170021d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "4b27dae9fd527da28aead778326839426dc777d0792745ba6de67b34e7a20566",
+          "alphaSha256": "bc1bd5eef7844649152bea90003e828f430811d48515d2f19a1195eb2e945aa5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "2308f48d9db7334d0be0648c249b19bb7a2e2f62ff6aa2fd67a7f84114b14e3d",
+          "alphaSha256": "b5a2f291f26fa3f2ad5a11ed55532543d4128d782136d20150dc39bcb3108adc",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "2308f48d9db7334d0be0648c249b19bb7a2e2f62ff6aa2fd67a7f84114b14e3d",
+          "alphaSha256": "b5a2f291f26fa3f2ad5a11ed55532543d4128d782136d20150dc39bcb3108adc",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "2308f48d9db7334d0be0648c249b19bb7a2e2f62ff6aa2fd67a7f84114b14e3d",
+          "alphaSha256": "b5a2f291f26fa3f2ad5a11ed55532543d4128d782136d20150dc39bcb3108adc",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "4b27dae9fd527da28aead778326839426dc777d0792745ba6de67b34e7a20566",
+          "alphaSha256": "bc1bd5eef7844649152bea90003e828f430811d48515d2f19a1195eb2e945aa5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "2a677338e59104bd1ccbd7982475d540c443f6cf256cfdab988db0b3cd771616",
+          "alphaSha256": "b723165455ee7cb636eda655d860567be9bba360745597c38e57e7e8f170021d",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/pickup/northwest.webp",
+      "sha256": "ca8b643e9948b5c2b9370d2518d6496b851612da2c8481b707cea537c4e78777",
+      "bytes": 48952,
+      "dimensions": [
+        111,
+        507
+      ],
+      "decodedRgbaSha256": "7d876f8580d27d03283d0c5fdf64155636c30aef0a8b4b3c5cab5ccddbaf9b56",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "694e029369f6c58e4522589c5194fc44fb85f0112de2f38a9e5af5612887002d",
+          "alphaSha256": "86e80ed92364d6334a89a73bfe3c59ababd55491fa405562c743e79f1a0e2ff2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "0fc0e522e70272e8e7be9c3a0d0cbed939e32fba7ac3e419b725ce3683a994be",
+          "alphaSha256": "8133743ab7c185c3572ff16ece09b3cf943cd358d34a193e1371f2400ff6636d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "e37bc78dc671c7bc946277a298b3c389b50d378faf3a394184f95e9d31aca6df",
+          "alphaSha256": "2f4f18a75828b93ad1a218b24c37cd8e7764f2379d14b29a3f9f12fcd990ce12",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "e37bc78dc671c7bc946277a298b3c389b50d378faf3a394184f95e9d31aca6df",
+          "alphaSha256": "2f4f18a75828b93ad1a218b24c37cd8e7764f2379d14b29a3f9f12fcd990ce12",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "e37bc78dc671c7bc946277a298b3c389b50d378faf3a394184f95e9d31aca6df",
+          "alphaSha256": "2f4f18a75828b93ad1a218b24c37cd8e7764f2379d14b29a3f9f12fcd990ce12",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "0fc0e522e70272e8e7be9c3a0d0cbed939e32fba7ac3e419b725ce3683a994be",
+          "alphaSha256": "8133743ab7c185c3572ff16ece09b3cf943cd358d34a193e1371f2400ff6636d",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "694e029369f6c58e4522589c5194fc44fb85f0112de2f38a9e5af5612887002d",
+          "alphaSha256": "86e80ed92364d6334a89a73bfe3c59ababd55491fa405562c743e79f1a0e2ff2",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/pickup/north.webp",
+      "sha256": "11eb94543d812aa01eecad745038c8131286ef8ab2e6d6869a19aa6fda629e37",
+      "bytes": 47256,
+      "dimensions": [
+        118,
+        504
+      ],
+      "decodedRgbaSha256": "8d8c6e91ecd45ad51f5b5b619ac8edfa8d0338f1fb4ddf6e29a8a502183fd3d4",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "ac75c5d18a9e6690375ccf5c75d4712663d5f6f4a2dfa2446b7a4261e544f7cb",
+          "alphaSha256": "28cddb02fb13825e5b54a203e38b627866a8d6ba7e0fed79b2c9324752125f09",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "fee13aa5362a50168f1dd2b8a2e687c71a589add659624ec4c2ee24770ac55e8",
+          "alphaSha256": "633fc3dd7e395f6bc7fb14d1ea7d1a43665813c526999b352bcbe6b884c17f8c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "bfd90a626cb3c1d87d24576233457ea2cb9fcfa706d5b0b4cc3faebac90aaaa1",
+          "alphaSha256": "49b01a9c122fa53edfdec7340d56d82b39cedb58833dd6a3c89da5297f790272",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "bfd90a626cb3c1d87d24576233457ea2cb9fcfa706d5b0b4cc3faebac90aaaa1",
+          "alphaSha256": "49b01a9c122fa53edfdec7340d56d82b39cedb58833dd6a3c89da5297f790272",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "bfd90a626cb3c1d87d24576233457ea2cb9fcfa706d5b0b4cc3faebac90aaaa1",
+          "alphaSha256": "49b01a9c122fa53edfdec7340d56d82b39cedb58833dd6a3c89da5297f790272",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "fee13aa5362a50168f1dd2b8a2e687c71a589add659624ec4c2ee24770ac55e8",
+          "alphaSha256": "633fc3dd7e395f6bc7fb14d1ea7d1a43665813c526999b352bcbe6b884c17f8c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "ac75c5d18a9e6690375ccf5c75d4712663d5f6f4a2dfa2446b7a4261e544f7cb",
+          "alphaSha256": "28cddb02fb13825e5b54a203e38b627866a8d6ba7e0fed79b2c9324752125f09",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_parker/pickup/northeast.webp",
+      "sha256": "f16fcf8c6ec2bab906b7aa5fa540e300b6f81687e95daa1bd62950c6a82638e9",
+      "bytes": 48900,
+      "dimensions": [
+        108,
+        514
+      ],
+      "decodedRgbaSha256": "90e5c2882865a2457d3fa0cbdf7a646b9fad64f21e093ceb9bc4fcd3f81a019e",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "dbd7af33a4e4770bf0b0623629104a07a1a83f7dcc25b5a0e24311264f943a5a",
+          "alphaSha256": "04390857241942b336e967e27911bc97791aec30c75ba48d4ea54abc3f2585b9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "23430e554494c49466d7604a3aae5d1db7eaf90d1a679cab07f75337087271e5",
+          "alphaSha256": "9c0c7093b584c63de1c3af24a5eae33154039d9c891551f3e4df4f38f4c197e6",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "9e95a2c0f3123554e5f1ea38c72296bf99c5f0a325e3b8722db22f60d394a113",
+          "alphaSha256": "7b1a565a45764a27215d128311ed5334209b6e0960c4b18d9741d0b09a03ddf3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "9e95a2c0f3123554e5f1ea38c72296bf99c5f0a325e3b8722db22f60d394a113",
+          "alphaSha256": "7b1a565a45764a27215d128311ed5334209b6e0960c4b18d9741d0b09a03ddf3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "9e95a2c0f3123554e5f1ea38c72296bf99c5f0a325e3b8722db22f60d394a113",
+          "alphaSha256": "7b1a565a45764a27215d128311ed5334209b6e0960c4b18d9741d0b09a03ddf3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "23430e554494c49466d7604a3aae5d1db7eaf90d1a679cab07f75337087271e5",
+          "alphaSha256": "9c0c7093b584c63de1c3af24a5eae33154039d9c891551f3e4df4f38f4c197e6",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "dbd7af33a4e4770bf0b0623629104a07a1a83f7dcc25b5a0e24311264f943a5a",
+          "alphaSha256": "04390857241942b336e967e27911bc97791aec30c75ba48d4ea54abc3f2585b9",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/door/east.webp",
+      "sha256": "9847c9a894a2d34434876b1723afba659420d113e3b60c2565eff8d6861e8790",
+      "bytes": 41292,
+      "dimensions": [
+        107,
+        479
+      ],
+      "decodedRgbaSha256": "9a15461400ff9157545990fb1e5be7ba8c42e354c12a47b6b0c637c7bf0cbf1f",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "429975568054ab6447cf602c63ab2bb643741a9870265f73ae7e1357c1da116f",
+          "alphaSha256": "65bf41ea8ffb9f0a4af2652db96fc1faf6ba0feb18e66a292701834ff6a70fc3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "5ced5c368e01b51731c5623c297e8731f5552c7d59bee7835943f6de050e0398",
+          "alphaSha256": "2f3efc4b68ecb9b143ab9d01cd781df355a32ae14a51f36e1d24bbf33458fce2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "73585c258c6e088d08e820618763dcbd775d6106ca66cca89e0979b21ad258b7",
+          "alphaSha256": "8bcbae5ddffc3b6637d2e9d2421d9f84729fca62bd06bf83d349f0465419ced7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "73585c258c6e088d08e820618763dcbd775d6106ca66cca89e0979b21ad258b7",
+          "alphaSha256": "8bcbae5ddffc3b6637d2e9d2421d9f84729fca62bd06bf83d349f0465419ced7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "73585c258c6e088d08e820618763dcbd775d6106ca66cca89e0979b21ad258b7",
+          "alphaSha256": "8bcbae5ddffc3b6637d2e9d2421d9f84729fca62bd06bf83d349f0465419ced7",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "5ced5c368e01b51731c5623c297e8731f5552c7d59bee7835943f6de050e0398",
+          "alphaSha256": "2f3efc4b68ecb9b143ab9d01cd781df355a32ae14a51f36e1d24bbf33458fce2",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "429975568054ab6447cf602c63ab2bb643741a9870265f73ae7e1357c1da116f",
+          "alphaSha256": "65bf41ea8ffb9f0a4af2652db96fc1faf6ba0feb18e66a292701834ff6a70fc3",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/door/southeast.webp",
+      "sha256": "ad87a4a98b7601c836bd50526745e6d5d2b5c3ae7804052e1cf13e3faf2fea77",
+      "bytes": 43268,
+      "dimensions": [
+        97,
+        454
+      ],
+      "decodedRgbaSha256": "1fc27fd1153749d3b9ac5df89c6e0c962e41a2785256cbb4263b5d13faf8488a",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "c722c409da60fc653df2ee620008a9dcecb85615dce9c0145bf7d9857508e825",
+          "alphaSha256": "c5eb4cb7b2afc7a54f8579abe701f83dbd506ef3d76ac5a20e5ee9d17e67afe6",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "e1e7b848ef972f1c0ac7e2281e83d5dc2ee79f1354886f7b80c83c58e898ba1a",
+          "alphaSha256": "eb63fd0265abd31dc00c01ecf680574265c728593f54832ee100a64bea8559b5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "7a8dc2845f33d41b0f824eb03084c068202ead7f487c16dadb051fe8d3e66dcb",
+          "alphaSha256": "885024409449b072e41b65cb5be03ffa14e7477cbd1a8b4a07ba9dca9e44c7c9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "7a8dc2845f33d41b0f824eb03084c068202ead7f487c16dadb051fe8d3e66dcb",
+          "alphaSha256": "885024409449b072e41b65cb5be03ffa14e7477cbd1a8b4a07ba9dca9e44c7c9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "7a8dc2845f33d41b0f824eb03084c068202ead7f487c16dadb051fe8d3e66dcb",
+          "alphaSha256": "885024409449b072e41b65cb5be03ffa14e7477cbd1a8b4a07ba9dca9e44c7c9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "e1e7b848ef972f1c0ac7e2281e83d5dc2ee79f1354886f7b80c83c58e898ba1a",
+          "alphaSha256": "eb63fd0265abd31dc00c01ecf680574265c728593f54832ee100a64bea8559b5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "c722c409da60fc653df2ee620008a9dcecb85615dce9c0145bf7d9857508e825",
+          "alphaSha256": "c5eb4cb7b2afc7a54f8579abe701f83dbd506ef3d76ac5a20e5ee9d17e67afe6",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/door/south.webp",
+      "sha256": "6fa55577dac546d8c927df7fd85eee00b422734fabd47a637800d37cfda78c0d",
+      "bytes": 43630,
+      "dimensions": [
+        118,
+        415
+      ],
+      "decodedRgbaSha256": "5f120193958b71b7a62dea55869bbd95248976c0ee363921595bf129091cdef6",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "535fb531440da7b72271b7b53bf8f78034cdc76acf53822402b3a5620467cf13",
+          "alphaSha256": "520dc955f0e92c6731ab66fc0a04df23d8890b9b78117cd981c3cce11d385ebc",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "c6377396a0c0f2dbf46bf47d4f13dda2d30e0776160099d6d41f8f22405f7779",
+          "alphaSha256": "8e7e657cc73b852472fb84920e732a8068f6873bac3aa4b2614413433e6186aa",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "638484246f0416a8350a09e61ddac50e12e21bd550e5e637cd7100ae0010a3d8",
+          "alphaSha256": "6bc88ed5cc729bd0a8d2eb0f33058642ddaf12311600c9d569e5d50866b5595e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "638484246f0416a8350a09e61ddac50e12e21bd550e5e637cd7100ae0010a3d8",
+          "alphaSha256": "6bc88ed5cc729bd0a8d2eb0f33058642ddaf12311600c9d569e5d50866b5595e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "638484246f0416a8350a09e61ddac50e12e21bd550e5e637cd7100ae0010a3d8",
+          "alphaSha256": "6bc88ed5cc729bd0a8d2eb0f33058642ddaf12311600c9d569e5d50866b5595e",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "c6377396a0c0f2dbf46bf47d4f13dda2d30e0776160099d6d41f8f22405f7779",
+          "alphaSha256": "8e7e657cc73b852472fb84920e732a8068f6873bac3aa4b2614413433e6186aa",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "535fb531440da7b72271b7b53bf8f78034cdc76acf53822402b3a5620467cf13",
+          "alphaSha256": "520dc955f0e92c6731ab66fc0a04df23d8890b9b78117cd981c3cce11d385ebc",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/door/southwest.webp",
+      "sha256": "46dee741d0970111e5a6ef1b8e50d47cf60a5c0131c49c1ae2d205b66ac4bc44",
+      "bytes": 43486,
+      "dimensions": [
+        100,
+        463
+      ],
+      "decodedRgbaSha256": "edd68735fb3c31fa60eb27ab1f42dc70549f83a6ed68a78781d3227bc633205f",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "e86e829fdeacb8622a6e0289686e2c2cbf720804f0bcda6d94e7026d1a05500e",
+          "alphaSha256": "8860a0ee12a925e1d0e511280a3752d12c50da946863099d7a09de20665626e0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "1774053a24a26a8230a383e5c4ed16467155f743748223f653506c645f7050f1",
+          "alphaSha256": "f04cc7fc1825b95b81f9e528a14501851ad0b988a2656d6dc191b8ae8e4fc0e5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "c11c8a36618c718d03d215346cc6a2dbb2bfe18c40c228a7c4f02a2d791d1946",
+          "alphaSha256": "90caf21127c780240169f3388a9816ff3bfd6003ee3d11bbfb5a67d74f1367f3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "c11c8a36618c718d03d215346cc6a2dbb2bfe18c40c228a7c4f02a2d791d1946",
+          "alphaSha256": "90caf21127c780240169f3388a9816ff3bfd6003ee3d11bbfb5a67d74f1367f3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "c11c8a36618c718d03d215346cc6a2dbb2bfe18c40c228a7c4f02a2d791d1946",
+          "alphaSha256": "90caf21127c780240169f3388a9816ff3bfd6003ee3d11bbfb5a67d74f1367f3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "1774053a24a26a8230a383e5c4ed16467155f743748223f653506c645f7050f1",
+          "alphaSha256": "f04cc7fc1825b95b81f9e528a14501851ad0b988a2656d6dc191b8ae8e4fc0e5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "e86e829fdeacb8622a6e0289686e2c2cbf720804f0bcda6d94e7026d1a05500e",
+          "alphaSha256": "8860a0ee12a925e1d0e511280a3752d12c50da946863099d7a09de20665626e0",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/door/west.webp",
+      "sha256": "47bc96497e36f4906be735577fb291835654e95d84e8b9237eec42c427432199",
+      "bytes": 41310,
+      "dimensions": [
+        107,
+        478
+      ],
+      "decodedRgbaSha256": "66044c45fad20ff67ec81d2c3a222aedf8d8a68976fded27e6f49d525d681bf6",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "5295db26a372eeba339e1360556054ab47e5a18c6124a2c2b25c8aacc4bdd0f7",
+          "alphaSha256": "e6802b045c66bdfa00b8234d40d9272260abe33035746efbb44d5ffdab68ae12",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "a3e10dc0f19e504f3457b11930939548a64b7b0b75ae3f25a938c456f2f3e4e1",
+          "alphaSha256": "c406bd2149f16c4c908207d7b47a6d8d49486cd968af21050127829b75a5a5b9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "23121a218c5aee1a3e04e9951c38980dc65181555c8b909b953e3ac695b71255",
+          "alphaSha256": "e04cd65b742aca31f1db77c3d1e70836c63c2657737182e988ccc221d4ecf711",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "23121a218c5aee1a3e04e9951c38980dc65181555c8b909b953e3ac695b71255",
+          "alphaSha256": "e04cd65b742aca31f1db77c3d1e70836c63c2657737182e988ccc221d4ecf711",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "23121a218c5aee1a3e04e9951c38980dc65181555c8b909b953e3ac695b71255",
+          "alphaSha256": "e04cd65b742aca31f1db77c3d1e70836c63c2657737182e988ccc221d4ecf711",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "a3e10dc0f19e504f3457b11930939548a64b7b0b75ae3f25a938c456f2f3e4e1",
+          "alphaSha256": "c406bd2149f16c4c908207d7b47a6d8d49486cd968af21050127829b75a5a5b9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "5295db26a372eeba339e1360556054ab47e5a18c6124a2c2b25c8aacc4bdd0f7",
+          "alphaSha256": "e6802b045c66bdfa00b8234d40d9272260abe33035746efbb44d5ffdab68ae12",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/door/northwest.webp",
+      "sha256": "123f1e8f70ab02f3ec1c6b4b7e22eaa4715bbe51ffba6d00a00ae21d89f7fa7a",
+      "bytes": 44092,
+      "dimensions": [
+        96,
+        475
+      ],
+      "decodedRgbaSha256": "e965b5d8f3d9ed88f94454f72f220bc00c3d9d04c125072579d246de8abaf6d1",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "95e90e2ffce9fa7f19db4f413fc4f8601a00f22e583108fc53acbe5abd133912",
+          "alphaSha256": "30d5d4ae4645a0d3e32ff4f80c08865a920da9418787d17c68363a33ceb25a40",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "acf79c794a03710dd3250faf58d616b5a1db4e55695dc5d971c8f28b6d8b7555",
+          "alphaSha256": "989f273005632542c33fd9b4bb9cac3a322ce1fef73cb4b421936e64a6c81dcd",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "3e646cb323ee45f50f4e5611bb9fa84def5c72e7de89b9fc9551551c865a31b4",
+          "alphaSha256": "9b6acf4427c7ebe9e8ba3ea367f2024b61411906a3a782a658424af1db4cefee",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "3e646cb323ee45f50f4e5611bb9fa84def5c72e7de89b9fc9551551c865a31b4",
+          "alphaSha256": "9b6acf4427c7ebe9e8ba3ea367f2024b61411906a3a782a658424af1db4cefee",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "3e646cb323ee45f50f4e5611bb9fa84def5c72e7de89b9fc9551551c865a31b4",
+          "alphaSha256": "9b6acf4427c7ebe9e8ba3ea367f2024b61411906a3a782a658424af1db4cefee",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "acf79c794a03710dd3250faf58d616b5a1db4e55695dc5d971c8f28b6d8b7555",
+          "alphaSha256": "989f273005632542c33fd9b4bb9cac3a322ce1fef73cb4b421936e64a6c81dcd",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "95e90e2ffce9fa7f19db4f413fc4f8601a00f22e583108fc53acbe5abd133912",
+          "alphaSha256": "30d5d4ae4645a0d3e32ff4f80c08865a920da9418787d17c68363a33ceb25a40",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/door/north.webp",
+      "sha256": "32078736fff44478ad2a954e1ce9220e84a798e034d62482487e282564a489bd",
+      "bytes": 44454,
+      "dimensions": [
+        118,
+        472
+      ],
+      "decodedRgbaSha256": "4f3b1f2dd34ec961c53e806e3259fa7d6c985bf461e3278a9b326ccf04b7b50d",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "272f4c8f533a0b4360c317ca1244592da59999195f592ee8293609494e172923",
+          "alphaSha256": "05d19cb63c8d8e779608b826d6c2f205acafaf244e266c153e97b8e262cecce8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "eb08f4abc14125dad3c4e51b8186963f9adae228478fca32a155c2249a0a7519",
+          "alphaSha256": "3ce730c693819cb6d50cc1e7ae6a09ec03ae9cdfcc33cc859cd89d7907eb1f9c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "6b99b747fc9e9df53d944de11748f937d767d63ca7832a0cac3a5bc1515f1582",
+          "alphaSha256": "691e9ff5f0a32daa21f3e419731ae082d8f5ffa569d247c1f2416385bb0402f5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "6b99b747fc9e9df53d944de11748f937d767d63ca7832a0cac3a5bc1515f1582",
+          "alphaSha256": "691e9ff5f0a32daa21f3e419731ae082d8f5ffa569d247c1f2416385bb0402f5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "6b99b747fc9e9df53d944de11748f937d767d63ca7832a0cac3a5bc1515f1582",
+          "alphaSha256": "691e9ff5f0a32daa21f3e419731ae082d8f5ffa569d247c1f2416385bb0402f5",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "eb08f4abc14125dad3c4e51b8186963f9adae228478fca32a155c2249a0a7519",
+          "alphaSha256": "3ce730c693819cb6d50cc1e7ae6a09ec03ae9cdfcc33cc859cd89d7907eb1f9c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "272f4c8f533a0b4360c317ca1244592da59999195f592ee8293609494e172923",
+          "alphaSha256": "05d19cb63c8d8e779608b826d6c2f205acafaf244e266c153e97b8e262cecce8",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/door/northeast.webp",
+      "sha256": "d5cc51bd4ec48fef8a4884593fc1823da3e4550daf2a3cdc074c12343128998d",
+      "bytes": 43266,
+      "dimensions": [
+        100,
+        481
+      ],
+      "decodedRgbaSha256": "6c9bddea3269c1b267558f9ee8b3d9f4b4c2ff7bbdaa8fa02ba8620f4b9c4ef5",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "f923d413639350d2e642b1c3f23782d6a9c443ecd9d900571a8c4a760c10a933",
+          "alphaSha256": "a14046a0312943d4f32d3a59e5a26d50155a495ea6ec6393925ca8272528dea0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "93fc3078fe5f14aaf731310e468c8d6da40e8ee0bb2e35a520eabdd3768008b8",
+          "alphaSha256": "5722a7342c7f9bd750168206f4e56dc03b4d246950307ddf4d168dbc3e72540c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "00e702406712325d1821df30c17347ba43f743f7c7d058eca106b7519fb3d19a",
+          "alphaSha256": "416b5691188cefd0d41284c90eb22a607887741bce45c4188fa106a26ade62bb",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "00e702406712325d1821df30c17347ba43f743f7c7d058eca106b7519fb3d19a",
+          "alphaSha256": "416b5691188cefd0d41284c90eb22a607887741bce45c4188fa106a26ade62bb",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "00e702406712325d1821df30c17347ba43f743f7c7d058eca106b7519fb3d19a",
+          "alphaSha256": "416b5691188cefd0d41284c90eb22a607887741bce45c4188fa106a26ade62bb",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "93fc3078fe5f14aaf731310e468c8d6da40e8ee0bb2e35a520eabdd3768008b8",
+          "alphaSha256": "5722a7342c7f9bd750168206f4e56dc03b4d246950307ddf4d168dbc3e72540c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "f923d413639350d2e642b1c3f23782d6a9c443ecd9d900571a8c4a760c10a933",
+          "alphaSha256": "a14046a0312943d4f32d3a59e5a26d50155a495ea6ec6393925ca8272528dea0",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/pickup/east.webp",
+      "sha256": "f356badc678ab1b4e721d6cbde7c399170e38639e8f2d96c07ff0058f55aff5b",
+      "bytes": 42460,
+      "dimensions": [
+        113,
+        452
+      ],
+      "decodedRgbaSha256": "22d264a37c35039ad5bda80dd18512e811d2cb4c01436d91dd0efb913aea6f17",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "3de329e29d5d91830aaf6b8c11a1113b4a16edda97a2322d98f6580d67cbaa05",
+          "alphaSha256": "65bf41ea8ffb9f0a4af2652db96fc1faf6ba0feb18e66a292701834ff6a70fc3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "ad56f571b837b4c4ba4073cc65cce9a8338ced85f43fc1e8a235a896831fb03b",
+          "alphaSha256": "f176454f25f65405b7d4d184c4ef19d597fc01b96395788f2051a78996a6c374",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "5c26f33cae4db0fb88f8675bcd3b1993ad07d852171adf6d002e38a3bc3cee44",
+          "alphaSha256": "38450e8180d6514c1188f16e63d8d864170e0bfeb0278c7ec850c5b85066c75c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "5c26f33cae4db0fb88f8675bcd3b1993ad07d852171adf6d002e38a3bc3cee44",
+          "alphaSha256": "38450e8180d6514c1188f16e63d8d864170e0bfeb0278c7ec850c5b85066c75c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "5c26f33cae4db0fb88f8675bcd3b1993ad07d852171adf6d002e38a3bc3cee44",
+          "alphaSha256": "38450e8180d6514c1188f16e63d8d864170e0bfeb0278c7ec850c5b85066c75c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "ad56f571b837b4c4ba4073cc65cce9a8338ced85f43fc1e8a235a896831fb03b",
+          "alphaSha256": "f176454f25f65405b7d4d184c4ef19d597fc01b96395788f2051a78996a6c374",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "3de329e29d5d91830aaf6b8c11a1113b4a16edda97a2322d98f6580d67cbaa05",
+          "alphaSha256": "65bf41ea8ffb9f0a4af2652db96fc1faf6ba0feb18e66a292701834ff6a70fc3",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/pickup/southeast.webp",
+      "sha256": "44a20a57be71e6cc01cf9221b2c280938f585136ebdaafc12aef1609c177ae81",
+      "bytes": 40732,
+      "dimensions": [
+        109,
+        395
+      ],
+      "decodedRgbaSha256": "53af05e498977a10169ad5a28b3178723a5886917731c353a454cb17505059be",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "1889351ae92e8032a390ee7349e670a11d34c4c65f6e01b587aa7eb3351a9eb8",
+          "alphaSha256": "c5eb4cb7b2afc7a54f8579abe701f83dbd506ef3d76ac5a20e5ee9d17e67afe6",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "a8ae7cf1122d2ac27b091fbeb76308530671f08e23c7fe6a667ae0d5a9816d51",
+          "alphaSha256": "7fa0cb282dae6d18fa0fb06248904dc5377e81fd4d849d90efc4e2f92af569ca",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "b235da36747204870759bae6cd6620960d19d66f950abee34b2e85b93377a20e",
+          "alphaSha256": "961e0b6a802ea081ecd9a33acbf5610ac4d32550c7ad9f18cb6568725dd60aef",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "b235da36747204870759bae6cd6620960d19d66f950abee34b2e85b93377a20e",
+          "alphaSha256": "961e0b6a802ea081ecd9a33acbf5610ac4d32550c7ad9f18cb6568725dd60aef",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "b235da36747204870759bae6cd6620960d19d66f950abee34b2e85b93377a20e",
+          "alphaSha256": "961e0b6a802ea081ecd9a33acbf5610ac4d32550c7ad9f18cb6568725dd60aef",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "a8ae7cf1122d2ac27b091fbeb76308530671f08e23c7fe6a667ae0d5a9816d51",
+          "alphaSha256": "7fa0cb282dae6d18fa0fb06248904dc5377e81fd4d849d90efc4e2f92af569ca",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "1889351ae92e8032a390ee7349e670a11d34c4c65f6e01b587aa7eb3351a9eb8",
+          "alphaSha256": "c5eb4cb7b2afc7a54f8579abe701f83dbd506ef3d76ac5a20e5ee9d17e67afe6",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/pickup/south.webp",
+      "sha256": "63dc0f4990553bd72b706f322b1a9d1a81ec27742c67890d41c8d971372995a0",
+      "bytes": 38370,
+      "dimensions": [
+        118,
+        335
+      ],
+      "decodedRgbaSha256": "8e3b01fe83bb17d8299e0eb41bbbef136b4eb7cfaa6f3bd22f11d2fd726ab5e5",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "6dc55c251d9e805a06b042bad2d709c5f46f2e7d8fd9d5381277a1204375f56f",
+          "alphaSha256": "520dc955f0e92c6731ab66fc0a04df23d8890b9b78117cd981c3cce11d385ebc",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "b5cfca81f6b7d9bc6d93c2940e439fc4abf074997581e8ce769ae8c1a1f2e57b",
+          "alphaSha256": "38a3e189298af29ed98699185edc4a1f3f5d1fb543341f7b272f77eef560b506",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "e6758de3e879537202f0d467fbc83fd22ed5641b7ce8a2f9b2aef095b332d75b",
+          "alphaSha256": "57eb73d0e15af39945c03621e8754989bbb758c0bceacd00c87e54dec879ade8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "e6758de3e879537202f0d467fbc83fd22ed5641b7ce8a2f9b2aef095b332d75b",
+          "alphaSha256": "57eb73d0e15af39945c03621e8754989bbb758c0bceacd00c87e54dec879ade8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "e6758de3e879537202f0d467fbc83fd22ed5641b7ce8a2f9b2aef095b332d75b",
+          "alphaSha256": "57eb73d0e15af39945c03621e8754989bbb758c0bceacd00c87e54dec879ade8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "b5cfca81f6b7d9bc6d93c2940e439fc4abf074997581e8ce769ae8c1a1f2e57b",
+          "alphaSha256": "38a3e189298af29ed98699185edc4a1f3f5d1fb543341f7b272f77eef560b506",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "6dc55c251d9e805a06b042bad2d709c5f46f2e7d8fd9d5381277a1204375f56f",
+          "alphaSha256": "520dc955f0e92c6731ab66fc0a04df23d8890b9b78117cd981c3cce11d385ebc",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/pickup/southwest.webp",
+      "sha256": "c88fe2a86718ea86361ffb10a56b50f2a6a03768b1033ca207fc7f3fe816fca6",
+      "bytes": 39416,
+      "dimensions": [
+        106,
+        404
+      ],
+      "decodedRgbaSha256": "8ed0354495ae187671ca79d9fb9e4291cb35fa3a7bf695b1af8e9b5ac7ccf966",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "0dc5a417025f6d8bf20e721b30eaaa0169571d87b1943c522fb8fb7ea4ff1cf1",
+          "alphaSha256": "8860a0ee12a925e1d0e511280a3752d12c50da946863099d7a09de20665626e0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "bc5879dc2ba110ce1127b3325fe467977f64c171ce61b1df3de89c7bd833a17e",
+          "alphaSha256": "d4b1906950826fff97406a003f86ab47bec62c1ad473f63f979dc008283fe281",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "84ab73d77c456a302036bbeac0f628eddbf3eda109d22c6091bc933579445d62",
+          "alphaSha256": "5c79b010be2c71a5b24509d3f2a41401d61bb2ff87998c0c9bcad55d8e6ea9a3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "84ab73d77c456a302036bbeac0f628eddbf3eda109d22c6091bc933579445d62",
+          "alphaSha256": "5c79b010be2c71a5b24509d3f2a41401d61bb2ff87998c0c9bcad55d8e6ea9a3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "84ab73d77c456a302036bbeac0f628eddbf3eda109d22c6091bc933579445d62",
+          "alphaSha256": "5c79b010be2c71a5b24509d3f2a41401d61bb2ff87998c0c9bcad55d8e6ea9a3",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "bc5879dc2ba110ce1127b3325fe467977f64c171ce61b1df3de89c7bd833a17e",
+          "alphaSha256": "d4b1906950826fff97406a003f86ab47bec62c1ad473f63f979dc008283fe281",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "0dc5a417025f6d8bf20e721b30eaaa0169571d87b1943c522fb8fb7ea4ff1cf1",
+          "alphaSha256": "8860a0ee12a925e1d0e511280a3752d12c50da946863099d7a09de20665626e0",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/pickup/west.webp",
+      "sha256": "75404c3580a6931c2aef7c27163a49f8a8e742b00d0bcc92fe28e0dd99896d28",
+      "bytes": 42446,
+      "dimensions": [
+        113,
+        451
+      ],
+      "decodedRgbaSha256": "386267ab258a81cdb920efb6528ce3217962261c0c70cac7fdd23b8eabc3b4be",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "356a926e0a4f61e254375b2de767bf29f188871ce5fb3b48cc0f7d18352afcdb",
+          "alphaSha256": "e6802b045c66bdfa00b8234d40d9272260abe33035746efbb44d5ffdab68ae12",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "78de8958c4d7a36c7f639279023aa630f0d64f5d4691e2a1b749a803847cbada",
+          "alphaSha256": "a88877a2c66ea6501505888a24fc59a1b89dff68518e322b161998e6dc9ea2d9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "cfbfd388f1f0e9b31a16f6f0518ea70b1ce8071c16ded6ebc04807c5166feb1f",
+          "alphaSha256": "2f8be96b99d9cf81aacb71ea2d0e09f7c131b7ccc91d4ffe94d8ce6f393bbfda",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "cfbfd388f1f0e9b31a16f6f0518ea70b1ce8071c16ded6ebc04807c5166feb1f",
+          "alphaSha256": "2f8be96b99d9cf81aacb71ea2d0e09f7c131b7ccc91d4ffe94d8ce6f393bbfda",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "cfbfd388f1f0e9b31a16f6f0518ea70b1ce8071c16ded6ebc04807c5166feb1f",
+          "alphaSha256": "2f8be96b99d9cf81aacb71ea2d0e09f7c131b7ccc91d4ffe94d8ce6f393bbfda",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "78de8958c4d7a36c7f639279023aa630f0d64f5d4691e2a1b749a803847cbada",
+          "alphaSha256": "a88877a2c66ea6501505888a24fc59a1b89dff68518e322b161998e6dc9ea2d9",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "356a926e0a4f61e254375b2de767bf29f188871ce5fb3b48cc0f7d18352afcdb",
+          "alphaSha256": "e6802b045c66bdfa00b8234d40d9272260abe33035746efbb44d5ffdab68ae12",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/pickup/northwest.webp",
+      "sha256": "41f1927cb6cef28d5fca92dd3aad865326b5d84ace16db8d571830247949ede5",
+      "bytes": 47846,
+      "dimensions": [
+        109,
+        505
+      ],
+      "decodedRgbaSha256": "d61a7e355991a310ead3459082fd8dcb892d3fc57d0fd9554310d720474a7088",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "ddfd06f2721b2957e92a4937fabe7bd2abbd99fdb1e8fefdaa5f30c14bed4fbc",
+          "alphaSha256": "30d5d4ae4645a0d3e32ff4f80c08865a920da9418787d17c68363a33ceb25a40",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "72eac660703bb92e74d1bd7ac7cbc23d4abd097ea07d6e456d3a8200e3b0741b",
+          "alphaSha256": "a5e40673be213ffb085101f4268261681a1706904fa640893b45f1afb919f61c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "7ef9b75f0be84b794ef5bfd64ecb4ff9bfa7621047907018beca275b3c89efad",
+          "alphaSha256": "b9a2eda2556a0537b94a79c3a8d4c9e01f2b8ef65577dc597e32ca0ea0a2b6fa",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "7ef9b75f0be84b794ef5bfd64ecb4ff9bfa7621047907018beca275b3c89efad",
+          "alphaSha256": "b9a2eda2556a0537b94a79c3a8d4c9e01f2b8ef65577dc597e32ca0ea0a2b6fa",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "7ef9b75f0be84b794ef5bfd64ecb4ff9bfa7621047907018beca275b3c89efad",
+          "alphaSha256": "b9a2eda2556a0537b94a79c3a8d4c9e01f2b8ef65577dc597e32ca0ea0a2b6fa",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "72eac660703bb92e74d1bd7ac7cbc23d4abd097ea07d6e456d3a8200e3b0741b",
+          "alphaSha256": "a5e40673be213ffb085101f4268261681a1706904fa640893b45f1afb919f61c",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "ddfd06f2721b2957e92a4937fabe7bd2abbd99fdb1e8fefdaa5f30c14bed4fbc",
+          "alphaSha256": "30d5d4ae4645a0d3e32ff4f80c08865a920da9418787d17c68363a33ceb25a40",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/pickup/north.webp",
+      "sha256": "be66a77936cac69da87cd0727455daf691c5fa412089054ad09b4c33cf675fa5",
+      "bytes": 45268,
+      "dimensions": [
+        118,
+        504
+      ],
+      "decodedRgbaSha256": "d7fa5b61fa429988eea9e7a92885f599bc34f3bfac26c90257ecf20a70ab892e",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "0ebe8d5993869af3d1af3b7dcab49e8638c35f0735008571a6eb0d889bb94758",
+          "alphaSha256": "05d19cb63c8d8e779608b826d6c2f205acafaf244e266c153e97b8e262cecce8",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "91fa45e0ef90fdd1edf8bd6107612323a96538cdd91be20ac6a0cc091b374e04",
+          "alphaSha256": "c16ad46851af08511d9b024f538881ac376817ccb4dd8837e15e9ce7a899b33b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "b8bae5ee46bb7c7a5463827f4e913f39708f6cd7f0e4c63923a171c8974ca8b6",
+          "alphaSha256": "880b28b2ebd7e4267e67fce56a7674ded2c89fa986223c574b5881674bdb4782",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "b8bae5ee46bb7c7a5463827f4e913f39708f6cd7f0e4c63923a171c8974ca8b6",
+          "alphaSha256": "880b28b2ebd7e4267e67fce56a7674ded2c89fa986223c574b5881674bdb4782",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "b8bae5ee46bb7c7a5463827f4e913f39708f6cd7f0e4c63923a171c8974ca8b6",
+          "alphaSha256": "880b28b2ebd7e4267e67fce56a7674ded2c89fa986223c574b5881674bdb4782",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "91fa45e0ef90fdd1edf8bd6107612323a96538cdd91be20ac6a0cc091b374e04",
+          "alphaSha256": "c16ad46851af08511d9b024f538881ac376817ccb4dd8837e15e9ce7a899b33b",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "0ebe8d5993869af3d1af3b7dcab49e8638c35f0735008571a6eb0d889bb94758",
+          "alphaSha256": "05d19cb63c8d8e779608b826d6c2f205acafaf244e266c153e97b8e262cecce8",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v152/contacts/nostromo_lambert/pickup/northeast.webp",
+      "sha256": "df7df02fd8742f5850fb2ca650ff5ad7237e7300aa615bf6cde85f17b174217b",
+      "bytes": 47544,
+      "dimensions": [
+        106,
+        513
+      ],
+      "decodedRgbaSha256": "e1917361faf5428345e49200309b28fcdd7bbca07f442739c9443ebc317a057a",
+      "sources": [
+        {
+          "frame": 0,
+          "sourceFrame": 0,
+          "sha256": "d7ded9e022626dfa49728b48a7376659193cc162ebdbb883a14f9e301f1f5a9a",
+          "alphaSha256": "a14046a0312943d4f32d3a59e5a26d50155a495ea6ec6393925ca8272528dea0",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 1,
+          "sourceFrame": 1,
+          "sha256": "07651b50a9df9690c3e2b6b3a7687bb2f774e43e2634d95ba199fe1e623190f5",
+          "alphaSha256": "328847e4174c8b8c69382bedcd253ecab3e3dc2290741243e897530a99f15e95",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 2,
+          "sourceFrame": 3,
+          "sha256": "ec19a6f09a4170547019ff6f143f2503774158c6378cffc1f33ba3c83e8c9593",
+          "alphaSha256": "00948b1932101cd50671bf3c4b14f9897ccc1f5e64b990715f971e5250ba9aaf",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 3,
+          "sourceFrame": 3,
+          "sha256": "ec19a6f09a4170547019ff6f143f2503774158c6378cffc1f33ba3c83e8c9593",
+          "alphaSha256": "00948b1932101cd50671bf3c4b14f9897ccc1f5e64b990715f971e5250ba9aaf",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 4,
+          "sourceFrame": 3,
+          "sha256": "ec19a6f09a4170547019ff6f143f2503774158c6378cffc1f33ba3c83e8c9593",
+          "alphaSha256": "00948b1932101cd50671bf3c4b14f9897ccc1f5e64b990715f971e5250ba9aaf",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 5,
+          "sourceFrame": 1,
+          "sha256": "07651b50a9df9690c3e2b6b3a7687bb2f774e43e2634d95ba199fe1e623190f5",
+          "alphaSha256": "328847e4174c8b8c69382bedcd253ecab3e3dc2290741243e897530a99f15e95",
+          "visiblePixelsIdentical": true
+        },
+        {
+          "frame": 6,
+          "sourceFrame": 0,
+          "sha256": "d7ded9e022626dfa49728b48a7376659193cc162ebdbb883a14f9e301f1f5a9a",
+          "alphaSha256": "a14046a0312943d4f32d3a59e5a26d50155a495ea6ec6393925ca8272528dea0",
+          "visiblePixelsIdentical": true
+        }
+      ]
+    }
+  ]
+}

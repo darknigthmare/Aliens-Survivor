@@ -10,6 +10,7 @@ import {
 } from "./world-freight.mjs";
 import {vehicleDistance} from "./world-vehicles.mjs";
 
+const finish=s=>{for(let i=0;i<1200&&s.dropshipTransfer;i++)stepWorld(hadley,s,{},1/60)};
 const south=Math.PI/2,north=-south,west=Math.PI;
 const resume=(s,w=hadley)=>decodeWorld(encodeWorld(s),w);
 function run(w,s,ticks,input,hz=60){
@@ -101,9 +102,9 @@ test("Deux Hadley, chargement, déchargement puis transport de la caisse A en AP
 test("Cheyenne, transfert depuis la plateforme et reprise en vol au-dessus des bobines et des bâtiments",()=>{
   const {s,face,drive}=controls(hadley,60);
   interact(hadley,s);face(west);drive(8.5);face(north);drive(2.5);
-  assert.match(interact(hadley,s),/A embarquée · Cheyenne/);
-  assert.match(interact(hadley,s),/A déchargée · Cheyenne/);
-  assert.match(interact(hadley,s),/A embarquée · Cheyenne/);
+  assert.match(interact(hadley,s),/Transfert.*caisse A/);assert.equal(heldCrate(s).id,'A');finish(s);assert.equal(stowedFreight(s,s.vehicles[1]).id,'A');
+  assert.match(interact(hadley,s),/Transfert.*caisse A/);finish(s);assert.equal(heldCrate(s).id,'A');
+  assert.match(interact(hadley,s),/Transfert.*caisse A/);finish(s);assert.equal(stowedFreight(s,s.vehicles[1]).id,'A');
   assert.equal(boardOrLeave(hadley,s),"À pied.");
   // Place the pilot on board and sample two critical points in flight.
   const v=s.vehicles[s.seat=1];

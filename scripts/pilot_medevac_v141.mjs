@@ -63,6 +63,10 @@ export function runAirMedevac(world,s,hz){
     stepWorld(world,s,input,1/hz);
     assert.equal(s.result,"playing");
   }
+  function completeTransfer(){
+    for(let i=0;i<18*hz&&s.dropshipTransfer;i++)tick();
+    assert.equal(s.dropshipTransfer,undefined);
+  }
   function walk(x,y){
     for(let i=0;i<20*hz;i++){
       const dx=x-s.player.x,dy=y-s.player.y,d=Math.hypot(dx,dy);
@@ -91,18 +95,18 @@ export function runAirMedevac(world,s,hz){
     aim(0);
   }
   walk(992.5,437);
-  boardOrLeave(world,s);
+  boardOrLeave(world,s);completeTransfer();
   assert.equal(s.vehicles[s.seat],v);
   for(let i=0;i<3*hz;i++)tick();
   flight(world,s);assert.ok(v.airborne);
   fly(SACHA.x+14.2,SACHA.y);
   flight(world,s);assert.ok(!v.airborne);
-  boardOrLeave(world,s);assert.equal(s.seat,-1);
+  boardOrLeave(world,s);completeTransfer();assert.equal(s.seat,-1);
   walk(SACHA.x,SACHA.y);interact(world,s);
   for(let i=0;i<12*hz&&s.stretcher.phase!=="carry";i++)tick();
   assert.equal(s.stretcher.phase,"carry");
   const carriers=[...s.stretcher.carriers];
-  boardOrLeave(world,s);
+  boardOrLeave(world,s);completeTransfer();
   assert.equal(s.medevac.carrier,"dropship");
   for(let i=0;i<2*hz;i++)tick();
   const initial=s.stretcher.stability;
@@ -114,6 +118,6 @@ export function runAirMedevac(world,s,hz){
   flight(world,s);assert.ok(!v.airborne);
   for(let i=0;i<4*hz&&!stretcherReady(s);i++)tick({brake:true});
   assert.ok(stretcherReady(s));
-  boardOrLeave(world,s);assert.equal(s.seat,-1);
+  boardOrLeave(world,s);completeTransfer();assert.equal(s.seat,-1);
   return {carriers,initial,care:s.stretcher.care,seconds:+(s.time-start).toFixed(3)};
 }

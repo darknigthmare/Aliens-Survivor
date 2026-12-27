@@ -103,6 +103,8 @@ test("Les porteurs atteignent chacun une poignée et la civière reste solidaire
   assert.equal(crew[0].task,undefined);
   const at={...s.stretcher.sacha};
   stretcherAction(w,s,"cancel");
+  assert.equal(s.stretcher.phase,"lower-cancel");
+  awaitPhase(s,"idle");
   assert.ok(dist(SACHA,at)>1);
   assert.deepEqual(s.stretcher.sacha,at);
   assert.ok(!stretcherActive(s));
@@ -130,8 +132,8 @@ test("Un membre ciblé reste dans la civière même en présence d’Orin, puis 
   const copy=reload(s);
   assert.deepEqual(copy.stretcher,s.stretcher);
   frame(copy,{x:1});
-  assert.equal(copy.stretcher.elapsed,0);
-  frame(copy,{},190);
+  assert.equal(copy.stretcher.phase,"stabilize");
+  awaitPhase(copy,"idle");
   assert.ok(copy.squad.members[0].hp>40);
   assert.equal(stretcherReady(copy),false);
   assert.equal(stretcherActive(copy),false);

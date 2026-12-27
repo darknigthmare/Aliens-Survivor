@@ -110,16 +110,17 @@ test("les verrous se libèrent au poste. Reprendre la marche les referme sans at
   until(s,"idle");assert.ok(s.stretcher.done);
 });
 
-test("APC et Cheyenne. Le blessé n’emprunte jamais aussi la rampe à pied. Reprise et effets réduits coupent le raccord",()=>{
+test("APC et Cheyenne. Un seul patient ; la reprise et les effets réduits conservent le transfert canonique du Cheyenne",()=>{
   for(const kind of ["apc","dropship"])for(const patient of ["marine","sacha"]){
     const s=setup(kind,patient);
     until(s,"carry");
     assert.equal(boardingFrame(s,cam()),null);
     boardOrLeave(world,s);
     const tr=boardingFrame(s,cam());
+    const duration=s.dropshipTransfer?.duration??tr.duration;
     assert.equal(tr.litter.patient,patient);
     assert.ok(![...tr.riders.keys()].some(m=>m.id===patient));
-    advanceBoarding(s,Math.round(tr.duration*30));
+    advanceBoarding(s,Math.round(duration*30));
     const middle=boardingFrame(s,cam());
     assert.ok(middle.t>.4&&middle.t<.6);
     const drawn=frame(s,false,middle);
@@ -128,20 +129,29 @@ test("APC et Cheyenne. Le blessé n’emprunte jamais aussi la rampe à pied. Re
     const heads=drawn.filter(([op,,x,y,r])=>op==="arc"&&x===.656&&y===0&&r===.2);
     assert.equal(heads.length,1);
     assert.equal(frame(s,true,middle).filter(([op])=>op==="clip").length,0);
+    assert.equal(frame(s,true,middle).filter(([op,,x,y,r])=>op==="arc"&&x===.656&&y===0&&r===.2).length,kind==="dropship"?1:0);
     const copy=decodeWorld(encodeWorld(s),world);
-    assert.equal(boardingFrame(copy,cam()),null);
-    advanceBoarding(s,Math.ceil(tr.duration*30)+2);
+    assert.ok(copy);
+    if(kind==="dropship"){
+      const resumed=boardingFrame(copy,cam(),true);
+      assert.equal(resumed.canonical,true);assert.equal(resumed.litter.patient,patient);assert.equal(resumed.t,middle.t);
+      assert.equal(copy.seat,-1);assert.equal(copy.stretcher.phase,"carry");
+      advanceBoarding(copy,Math.ceil(duration*30)+2);
+      assert.equal(copy.dropshipTransfer,undefined);assert.equal(copy.stretcher.phase,"aboard");
+    }else assert.equal(boardingFrame(copy,cam()),null);
+    advanceBoarding(s,Math.ceil(duration*30)+2);
     assert.equal(boardingFrame(s,cam()),null);
     boardOrLeave(world,s);
     const out=boardingFrame(s,cam());
     assert.equal(out.enter,false);assert.equal(out.litter.patient,patient);
     assert.ok(![...out.riders.keys()].some(m=>m.id===patient));
-    advanceBoarding(s,Math.round(out.duration*15));
+    advanceBoarding(s,Math.round((s.dropshipTransfer?.duration??out.duration)*15));
     const exiting=frame(s,false,boardingFrame(s,cam()));
     assert.equal(exiting.filter(([op,,x,y,r])=>op==="arc"&&x===.656&&y===0&&r===.2).length,1);
     assert.equal(exiting.filter(([op])=>op==="clip").length,kind==="apc"?1:0);
     stretcherAction(world,s,"cancel");
     assert.equal(boardingFrame(s,cam()),null);
+    if(kind==="dropship"){assert.equal(s.stretcher.phase,"aboard");assert.equal(s.medevac.carrier,"dropship")}
   }
 });
 

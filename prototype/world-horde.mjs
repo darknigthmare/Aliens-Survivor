@@ -6,6 +6,7 @@
 import {hadley} from "./world-hadley.mjs";
 import {damageVehicle} from "./world-maintenance.mjs";
 import {worldContacts,damageWorldContact} from "./world-contacts.mjs";
+import {actor} from './world-engine.mjs';
 import {HORDE_UPGRADES,hordeBurst,newHordeRewards,validHordeRewards} from "./world-rewards.mjs";
 import {hordePhase} from "./world-director.mjs";
 import {fieldObserved,signalField} from "./field-cues.mjs";
@@ -99,7 +100,7 @@ function spawn(s, zone, p, kind, blocked, allowVent=false) {
 export function stepHorde(world, s, dt, {blocked:terrain, clearSight}) {
   const h = s.horde;
   if (hordeChoosing(s) || s.result !== "playing") return [];
-  const zone = world.zones.find(z => z.id === s.zone), p = s.vehicles[s.seat] ?? s.player;
+  const zone = world.zones.find(z => z.id === s.zone), p = actor(s);
   const blocked=s.defense?.items.length?(z,x,y,r)=>terrain(z,x,y,r)||defenseBlocked(s,z,x,y,r):terrain;
   const previous = h.elapsed;
   const priorPhase = fieldObserved(s) ? hordePhase(h) : null;

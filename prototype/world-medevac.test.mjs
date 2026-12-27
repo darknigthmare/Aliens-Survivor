@@ -58,6 +58,7 @@ function pickup(kind="apc",patient="sacha",world=w){
 function aboard(kind,patient){
   const s=pickup(kind,patient);
   boardOrLeave(w,s);
+  for(let i=0;i<1200&&s.dropshipTransfer;i++)tick(s);
   assert.equal(s.vehicles[s.seat].kind,kind);
   assert.equal(s.stretcher.phase,"aboard");
   assert.equal(stretcherStatus(w,s),null);
@@ -99,6 +100,7 @@ test("Cheyenne · évacuation aérienne d’un équipier, interruption de livrai
   assert.equal(s.medevac.carrier,"");
   assert.ok(reload(s));
   boardOrLeave(w,s);
+  for(let i=0;i<1200&&s.dropshipTransfer;i++)tick(s);
   assert.equal(m.aboard,false);
   assert.ok(reload(s));
 });

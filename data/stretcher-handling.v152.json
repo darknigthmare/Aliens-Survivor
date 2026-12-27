@@ -1,0 +1,130 @@
+{
+  "version": "v1.52",
+  "classification": "original_projected_stretcher_handling",
+  "prototypeStatus": "tested_in_game_prototype",
+  "productionReady": false,
+  "artisticallyApproved": false,
+  "baselineCommit": "9bcba397415d75e2ccde1c323c6afd2af1393356",
+  "sourceImagesChanged": false,
+  "newExternalAssetsEmbedded": false,
+  "weaponStatsChanged": false,
+  "ammunitionRulesChanged": false,
+  "newPersistentFields": false,
+  "existingSaveClocksPreserved": true,
+  "sources": [
+    {
+      "path": "prototype/world-stretcher.mjs",
+      "sha256": "7b77e963d0bc82e090e4f5843c20370e348be6508e7914a99fbb47209ead0398"
+    },
+    {
+      "path": "prototype/world-stretcher-pose.mjs",
+      "sha256": "d75c7b9539a1c0515fd6784270839afa3e71b23084d17bbf35f6a572158a6ab6"
+    },
+    {
+      "path": "prototype/world-stretcher-art.mjs",
+      "sha256": "4de7dae8838a877a697275c6891756abb8f3c343c5d45d220c7ab531df686780"
+    },
+    {
+      "path": "prototype/world-team-transitions.mjs",
+      "sha256": "613d538d08889bd341d7f76ea25a511ad194d9b50f15abec95898ade2df27b5e"
+    },
+    {
+      "path": "prototype/world-crew-art.mjs",
+      "sha256": "70649be221a763732c0f4c0f8f8c6e9599892ca0e06dca37006688a4fd41228a"
+    },
+    {
+      "path": "prototype/world-squad.mjs",
+      "sha256": "ba6ffe031ec01b3ab8eacbd1bf9c98a56ddc762cca9cc16c7f3d9a915b005ab5"
+    },
+    {
+      "path": "prototype/expedition-interventions.mjs",
+      "sha256": "f1fddf0ce73388dfd1b0702bf5b8be5ad042a6edda3766e581684ba5229e3bb4"
+    }
+  ],
+  "frozenPaintedSources": [
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/m41a.png",
+      "sha256": "140b7f9b621208fd226e960499d6dd6a22a80e5c444171c32931811213886de1"
+    },
+    {
+      "path": "assets/characters/colonial_marine_original/aliens_1986/layers/torso/service_pistol.png",
+      "sha256": "b5798076499e266e9d11dd153f7fc656bad9bc6ec8f8d783024e9e76cda3607c"
+    }
+  ],
+  "geometry": {
+    "carrierCenterMetres": 1.47,
+    "handleEndMetres": 1.13,
+    "handleHalfWidthMetres": 0.34,
+    "projectedLiftMetres": 0.18,
+    "liftProjectionAxis": "negative world/canvas Y, a 2D height convention",
+    "armSegmentPixels": [
+      72,
+      72
+    ],
+    "bodyCrouchFold": 0.52
+  },
+  "handling": {
+    "stabilizeSeconds": {
+      "twoCarriers": 2,
+      "manual": 4
+    },
+    "handoffSeconds": 3,
+    "loweringSeconds": 0.8,
+    "newLogicalPhases": {
+      "lower-manual": "Set down, release old carriers, then manual stabilization.",
+      "lower-crew": "Set down, release old carriers, call two other eligible followers or fall back to manual.",
+      "lower-cancel": "Set down, release carriers, retain the original patient at the same position."
+    },
+    "actions": [
+      "manual",
+      "crew",
+      "cancel"
+    ],
+    "interruption": "Before grip: immediate release. After grip: lower from current height. A carrier loss safely falls back to manual. Leaving a lifted pickup initiates set-down; moving during medical handoff relifts from the current height.",
+    "replacingCarriers": "Select two different eligible followers at set-down completion; no duplicated patient or ownership.",
+    "pendingCheyenne": "Portage clock freezes. A stretcher command first requests safe cancellation of the canonical medical transfer and waits if its return is blocked."
+  },
+  "persistence": {
+    "newFields": false,
+    "phaseAndElapsed": "New logical lowering states use the existing phase and elapsed fields. Cold loads restore those states and their clocks.",
+    "legacy": "Old approach/stabilize/carry/handoff/aboard states keep their phase and elapsed time. Missing historical stretcher state retains the previous migration.",
+    "cosmeticBlendClockSerialized": false
+  },
+  "limits": [
+    "The existing torso/legs are folded and rotated as a projected 2D rig. This is not a new anatomical 3D crouch or a certified film motion.",
+    "The 18 cm offset is a drawing convention, not a 3D physics height. Ground collision uses the existing rigid footprint.",
+    "Manual fallback after a carrier is down is immediate for safety; it does not animate an unconscious actor lifting.",
+    "Carrier targets during the Cheyenne access animation are handled by that separate transfer renderer; this record certifies the ground handling contacts."
+  ],
+  "budgets": {
+    "additionalImageSurfaces": 0,
+    "historyPosesPerMember": 1,
+    "newImageAssets": 0
+  },
+  "validation": {
+    "newNodeTests": 7,
+    "integrationNodeTests": 62,
+    "integrationLog": "/workspace/scratch/stretcher152-node.log",
+    "artStatesPerVersion": 248,
+    "artReports": [
+      "/workspace/scratch/stretcher152-before/stretcher-art.json",
+      "/workspace/scratch/stretcher152-after/stretcher-art.json"
+    ],
+    "artBoards": [
+      "native",
+      "zoom",
+      "caps",
+      "reduced",
+      "transition"
+    ],
+    "uiContexts": 4,
+    "uiStatus": "passed",
+    "scripts": [
+      "scripts/test_stretcher_handling_art_v152.cjs",
+      "scripts/test_stretcher_handling_ui_v152.cjs",
+      "scripts/validate_stretcher_handling_v152.py"
+    ],
+    "benchmark": "Not run here; root owns the serial performance comparison.",
+    "uiReport": "/workspace/scratch/stretcher152-ui-final/stretcher-ui.json"
+  }
+}

@@ -11,6 +11,7 @@ import {filmSectorDef,drawFilmFixtures,drawFilmSector} from "./film-sector-art.m
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
 const index=p=>Math.floor(p.y/32)*COLS+Math.floor(p.x/32);
 const make=(id,revision)=>create(1000,starterWeapon(id),id,undefined,revision?{sectorRevision:revision}:{});
+const finishContact=s=>{for(let n=0;n<75&&s.civilianContact;n++)step(s);assert.equal(s.civilianContact,null)};
 
 // Captured from HEAD 12dfa7e before distinct-film architecture was introduced.
 const legacyHashes=[
@@ -49,12 +50,12 @@ test("film bulkheads close their own footprint and can reopen from either side a
       const s=make(id);s.nextSpawn=10**9;const c=doorCenter(def),dx=def.w===1?32:0,dy=def.h===1?32:0;
       Object.assign(s.p,{x:c.x-dx,y:c.y-dy});
       assert.ok(fits(s.grid,s.p.x,s.p.y,s.p.r),id+" door approach");
-      assert.equal(toggleDoor(s,def.id),true,id+" closes");
+      assert.equal(toggleDoor(s,def.id),true,id+" closes");finishContact(s);
       for(let y=def.y;y<def.y+def.h;y++)for(let x=def.x;x<def.x+def.w;x++)assert.equal(s.grid[y*COLS+x],0);
       const back=restoreRun(serializeRun(s));assert.equal(back.doors[def.id],false);assert.deepEqual(back.grid,s.grid);
       Object.assign(back.p,{x:c.x+dx,y:c.y+dy});
       assert.ok(fits(back.grid,back.p.x,back.p.y,back.p.r));
-      assert.equal(toggleDoor(back,def.id),true,id+" opens from far side");
+      assert.equal(toggleDoor(back,def.id),true,id+" opens from far side");finishContact(back);
       assert.deepEqual(back.grid,make(id).grid);
     }
   }
@@ -109,7 +110,7 @@ test("revision-2 film grids and legacy simulation retain their golden bytes apar
 test("each distinct film arena activates its own relay, schedules the film boss and extracts at its own exit",()=>{
   for(const id of FILM_SECTOR_MISSIONS){
     const s=make(id);s.nextSpawn=10**9;s.p.reload=10**6;
-    Object.assign(s.p,s.terminal);step(s,{interact:true});assert.equal(s.terminal.activated,true);
+    Object.assign(s.p,s.terminal);step(s,{interact:true});finishContact(s);assert.equal(s.terminal.activated,true);assert.equal(s.events.filter(e=>e.text==="Relais activé.").length,1);
     s.tick=1440*TICK-1;s.eliteMilestones=[...SURVIVAL_ELITE_TIMES];step(s);
     const boss=s.enemies.find(e=>e.finalElite);assert.ok(boss,id+" boss spawned at 24:00");
     assert.ok(s.navLarge[index(boss)]>=0&&fits(s.grid,boss.x,boss.y,17));

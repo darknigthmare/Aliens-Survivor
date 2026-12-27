@@ -5,6 +5,8 @@ import {drawRampMarine} from "./world-crew-art.mjs";
 import {drawPassenger} from "./world-civilian-art.mjs";
 import {DROPSHIP_RAMP,dropshipRampGate,dropshipRampFoot,dropshipAccessPose,dropshipAccessDistance,dropshipRampState} from "./world-dropship-ramp.mjs";
 
+import {transferProgress} from "./world-dropship-transfer.mjs";
+
 const observations=new WeakMap();
 const mix=(a,b,t)=>a+(b-a)*t;
 function ease(n){
@@ -61,6 +63,23 @@ function change(s,h,v,enter){
   return {v,enter,gate,riders,litter,x:end.x,y:end.y,from:h.camera,start:s.time,duration,rampDelay};
 }
 export function boardingFrame(s,c,reduced=false){
+  const pending=s.dropshipTransfer;
+  if(pending&&s.result==='playing'&&pending.kind!=='freight'){
+    observations.delete(s);
+    const v=s.vehicles[pending.vehicle],riders=new Map();
+    for(const row of pending.riders){
+      const person=(row.group==='squad'?s.squad?.members:s.civilians)?.find(p=>p.id===row.id);
+      if(person)riders.set(person,{x:row.x,y:row.y,gate:dropshipRampGate()});
+    }
+    const t=pending.elapsed/pending.duration;
+    if(!reduced){
+      const progress=ease(t),scale=mix(pending.enter?14:7,pending.enter?7:14,progress);
+      const target=pending.enter?v:pending.ground,cx=mix(c.x+c.w/2,target.x,progress),cy=mix(c.y+c.h/2,target.y,progress);
+      c.w*=c.scale/scale;c.h*=c.scale/scale;c.scale=scale;c.x=cx-c.w/2;c.y=cy-c.h/2;
+    }
+    return {canonical:true,v,enter:pending.enter,gate:dropshipRampGate(),riders,litter:pending.litter,
+      x:pending.ground.x,y:pending.ground.y,t,rampT:transferProgress(pending),open:1};
+  }
   let h=observations.get(s);
   if(reduced||s.result!=="playing"){
     if(h)observations.delete(s);
@@ -233,7 +252,7 @@ function drawDropshipBoarding(ctx,tr,marine){
   people.push({x:tr.x,y:tr.y,lead:true});
   const stagger=.18/Math.max(1,people.length-1);
   for(let i=0;i<people.length;i++){
-    const person=people[i],phase=Math.max(0,Math.min(1,((tr.rampT??tr.t)-stagger*i)/.8));
+    const person=people[i],phase=person.lead&&tr.canonical?(tr.rampT??tr.t):Math.max(0,Math.min(1,((tr.rampT??tr.t)-stagger*i)/.8));
     const p=dropshipAccessPose(tr.v,person,phase,tr.enter);
     if(p.alpha<.01)continue;
     const stride=(phase*(DROPSHIP_RAMP.length+Math.hypot(person.x-tr.v.x,person.y-tr.v.y))*22)%40;

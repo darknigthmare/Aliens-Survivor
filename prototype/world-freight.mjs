@@ -1,10 +1,11 @@
 // Optional cargo exercise. All distances in metres. Cargo and healing reserves
 // stay with the expedition, with no profile currency or story progress.
-import {blocked,clearSight,getZone} from "./world-engine.mjs";
+import {blocked,clearSight,getZone,dropshipTransferIssue,cancelWorldDropshipTransfer} from "./world-engine.mjs";
 import {makeVehicle,vehicleDistance,vehicleFits,LOADER_LOAD,VEHICLE_TYPES} from "./world-vehicles.mjs";
 import {signalField} from "./field-cues.mjs";
 import {worksLoad} from "./world-works.mjs";
 import {dropshipRampIssue,setDropshipRamp,recordDropshipRampLoad} from "./world-dropship-ramp.mjs";
+import {newDropshipTransfer} from "./world-dropship-transfer.mjs";
 import {PASSAGE,newBlockers,reelIds,isBlocker,cargoName,blocksPassage} from "./world-freight-passage.mjs";
 export {PASSAGE,isBlocker,cargoName,blocksPassage,passageBlocked} from "./world-freight-passage.mjs";
 
@@ -224,6 +225,7 @@ function handling(world,s){
 }
 
 export function freightHint(world,s,manual=false){
+  if(s.dropshipTransfer?.kind==='freight')return 'Transfert Cheyenne · '+Math.round(s.dropshipTransfer.elapsed/s.dropshipTransfer.duration*100)+' % · E pour annuler';
   if(s.trailer)return "Dételer l’APC pour utiliser les pinces.";
   const v=s.vehicles[s.seat];
   if(!s.freight || v?.kind!=="loader")return "";
@@ -260,7 +262,8 @@ export function freightAction(world,s){
   }
 }
 
-export function useFreight(world,s){
+export function useFreight(world,s,immediate=false){
+  if(s.dropshipTransfer&&!immediate)return cancelWorldDropshipTransfer(world,s);
   const action=freightAction(world,s);
   if(!action)return freightHint(world,s);
   const f=s.freight,v=s.vehicles[s.seat];
@@ -271,9 +274,18 @@ export function useFreight(world,s){
     return "Soin du quai · +"+Math.ceil(gain)+" PV";
   }
   const {op,at,crate,carrier}=handling(world,s);
+  if(carrier?.kind==='dropship'&&!immediate){
+    const t=newDropshipTransfer(s,carrier,{kind:'freight',enter:op==='embark',ground:op==='embark'?crate:at,crate:crate.id,loader:s.seat});
+    setDropshipRamp(carrier,true,s.time);
+    const issue=dropshipTransferIssue(world,s,t);if(issue)return issue;
+    s.dropshipTransfer=t;
+    recordDropshipRampLoad(carrier,crate,t.ground,s.time,t.enter,t,s);
+    v.speed=0;
+    return 'Transfert de la '+cargoName(crate)+' · Cheyenne · E pour annuler.';
+  }
   if(carrier?.kind==="dropship"){
     setDropshipRamp(carrier,true,s.time);
-    recordDropshipRampLoad(carrier,crate,op==="embark"?crate:at,s.time,op==="embark");
+    // The transaction already reached the inner threshold; do not replay it.
   }
   v.speed=0;v.flash=.18;
   Object.assign(crate,at);

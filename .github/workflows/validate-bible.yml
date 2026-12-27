@@ -598,6 +598,11 @@ jobs:
           python3 scripts/validate_soak_v150.py
           python3 scripts/validate_civilian_materials_v151.py
           python3 scripts/validate_render_techniques_v151.py
+          python3 scripts/validate_civilian_contacts_v152.py
+          python3 scripts/validate_stretcher_handling_v152.py
+          python3 scripts/validate_dropship_transfer_v152.py
+          python3 scripts/validate_warrior_clearance_v152.py
+          python3 scripts/validate_full_simulation_v152.py
 
       - name: Validate v1.28 film creature drafts and missing poses
         run: python3 scripts/validate_film_creatures_v128.py

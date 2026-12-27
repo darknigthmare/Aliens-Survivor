@@ -122,7 +122,7 @@ function stretcherControls(world,s,pad,onRoute){
     return;
   }
   text("stretcher-controls","À pied, donnez l’ordre Suivre à deux équipiers ou portez seul. Attendez la prise en charge puis marchez vers le poste et immobilisez-vous. Après un choc, stabilisez le blessé "+
-    (pad?"avec A ou Croix.":"avec la commande d’action."));
+    (pad?"avec A ou Croix.":"avec la commande d’action.")+" Prendre le relais, Changer de porteurs et Interrompre attendent la pose de la civière avant de libérer les mains.");
 }
 
 export function renderIntervention(world,s,group,pad,message,onAction,onRoute){
@@ -174,7 +174,7 @@ export function interventionHud(world,s,goal,active){
   const done=String(!!s.stretcher?.done);
   if(litter.dataset.done!==done)litter.dataset.done=done;
   if(aid){
-    const show=["carry","handoff"].includes(s.stretcher.phase);
+    const show=["carry","handoff","lower-manual","lower-crew","lower-cancel"].includes(s.stretcher.phase);
     text("stretcher-title",aid.title);
     text("stretcher-instruction",aid.hint);
     $("stretcher-meter").hidden=$("stretcher-count").hidden=!show;

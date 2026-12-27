@@ -88,24 +88,34 @@ export function dropshipAccessPose(v,from,progress,enter=true){
   else{const t=smooth((phase-.38)/.62),inside=world(v,DROPSHIP_RAMP.hingeX+.85);x=mix(foot.x,inside.x,t);y=mix(foot.y,inside.y,t);z=DROPSHIP_RAMP.floor*clamp(t*(DROPSHIP_RAMP.length+.85)/DROPSHIP_RAMP.length)}
   return {x,y,height:z,screenY:y-z*HEIGHT,heading:cap(v)+(enter?0:Math.PI),alpha:1-smooth((phase-.88)/.12),gate};
 }
-export function recordDropshipRampLoad(v,crate,from,time,enter){
+export function recordDropshipRampLoad(v,crate,from,time,enter,transfer=null,state=null){
   if(v.kind!=='dropship')return;
   const delay=(1-dropshipRampState(v,{time}).rawFraction)*DROPSHIP_RAMP.duration;
-  loads.set(v,{crate,from:{...from},start:time,enter,duration:2.5+delay,delay});
+  loads.set(v,{crate,from:{...from},start:time,enter,duration:2.5+delay,delay,transfer,state});
+}
+export function bindDropshipRampTransfer(s){
+  const t=s.dropshipTransfer;
+  if(t?.kind!=='freight')return;
+  const v=s.vehicles[t.vehicle],crate=s.freight?.crates.concat(s.freight.blockers).find(c=>c.id===t.crate);
+  if(v&&crate)recordDropshipRampLoad(v,crate,t.ground,s.time,t.enter,t,s);
 }
 export function dropshipRampLoad(v,time){
   const load=loads.get(v);if(!load)return null;
+  if(load.transfer){
+    if(load.state?.dropshipTransfer!==load.transfer||v.airborne||!v.rampOpen||Math.abs(v.speed)>.1){loads.delete(v);return null}
+    const t=load.transfer;
+    return {...load,canonical:true,progress:clamp((t.elapsed-t.delay)/(t.duration-t.delay))};
+  }
   const age=time-load.start;
   if(v.airborne||!v.rampOpen||Math.abs(v.speed)>.1||age<0||age>=load.duration){loads.delete(v);return null}
   return {...load,progress:clamp((age-load.delay)/(load.duration-load.delay))};
 }
 export function rampCargoForDrawing(s,crate,reduced=false){
-  if(reduced)return crate;
   if(!crate)return crate;
-  return s.vehicles.some(v=>{const load=dropshipRampLoad(v,s.time);return load&&!load.enter&&load.crate===crate})?null:crate;
+  return s.vehicles.some(v=>{const load=dropshipRampLoad(v,s.time);return load&&(!reduced||load.canonical)&&(!load.enter||load.canonical)&&load.crate===crate})?null:crate;
 }
 export function drawDropshipRampLoad(g,v,time,image,reduced=false){
-  const load=dropshipRampLoad(v,time);if(!load||reduced)return false;
+  const load=dropshipRampLoad(v,time);if(!load||reduced&&!load.canonical)return false;
   const pose=dropshipAccessPose(v,load.from,load.progress,load.enter);
   g.save();g.translate(pose.x,pose.screenY);g.rotate(pose.heading);g.globalAlpha*=pose.alpha;
   g.scale(.01,.01);

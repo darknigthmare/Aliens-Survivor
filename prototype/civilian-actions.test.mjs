@@ -28,16 +28,17 @@ test("movement and firing interrupt gestures permanently; stopping returns to no
   assert.equal(recordCivilianInteraction({...run,weaponId:"weapon_m41a"},"door",run.p),false);
 });
 
-test("successful core sas/cache/relay actions produce a cue without changing their rules",()=>{
+test("core sas/cache/relay contact completes after a real approach, and pause freezes it",()=>{
+  const wait=run=>{run.nextSpawn=1e9;run.p.cooldown=1e8;for(let i=0;i<80&&run.civilianContact;i++)step(run)};
   const doorRun=make(),door=sceneOf(doorRun).doors[0],socket=doorCenter(door);
   doorRun.p.x=socket.x+70;doorRun.p.y=socket.y;
-  assert.equal(toggleDoor(doorRun,door.id),true);assert.equal(civilianAction(doorRun).kind,"door");
+  assert.equal(toggleDoor(doorRun,door.id),true);assert.equal(doorRun.civilianContact.kind,"door");assert.equal(doorRun.doors[door.id],true);wait(doorRun);assert.equal(doorRun.doors[door.id],false);
   const cacheRun=make(),cache=cacheRun.cacheTerminals[0];cacheRun.p.x=cache.x+20;cacheRun.p.y=cache.y;
-  assert.equal(interactCache(cacheRun),true);assert.equal(cache.claimed,true);assert.equal(cacheRun.p.xp,6);assert.equal(civilianAction(cacheRun).kind,"pickup");
+  assert.equal(interactCache(cacheRun),true);assert.equal(cache.claimed,false);wait(cacheRun);assert.equal(cache.claimed,true);assert.equal(cacheRun.p.xp,6);
   const relayRun=make();relayRun.p.x=relayRun.terminal.x+20;relayRun.p.y=relayRun.terminal.y;relayRun.nextSpawn=1e9;
-  step(relayRun,{interact:true});assert.equal(relayRun.terminal.activated,true);assert.equal(civilianAction(relayRun).kind,"door");
-  const snapshot=serializeRun(relayRun);relayRun.paused=true;const age=civilianAction(relayRun).age;step(relayRun);assert.equal(civilianAction(relayRun).age,age);
-  assert.equal(restoreRun(snapshot).terminal.activated,true);
+  step(relayRun,{interact:true});assert.equal(relayRun.terminal.activated,false);
+  const snapshot=serializeRun(relayRun);relayRun.paused=true;step(relayRun);assert.equal(serializeRun({...relayRun,paused:false}),snapshot);
+  const restored=restoreRun(snapshot);wait(restored);assert.equal(restored.terminal.activated,true);
 });
 
 test("head protection follows real close Warrior windup/recover and grants no damage reduction",()=>{

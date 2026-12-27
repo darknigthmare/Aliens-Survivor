@@ -7,15 +7,16 @@ import {boardingFrame,boardingGate,litterOnRamp} from './world-boarding-art.mjs'
 import {getZone} from './world-engine.mjs';
 import {cameraFor} from './world-render.mjs';
 
+const finish=s=>{for(let i=0;i<1200&&s.dropshipTransfer;i++)stepWorld(hadley,s,{},1/60)};
 const start=()=>{const s=beginWorld(hadley),v=s.vehicles.find(v=>v.kind==='dropship');Object.assign(s.player,dropshipRampFoot(v));return {s,v}};
 test('real E opens and closes the aft access; boarding, closing under load and takeoff preserve ownership',()=>{
  const {s,v}=start();assert.match(interact(hadley,s),/ouverte/);assert.equal(v.rampOpen,true);
- assert.match(boardOrLeave(hadley,s),/Cheyenne/);assert.equal(s.vehicles[s.seat],v);
+ assert.match(boardOrLeave(hadley,s),/Cheyenne/);assert.equal(s.seat,-1);finish(s);assert.equal(s.vehicles[s.seat],v);
  assert.match(interact(hadley,s),/refermée/);assert.equal(v.rampOpen,false);
  assert.match(interact(hadley,s),/ouverte/);assert.equal(v.rampOpen,true);
  assert.equal(flight(hadley,s),'En vol.');assert.equal(v.rampOpen,false);
  assert.match(interact(hadley,s),/Posez/);assert.equal(v.rampOpen,false);
- assert.equal(flight(hadley,s),'Dropship posé.');assert.match(boardOrLeave(hadley,s),/pied/);assert.equal(v.rampOpen,true);
+ assert.equal(flight(hadley,s),'Dropship posé.');assert.match(boardOrLeave(hadley,s),/Débarquement/);finish(s);assert.equal(s.seat,-1);assert.equal(v.rampOpen,true);
 });
 
 test('a wall or a parked vehicle under the deployed deck prevents E and transfer without moving the pilot',()=>{
@@ -37,7 +38,7 @@ test('rampOpen alone is saved; old saves migrate closed and invalid flight/non-s
 });
 
 test('a grounded pilot at zero fuel keeps a validated manual escape when the cargo ramp is blocked',()=>{
- const {s,v}=start();boardOrLeave(hadley,s);v.maintenance.fuel=0;
+ const {s,v}=start();boardOrLeave(hadley,s);finish(s);v.maintenance.fuel=0;
  const blocker=s.vehicles.find(t=>t.kind==='loader');blocker.x=v.x-9;blocker.y=v.y;
  assert.match(dropshipRampClearance(hadley,s,v),/Dégagez/);
  assert.match(boardOrLeave(hadley,s),/Sortie de secours/);assert.equal(s.seat,-1);assert.equal(v.rampOpen,false);
@@ -61,7 +62,7 @@ test('boarding, stretcher and freight share one aft threshold; departed or close
  assert.equal(rampCargoForDrawing(s,crate),null);assert.equal(rampCargoForDrawing(s,crate,true),crate);
  const load=dropshipRampLoad(v,s.time);assert.equal(load.crate,crate);assert.equal(crate.state,'held');
  setDropshipRamp(v,false,s.time);assert.equal(dropshipRampLoad(v,s.time),null);assert.equal(rampCargoForDrawing(s,crate),crate);
- assert.equal(boardingFrame(s,camera()),null);
+ stepWorld(hadley,s,{},1/60);assert.equal(boardingFrame(s,camera()),null);
 });
 
 test('sixteen caps and thirty-three deck phases produce finite 3D faces with a fixed mesh ceiling',()=>{

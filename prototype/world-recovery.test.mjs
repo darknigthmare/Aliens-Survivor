@@ -6,12 +6,14 @@ import {otherWorlds} from "./world-sites.mjs";
 import {beginWorld,encodeWorld,decodeWorld,stepWorld,boardOrLeave,flight,interact,nearbyAction,getZone} from "./world-engine.mjs";
 import {startCareer,advanceCareer,careerReady} from "./world-career.mjs";
 import {beginRelief,validRelief} from "./world-relief.mjs";
+import {dropshipRampFoot} from "./world-dropship-ramp.mjs";
 import {heldCrate} from "./world-freight.mjs";
 import {makeVehicle,stepVehicle,vehicleDistance,vehicleFits} from "./world-vehicles.mjs";
 import {damageVehicle,maintenanceAction,serviceVehicle} from "./world-maintenance.mjs";
 import {newRecovery,restoreSides,recoveryAction,recoveryStatus,recoveryDrive,recoveryPoints,recoveryGoal,
   recoveryPins,recoveryHint,recoveryReady,drawRecovery,drawRecoveryMap} from "./world-recovery.mjs";
 
+const finish=s=>{for(let i=0;i<1200&&s.dropshipTransfer;i++)stepWorld(w,s,{},1/60)};
 const load=(s,world=w)=>decodeWorld(encodeWorld(s),world);
 const place=(actor,{x,y})=>Object.assign(actor,{x,y});
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,x+" ≠ "+y);
@@ -204,10 +206,10 @@ test("La bobine interrompt la traction avant contact, sans dépanner à distance
 test("Approche latérale du Cheyenne avec l’APC déjà proche du flanc, seule la jonction déclenche le dépannage",()=>{
   for(const obstructed of [true,false]){
     const s=beginWorld(w),[v,ship]=s.vehicles;
-    place(v,{x:1045,y:484});place(ship,{x:1045,y:474});place(s.player,ship);
+    place(v,{x:1045,y:484});place(ship,{x:1045,y:474});place(s.player,dropshipRampFoot(ship));
     if(obstructed)place(s.freight.blockers[0],{x:1045,y:480.4});
     v.maintenance.drive=0;
-    boardOrLeave(w,s);recoveryAction(w,s,"tow");
+    boardOrLeave(w,s);finish(s);recoveryAction(w,s,"tow");
     assert.equal(s.recovery.tow,"apc");
     ticks(s,120);
     assert.equal(s.recovery.tow,null);
@@ -218,13 +220,13 @@ test("Approche latérale du Cheyenne avec l’APC déjà proche du flanc, seule 
 
 test("Le Cheyenne peut tracter l’APC au sol, le treuil interdit le décollage et se décroche à la descente",()=>{
   const s=beginWorld(w),[apc,ship]=s.vehicles;
-  place(s.player,ship);boardOrLeave(w,s);
+  place(s.player,ship);boardOrLeave(w,s);finish(s);
   assert.match(recoveryAction(w,s,"tow"),/APC/);
   assert.match(flight(w,s),/treuil/);
   ticks(s,30);assert.ok(apc.x<1005);
   recoveryAction(w,s,"release");
   const x=apc.x;ticks(s,30);assert.equal(apc.x,x);
-  recoveryAction(w,s,"tow");boardOrLeave(w,s);
+  recoveryAction(w,s,"tow");boardOrLeave(w,s);finish(s);
   assert.equal(s.recovery.tow,null);assert.ok(load(s));
 });
 

@@ -7,6 +7,7 @@ import {decodeWorld,encodeWorld,interact,nearbyAction,clearSight,blocked,stepWor
 import {startCareer,careerFinished,careerReport,careerReady,advanceCareer,canExtend,missionCount,writeCareer} from "./world-career.mjs";
 import {TRANSFER,TRIAGE,stepConvoy,convoyCount,transferDuration,convoyPoints,reliefSummary} from "./world-relief.mjs";
 
+const finish=s=>{for(let i=0;i<1200&&s.dropshipTransfer;i++)stepWorld(world,s,{},1/60)};
 const load=s=>decodeWorld(encodeWorld(s),world);
 const place=(actor,{x,y})=>Object.assign(actor,{x,y});
 const step=(s,t)=>{for(let i=0;i<Math.round(60*t);i++)stepConvoy(s,1/60);};
@@ -122,7 +123,7 @@ test("Immobiliser le transport sans treuil. Tout départ, changement de siège o
 test("Les rescapés restent dans le transport choisi, même en cas de changement de véhicule",()=>{
   const s=ready();step(s,2.5);
   boardOrLeave(world,s);place(s.player,s.vehicles[1]);
-  assert.match(boardOrLeave(world,s),/Cheyenne/);
+  assert.match(boardOrLeave(world,s),/Cheyenne/);finish(s);
   assert.match(nextGoal(world,s).label,/APC/);
   park(s,TRIAGE);step(s,8);assert.equal(s.relief.phase,"transit");
   assert.equal(s.relief.elapsed,0);assert.ok(load(s));
@@ -130,7 +131,7 @@ test("Les rescapés restent dans le transport choisi, même en cas de changement
 
 test("Le Cheyenne doit se poser. Un nouveau décollage interrompt le transfert",()=>{
   const s=fifth();s.recovery.patient="safe";
-  place(s.player,s.vehicles[1]);boardOrLeave(world,s);
+  place(s.player,s.vehicles[1]);boardOrLeave(world,s);finish(s);
   flight(world,s);const v=s.vehicles[s.seat];
   assert.ok(v.airborne);
   park(s,{x:1024,y:442});step(s,3);assert.equal(s.relief.elapsed,0);
