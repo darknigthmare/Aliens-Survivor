@@ -552,7 +552,7 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
       }
     }
   }
-  drawFieldFx(ctx,s,actor(s),.052,radioSent);
+  drawFieldFx(ctx,s,actor(s),.052,radioSent,lightCanvas);
   if(world.survey) drawSurveyField(ctx,world,s,c,refreshFieldSettings());
   if(sky&&zone.exterior){
     drawMist(ctx,c,sky,true);

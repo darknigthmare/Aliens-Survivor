@@ -1,5 +1,11 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.51
+
+La [passe sur les matières et le pipeline](184_V151_MATIERES_ET_PIPELINE.md) traite les [huit techniques demandées](14_BACKLOG_EXECUTION.md#suivi-v151). Elle ajoute le SSS pré-rendu à la peau des quatre civils et raccorde le spray acide au projectile et au mode allégé. Les couleurs de matériau, AgX, particules, brume et faisceaux 2D existaient déjà. GPU instancing, shadow maps et scattering volumétrique physique exigeraient un autre pipeline ; ils ne sont pas déclarés intégrés à Canvas 2D.
+
+Les cinq priorités de gameplay et d’animation ci-dessous restent ouvertes. Les tests sur appareils physiques et l’approbation artistique 1:1 restent distincts des vérifications de fichiers et des parcours automatisés.
+
 ## Suivi v1.50
 
 La [passe sur les gestes et les accès](183_V150_GESTES_ET_ACCES.md) couvre les [tickets BL-COH-198 à 202](14_BACKLOG_EXECUTION.md#suivi-v150) : gestes civils, transitions des équipiers, rampe du Cheyenne, réactions non fatales du Guerrier et banc prolongé reproductible. Les quatre premiers lots sont intégrés au prototype. Le banc a mesuré 600,125804 secondes avant puis 600,09255 après, sans erreur, sur six paires identiques. Les p95 du travail de rendu augmentent dans les six paires ; ce surcoût observé sur un ordinateur partagé ne permet pas d’attribuer l’écart au seul code. Les essais physiques mobiles de BL-COH-193 et l’approbation artistique 1:1 restent ouverts.

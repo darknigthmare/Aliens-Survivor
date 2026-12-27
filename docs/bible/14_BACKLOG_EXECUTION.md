@@ -593,3 +593,20 @@ Le [guide des gestes et des accès](183_V150_GESTES_ET_ACCES.md) distingue les c
 | BL-COH-202 | Banc prolongé avant/après | Six segments par version, script et graines identiques, comparaison des empreintes, workflow manuel | 600,125804 s avant puis 600,09255 s après, six paires et aucune erreur ; surcoût de rendu observé sur ordinateur partagé, sans attribution causale ni mesure physique mobile |
 
 Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-gestes-et-accès) concernent les contacts sur objets, la prise du brancard à deux, les transferts avant engagement final, les réactions contre les obstacles et le rejeu de simulation complète. BL-COH-193 reste ouvert pour les téléphones physiques ; le banc de rendu ne le clôt pas.
+
+## Suivi v1.51
+
+Le [guide du pipeline graphique](184_V151_MATIERES_ET_PIPELINE.md) consigne les huit techniques. Un effet approchant en Canvas n’est pas enregistré comme implémentation physique GPU.
+
+| Ticket | Technique | Périmètre constaté ou ajouté | État |
+| --- | --- | --- | --- |
+| BL-COH-203 | Albédo | Couleurs de base Principled déjà présentes dans les maîtres | Existant au pré-rendu ; cartes calibrées séparées et PBR runtime non démontrés |
+| BL-COH-204 | GPU instancing | Le renderer utilise Canvas 2D | Non applicable au backend actuel ; aucune migration GPU annoncée |
+| BL-COH-205 | Shadow mapping | Auto-ombrage Cycles et ombres/occlusion 2D existants | Pas de depth buffer ni shadow map dans le prototype |
+| BL-COH-206 | Atmospheric scattering | Brume multicouche, météo et halos de Hadley | Approximation 2D existante ; Rayleigh/Mie volumétrique non intégré |
+| BL-COH-207 | Subsurface scattering | Peau des quatre civils, 704 rendus Cycles dans 32 bustes et 96 atlas | Exports sans perte intégrés, géométrie et couverture historique conservées ; fidélité artistique à homologuer |
+| BL-COH-208 | Particle spray | Éventail acide directionnel et coût allégé, même file bornée | Code intégré ; horloge, priorité des alertes et simulation contrôlées par tests ciblés |
+| BL-COH-209 | God rays | Faisceaux 2D occultés contre les cloisons, lampes et halos | Existant ; pas de volume GPU annoncé |
+| BL-COH-210 | Filmic tone mapping | AgX avant export des sprites | Existant au pré-rendu ; aucune seconde transformation Canvas ajoutée |
+
+Les cinq suites de gameplay précédentes et BL-COH-193 restent ouverts. Le banc v1.50 est archivé comme historique ; ses mesures ne sont pas attribuées à cette nouvelle version.

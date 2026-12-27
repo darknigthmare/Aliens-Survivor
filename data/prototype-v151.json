@@ -1,0 +1,117 @@
+{
+  "version": "v1.51",
+  "classification": "original_gameplay_adaptation",
+  "prototype_status": "prototype_tested",
+  "productionReady": false,
+  "previousRegistrySha256": "b38d26c45c0de6ddadad62068ea62c92cdc8511299f55a9a7542b6dc6ba40068",
+  "parentCommit": "25e74bc71efc7ae40621957dac5456e191df0812",
+  "validation": {
+    "method": "conditional_graphics_audit_paired_material_renders_real_hits_and_extracted_zip",
+    "materialBaseline": "ef8a237f6a58be6218d35fe0f9edb6f913eb5a86",
+    "chromium": "156.0.8078.79",
+    "webkit": "26.5",
+    "nodeTestsPassed": 1242,
+    "nodeTestFiles": 162,
+    "pythonValidatorsPassed": 72,
+    "packagingUnitTestsPassed": 4,
+    "offlineChecksPassed": 33,
+    "civilianPairs": 704,
+    "unchangedLegSourceFiles": 256,
+    "unchangedLegRenders": 256,
+    "projectileReplaysWithIdenticalFullSaves": 4,
+    "humanPlaytests": 0,
+    "physicalDevices": 0,
+    "artistic1to1": "not_assessed"
+  },
+  "tickets": [
+    "BL-COH-203",
+    "BL-COH-204",
+    "BL-COH-205",
+    "BL-COH-206",
+    "BL-COH-207",
+    "BL-COH-208",
+    "BL-COH-209",
+    "BL-COH-210"
+  ],
+  "graphicsAudit": {
+    "registry": "data/render-techniques.v151.json",
+    "techniques": 8,
+    "runtimeBackend": "Canvas2D",
+    "gpuInstancing": false,
+    "shadowMapping": false,
+    "physicalAtmosphereVolume3D": false,
+    "existingToneMapper": "AgX",
+    "secondRuntimeToneMapper": false
+  },
+  "skin": {
+    "source": "masters/nostromo-civilians/render_v151.py",
+    "registry": "data/civilian-materials.v151.json",
+    "runtimeLightingDependent": false,
+    "method": "RANDOM_WALK_SKIN",
+    "weight": 0.25,
+    "scaleMetres": 0.003,
+    "volumeRenders": 704,
+    "torsos": 32,
+    "interactionFrames": 672,
+    "interactionAtlases": 96,
+    "renderSeconds": 739.3922,
+    "historicalGeometryPreserved": true,
+    "historicalCoveragePreserved": true,
+    "rawCoverageChangedFrames": 35,
+    "maximumRawCoverageDifference": 13,
+    "rgbFallbackPixels": 0,
+    "oldLegsChanged": false
+  },
+  "spray": {
+    "source": "prototype/field-fx.mjs",
+    "projectileImpulseFanRadians": 1.8,
+    "standardSpecks": [
+      9,
+      15
+    ],
+    "lightOrdinarySpecks": 3,
+    "priorityAlertsPreserved": true,
+    "eventLimit": 64,
+    "cueLimit": 48,
+    "newPool": false,
+    "saveFormatChanged": false,
+    "gameplayChanged": false
+  },
+  "newWebp": 128,
+  "newWebpBytes": 6278712,
+  "localPackage": {
+    "name": "Aliens-Survivor-v1.51.zip",
+    "bytes": 122708967,
+    "sha256": "c7221fb9164b4b7307aa822e58ca8be66a4267ab2c5ffe53f1e40ab758e4e867",
+    "entries": 1494,
+    "resources": 1487,
+    "scope": "Tested local archive; CI ZIP timestamps may change its hash",
+    "requiresExtractedResourceFolder": true,
+    "requiresPython3Launcher": true
+  },
+  "gallery": {
+    "script": "scripts/build_fidelity_gallery_v151.py",
+    "template": "scripts/build_fidelity_gallery_v150.py",
+    "comparisons": 8,
+    "networkRequired": false
+  },
+  "historicalBenchmark": {
+    "version": "v1.50",
+    "registry": "data/prolonged-render-profile.v150.json",
+    "measuresThisRelease": false
+  },
+  "visualMemory": {
+    "path": ".fidelity/subjects/",
+    "subjects": 4,
+    "sourceVersion": "v1.50",
+    "newSssVariantArtisticallyApproved": false
+  },
+  "retainedMemoryScope": "Application-owned reference and pixel estimates; not physical RAM or GPU memory.",
+  "remainingVisualWork": [
+    "civilian_physical_object_contact",
+    "two_person_stretcher_pickup_and_place",
+    "cancellable_cheyenne_transfers_before_logical_commit",
+    "warrior_reactions_near_obstacles",
+    "full_simulation_ten_minute_replay_and_render_cost_optimization"
+  ]
+}

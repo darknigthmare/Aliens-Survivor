@@ -1,0 +1,132 @@
+{
+  "version": "v1.51",
+  "classification": "conditional_graphics_pipeline_audit_and_targeted_integration",
+  "auditBaseCommit": "ef8a237f6a58be6218d35fe0f9edb6f913eb5a86",
+  "deliveryParentCommit": "25e74bc71efc7ae40621957dac5456e191df0812",
+  "runtimeBackendAtRelease": "Canvas2D",
+  "productionReady": false,
+  "artistic1to1": "not_assessed",
+  "techniques": [
+    {
+      "id": "albedo",
+      "status": "existing_prerender",
+      "scope": "Principled Base Color, constants/procedural pigmentation and painted textures in Blender. Does not establish a calibrated independent albedo map or runtime PBR.",
+      "separateCalibratedAlbedoMaps": false,
+      "evidence": [
+        "masters/nostromo-civilians/render_v148.py",
+        "masters/warrior_1986_model.py",
+        "masters/expedition-vehicles/render_v150.py"
+      ]
+    },
+    {
+      "id": "gpu_instancing",
+      "status": "not_applicable_current_backend",
+      "implemented": false,
+      "scope": "Game contexts use Canvas2D. No explicit instanced GPU draw pipeline. Browser acceleration and image caches are separate mechanisms.",
+      "evidence": [
+        "prototype/view.mjs",
+        "prototype/world-view.mjs",
+        "prototype/terrain-cache.mjs"
+      ]
+    },
+    {
+      "id": "shadow_mapping",
+      "status": "not_applicable_current_backend",
+      "implemented": false,
+      "scope": "No scene depth texture or shadow map. Existing ground projections and 2D light occlusion remain; Cycles pre-render self-shadowing uses ray tracing.",
+      "evidence": [
+        "prototype/world-storm-art.mjs",
+        "prototype/sensing-view.mjs",
+        "masters/warrior_1986_model.py"
+      ]
+    },
+    {
+      "id": "atmospheric_scattering",
+      "status": "existing_2d_approximation",
+      "physicalVolume3D": false,
+      "scope": "Layered mist, vent steam, fog and light halos, especially Hadley weather; no physical Rayleigh/Mie atmosphere.",
+      "evidence": [
+        "prototype/world-atmosphere.mjs",
+        "prototype/world-atmosphere-art.mjs",
+        "prototype/world-render.mjs"
+      ]
+    },
+    {
+      "id": "subsurface_scattering",
+      "status": "integrated_prerender",
+      "runtimeLightingDependent": false,
+      "costumes": 4,
+      "volumeRenders": 704,
+      "newWebp": 128,
+      "registry": "data/civilian-materials.v151.json",
+      "scope": "Cycles RANDOM_WALK_SKIN on existing Nostromo face/ears/hands only, baked into 32 torsos and 96 interaction atlases. Geometry, base colors, non-skin material nodes and historical coverage retained.",
+      "evidence": [
+        "masters/nostromo-civilians/render_v151.py",
+        "scripts/export_civilian_materials_v151.py",
+        "prototype/civilian-views.mjs",
+        "prototype/civilian-interactions.mjs"
+      ]
+    },
+    {
+      "id": "particle_spray",
+      "status": "existing_enhanced",
+      "cueLimit": 48,
+      "eventLimit": 64,
+      "standardSpecks": [
+        9,
+        15
+      ],
+      "lightOrdinarySpecks": 3,
+      "acidFanRadians": 1.8,
+      "alertPriorityPreserved": true,
+      "saveFormatChanged": false,
+      "gameplayChanged": false,
+      "scope": "Existing procedural spray follows real projectile impulse; lightCanvas reduces ordinary decorative particles/halos while priority warnings retain standard presentation. No new particle-object pool.",
+      "evidence": [
+        "prototype/field-cues.mjs",
+        "prototype/field-fx.mjs",
+        "prototype/world-render.mjs",
+        "prototype/field-spray-v151.test.mjs"
+      ]
+    },
+    {
+      "id": "god_rays",
+      "status": "existing_2d_approximation",
+      "physicalVolume3D": false,
+      "scope": "Wall-occluded 2D light beams, halos and ray/AABB clipping. No volumetric GPU light integration.",
+      "evidence": [
+        "prototype/world-atmosphere-art.mjs",
+        "prototype/deck-light.mjs"
+      ]
+    },
+    {
+      "id": "filmic_tone_mapping",
+      "status": "existing_prerender",
+      "transform": "AgX",
+      "secondRuntimePass": false,
+      "scope": "Existing AgX display transform in Blender before sprite export. Distinct from Blender's legacy Filmic transform; no second LDR Canvas tone mapper.",
+      "evidence": [
+        "masters/nostromo-civilians/render_v148.py",
+        "masters/nostromo-civilians/render_v151.py",
+        "masters/warrior_1986_model.py",
+        "masters/expedition-vehicles/render_v150.py"
+      ]
+    }
+  ],
+  "physicalDevices": 0,
+  "gpuMemory": null,
+  "temperature": null,
+  "historicalBenchmark": {
+    "version": "v1.50",
+    "sourceCommit": "ef8a237f6a58be6218d35fe0f9edb6f913eb5a86",
+    "registry": "data/prolonged-render-profile.v150.json",
+    "sha256": "18860e3662c49436b620b49115855701ae0075df0e97657e33464faf3649a114",
+    "measuresThisRelease": false
+  },
+  "remaining": [
+    "artist_approval_of_skin_render",
+    "physical_mobile_sessions",
+    "gameplay_and_animation_followups_from_v150",
+    "material_classification_for_some_non_xeno_impact_cues"
+  ]
+}

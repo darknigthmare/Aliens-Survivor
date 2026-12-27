@@ -53,7 +53,8 @@ async function serve(){
     const angle=direction*Math.PI/4,start=performance.now();let frame;
     while(!(frame=api.civilianFrame(part,pose,costume,angle))){check(performance.now()-start<10000,'civilian timeout '+[part,pose,costume,direction]);await wait()}
     check(frame.complete&&frame.naturalWidth===384&&frame.naturalHeight===384,'civilian decoded dimensions');
-    check(frame.src&&!frame.src.includes('undefined')&&/\/assets\/characters\/nostromo_civilians\/v148\//.test(frame.src),'civilian URL');
+    const source=part==='torso'?/\/assets\/characters\/nostromo_civilians\/v151\//:/\/assets\/characters\/nostromo_civilians\/v148\//;
+    check(frame.src&&!frame.src.includes('undefined')&&source.test(frame.src),'civilian URL');
     g.clearRect(0,0,256,256);g.save();g.translate(128,128);
     check(api.drawCivilianPart(g,angle,200,0,part,pose,costume,appearance.NOSTROMO_COSTUMES[costume],appearance.drawCarriedWeaponDetails),'civilian direct drawing');
     g.restore();const direct=pixels();check(direct.opaque>100,'civilian nonempty pixels');
@@ -139,8 +140,10 @@ async function serve(){
   });
   assert.deepEqual(errors,[]);assert.deepEqual(httpErrors,[]);
   const unexpected=failedRequests.filter(request=>!request.error?.includes('ERR_ABORTED'));assert.deepEqual(unexpected,[]);
-  assert.ok(requests.filter(url=>url.includes('/nostromo_civilians/v148/')).length>=96);
-  assert.equal(new Set(requests.filter(url=>url.includes('/vehicles/expedition/v148/'))).size,32);
+  assert.ok(new Set(requests.filter(url=>url.includes('/nostromo_civilians/v148/'))).size>=64);
+  assert.ok(new Set(requests.filter(url=>url.includes('/nostromo_civilians/v151/'))).size>=32);
+  assert.equal(new Set(requests.filter(url=>url.includes('/vehicles/expedition/v148/apc/'))).size,16);
+  assert.equal(new Set(requests.filter(url=>url.includes('/vehicles/expedition/v150/dropship/'))).size,16);
   const report={version:'v1.48',browser:browser.version(),origin,scope:'Current source gallery and expedition graphs, not packaged baseline; real browser images and real drawing APIs.',memoryQualification:'API counts and width*height*4 estimates cover JS-retained source images/canvas surfaces only. Browser decoded-image cache, GPU, process RSS and physical mobile memory were not measured. Clearing src or dropping map entries does not prove immediate memory release.',civilian,transport,errors,httpErrors,failedRequests,requests:requests.length};
   fs.writeFileSync(path.join(out,'resource-caches.json'),JSON.stringify(report,null,2)+'\n');
   console.log('PASS 96 civilian views, 32 transport caps, bounds 24/16 + 4 per kind + 64 wheel surfaces; no page/HTTP errors');

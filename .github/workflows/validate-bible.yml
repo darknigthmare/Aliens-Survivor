@@ -580,7 +580,7 @@ jobs:
           path: /tmp/Aliens-Survivor-assets-v120/
           if-no-files-found: error
 
-      - name: Validate v1.27 Warrior remains and source provenance
+      - name: Validate creature, transport and civilian render evidence
         run: |
           python3 scripts/validate_warrior_remains_v127.py
           python3 scripts/validate_warrior_death_v146.py
@@ -596,6 +596,8 @@ jobs:
           python3 scripts/validate_dropship_ramp_v150.py
           python3 scripts/validate_warrior_reactions_v150.py
           python3 scripts/validate_soak_v150.py
+          python3 scripts/validate_civilian_materials_v151.py
+          python3 scripts/validate_render_techniques_v151.py
 
       - name: Validate v1.28 film creature drafts and missing poses
         run: python3 scripts/validate_film_creatures_v128.py

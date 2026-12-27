@@ -1,0 +1,125 @@
+{
+  "revision": 1,
+  "schema": 1,
+  "sources": {
+    "A": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_brett/east.webp",
+      "sha256": "2cd10dc9ec26e504792e87f2fb403a51f4f20be75294219a44bfa602c913ec23",
+      "vue": "Vue historique v148 / cap east ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "B": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_brett/southeast.webp",
+      "sha256": "ffe12c3f551c38258e737fabb7b32dc7c4c7e8862f4d92d1b419b59be506b7e1",
+      "vue": "Vue historique v148 / cap southeast ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "C": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_brett/south.webp",
+      "sha256": "22e31e472918f4606c62a010f8f34b0f8d0a16ea972238266e0df340d0453324",
+      "vue": "Vue historique v148 / cap south ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "D": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_brett/southwest.webp",
+      "sha256": "f76ea7e7204fc35b5aba359903a3357875edf846336a5efde0bfbd4bb4e05f37",
+      "vue": "Vue historique v148 / cap southwest ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "E": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_brett/west.webp",
+      "sha256": "12456e0870ac87ad2c705b80bcb9e6ff34f6d115cba1978fef060829acc753f9",
+      "vue": "Vue historique v148 / cap west ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "F": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_brett/northwest.webp",
+      "sha256": "5ceaa4a4ba148e1d8652eb1946e76951bdecccd97d9c1186b3b752072050fc3c",
+      "vue": "Vue historique v148 / cap northwest ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "G": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_brett/north.webp",
+      "sha256": "572b015cfba4a46f121ccd5d91507626b35eec3689a4a132c1d3c4c217ac9913",
+      "vue": "Vue historique v148 / cap north ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "H": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_brett/northeast.webp",
+      "sha256": "f98df326f24770fd18c3a40eb5cb749c570fff2e81597ba8a484b79705a3e034",
+      "vue": "Vue historique v148 / cap northeast ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "M": {
+      "fichier": "masters/nostromo-civilians/render_v148.py",
+      "sha256": "dcbb8f53f0591c09c9c77805a766ec5b2d6da42307af5edf083a60b7261e1639",
+      "vue": "Maître géométrie, pose, palette et caméra v148 ; source du modèle original."
+    },
+    "N": {
+      "fichier": "masters/nostromo-civilians/render_v150.py",
+      "sha256": "f067889cc815f97a3abe77abd3a0b4f0318da73402c0bec9ada06a961813ad52",
+      "vue": "Maître des gestes v150 conservé ; état antérieur à la variante SSS."
+    },
+    "R": {
+      "fichier": "data/civilian-views.v148.json",
+      "sha256": "492b465685704643c357ca7b75426898c47e668408623b96bab4c77f6721f35b",
+      "vue": "Registre des exports v148, dimensions, rôles des calques et limites artistiques."
+    },
+    "S": {
+      "fichier": "data/civilian-interactions.v150.json",
+      "sha256": "6ef7ac101a29053b3fe427e2b40d2844ea752ba146b5f83edd792e8b9ee3a8c3",
+      "vue": "Registre des gestes v150, états et limites conservés."
+    }
+  },
+  "sujet": "SUBJECT_002",
+  "traits": {
+    "asset_id": {
+      "source": "R",
+      "valeur": "nostromo_brett"
+    },
+    "calques": {
+      "source": "R",
+      "valeur": "Buste, jambes et arme sont séparés ; les couches de jambes peuvent suivre un autre cap que le buste."
+    },
+    "camera_modele": {
+      "source": "R",
+      "valeur": "Caméra orthographique du modèle : élévation de 65 degrés, champ de 2,65 unités métriques, pivot image [0.5,0.5]. Ces valeurs ne mesurent pas une personne réelle."
+    },
+    "coiffe": {
+      "source": "B",
+      "valeur": "Coiffe arrondie vert sombre avec visière débordante, conservée sur les huit angles."
+    },
+    "couleur_yeux": {
+      "source": null,
+      "valeur": null
+    },
+    "etat_reference": {
+      "source": "R",
+      "valeur": "Exports historiques v148 conservés tels qu’intégrés au prototype v150 ; référence de continuité, sans validation artistique utilisateur ni conformité cinématographique certifiée."
+    },
+    "format_vue": {
+      "source": "R",
+      "valeur": "Vue de buste 384 par 384 pixels avec transparence, huit caps discrets, sans rotation du PNG en jeu."
+    },
+    "inscriptions_illisibles": {
+      "source": null,
+      "valeur": null
+    },
+    "interieur_vetement": {
+      "source": null,
+      "valeur": null
+    },
+    "motif_modele": {
+      "source": "M",
+      "valeur": "Le modèle active floral=True ; le dessin exact du motif n’est pas résolu dans ces vues de contrôle."
+    },
+    "parties_cachees": {
+      "source": null,
+      "valeur": null
+    },
+    "pose_visible": {
+      "source": "C",
+      "valeur": "Deux avant-bras convergent vers l’avant et les mains se rapprochent ; aucune arme intégrée au buste."
+    },
+    "tissu_couleur": {
+      "source": "C",
+      "valeur": "Haut vert olive sombre avec manches longues, col plus clair et ouvertures claires visibles sur la poitrine."
+    },
+    "tissu_surface": {
+      "source": "A",
+      "valeur": "Plis et grain visibles sur le tissu ; contours irréguliers et petits traits clairs périphériques conservés comme dans cet export."
+    }
+  }
+}

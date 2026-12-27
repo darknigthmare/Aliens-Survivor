@@ -55,7 +55,7 @@ const prefix=process.argv[2],base=process.argv[3];assert.ok(prefix);assert.match
    });
    await page.goto('http://localhost:8176/prototype/index.html?contrat=mission_survival_f79&reprendre=1');
    await page.waitForFunction(()=>document.querySelector('#save-status')?.textContent.includes('restaurée'));await page.locator('#resume').click();await page.keyboard.press('e');
-   if(phase==='after')await page.waitForFunction(()=>window.images.some(im=>im.src.includes('/nostromo_civilians/v150/')&&im.naturalWidth));
+   if(phase==='after')await page.waitForFunction(()=>window.images.some(im=>im.src.includes('/nostromo_civilians/v151/interactions/')&&im.naturalWidth));
    await page.waitForTimeout(180);await page.keyboard.press('p');await page.locator('#save').click();
    const active=await page.evaluate(({key,id})=>{const run=JSON.parse(localStorage.getItem(key)).run;return {tick:run.tick,crew:run.crewId,claimed:run.cacheTerminals.find(c=>c.id===id).claimed,fields:Object.keys(run),costume:localStorage.getItem('as-nostromo-costume')}},{key:setup.key,id:setup.cache});
    assert.equal(active.crew,'marine');assert.equal(active.claimed,true);assert.equal(active.costume,'nostromo_lambert');assert.ok(active.fields.every(k=>!k.startsWith('civilian')));
@@ -79,7 +79,7 @@ const prefix=process.argv[2],base=process.argv[3];assert.ok(prefix);assert.match
     localStorage.setItem(key,serializeRun(run));return {hp:run.p.hp};
    },setup.key);
    await page.goto('http://localhost:8176/prototype/index.html?contrat=mission_survival_f79&reprendre=1');await page.waitForFunction(()=>document.querySelector('#save-status')?.textContent.includes('restaurée'));
-   if(phase==='after')await page.waitForFunction(()=>window.images.some(im=>im.src.includes('/nostromo_civilians/v150/')&&im.naturalWidth));
+   if(phase==='after')await page.waitForFunction(()=>window.images.some(im=>im.src.includes('/nostromo_civilians/v151/interactions/')&&im.naturalWidth));
    const protectState=await page.evaluate(async({key,after})=>{const {restoreRun}=await import('/prototype/save.mjs'),run=restoreRun(localStorage.getItem(key));return {hp:run.p.hp,kind:after?(await import('/prototype/civilian-actions.mjs')).civilianAction(run)?.kind:null}},{key:setup.key,after:phase==='after'});
    assert.equal(protectState.hp,protection.hp);if(phase==='after')assert.equal(protectState.kind,'protect');
    await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(x=>x.close());document.querySelector('#field-console').style.display='none'});await page.waitForTimeout(150);

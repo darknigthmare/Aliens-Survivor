@@ -1,6 +1,10 @@
 # Index de la bible
 
-**Version v1.50.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.51.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[Matières et pipeline graphique](184_V151_MATIERES_ET_PIPELINE.md) · [Suivi BL-COH-203 à 210](14_BACKLOG_EXECUTION.md#suivi-v151)
+
+Le lot distingue les effets Canvas existants, le SSS de peau pré-rendu et le spray amélioré, ainsi que l’instancing et les shadow maps absents du backend actuel. Les mesures de la v1.50 restent historiques.
 
 [Gestes et accès](183_V150_GESTES_ET_ACCES.md) · [Suivi BL-COH-198 à 202](14_BACKLOG_EXECUTION.md#suivi-v150)
 

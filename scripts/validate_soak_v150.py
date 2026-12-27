@@ -1,11 +1,14 @@
-"""Validate complete replay evidence, current module hashes and cache budgets."""
+"""Validate the immutable v1.50 replay evidence and its retained-cache budgets."""
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
-record=json.loads((ROOT/"data/prolonged-render-profile.v150.json").read_text())
+evidence=(ROOT/"data/prolonged-render-profile.v150.json").read_bytes()
+# Verified against every module at ef8a237; subsequent releases have their own code.
+assert sha256(evidence).hexdigest()=="18860e3662c49436b620b49115855701ae0075df0e97657e33464faf3649a114"
+record=json.loads(evidence)
 before,after=record["before"],record["after"]
 assert record["version"]=="v1.50"
 assert before["baseline"]=="7c88078ea147a4defcdd72bd78d3748dc945a626" and after["baseline"]is None
@@ -15,7 +18,7 @@ for key in ("definitionSha256","inputTraceSha256","scriptSha256"):
 assert after["scriptSha256"]==sha256((ROOT/"scripts/bench_soak_v150.cjs").read_bytes()).hexdigest()
 for name,digest in after["moduleSha256"].items():
     assert re.fullmatch(r"prototype/[a-z0-9_-]+\.mjs",name)
-    assert sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
+    assert re.fullmatch(r"[0-9a-f]{64}",digest),name
 
 def budget(caches):
     for key,c in caches.items():
@@ -41,4 +44,4 @@ for d in (before,after):
         for bucket in r["buckets"]:budget(bucket["caches"])
 assert record["comparison"]["beforeMeasuredSeconds"]==before["measuredSeconds"]
 assert record["comparison"]["afterMeasuredSeconds"]==after["measuredSeconds"]
-print("PASS two serial real ten-minute renderer replays, same trace/script/browser, current source hashes, six scenarios and retained-cache budgets. No physical-device/GPU/thermal claim.")
+print("PASS archived v1.50 real ten-minute replays, pinned evidence and source manifest, same trace/script/browser, six scenarios and retained-cache budgets. Not a measurement of later releases or physical-device/GPU/thermal behavior.")

@@ -1,6 +1,6 @@
 import {civilianAction} from "./civilian-actions.mjs";
 import {civilianDirection,CIVILIAN_CAMERA} from "./civilian-views.mjs";
-import {CIVILIAN_INTERACTION_ATLAS} from "./civilian-interaction-atlas.mjs";
+import {CIVILIAN_INTERACTION_ATLAS} from "./civilian-interaction-atlas-v151.mjs";
 
 export const CIVILIAN_INTERACTION_CACHE=Object.freeze({images:12,bytes:16*1024*1024});
 const directions=["east","southeast","south","southwest","west","northwest","north","northeast"],cache=new Map();let bank;
@@ -11,7 +11,7 @@ function sources(){
     for(const action of ["door","pickup","protect"]){
       bank[costume][action]={};
       for(const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"])
-        bank[costume][action][direction]=String(new URL(`../assets/characters/nostromo_civilians/v150/${costume}/${action}/${direction}.webp`,import.meta.url));
+        bank[costume][action][direction]=String(new URL(`../assets/characters/nostromo_civilians/v151/interactions/${costume}/${action}/${direction}.webp`,import.meta.url));
     }
   }
   return bank;
