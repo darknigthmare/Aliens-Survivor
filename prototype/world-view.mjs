@@ -3,6 +3,7 @@ import {bearingName,civilianReadout,convoyPrompt,defensePoints,driverPrompt,emer
 import {atDriverDock,interventionGoal,interventionHud,interventionMenu,interventionPoints,issueIntervention,renderIntervention,sectorPassage} from "./expedition-interventions.mjs";
 import {wardEntry,wardDoor,WARD_ROUTE} from "./world-ward.mjs";
 import {stretcherActive} from "./world-stretcher.mjs";
+import {transferPersonPose} from './world-dropship-transfer.mjs';
 import {fieldAlerts,renderFortifications,showSquadSection,squadTools} from "./expedition-support.mjs";
 import {fieldPoints,fieldGoal,fieldMenu,fieldAction,renderFieldPanel,fieldHud,fieldContext,resumeFieldRoute} from "./expedition-hadley.mjs";
 import {renderRecovery} from "./expedition-rescue.mjs";
@@ -38,7 +39,7 @@ import {rewardCards,chooseChest,cancelChest,HORDE_PROTOCOLS} from "./world-rewar
 import {prepareExpeditionReceipt,settleExpedition,expeditionCredits} from "./world-settlement.mjs";
 import {otherWorlds} from "./world-sites.mjs";
 import {VEHICLE_TYPES} from "./world-vehicles.mjs";
-import {beginWorld,decodeWorld,encodeWorld,LEGACY_WORLD_ACCESS_VERSION,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal,objectivePoint,operationsLinked} from "./world-engine.mjs";
+import {beginWorld,decodeWorld,encodeWorld,LEGACY_WORLD_ACCESS_VERSION,activeVehicle,actor,getZone,interact,boardOrLeave,flight,stepWorld,nearbyAction,vehicleNear,nextGoal,routePortal,objectivePoint,operationsLinked,cancelWorldDropshipTransfer} from "./world-engine.mjs";
 import {loadWorldArt,drawScene,drawChart,mapProjection} from "./world-render.mjs";
 import {loadProfile,saveProfile,recordPlaceDossiers,PROFILE_KEY,PROFILE_BACKUP_KEY} from "./meta.mjs";
 import {worldAccess} from "./progression.mjs";
@@ -487,7 +488,7 @@ function squadControls(message){
   }
   $("squad-members").replaceChildren(...members.map(m=>{
     const b=document.createElement("button"),title=document.createElement("strong"),status=document.createElement("small");
-    const pos=actor(s),distance=m.zone===s.zone?meters(Math.hypot(m.x-pos.x,m.y-pos.y)):getZone(world,m.zone).name;
+    const pos=actor(s),person=transferPersonPose(s,m),distance=m.zone===s.zone?meters(Math.hypot(person.x-pos.x,person.y-pos.y)):getZone(world,m.zone).name;
     const state=!m.recruited?"Disponible":!m.hp?"À secourir":m.aboard?"À bord":m.hp+"/"+m.maxHp+" PV";
     b.dataset.member=m.id;b.dataset.role=m.role;b.disabled=m.aboard;b.classList.toggle("distress",!m.hp);
     title.textContent=m.name+" · "+roleName[m.role];
@@ -512,9 +513,16 @@ function selectMember(member){
   const first=member?"[data-member-order]":"[data-order]";
   squadPanel.querySelector(first).focus();
 }
+function cancelTransferForOrder(){
+  if(!s.dropshipTransfer)return true;
+  const message=cancelWorldDropshipTransfer(world,s);
+  if(!s.dropshipTransfer)return true;
+  note(message);persist();hud();return false;
+}
 function sendMemberOrder(order,point){
   if(!selectedMember||!squadPanel.open||paused||!checkWorldAccess())return;
   if(!point&&(order==="move"||order==="guard")){openAssignment(order);return;}
+  if(!cancelTransferForOrder())return;
   const old=selectedMember.task;
   const message=orderMember(world,s,selectedMember.id,order,point);
   if(point&&old===selectedMember.task){textAt("chart-label",message);return;}
@@ -554,6 +562,7 @@ function closeSquad(){
 }
 function sendOrder(id){
   if(!id||!squadPanel.open||paused||!checkWorldAccess())return;
+  if(!cancelTransferForOrder())return;
   const message=commandSquad(world,s,id);
   const moveFocus=document.activeElement===$("squad-near");
   persist();hud();
@@ -598,6 +607,7 @@ function openIntervention(group){
 }
 function sendIntervention(group,id,memberId){
   if(!squadPanel.open||$(group+"-panel").hidden||paused||!checkWorldAccess())return;
+  if(!(group==='medevac'&&id==='cancel')&&!cancelTransferForOrder())return;
   const before=s.seat;
   const message=issueIntervention(world,s,group,id,memberId);
   if(stretcherActive(s)||s.driver?.mode==="auto"||s.seat!==before||(id==="escort"&&s.driver?.phase==="convoy"))choice="next";
@@ -617,6 +627,7 @@ function sendIntervention(group,id,memberId){
 }
 function issueRecovery(id,memberId){
   if(!squadPanel.open||$("recovery-panel").hidden||paused||!checkWorldAccess())return;
+  if(!cancelTransferForOrder())return;
   const message=recoveryAction(world,s,id,memberId);
   destinations();persist();hud();
   if(squadPanel.open)renderRecovery(world,s,padInUse,message,issueRecovery,routeTo);
@@ -629,6 +640,7 @@ function returnToOrders(){
 }
 function issueDefense(id){
   if(!squadPanel.open||$("defense-panel").hidden||paused||!checkWorldAccess())return;
+  if(!cancelTransferForOrder())return;
   const message=defenseAction(world,s,id);
   destinations();persist();hud();
   if(squadPanel.open)renderFortifications(world,s,message,issueDefense,routeTo);
@@ -876,7 +888,8 @@ function hud(){
   const board=document.querySelector('[data-act="board"]'), fly=document.querySelector('[data-act="fly"]');
   board.hidden=!!s.trailer||!!s.medevac?.carrier||action?.type==="medevac"||!pilotable||(!v&&!near)||atDock&&s.driver.phase==="convoy";
   board.textContent=atDock?"Débarquer":v?"Descendre":"Monter";
-  fly.hidden=v?.kind!=="dropship"||!!s.recovery?.tow;fly.textContent=v?.airborne?"Atterrir":"Décoller";
+  fly.hidden=!s.dropshipTransfer&&(v?.kind!=="dropship"||!!s.recovery?.tow);
+  fly.textContent=s.dropshipTransfer?"Annuler le transfert":v?.airborne?"Atterrir":"Décoller";
   const interactButton=document.querySelector('[data-act="interact"]');
   const wardGate=wardDoor(s,action);
   const blockedByAid=carrying&&!wardGate&&["portal","extract","hordeExtract"].includes(action?.type);
@@ -1392,7 +1405,7 @@ function pollFieldPad(){
   if(edges.has("ability")&&s.squad&&!activeVehicle(s)){action("service");return;}
   if(edges.has("confirm"))action("interact");
   if(edges.has("reload"))action("board");
-  if(edges.has("door") && activeVehicle(s)?.kind==="dropship")action("fly");
+  if(edges.has("door") && (s.dropshipTransfer||activeVehicle(s)?.kind==="dropship"))action("fly");
   if(edges.has("deploy") && !$("tracker").disabled && !$("tracker").hidden)action("tracker");
 }
 function command(){

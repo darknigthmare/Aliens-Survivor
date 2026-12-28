@@ -1,0 +1,129 @@
+{
+  "revision": 1,
+  "schema": 1,
+  "sources": {
+    "A": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_dallas/east.webp",
+      "sha256": "74073efbbc7640c76a9e842796daf8745202cbf2201f6055bd1a6a944197a465",
+      "vue": "Vue historique v148 / cap east ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "B": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_dallas/southeast.webp",
+      "sha256": "ac74425ee5e3ce501353e2b6f30cb659d9c1a89e63e958c9e933df59664be482",
+      "vue": "Vue historique v148 / cap southeast ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "C": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_dallas/south.webp",
+      "sha256": "8415202024a8dd2f9aff500be9dd6b46db635c2c563481e977f6ddb585aefaa3",
+      "vue": "Vue historique v148 / cap south ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "D": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_dallas/southwest.webp",
+      "sha256": "638650d3ec0bc9e8346ce188746ec3c4cd3acf5b22de02049a078677a467114d",
+      "vue": "Vue historique v148 / cap southwest ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "E": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_dallas/west.webp",
+      "sha256": "0a65a2efd10bdadf8ae871c34cb150833e82770166ddc68f2df82fbb8aaa44ee",
+      "vue": "Vue historique v148 / cap west ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "F": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_dallas/northwest.webp",
+      "sha256": "16de74c61e59f9c9649fb43f71776a9e07deef1de21f70ea468f76b43df57283",
+      "vue": "Vue historique v148 / cap northwest ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "G": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_dallas/north.webp",
+      "sha256": "2c8c63847e53e4f1e78a427cac029ce56d4d781c799bef9397e78f406f544dbb",
+      "vue": "Vue historique v148 / cap north ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "H": {
+      "fichier": "assets/characters/nostromo_civilians/v148/nostromo_dallas/northeast.webp",
+      "sha256": "f1537bb132b71eba9957d8956c7a3ad16846df6bf4dbf3fec3ea0c21379cbf5f",
+      "vue": "Vue historique v148 / cap northeast ; référence de continuité du prototype intégrée avant la variante SSS."
+    },
+    "M": {
+      "fichier": "masters/nostromo-civilians/render_v148.py",
+      "sha256": "dcbb8f53f0591c09c9c77805a766ec5b2d6da42307af5edf083a60b7261e1639",
+      "vue": "Maître géométrie, pose, palette et caméra v148 ; source du modèle original."
+    },
+    "N": {
+      "fichier": "masters/nostromo-civilians/render_v150.py",
+      "sha256": "f067889cc815f97a3abe77abd3a0b4f0318da73402c0bec9ada06a961813ad52",
+      "vue": "Maître des gestes v150 conservé ; état antérieur à la variante SSS."
+    },
+    "R": {
+      "fichier": "data/civilian-views.v148.json",
+      "sha256": "492b465685704643c357ca7b75426898c47e668408623b96bab4c77f6721f35b",
+      "vue": "Registre des exports v148, dimensions, rôles des calques et limites artistiques."
+    },
+    "S": {
+      "fichier": "data/civilian-interactions.v150.json",
+      "sha256": "6ef7ac101a29053b3fe427e2b40d2844ea752ba146b5f83edd792e8b9ee3a8c3",
+      "vue": "Registre des gestes v150, états et limites conservés."
+    }
+  },
+  "sujet": "SUBJECT_001",
+  "traits": {
+    "asset_id": {
+      "source": "R",
+      "valeur": "nostromo_dallas"
+    },
+    "barbe_visible": {
+      "source": "C",
+      "valeur": "Volume brun court au bas du visage dans cette vue ; détails fins non résolus."
+    },
+    "calques": {
+      "source": "R",
+      "valeur": "Buste, jambes et arme sont séparés ; les couches de jambes peuvent suivre un autre cap que le buste."
+    },
+    "camera_modele": {
+      "source": "R",
+      "valeur": "Caméra orthographique du modèle : élévation de 65 degrés, champ de 2,65 unités métriques, pivot image [0.5,0.5]. Ces valeurs ne mesurent pas une personne réelle."
+    },
+    "cheveux": {
+      "source": "B",
+      "valeur": "Chevelure brune courte sur le sommet et les côtés ; zones de peau visibles vers le front."
+    },
+    "couleur_yeux": {
+      "source": null,
+      "valeur": null
+    },
+    "etat_reference": {
+      "source": "R",
+      "valeur": "Exports historiques v148 conservés tels qu’intégrés au prototype v150 ; référence de continuité, sans validation artistique utilisateur ni conformité cinématographique certifiée."
+    },
+    "format_vue": {
+      "source": "R",
+      "valeur": "Vue de buste 384 par 384 pixels avec transparence, huit caps discrets, sans rotation du PNG en jeu."
+    },
+    "inscriptions_illisibles": {
+      "source": null,
+      "valeur": null
+    },
+    "interieur_vetement": {
+      "source": null,
+      "valeur": null
+    },
+    "parties_cachees": {
+      "source": null,
+      "valeur": null
+    },
+    "pose_visible": {
+      "source": "C",
+      "valeur": "Deux avant-bras convergent vers l’avant et les mains se rapprochent ; aucune arme intégrée au buste."
+    },
+    "repere_poitrine": {
+      "source": "C",
+      "valeur": "Petit repère bleu visible sur la partie haute de la poitrine ; aucune inscription lisible certifiée."
+    },
+    "tissu_couleur": {
+      "source": "C",
+      "valeur": "Chemise gris vert clair, avec manches longues et col clair ouvert visible de face."
+    },
+    "tissu_surface": {
+      "source": "A",
+      "valeur": "Plis et grain visibles sur le tissu ; contours irréguliers et petits traits clairs périphériques conservés comme dans cet export."
+    }
+  }
+}

@@ -6,6 +6,7 @@ import {crewMotion} from "./world-crew-motion.mjs";
 import {magazine} from "./world-ammo.mjs";
 import {drawTeamReloadBody,drawTeamReloadFittings,TEAM_RELOAD_PROFILES} from "./world-team-reload.mjs";
 import {teamTransitionFrame} from "./world-team-transitions.mjs";
+import {stretcherCarrierPose} from "./world-stretcher-pose.mjs";
 const poses=new WeakMap(),TURN=Math.PI*2;
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const lerpAngle=(a,b,t)=>a+wrap(b-a)*Math.min(1,t);
@@ -308,7 +309,8 @@ export function drawRampMarine(ctx,marine,role,heading,stride){
 }
 
 export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceScale=0,reload=null,withTransitions=false){
-  const pose=crewPose(m,s,reduced),stride=m.stride%40;
+  const pose={...crewPose(m,s,reduced)},stride=m.stride%40,handling=stretcherCarrierPose(m,s,reduced);
+  if(handling)pose.down=Math.max(pose.down,handling.crouch*.52);
   const transitioned=withTransitions&&!!TEAM_RELOAD_PROFILES[m.role]&&m.recruited&&m.hp>0&&!m.aboard;
   if(transitioned)weaponId=TEAM_RELOAD_PROFILES[m.role].weapon;
   const armed=weaponId!=="unarmed"&&m.hp!==0;
@@ -341,9 +343,9 @@ export function drawFieldMarine(ctx,m,s,marine,weaponId,cooldown,reduced,traceSc
   let pitch=move?move.pitch+breath:(fire?-.051:0)+(pose.walk?.033*Math.sin(phase*2):breath),sway=move?move.sway:pose.walk?.042*Math.sin(phase):0;
   if(transitioned){
     const gesture=teamTransitionFrame(m,s,reduced,{heading:pose.heading,
-      offset:[.22*pose.down+.069*pose.forward,.094*pose.lateral+.071*pose.bank],motion:{pitch,sway,roll:move?.roll??0,rock:move?.rock??0}});
+      offset:[.22*pose.down+.069*pose.forward,.094*pose.lateral+.071*pose.bank],bodyRoll:.32*pose.down,motion:{pitch,sway,roll:move?.roll??0,rock:move?.rock??0}});
     if(gesture){
-      reload=gesture;layers.torsoAngle=gesture.heading;layers.legAngle-=move?.rock??0;layers.legAngle+=gesture.motion.rock;
+      reload=gesture;layers.torsoAngle=gesture.heading-.32*pose.down;layers.legAngle-=move?.rock??0;layers.legAngle+=gesture.motion.rock;
       pitch=gesture.motion.pitch;sway=gesture.motion.sway;
       if(gesture.fire&&traceScale&&move){move.scale=traceScale;move.range=Math.hypot(m.aimX-m.x,m.aimY-m.y)}
       if(move?.scale){const dx=m.aimX-m.x,dy=m.aimY-m.y,c=Math.cos(gesture.heading),d=Math.sin(gesture.heading);move.aimPoint=[dx*c+dy*d,-dx*d+dy*c]}

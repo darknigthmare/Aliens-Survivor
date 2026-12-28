@@ -1,0 +1,609 @@
+{
+  "bundle": "/workspace/scratch/release152",
+  "origin": "http://127.0.0.1:8134",
+  "scope": "Actual extracted Jouer.py origin; embedded modules only. Prepared valid F79 and expedition saves exercise real UI inputs, drawing, settings, pause and saves. No physical-device, thermal, performance or playtest claim.",
+  "packagedFiles": {
+    "Aliens-Survivor-Accueil.html": "a9ea83ccda90073ee20aaf02c45d8760d12c3d5f77ec0bea93ce6912f62adb07",
+    "Aliens-Survivor.html": "1326205e96049ec73e4de6510a60fa49e85cd870829a6404507ec0d8879c13c5",
+    "Aliens-Survivor-Expeditions.html": "b7ef2a72ac572fccdf1c8bf5203159178e39951f5ab2cb78c4860e99ff152e34",
+    "Aliens-Survivor-Marine.html": "ce385136e8cff20fbe9d179789d6bb3fb3e5603658220adc55e85a442863b202",
+    "Aliens-Survivor-Creatures.html": "376db1f3d4a058477f76493a4b77c3c11b2752011f4b059f1c108a66a01637c2"
+  },
+  "embeddedLightCaller": true,
+  "embeddedV151CivilianSources": true,
+  "embeddedV152ContactSources": true,
+  "sharedResources": {
+    "files": 1551,
+    "bytes": 124382819,
+    "allContentHashesMatch": true,
+    "assetCounts": {
+      "home": {
+        "moduleAssets": 50,
+        "contactAssets": 0
+      },
+      "game": {
+        "moduleAssets": 1426,
+        "contactAssets": 64
+      },
+      "world": {
+        "moduleAssets": 1211,
+        "contactAssets": 64
+      },
+      "marine": {
+        "moduleAssets": 500,
+        "contactAssets": 64
+      },
+      "creatures": {
+        "moduleAssets": 425,
+        "contactAssets": 0
+      }
+    }
+  },
+  "browsers": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.79",
+      "rows": [
+        {
+          "case": "launcher root and actual contracts link",
+          "pass": true
+        },
+        {
+          "case": "page",
+          "file": "Aliens-Survivor-Accueil.html",
+          "sameOriginStorage": true,
+          "servedExactPackagedHtml": true
+        },
+        {
+          "case": "page",
+          "file": "Aliens-Survivor.html",
+          "sameOriginStorage": true,
+          "servedExactPackagedHtml": true
+        },
+        {
+          "case": "page",
+          "file": "Aliens-Survivor-Expeditions.html",
+          "sameOriginStorage": true,
+          "servedExactPackagedHtml": true
+        },
+        {
+          "case": "page",
+          "file": "Aliens-Survivor-Marine.html",
+          "sameOriginStorage": true,
+          "servedExactPackagedHtml": true
+        },
+        {
+          "case": "page",
+          "file": "Aliens-Survivor-Creatures.html",
+          "sameOriginStorage": true,
+          "servedExactPackagedHtml": true
+        },
+        {
+          "case": "launcher resource cache",
+          "resource": "006376d6df7da45892730ee5597f15a70756ae7b0d7f853ba2abd0eda2e03cea.webp",
+          "contentHash": true,
+          "immutable": true,
+          "etag304": true,
+          "launcherFilesPrivate": true
+        },
+        {
+          "case": "gallery three civilian gestures",
+          "stages": [
+            {
+              "kind": "door",
+              "tick": 0,
+              "pixels": "d863cf3c615a0f307b7e9fea8f79a9384af5b106ed0887e9a05be412a36169ba"
+            },
+            {
+              "kind": "door",
+              "tick": 18,
+              "pixels": "9df828f623dfb2e7dfb587e83ff68eb7512b84e2b43ee937f6eae2a563753217"
+            },
+            {
+              "kind": "door",
+              "tick": 41,
+              "pixels": "d863cf3c615a0f307b7e9fea8f79a9384af5b106ed0887e9a05be412a36169ba"
+            },
+            {
+              "kind": "pickup",
+              "tick": 0,
+              "pixels": "d863cf3c615a0f307b7e9fea8f79a9384af5b106ed0887e9a05be412a36169ba"
+            },
+            {
+              "kind": "pickup",
+              "tick": 18,
+              "pixels": "69d91050a4fac3936eebfdd68d571b562bc724c0de96e7681b7892e30f9f9a9c"
+            },
+            {
+              "kind": "pickup",
+              "tick": 41,
+              "pixels": "d863cf3c615a0f307b7e9fea8f79a9384af5b106ed0887e9a05be412a36169ba"
+            },
+            {
+              "kind": "protect",
+              "tick": 0,
+              "pixels": "c8d8428c591d5a35bb66d5a5c84f919d2c32f6446c367b99d0fda3e947e9245e"
+            },
+            {
+              "kind": "protect",
+              "tick": 18,
+              "pixels": "638621744c2df8a719f45344ad4bffbb233c8be86fe45b201435121c7460ebcd"
+            },
+            {
+              "kind": "protect",
+              "tick": 41,
+              "pixels": "c8d8428c591d5a35bb66d5a5c84f919d2c32f6446c367b99d0fda3e947e9245e"
+            }
+          ]
+        },
+        {
+          "case": "real F79 deferred door",
+          "input": "G",
+          "tick": 12,
+          "mission": "mission_survival_f79",
+          "hp": 100,
+          "paused": true,
+          "contact": {
+            "kind": "door",
+            "targetId": "hangar_bulkhead",
+            "phase": "contact",
+            "started": 1,
+            "age": 2,
+            "origin": {
+              "x": 652,
+              "y": 656
+            },
+            "stand": {
+              "x": 622.1738083362579,
+              "y": 659.3177521423295
+            },
+            "anchor": {
+              "x": 610,
+              "y": 656
+            },
+            "heading": 3.141592653589793,
+            "before": true,
+            "committed": false
+          },
+          "actionContact": true,
+          "value": true,
+          "x": 622.1838975320163,
+          "y": 659.3166298585589,
+          "xp": 0,
+          "fields": [
+            "civilianContact"
+          ],
+          "roundTrip": true,
+          "draws": {
+            "count": 8,
+            "rectangles": [
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ]
+            ]
+          },
+          "finished": {
+            "tick": 120,
+            "contact": null,
+            "value": false,
+            "xp": 0,
+            "x": 622.1838975320163,
+            "y": 659.3166298585589,
+            "events": 1,
+            "roundTrip": true,
+            "cache": {
+              "images": 1,
+              "estimatedPixelBytes": 204584,
+              "imageLimit": 12,
+              "byteLimit": 16777216
+            }
+          },
+          "completionWait": "actual HUD simulation clock +2s",
+          "saveSha256": "61e7e65d176e53c5afcbbbdac1ae288c555029c556738d28a42f456d2b3d7341",
+          "finalSaveSha256": "58ff4fc8e4f0dfb852ac413c3128eb7d9809693a3198102f7acdefdc92166953",
+          "beforeCanvasSha256": "2fb6e89d206601d9c8896e6f0ed75dafb25060772f8a02bf86fc4d3886986ad8",
+          "afterCanvasSha256": "eba064357c7ba0c9f5c2c1d92d5b80024543865c5a404a02e3845e4e4dbc4d9d",
+          "pausedSaveStable": true,
+          "uiRestoreStable": true,
+          "commitOnce": true
+        },
+        {
+          "case": "real F79 deferred panel",
+          "input": "E",
+          "tick": 11,
+          "mission": "mission_survival_f79",
+          "hp": 100,
+          "paused": true,
+          "contact": {
+            "kind": "panel",
+            "targetId": "relay",
+            "phase": "contact",
+            "started": 5,
+            "age": 2,
+            "origin": {
+              "x": 1683,
+              "y": 272
+            },
+            "stand": {
+              "x": 1672.173808336258,
+              "y": 282.31775214232954
+            },
+            "anchor": {
+              "x": 1660,
+              "y": 279
+            },
+            "heading": 3.141592653589793,
+            "before": false,
+            "committed": false
+          },
+          "actionContact": true,
+          "value": false,
+          "x": 1672.173808336258,
+          "y": 282.31775214232954,
+          "xp": 0,
+          "fields": [
+            "civilianContact"
+          ],
+          "roundTrip": true,
+          "draws": {
+            "count": 8,
+            "rectangles": [
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ],
+              [
+                2,
+                2,
+                86,
+                155
+              ]
+            ]
+          },
+          "finished": {
+            "tick": 120,
+            "contact": null,
+            "value": true,
+            "xp": 0,
+            "x": 1672.173808336258,
+            "y": 282.31775214232954,
+            "events": 1,
+            "roundTrip": true,
+            "cache": {
+              "images": 1,
+              "estimatedPixelBytes": 204584,
+              "imageLimit": 12,
+              "byteLimit": 16777216
+            }
+          },
+          "completionWait": "actual HUD simulation clock +2s",
+          "saveSha256": "88843194a98288277c7022d210595d8dcaff6568934f6c1702e5c00453e2a60a",
+          "finalSaveSha256": "30342e0ed443497f9729335c83ffe53728fb02dc01a6594bbe7a279cb8dfeaad",
+          "beforeCanvasSha256": "315e6086444ca37fbef7f5c093eabfaae039fe982d3edc785f1a242289a99e5c",
+          "afterCanvasSha256": "cde722041ff40ef9cc68220a552dbe61c71e21493820174fc651c58f268df68d",
+          "pausedSaveStable": true,
+          "uiRestoreStable": true,
+          "commitOnce": true
+        },
+        {
+          "case": "real F79 deferred pickup",
+          "input": "E",
+          "tick": 11,
+          "mission": "mission_survival_f79",
+          "hp": 100,
+          "paused": true,
+          "contact": {
+            "kind": "pickup",
+            "targetId": "cache_infirmary",
+            "phase": "contact",
+            "started": 1,
+            "age": 2,
+            "origin": {
+              "x": 1011,
+              "y": 272
+            },
+            "stand": {
+              "x": 991.2013657093048,
+              "y": 286.1237137591941
+            },
+            "anchor": {
+              "x": 986,
+              "y": 283
+            },
+            "heading": 3.9269908169872414,
+            "before": false,
+            "committed": false
+          },
+          "actionContact": true,
+          "value": false,
+          "x": 991.2013657093048,
+          "y": 286.1237137591941,
+          "xp": 0,
+          "fields": [
+            "civilianContact"
+          ],
+          "roundTrip": true,
+          "draws": {
+            "count": 8,
+            "rectangles": [
+              [
+                2,
+                2,
+                92,
+                150
+              ],
+              [
+                2,
+                2,
+                92,
+                150
+              ],
+              [
+                2,
+                2,
+                92,
+                150
+              ],
+              [
+                2,
+                2,
+                92,
+                150
+              ],
+              [
+                2,
+                2,
+                92,
+                150
+              ],
+              [
+                2,
+                2,
+                92,
+                150
+              ],
+              [
+                2,
+                2,
+                92,
+                150
+              ],
+              [
+                2,
+                2,
+                92,
+                150
+              ]
+            ]
+          },
+          "finished": {
+            "tick": 120,
+            "contact": null,
+            "value": true,
+            "xp": 6,
+            "x": 991.2013657093048,
+            "y": 286.1237137591941,
+            "events": 1,
+            "roundTrip": true,
+            "cache": {
+              "images": 1,
+              "estimatedPixelBytes": 220180,
+              "imageLimit": 12,
+              "byteLimit": 16777216
+            }
+          },
+          "completionWait": "actual HUD simulation clock +2s",
+          "saveSha256": "aebc629c3b391c9394355e10598d198ad91323cfff407c0236047408f48d2a6f",
+          "finalSaveSha256": "9d10524b249546cf44c9a417edaa1a919753d3170b0da23c3cbbfbc30d1fbe51",
+          "beforeCanvasSha256": "4285a6fcbac2b245e2c84cecbb8f4014af8837c7f3e66d29dfe999833e3eca90",
+          "afterCanvasSha256": "6b65ea99052bc8f4b23a282e02c3f66d55d66591b4a5b9b7f359d5227deb732b",
+          "pausedSaveStable": true,
+          "uiRestoreStable": true,
+          "commitOnce": true
+        },
+        {
+          "case": "F79 real threat protection fixture",
+          "hp": 100,
+          "kind": "protect",
+          "paused": true,
+          "canvasSha256": "79970c1aa16e68cf7a91408c22c66a7ad53930024d8828abfb1b5a67f4f96230"
+        },
+        {
+          "case": "active expedition standard",
+          "tick": 4925,
+          "time": 82.08333333333316,
+          "hp": 100,
+          "targetHp": 170,
+          "kills": 0,
+          "reduced": false,
+          "light": false,
+          "automatic": false,
+          "density": 2,
+          "roundTrip": true,
+          "freightSupplies": 0,
+          "maintenance": [
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            },
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            },
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            }
+          ],
+          "saveSha256": "de1eafdbe13a673382405c039c58e78e7dc7c2860b76e2fe768f20ff838c3006",
+          "pausedSaveAndPixelsStable": true,
+          "resumedTick": 4976,
+          "canvasSha256": "3a0c821af30607d62793f9d040f4403593543e3c64bc845a767e98139955dc3f"
+        },
+        {
+          "case": "active expedition light",
+          "tick": 4906,
+          "time": 81.76666666666651,
+          "hp": 100,
+          "targetHp": 155,
+          "kills": 0,
+          "reduced": false,
+          "light": true,
+          "automatic": false,
+          "density": 1,
+          "roundTrip": true,
+          "freightSupplies": 0,
+          "maintenance": [
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            },
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            },
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            }
+          ],
+          "saveSha256": "515f82ce8c0b1ea6bc465cd3c93fe2522fe197eaf1c3269c5b733a65ea611c52",
+          "pausedSaveAndPixelsStable": true,
+          "resumedTick": 4935,
+          "canvasSha256": "97d2e830021aed5714c3a8518f8c5142af7da623d4aead1391d32b1771e4c327"
+        },
+        {
+          "case": "active expedition reduced",
+          "tick": 4864,
+          "time": 81.06666666666655,
+          "hp": 100,
+          "targetHp": 170,
+          "kills": 0,
+          "reduced": true,
+          "light": false,
+          "automatic": false,
+          "density": 2,
+          "roundTrip": true,
+          "freightSupplies": 0,
+          "maintenance": [
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            },
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            },
+            {
+              "fuel": 100,
+              "drive": 100,
+              "steering": 100
+            }
+          ],
+          "saveSha256": "3bf8a876f8e53d62f9c364623477e200578eeafc9dc0cb689fbafba8924c8b99",
+          "pausedSaveAndPixelsStable": true,
+          "resumedTick": 4914,
+          "canvasSha256": "59066a1633f3f375589080c39b5b7960ab20d7e3afc301f6443f7ae45c317f41"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "httpErrors": [],
+      "requestFailures": [],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "lastStep": "complete"
+}

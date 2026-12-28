@@ -1,6 +1,6 @@
 // ORI — pression sonore à Hadley. Le directeur de Survie garde ses propres
 // tirages et son plafond. Les renforts d'exploration restent hors de sa liste.
-import {blocked,clearSight,getZone,operationsLinked} from "./world-engine.mjs";
+import {blocked,clearSight,getZone,operationsLinked,actor} from "./world-engine.mjs";
 import {defenseObstacles,defenseBlocked,defenseShields} from "./world-defense.mjs";
 import {freightBlocked} from "./world-freight.mjs";
 import {signalField} from "./field-cues.mjs";
@@ -8,7 +8,7 @@ import {WARRIOR,WARRIOR_DIRECTIONS} from "./core.mjs";
 
 const NOTICE=2.5, COOLDOWN=22, MEMORY=6, LIMIT=2;
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const here=s=>s.vehicles[s.seat]??s.player;
+const here=s=>actor(s);
 const onHadley=w=>(w.id==="hadley"||w.id==="hadley-horde")&&w.start?.zone==="lv426";
 const clamp=(value,max)=>Math.min(max,Math.max(0,value));
 const range=(n,max)=>Number.isFinite(n)&&n>=0&&n<=max;

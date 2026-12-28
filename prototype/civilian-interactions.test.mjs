@@ -24,7 +24,7 @@ function context(){
 test("interaction atlas demand is lazy, contains all seven poses and evicts images under both limits",()=>images(created=>{
   assert.equal(civilianInteractionMetrics().images,0);
   for(const costume of costumes)for(const kind of ["door","pickup","protect"])for(let cap=0;cap<8;cap++){
-    const art=warmCivilianInteraction(costume,kind,cap*Math.PI/4);assert.match(art.image.src,/\/v150\//);
+    const art=warmCivilianInteraction(costume,kind,cap*Math.PI/4);assert.match(art.image.src,/\/v151\//);
     assert.deepEqual(art.info.frames.map(f=>f.frame),[0,1,2,3,4,5,6]);
     const m=civilianInteractionMetrics();assert.ok(m.images<=12&&m.estimatedPixelBytes<=16*1024*1024);
   }

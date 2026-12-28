@@ -1,6 +1,6 @@
 import {WARRIOR,WARRIOR_REMAINS} from "./core.mjs";
 import {drawWarriorSevered,drawWarriorImpact} from "./warrior-trauma-art.mjs";
-import {drawWarriorReaction,warmWarriorReaction} from "./warrior-reactions.mjs";
+import {drawWarriorReaction,warmVisibleWarriorReaction} from "./warrior-reactions.mjs";
 
 export function loadWarriorRemainsSprites() {
   const sprites={views:{}};
@@ -86,7 +86,6 @@ export function loadWarriorSprites(onDemand=false) {
 }
 
 const footfalls = ["prowl_a","prowl_b","prowl_c","prowl_b"];
-const reactionWarmParts=["leftArm","rightArm","tail"];
 
 export function warriorPose(motion) {
   if (motion.phase === "windup") {
@@ -123,7 +122,7 @@ export function drawClawWarning(ctx,motion,impact) {
   }
 }
 
-export function drawWarrior(ctx, enemy, sprites, tick, reduced=false) {
+export function drawWarrior(ctx, enemy, sprites, tick, reduced=false,environment=null) {
   const {motion} = enemy;
   ctx.save();
   ctx.translate(enemy.x, enemy.y);
@@ -138,8 +137,8 @@ export function drawWarrior(ctx, enemy, sprites, tick, reduced=false) {
     ctx.fillStyle = "#0c191b99";
     ctx.fill();
     const size = 72;
-    if(Number.isFinite(tick)&&!reduced)for(const part of reactionWarmParts)warmWarriorReaction(part,pose,motion.heading);
-    if(!Number.isFinite(tick)||!drawWarriorReaction(ctx,enemy,pose,tick,reduced))ctx.drawImage(image, -size/2, -size*430/512, size, size);
+    if(Number.isFinite(tick)&&!reduced)warmVisibleWarriorReaction(pose,motion.heading,tick);
+    if(!Number.isFinite(tick)||!drawWarriorReaction(ctx,enemy,pose,tick,reduced,environment))ctx.drawImage(image, -size/2, -size*430/512, size, size);
     if(Number.isFinite(tick))drawWarriorImpact(ctx,enemy,tick,reduced);
   } else {
     ctx.beginPath();

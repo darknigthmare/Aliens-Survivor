@@ -20,6 +20,10 @@ function recruit(world=hadley,count=3){
   }
   return s;
 }
+function finishTransfer(world,s){
+  for(let n=0;n<1200&&s.dropshipTransfer;n++)stepWorld(world,s,{},1/60);
+  assert.equal(s.dropshipTransfer,undefined);
+}
 function partition(s,walls){
   return {...hadley,zones:hadley.zones.map(z=>z.id===s.zone?{...z,walls}:z)};
 }
@@ -206,11 +210,14 @@ test("APC et Cheyenne transportent uniquement les équipiers disponibles, y comp
     const s=recruit(w),v=s.vehicles[0],m=s.squad.members[0];
     commandSquad(w,s,"hold");
     boardOrLeave(w,s);
+    finishTransfer(w,s);
     assert.equal(s.seat,0);assert.equal(squadSummary(s).aboard,0);
     boardOrLeave(w,s);
+    finishTransfer(w,s);
     commandSquad(w,s,"follow");
     m.hp=0;
     boardOrLeave(w,s);
+    finishTransfer(w,s);
     assert.equal(squadSummary(s).aboard,2);
     if(v.kind==="dropship"){
       flight(w,s);
@@ -225,6 +232,7 @@ test("APC et Cheyenne transportent uniquement les équipiers disponibles, y comp
     run(w,copy,80,{brake:true});
     if(v.kind==="dropship")flight(w,copy);
     boardOrLeave(w,copy);
+    finishTransfer(w,copy);
     assert.equal(copy.seat,-1);
     assert.equal(squadSummary(copy).aboard,0);
     for(const ally of copy.squad.members.slice(1)){

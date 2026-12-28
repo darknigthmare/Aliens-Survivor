@@ -1,0 +1,177 @@
+{
+  "version": 152,
+  "id": "cheyenne-progressive-transfers",
+  "status": "tested_in_prototype",
+  "classification": "ORI — original gameplay interpretation, independent articulated ramp from v150",
+  "baseline": "9bcba397415d75e2ccde1c323c6afd2af1393356",
+  "canonical": {
+    "field": "dropshipTransfer",
+    "maxConcurrent": 1,
+    "maxRiders": 16,
+    "maxDurationSeconds": 18,
+    "minDurationSeconds": 2.5,
+    "kinds": [
+      "boarding",
+      "medical",
+      "freight"
+    ],
+    "ownership": "Original seat, patient carrier and freight owner remain unchanged until the unique inner-threshold commit. Saved origins plus elapsed transaction resume without recreating actors or payloads.",
+    "phase": "Derived approach/deck/inner threshold; aborting freezes elapsed until a safe ground retreat becomes possible.",
+    "oldSaves": "Absent transaction remains a valid legacy state; absent rampOpen migrates closed. Malformed structures are rejected before actor-dependent validators.",
+    "cohort": "Entry reserves the listed IDs; later arrivals remain outside that commit. Exit reserves all current healthy passengers. Auto-boarding waits until the active transaction ends."
+  },
+  "controls": {
+    "desktop": [
+      "E interacts or cancels pending",
+      "V boards/leaves or cancels pending",
+      "F cancels pending before flight",
+      "Secours → Évacuation → Annuler le transfert"
+    ],
+    "mobile": [
+      "Interagir",
+      "Véhicule",
+      "Annuler le transfert (F slot)",
+      "Escouade → Secours → Évacuation"
+    ],
+    "cancellation": [
+      "explicit action or new order",
+      "movement, steering, braking or firing",
+      "ramp closure, takeoff or vehicle movement",
+      "swept obstacle or unavailable passenger",
+      "critical medical stability or dead porter"
+    ],
+    "safeRetreat": "Return follows the validated reverse path. A newly blocked origin is never crossed; use reachable free ground before the obstacle. If no ground retreat is available, retain aborting transaction without ownership commit."
+  },
+  "simulation": {
+    "physicalPositions": "During each simulation block, the same player, passenger and patient objects temporarily receive their exact progressive X/Y positions. Combat, contacts, healing and morale read those positions. Finally restores saved origins only when no real reposition/commit superseded them.",
+    "projection": "Ground X/Y are distinct from height and screenY. Player actor and boarding drawing share progress. Litter orientation and end-point sweeps follow the same projected heading.",
+    "sweepStepMetres": 0.25,
+    "retreatSweepStepMetres": 0.12,
+    "freightCapacity": "Existing one cargo item per carrier retained; one active transaction reserves the current object.",
+    "medicalCapacity": "Existing one litter/patient retained; porters release only at successful load commit. APC and loader interactions keep immediate ownership behavior.",
+    "pathLimitMetres": 96,
+    "savedPointLimitFromCarrierMetres": 64
+  },
+  "tests": {
+    "node": {
+      "status": "PASS",
+      "count": 98,
+      "files": 11,
+      "log": "/workspace/scratch/transfers-v152-node-final.log",
+      "newCases": 10
+    },
+    "ui": {
+      "status": "PASS",
+      "contexts": 6,
+      "browser": "Chromium 156.0.8078.79",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "checks": [
+        "real E/V/F and desktop/touch medical menus",
+        "source ownership during pending",
+        "exact pause pixels and phase",
+        "save/reload pending",
+        "cancellation before ownership",
+        "single completion and loaded takeoff"
+      ],
+      "evidence": "data/evidence/v152/dropship-transfer-ui.json"
+    },
+    "art": {
+      "status": "PASS",
+      "samplesPerVersion": 432,
+      "headings": 16,
+      "subjects": [
+        "player",
+        "patient",
+        "freight"
+      ],
+      "phases": [
+        0.25,
+        0.55,
+        0.85
+      ],
+      "scalesPixelsPerMetre": [
+        7,
+        14
+      ],
+      "reducedEffects": true,
+      "pausePixelsEqual": true,
+      "saveFieldsUnchanged": true,
+      "renderControlScene": "Prepared open control area; actual transfer ticks. Real map collision checks are separate Node/UI controls.",
+      "before": "data/evidence/v152/dropship-transfer-art-before.json",
+      "after": "data/evidence/v152/dropship-transfer-art-after.json",
+      "galleryRoot": "/workspace/scratch/transfers-v152",
+      "plates": [
+        "transfer-native.png",
+        "transfer-zoom.png",
+        "transfer-reduced.png"
+      ],
+      "detailPairs": [
+        "transfer-boarding-native.png",
+        "transfer-medical-zoom.png",
+        "transfer-freight-zoom.png"
+      ]
+    },
+    "limits": [
+      "No physical phone, gamepad hardware, thermal or GPU measurements.",
+      "Original articulated ramp and poses are mechanical interpretations, not a certified film reconstruction.",
+      "Passengers use the existing layered marine/civilian artwork; no new 3D body atlas is claimed.",
+      "The synthetic open art scene is not evidence that every map placement is usable.",
+      "No performance benchmark was run during production."
+    ],
+    "legacyScenarios": {
+      "relief139": {
+        "status": "PASS",
+        "focusedTests": 67,
+        "completeFiveShiftCampaigns": 4,
+        "log": "/workspace/scratch/transfers-relief-validator.log"
+      },
+      "response141": {
+        "status": "PASS",
+        "focusedTests": 72,
+        "controlScenarios": 28,
+        "careUnchanged": "Campaign solo68/team100; Cheyenne flights100 for solo/team at30/60Hz",
+        "log": "/workspace/scratch/transfers-response-validator.log"
+      },
+      "historicalRegistries": "Not modified; only runtime pilots await the real transfer transaction."
+    },
+    "finalAuditRegressions": {
+      "status": "PASS",
+      "cases": [
+        "Planet 4 actual drawScene boarding transition without Hadley weather",
+        "late recruited squad member and civilian initially 17m away: pending save/load, reserved-only commit and no auto-board during exit"
+      ],
+      "before": "/workspace/scratch/transfers-v152-audit-before.log",
+      "after": "/workspace/scratch/transfers-v152-audit-after.log",
+      "beforeExpectedFail": 2,
+      "afterPass": 2,
+      "browserRerun": false
+    }
+  },
+  "sources": {
+    "prototype/world-dropship-transfer.mjs": "261111f2e965c168a86af08829b73fde2e6bb5a1df508ed299029132792c718b",
+    "prototype/world-dropship-transfer.test.mjs": "5ce2ae75308c0575f8c129c8bbc4ca0802f2834fdce4661d079f839d15f2ff1c",
+    "prototype/world-engine.mjs": "128cce51ddafc71100e4dc179c76f4bb03a5e9c67505462a8501f6fd84a75d75",
+    "prototype/world-freight.mjs": "6c5ab06bd847bb9e154671904cc23b223252c981cb41883e12fa8be67631fe21",
+    "prototype/world-medevac.mjs": "85f5b093ad6bb75fd65299aba7c92a82dae184756e03e6ed50e29345e87540ac",
+    "prototype/world-boarding-art.mjs": "38e04cd7a24a55d8eb6aec5fe77a183dccd984d4bc79f616fb5e683e75edd866",
+    "prototype/world-dropship-ramp.mjs": "36d93aa93b19a742a700865cb015df7a86d980f366989244bcb7feb2d6cea722",
+    "prototype/world-civilians.mjs": "012511e700dbb1f096ea3a71bd57484e142a3aa7d84fe424d7c8d5c38a4a94df",
+    "scripts/test_dropship_transfer_ui_v152.cjs": "15e4a85aa547c613b48e2e4f82598a15dc20dac38d9a06628f665adcedc7f65f",
+    "scripts/test_dropship_transfer_art_v152.cjs": "f87f5c3514146ab66d24785b291daddfe2fdd920ebb32eb407f281d411b45ebb",
+    "scripts/pilot_flight_v139.mjs": "11eeb10818797acfaecd27e0e1effa284c7522308bfa3ffe80c46f0bc2551f9e",
+    "scripts/sim_relief_v139.mjs": "b582c04860fd4a19ecc1acf3bb2d5f7790c800feefebf6fafac7e3f70b1246ce",
+    "scripts/pilot_medevac_v141.mjs": "d6bec8f1c1559553acc1de3f7b6438e0ba308760ae199269c7906458bc86e3bf",
+    "scripts/validate_dropship_transfer_v152.py": "9fd36edc0c23c585cd0652cc0515ce49232f2bfa997646785d8e892a51e7f21c",
+    "prototype/world-render.mjs": "7faac40c7c3452e006422ecb5754bd6fca9b7b812264fb661d2b3737ab5d3526",
+    "prototype/world-squad.mjs": "ba6ffe031ec01b3ab8eacbd1bf9c98a56ddc762cca9cc16c7f3d9a915b005ab5"
+  }
+}

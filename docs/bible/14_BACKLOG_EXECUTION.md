@@ -593,3 +593,34 @@ Le [guide des gestes et des accès](183_V150_GESTES_ET_ACCES.md) distingue les c
 | BL-COH-202 | Banc prolongé avant/après | Six segments par version, script et graines identiques, comparaison des empreintes, workflow manuel | 600,125804 s avant puis 600,09255 s après, six paires et aucune erreur ; surcoût de rendu observé sur ordinateur partagé, sans attribution causale ni mesure physique mobile |
 
 Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-gestes-et-accès) concernent les contacts sur objets, la prise du brancard à deux, les transferts avant engagement final, les réactions contre les obstacles et le rejeu de simulation complète. BL-COH-193 reste ouvert pour les téléphones physiques ; le banc de rendu ne le clôt pas.
+
+## Suivi v1.51
+
+Le [guide du pipeline graphique](184_V151_MATIERES_ET_PIPELINE.md) consigne les huit techniques. Un effet approchant en Canvas n’est pas enregistré comme implémentation physique GPU.
+
+| Ticket | Technique | Périmètre constaté ou ajouté | État |
+| --- | --- | --- | --- |
+| BL-COH-203 | Albédo | Couleurs de base Principled déjà présentes dans les maîtres | Existant au pré-rendu ; cartes calibrées séparées et PBR runtime non démontrés |
+| BL-COH-204 | GPU instancing | Le renderer utilise Canvas 2D | Non applicable au backend actuel ; aucune migration GPU annoncée |
+| BL-COH-205 | Shadow mapping | Auto-ombrage Cycles et ombres/occlusion 2D existants | Pas de depth buffer ni shadow map dans le prototype |
+| BL-COH-206 | Atmospheric scattering | Brume multicouche, météo et halos de Hadley | Approximation 2D existante ; Rayleigh/Mie volumétrique non intégré |
+| BL-COH-207 | Subsurface scattering | Peau des quatre civils, 704 rendus Cycles dans 32 bustes et 96 atlas | Exports sans perte intégrés, géométrie et couverture historique conservées ; fidélité artistique à homologuer |
+| BL-COH-208 | Particle spray | Éventail acide directionnel et coût allégé, même file bornée | Code intégré ; horloge, priorité des alertes et simulation contrôlées par tests ciblés |
+| BL-COH-209 | God rays | Faisceaux 2D occultés contre les cloisons, lampes et halos | Existant ; pas de volume GPU annoncé |
+| BL-COH-210 | Filmic tone mapping | AgX avant export des sprites | Existant au pré-rendu ; aucune seconde transformation Canvas ajoutée |
+
+Les cinq suites de gameplay précédentes et BL-COH-193 restent ouverts. Le banc v1.50 est archivé comme historique ; ses mesures ne sont pas attribuées à cette nouvelle version.
+
+## Suivi v1.52
+
+Le [guide des contacts et des transferts](185_V152_CONTACTS_ET_TRANSFERTS.md) suit les cinq priorités de gameplay reprises après la passe de matières. Les quatre premiers tickets ont leurs preuves de prototype. La paire réelle du banc de simulation complète est terminée et validée ; les smokes et rapports historiques conservent leur périmètre distinct.
+
+| Ticket | Sujet | Livrable intégré ou attendu | État |
+| --- | --- | --- | --- |
+| BL-COH-211 | Contacts civils avec les objets | Approche balayée, doigts sur les commandes de sas, claviers et loquets ; engagement unique et reprise de l’action | Quatre costumes, huit caps, sources SSS conservées et UI clavier/tactile contrôlés ; ancrage projeté 2D et gestes ORI, approbation artistique ouverte |
+| BL-COH-212 | Prise, levée et pose du brancard à deux | Quatre poignées réelles partagées entre civière et mains ; pose avant relais manuel, changement de paire et annulation | 62 tests d’intégration, 248 vues par version et quatre contextes UI contrôlés ; anciennes phases préservées, rig du corps projeté 2D |
+| BL-COH-213 | Transferts du Cheyenne avant engagement final | Transaction canonique de personne, patient ou fret ; propriété engagée au seuil, annulation et reprise sans duplication | 98 tests ciblés et six parcours UI réussis ; seize caps, trois sujets et trois phases comparés ; repli et collisions vérifiés sur carte réelle, mécanisme ORI |
+| BL-COH-214 | Réactions du Guerrier près des obstacles | Enveloppes horizontales issues des volumes existants ; réaction demandée, phase moindre ou corps neutre selon le dégagement | 2 160 échantillons par version, 1 080 ouverts identiques et 988 réactions limitées près d’une cloison ; pieds, IA, attaques et collisions de jeu conservés |
+| BL-COH-215 | Rejeu prolongé de la simulation complète | Pilote à entrées figées depuis le baseline, vraies commandes, temps de simulation et de rendu séparés | **600,0094 s avant puis 600,0093 s après**, 36 000 entrées et 600 s actives chacun, sauvegardes Chromium identiques et aucune erreur ; p95 rendu 60,8 → 51 ms (−16,1 % observés), sans causalité ni mesure physique mobile ; réaction du Guerrier non exercée dans ce parcours |
+
+Les [cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-contacts-et-transferts) concernent les hauteurs de commande, les appuis des porteurs, les files d’embarquement, les impacts rapprochés et les replays de campagne, de secours et de défaite. Les essais sur appareils physiques restent ouverts sous BL-COH-193. Aucun de ces contrôles ne certifie une conformité artistique 1:1 absolue ni une qualité AAA globale.

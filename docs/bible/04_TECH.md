@@ -1,15 +1,26 @@
 # 04 — Architecture technique et contrats de données
 
-**État actuel :** aucun moteur de jeu implémenté dans ce dépôt. Les propositions ci-dessous ne sont pas des packages installés ni des tests réussis.
+**État actuel :** le prototype utilise des modules JavaScript natifs dans `prototype/`, avec deux simulations et un rendu Canvas 2D. Le menu est dans [accueil.mjs](../../prototype/accueil.mjs), la Survie dans [core.mjs](../../prototype/core.mjs) et [view.mjs](../../prototype/view.mjs), les expéditions dans [world-engine.mjs](../../prototype/world-engine.mjs), [world-view.mjs](../../prototype/world-view.mjs) et [world-render.mjs](../../prototype/world-render.mjs). TypeScript, Vite et PixiJS ne sont pas des dépendances de ce prototype.
 
-## Architecture candidate
+## Rendu implémenté
+
+- Les contextes de jeu sont des `CanvasRenderingContext2D`. Les sprites et atlas PNG/WebP sont des images déjà éclairées. Le cache du terrain, les références d’images bornées et les surfaces réutilisées réduisent le travail CPU ; ils ne constituent pas du GPU instancing.
+- Les maîtres Blender utilisent Cycles, les entrées de couleur des matériaux Principled et une transformation AgX avant export. Les éclairages, l’auto-ombrage et les matériaux sont incorporés aux pixels. Une entrée `Base Color` n’est pas une preuve de carte d’albédo séparée physiquement calibrée.
+- La lumière en jeu utilise des formes projetées, de l’occlusion 2D contre les murs, des halos et une brume composée. Il n’existe ni depth buffer de scène 3D, ni shadow map, ni volume atmosphérique Rayleigh/Mie dans ce pipeline.
+- `as-reduced-fx`, la préférence système de réduction du mouvement et les réglages de résolution allégée restent les contrôles de coût et de confort. Les télégraphies de combat gardent leur priorité.
+- Les sauvegardes retiennent les états de simulation. Les événements visuels transitoires utilisent des tables faibles, avec limites de durée et de nombre ; ils ne sont pas rejoués depuis une ancienne sauvegarde.
+
+## Architecture candidate historique
+
+Les propositions suivantes restent des pistes distinctes. Elles ne décrivent pas les packages installés ni le rendu actuel.
+
 - PC/navigateur : **TypeScript + Vite**, rendu **Canvas/WebGL 2D via PixiJS ou moteur équivalent à valider**. Pas de dépendance imposée avant spike technique.
 - Simulation à pas fixe (60 ticks/s visés), rendu interpolé; accumulation de delta bornée. Entrées clavier/manette/tactile abstraites.
 - Partition en systèmes : player controller, collision broadphase, ennemis, directeur de vagues, armes/skill tree, projectiles, statut/acide, spatial map, déblocage, UI, VFX/SFX, sauvegardes, métriques/QA.
 - Pooling pour projectiles/FX et spatial hash/quadtree pour collisions; rendu instancié ou batch; tri en profondeur selon pied/anchor.
 - Composition data-driven : registres JSON, IDs stables, référence d'asset, évolution, tag de continuité, traduction, état de production.
 
-## Arborescence cible (proposition)
+## Arborescence cible historique (proposition)
 - `src/core/` : clock, RNG seedée, event bus typé, scenes, ECS léger.
 - `src/systems/` : spawn director, combat, pickups, status, AI, navigation, extraction.
 - `src/content/` : runtime loader et validations des JSON du dossier data/.
@@ -40,7 +51,10 @@ Version `save_schema`; personnage, chapitre, seed + état RNG, timestamp de jeu,
 - VRAM : atlas par chapitre, textures réutilisées, unload de secteurs; pas d'images originales géantes décodées à chaque frame.
 - Mémoire et time-to-first-interaction consignés; HUD, IA, son et collisions surveillés séparément.
 
-## Validations à créer
+## Contrôles de production
+
+Les tests `prototype/*.test.mjs`, les validateurs `scripts/validate*.py`, les parcours navigateur et les registres de version consignent les contrôles effectivement exécutés. La liste ci-dessous définit les familles de contrôle ; elle ne certifie pas tous les contenus ni tous les appareils.
+
 1. Lint/types + validation JSON/schemas + IDs uniques.
 2. Tests simulation : 60 vs 30 FPS, seed identique, limites de densité, évolution valide, boss non softlock, projectiles/dégâts/collisions.
 3. Tests visuels : export alpha, taille/anchor, comparateur image et inspection humaine des silhouettes 8 directions.

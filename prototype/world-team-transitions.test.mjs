@@ -21,7 +21,7 @@ test("six roles use their same two arms on the real two handles in eight caps an
  for(let role=0;role<6;role++)for(let cap=0;cap<8;cap++)for(const reduced of[false,true]){
   const s=team(),m=s.squad.members[role],b=bed(s,m,cap*Math.PI/4),before=encodeWorld(s),f=teamTransitionFrame(m,s,reduced);
   assert.equal(f.state,"carry");validBones(f);const u=Math.cos(b.heading),v=Math.sin(b.heading);
-  const targets=[-1,1].map(side=>[b.x-1.16*u-side*v*.34,b.y-1.16*v+side*u*.34]);
+  const targets=[-1,1].map(side=>[b.x-1.13*u-side*v*.34,b.y-1.13*v+side*u*.34-.18]);
   for(const [i,arm]of[f.holding,f.working].entries())assert.ok(distance(point(m,f,arm.hand),targets[i])<1e-8);
   assert.equal(encodeWorld(s),before);
  }

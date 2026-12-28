@@ -1,10 +1,11 @@
 // Accessoires de sauvetage ORI. Axe X local vers la tête du blessé.
-// Les prises à ±1,16 m coïncident avec les mains des deux volontaires.
+// Les prises à ±1,13 m coïncident avec les mains des deux volontaires.
 import {drawWorker} from "./world-civilian-art.mjs";
 import {litterOnRamp} from "./world-boarding-art.mjs";
 import {panel,strut} from "./world-hardware-art.mjs";
 import {AID_POST,stretcherActive} from "./world-stretcher.mjs";
 import {wardActive,wardAvailable,wardPatient,wardPost} from "./world-ward.mjs";
+import {STRETCHER_GEOMETRY,stretcherHandling,loweringStretcher} from "./world-stretcher-pose.mjs";
 
 const TAU=Math.PI*2,MINT="#8ff1c5",AMBER="#ffd180",INK="#0b1c1e";
 const visible=(p,c,r)=>p.x+r>c.x&&p.x-r<c.x+c.w&&p.y+r>c.y&&p.y-r<c.y+c.h;
@@ -72,6 +73,7 @@ function ease(t){
 // le même retour à zéro rouvre les sangles et remet la rampe au repos.
 export function carePose(s,reduced=false){
   const b=s.stretcher,stabilizing=b.phase==="stabilize",giving=b.phase==="handoff";
+  const handling=stretcherHandling(s,reduced);
   const stage=(t,start,length)=>reduced?Number(t>=start+length):ease((t-start)/length);
   const progress=b.phase==="idle"||b.phase==="approach"?0:stabilizing?b.elapsed/(b.carriers.length?2:4):1;
   const handoff=giving?b.elapsed/3:b.phase==="aboard"?(s.medevac?.elapsed??0)/3:0;
@@ -82,12 +84,11 @@ export function carePose(s,reduced=false){
   const stepping=!reduced&&b.phase==="carry"&&porter?.moving;
   const sway=stepping?Math.sin(porter.stride*TAU/40):0;
   const breathing=reduced?0:Math.sin(s.time*(pressure?3.9:2.55));
-  return {progress,handoff,breathing,sway,
+  return {...handling,progress,handoff,breathing,sway,
     blanket:stage(progress,0,.26),
     firstBelt:stage(progress,.26,.25)*(1-stage(release,.76,.22)),
     secondBelt:stage(progress,.5,.26)*(1-stage(release,.54,.22)),
-    mask:stage(progress,.74,.15),
-    lift:stage(progress,.84,.16)*(1-stage(release,0,.34))};
+    mask:stage(progress,.74,.15)};
 }
 
 function belt(ctx,x,t,side){
@@ -157,15 +158,15 @@ function patient(ctx,b,pose){
 
 function litter(ctx,b,pose,heading){
   const tone=b.stability<=20?"#ff8b67":b.stability<=45?AMBER:MINT;
-  ctx.save();ctx.rotate(heading);
+  ctx.save();ctx.translate(0,-STRETCHER_GEOMETRY.liftProjection*pose.lift);ctx.rotate(heading);
   box(ctx,"#0514188f",-.96+.055*pose.lift,-.39+.177*pose.lift,2.08,.94);
   panel(ctx,"#435955",-1.02,-.44,2.04,.88,.13);
   for(const side of [-1,1]){
     box(ctx,"#bbcec0",-1.16,.34*side-.043,2.32,.086);
     box(ctx,"#ecf2e7",-.93,.34*side-.04,1.86,.024);
     for(const end of [-1,1]){
-      box(ctx,INK,end*1.13-.15,.34*side-.065,.3,.13);
-      for(const grip of [-.08,0,.08])box(ctx,"#51615d",end*1.13+grip,.34*side-.045,.03,.09);
+      box(ctx,INK,end*STRETCHER_GEOMETRY.handleEnd-.15,STRETCHER_GEOMETRY.halfWidth*side-.065,.3,.13);
+      for(const grip of [-.08,0,.08])box(ctx,"#51615d",end*STRETCHER_GEOMETRY.handleEnd+grip,STRETCHER_GEOMETRY.halfWidth*side-.045,.03,.09);
       box(ctx,AMBER,end*.94-.06,.34*side-.065,.12,.13);
     }
     panel(ctx,"#303a3a",-.88,.13*side-.09,.32,.18,.05);
@@ -182,7 +183,7 @@ function litter(ctx,b,pose,heading){
 // The Cheyenne's opaque hull must occlude the patient and litter. The world
 // renderer calls this layer before the vehicle rather than above its roof.
 export function drawDropshipStretcher(ctx,s,transition,reduced=false){
-  if(reduced||transition?.v?.kind!=="dropship"||!transition.litter||transition.litter.patient!==s.stretcher?.patient)return;
+  if(reduced&&!transition?.canonical||transition?.v?.kind!=="dropship"||!transition.litter||transition.litter.patient!==s.stretcher?.patient)return;
   const p=litterOnRamp(transition);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha*=p.alpha;
   litter(ctx,s.stretcher,carePose(s,reduced),p.heading);ctx.restore();
 }
@@ -203,7 +204,7 @@ export function drawStretcher(ctx,s,c,reduced=false,transition=null){
   const offset=near?(s.medevac?.carrier==="dropship"?11:8):3.54;
   const post=ward?wardPost(s):AID_POST;
   const atPost=post&&visible(post,c,4),atSacha=sacha&&b.patient!=="sacha"&&visible(b.sacha,c,3);
-  const atRamp=!reduced&&transition?.litter?.patient===b.patient;
+  const atRamp=(!reduced||transition?.canonical)&&transition?.litter?.patient===b.patient;
   const onFoot=active&&b.phase!=="aboard"&&visible(b,c,3);
   if(!(atPost||atSacha||atRamp||onFoot))return;
   const pose=carePose(s,reduced);
@@ -229,7 +230,7 @@ export function drawStretcher(ctx,s,c,reduced=false,transition=null){
     ctx.restore();
   }else if(onFoot){
     ctx.save();ctx.translate(b.x,b.y);
-    if(b.phase==="stabilize")timer(ctx,1.19,pose.progress);
+    if(b.phase==="stabilize"||loweringStretcher(b))timer(ctx,1.19,loweringStretcher(b)?pose.release:pose.progress);
     litter(ctx,b,pose,b.heading);
     ctx.restore();
   }

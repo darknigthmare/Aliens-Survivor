@@ -1,4 +1,15 @@
 import {doorCenter, TILE} from "./core.mjs";
+import {civilianDoorHandles} from "./civilian-contacts.mjs";
+
+// Original accessible controls, shared with the civilian fingertip anchors.
+function drawDoorHandles(ctx,def){
+  for(const p of civilianDoorHandles(def,TILE)){
+    ctx.save();ctx.translate(p.x,p.y);if(def.h>def.w)ctx.rotate(Math.PI/2);
+    ctx.fillStyle="#26383c";ctx.fillRect(-5,-2,10,4);
+    ctx.strokeStyle="#aeb5a5";ctx.lineWidth=1;ctx.strokeRect(-4,-1.5,8,3);
+    ctx.fillStyle="#d4b568";ctx.fillRect(-1.5,-1,3,2);ctx.restore();
+  }
+}
 
 export function loadHangarSprites() {
   const sprites = {};
@@ -54,7 +65,7 @@ export function drawBulkhead(ctx, def, open, sprites) {
       ctx.drawImage(leaf,-leafWidth/2,-leafHeight/2,leafWidth,leafHeight);
     }
     ctx.drawImage(frame,-width/2,-height/2,width,height);
-    ctx.restore();return;
+    ctx.restore();drawDoorHandles(ctx,def);return;
   }
   const sprite = open ? sprites.bulkhead_open : sprites.bulkhead_closed;
   // The inner 390 of 512 pixels span the physical opening. Fixed jambs
@@ -69,7 +80,7 @@ export function drawBulkhead(ctx, def, open, sprites) {
       ctx.fillRect(-length/2, -depth/2, length, depth);
     }
   }
-  ctx.restore();
+  ctx.restore();drawDoorHandles(ctx,def);
 }
 
 export function drawRelay(ctx, relay, sprites) {

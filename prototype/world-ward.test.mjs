@@ -94,9 +94,9 @@ for(const hz of [30,60])for(const crew of [false,true])for(const via of ["casino
     assert.equal(s.stretcher.phase,"handoff");
     s=save(s);
     frame(s,1,{x:1});
-    assert.equal(s.stretcher.phase,"carry");
+    assert.equal(s.stretcher.phase,crew?"stabilize":"carry");
     assert.equal(s.ward.care,0);
-    frame(s,182);
+    frame(s,crew?250:182);
     assert.ok(s.ward.care>20);
     assert.ok(dist(s.ward,WARD_EXITS[via])<=2.8);
     assert.equal(stretcherActive(s),false);
@@ -159,6 +159,8 @@ test("une cloison bloque la civière, le patient déposé reste localisé après
   assert.ok(s.stretcher.x<32);
   const at={...s.ward};
   act(s,"cancel");
+  assert.equal(s.stretcher.phase,"lower-cancel");
+  frame(s,50);
   assert.equal(s.stretcher.phase,"idle");
   s=save(s);
   assert.deepEqual(s.ward,at);

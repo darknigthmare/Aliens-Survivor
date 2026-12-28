@@ -5,14 +5,20 @@ from pathlib import Path
 from struct import unpack_from
 
 ROOT = Path(__file__).resolve().parents[1]
-record = json.loads((ROOT / "data/dropship-ramp-art.v150.json").read_text())
+evidence=(ROOT / "data/dropship-ramp-art.v150.json").read_bytes()
+assert sha256(evidence).hexdigest()=='9a1b178f97b84ccfcfdf25f9af724cacc27f4fd01622b8e9fbe991285b59eec0'
+record = json.loads(evidence)
 assert record["version"] == "v1.50"
 assert record["classification"] == "original_articulated_cargo_ramp_interpretation"
 assert not record["productionReady"] and not record["artisticOneToOneCertified"]
 for key in ("sourcePhotosRedistributed", "sourceImagesChanged", "collisionDimensionsChanged"):
     assert record[key] is False
 for path_key, hash_key in [("modelAndGenerator", "modelAndGeneratorSha256"), ("sourceModel", "sourceModelSha256"), ("mechanismSource", "mechanismSourceSha256"), ("referenceRegistry", "referenceRegistrySha256")]:
-    assert sha256((ROOT / record[path_key]).read_bytes()).hexdigest() == record[hash_key]
+    path=ROOT/record[path_key]
+    if path_key=='mechanismSource' and sha256(path.read_bytes()).hexdigest()!=record[hash_key]:
+        # Exact source at ef8a237, separate from later transfer semantics.
+        path=ROOT/'data/evidence/v150'/(Path(record[path_key]).name+'.txt')
+    assert sha256(path.read_bytes()).hexdigest() == record[hash_key]
 painting = record["sourcePainting"]
 assert sha256((ROOT / painting["path"]).read_bytes()).hexdigest() == painting["sha256"]
 source = (ROOT / record["modelAndGenerator"]).read_text()

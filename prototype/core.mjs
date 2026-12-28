@@ -22,6 +22,7 @@ import {carriesFieldCase,newFieldCase,useFieldCase,treatAtCase,fieldCaseOffer,re
 import {carriesNoisemaker,noisemakerKit,lureFlight,lureDuration,reinforcedDuration,lurePulse,lureCapacity,investigatesLure} from "./noisemaker.mjs";
 import {signalField} from "./field-cues.mjs";
 import {recordCivilianInteraction} from "./civilian-actions.mjs";
+import {civilianContactTarget,requestCivilianContact,approachCivilianContact,finishCivilianContact,cancelCivilianContact} from "./civilian-contacts.mjs";
 import {recordWarriorImpact} from "./warrior-trauma.mjs";
 import {UTILITY_EVOLUTIONS,isEmpTarget,isAcidShot,acidShieldActive,expireUtilityState,empChain,addUtilityEffect} from "./utility-evolutions.mjs";
 import {GENERAL_PASSIVES,GENERAL_PASSIVE_IDS,generalRank,generalDamageFactor,mentorshipFactor,pickupFactor,awarenessTicks,composureFactor,mobilityFactor,generalIntervalFactor,healingAmount,tacticalCharges,logisticsReloadFactor,logisticsCrateFactor,ricochetChance,initialPassiveState,recoveryPerTick,defensiveTerrainFactor,precisionRangeFactor,precisionPierce,stabilizerSpreadFactor} from "./passives.mjs";
@@ -284,18 +285,21 @@ export function rebuildNav(s){
 function overlapsDoor(e,def){
   const r=e.r??12;return e.x+r>def.x*TILE&&e.x-r<(def.x+def.w)*TILE&&e.y+r>def.y*TILE&&e.y-r<(def.y+def.h)*TILE;
 }
-export function toggleDoor(s,id){
+const contactTarget=(s,kind,id)=>civilianContactTarget(s,kind,id,sceneOf(s).doors,TILE);
+const contactRoute=s=>(a,b)=>pathClear(s.grid,a,b,s.p.r);
+export function toggleDoor(s,id,contactCommit=false){
   if (isQueenSite(s.missionId) || s.missionId===SEEGSON_MISSION || s.missionId===BETTY_MISSION) return false;
   const def=sceneOf(s).doors.find(d=>d.id===id);
   if(!def||s.state!=="run"||s.paused||dist(s.p,doorCenter(def))>88)return false;
   // A closed bulkhead always remains locally reopenable from either side.
   if(s.doors[id]&&[s.p,...s.enemies,...s.sentries,...(s.fieldCase?.site?[s.fieldCase.site]:[]),...(s.noisemaker?.device?[s.noisemaker.device]:[])].some(e=>!e.dead&&overlapsDoor(e,def)))return false;
+  if(!contactCommit&&requestCivilianContact(s,"door",id,contactTarget(s,"door",id),contactRoute(s)))return true;
   s.doors[id]=!s.doors[id];
   if(s.doorPressure)s.doorPressure[id]=0;
   restoreGrid(s);
   const socket=doorCenter(def);
   signalField(s,"door",socket.x,socket.y);
-  recordCivilianInteraction(s,"door",socket);
+  if(!contactCommit)recordCivilianInteraction(s,"door",socket);
   event(s,s.doors[id]?"Sas ouvert.":"Sas fermé.");
   return true;
 }
@@ -317,12 +321,13 @@ export function canExtract(s){
   return s.tick>=DURATION*TICK&&s.bossDefeated&&s.terminal.activated&&
     cacheCount(s)>=MISSION_DEFS[s.missionId].requiredCaches;
 }
-export function interactCache(s){
+export function interactCache(s,contactId=null){
   if(s.missionId===SEEGSON_MISSION || s.state!=="run"||s.paused)return false;
-  const c=s.cacheTerminals.find(c=>!c.claimed&&dist(s.p,c)<48&&clearLine(s.grid,s.p,c));
+  const c=s.cacheTerminals.find(c=>!c.claimed&&(!contactId||c.id===contactId)&&dist(s.p,c)<48&&clearLine(s.grid,s.p,c));
   if(!c)return false;
+  if(!contactId&&requestCivilianContact(s,"pickup",c.id,contactTarget(s,"pickup",c.id),contactRoute(s)))return true;
   c.claimed=true;s.p.xp+=6;
-  recordCivilianInteraction(s,"pickup",c);
+  if(!contactId)recordCivilianInteraction(s,"pickup",c);
   recordNoisyObjective(s,'cache:'+c.id);
   // The optional salvage contract calls the horde, not a new canonical creature.
   signalField(s,"alarm",c.x,c.y);
@@ -346,6 +351,7 @@ export function create(seed=12345,weaponId="weapon_m41a",missionId="mission_extr
   const site=plan?.site;
   const grid=site?filmLayoutGrid(site):layout(),p={...(site?.start??center(7,21)),r:10,hp:100,maxHp:100,ammo:w.mag,mag:w.mag,reload:0,cooldown:0,invuln:0,rank:1,cadence:0,armor:0,level:1,xp:0,angle:0,slow:0,marineHeading:0,marineTravelHeading:0,marineStride:0,marineLastStep:-1,marineLastShot:-1};
   const s={grid,p,crewId,seed:seed>>>0,rng:(seed>>>0)||1,tick:0,nextId:1,enemies:[],bullets:[],drops:[],acid:[],state:"run",paused:false,offers:[],kills:0,bossSpawned:false,bossDefeated:false,exit:center(57,20),nextSpawn:60,events:[],shot:0,sentries:[],deployReady:0,chests:[],evolved:false,terminal:{...center(31,10),activated:false},doors:Object.fromEntries(DOOR_DEFS.map(d=>[d.id,true])),weaponId,specialization:0,enemyShots:[],effects:[],supportWeapons:[],extraPassives:{},zones:[],mines:[],strikes:[],radarUntil:0,radarRange:0,eliteMilestones:[],missionId,difficulty,cacheTerminals:CACHE_DEFS.map(c=>({...c,claimed:false})),alarmUntil:0};
+  s.civilianContact=null;
   s.accessVersion=ACCESS_VERSION;
   s.chestRewards=newChestRewards();s.pendingChest=null;
   s.acidShieldUntil=0;
@@ -1685,6 +1691,7 @@ function expireRunSources(s){
   if(s.noisemaker?.device?.until<=s.tick)s.noisemaker.device=null;
 }
 function finishDeadStep(s){
+  cancelCivilianContact(s);
   clearCounterfire(s);
   expireRunSources(s);
   releaseHuggerGrab(s);
@@ -1700,6 +1707,30 @@ function finishChestStep(s){
   finishSensorTick(s);
   // Moving off the pad must cancel a hold even if that movement opened a chest.
   stepExtractionHold(s,canExtract(s));
+}
+function movePlayer(s,dx,dy,maxDistance=Infinity){
+  const p=s.p,mag=Math.hypot(dx,dy);if(!mag)return;
+  const oldX=p.x,oldY=p.y,speed=Math.min(maxDistance,(attachedHugger(s)?0:p.slow?105:180)*heroSpeedFactor(s)*mobilityFactor(s)/TICK);
+  const divisor=Number.isFinite(maxDistance)?mag:Math.max(1,mag);
+  move(s.grid,p,dx*speed/divisor,dy*speed/divisor);
+  const travel=Math.hypot(p.x-oldX,p.y-oldY);
+  if(travel>0){
+    p.marineLastStep=s.tick;p.marineStride=(p.marineStride+travel)%40;
+    if(p.marineStride<travel)signalField(s,"step",p.x,p.y);
+    p.marineTravelHeading=Math.atan2(p.y-oldY,p.x-oldX);
+    if(!(p.cooldown&&marineAimsAtTarget(s.weaponId)))p.marineHeading=p.marineTravelHeading;
+  }
+}
+function activateRelay(s,contactCommit=false){
+  if(s.terminal.activated||dist(s.p,s.terminal)>=48||!clearLine(s.grid,s.p,s.terminal))return false;
+  if(!contactCommit&&requestCivilianContact(s,"panel","relay",contactTarget(s,"panel","relay"),contactRoute(s)))return true;
+  s.terminal.activated=true;
+  if(!contactCommit)recordCivilianInteraction(s,"panel",s.terminal);
+  recordNoisyObjective(s,"relay");signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");return true;
+}
+function finishObjectContact(s){
+  const c=s.civilianContact;if(!c)return;
+  finishCivilianContact(s,contactTarget(s,c.kind,c.targetId),contactRoute(s),contact=>contact.kind==="door"?toggleDoor(s,contact.targetId,true):contact.kind==="pickup"?interactCache(s,contact.targetId):activateRelay(s,true));
 }
 export function step(s,input={}){
   if(s.state!=="run"||s.paused)return;
@@ -1723,19 +1754,9 @@ export function step(s,input={}){
   beginSensorTick(s);
   if(input.deploy)deploy(s);p.invuln=Math.max(0,p.invuln-1);p.slow=Math.max(0,p.slow-1);
   if(s.zones.some(z=>z.kind==="resin"&&z.until>s.tick&&dist(z,p)<z.r+p.r&&clearLine(s.grid,z,p)))slowFor(s,25);
-  let dx=Number(input.x)||0,dy=Number(input.y)||0;let mag=Math.hypot(dx,dy);
-  if (mag > 0) {
-    const oldX = p.x, oldY = p.y, speed = (attachedHugger(s)?0:p.slow ? 105 : 180) * heroSpeedFactor(s) * mobilityFactor(s) / (TICK * Math.max(1,mag));
-    move(s.grid,p,dx*speed,dy*speed);
-    const travel = Math.hypot(p.x-oldX,p.y-oldY);
-    if (travel > 0) {
-      p.marineLastStep = s.tick;
-      p.marineStride = (p.marineStride + travel) % 40;
-      if (p.marineStride < travel) signalField(s,"step",p.x,p.y);
-      p.marineTravelHeading = Math.atan2(p.y-oldY,p.x-oldX);
-      if (!(p.cooldown && marineAimsAtTarget(s.weaponId))) p.marineHeading = p.marineTravelHeading;
-    }
-  }
+  const contact=s.civilianContact;
+  approachCivilianContact(s,input,contact?contactTarget(s,contact.kind,contact.targetId):null,contactRoute(s),stand=>movePlayer(s,stand.x-p.x,stand.y-p.y,dist(p,stand)));
+  movePlayer(s,Number(input.x)||0,Number(input.y)||0);
   if(s.chests.length)rearmChests(s);
   if (s.fieldCase) {
     const visible=(a,b)=>clearLine(s.grid,a,b);
@@ -2332,7 +2353,8 @@ export function step(s,input={}){
   if(s.drops.length)collectSamples(s,SAMPLE.reach*(1+permanentBonus(s,"magnet"))*pickupFactor(s),longRun,TICK,clearLine);
   if(s.state==="dead"){finishDeadStep(s);return;}
   stepSasDefense(s,bulkheadDefs,(a,b)=>clearLine(s.grid,a,b));
-  if(input.interact && survival){if(!s.terminal.activated&&dist(p,s.terminal)<48&&clearLine(s.grid,p,s.terminal)){s.terminal.activated=true;recordCivilianInteraction(s,"panel",s.terminal);recordNoisyObjective(s,'relay');signalField(s,"radio",s.terminal.x,s.terminal.y);event(s,"Relais activé.");}else if(!interactCache(s))evolve(s);}
+  finishObjectContact(s);
+  if(input.interact && survival){if(!activateRelay(s)&&!interactCache(s))evolve(s);}
   else if(input.interact&&isQueenSite(s.missionId))evolve(s);
   const extraction=usesExtractionHold(s.missionId)?stepExtractionHold(s,canExtract(s),input.interact):null;
   if(s.pendingChest)return;

@@ -4,9 +4,10 @@ import {advanceSwimmer,validSwim} from "./world-swimmer.mjs";
 import {BREATH_SECONDS,breathe,hasAir} from "./world-auriga.mjs";
 import {stormConditions,validSurveySave} from "./world-prometheus.mjs";
 import {signalField} from "./field-cues.mjs";
-import {restoreDropshipRamps,setDropshipRamp,dropshipRampIssue,nearbyDropshipRamp} from "./world-dropship-ramp.mjs";
+import {restoreDropshipRamps,setDropshipRamp,dropshipRampIssue,nearbyDropshipRamp,bindDropshipRampTransfer,dropshipAccessPose} from "./world-dropship-ramp.mjs";
+import {newDropshipTransfer,restoreDropshipTransfer,validDropshipTransferShape,transferIssue,cancelDropshipTransfer,dropshipTransferPlayer,transferProgress,placeDropshipTransferActors} from "./world-dropship-transfer.mjs";
 import {advanceTracker,stowTracker} from "./world-tracker.mjs";
-import {LOADER_LOAD, VEHICLE_TYPES, makeVehicle, stepVehicle, findExit, toggleFlight, boardingDistance, validVehicle} from "./world-vehicles.mjs";
+import {LOADER_LOAD, VEHICLE_TYPES, makeVehicle, stepVehicle, findExit, toggleFlight, boardingDistance, validVehicle, vehicleDistance} from "./world-vehicles.mjs";
 import {newFreight,restoreFreight,heldCrate,carryFreight,freightAction,useFreight,stowedFreight,freightObstacles,freightBlocked} from "./world-freight.mjs";
 import {damageVehicle,restoreMaintenance} from "./world-maintenance.mjs";
 import {civilianVehicle,newCivilians,restoreCivilians,nearbyCivilian,interactCivilian,stepCivilians} from "./world-civilians.mjs";
@@ -21,13 +22,13 @@ import {validTrailer,nearbyTrailer,trailerAction,stepTrailer} from "./world-trai
 import {newIncident,restoreIncident,nearbyIncident,interactIncident,incidentBlocked,stepIncident} from "./world-incident.mjs";
 import {stepConvoy,validRelief} from "./world-relief.mjs";
 import {newDriver,restoreDriver,driverInput,stepDriver,driverLeave} from "./world-driver.mjs";
-import {newMedevac,restoreMedevac,nearbyMedevac,medevacAction,stepMedevac} from "./world-medevac.mjs";
+import {newMedevac,restoreMedevac,nearbyMedevac,medevacAction,stepMedevac,medevacExitPlan} from "./world-medevac.mjs";
 import {newConvoy,restoreConvoy,convoyInput,stepConvoyRoute} from "./world-convoy.mjs";
 import {newColony,restoreColony,nearbyColony,colonyAction,colonyDoorClosed,stepColony} from "./world-colony.mjs";
 import {newWorks,restoreWorks,worksLoad,worksAction,stepWorks,nearbyWorks,interruptWorks} from "./world-works.mjs";
 import {nearbyFrontier,frontierAction,stepFrontier,validFrontier} from "./world-frontier.mjs";
 import {newGrid,restoreGrid,stepGrid,nearbyGrid,gridAction,gridBlocked,gridReserves} from "./world-grid.mjs";
-import {newStretcher,restoreStretcher,stepStretcher,stretcherActive,stretcherSpeed,nearbyStretcher,stretcherAction,crossWardGate} from "./world-stretcher.mjs";
+import {newStretcher,restoreStretcher,stepStretcher,stretcherActive,stretcherSpeed,nearbyStretcher,stretcherAction,crossWardGate,releaseCarriers} from "./world-stretcher.mjs";
 import {wardActive} from "./world-ward.mjs";
 import {newSquad,restoreSquad,squadVehicle,stepSquad,nearbySquad,commandSquad} from "./world-squad.mjs";
 import {WARRIOR, WARRIOR_DIRECTIONS, TICK, initialWarriorMotion, warriorDirection} from "./core.mjs";
@@ -45,7 +46,7 @@ const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
 export const getZone = (world,id) => world.zones.find(zone=>zone.id===id);
 export const activeVehicle = state => state.vehicles[state.seat] ?? null;
-export const actor = state => activeVehicle(state) ?? state.player;
+export const actor = state => activeVehicle(state) ?? dropshipTransferPlayer(state) ?? state.player;
 
 // Large exterior maps have hundreds of immutable rectangles. Index them once
 // by the cells they overlap. Cache the union for short sight lines crossing
@@ -168,6 +169,7 @@ export function decodeWorld(text, world) {
       !Array.isArray(s.enemies)) return null;
   const inside=(p,z)=>point(p)&&p.x>=0&&p.y>=0&&p.x<=z.w&&p.y<=z.h;
   if (!inside(s.player,getZone(world,s.zone))) return null;
+  if(Object.hasOwn(s,'dropshipTransfer')&&(!validDropshipTransferShape(s.dropshipTransfer)||s.vehicles[s.dropshipTransfer.vehicle]?.kind!=='dropship'))return null;
   const legacy=!Object.hasOwn(s,"soloVersion"),pre137=!Object.hasOwn(s,"fieldVersion"),pre138=!Object.hasOwn(s,"commandVersion");
   if(pre138?["base","bonds","defense","pack"].some(k=>Object.hasOwn(s,k)):s.commandVersion!==138)return null;
   const pre139=!Object.hasOwn(s,"reliefVersion");
@@ -248,7 +250,9 @@ export function decodeWorld(text, world) {
   if(!restoreDriver(world,s,pre140)||!restoreGrid(world,s,pre140)||!restoreStretcher(world,s,pre140)||
      !validFrontier(s,gridReserves(s)))return null;
   if(!restoreWorks(world,s,pre141)||!restoreColony(world,s,pre141)||!restoreMedevac(world,s,pre141)||
-     !restoreConvoy(world,s,pre141)||!validTrailer(world,s))return null;
+     !restoreConvoy(world,s,pre141)||!validTrailer(world,s)||
+     !restoreDropshipTransfer(s,(t,skipSweep)=>dropshipTransferSaveIssue(world,s,t,skipSweep)))return null;
+  bindDropshipRampTransfer(s);
   s.responseVersion=141;
   s.frontierVersion=140;
   s.reliefVersion=139;
@@ -283,12 +287,107 @@ function groundBlocked(zone,s,v,walking=false){
 
 export function boardOrLeave(world,s) {
   if (s.result!=="playing" || hordeChoosing(s)) return "";
+  if(s.dropshipTransfer)return cancelWorldDropshipTransfer(world,s);
   if(stretcherActive(s))return medevacAction(world,s,s.seat<0?"load":"unload");
   return transferVehicle(world,s);
 }
 
-export function transferVehicle(world,s,acceptExit=null){
+export function cancelWorldDropshipTransfer(world,s){
+  const t=s.dropshipTransfer;
+  if(!t)return '';
+  if(t.enter&&t.kind!=='freight'){
+    const zone=getZone(world,s.zone),v=s.vehicles[t.vehicle],anchor={...v,...t.origin};
+    const solid=(p,standing=false)=>p.x<RADIUS||p.y<RADIUS||p.x>zone.w-RADIUS||p.y>zone.h-RADIUS||
+      blocked(zone,p.x,p.y,RADIUS)||freightBlocked(s,zone,p.x,p.y,RADIUS)||incidentBlocked(s,zone,p.x,p.y,RADIUS)||gridBlocked(s,zone,p.x,p.y,RADIUS)||
+      s.vehicles.some(other=>(standing||other!==v)&&other.zone===s.zone&&!other.airborne&&vehicleDistance(other,p.x,p.y)<RADIUS);
+    const progress=transferProgress(t),count=Math.max(1,Math.ceil((progress*18+18)/.12));
+    let previous=dropshipAccessPose(anchor,t.ground,progress,true),fallback=null,reached=true;
+    for(let i=1;i<=count;i++){
+      const p=dropshipAccessPose(anchor,t.ground,progress*(1-i/count),true),length=distance(previous,p),steps=Math.max(1,Math.ceil(length/.12));
+      let clear=true;
+      for(let j=1;j<=steps;j++)if(solid({x:previous.x+(p.x-previous.x)*j/steps,y:previous.y+(p.y-previous.y)*j/steps})){clear=false;break}
+      if(!clear){reached=false;break}
+      if(!solid(p,true)&&!fallback)fallback=p;
+      previous=p;
+    }
+    const at=reached&&!solid(t.player,true)?t.player:fallback;
+    if(!at){t.aborting=true;return 'Repli du Cheyenne bloqué · Dégagez la rampe pour revenir à pied.'}
+    Object.assign(s.player,{x:at.x,y:at.y,moving:false});
+    // Keep an undelivered litter with its original patient and handles. Its
+    // separate swept path is validated again before another loading attempt.
+    const answer=cancelDropshipTransfer(s);
+    return answer+(reached?'':' · Repli à pied sur le sol libre le plus proche.');
+  }
+  return cancelDropshipTransfer(s);
+}
+export function dropshipTransferIssue(world,s,t=s.dropshipTransfer,skipSweep=false){
+  if(!t)return '';
+  const zone=getZone(world,s.zone);
+  return transferIssue(s,t,(x,y,r)=>x<r||y<r||x>zone.w-r||y>zone.h-r||blocked(zone,x,y,r)||
+    freightBlocked(s,zone,x,y,r)||incidentBlocked(s,zone,x,y,r)||gridBlocked(s,zone,x,y,r),s.vehicles,!skipSweep);
+}
+function planDropshipRiders(world,s,v,enter,ground){
+  const plan=structuredClone(s);delete plan.dropshipTransfer;
+  plan.seat=enter?s.vehicles.indexOf(v):-1;
+  Object.assign(plan.player,enter?{x:v.x,y:v.y}:ground);
+  squadVehicle(world,plan);civilianVehicle(world,plan);
+  const riders=[];
+  for(const [group,original,planned] of [['squad',s.squad?.members,plan.squad?.members],['civilian',s.civilians,plan.civilians]]){
+    for(const person of original??[]){
+      const target=planned.find(p=>p.id===person.id);
+      if(target.aboard!==person.aboard){const at=enter?person:target;riders.push({group,id:person.id,x:at.x,y:at.y,heading:at.heading})}
+    }
+  }
+  return riders;
+}
+function dropshipTransferSaveIssue(world,s,t,skipSweep){
+  const issue=dropshipTransferIssue(world,s,t,skipSweep);if(issue)return issue;
+  const v=s.vehicles[t.vehicle],same=(a,b)=>a&&b&&distance(a,b)<1e-6;
+  if(t.kind==='freight'){
+    const loader=s.vehicles[t.loader];
+    const ground=t.enter?s.freight.crates.concat(s.freight.blockers).find(c=>c.id===t.crate):
+      {x:loader.x+Math.cos(loader.heading)*LOADER_LOAD.offset,y:loader.y+Math.sin(loader.heading)*LOADER_LOAD.offset};
+    return same(ground,t.ground)?'':'Position de fret incohérente.';
+  }
+  if(!t.enter){
+    const exit=findExit(v,getZone(world,s.zone),groundBlocked(getZone(world,s.zone),s,v,true),s.vehicles);
+    if(!same(exit,t.ground))return 'Sortie du Cheyenne incohérente.';
+    if(t.kind==='medical'){
+      const plan=medevacExitPlan(world,s,exit);
+      if(!same(plan,t.litter)||plan.heading!==t.litter.heading)return 'Dépose médicale incohérente.';
+    }
+  }
+  if(!t.aborting){
+    const riders=planDropshipRiders(world,s,v,t.enter,t.ground);
+    if(!t.enter&&riders.length!==t.riders.length||t.riders.some(saved=>!riders.some(r=>['group','id','x','y'].every(k=>r[k]===saved[k]))))return 'Passagers du Cheyenne incohérents.';
+  }
+  return '';
+}
+function startDropshipBoarding(world,s,v,enter,ground,payload){
+  const riders=planDropshipRiders(world,s,v,enter,ground);
+  const t=newDropshipTransfer(s,v,{enter,ground,riders,...payload});
+  setDropshipRamp(v,true,s.time);
+  const issue=dropshipTransferIssue(world,s,t);if(issue)return issue;
+  s.dropshipTransfer=t;stowTracker(s);interruptWorks(s);
+  signalField(s,'door',v.x,v.y);
+  return enter?'Embarquement du Cheyenne · Approche puis chargement · V/E pour annuler.':'Débarquement du Cheyenne · V/E pour annuler.';
+}
+function transferPassengers(world,s,reserved){
+  const members=s.squad?.members,civilians=s.civilians;
+  try{
+    if(reserved){
+      if(members)s.squad.members=members.filter(m=>reserved.some(r=>r.group==='squad'&&r.id===m.id));
+      if(civilians)s.civilians=civilians.filter(c=>reserved.some(r=>r.group==='civilian'&&r.id===c.id));
+    }
+    squadVehicle(world,s);civilianVehicle(world,s);
+  }finally{
+    if(members)s.squad.members=members;
+    if(civilians)s.civilians=civilians;
+  }
+}
+export function transferVehicle(world,s,acceptExit=null,immediate=false,payload=null){
   if(s.result!=="playing"||hordeChoosing(s))return "";
+  if(s.dropshipTransfer&&!immediate)return cancelWorldDropshipTransfer(world,s);
   if(s.trailer)return "Dételer l’APC dans les secours avant de descendre.";
   const v=activeVehicle(s), zone=getZone(world,s.zone);
   if (v) {
@@ -296,6 +395,7 @@ export function transferVehicle(world,s,acceptExit=null){
     const exit=findExit(v,zone,groundBlocked(zone,s,v,true),s.vehicles);
     if (!exit) return v.airborne?"Posez le dropship avant de descendre.":"Immobilisez le véhicule près d’un espace dégagé.";
     if(acceptExit&&!acceptExit(exit))return "Espace insuffisant pour déposer la civière. Déplacez le véhicule.";
+    if(v.kind==="dropship"&&!emergency&&!immediate)return startDropshipBoarding(world,s,v,false,{...exit,heading:v.heading},payload);
     // A blocked cargo ramp must not trap a grounded pilot at zero fuel. Keep
     // the existing validated manual exit as an emergency route; no ramp or
     // passenger animation is invented for that separate escape.
@@ -306,8 +406,7 @@ export function transferVehicle(world,s,acceptExit=null){
     if(s.driver)driverLeave(s);
     if(s.recovery)s.recovery.tow=null;
     if(s.relief)s.relief.elapsed=0;
-    squadVehicle(world,s);
-    civilianVehicle(world,s);
+    transferPassengers(world,s,payload?.reservedRiders);
     signalField(s,"door",v.x,v.y);
     return emergency?"Sortie de secours · À pied.":"À pied.";
   }
@@ -317,19 +416,20 @@ export function transferVehicle(world,s,acceptExit=null){
     const issue=dropshipRampClearance(world,s,near.v);if(issue)return issue;
   }
   if(!clearSight(zone,s.player,near.v))return "Approchez-vous d’un véhicule.";
+  if(near.v.kind==="dropship"&&!immediate)return startDropshipBoarding(world,s,near.v,true,s.player,payload);
   if(near.v.kind==="dropship")setDropshipRamp(near.v,true,s.time);
   interruptWorks(s);
   s.seat=near.i;
   if (world.horde) s.horde.hold=0;
   stowTracker(s);
   Object.assign(s.player,{x:near.v.x,y:near.v.y,moving:false});
-  squadVehicle(world,s);
-  civilianVehicle(world,s);
+  transferPassengers(world,s,payload?.reservedRiders);
   signalField(s,"door",near.v.x,near.v.y);
   return VEHICLE_TYPES[near.v.kind].label;
 }
 
 export function flight(world,s) {
+  if(s.dropshipTransfer)return cancelWorldDropshipTransfer(world,s);
   const v=activeVehicle(s);
   if (s.result!=="playing" || hordeChoosing(s) || v?.kind!=="dropship") return "";
   if(s.recovery?.tow)return "Libérez d’abord le treuil.";
@@ -357,6 +457,8 @@ function toggleDropshipRamp(world,s,v){
 export function nearbyAction(world,s) {
   const zone=getZone(world,s.zone), pos=actor(s);
   if(s.result!=="playing" || hordeChoosing(s))return;
+  if(s.dropshipTransfer)return {type:'dropshipTransfer',zone:s.zone,x:pos.x,y:pos.y,d:0,
+    label:'Annuler le transfert du Cheyenne · '+Math.round(100*s.dropshipTransfer.elapsed/s.dropshipTransfer.duration)+' %'};
   if(s.trailer)return nearbyTrailer(s);
   const evac=s.medevac&&nearbyMedevac(world,s);
   if(evac)return evac;
@@ -419,6 +521,7 @@ export function nearbyAction(world,s) {
 export function interact(world,s) {
   if (s.result!=="playing" || hordeChoosing(s)) return "";
   const action=nearbyAction(world,s);
+  if(action?.type==="dropshipTransfer")return cancelWorldDropshipTransfer(world,s);
   if(s.trailer)return trailerAction(world,s,action?.id);
   if(action?.type==="medevac")return medevacAction(world,s,action.id);
   if(action?.type==="dropshipRamp")return toggleDropshipRamp(world,s,action.vehicle);
@@ -540,7 +643,7 @@ export function operationsLinked(world,s) {
 }
 
 function advanceHadleyWarrior(zone,s,enemy,d,dt) {
-  const p=s.player;
+  const p=actor(s);
   const m=enemy.motion ??= initialWarriorMotion(enemy,p);
   if (m.phase!=="prowl") {
     m.remaining=Math.max(0,m.remaining-dt*TICK);
@@ -633,6 +736,12 @@ export function stepWorld(world,s,input,dt) {
   // Expédition de survie : le monde attend le choix d'une carte de niveau.
   if (hordeChoosing(s)) return;
   dt=Math.min(dt,.05);
+  if(s.dropshipTransfer){
+    const t=s.dropshipTransfer;
+    if(t.aborting||input.x||input.y||input.forward||input.turn||input.fire||input.brake||dropshipTransferIssue(world,s,t))cancelWorldDropshipTransfer(world,s);
+    else t.elapsed=Math.min(t.duration,t.elapsed+dt);
+  }
+  if(s.dropshipTransfer?.aborting)input={};
   const zone=getZone(world,s.zone), v=activeVehicle(s), p=s.player;
   const awaitingCabin=world.id==="renaissance" && liftWait(s)>0;
   s.time+=dt;s.tick++;s.cooldown=Math.max(0,s.cooldown-dt);s.hurt=Math.max(0,s.hurt-dt);
@@ -694,6 +803,8 @@ export function stepWorld(world,s,input,dt) {
     s.hp=Math.max(0,s.hp-4);s.hurt=1.5;
     if(!s.hp)s.result="lost";
   }
+  const restoreTransferPositions=placeDropshipTransferActors(s);
+  try{
   if(s.pack && s.result==="playing")stepPack(world,s,input,dt);
   if(s.squad && s.result==="playing")stepSquad(world,s,dt);
   if(s.stretcher&&s.result==="playing")stepStretcher(world,s,dt);
@@ -739,13 +850,32 @@ export function stepWorld(world,s,input,dt) {
   if(s.incident&&s.result==="playing")stepIncident(world,s,dt);
   if(s.grid&&s.result==="playing")stepGrid(world,s,dt);
   if(s.colony&&s.result==="playing")stepColony(world,s,dt);
-  if(s.recovery&&s.result==="playing")stepRecovery(world,s,dt);
+  if(s.recovery&&s.result==="playing"&&!(s.dropshipTransfer&&!s.dropshipTransfer.enter&&s.recovery.tow))stepRecovery(world,s,dt);
   if(s.driver&&s.result==="playing")stepDriver(world,s,dt);
   if(s.frontier&&s.result==="playing")stepFrontier(world,s,dt,warnFrontier);
   if(s.convoy&&s.result==="playing")stepConvoyRoute(world,s,dt);
   if(s.relief&&!s.medevac?.carrier&&s.result==="playing")stepConvoy(s,dt);
+  if(s.result==="lost"&&s.dropshipTransfer)cancelDropshipTransfer(s);
   if(world.horde&&s.result==="lost")s.horde.hold=0;
   if(s.base&&s.result==="playing")stepBase(world,s);
   if (s.result==="playing") advanceOperations(world,s,dt);
   if (s.result==="playing") advanceTracker(s,dt);
+  }finally{restoreTransferPositions()}
+  const medical=s.dropshipTransfer?.kind==='medical'&&s.dropshipTransfer.enter;
+  if(medical){
+    const b=s.stretcher,crew=b.carriers.map(id=>s.squad.members.find(m=>m.id===id));
+    if(s.hurt>0||crew.some(m=>m.hurt>0))b.stability=Math.max(0,b.stability-18*dt);
+    if(b.stability<=20||crew.some(m=>m.hp<=0))s.dropshipTransfer.aborting=true;
+    if(crew.some(m=>m.hp<=0))releaseCarriers(s,b);
+  }
+  if(s.dropshipTransfer&&(s.dropshipTransfer.aborting||dropshipTransferIssue(world,s,s.dropshipTransfer,true)))cancelWorldDropshipTransfer(world,s);
+  if(medical&&!s.dropshipTransfer&&s.stretcher.stability<=20){s.stretcher.phase='stabilize';s.stretcher.elapsed=0;}
+  const completed=s.dropshipTransfer;
+  if(completed?.aborting)completed.elapsed=Math.min(completed.elapsed,completed.duration-1e-8);
+  else if(completed&&completed.elapsed>=completed.duration-1e-8&&s.result==='playing'&&s.hp>0){
+    delete s.dropshipTransfer;
+    if(completed.kind==='medical')medevacAction(world,s,completed.enter?'load':'unload',true,completed.riders);
+    else if(completed.kind==='freight')useFreight(world,s,true);
+    else transferVehicle(world,s,null,true,{reservedRiders:completed.riders});
+  }
 }

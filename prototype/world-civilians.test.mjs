@@ -92,13 +92,16 @@ test("transports des quatre terrains, passagers synchronisés, aucune soute huma
     for(const [i,v] of s.vehicles.entries()){
       const c=s.civilians[0];
       for(const body of [c,s.player])Object.assign(body,{x:v.x,y:v.y});
-      boardOrLeave(w,s);assert.equal(s.seat,i);
+      boardOrLeave(w,s);
+      for(let n=0;n<1200&&s.dropshipTransfer;n++)stepWorld(w,s,{},1/60);
+      assert.equal(s.seat,i);
       assert.equal(c.aboard,v.kind!=="loader");
       if(v.kind==="dropship")flight(w,s);
       stepWorld(w,s,{},1/60);
       assert.ok(resume(w,s));assert.equal(nearbyCivilian(w,s),undefined);
       if(v.kind==="dropship")flight(w,s);
       boardOrLeave(w,s);
+      for(let n=0;n<1200&&s.dropshipTransfer;n++)stepWorld(w,s,{},1/60);
       assert.equal(c.aboard,false);assert.equal(c.zone,s.zone);assert.equal(c.state,"escorted");
     }
   }

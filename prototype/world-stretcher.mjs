@@ -1,6 +1,6 @@
 // Portage ORI à Hadley. Le patient, les deux poignées et les porteurs
 // partagent un même axe rigide. Distances en mètres, temps de simulation.
-import {blocked,clearSight,getZone} from "./world-engine.mjs";
+import {blocked,clearSight,getZone,cancelWorldDropshipTransfer} from "./world-engine.mjs";
 import {walk,memberOrder,memberLost} from "./world-squad.mjs";
 import {helped,supportsSpecialists} from "./world-specialists.mjs";
 import {freightBlocked} from "./world-freight.mjs";
@@ -10,8 +10,9 @@ import {gridBlocked,gridCrosses} from "./world-grid.mjs";
 import {hordeChoosing} from "./world-horde.mjs";
 import {signalField} from "./field-cues.mjs";
 import {WARD_EXITS,wardActive,wardAvailable,wardPatient,wardMarker,wardGoal,wardPost,validWard,wardDoor} from "./world-ward.mjs";
+import {STRETCHER_GEOMETRY,stretcherDuration as duration,stretcherHandling,loweringStretcher,loweringElapsed,reliftingElapsed} from "./world-stretcher-pose.mjs";
 
-const ZONE="lv426",REACH=2.8,GRIP=1.47;
+const ZONE="lv426",REACH=2.8,GRIP=STRETCHER_GEOMETRY.carrier;
 export const SACHA=Object.freeze({zone:ZONE,x:1029,y:461,route:"stretcher-patient",label:"Secourir Sacha"});
 export const AID_POST=Object.freeze({zone:ZONE,x:1019,y:455,route:"stretcher-post",label:"Poste de soins"});
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -26,7 +27,6 @@ const point=(p,along)=>({x:p.x+Math.cos(p.heading)*along,y:p.y+Math.sin(p.headin
 const grip=(b,i)=>point(b,i===0?GRIP:-GRIP);
 const name=(s,id)=>id==="ward"?"Noa":id==="sacha"?"Sacha":member(s,id)?.name;
 const destination=s=>wardActive(s)?wardPost(s):AID_POST;
-const duration=b=>b.phase==="handoff"?3:b.carriers.length?2:4;
 const waiting=(b,phase)=>{b.phase=phase;b.elapsed=0;};
 const stop=m=>{m.moving=false;m.via=null;m.repath=0;};
 const winching=s=>s.works?.phase==="rig";
@@ -74,10 +74,10 @@ export function stretcherAlignment(s,zone,target,crew){
   }
 }
 
-function pickup(world,s,id,manual=false){
+function pickup(world,s,id,manual=false,exclude=[]){
   const p=patient(s,id),zone=getZone(world,s.zone);
   if(winching(s)||s.trailer||!p||!here(s,id)||!canSee(zone,s.player,p))return;
-  const volunteers=manual?[]:s.squad.members.filter(m=>candidate(s,m)&&canSee(zone,m,p,16))
+  const volunteers=manual?[]:s.squad.members.filter(m=>candidate(s,m)&&!exclude.includes(m.id)&&canSee(zone,m,p,16))
     .sort((a,b)=>dist(p,a)-dist(p,b));
   const carriers=volunteers.slice(0,2);
   if(carriers.length===2){
@@ -97,7 +97,7 @@ export function stretcherPoints(s){
   const b=s.stretcher;
   if(wardActive(s))return [wardMarker(s)];
   if(stretcherActive(s)){
-    if(b.phase==="carry"||b.phase==="handoff"||b.phase==="aboard")return [AID_POST];
+    if(b.phase==="carry"||b.phase==="handoff"||b.phase==="aboard"||loweringStretcher(b))return [AID_POST];
     return [{zone:ZONE,x:b.x,y:b.y,route:SACHA.route,label:"Stabiliser "+name(s,b.patient)}];
   }
   return allowed(s)?[{...SACHA,...b.sacha}]:[];
@@ -145,8 +145,9 @@ export function stretcherStatus(world,s){
   const post=destination(s),near=post&&dist(s.player,post)<=REACH;
   let hint;
   if(b.phase==="approach")hint="Porteurs en approche · "+mode;
-  else if(b.phase==="stabilize")hint=close?"Stabilisation · "+remaining:"Rejoignez le blessé à pied.";
-  else if(b.phase==="handoff")hint="Restez à l’arrêt · "+remaining;
+  else if(b.phase==="stabilize")hint=close?stretcherHandling(s).step+" · "+remaining:"Rejoignez le blessé à pied.";
+  else if(b.phase==="handoff")hint=stretcherHandling(s).step+" · Restez à l’arrêt · "+remaining;
+  else if(loweringStretcher(b))hint=stretcherHandling(s).step+" · "+(b.phase==="lower-manual"?"Relais manuel":b.phase==="lower-crew"?"Changement de porteurs":"Interruption")+" · "+remaining;
   else if(dist(s.player,b)>5)hint="Revenez au brancard et contournez l’obstacle.";
   else if(!post)hint=wardGoal(world,s).label+" · Regroupez-vous au sas puis interagissez.";
   else hint=near?"Attendez au poste de soins.":"Guidez le brancard au poste de soins.";
@@ -154,7 +155,10 @@ export function stretcherStatus(world,s){
     const selected=s.ward.via===id;
     offer("via",id,path.label,selected?"Trajet sélectionné":id==="casino"?"Itinéraire court par le nord":"Coursive et rampe sud",!selected);
   }
-  if(crew)offer("manual",b.patient,"Prendre le relais","Portage manuel · 1,55 m/s",close);
+  const replacement=pickup(world,s,b.patient,false,b.carriers);
+  if(!loweringStretcher(b)&&replacement?.carriers.length===2)
+    offer("crew",b.patient,crew?"Changer de porteurs":"Appeler deux porteurs",replacement.carriers.map(k=>name(s,k)).join(" et "),close);
+  if(crew&&!loweringStretcher(b))offer("manual",b.patient,"Prendre le relais","Poser ensemble puis portage manuel · 1,55 m/s",close);
   if(b.phase==="carry")offer("stabilize",b.patient,"Stabiliser "+subject,"À pied à 2,8 m · 80 % ou moins",close&&b.stability<=80);
   offer("cancel",b.patient,"Interrompre le portage","Le blessé reste sur place.",true);
   return {title:subject+" · "+Math.ceil(b.stability)+" %",hint,actions};
@@ -165,9 +169,23 @@ export function releaseCarriers(s,b){
   b.carriers=[];
 }
 
+function lowerOrRelease(s,b,intent){
+  if(b.carriers.length&&(loweringStretcher(b)||stretcherHandling(s).grip>=1)){
+    const elapsed=loweringElapsed(s);
+    b.phase="lower-"+intent;b.elapsed=elapsed;
+    return true;
+  }
+  return false;
+}
+
 export function stretcherAction(world,s,id,memberId=""){
   const b=s.stretcher;
-  if(!ready(s)||!here(s,stretcherActive(s)?b.patient:memberId))return "Brancard indisponible.";
+  if(!ready(s))return "Brancard indisponible.";
+  if(s.dropshipTransfer?.kind==="medical"){
+    const answer=cancelWorldDropshipTransfer(world,s);
+    if(s.dropshipTransfer)return answer;
+  }
+  if(!here(s,stretcherActive(s)?b.patient:memberId))return "Brancard indisponible.";
   if(!stretcherActive(s)){
     if(id!=="start")return "Choisissez une personne à secourir.";
     if(winching(s))return RELEASE_WINCH;
@@ -185,15 +203,25 @@ export function stretcherAction(world,s,id,memberId=""){
     return "Trajet · "+WARD_EXITS[memberId].label;
   }
   if(id==="cancel"){
+    if(lowerOrRelease(s,b,"cancel"))return "Les porteurs posent le blessé avant de se libérer.";
     releaseCarriers(s,b);
     s.stretcher=idle(b.sacha,b.care);
     return "Portage interrompu. Le blessé reste sur place.";
   }
   if(!canSee(getZone(world,s.zone),s.player,b))return "Rejoignez le brancard.";
   if(id==="manual"&&b.carriers.length){
+    if(lowerOrRelease(s,b,"manual"))return "Relais manuel · Les porteurs posent la civière.";
     releaseCarriers(s,b);
     waiting(b,"stabilize");
     return "Relais manuel · Restez près du blessé.";
+  }
+  if(id==="crew"&&!loweringStretcher(b)){
+    const plan=pickup(world,s,b.patient,false,b.carriers);
+    if(plan?.carriers.length!==2)return "Deux volontaires en Suivre doivent rejoindre le blessé.";
+    if(lowerOrRelease(s,b,"crew"))return "Changement de porteurs · Posez ensemble.";
+    releaseCarriers(s,b);Object.assign(b,plan);waiting(b,"approach");
+    for(const id of b.carriers)stop(member(s,id));
+    return "Deux porteurs rejoignent les poignées.";
   }
   if(id==="stabilize"&&b.phase==="carry"&&b.stability<=80){
     waiting(b,"stabilize");
@@ -280,6 +308,7 @@ function carry(s,zone,b,crew,dt){
 export function stepStretcher(world,s,dt){
   if(!stretcherActive(s)||s.result!=="playing"||!here(s)||!Number.isFinite(dt)||dt<=0)return;
   dt=Math.min(.05,dt);
+  if(s.dropshipTransfer?.kind==="medical")return;
   const b=s.stretcher,zone=getZone(world,s.zone);
   const crew=b.carriers.map(id=>member(s,id));
   if(crew.some(m=>!candidate(s,m))){
@@ -297,8 +326,23 @@ export function stepStretcher(world,s,dt){
     return;
   }
   for(const m of crew)m.moving=false;
+  if(loweringStretcher(b)){
+    if((b.elapsed+=dt)<duration(b)-1e-8)return;
+    const intent=b.phase,previous=[...b.carriers];
+    const plan=intent==="lower-crew"?pickup(world,s,b.patient,false,previous):null;
+    releaseCarriers(s,b);
+    if(intent==="lower-cancel")s.stretcher=idle(b.sacha,b.care);
+    else if(plan?.carriers.length===2){
+      Object.assign(b,plan);waiting(b,"approach");
+      for(const id of b.carriers)stop(member(s,id));
+    }else waiting(b,"stabilize");
+    return;
+  }
   if(b.phase==="stabilize"){
-    if(!canSee(zone,s.player,b)){b.elapsed=0;return;}
+    if(!canSee(zone,s.player,b)){
+      if(!lowerOrRelease(s,b,"manual"))b.elapsed=0;
+      return;
+    }
     if((b.elapsed+=dt)>=duration(b)-1e-8){
       b.stability=100;
       waiting(b,"carry");
@@ -309,7 +353,11 @@ export function stepStretcher(world,s,dt){
   const post=destination(s);
   const atPost=()=>post&&!s.player.moving&&canSee(zone,s.player,post)&&canSee(zone,b,post);
   if(b.phase==="handoff"){
-    if(!atPost()){waiting(b,"carry");return;}
+    if(!atPost()){
+      if(crew.length){const elapsed=reliftingElapsed(s);waiting(b,"stabilize");b.elapsed=elapsed}
+      else waiting(b,"carry");
+      return;
+    }
     if((b.elapsed+=dt)>=duration(b)-1e-8)deliverPatient(s,b);
     return;
   }
@@ -346,14 +394,14 @@ export function restoreStretcher(world,s,legacy=false){
     return b.patient==="sacha"?allowed(s)&&b.sacha.x===b.x&&b.sacha.y===b.y:
       !!m&&m.aboard&&m.recruited&&!m.hp&&!memberLost(s,m)&&m.x===b.x&&m.y===b.y;
   }
-  if(!here(s)||!["approach","stabilize","carry","handoff"].includes(b.phase)||
+  if(!here(s)||!["approach","stabilize","carry","handoff"].includes(b.phase)&&!loweringStretcher(b)||
     !number(b.elapsed,0,duration(b))||b.elapsed>=duration(b)||
     (b.phase==="approach"||b.phase==="carry")&&b.elapsed!==0)return false;
   const p=patient(s,b.patient);
   const hereZone=getZone(world,s.zone),post=destination(s);
   if(!p||b.x!==p.x||b.y!==p.y||!fits(s,hereZone,b,b.carriers.length))return false;
   if(b.phase==="handoff"&&(!post||!canSee(hereZone,s.player,post)||!canSee(hereZone,b,post)))return false;
-  if((b.phase==="approach"&&b.carriers.length!==2)||(b.phase==="handoff"&&b.stability<=20))return false;
+  if(((b.phase==="approach"||loweringStretcher(b))&&b.carriers.length!==2)||(b.phase==="handoff"&&b.stability<=20))return false;
   if(new Set(b.carriers).size!==b.carriers.length)return false;
   return b.carriers.every((id,i)=>{
     const m=member(s,id);

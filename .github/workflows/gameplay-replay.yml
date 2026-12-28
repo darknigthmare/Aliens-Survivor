@@ -1,0 +1,50 @@
+name: Ten-minute full gameplay replay before and after
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Baseline commit for the frozen input trace
+        required: true
+        default: 9bcba397415d75e2ccde1c323c6afd2af1393356
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      NODE_PATH: /tmp/as-gameplay/node_modules
+      BENCH_BASELINE: ${{ inputs.baseline }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned browser runner
+        run: |
+          npm install --prefix /tmp/as-gameplay --no-save playwright@1.62.1
+          node /tmp/as-gameplay/node_modules/playwright/cli.js install --with-deps chromium
+          node -e 'console.log("CHROMIUM_PATH=" + require("playwright").chromium.executablePath())' >> "$GITHUB_ENV"
+      - name: Freeze baseline public-API input trace
+        run: node scripts/replay_world_v152.mjs generate /tmp/gameplay-inputs.json --baseline "$BENCH_BASELINE" --scenario horde --seconds 600
+      - name: Replay baseline simulation and renderer for ten minutes
+        run: node scripts/bench_world_replay_v152.cjs /tmp/gameplay-before --trace /tmp/gameplay-inputs.json --baseline "$BENCH_BASELINE" --seconds 600
+      - name: Replay current simulation and renderer for ten minutes
+        run: node scripts/bench_world_replay_v152.cjs /tmp/gameplay-after --trace /tmp/gameplay-inputs.json --seconds 600
+      - name: Compare complete runs with identical instrumentation
+        run: python3 scripts/compare_world_replay_v152.py /tmp/gameplay-before/replay.json /tmp/gameplay-after/replay.json /tmp/gameplay-comparison.json --require-ten-minutes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ten-minute-full-gameplay-replay
+          path: |
+            /tmp/gameplay-inputs.json*
+            /tmp/gameplay-before/
+            /tmp/gameplay-after/
+            /tmp/gameplay-comparison.json
+          if-no-files-found: warn

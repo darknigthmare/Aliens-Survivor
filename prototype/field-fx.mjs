@@ -60,7 +60,9 @@ function particles(ctx,e,t,reduced) {
     glow(ctx,0,-6*t,(corrosion ? 5 : 8)+radius*t,...colors);
   }
   for (let i=0;i<count;i++) {
-    const direction = (e.id === "metal" ? e.angle+Math.PI+(speck(i+e.tick)-.5)*2.7 : speck(i*11+e.tick)*tau);
+    // Acid follows projectile momentum; the cue does not describe a surface normal.
+    const direction = e.id === "metal" ? e.angle+Math.PI+(speck(i+e.tick)-.5)*2.7 :
+      corrosion ? e.angle+(speck(i*11+e.tick)-.5)*1.8 : speck(i*11+e.tick)*tau;
     const speed = radius*(.25+speck(i+e.tick+37));
     const dx = Math.cos(direction)*speed, dy = Math.sin(direction)*speed;
     const x = dx*t, y = dy*t + t*t*(vent ? -11 : 7);
@@ -174,7 +176,7 @@ function drawCue(ctx,e,progress,reduced,unit) {
   } else particles(ctx,e,progress,reduced);
   ctx.restore();
 }
-export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
+export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false,light=false) {
   observeField(run);
   let scene = scenes.get(run);
   if (!scene || scene.zone !== run.zone) {
@@ -203,7 +205,7 @@ export function drawFieldFx(ctx,run,listener,unit=1,radioSent=false) {
     const remaining = 48 - alerts.length;
     scene.cues = remaining ? scene.cues.filter(e=>!isFieldAlert(e.id)).slice(-remaining).concat(alerts) : alerts;
   }
-  for (const e of scene.cues) drawCue(ctx,e,(run.tick-e.tick)/visualTicks[e.id],reduced,unit);
+  for (const e of scene.cues) drawCue(ctx,e,(run.tick-e.tick)/visualTicks[e.id],reduced||(light&&!isFieldAlert(e.id)),unit);
 }
 
 const seeds=Float64Array.from({length:456},(_,i)=>speck(i));

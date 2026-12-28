@@ -1,5 +1,25 @@
 # 05 — Roadmap, backlog, audit et définition de livraison
 
+## Suivi v1.52
+
+La [passe sur les contacts et les transferts](185_V152_CONTACTS_ET_TRANSFERTS.md) reprend les [cinq priorités après les gestes et les accès](#cinq-priorités-après-gestes-et-accès), avec les [tickets BL-COH-211 à 215](14_BACKLOG_EXECUTION.md#suivi-v152). Les contacts civils, le brancard à deux, le transfert différé du Cheyenne et les réactions du Guerrier près des cloisons disposent de leurs contrôles de prototype. La sauvegarde suit les actions engagées sans dupliquer leur résultat, leur patient ou leur colis.
+
+Le pilote du nouveau banc fait avancer la simulation par les véritables commandes. Ses passages chronométrés ont terminé en **600,0094 s avant puis 600,0093 s après**, avec 36 000 entrées et 600 s actives chacun. Les sauvegardes Chromium avant/après sont strictement identiques et aucun incident JavaScript ou HTTP n’est signalé. Le p95 du rendu baisse de 60,8 à 51 ms, soit −16,1 % observés ; l’ordinateur partagé et l’ordre séquentiel empêchent d’attribuer cet écart au seul code. Le parcours horde assisté par l’APC ne charge aucune réaction du Guerrier et ne mesure donc pas l’optimisation de leur préchauffage. Les [preuves et limites](../qa/FULL_SIMULATION_V152.md) distinguent cette paire des trois traces fonctionnelles Node, de leurs écarts numériques avec Chromium et des mesures historiques v1.50. Playtests humains, téléphones physiques et approbation artistique restent ouverts.
+
+### Cinq priorités après Contacts et transferts
+
+1. **Commandes à plusieurs hauteurs.** Décliner trois hauteurs de boîtier, de clavier et de loquet avec les mêmes quatre costumes. Vérifier la distance admissible, le choix du côté, les doigts, l’interruption et la reprise avant d’étendre le système à d’autres décors.
+2. **Appuis des porteurs en manœuvre.** Inspecter puis corriger le pas arrière, l’arrêt et les virages courts des six rôles avec la civière. Garder les mains fixées, comparer les pieds aux huit caps et conserver la dépose manuelle lorsque le couloir est trop étroit.
+3. **Compléter les transferts du Cheyenne.** Raccorder l’exposition du pilote à sa position progressive pendant la sortie et simuler le retour physique du fret annulé. Faire ensuite attendre les personnes dans deux emplacements dégagés puis les engager une par une, avec priorité au patient. Tester un retardataire, un passage occupé et une annulation individuelle sans perdre les autres réservations.
+4. **Raccords entre impacts proches.** Recevoir deux coups non fatals pendant le même retour d’appui, près d’un angle ou d’une porte mobile. Choisir les poses existantes sans saut de silhouette, déplacement des pieds, étourdissement ajouté ou modification des dégâts.
+5. **Étendre les replays aux campagnes, secours et défaites.** Figer des traces d’entrée pour une mission de campagne, une évacuation médicale et une défaite réelle. Comparer les résultats avant/après, reprendre aux mêmes étapes et vérifier les migrations de sauvegarde sans réattribuer des PV ou une victoire au pilote.
+
+## Suivi v1.51
+
+La [passe sur les matières et le pipeline](184_V151_MATIERES_ET_PIPELINE.md) traite les [huit techniques demandées](14_BACKLOG_EXECUTION.md#suivi-v151). Elle ajoute le SSS pré-rendu à la peau des quatre civils et raccorde le spray acide au projectile et au mode allégé. Les couleurs de matériau, AgX, particules, brume et faisceaux 2D existaient déjà. GPU instancing, shadow maps et scattering volumétrique physique exigeraient un autre pipeline ; ils ne sont pas déclarés intégrés à Canvas 2D.
+
+À l’issue de la v1.51, les cinq priorités de gameplay et d’animation de la v1.50 restaient ouvertes ; leur traitement est suivi dans le chapitre v1.52 ci-dessus. Les tests sur appareils physiques et l’approbation artistique 1:1 restent distincts des vérifications de fichiers et des parcours automatisés.
+
 ## Suivi v1.50
 
 La [passe sur les gestes et les accès](183_V150_GESTES_ET_ACCES.md) couvre les [tickets BL-COH-198 à 202](14_BACKLOG_EXECUTION.md#suivi-v150) : gestes civils, transitions des équipiers, rampe du Cheyenne, réactions non fatales du Guerrier et banc prolongé reproductible. Les quatre premiers lots sont intégrés au prototype. Le banc a mesuré 600,125804 secondes avant puis 600,09255 après, sans erreur, sur six paires identiques. Les p95 du travail de rendu augmentent dans les six paires ; ce surcoût observé sur un ordinateur partagé ne permet pas d’attribuer l’écart au seul code. Les essais physiques mobiles de BL-COH-193 et l’approbation artistique 1:1 restent ouverts.

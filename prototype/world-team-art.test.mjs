@@ -142,9 +142,12 @@ test("les quatre mains suivent les poignées, le patient ne double pas son portr
     assert.equal(calls.filter(([op,x,y,r])=>op==="arc"&&r===.085).length,0); // no duplicate grip overlay
     for(const m of [a,b]){
       clearTeamTransitions();const f=teamTransitionFrame(m,s,true);
-      for(const hand of [f.holding.hand,f.working.hand]){
-        const x=(hand[0]-256)*2.912/512,y=(hand[1]-256)*2.912/512;
-        assert.ok(Math.abs(Math.hypot(x,y)-Math.hypot(.31,.34))<1e-8);
+      const end=m===a?1:-1,u=Math.cos(bed.heading),v=Math.sin(bed.heading);
+      for(const [index,hand] of [f.holding.hand,f.working.hand].entries()){
+        const x=(hand[0]-256)*2.912/512+f.offset[0],y=(hand[1]-256)*2.912/512+f.offset[1],side=index?1:-1;
+        const actual=[m.x+x*Math.cos(f.heading)-y*Math.sin(f.heading),m.y+x*Math.sin(f.heading)+y*Math.cos(f.heading)];
+        const target=[bed.x+end*1.13*u+side*end*v*.34,bed.y+end*1.13*v-side*end*u*.34-.18];
+        assert.ok(Math.hypot(actual[0]-target[0],actual[1]-target[1])<1e-8);
       }
     }
   }

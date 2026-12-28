@@ -20,7 +20,7 @@ function sources(){
   for(const costume of ["nostromo_dallas","nostromo_brett","nostromo_parker","nostromo_lambert"]){
     torso[costume]={};
     for(const direction of ["east","southeast","south","southwest","west","northwest","north","northeast"]){
-      torso[costume][direction]=String(new URL(`../assets/characters/nostromo_civilians/v148/${costume}/${direction}.webp`,import.meta.url));
+      torso[costume][direction]=String(new URL(`../assets/characters/nostromo_civilians/v151/torsos/${costume}/${direction}.webp`,import.meta.url));
     }
   }
   for(const pose of ["walk_0","walk_1","walk_2","walk_3","walk_4","walk_5","walk_6","walk_7"]){

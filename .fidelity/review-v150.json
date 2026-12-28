@@ -1,0 +1,210 @@
+{
+  "scope": "Initial visual continuity memory of 32 historical v148 torso views, existing before SSS in v150; not user artistic approval.",
+  "referenceBase": "ef8a237f6a58be6218d35fe0f9edb6f913eb5a86",
+  "reviewedViews": 32,
+  "subjects": 4,
+  "unchangedSources": [
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/east.webp",
+      "sha256": "2cd10dc9ec26e504792e87f2fb403a51f4f20be75294219a44bfa602c913ec23",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/north.webp",
+      "sha256": "572b015cfba4a46f121ccd5d91507626b35eec3689a4a132c1d3c4c217ac9913",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/northeast.webp",
+      "sha256": "f98df326f24770fd18c3a40eb5cb749c570fff2e81597ba8a484b79705a3e034",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/northwest.webp",
+      "sha256": "5ceaa4a4ba148e1d8652eb1946e76951bdecccd97d9c1186b3b752072050fc3c",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/south.webp",
+      "sha256": "22e31e472918f4606c62a010f8f34b0f8d0a16ea972238266e0df340d0453324",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/southeast.webp",
+      "sha256": "ffe12c3f551c38258e737fabb7b32dc7c4c7e8862f4d92d1b419b59be506b7e1",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/southwest.webp",
+      "sha256": "f76ea7e7204fc35b5aba359903a3357875edf846336a5efde0bfbd4bb4e05f37",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_brett/west.webp",
+      "sha256": "12456e0870ac87ad2c705b80bcb9e6ff34f6d115cba1978fef060829acc753f9",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/east.webp",
+      "sha256": "74073efbbc7640c76a9e842796daf8745202cbf2201f6055bd1a6a944197a465",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/north.webp",
+      "sha256": "2c8c63847e53e4f1e78a427cac029ce56d4d781c799bef9397e78f406f544dbb",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/northeast.webp",
+      "sha256": "f1537bb132b71eba9957d8956c7a3ad16846df6bf4dbf3fec3ea0c21379cbf5f",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/northwest.webp",
+      "sha256": "16de74c61e59f9c9649fb43f71776a9e07deef1de21f70ea468f76b43df57283",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/south.webp",
+      "sha256": "8415202024a8dd2f9aff500be9dd6b46db635c2c563481e977f6ddb585aefaa3",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/southeast.webp",
+      "sha256": "ac74425ee5e3ce501353e2b6f30cb659d9c1a89e63e958c9e933df59664be482",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/southwest.webp",
+      "sha256": "638650d3ec0bc9e8346ce188746ec3c4cd3acf5b22de02049a078677a467114d",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_dallas/west.webp",
+      "sha256": "0a65a2efd10bdadf8ae871c34cb150833e82770166ddc68f2df82fbb8aaa44ee",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/east.webp",
+      "sha256": "3ba5cc33de6f0e1132466965f38bb784eebf3bc83149cd41cb245627d2522620",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/north.webp",
+      "sha256": "597f5eeca0f96597ab35d4a86ef9fa182706b0c29ccd492d262ea6f8796e2d99",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/northeast.webp",
+      "sha256": "42f8b14957f946c591976098d4a091b94ad053e593b246591e29ade96f52b8fd",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/northwest.webp",
+      "sha256": "33677aca2dc0058d4f750ab77f7366b383ece3b6d3f6d656baaf18bdbf2c522e",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/south.webp",
+      "sha256": "0b5955b745f62b54b1d41593b1d41d4ae0c00ea9dc9c0605b4f99e838f21a107",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/southeast.webp",
+      "sha256": "d8a6eebc7b3535793c1828d3ee92745e61812fd3f867de800a9154a892d8dfad",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/southwest.webp",
+      "sha256": "c3982e18bdb69bb51ce8e4ec4f68f7149d5f9e88222fda7dfd4dbeb57e89b3ad",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_lambert/west.webp",
+      "sha256": "fb383462083251db9a9882ea696c4774e7fb3ed8a24b143543eeff0d0543d925",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/east.webp",
+      "sha256": "943904ef52992491a6f9a9b1bd519a259f61d4ca73901b0d712b317fe1f6a8a5",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/north.webp",
+      "sha256": "854ff7ce051e5777eb224e828bc7219e11f1f0cc911f8c5b9cbe3a59a011a4c4",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/northeast.webp",
+      "sha256": "0704df08c8185dd97d0be8168d4d5534fa5b3f30f908e7596788c6c5d15dc4d9",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/northwest.webp",
+      "sha256": "56e464f96bcf3c1ce8279df9d7ff9bb6d8130b491f93626e0df67130e8853c74",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/south.webp",
+      "sha256": "c75dcfb10e624d31945eaabde61bbcc63b33df3398b5af04848dc35736fb9e19",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/southeast.webp",
+      "sha256": "e1948b6548492414b7e377c3a196634501e005e89bb189b21ee45b57640b2a6d",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/southwest.webp",
+      "sha256": "633576604bdab78d0cc342f0fe42a6644fc1af1f49d4384f64c63f7102ea2489",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "assets/characters/nostromo_civilians/v148/nostromo_parker/west.webp",
+      "sha256": "8c493b46eda1050797396947e30b91f5789c24722d74f3fb9a901902572f18fe",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "data/civilian-interactions.v150.json",
+      "sha256": "6ef7ac101a29053b3fe427e2b40d2844ea752ba146b5f83edd792e8b9ee3a8c3",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "data/civilian-views.v148.json",
+      "sha256": "492b465685704643c357ca7b75426898c47e668408623b96bab4c77f6721f35b",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "masters/nostromo-civilians/render_v148.py",
+      "sha256": "dcbb8f53f0591c09c9c77805a766ec5b2d6da42307af5edf083a60b7261e1639",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "masters/nostromo-civilians/render_v149.py",
+      "sha256": "e365a88aeca3455f22d8df57bdfcaeb79871e355c88bbe5ef705dc60b66e64be",
+      "bytesIdenticalToV150": true
+    },
+    {
+      "path": "masters/nostromo-civilians/render_v150.py",
+      "sha256": "f067889cc815f97a3abe77abd3a0b4f0318da73402c0bec9ada06a961813ad52",
+      "bytesIdenticalToV150": true
+    }
+  ],
+  "variantV151": {
+    "status": "unapproved_variant",
+    "replacesReference": false
+  },
+  "tools": {
+    "subjectScriptOutsideProject": "/workspace/scratch/fidelity-tools/subject.py",
+    "examinedCentralCommit": "977799104e31745bd692a60045bd4f76918dd1ee"
+  },
+  "checks": {
+    "allFourSubjectChecksPassed": true,
+    "allHistoricalSourcesByteIdentical": true
+  },
+  "limits": [
+    "Unknown visual traits remain null.",
+    "Byte checks do not certify visual observations or artistic fidelity.",
+    "No source images or central private guide/script were copied into the project."
+  ]
+}

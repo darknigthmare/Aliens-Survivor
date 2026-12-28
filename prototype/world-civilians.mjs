@@ -119,9 +119,9 @@ export function interactCivilian(world,s){
   return c.name+" vous suit. Rejoignez l’abri des civils.";
 }
 
-function boardable(c,v,zone){
+function boardable(c,v,zone,s){
   const reach=v?.kind==="apc"?8:v?.kind==="dropship"?16:0;
-  return reach && !v.airborne && Math.abs(v.speed)<=.65 && c.zone===v.zone &&
+  return !s?.dropshipTransfer && reach && !v.airborne && Math.abs(v.speed)<=.65 && c.zone===v.zone &&
     distance(c,v)<=reach && clearSight(zone,c,v);
 }
 function ride(c,v){
@@ -142,7 +142,7 @@ export function civilianVehicle(world,s){
         clearSight(zone,p,exit)&&!s.vehicles.some(other=>other.zone===s.zone&&!other.airborne&&
           vehicleDistance(other,exit.x,exit.y)<.34);
       Object.assign(c,{aboard:false,x:free?exit.x:p.x,y:free?exit.y:p.y,heading:p.heading});
-    }else if(v&&boardable(c,v,getZone(world,c.zone)))ride(c,v);
+    }else if(v&&boardable(c,v,getZone(world,c.zone),s))ride(c,v);
   }
 }
 
@@ -156,7 +156,7 @@ function escort(world,s,c,index,dt){
     else {stop(c);Object.assign(c,{zone:door.to,x:door.exitX,y:door.exitY});}
     return;
   }
-  if(v&&boardable(c,v,zone)){ride(c,v);return;}
+  if(v&&boardable(c,v,zone,s)){ride(c,v);return;}
   const p=v??s.player,d=distance(c,p);
   if(v?.airborne||(v&&d>36)){stop(c);return;}
   let target=p,rest=v?4:1.1;
@@ -190,8 +190,9 @@ export function stepCivilians(world,s,dt){
   let index=0;
   for(const c of s.civilians){
     if(c.state!=="escorted")continue;
+    const transferring=s.dropshipTransfer?.riders.some(r=>r.group==='civilian'&&r.id===c.id);
     c.hurt=Math.max(0,c.hurt-dt);c.repath=Math.max(0,c.repath-dt);
-    escort(world,s,c,index++,dt);
+    if(transferring)c.moving=false;else escort(world,s,c,index++,dt);
     if(!c.aboard&&c.zone===s.zone&&!c.hurt)threatened(s,c,getZone(world,s.zone));
   }
 }

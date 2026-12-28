@@ -257,7 +257,7 @@ function marker(ctx,x,y,color,scale,size=6){
   const d=size/scale;ctx.beginPath();ctx.moveTo(x,y-d);ctx.lineTo(x+d,y);ctx.lineTo(x,y+d);ctx.lineTo(x-d,y);ctx.closePath();
   ctx.fillStyle=color;ctx.fill();ctx.lineWidth=1/scale;ctx.strokeStyle="#182321";ctx.stroke();
 }
-function enemy(ctx,e,state,art,i){
+function enemy(ctx,e,state,art,i,environment){
   const creatureId=filmCreatureForWorld(state.worldId,e.kind);
   if(creatureId) {
     const frames=loadFilmCreature(creatureId);
@@ -272,7 +272,7 @@ function enemy(ctx,e,state,art,i){
   if(e.motion && e.kind==="warrior"){
     art.warriors??=loadWarriorSprites(true);
     ctx.save();ctx.translate(e.x,e.y);ctx.scale(WARRIOR_METRES_PER_PIXEL,WARRIOR_METRES_PER_PIXEL);
-    drawWarrior(ctx,{x:0,y:0,r:11,motion:e.motion,visualSource:e},art.warriors,Math.floor(state.time*60),refreshFieldSettings());ctx.restore();
+    drawWarrior(ctx,{x:0,y:0,r:11,motion:e.motion,visualSource:e},art.warriors,Math.floor(state.time*60),refreshFieldSettings(),environment);ctx.restore();
     return;
   }
   const phase=e.moving && (Math.floor(state.time*6+i)%2);
@@ -304,7 +304,7 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
   const sky=(world.site??world.id)==="hadley"?hadleyWeather(s.time,refreshFieldSettings()):null;
   const reducedHabitat=world.id==="nostromo"&&(lightCanvas||refreshFieldSettings());
   if(sky)sky.light=lightCanvas;
-  const transition=sky?boardingFrame(s,c,sky.reduced):null;
+  const transition=sky||s.dropshipTransfer?boardingFrame(s,c,sky?.reduced??refreshFieldSettings()):null;
   const scenery=sky?sceneryFor(zone,c):zone;
   const radioSent=sky&&updateRadio(s);
   if(sky)updateSpatialAudio(s,zone,sky);
@@ -464,12 +464,13 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
   if(s.grid)drawGrid(ctx,s,c,refreshFieldSettings());
   if(s.frontier)drawFrontier(ctx,s,c,refreshFieldSettings());
   if(sky&&s.pack?.warning?.zone===s.zone)drawVentWarning(ctx,s.pack.warning,c,sky);
-  const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i);};
+  const reactionEnvironment={zone,unit:WARRIOR_METRES_PER_PIXEL};
+  const drawContact=(e,i)=>{if(e.hp>0&&e.zone===s.zone&&e.hunt?.phase!=="attached"&&visible(e.x,e.y,6,6,c))enemy(ctx,e,s,art,i,reactionEnvironment);};
   s.enemies.forEach(drawContact);
   s.pack?.enemies.forEach(drawContact);
   // v1.24 Expédition de survie : contacts de la horde et traceurs du tir automatique.
   if (s.horde) {
-    drawCrowd(ctx,s,art,c,enemy);
+    drawCrowd(ctx,s,art,c,(g,e,ss,aa,i)=>enemy(g,e,ss,aa,i,reactionEnvironment));
     ctx.save();ctx.strokeStyle="rgba(255,214,120,.85)";ctx.lineWidth=Math.max(.05,1.2/c.scale);
     for(const t of s.tracers??[]){ctx.beginPath();ctx.moveTo(t.x1,t.y1);ctx.lineTo(t.x2,t.y2);ctx.stroke();}
     ctx.restore();
@@ -552,7 +553,7 @@ export function drawScene(ctx,width,height,world,s,art,destination,lightCanvas=f
       }
     }
   }
-  drawFieldFx(ctx,s,actor(s),.052,radioSent);
+  drawFieldFx(ctx,s,actor(s),.052,radioSent,lightCanvas);
   if(world.survey) drawSurveyField(ctx,world,s,c,refreshFieldSettings());
   if(sky&&zone.exterior){
     drawMist(ctx,c,sky,true);

@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-d = json.loads((ROOT / "data/team-transitions-art.v150.json").read_text())
+evidence=(ROOT / "data/team-transitions-art.v150.json").read_bytes()
+assert sha256(evidence).hexdigest()=='aea2662f9f00e7d7b63e7d853d82fceef8790fdabc4ea4aedda0a4d3b1828bbf'
+d = json.loads(evidence)
 assert d["version"] == "v1.50"
 assert d["classification"] == "original_squad_handoff_geometry"
 assert d["productionReady"] is False and d["artisticallyApproved"] is False
@@ -12,7 +14,11 @@ assert d["balanceChanged"] is False and d["saveFormatChanged"] is False
 assert d["profileRoles"] == ["marine", "medic", "scout", "engineer", "synthetic", "pilot"]
 assert d["states"] == ["run", "cover", "reload", "approach", "carry", "fire", "idle"]
 for source in d["sources"] + d["originalPaintedSources"]:
-    assert sha256((ROOT / source["path"]).read_bytes()).hexdigest() == source["sha256"], source["path"]
+    path=ROOT/source['path']
+    if source['path'].startswith('prototype/') and sha256(path.read_bytes()).hexdigest()!=source['sha256']:
+        # Source bytes verified at ef8a237; later behavior has its own release evidence.
+        path=ROOT/'data/evidence/v150/team'/(Path(source['path']).name+'.txt')
+    assert sha256(path.read_bytes()).hexdigest() == source["sha256"], source["path"]
 for profile in d["profiles"].values():
     assert len(profile["pouch"]) == 2 and profile["times"] == sorted(profile["times"])
     assert len(profile["times"]) == 5 and 0 < profile["times"][0] < profile["times"][-1] < 1

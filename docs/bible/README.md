@@ -1,6 +1,14 @@
 # Index de la bible
 
-**Version v1.50.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+**Version v1.52.** Cet index classe les chapitres de `docs/bible/` par fonction. Les chapitres **A** font autorité pour la conception. En cas de contradiction, A prime sur B, B sur D, et les audits C ne décident jamais d'une règle de jeu.
+
+[Contacts et transferts](185_V152_CONTACTS_ET_TRANSFERTS.md) · [Suivi BL-COH-211 à 215](14_BACKLOG_EXECUTION.md#suivi-v152) · [Cinq suites proposées](05_ROADMAP.md#cinq-priorités-après-contacts-et-transferts)
+
+Les contacts civils, le brancard à deux, les transferts du Cheyenne et les réactions du Guerrier ont leurs preuves de prototype. Le [banc de simulation complète](../../data/full-simulation-profile.v152.json) a terminé 600,0094 s avant puis 600,0093 s après, avec 36 000 entrées et 600 s actives par passage, sans erreur. Les sauvegardes Chromium sont strictement identiques avant/après ; les écarts numériques avec Node restent documentés. Le p95 du rendu passe de 60,8 à 51 ms, baisse observée sur ordinateur partagé sans attribution causale. Les mesures de la v1.50 restent historiques.
+
+[Matières et pipeline graphique](184_V151_MATIERES_ET_PIPELINE.md) · [Suivi BL-COH-203 à 210](14_BACKLOG_EXECUTION.md#suivi-v151)
+
+Le lot distingue les effets Canvas existants, le SSS de peau pré-rendu et le spray amélioré, ainsi que l’instancing et les shadow maps absents du backend actuel. Les mesures de la v1.50 restent historiques.
 
 [Gestes et accès](183_V150_GESTES_ET_ACCES.md) · [Suivi BL-COH-198 à 202](14_BACKLOG_EXECUTION.md#suivi-v150)
 
@@ -35,7 +43,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 2 | [Bible de contenu : personnages, ennemis, lieux et modes](02_CONTENT.md) | 98 |
 | 3 | [Bible visuelle, animations, VFX, SFX et conformité 1:1](03_ART_AUDIO.md) | 68 |
 | 4 | [Architecture technique et contrats de données](04_TECH.md) | 52 |
-| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 209 |
+| 5 | [Roadmap, backlog, audit et définition de livraison](05_ROADMAP.md) | 313 |
 | 6 | [Sources, continuités, provenance et fidélité](06_CANON.md) | 58 |
 | 7 | [Armes, passifs, évolutions et héros (gameplay)](07_ABILITIES.md) | 138 |
 | 8 | [Liaison bidirectionnelle avec ALIEN_BASE](08_ALIEN_BASE.md) | 52 |
@@ -44,7 +52,7 @@ Point de départ : [00_VISION](00_VISION.md) → [01_GAMEPLAY](01_GAMEPLAY.md) �
 | 11 | [Simulation, director, builds, économie et équilibre](11_SYSTEMES_EQUILIBRAGE.md) | 153 |
 | 12 | [Pipeline art 2D HD et protocole de fidélité visuelle 1:1](12_PIPELINE_VISUEL_1_1.md) | 67 |
 | 13 | [Méga-extension originale : PROTOCOLE KESTREL](13_EXTENSION_ORIGINALE.md) | 65 |
-| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 470 |
+| 14 | [Backlog d'implémentation traçable et critères d'acceptation](14_BACKLOG_EXECUTION.md) | 626 |
 | 15 | [Plan de chapitres et extensions de l'univers Alien](15_CONTINUITES_DLC.md) | 36 |
 | 16 | [Interface, son, atmosphère et accessibilité](16_UI_AUDIO_ACCESSIBILITE.md) | 37 |
 
@@ -118,6 +126,7 @@ Description de ce qui a été ajouté au prototype à chaque version. Ils décri
 | 150 | [Sévastopol et équipage du Smartgun · v1.18](150_TRANSIT_EQUIPAGE_V118.md) | 50 |
 | 151 | [Équipage colonial, leurres de terrain et départ de la Betty](151_EQUIPAGE_BETTY_V119.md) | 32 |
 | 152 | [Renaissance et l’équipement de terrain](152_RENAISSANCE_V120.md) | 39 |
+| 185 | [Contacts et transferts : civils, brancard, Cheyenne, réactions du Guerrier et rejeu complet](185_V152_CONTACTS_ET_TRANSFERTS.md) | 95 |
 
 ## C — Audits de références et de provenance
 

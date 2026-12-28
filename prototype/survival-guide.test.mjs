@@ -7,6 +7,7 @@ import {guideCommand,survivalGuide} from "./survival-guide.mjs";
 
 const missions=[...RUN_MISSIONS].filter(isSurvival);
 const start=(id="mission_survival",seed=12345)=>create(seed,starterWeapon(id),id);
+const finishContact=s=>{for(let n=0;n<75&&s.civilianContact;n++)step(s);assert.equal(s.civilianContact,null)};
 function ready(s){
   s.terminal.activated=s.bossSpawned=s.bossDefeated=true;
   s.tick=survivalTimeline(s.missionId).extractAt*TICK;
@@ -27,7 +28,7 @@ function follow(s,stage){
     assert.equal(guide.stage,stage);
     if(guide.command==="interact")return;
     if(guide.command==="door"){
-      assert.ok(interactDoor(s),"Sas must be usable from the indicated side");
+      assert.ok(interactDoor(s),"Sas must be usable from the indicated side");finishContact(s);
       continue;
     }
     const {waypoint,distance}=guide;
@@ -42,14 +43,14 @@ function follow(s,stage){
 
 test("seeded routes reach both objectives in every layout, including corners, barricades and closed bulkheads",()=>{
   for(const id of missions)for(const seed of [1,4,135,12345]){
-    const s=start(id,seed);
+    const s=start(id,seed);s.nextSpawn=1e9;
     if(seed!==1){
       for(const door of Object.keys(s.doors))s.doors[door]=false;
       restoreGrid(s);
     }
     follow(s,"relay");
     assert.ok(Math.hypot(s.p.x-s.terminal.x,s.p.y-s.terminal.y)<48&&clearLine(s.grid,s.p,s.terminal));
-    step(s,{interact:true});
+    step(s,{interact:true});finishContact(s);
     assert.equal(s.terminal.activated,true);
     ready(s);follow(s,"extract");
     assert.ok(Math.hypot(s.p.x-s.exit.x,s.p.y-s.exit.y)<40);

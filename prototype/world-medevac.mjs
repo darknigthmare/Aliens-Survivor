@@ -1,6 +1,6 @@
 // ORI · la civière occupe la cabine médicale du transport. Aucun duplicata
 // du patient ni des soins dans le véhicule. L’unique jauge reste sur la civière.
-import {clearSight,getZone,transferVehicle,vehicleNear} from "./world-engine.mjs";
+import {clearSight,getZone,transferVehicle,vehicleNear,cancelWorldDropshipTransfer} from "./world-engine.mjs";
 import {AID_POST,newStretcher,stretcherAlignment,releaseCarriers,deliverPatient} from "./world-stretcher.mjs";
 import {vehicleDistance} from "./world-vehicles.mjs";
 import {hordeChoosing} from "./world-horde.mjs";
@@ -58,6 +58,8 @@ function unloadingIssue(v){
 export function medevacStatus(world,s){
   if(s.stretcher?.patient==="ward")return null;
   if(!s.medevac||!["carry","aboard"].includes(s.stretcher?.phase))return null;
+  if(s.dropshipTransfer?.kind==='medical')return {title:'Transfert médical du Cheyenne',hint:'Approche puis chargement · Gardez le passage et la rampe dégagés.',
+    actions:[{id:'cancel',label:'Annuler le transfert',hint:'Reprendre au point de départ',enabled:ready(s)}]};
   const b=s.stretcher,t=s.medevac,subject=passenger(s)?.name??"Sacha";
   if(b.phase==="carry"){
     const v=vehicleNear(s)?.v,issue=loadingIssue(world,s,v);
@@ -93,7 +95,7 @@ function relocate(s,b,p,aboard){
 
 // Essayer d’abord la position de sortie validée par le moteur, puis un
 // côté libre à portée de bras. Aucun changement de siège en cas d’échec.
-function setDown(world,s,exit){
+export function medevacExitPlan(world,s,exit){
   const z=getZone(world,ZONE),v=s.vehicles[s.seat];
   const base=Math.atan2(exit.y-v.y,exit.x-v.x);
   for(const turn of [0,1,-1,2,-2,3,-3]){
@@ -105,13 +107,14 @@ function setDown(world,s,exit){
   return stretcherAlignment(s,z,exit,false);
 }
 
-export function medevacAction(world,s,id){
+export function medevacAction(world,s,id,immediate=false,reservedRiders=null){
   if(!ready(s))return "Transport médical indisponible.";
+  if(s.dropshipTransfer&&!immediate)return cancelWorldDropshipTransfer(world,s);
   const b=s.stretcher,t=s.medevac;
   if(id==="load"&&!t.carrier){
     const v=vehicleNear(s)?.v,issue=loadingIssue(world,s,v);
     if(issue)return issue;
-    const answer=transferVehicle(world,s);
+    const answer=transferVehicle(world,s,null,immediate,{kind:"medical",litter:{x:b.x,y:b.y,heading:b.heading,patient:b.patient},reservedRiders});
     if(s.seat<0)return answer;
     releaseCarriers(s,b);
     b.phase="aboard";b.elapsed=0;
@@ -123,7 +126,12 @@ export function medevacAction(world,s,id){
     const issue=unloadingIssue(s.vehicles[s.seat]);
     if(issue)return issue;
     let plan;
-    const answer=transferVehicle(world,s,exit=>!!(plan=setDown(world,s,exit)));
+    const payload={kind:'medical',litter:null,reservedRiders};
+    const answer=transferVehicle(world,s,exit=>{
+      plan=medevacExitPlan(world,s,exit);
+      if(plan)payload.litter={x:plan.x,y:plan.y,heading:plan.heading,patient:b.patient};
+      return !!plan;
+    },immediate,payload);
     if(s.seat>=0)return answer;
     t.carrier="";t.elapsed=0;
     relocate(s,b,plan,false);
@@ -134,7 +142,7 @@ export function medevacAction(world,s,id){
 }
 
 export function stepMedevac(world,s,dt){
-  if(!s.medevac?.carrier||!ready(s)||!Number.isFinite(dt)||dt<=0)return;
+  if(s.dropshipTransfer?.kind==="medical"||!s.medevac?.carrier||!ready(s)||!Number.isFinite(dt)||dt<=0)return;
   dt=Math.min(.05,dt);
   const b=s.stretcher,v=s.vehicles[s.seat],t=s.medevac,aid=medic(s);
   const speed=Math.abs(v.speed),delta=v.heading-b.heading;
